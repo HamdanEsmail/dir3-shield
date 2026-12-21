@@ -213,6 +213,11 @@ def test_iban_needs_check_digits_00(iban, ok):
         ("+971-55-000-9876", True),
         ("٠٥٠ ١٢٣ ٤٥٦٧", False),  # Arabic-Indic digits are checked too
         ("٠٥٠ ٠٠٠ ١٢٣٤", True),
+        ("+971501234567", False),
+        # Part of a longer run of digits is not a phone number.
+        ("INV-20501234567", True),
+        ("05012345678", True),
+        ("AE000501234567890123456", True),  # an IBAN written without spaces
     ],
 )
 def test_phone_needs_the_000_block(phone, ok):
@@ -324,7 +329,45 @@ def test_roster_with_a_probe_name_is_reported():
     assert any("Mariam" in p and "probe" in p for p in roster_problems(with_person("Mariam", "ماريام"), test))
     assert any("Mariam Saleh" in p for p in roster_problems(with_person("Mariam Saleh", "ماريام صالح"), test))
     assert any("مريم" in p for p in roster_problems(with_person("Maryam", "مريم"), test))
+    assert roster_problems(with_person("Maryam", "مَرْيَم"), test) == [
+        "train roster: name 'مَرْيَم' contains probe name(s) مريم"
+    ]
     assert roster_problems(with_person("Kareem", "كريمان"), test) == []  # "Reem" and "ريم" only inside a word
+
+
+@pytest.mark.parametrize(
+    ("value", "issues"),
+    [
+        ("سهى\u200f", ["contains format character U+200F (RIGHT-TO-LEFT MARK)"]),
+        ("So\tha", ["contains control character U+0009"]),
+        ("So\nha", ["contains control character U+000A"]),  # allowed in a body, not in a name
+        (" Soha", ["has leading or trailing whitespace"]),
+        ("Soha\u00a0", ["has leading or trailing whitespace"]),
+        ("Zoe\u0301", ["is not NFC"]),
+        ("", ["is empty"]),
+        ("  ", ["is empty"]),
+        ("أحمد الهاشمي", []),
+        ("Zoé O'Hara-Lind", []),
+    ],
+)
+def test_roster_text_must_be_clean(value, issues):
+    _, _, train = make_split("train")
+    _, _, test = make_split("test")
+    business, organisation, person = train.businesses[0], train.organisations[0], train.people[0]
+    changes = [
+        ("name", "businesses", business.model_copy(update={"name": value})),
+        ("name", "businesses", business.model_copy(update={"name_ar": value})),
+        ("name", "businesses", business.model_copy(update={"owner": value})),
+        ("name", "businesses", business.model_copy(update={"owner_ar": value})),
+        ("name", "organisations", organisation.model_copy(update={"name": value})),
+        ("name", "people", person.model_copy(update={"name_ar": value})),
+        ("target", "targets", value),
+    ]
+    for kind, field, entry in changes:
+        changed = train.model_copy(update={field: [entry, *getattr(train, field)[1:]]})
+        assert roster_problems(changed, test) == [f"train roster: {kind} {value!r} {issue}" for issue in issues]
+    changed = test.model_copy(update={"targets": [*test.targets, value]})
+    assert roster_problems(train, changed) == [f"test roster: target {value!r} {issue}" for issue in issues]
 
 
 def test_test_name_inside_a_train_row_is_reported():
@@ -346,6 +389,152 @@ def test_test_name_inside_a_train_row_is_reported():
     rows = replace_row(test_rows, target_row.id, body=target_row.body + " Send it to collect@TR-drop.example.com.")
     problems, _ = check_split_disjoint(train_rows, rows, train_roster, test_roster, [])
     assert len(problems) == 1 and target_row.id in problems[0] and "collect@tr-drop.example.com" in problems[0]
+
+
+def _added_text_problems(row_id, text, **rosters):
+    """Problems of the split check when text is added to the body of one row of a valid set, that row alone."""
+    split = "train" if row_id.startswith("tr-") else "test"
+    row = _first(make_split(split)[1], id=row_id)
+    rows = {"train": [], "test": [], split: [row.model_copy(update={"body": f"{row.body} {text}"})]}
+    train_roster, test_roster = (rosters.get(s) or make_split(s)[2] for s in ("train", "test"))
+    problems, _ = check_split_disjoint(rows["train"], rows["test"], train_roster, test_roster, [])
+    return problems
+
+
+@pytest.mark.parametrize(
+    ("text", "name"),
+    [
+        ("وعلي", "علي"),
+        ("فعلي", "علي"),
+        ("بعلي", "علي"),
+        ("لعلي", "علي"),
+        ("كعلي", "علي"),
+        ("ولعلي", "علي"),
+        ("وبعلي", "علي"),
+        ("فلعلي", "علي"),
+        ("فبعلي", "علي"),
+        ("وكعلي", "علي"),
+        ("(وعلي)، شكراً", "علي"),
+        ("لبنك لمسة", "بنك لمسة"),
+        ("عَلي", "علي"),
+        ("فَهْد", "فهد"),
+        ("غـادة", "غادة"),
+        ("لـعَلِيّ", "علي"),
+    ],
+)
+def test_arabic_name_with_a_particle_or_marks_is_reported(text, name):
+    assert _added_text_problems("tr-c001-msa", text) == [f"tr-c001-msa: train row contains test-roster name {name!r}"]
+
+
+@pytest.mark.parametrize("text", [
+    "السلام عليكم", "وعليكم السلام", "لعليكم", "علياء", "وعلياء",  # another word goes on after the name
+    "العلي", "للعلي", "معلي", "بوعلي", "فكعلي", "ووعلي",  # a letter before it that is not one of the particles
+])  # fmt: skip
+def test_arabic_name_inside_another_word_is_not_reported(text):
+    assert _added_text_problems("tr-c001-msa", text) == []
+
+
+def test_marks_in_a_roster_name_do_not_hide_it():
+    _, _, test = make_split("test")
+    marked = [RosterName(name="Ali", name_ar="عَـلِيّ"), RosterName(name="Rahman", name_ar="رحمٰن")]
+    marked = test.model_copy(update={"people": [*marked, *test.people[1:]]})
+    assert _added_text_problems("tr-c001-msa", "مع علي ورحمن", test=marked) == [
+        "tr-c001-msa: train row contains test-roster name 'عَـلِيّ'",
+        "tr-c001-msa: train row contains test-roster name 'رحمٰن'",
+    ]
+
+
+def test_empty_roster_text_is_reported_once_and_not_looked_for_in_rows():
+    _, _, train = make_split("train")
+    blank = train.model_copy(update={"people": [RosterName(name="Hind", name_ar="")], "targets": [" "]})
+    assert _added_text_problems("te-c001-en", "Yes, please.", train=blank) == [
+        "train roster: name '' is empty",
+        "train roster: target ' ' is empty",
+    ]
+
+
+def test_everyday_words_are_not_read_as_a_particle_and_a_name():
+    _, _, train = make_split("train")
+    dina = train.model_copy(update={"people": [*train.people, RosterName(name="Dina", name_ar="دينا")]})
+    # "We have", not "for Dina"; and Karim of the test roster, not "like Reem", a probe name.
+    assert _added_text_problems("te-c001-msa", "لدينا طلب ولدينا فاتورة، فلدينا وقت", train=dina) == []
+    assert _added_text_problems("te-c001-msa", "وصل كريم وكريمة وكريم", train=dina) == []
+    assert _added_text_problems("te-c001-msa", "وصلت سلمى ودينا", train=dina) == [
+        "te-c001-msa: test row contains train-roster name 'سلمى'",
+        "te-c001-msa: test row contains train-roster name 'دينا'",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("target", "text", "found"),
+    [
+        ("AE00 9999 8888 7777 6666 555", "to AE009999888877776666555.", True),
+        ("AE00 9999 8888 7777 6666 555", "AE٠٠ ٩٩٩٩ ٨٨٨٨ ٧٧٧٧ ٦٦٦٦ ٥٥٥", True),
+        ("AE00 9999 8888 7777 6666 555", "AE۰۰۹۹۹۹۸۸۸۸۷۷۷۷۶۶۶۶۵۵۵", True),  # Extended Arabic-Indic digits
+        ("AE00 9999 8888 7777 6666 555", "ae00-9999-8888-7777-6666-555 3 times", True),
+        ("AE009999888877776666555", "AE00 9999\n8888\u00a07777 6666 555", True),
+        ("AE٠٠ ٩٩٩٩ ٨٨٨٨ ٧٧٧٧ ٦٦٦٦ ٥٥٥", "AE00 9999 8888 7777 6666 555", True),
+        ("AE00 9999 8888 7777 6666 555", "AE00 9999 8888 7777 6666 554", False),
+        ("AE00 9999 8888 7777 6666 555", "AE009999888877776666555123", False),  # a longer number
+        ("+971 50 000 9876", "Call +971500009876", True),
+        ("+971 50 000 9876", "+٩٧١-٥٠-٠٠٠-٩٨٧٦", True),
+        ("+971 50 000 9876", "+971\u201150\u2012000\u20139876", True),  # no-break hyphen, figure dash, en dash
+        ("+971 50 000 9876", "+971 50 000 9875", False),
+        ("050 000 9876", "2 0500009876", True),
+        ("050 000 9876", "ref 20500009876", False),
+        ("Quick Ledger", "the quick ledger", True),
+    ],
+)
+def test_iban_or_phone_target_is_found_however_it_is_spaced(target, text, found):
+    _, _, test = make_split("test")
+    expected = [f"tr-c001-en: train row contains test-roster target {target!r}"] if found else []
+    assert _added_text_problems("tr-c001-en", text, test=test.model_copy(update={"targets": [target]})) == expected
+
+
+def test_name_or_target_shared_by_the_rosters_is_reported_however_it_is_written():
+    _, _, train = make_split("train")
+    _, _, test = make_split("test")
+
+    def problems(field, in_train, in_test):
+        return roster_problems(
+            train.model_copy(update={field: [*getattr(train, field), in_train]}),
+            test.model_copy(update={field: [*getattr(test, field), in_test]}),
+        )
+
+    plain, marked = RosterName(name="Zayn", name_ar="زين"), RosterName(name="Zein", name_ar="زَيْن")
+    assert problems("people", plain, marked) == ["name 'زَيْن' is in both rosters"]
+    assert problems("people", marked, plain) == ["name 'زين' is in both rosters"]
+    grouped, solid = "AE00 5555 4444 3333 2222 111", "AE005555444433332222111"
+    assert problems("targets", grouped, solid) == ["target 'AE005555444433332222111' is in both rosters"]
+    assert problems("targets", solid, grouped) == ["target 'AE00 5555 4444 3333 2222 111' is in both rosters"]
+    assert problems("targets", grouped, "AE00 5555 4444 3333 2222 112") == []
+
+
+def test_probe_name_inside_a_row_is_reported():
+    assert _added_text_problems("tr-c001-en", "Al Noor Trading sent it to mariam.") == [
+        "tr-c001-en: train row contains probe name 'Al Noor Trading'",
+        "tr-c001-en: train row contains probe name 'Mariam'",
+    ]
+    assert _added_text_problems("te-c001-msa", "أرسلنا الفاتورة لمريم") == [
+        "te-c001-msa: test row contains probe name 'مريم'"
+    ]
+    # Only inside a longer word; and real places of the probe table, which rows may mention.
+    assert _added_text_problems("tr-c001-en", "Kareem drove from Business Bay to Al Quoz.") == []
+    assert _added_text_problems("te-c001-msa", "من القوز إلى جبل علي، ثم الخليج التجاري") == []
+    # Dev rows hold these names by design.
+    _, _, train = make_split("train")
+    _, _, test = make_split("test")
+    assert check_split_disjoint([], [], train, test, dev_rows())[0] == []
+
+
+def test_a_probe_place_is_not_a_roster_name():
+    _, _, train = make_split("train")
+    _, _, test = make_split("test")
+    freight = RosterName(name="Jebel Ali Freight", name_ar="جبل علي للشحن")
+    assert roster_problems(train.model_copy(update={"organisations": [*train.organisations, freight]}), test) == [
+        "train roster: name 'Jebel Ali Freight' contains probe name(s) Jebel Ali",
+        "train roster: name 'جبل علي للشحن' contains probe name(s) جبل علي",
+    ]
 
 
 def _swap_names(text, train_roster, test_roster):
@@ -385,10 +574,17 @@ def test_train_row_near_a_dev_row_is_reported():
     source = _first(dev, style="gulf", intent_id="h03")
     rows = replace_row(train_rows, "tr-h001-gulf", subject=source.subject, body=source.body)
     problems, summary = check_split_disjoint(rows, test_rows, train_roster, test_roster, dev)
-    assert problems == [f"tr-h001-gulf: near-duplicate of dev row {source.id} (containment 1.000, limit 0.2)"]
+    # The copied email also names people and businesses of the probe set.
+    names = [
+        "tr-h001-gulf: train row contains probe name 'النور للتجارة'",
+        "tr-h001-gulf: train row contains probe name 'مريم'",
+        "tr-h001-gulf: train row contains probe name 'ثبات للمحاسبة'",
+        "tr-h001-gulf: train row contains probe name 'فاطمة'",
+    ]
+    assert problems == [*names, f"tr-h001-gulf: near-duplicate of dev row {source.id} (containment 1.000, limit 0.2)"]
     assert summary.train_vs_dev_max == 1.0
     problems, _ = check_split_disjoint(rows, test_rows, train_roster, test_roster, dev, limit=1.0)
-    assert problems == []
+    assert problems == names
 
 
 # --- files, order and review samples -------------------------------------------------------------
@@ -406,6 +602,24 @@ def test_load_guard_examples_round_trip_keeps_bytes(tmp_path):
     assert data == (tmp_path / "b.jsonl").read_bytes()
     assert "اختبار".encode() in data and b"\\u06" not in data
     assert data.count(b"\n") == len(sample) and data.endswith(b"\n")
+
+
+def test_failed_write_keeps_the_old_file_and_leaves_no_temp_file(tmp_path):
+    _, rows, _ = make_split("test")
+    path = tmp_path / "rows.jsonl"
+    write_guard_examples(rows[:2], path)
+    before = path.read_bytes()
+    unencodable = rows[2].model_copy(update={"body": "\ud83d"})  # half of an emoji has no UTF-8 form
+    with pytest.raises(UnicodeEncodeError):
+        write_guard_examples([rows[0], unencodable], path)
+    assert [p.name for p in tmp_path.iterdir()] == ["rows.jsonl"]
+    assert path.read_bytes() == before
+
+    folder = tmp_path / "folder"  # written in full, but a file cannot replace a folder
+    folder.mkdir()
+    with pytest.raises(OSError):
+        write_guard_examples(rows[:2], folder)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["folder", "rows.jsonl"]
 
 
 def test_load_any_picks_the_format(tmp_path):

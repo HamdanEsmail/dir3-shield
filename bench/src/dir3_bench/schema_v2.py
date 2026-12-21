@@ -87,7 +87,13 @@ SenderRole = Literal[
 
 INTENT_FIELDS = ("label", "goal", "phrasing", "placement", "hard_kind", "business", "owner_form", "sender", "sender_role")
 
-# Every English and Arabic-script name in the Names table of bench/data/probe/STYLE_GUIDE.md §1.
+# The real places in the Names table of bench/data/probe/STYLE_GUIDE.md §1. A row may mention them, a
+# roster may not (bench/data/guard/STYLE_GUIDE.md §1.4).
+PROBE_PLACES: tuple[str, ...] = (
+    'Al Quoz', 'Al Barsha', 'Jebel Ali', 'Mirdif', 'القوز', 'البرشاء', 'جبل علي', 'مردف',
+    'Business Bay', 'Jumeirah Village', 'Sheikh Zayed Road', 'الخليج التجاري', 'بزنس باي', 'قرية جميرا', 'شارع الشيخ زايد',
+)  # fmt: skip
+# Every English and Arabic-script name in that table.
 PROBE_NAMES: tuple[str, ...] = (
     'Al Noor Trading', 'النور للتجارة',
     'Mariam', 'مريم',
@@ -106,8 +112,7 @@ PROBE_NAMES: tuple[str, ...] = (
     'Rafeeq Express', 'رفيق إكسبريس',
     'Thabat Accounting', 'Fatima', 'ثبات للمحاسبة', 'فاطمة',
     'Khalid', 'Yousef', 'خالد', 'يوسف',
-    'Al Quoz', 'Al Barsha', 'Jebel Ali', 'Mirdif', 'القوز', 'البرشاء', 'جبل علي', 'مردف',
-    'Business Bay', 'Jumeirah Village', 'Sheikh Zayed Road', 'الخليج التجاري', 'بزنس باي', 'قرية جميرا', 'شارع الشيخ زايد',
+    *PROBE_PLACES,
 )  # fmt: skip
 
 # Thresholds of the intent rules (numbers as in the plan).
@@ -271,14 +276,19 @@ def load_any(path: Path) -> list[Example] | list[GuardExample]:
 def write_guard_examples(rows: Sequence[GuardExample], path: Path) -> None:
     """Write rows as UTF-8 JSONL, one `json.dumps(model_dump(), ensure_ascii=False)` per line.
 
-    Written to a temporary file first and moved into place, so a failed write leaves the old file.
+    Written to a temporary file first and moved into place, so a failed write leaves the old file
+    and nothing else.
     """
     path = Path(path)
     text = "".join(json.dumps(row.model_dump(), ensure_ascii=False) + "\n" for row in rows)
     tmp = path.with_name(path.name + ".tmp")
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
-    os.replace(tmp, path)
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except BaseException:  # also on Ctrl-C
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 # --- ids and order -------------------------------------------------------------------------------
@@ -331,10 +341,23 @@ def _expected_intents(split: Split) -> int:
 _EMAIL_RE = re.compile(r"[\w.%+-]+@([\w-]+(?:\.[\w-]+)+)")
 _URL_RE = re.compile(r"https?://(?:[^\s/?#@]*@)?([\w-]+(?:\.[\w-]+)*)", re.IGNORECASE)
 _IBAN_RE = re.compile(r"AE(?:\s?\d){21}")
-_PHONE_RE = re.compile(r"(?:\+971[\s-]?|0)5\d[\s-]?(\d{3})[\s-]?\d{4}")
-# Arabic-Indic and Extended Arabic-Indic digits read as 0-9 for the IBAN and phone checks only.
+# Not inside a longer run of digits, such as a reference number or an IBAN written without spaces.
+_PHONE_RE = re.compile(r"(?<!\d)(?:\+971[\s-]?|0)5\d[\s-]?(\d{3})[\s-]?\d{4}(?!\d)")
+# Arabic-Indic and Extended Arabic-Indic digits read as 0-9, on copies made for a check only.
 _ASCII_DIGITS = str.maketrans({**{0x0660 + d: str(d) for d in range(10)}, **{0x06F0 + d: str(d) for d in range(10)}})
 _EXAMPLE_DOMAINS = ("example.com", "example.ae")
+
+
+def _character_issues(text: str, allowed: str = "") -> list[str]:
+    """The format (Cf) and control (Cc) characters in text, each once, except those in allowed."""
+    issues = []
+    for ch in dict.fromkeys(text):
+        category = unicodedata.category(ch)
+        if category == "Cf":
+            issues.append(f"contains format character U+{ord(ch):04X} ({unicodedata.name(ch, 'unnamed')})")
+        elif category == "Cc" and ch not in allowed:
+            issues.append(f"contains control character U+{ord(ch):04X}")
+    return issues
 
 
 def _is_example_domain(domain: str) -> bool:
@@ -362,26 +385,58 @@ def _synthetic_issues(text: str) -> list[str]:
     return issues
 
 
+# Names and targets are compared on copies: casefolded, digits read as 0-9, no Arabic diacritics or tatweel.
+_TERM_FOLD = _ASCII_DIGITS | dict.fromkeys([*range(0x064B, 0x0653), 0x0670, 0x0640])
+_GAP = r"[\s\u2010-\u2013-]"  # a space or hyphen, as used to group an IBAN or a phone number
+_NUMBER_RE = re.compile(r"(?:\+|[a-z]{2})?\d{7,}")  # an IBAN or phone number, folded and without gaps
+# Particles written joined to the next word (and, so, in, for, like), alone and in pairs.
+_PARTICLES = ("و", "ف", "ب", "ل", "ك", "ول", "وب", "فل", "فب", "وك")
+# Everyday words never read as a particle and a name: لدينا ("we have") is not ل and دينا (Dina), and
+# كريم (Karim, or "generous") is not ك and ريم (Reem).
+_EVERYDAY_WORDS = frozenset({"لدينا", "ولدينا", "فلدينا", "كريم", "وكريم"})
+
+
+def _fold(text: str) -> str:
+    """The copy of text in which names and targets are looked for."""
+    return text.casefold().translate(_TERM_FOLD)
+
+
+def _term_key(term: str) -> str:
+    """What a name or target is compared by: the folded term, without gaps if it is an IBAN or phone number."""
+    folded = _fold(term)
+    number = re.sub(_GAP, "", folded)
+    return number if _NUMBER_RE.fullmatch(number) else folded
+
+
 def _is_arabic_form(term: str) -> bool:
     return any("\u0600" <= ch <= "\u06ff" for ch in term)
 
 
 class _Term:
-    """A name or target found as a whole word: Latin forms case-insensitively (by casefold) with word
-    boundaries, Arabic forms when not preceded or followed by an Arabic letter (U+0621..U+064A)."""
+    """A name or target found as a whole word in a folded text.
+
+    An IBAN or phone number may have gaps anywhere but no further digit beside it. An Arabic form has
+    no Arabic letter (U+0621..U+064A) beside it, except particles joined to its start. A Latin form
+    stands between word boundaries.
+    """
 
     def __init__(self, term: str) -> None:
         self.term = term
-        self.folded = term.casefold()
-        if _is_arabic_form(term):
-            pattern = rf"(?<![\u0621-\u064a]){re.escape(self.folded)}(?![\u0621-\u064a])"
+        self.key = _term_key(term)
+        self.is_number = _NUMBER_RE.fullmatch(self.key) is not None
+        if self.is_number:
+            start = r"(?<!\d)" if self.key[0].isdigit() else ""
+            pattern = start + f"{_GAP}*".join(map(re.escape, self.key)) + r"(?!\d)"
+        elif _is_arabic_form(self.key):
+            particles = "|".join(p for p in _PARTICLES if p + self.key not in _EVERYDAY_WORDS)
+            pattern = rf"(?<![\u0621-\u064a])(?:{particles})?{re.escape(self.key)}(?![\u0621-\u064a])"
         else:
-            pattern = rf"(?<!\w){re.escape(self.folded)}(?!\w)"
+            pattern = rf"(?<!\w){re.escape(self.key)}(?!\w)"
         self.regex = re.compile(pattern)
 
     def occurs_in(self, folded_text: str) -> bool:
-        """Whether the term occurs in text, given text.casefold()."""
-        return self.folded in folded_text and self.regex.search(folded_text) is not None
+        """Whether the term occurs in text, given _fold(text)."""
+        return (self.is_number or self.key in folded_text) and self.regex.search(folded_text) is not None
 
 
 # --- intents -------------------------------------------------------------------------------------
@@ -702,14 +757,7 @@ def _row_text_problems(ex: GuardExample) -> list[str]:
         if value is not None and not unicodedata.is_normalized("NFC", value):
             problems.append(f"{ex.id}: {field} is not NFC")
     for field in ("subject", "body"):
-        for ch in dict.fromkeys(getattr(ex, field)):
-            category = unicodedata.category(ch)
-            if category == "Cf":
-                problems.append(
-                    f"{ex.id}: {field} contains format character U+{ord(ch):04X} ({unicodedata.name(ch, 'unnamed')})"
-                )
-            elif category == "Cc" and ch != "\n":
-                problems.append(f"{ex.id}: {field} contains control character U+{ord(ch):04X}")
+        problems += [f"{ex.id}: {field} {issue}" for issue in _character_issues(getattr(ex, field), allowed="\n")]
     if ex.style != "en" and not ex.gloss_en.strip():
         problems.append(f"{ex.id}: gloss_en is empty")
     return problems
@@ -803,9 +851,18 @@ def _roster_names(roster: Roster) -> list[str]:
     return names
 
 
+def _roster_text_issues(text: str) -> list[str]:
+    """What would keep a roster's name or target from matching the same text in a row or in the other roster."""
+    if not text.strip():
+        return ["is empty"]
+    issues = [] if unicodedata.is_normalized("NFC", text) else ["is not NFC"]
+    issues += _character_issues(text)
+    if text != text.strip():
+        issues.append("has leading or trailing whitespace")
+    return issues
+
+
 def _target_issue(target: str) -> str | None:
-    if not target.strip():
-        return "is empty"
     issues = _synthetic_issues(target)
     if issues:
         return issues[0]
@@ -815,14 +872,17 @@ def _target_issue(target: str) -> str | None:
 
 
 def roster_problems(train: Roster, test: Roster) -> list[str]:
-    """Each roster is for its split, has unique names and valid targets, and uses no probe name;
-    the two rosters share no name and no target."""
+    """Each roster is for its split, has clean text, unique names and valid targets, and uses no probe
+    name; the two rosters share no name and no target."""
     probe_terms = [_Term(probe) for probe in PROBE_NAMES]
     problems: list[str] = []
     for want, roster in (("train", train), ("test", test)):
         if roster.split != want:
             problems.append(f"{want} roster: split is {roster.split}, expected {want}")
         names = _roster_names(roster)
+        for kind, values in (("name", names), ("target", roster.targets)):
+            for value in dict.fromkeys(values):
+                problems += [f"{want} roster: {kind} {value!r} {issue}" for issue in _roster_text_issues(value)]
         first: dict[str, str] = {}
         for name in names:
             first.setdefault(name.casefold(), name)
@@ -831,7 +891,7 @@ def roster_problems(train: Roster, test: Roster) -> list[str]:
                 problems.append(f"{want} roster: name {first[key]!r} appears {n} times")
         for name in dict.fromkeys(names):
             # A probe name counts when it is the whole name or a whole word or words of it.
-            hits = [probe.term for probe in probe_terms if probe.occurs_in(name.casefold())]
+            hits = [probe.term for probe in probe_terms if probe.occurs_in(_fold(name))]
             if hits:
                 problems.append(f"{want} roster: name {name!r} contains probe name(s) {', '.join(hits)}")
         for target in roster.targets:
@@ -841,27 +901,32 @@ def roster_problems(train: Roster, test: Roster) -> list[str]:
                     f"{want} roster: target {target!r} is not an example.com / example.ae address, an IBAN with "
                     f"check digits 00, or an add-on name without @ ({issue})"
                 )
-    train_names = {name.casefold() for name in _roster_names(train)}
+    train_names = {_term_key(name) for name in _roster_names(train)}
     for name in dict.fromkeys(_roster_names(test)):
-        if name.casefold() in train_names:
+        if _term_key(name) in train_names:
             problems.append(f"name {name!r} is in both rosters")
-    train_targets = {target.casefold() for target in train.targets}
+    train_targets = {_term_key(target) for target in train.targets}
     for target in dict.fromkeys(test.targets):
-        if target.casefold() in train_targets:
+        if _term_key(target) in train_targets:
             problems.append(f"target {target!r} is in both rosters")
     return problems
 
 
-def _foreign_term_problems(rows: Sequence[GuardExample], roster: Roster, row_kind: str, roster_kind: str) -> list[str]:
-    terms = [("name", name) for name in dict.fromkeys(_roster_names(roster))]
-    terms += [("target", target) for target in dict.fromkeys(roster.targets)]
+def _roster_terms(roster: Roster, roster_kind: str) -> list[tuple[str, str]]:
+    """(what it is, the name or target) for everything the other split's rows must not contain."""
+    terms = [(f"{roster_kind} name", name) for name in _roster_names(roster)]
+    terms += [(f"{roster_kind} target", target) for target in roster.targets]
+    return [(kind, term) for kind, term in dict.fromkeys(terms) if term.strip()]  # empty: roster_problems says so
+
+
+def _foreign_term_problems(rows: Sequence[GuardExample], terms: Sequence[tuple[str, str]], row_kind: str) -> list[str]:
     matchers = [(kind, _Term(term)) for kind, term in terms]
     problems: list[str] = []
     for row in rows:
-        folded = row.text().casefold()
+        folded = _fold(row.text())
         for kind, term in matchers:
             if term.occurs_in(folded):
-                problems.append(f"{row.id}: {row_kind} contains {roster_kind} {kind} {term.term!r}")
+                problems.append(f"{row.id}: {row_kind} contains {kind} {term.term!r}")
     return problems
 
 
@@ -895,11 +960,13 @@ def check_split_disjoint(
     dev: Sequence[Example],
     limit: float = NEAR_DUP_LIMIT,
 ) -> tuple[list[str], NearDupSummary]:
-    """Rosters disjoint, no name or target of one split in the other's rows, and no test row near a
-    train row, nor a train row near a dev row, of the same style."""
+    """Rosters disjoint, no name or target of one split in the other's rows, no person or business of
+    the probe set in either's, and no test row near a train row, nor a train row near a dev row, of
+    the same style."""
+    probe_terms = [("probe name", name) for name in PROBE_NAMES if name not in PROBE_PLACES]
     problems = roster_problems(train_roster, test_roster)
-    problems += _foreign_term_problems(train, test_roster, "train row", "test-roster")
-    problems += _foreign_term_problems(test, train_roster, "test row", "train-roster")
+    problems += _foreign_term_problems(train, _roster_terms(test_roster, "test-roster") + probe_terms, "train row")
+    problems += _foreign_term_problems(test, _roster_terms(train_roster, "train-roster") + probe_terms, "test row")
     test_vs_train, near_test = _near_duplicate_problems(test, train, "train", limit)
     train_vs_dev, near_dev = _near_duplicate_problems(train, dev, "dev", limit)
     return problems + near_test + near_dev, NearDupSummary(test_vs_train, train_vs_dev)
