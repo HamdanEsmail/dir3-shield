@@ -61,13 +61,9 @@ def guard_order(doc: dict) -> list[str]:
 
 
 def guard_name(key: str) -> str:
-    """A guard's display name: its registry name, "Decode, then <guard>" for a decode+ key, else the key."""
-    if key in GUARD_SPECS:
-        return GUARD_SPECS[key].display
-    inner = key.removeprefix("decode+")
-    if inner != key and inner in GUARD_SPECS:
-        return f"Decode, then {GUARD_SPECS[inner].display}"
-    return key
+    """A guard's display name: its registry name, else the key."""
+    spec = GUARD_SPECS.get(key)
+    return spec.display if spec else key
 
 
 def chart_colours(doc: dict) -> dict[str, str]:

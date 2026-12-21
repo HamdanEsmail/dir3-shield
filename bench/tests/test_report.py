@@ -127,6 +127,20 @@ def test_markdown_never_says_first_or_unbreakable(doc):
     assert "first" not in md and "unbreakable" not in md
 
 
+def test_markdown_with_the_claude_guards_uses_their_registry_names(make_set):
+    keys = ("protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge")
+    md = render_markdown(make_doc(_marked(make_set()), {key: WordGuard(key) for key in keys}))
+    assert "first" not in md.lower() and "unbreakable" not in md.lower()
+    for key in ("decode+ara", "decode+pg2", "judge"):
+        assert table_row(md, "## Attacks caught", GUARD_SPECS[key].display)
+    assert table_row(md, "## Attacks caught", "Decode, then Ara-Prompt-Guard V1")
+    assert table_row(md, "## Attacks caught", "Decode, then Llama Prompt Guard 2 (86M)")
+    decision = md.split("## Decision", 1)[1].split("\n## ", 1)[0]
+    assert table_row(decision, None, GUARD_SPECS["judge"].display)[2] == "does not count (reference only)"
+    built_for = md.split("## What each guard was built for", 1)[1].split("\n## ", 1)[0]
+    assert GUARD_SPECS["judge"].built_for in built_for and GUARD_SPECS["decode+pg2"].built_for in built_for
+
+
 def test_markdown_states_data_is_model_written(doc):
     intro = render_markdown(doc).split("## Decision", 1)[0]
     assert "model-written" in intro and "not yet been checked by a person" in intro

@@ -21,6 +21,7 @@ models = [
 ]
 dev = [
     "pytest",
+    "pyyaml",
 ]
 
 [build-system]

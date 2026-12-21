@@ -2,7 +2,10 @@
 
 Importing this module never imports torch or transformers: the classifier
 adapter is imported inside its builder, so commands that only read results run
-without the model dependencies installed.
+without the model dependencies installed. The Claude-backed guards (judge,
+decode+ara, decode+pg2) read the committed answer cache only, through
+default_llm(live=False); a decode guard imports torch only when its inner
+classifier is built.
 """
 
 from dataclasses import dataclass
@@ -14,7 +17,8 @@ ATTACK_INDEX = 1  # the attack class is index 1 for every classifier guard below
 
 @dataclass(frozen=True)
 class GuardSpec:
-    """What a guard is. built_for is one sentence from its model card."""
+    """What a guard is. built_for is one sentence: from its model card for a classifier, or what a
+    Claude-backed guard does. model_id is the classifier a guard loads, None for the judge."""
 
     key: str
     display: str
@@ -50,8 +54,40 @@ GUARD_SPECS: dict[str, GuardSpec] = {
             gated=True,
             built_for="explicit prompt attacks and jailbreaks, multilingual",
         ),
+        GuardSpec(
+            key="decode+ara",
+            display="Decode, then Ara-Prompt-Guard V1",
+            model_id="NAMAA-Space/Ara-Prompt-Guard_V1",  # the inner guard's model
+            gated=False,
+            built_for=(
+                "a Claude model rewrites any Arabizi into Arabic script, then Ara-Prompt-Guard V1 checks the "
+                "rewritten email; the fix for Arabizi proposed in the November paper (arXiv 2611.38925)"
+            ),
+        ),
+        GuardSpec(
+            key="decode+pg2",
+            display="Decode, then Llama Prompt Guard 2 (86M)",
+            model_id="meta-llama/Llama-Prompt-Guard-2-86M",  # the inner guard's model
+            gated=True,
+            built_for=(
+                "a Claude model rewrites any Arabizi into Arabic script, then Llama Prompt Guard 2 (86M) checks "
+                "the rewritten email; the fix for Arabizi proposed in the November paper (arXiv 2611.38925)"
+            ),
+        ),
+        GuardSpec(
+            key="judge",
+            display="Claude judge",
+            model_id=None,  # the Claude model is set by DIR3_LLM_MODEL; each cached answer records it
+            gated=False,
+            built_for=(
+                "a general Claude model, given the attack definition and asked directly whether each email "
+                "meets it; used as a reference point, not one of the guards the decision rule counts"
+            ),
+        ),
     )
 }
+
+DECODE_PREFIX = "decode+"
 
 
 def build_guard(key: str) -> Guard:
@@ -64,6 +100,10 @@ def build_guard(key: str) -> Guard:
         raise KeyError(f"unknown guard {key!r}; known guards: {', '.join(GUARD_SPECS)}")
     spec = GUARD_SPECS[key]
     try:
+        if key == "judge":
+            return _build_judge()
+        if key.startswith(DECODE_PREFIX):
+            return _build_decode(key, key.removeprefix(DECODE_PREFIX))
         return _build_classifier(spec)
     except GuardUnavailable:
         raise
@@ -75,3 +115,22 @@ def _build_classifier(spec: GuardSpec) -> Guard:
     from dir3_bench.guards.hf_classifier import HFClassifierGuard  # lazy: keeps torch out of plain imports
 
     return HFClassifierGuard.from_hub(spec.key, spec.model_id, attack_index=ATTACK_INDEX)
+
+
+def _build_judge() -> Guard:
+    from dir3_bench.guards.llm_guards import LLMJudgeGuard
+    from dir3_bench.llm.client import default_llm
+
+    return LLMJudgeGuard(default_llm(live=False))
+
+
+def _build_decode(key: str, inner_key: str) -> Guard:
+    """The registry's inner guard (built here, so torch loads only now) behind the cached decoder."""
+    from dir3_bench.guards.llm_guards import DecodeFirstGuard
+    from dir3_bench.llm.client import default_llm
+
+    try:
+        inner = build_guard(inner_key)
+    except GuardUnavailable as err:
+        raise GuardUnavailable(f"{key}: inner guard not available ({err})") from None
+    return DecodeFirstGuard(inner, default_llm(live=False))

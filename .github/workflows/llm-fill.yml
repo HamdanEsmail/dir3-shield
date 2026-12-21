@@ -1,0 +1,78 @@
+# Fetches every Claude answer the probe needs that is not yet in bench/cache/llm, and commits
+# the new answers back to the branch that started the run. The API key exists only as the
+# repository secret ANTHROPIC_API_KEY: tests, the probe and the report read the committed cache
+# and never call the API.
+#
+# Start a run by creating or changing bench/llm-fill.trigger and pushing it (any branch), or
+# from the Actions tab. The repository variable DIR3_LLM_MODEL, when set, picks the model;
+# otherwise claude-sonnet-5-5.
+
+name: llm-fill
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths: ["bench/llm-fill.trigger"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: llm-fill
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out the branch that started the run
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32" # the uv that wrote bench/uv.lock
+
+      - name: Install the base dependencies (pydantic, anthropic; no torch)
+        working-directory: bench
+        run: uv sync --locked --no-dev
+
+      - name: Fetch the missing model answers
+        working-directory: bench
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DIR3_LLM_MODEL: ${{ vars.DIR3_LLM_MODEL }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ -z "${ANTHROPIC_API_KEY}" ]; then
+            echo "::error::The ANTHROPIC_API_KEY repository secret is empty or not available to this run."
+            exit 1
+          fi
+          uv run --locked --no-dev dir3-bench llm-fill --data data/probe/probe_v1.jsonl --tasks decode,judge
+
+      # Runs after a failed fetch too, so the answers fetched before the failure are kept
+      # (each one cost a call); the job still fails.
+      - name: Commit and push the cache
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "Hamdan"
+          git config user.email "104253507+HamdanEsmail@users.noreply.github.com"
+          git add -- bench/cache/llm
+          if git diff --cached --quiet; then
+            echo "No new answers to commit."
+            exit 0
+          fi
+          git commit -m "bench: fill model answer cache [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); rebasing onto the branch tip."
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::Could not push the new answers to ${GITHUB_REF_NAME}."
+          exit 1
