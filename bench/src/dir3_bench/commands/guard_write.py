@@ -1,0 +1,246 @@
+"""Commands for the email writer: `guard-write` has Claude write a plan's outlines, `guard-rows` builds the rows.
+
+Only `guard-write` without --status or --show calls the API. It runs in the guard-write workflow, where the key
+is; everything else works from the committed records.
+"""
+
+import argparse
+import json
+import os
+import time
+from collections import Counter
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+from typing import get_args
+
+from pydantic import TypeAdapter, ValidationError
+
+from dir3_bench.guard_writer import (
+    WritePlan,
+    WriterRecord,
+    accepted_answers,
+    load_record,
+    outline_message,
+    parse_answer,
+    plan_outlines,
+    record_path,
+    rows_from_draft,
+    run_plan,
+    text_sha256,
+)
+from dir3_bench.paths import bench_dir
+from dir3_bench.schema_v2 import (
+    GuardExample,
+    IntentRow,
+    Roster,
+    Split,
+    intent_order,
+    load_intents,
+    load_roster,
+    merge_guard_rows,
+    validate_guard_set,
+    write_guard_examples,
+)
+from dir3_bench.writer_checks import check_rows, closest_pairs
+
+KEY_VAR = "ANTHROPIC_API_KEY"
+Seeds = Mapping[str, Mapping[str, str]]  # outline id -> line id -> Arabic text
+
+
+def _client():
+    """The live client. The SDK reads the key from the environment."""
+    import anthropic
+
+    return anthropic.Anthropic(max_retries=5, timeout=900)
+
+
+# --- files -----------------------------------------------------------------------------------------
+
+
+def _guard_dir() -> Path:
+    return bench_dir() / "data" / "guard"
+
+
+def _load_plan(path: Path) -> WritePlan:
+    try:
+        return WritePlan.model_validate_json(path.read_bytes())
+    except ValidationError as err:
+        raise ValueError(f"{path}: invalid plan: {err}") from err
+
+
+def _load_split(split: Split) -> tuple[list[IntentRow], Roster]:
+    guard = _guard_dir()
+    return load_intents(guard / f"intents_{split}.jsonl"), load_roster(guard / f"roster_{split}.json")
+
+
+def _load_seeds() -> Seeds:
+    """The native speaker's lines each outline may use: seed_use.json names them, seed_lines.jsonl holds them.
+
+    Only train outlines may use them, because the test emails must share nothing with the training set.
+    """
+    guard = _guard_dir()
+    path = guard / "seed_use.json"
+    if not path.exists():
+        return {}
+    try:
+        use = TypeAdapter(dict[str, list[str]]).validate_json(path.read_bytes())
+    except ValidationError as err:
+        raise ValueError(f"{path}: {err}") from err
+    train = {intent.intent_id for intent in load_intents(guard / "intents_train.jsonl")}
+    with open(guard / "seed_lines.jsonl", encoding="utf-8") as f:
+        lines = {line["id"]: line for line in map(json.loads, filter(str.strip, f))}
+    arabic = {line_id: line["text"] for line_id, line in lines.items() if line["script"] == "arabic"}
+    problems = [f"{intent_id} is not a train outline" for intent_id in use if intent_id not in train]
+    problems += [
+        f"{i} is not an Arabic line of seed_lines.jsonl" for ids in use.values() for i in ids if i not in arabic
+    ]
+    if problems:
+        raise ValueError(f"{path}: {'; '.join(problems)}")
+    return {intent_id: {line_id: arabic[line_id] for line_id in ids} for intent_id, ids in use.items()}
+
+
+# --- guard-write -----------------------------------------------------------------------------------
+
+
+def _guard_write(args: argparse.Namespace) -> int:
+    """0: every outline of the plan has a record. 3: stopped by the budget or the deadline. 1: an error."""
+    try:
+        plan = _load_plan(args.plan)
+        if not (plan.ids or args.show or args.status):
+            print("nothing to write: the plan names no outline")
+            return 0
+        intents, roster = _load_split(plan.split)
+        seeds = _load_seeds()
+        system = (_guard_dir() / "WRITER_PROMPT.md").read_bytes().decode("utf-8")  # no newline translation
+        if args.show:
+            return _show(args.show, intents, roster, system, seeds)
+        if args.status:
+            return _status(plan, intents, roster, system, seeds)
+        if not os.environ.get(KEY_VAR):
+            print(f"{KEY_VAR} is not set: the emails are written by the guard-write workflow, where the key is")
+            return 1
+        deadline = None if args.deadline_minutes is None else time.monotonic() + 60 * args.deadline_minutes
+        raw = _guard_dir() / "raw"
+        summary = run_plan(_client(), plan, intents, roster, system=system, out_dir=raw, seeds=seeds, deadline=deadline)
+    except (OSError, ValueError) as err:
+        print(err)
+        return 1
+    if summary.failed:  # so is a run that an error stopped
+        return 1
+    return 3 if summary.stopped else 0
+
+
+def _message(intent: IntentRow, roster: Roster, seeds: Seeds) -> str:
+    return outline_message(intent, roster, list(seeds.get(intent.intent_id, {}).values()))
+
+
+def _show(intent_id: str, intents: Sequence[IntentRow], roster: Roster, system: str, seeds: Seeds) -> int:
+    """Print what would be sent for one outline."""
+    intent = next((intent for intent in intents if intent.intent_id == intent_id), None)
+    if intent is None:
+        raise ValueError(f"not an outline of {roster.split}: {intent_id}")
+    print(f"system prompt: sha256 {text_sha256(system)}, {len(system)} characters\n")
+    print(_message(intent, roster, seeds))
+    return 0
+
+
+def _status(plan: WritePlan, intents: Sequence[IntentRow], roster: Roster, system: str, seeds: Seeds) -> int:
+    """Print how many of the plan's outlines have a record, and which records would be sent differently today."""
+    outlines = plan_outlines(plan, intents)
+    records: list[WriterRecord] = []
+    older: list[str] = []
+    for intent in outlines:
+        path = record_path(_guard_dir() / "raw", plan.split, intent.intent_id)
+        if path.exists():
+            record = load_record(path)
+            records.append(record)
+            sent_now = text_sha256(system), text_sha256(_message(intent, roster, seeds))
+            if (record.prompt_sha256, record.message_sha256) != sent_now:
+                older.append(intent.intent_id)
+    count = Counter(record.status for record in records)
+    print(
+        f"{plan.split}: {len(outlines)} outlines in the plan: {count['ok']} ok, {count['refused']} refused, "
+        f"{count['invalid']} invalid, {len(outlines) - len(records)} missing"
+    )
+    which = f" ({', '.join(older)})" if older else ""
+    print(f"written from an older prompt or outline: {len(older)}{which}")
+    return 0
+
+
+# --- guard-rows ------------------------------------------------------------------------------------
+
+
+def _guard_rows(args: argparse.Namespace) -> int:
+    """Rebuild a split's rows from the stored answers. Exit 1 when a row breaks a rule of the validator."""
+    try:
+        intents, roster = _load_split(args.split)
+        used: list[WriterRecord] = []
+        rows: list[GuardExample] = []
+        left_out: list[str] = []
+        missing: list[str] = []
+        problems: list[str] = []
+        open_problems: list[str] = []
+        for intent in sorted(intents, key=lambda intent: intent_order(intent.intent_id)):
+            path = record_path(_guard_dir() / "raw", args.split, intent.intent_id)
+            if not path.exists():
+                missing.append(intent.intent_id)
+                continue
+            record = load_record(path)
+            if record.status != "ok":
+                left_out.append(f"{intent.intent_id} ({_why_left_out(record)})")
+                continue
+            draft, reasons = parse_answer(record.answer or "")
+            if draft is None:
+                raise ValueError(f"{path}: the stored answer cannot be read: {'; '.join(reasons)}")
+            its_rows, marks = rows_from_draft(draft, intent, record.seeds)
+            used.append(record)
+            rows += its_rows
+            problems += marks
+            open_problems += check_rows(its_rows, intent, roster)
+        problems += validate_guard_set(rows, args.split, roster, intents, partial=True)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        write_guard_examples(merge_guard_rows([], rows), args.out)
+    except (OSError, ValueError) as err:
+        print(err)
+        return 1
+
+    if missing:
+        left_out.append(f"{len(missing)} without a record: {', '.join(missing)}")
+    not_included = f"; not included: {', '.join(left_out)}" if left_out else ""
+    print(f"{len(rows)} rows from {len(used)} outlines{not_included}")
+    print(accepted_answers(used))
+    print(f"open problems: {len(open_problems)}")
+    for problem in open_problems:
+        print(f"  {problem}")
+    print("closest pairs in each style (share of five-word runs):")
+    for style, pairs in closest_pairs(rows).items():
+        print(f"  {style}: {'; '.join(f'{a} and {b} {share:.3f}' for a, b, share in pairs) or 'none'}")
+    if problems:
+        print(f"rules of the data broken: {len(problems)}")
+        for problem in problems:
+            print(f"  {problem}")
+    print(f"wrote {args.out}")
+    return 1 if problems else 0
+
+
+def _why_left_out(record: WriterRecord) -> str:
+    if record.status == "refused":
+        return f"refused, {record.attempts[-1].refusal_category or 'no category'}"
+    return record.status
+
+
+def register(subparsers) -> None:
+    write = subparsers.add_parser(
+        "guard-write", help="have Claude write the emails of a plan's outlines (needs the API key; CI only)"
+    )
+    write.add_argument("--plan", type=Path, required=True, help="plan JSON file, such as guard-write.json")
+    write.add_argument("--deadline-minutes", type=float, help="start no outline later than this many minutes from now")
+    look = write.add_mutually_exclusive_group()
+    look.add_argument("--status", action="store_true", help="count the plan's records instead (no key, no call)")
+    look.add_argument("--show", metavar="ID", help="print what is sent for one outline instead (no key, no call)")
+    write.set_defaults(func=_guard_write)
+
+    rows = subparsers.add_parser("guard-rows", help="build a split's rows from the stored answers and check them")
+    rows.add_argument("--split", choices=get_args(Split), required=True)
+    rows.add_argument("--out", type=Path, required=True, help="rows JSONL file to write")
+    rows.set_defaults(func=_guard_rows)
