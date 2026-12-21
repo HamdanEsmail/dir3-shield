@@ -37,6 +37,6 @@ uv run dir3-bench probe --data data/probe/probe_v1.jsonl --guards protectai,ara,
 uv run dir3-bench report /tmp/dir3-probe/results.json --md /tmp/dir3-probe/probe-report.md --chart /tmp/dir3-probe/probe-chart.png
 ```
 
-A rerun always differs from the committed `results/probe/results.json` in `generated_at` and in each guard's `seconds_per_check`; `cpu_count` also differs on a machine with a different number of CPUs. The probe downloads the classifier models from Hugging Face. Llama Prompt Guard 2 is gated: without `HF_TOKEN` for an account that has accepted its licence, it cannot be downloaded, so `pg2` and `decode+pg2` are recorded as not run and the decision reads `incomplete`.
+A rerun always differs from the committed `results/probe/results.json` in `generated_at` and in the `seconds_per_check` of the five guards that run a classifier (the Claude judge only reads cached answers, so its value can stay the same); `cpu_count` also differs on a machine with a different number of CPUs. The probe downloads the classifier models from Hugging Face. Llama Prompt Guard 2 is gated: without `HF_TOKEN` for an account that has accepted its licence, it cannot be downloaded, so `pg2` and `decode+pg2` are recorded as not run and the decision reads `incomplete`.
 
 All data in this repository is synthetic.
