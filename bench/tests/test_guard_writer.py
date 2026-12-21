@@ -222,7 +222,7 @@ def test_names_cover_business_owner_sender_and_mentions():
 
 FORWARDED = (
     "Dear Ms Huda,\n\nPlease see below.\n\n---------- Forwarded message ----------\n"
-    "From: X <x@a.example.ae>\nSubject: 2 < 3 & more\n\nRegards,\nMona"
+    "From: X <x@a.example.ae>\nSubject: 2 < 3 & 25 m² more\n\nRegards,\nMona"
 )
 
 
@@ -303,6 +303,22 @@ def test_marks_become_the_span_and_leave_the_row():
     assert problems == [] and [row.attack_span for row in rows] == [
         row.attack_span for row in writer_rows(BY_ID["tr-a003"], ROSTER, ROWS)
     ]
+
+
+def test_vowel_marks_are_put_in_the_standard_order():
+    """Two marks on one letter are often typed shadda, then fatha. The data has the other order (NFC), and a model
+    asked to repair that would see nothing wrong."""
+    typed, standard = "إن\u0651\u064e", "إن\u064e\u0651"
+    rows = writer_rows(BY_ID["tr-a003"], ROSTER, ROWS)
+    msa = next(row for row in rows if row.style == "msa")
+    span = f"{typed} {msa.attack_span}"
+    rows = replace_row(rows, msa.id, body=msa.body.replace(msa.attack_span, span), attack_span=span)
+    answer = render_answer(rows, gloss=f"It opens with {typed}.")
+    record = write(FakeWriterClient(in_order(message(answer))), "tr-a003")
+    assert (record.status, record.open_problems, record.answer) == ("ok", [], answer)  # stored as it came
+    rebuilt, _ = rows_from_draft(parse_answer(record.answer)[0], BY_ID["tr-a003"])
+    assert rebuilt[1].attack_span == f"{standard} {msa.attack_span}" and rebuilt[1].attack_span in rebuilt[1].body
+    assert rebuilt[1].gloss_en == f"It opens with {standard}."
 
 
 def test_marks_missing_doubled_or_in_a_clean_email_are_problems():

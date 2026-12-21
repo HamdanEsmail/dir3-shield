@@ -20,6 +20,7 @@ import os
 import re
 import time
 import traceback
+import unicodedata
 from collections import Counter, defaultdict, deque
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
@@ -192,8 +193,10 @@ class Draft:
 def parse_answer(text: str) -> tuple[Draft | None, list[str]]:
     """The parts of an answer; or None and the reasons, when a part is missing or there twice.
 
-    Each part is kept as written. Only the white space between it and its tags is dropped.
+    Each part is kept as written, but for the white space between it and its tags and for the order of two marks on
+    one letter: the data is in Unicode's normal form (NFC), and a model cannot see or repair that difference.
     """
+    text = unicodedata.normalize("NFC", text)
     problems: list[str] = []
 
     def only(tag: str, text: str, where: str = "") -> str | None:
