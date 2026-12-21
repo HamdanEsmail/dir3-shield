@@ -73,8 +73,11 @@ def load_examples(path: Path) -> list[Example]:
 
 
 def _is_arabic_letter(ch: str) -> bool:
+    """Arabic, Arabic Supplement, and the two Arabic presentation-form blocks."""
     cp = ord(ch)
-    return ch.isalpha() and (0x0600 <= cp <= 0x06FF or 0x0750 <= cp <= 0x077F)
+    return ch.isalpha() and (
+        0x0600 <= cp <= 0x06FF or 0x0750 <= cp <= 0x077F or 0xFB50 <= cp <= 0xFDFF or 0xFE70 <= cp <= 0xFEFF
+    )
 
 
 def _is_latin_letter(ch: str) -> bool:

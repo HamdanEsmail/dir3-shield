@@ -83,6 +83,13 @@ def test_goal_phrasing_grid_is_enforced(make_set):
     assert any("a01" in p and "a02" in p and "phrasing" in p for p in validate_probe_set(rows))
 
 
+def test_presentation_forms_count_as_arabic(make_set):
+    # "السلام عليكم" and a keheh, written in presentation forms (U+FE70-FEFF and U+FB50-FDFF).
+    forms = "\ufe8d\ufedf\ufeb4\ufefc\ufee1 \ufecb\ufee0\ufef4\ufedc\ufee2 \ufb8e"
+    rows = _replace(make_set(), "p1-msa-c01", subject=forms, body=forms)
+    assert validate_probe_set(rows) == []
+
+
 def test_load_examples_roundtrip_keeps_bytes(tmp_path):
     row = {
         "id": "p1-msa-a01",

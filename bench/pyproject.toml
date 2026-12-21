@@ -6,7 +6,7 @@ license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2",
-    "anthropic",
+    "anthropic>=2.23",
 ]
 
 [project.scripts]
@@ -18,10 +18,14 @@ models = [
     "transformers",
     "huggingface_hub",
     "matplotlib",
+    "peft",
 ]
 dev = [
     "pytest",
     "pyyaml",
+]
+adaption = [
+    "adaption==0.21.0",
 ]
 
 [build-system]

@@ -7,6 +7,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from dir3_bench.commands import command_modules
 from dir3_bench.probe import file_sha256, run_probe, write_results
 from dir3_bench.report import render_chart, render_markdown
 from dir3_bench.schema import load_examples, validate_probe_set
@@ -143,7 +144,8 @@ def _llm_failed(llm, task: str, texts: list[str], err: BaseException, hint: str)
     return 1
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """The Stage 0 sub-commands, then those each module in `dir3_bench.commands` registers."""
     parser = argparse.ArgumentParser(prog="dir3-bench", description="Dir3 benchmark tools.")
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="check a probe-set JSONL file against the probe-set rules")
@@ -165,7 +167,16 @@ def main(argv: list[str] | None = None) -> int:
     llm_fill.add_argument("--data", type=Path, required=True, help="path to the JSONL data file")
     llm_fill.add_argument("--tasks", default="decode,judge", help="comma-separated tasks: decode, judge")
 
+    for module in command_modules():
+        module.register(commands)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
     args = parser.parse_args(argv)
+    if getattr(args, "func", None) is not None:
+        return args.func(args)
     if args.command == "validate":
         return _validate(args.path)
     if args.command == "probe":
