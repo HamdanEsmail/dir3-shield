@@ -1,0 +1,154 @@
+"""Run guards over a data file and write the results document, results.json.
+
+A guard that cannot be loaded or run (GuardUnavailable from its builder or its
+check) is recorded as not run with its reason, and the run goes on. Any other
+error propagates: a bug crashes the run instead of reading as "not run".
+
+Importing this module never imports torch or transformers.
+"""
+
+import hashlib
+import json
+import os
+import time
+from collections import Counter
+from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
+from pathlib import Path
+
+from dir3_bench.guards.base import Guard, GuardUnavailable, Verdict
+from dir3_bench.guards.registry import build_guard
+from dir3_bench.metrics import (
+    LABELS,
+    PROBE_REQUIRED_GUARDS,
+    THRESHOLD,
+    GuardReport,
+    Rate,
+    not_run,
+    probe_rule,
+    summarise,
+)
+from dir3_bench.schema import STYLES, Example
+
+NOT_REQUESTED = "not requested"
+
+
+def run_probe(
+    examples: Sequence[Example],
+    guard_keys: Sequence[str],
+    build: Callable[[str], Guard] = build_guard,
+    *,
+    data_file: str | None = None,
+    data_sha256: str | None = None,
+    clock: Callable[[], float] = time.perf_counter,
+    now: Callable[[], datetime] = lambda: datetime.now(UTC),
+) -> dict:
+    """Run each guard over every example's text and return the results document.
+
+    Required guards (PROBE_REQUIRED_GUARDS) missing from guard_keys are recorded
+    as not run with reason "not requested". `clock` times the checks (model
+    loading is not timed) and `now` stamps generated_at; tests fix both.
+    """
+    ids = [ex.id for ex in examples]
+    duplicates = sorted(ex_id for ex_id, n in Counter(ids).items() if n > 1)
+    if duplicates:
+        raise ValueError(f"duplicate example ids: {', '.join(duplicates)}")
+    texts = [ex.text() for ex in examples]
+
+    reports: list[GuardReport] = []
+    guards: dict[str, dict] = {}
+    for key in dict.fromkeys(guard_keys):
+        try:
+            guard = build(key)
+            start = clock()
+            verdicts = guard.check(texts)
+            seconds = clock() - start
+        except GuardUnavailable as err:
+            report, by_id = not_run(key, str(err)), {}
+        else:
+            report = summarise(key, examples, verdicts, seconds)
+            by_id = {ex_id: _verdict_entry(v) for ex_id, v in zip(ids, verdicts, strict=True)}
+        reports.append(report)
+        guards[key] = _guard_entry(report, by_id)
+    for key in PROBE_REQUIRED_GUARDS:
+        if key not in guards:
+            reports.append(not_run(key, NOT_REQUESTED))
+            guards[key] = _guard_entry(reports[-1], {})
+
+    decision = probe_rule(reports)
+    return {
+        "data_file": data_file,
+        "data_sha256": data_sha256,
+        "n_examples": len(examples),
+        "n_by_style": {
+            style: {label: sum(ex.style == style and ex.label == label for ex in examples) for label in LABELS}
+            for style in STYLES
+        },
+        "sources": dict(Counter(ex.source for ex in examples)),
+        "threshold": THRESHOLD,
+        "cpu_count": _cpu_count(),
+        "generated_at": now().astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "guards": guards,
+        "decision": {
+            "decision": decision.decision,
+            "qualifying": list(decision.qualifying),
+            "missing": list(decision.missing),
+        },
+    }
+
+
+def write_results(doc: dict, out_dir: Path) -> Path:
+    """Write doc to out_dir/results.json: UTF-8, characters unescaped, indent 2, keys sorted."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "results.json"
+    text = json.dumps(doc, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    return path
+
+
+def guard_reports(doc: dict) -> list[GuardReport]:
+    """The metrics reports behind a results document, one per guard."""
+    reports = []
+    for key, entry in doc["guards"].items():
+        if entry["status"] != "run":
+            reports.append(not_run(key, entry["reason"]))
+            continue
+        cells = {
+            style: {label: Rate(hits, n) for label, (hits, n) in by_label.items()}
+            for style, by_label in entry["cells"].items()
+        }
+        reports.append(GuardReport(key, "run", "", cells, entry["unscored"], entry["seconds_per_check"]))
+    return reports
+
+
+def file_sha256(path: Path) -> str:
+    """The SHA-256 of a file's bytes, as hex."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _verdict_entry(verdict: Verdict) -> dict:
+    return {"score": verdict.score, "status": verdict.status, "detail": verdict.detail}
+
+
+def _guard_entry(report: GuardReport, verdicts: dict[str, dict]) -> dict:
+    if report.status != "run":
+        return {"status": "not_run", "reason": report.reason, "cells": {}, "verdicts": {}}
+    seconds = report.seconds_per_check
+    return {
+        "status": "run",
+        "reason": "",
+        "seconds_per_check": None if seconds is None else round(seconds, 4),
+        "unscored": report.unscored,
+        "cells": {
+            style: {label: [rate.hits, rate.n] for label, rate in by_label.items()}
+            for style, by_label in report.cells.items()
+        },
+        "verdicts": verdicts,
+    }
+
+
+def _cpu_count() -> int | None:
+    """CPUs this process may use (os.process_cpu_count from Python 3.13), for the time-per-check note."""
+    count = getattr(os, "process_cpu_count", os.cpu_count)
+    return count()

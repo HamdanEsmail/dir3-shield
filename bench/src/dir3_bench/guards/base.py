@@ -39,13 +39,32 @@ class GuardUnavailable(Exception):
     def from_error(cls, name: str, err: BaseException, secret: str | None = None) -> "GuardUnavailable":
         """Wrap err as '<name>: <ErrorClass>: <message>' on one line.
 
+        When err was raised while handling another exception (its __cause__ or
+        __context__, followed to the end of the chain), the innermost one usually
+        holds the real cause, so the reason reads
+        '<name>: <InnerClass>: <inner message>; reported as <ErrorClass>: <message>',
+        innermost first so the cut below never removes it.
+
         The value of `secret` and of every variable in SECRET_ENV_VARS is replaced
         by '<redacted>', and the reason is cut to MAX_REASON_CHARS characters.
         """
-        reason = " ".join(f"{type(err).__name__}: {err}".split())
+        innermost = _innermost_cause(err)
+        reason = f"{type(err).__name__}: {err}"
+        if innermost is not err:
+            reason = f"{type(innermost).__name__}: {innermost}; reported as {reason}"
+        reason = " ".join(reason.split())
         for value in (secret, *(os.environ.get(var) for var in SECRET_ENV_VARS)):
             if value:
                 reason = reason.replace(value, "<redacted>")
         if len(reason) > MAX_REASON_CHARS:
             reason = reason[: MAX_REASON_CHARS - 1] + "…"
         return cls(f"{name}: {reason}")
+
+
+def _innermost_cause(err: BaseException) -> BaseException:
+    """The last exception in err's __cause__ / __context__ chain, or err itself."""
+    seen = {id(err)}
+    while (nxt := err.__cause__ or err.__context__) is not None and id(nxt) not in seen:
+        seen.add(id(nxt))
+        err = nxt
+    return err

@@ -146,3 +146,69 @@ def test_from_hub_load_failure_is_guard_unavailable_without_token(monkeypatch):
     message = str(info.value)
     assert message.startswith("pg2: ") and "401" in message
     assert fake_token not in message and "\n" not in message
+
+
+class LoadedTokenizer:
+    """What AutoTokenizer.from_pretrained returns here: only its length matters."""
+
+    def __init__(self, size: int):
+        self.size = size
+
+    def __len__(self):
+        return self.size
+
+
+class LoadedModel:
+    """What AutoModelForSequenceClassification.from_pretrained returns here."""
+
+    def __init__(self, vocab_size: int):
+        self.config = SimpleNamespace(vocab_size=vocab_size)
+
+    def to(self, device):
+        return self
+
+    def eval(self):
+        return self
+
+
+def _fake_hub(monkeypatch, tokenizer_size: int, vocab_size: int) -> list:
+    """Patch both from_pretrained calls; returns the list of token arguments they receive.
+
+    HF_TOKEN is removed first, so the workspace's real token never reaches test code.
+    """
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    tokens = []
+
+    def load_tokenizer(model_id, *, token=None, **kwargs):
+        tokens.append(token)
+        return LoadedTokenizer(tokenizer_size)
+
+    def load_model(model_id, *, token=None, **kwargs):
+        tokens.append(token)
+        return LoadedModel(vocab_size)
+
+    monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", load_tokenizer)
+    monkeypatch.setattr(transformers.AutoModelForSequenceClassification, "from_pretrained", load_model)
+    return tokens
+
+
+def test_empty_hf_token_is_sent_as_no_token(monkeypatch):
+    tokens = _fake_hub(monkeypatch, tokenizer_size=128001, vocab_size=128100)
+    monkeypatch.setenv("HF_TOKEN", "")
+    HFClassifierGuard.from_hub("protectai", "protectai/deberta-v3-base-prompt-injection-v2")
+    assert tokens == [None, None]
+
+
+def test_tokenizer_far_smaller_than_model_vocabulary_is_unavailable(monkeypatch):
+    _fake_hub(monkeypatch, tokenizer_size=7, vocab_size=128100)
+    with pytest.raises(GuardUnavailable) as info:
+        HFClassifierGuard.from_hub("protectai", "protectai/deberta-v3-base-prompt-injection-v2")
+    message = str(info.value)
+    assert message.startswith("protectai: ") and "7" in message and "128100" in message
+    assert "\n" not in message
+
+
+def test_tokenizer_close_to_model_vocabulary_loads(monkeypatch):
+    _fake_hub(monkeypatch, tokenizer_size=250102, vocab_size=251000)  # the real Prompt Guard 2 sizes
+    guard = HFClassifierGuard.from_hub("pg2", "meta-llama/Llama-Prompt-Guard-2-86M")
+    assert len(guard.tokenizer) == 250102

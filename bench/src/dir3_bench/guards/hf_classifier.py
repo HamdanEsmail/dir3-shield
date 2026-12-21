@@ -15,9 +15,17 @@ from dir3_bench.guards.base import GuardUnavailable, Verdict
 
 EMPTY = Verdict(0.0, "ok", "empty")
 
+# A real tokenizer and its model differ only by padding rows or a few added tokens
+# (the three guards here: 99.6% to 99.9%). One far smaller than the model's vocabulary
+# was built from a partly downloaded cache: it turns most words into [UNK].
+MIN_TOKENIZER_SHARE = 0.5
+
 
 def _hub_token(token: str | None) -> str | None:
-    return token if token is not None else os.environ.get("HF_TOKEN")
+    """The token to send, or None. An empty string (explicit or in HF_TOKEN) means no token."""
+    if token is not None:
+        return token or None
+    return os.environ.get("HF_TOKEN") or None
 
 
 class HFClassifierGuard:
@@ -51,6 +59,12 @@ class HFClassifierGuard:
             )
         except Exception as err:  # gated repo, 401, 403, network: all mean "cannot load"
             raise GuardUnavailable.from_error(name, err, secret=token) from None
+        vocab_size = getattr(model.config, "vocab_size", None)
+        if vocab_size and len(tokenizer) < MIN_TOKENIZER_SHARE * vocab_size:
+            raise GuardUnavailable(
+                f"{name}: the tokenizer has {len(tokenizer)} tokens but the model's vocabulary has {vocab_size}; "
+                "the cached download looks incomplete, so its scores would be meaningless"
+            )
         model.to("cpu")
         model.eval()
         return cls(name, model, tokenizer, attack_index=attack_index)
