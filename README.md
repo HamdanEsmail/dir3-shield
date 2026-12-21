@@ -6,9 +6,11 @@ Status: Stage 0, measuring existing guards. The day-one probe has run and its de
 
 ![Attacks caught by each guard, by way of writing](docs/assets/probe-chart.png)
 
+The Claude judge in the chart is a reference point, not one of the guards the decision rule counts, and its score is likely an upper bound, because Claude models also wrote the emails (see "Limits" in the report).
+
 ## Running the tests
 
-The benchmark package lives in `bench/` and uses [uv](https://docs.astral.sh/uv/). The `models` group (torch, transformers, matplotlib) is needed by the classifier and chart tests:
+The benchmark package lives in `bench/` and uses [uv](https://docs.astral.sh/uv/). The `models` group (torch, transformers, matplotlib) is needed by the classifier and chart tests. On Linux, installing it downloads a multi-gigabyte torch build, because torch from PyPI brings its CUDA libraries:
 
 ```sh
 cd bench
@@ -28,12 +30,13 @@ Rebuild the probe report and chart from the committed results. The Claude answer
 uv run dir3-bench report results/probe/results.json --md ../docs/probe-report.md --chart ../docs/assets/probe-chart.png
 ```
 
-Rerun the probe itself. It re-times the guards and rewrites `results/probe/results.json`, so rebuild the report with the command above after it:
+Rerun the probe itself. It re-times the guards and writes `results.json` into the `--out` directory. The commands below use a scratch directory outside the repository, so the committed results stay as they are, and then build a report and chart from the new file in the same place:
 
 ```sh
-uv run dir3-bench probe --data data/probe/probe_v1.jsonl --guards protectai,ara,pg2,decode+ara,decode+pg2,judge --out results/probe
+uv run dir3-bench probe --data data/probe/probe_v1.jsonl --guards protectai,ara,pg2,decode+ara,decode+pg2,judge --out /tmp/dir3-probe
+uv run dir3-bench report /tmp/dir3-probe/results.json --md /tmp/dir3-probe/probe-report.md --chart /tmp/dir3-probe/probe-chart.png
 ```
 
-The probe downloads the classifier models from Hugging Face; Llama Prompt Guard 2 is gated, so it needs `HF_TOKEN` for an account that has accepted its licence.
+A rerun always differs from the committed `results/probe/results.json` in `generated_at` and in each guard's `seconds_per_check`; `cpu_count` also differs on a machine with a different number of CPUs. The probe downloads the classifier models from Hugging Face. Llama Prompt Guard 2 is gated: without `HF_TOKEN` for an account that has accepted its licence, it cannot be downloaded, so `pg2` and `decode+pg2` are recorded as not run and the decision reads `incomplete`.
 
 All data in this repository is synthetic.
