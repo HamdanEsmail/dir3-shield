@@ -8,7 +8,8 @@ Both read every model answer from the committed cache (dir3_bench.llm.client). I
 answer is missing, check raises GuardUnavailable before returning anything, so the probe
 records the guard as not run: an answer that was never fetched must not count as an
 unscored answer against the guard. After a check, llm_answers() says where the answers it
-used came from (see answers_record); the probe stores that record in results.json.
+used came from (see answers_record); the probe stores that record in results.json, with the
+positions of the answers another model served turned into the emails they answered.
 
 This module never imports torch or transformers.
 """
@@ -82,8 +83,12 @@ def answers_record(step: str, results: Sequence[LLMResult]) -> dict:
     """Where a guard's Claude answers came from, counted over the answers one check used.
 
     Keys: step (the cache task), answers, model_requested, model_served (answers per serving
-    model; "unknown" when an answer names none), status (answers per status, every status listed)
-    and the total input_tokens and output_tokens. Tokens only: no price is stored anywhere.
+    model; "unknown" when an answer names none), status (answers per status, every status listed),
+    the total input_tokens and output_tokens, and other_model_positions: (position in the checked
+    texts, serving model) of each answer a model other than the requested one served, in position
+    order. An answer that names no serving model is not one of them. The guard sees texts only, so it
+    records positions; the probe turns them into the emails they answered. Tokens only: no price is
+    stored anywhere.
     """
     requested = sorted({result.model_requested for result in results})
     if len(requested) > 1:  # the model is part of the cache key, so one check reads one model's answers
@@ -97,6 +102,11 @@ def answers_record(step: str, results: Sequence[LLMResult]) -> dict:
         "status": {name: status[name] for name in ANSWER_STATUSES},
         "input_tokens": sum(result.input_tokens for result in results),
         "output_tokens": sum(result.output_tokens for result in results),
+        "other_model_positions": [
+            (position, result.model_served)
+            for position, result in enumerate(results)
+            if result.model_served is not None and result.model_served != result.model_requested
+        ],
     }
 
 

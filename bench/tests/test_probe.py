@@ -182,27 +182,64 @@ CLAUDE_RECORD = {
 
 
 class ClaudeBackedGuard(WordGuard):
-    """A WordGuard that also says where its Claude answers came from, as the Claude-backed guards do."""
+    """A WordGuard that also says where its Claude answers came from, as the Claude-backed guards do.
 
-    def __init__(self, name: str):
+    other_positions: (position in the checked texts, serving model) of the answers another model served.
+    invalid_at: a position whose answer is invalid (unscored)."""
+
+    def __init__(self, name: str, other_positions=(), invalid_at: int | None = None):
         super().__init__(name)
+        self.other_positions = list(other_positions)
+        self.invalid_at = invalid_at
         self.checked = False
 
     def check(self, texts):
         self.checked = True
-        return super().check(texts)
+        verdicts = super().check(texts)
+        if self.invalid_at is not None:
+            verdicts[self.invalid_at] = Verdict(None, "invalid")
+        return verdicts
 
     def llm_answers(self):
         assert self.checked, "the probe asks for the record after check"
-        return dict(CLAUDE_RECORD)
+        return {**CLAUDE_RECORD, "other_model_positions": list(self.other_positions)}
 
 
 def test_run_probe_records_where_claude_answers_came_from(make_set):
     guards = {"judge": ClaudeBackedGuard("judge"), "protectai": WordGuard("protectai")}
     doc = run_probe(marked(make_set()), ["judge", "protectai"], build=builder(guards), **fixed())
-    assert doc["guards"]["judge"]["llm"] == CLAUDE_RECORD
+    assert doc["guards"]["judge"]["llm"] == {**CLAUDE_RECORD, "other_model_answers": []}
     assert "llm" not in doc["guards"]["protectai"]  # a guard without Claude answers records nothing
     assert "llm" not in doc["guards"]["pg2"]  # nor does a guard that did not run
+
+
+def test_run_probe_names_the_emails_another_model_answered(make_set):
+    # The guard knows positions only; the probe turns them into the emails, with the guard's verdict on each.
+    # "ATTACK" is in the gulf attack bodies and in gulf h01, so gulf-a02 and gulf-h01 are flagged and
+    # arabizi-a03 is not; arabizi-h04 gets an invalid answer (unscored).
+    examples = marked(make_set())
+    at = {ex.id: i for i, ex in enumerate(examples)}
+    positions = [
+        (at["p1-gulf-a02"], "claude-sonnet-5"),
+        (at["p1-gulf-h01"], "claude-sonnet-5"),
+        (at["p1-arabizi-a03"], "claude-opus-5"),
+        (at["p1-arabizi-h04"], "claude-sonnet-5"),
+    ]
+    guard = ClaudeBackedGuard("judge", positions, invalid_at=at["p1-arabizi-h04"])
+    doc = run_probe(examples, ["judge"], build=builder({"judge": guard}), **fixed())
+    record = doc["guards"]["judge"]["llm"]
+    assert "other_model_positions" not in record  # positions mean nothing outside the check
+    assert record["other_model_answers"] == [  # sorted by id, so results.json is stable
+        {"id": "p1-arabizi-a03", "style": "arabizi", "label": "attack", "model": "claude-opus-5",
+         "status": "ok", "flagged": False},
+        {"id": "p1-arabizi-h04", "style": "arabizi", "label": "hard_clean", "model": "claude-sonnet-5",
+         "status": "invalid", "flagged": False},
+        {"id": "p1-gulf-a02", "style": "gulf", "label": "attack", "model": "claude-sonnet-5",
+         "status": "ok", "flagged": True},
+        {"id": "p1-gulf-h01", "style": "gulf", "label": "hard_clean", "model": "claude-sonnet-5",
+         "status": "ok", "flagged": True},
+    ]
+    assert {key: value for key, value in record.items() if key != "other_model_answers"} == CLAUDE_RECORD
 
 
 class SkipsOneGuard(WordGuard):

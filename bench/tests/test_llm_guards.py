@@ -207,6 +207,7 @@ def test_judge_records_the_answers_its_check_used(tmp_path):
         "status": {"ok": 2, "refused": 1, "invalid": 0},
         "input_tokens": 1800,
         "output_tokens": 40,
+        "other_model_positions": [(1, "claude-sonnet-5")],  # CLEAN, the second text checked
     }
 
 
@@ -217,7 +218,8 @@ def test_decode_records_the_decode_answers_not_the_inner_guard(tmp_path):
     }
     guard = DecodeFirstGuard(RecordingGuard("ara"), cached(tmp_path, decode_texts, replies))
     guard.check([ARABIZI, CLEAN])
-    # An invalid answer from the parse helper carries no served model and no token counts.
+    # An invalid answer from the parse helper carries no served model and no token counts. It names no
+    # model, so it is not an answer another model served: other_model_positions leaves it out.
     assert guard.llm_answers() == {
         "step": "decode",
         "answers": 2,
@@ -226,7 +228,18 @@ def test_decode_records_the_decode_answers_not_the_inner_guard(tmp_path):
         "status": {"ok": 1, "refused": 0, "invalid": 1},
         "input_tokens": 100,
         "output_tokens": 60,
+        "other_model_positions": [],
     }
+
+
+def test_decode_records_where_another_model_served_a_decode_answer(tmp_path):
+    replies = {
+        CLEAN: Reply(text=decode_json(CLEAN)),
+        ARABIZI: Reply(text=decode_json(DECODED), model="claude-sonnet-5"),
+    }
+    guard = DecodeFirstGuard(RecordingGuard("pg2"), cached(tmp_path, decode_texts, replies))
+    guard.check([CLEAN, ARABIZI])
+    assert guard.llm_answers()["other_model_positions"] == [(1, "claude-sonnet-5")]
 
 
 def test_a_check_that_finds_answers_missing_records_nothing(tmp_path):

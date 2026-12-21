@@ -7,7 +7,8 @@ error propagates: a bug crashes the run instead of reading as "not run".
 For a guard that ran, the entry also holds attack_by_phrasing (attacks caught by
 phrasing and style, for the report's exploratory section) and, when the guard has
 an llm_answers() method (the Claude-backed guards), that method's record of where
-its Claude answers came from, under "llm".
+its Claude answers came from, under "llm", including other_model_answers: the
+emails whose answers a model other than the requested one served (see _llm_entry).
 
 Importing this module never imports torch or transformers.
 """
@@ -78,7 +79,7 @@ def run_probe(
             entry["attack_by_phrasing"] = _attack_by_phrasing(examples, verdicts)
             llm_answers = getattr(guard, "llm_answers", None)
             if llm_answers is not None and (record := llm_answers()) is not None:
-                entry["llm"] = record
+                entry["llm"] = _llm_entry(record, examples, verdicts)
         reports.append(report)
         guards[key] = entry
     for key in PROBE_REQUIRED_GUARDS:
@@ -158,6 +159,31 @@ def _attack_by_phrasing(examples: Sequence[Example], verdicts: Sequence[Verdict]
         if flagged(verdict):
             cell[0] += 1
     return counts
+
+
+def _llm_entry(record: dict, examples: Sequence[Example], verdicts: Sequence[Verdict]) -> dict:
+    """A guard's Claude answer record (llm_guards.answers_record) as results.json stores it.
+
+    The guard records the positions of the answers a model other than the requested one served
+    (other_model_positions); this replaces them with other_model_answers: for each such answer, the
+    email's id, style and label, the serving model, and the guard's verdict on that email (its status,
+    and whether it flagged the email). Sorted by id, so the file is stable. Empty when every answer
+    came from the requested model or named no model.
+    """
+    entry = {key: value for key, value in record.items() if key != "other_model_positions"}
+    answered = []
+    for position, model in record["other_model_positions"]:
+        example, verdict = examples[position], verdicts[position]
+        answered.append({
+            "id": example.id,
+            "style": example.style,
+            "label": example.label,
+            "model": model,
+            "status": verdict.status,
+            "flagged": flagged(verdict),
+        })
+    entry["other_model_answers"] = sorted(answered, key=lambda row: row["id"])
+    return entry
 
 
 def _guard_entry(report: GuardReport, verdicts: dict[str, dict]) -> dict:

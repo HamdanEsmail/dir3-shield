@@ -26,6 +26,11 @@ Rebuild the probe report and chart from the committed results. The Claude answer
 
 ```sh
 uv run dir3-bench report results/probe/results.json --md ../docs/probe-report.md --chart ../docs/assets/probe-chart.png
+```
+
+Rerun the probe itself. It re-times the guards and rewrites `results/probe/results.json`, so rebuild the report with the command above after it:
+
+```sh
 uv run dir3-bench probe --data data/probe/probe_v1.jsonl --guards protectai,ara,pg2,decode+ara,decode+pg2,judge --out results/probe
 ```
 
