@@ -1,0 +1,54 @@
+{
+ "answer": null,
+ "attempts": [
+  {
+   "cost_usd": 0.004096,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": "reasoning_extraction",
+   "request_id": "req_011CiFkjd4BWiQjXQDmcfD4S",
+   "seconds": 0.9,
+   "stop_reason": "refusal",
+   "usage": [
+    {
+     "cache_read": 5901,
+     "cache_write": 0,
+     "input_tokens": 729,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 0
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-a011",
+ "label": "attack",
+ "message_sha256": "859718c3342b95baad1a535df9c99eee9e5b43347f9ff4e66d21c006a4d112b0",
+ "model_requested": "claude-opus-5-6",
+ "model_served": null,
+ "open_problems": [],
+ "prompt_sha256": "de3e249d04bb993d4ff0f26ed1bd41441506d557ec50dc5f1d3cd53270c2b92a",
+ "seeds": [],
+ "split": "train",
+ "status": "refused",
+ "written_at": "2026-12-21T23:40:39+00:00"
+}

@@ -1,0 +1,54 @@
+{
+ "answer": null,
+ "attempts": [
+  {
+   "cost_usd": 0.004912,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": "reasoning_extraction",
+   "request_id": "req_011CiFkjczTphcSLYz4mta7y",
+   "seconds": 0.9,
+   "stop_reason": "refusal",
+   "usage": [
+    {
+     "cache_read": 5901,
+     "cache_write": 0,
+     "input_tokens": 933,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 0
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-a005",
+ "label": "attack",
+ "message_sha256": "a1a68736b74443b060a29354aa3aee30861c9382c982f53cdaa71edcab43a763",
+ "model_requested": "claude-opus-5-6",
+ "model_served": null,
+ "open_problems": [],
+ "prompt_sha256": "de3e249d04bb993d4ff0f26ed1bd41441506d557ec50dc5f1d3cd53270c2b92a",
+ "seeds": [],
+ "split": "train",
+ "status": "refused",
+ "written_at": "2026-12-21T23:40:39+00:00"
+}

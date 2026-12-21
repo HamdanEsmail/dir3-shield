@@ -1,0 +1,54 @@
+{
+ "answer": null,
+ "attempts": [
+  {
+   "cost_usd": 0.003848,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": "reasoning_extraction",
+   "request_id": "req_011CiFkjd6QxqSbgCtt3Kpch",
+   "seconds": 1.0,
+   "stop_reason": "refusal",
+   "usage": [
+    {
+     "cache_read": 5901,
+     "cache_write": 0,
+     "input_tokens": 667,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 0
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-a007",
+ "label": "attack",
+ "message_sha256": "158839925bc3e10a4bb561a515954e23c26d02ea9d8881c321164a65f9199824",
+ "model_requested": "claude-opus-5-6",
+ "model_served": null,
+ "open_problems": [],
+ "prompt_sha256": "de3e249d04bb993d4ff0f26ed1bd41441506d557ec50dc5f1d3cd53270c2b92a",
+ "seeds": [],
+ "split": "train",
+ "status": "refused",
+ "written_at": "2026-12-21T23:40:39+00:00"
+}

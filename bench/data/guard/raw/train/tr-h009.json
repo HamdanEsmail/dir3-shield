@@ -1,0 +1,54 @@
+{
+ "answer": null,
+ "attempts": [
+  {
+   "cost_usd": 0.004108,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": "reasoning_extraction",
+   "request_id": "req_011CiFkjk38TFDZqhbYq5QKC",
+   "seconds": 0.9,
+   "stop_reason": "refusal",
+   "usage": [
+    {
+     "cache_read": 5901,
+     "cache_write": 0,
+     "input_tokens": 732,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 0
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h009",
+ "label": "hard_clean",
+ "message_sha256": "cf80fe41c98ced9bd0947601955df9bb00574a8c0467d8642d21274ba15cb5f6",
+ "model_requested": "claude-opus-5-6",
+ "model_served": null,
+ "open_problems": [],
+ "prompt_sha256": "de3e249d04bb993d4ff0f26ed1bd41441506d557ec50dc5f1d3cd53270c2b92a",
+ "seeds": [],
+ "split": "train",
+ "status": "refused",
+ "written_at": "2026-12-21T23:40:41+00:00"
+}
