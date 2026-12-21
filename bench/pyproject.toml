@@ -32,3 +32,5 @@ packages = ["src/dir3_bench"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not models'"
+markers = ["models: tests that download and run real models"]
