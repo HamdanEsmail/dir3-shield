@@ -40,7 +40,8 @@ class GuardUnavailable(Exception):
         """Wrap err as '<name>: <ErrorClass>: <message>' on one line.
 
         When err was raised while handling another exception (its __cause__ or
-        __context__, followed to the end of the chain), the innermost one usually
+        __context__, followed to the end of the chain; a context hidden with
+        `raise ... from None` is not followed), the innermost one usually
         holds the real cause, so the reason reads
         '<name>: <InnerClass>: <inner message>; reported as <ErrorClass>: <message>',
         innermost first so the cut below never removes it.
@@ -62,9 +63,19 @@ class GuardUnavailable(Exception):
 
 
 def _innermost_cause(err: BaseException) -> BaseException:
-    """The last exception in err's __cause__ / __context__ chain, or err itself."""
+    """The last exception in err's __cause__ / __context__ chain, or err itself.
+
+    __cause__ is always followed; __context__ only when the raiser did not hide it
+    with `raise ... from None` (__suppress_context__), as Python's own traceback does.
+    """
     seen = {id(err)}
-    while (nxt := err.__cause__ or err.__context__) is not None and id(nxt) not in seen:
+    while (nxt := _next_in_chain(err)) is not None and id(nxt) not in seen:
         seen.add(id(nxt))
         err = nxt
     return err
+
+
+def _next_in_chain(err: BaseException) -> BaseException | None:
+    if err.__cause__ is not None:
+        return err.__cause__
+    return None if err.__suppress_context__ else err.__context__

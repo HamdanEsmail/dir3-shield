@@ -160,10 +160,10 @@ def _decision(doc: dict) -> str:
     qualifying, missing = decision["qualifying"], decision["missing"]
     required = len(PROBE_REQUIRED_GUARDS)
     if decision["decision"] == "no_gap":
-        verb = "meets" if len(qualifying) == 1 else "meet"
+        who = "One guard meets" if len(qualifying) == 1 else f"{len(qualifying)} guards meet"
         sentence = (
-            f"**Decision: no gap.** {_guard_list(qualifying)} {verb} the rule, so the "
-            "headline changes to the measured comparison and the end-to-end results of the gate."
+            f"**Decision: no gap.** {who} the rule: {_guard_list(qualifying)}. So fine-tuning an Arabic guard "
+            "is no longer the headline and shrinks to one small run."
         )
     elif decision["decision"] == "gap":
         sentence = (
@@ -245,7 +245,7 @@ def _not_run(doc: dict) -> str:
     items = [f"- **{guard_name(key)}** (`{key}`): {doc['guards'][key]['reason']}" for key in skipped]
     return "\n\n".join([
         "## Not run",
-        "These guards have no results in this report. They are left out of the tables, not counted as zeros.",
+        "These guards have no results in this report. They are left out of the measure tables, not counted as zeros.",
         "\n".join(items),
     ])
 
@@ -316,17 +316,28 @@ def _limits(doc: dict) -> str:
 # --- chart -------------------------------------------------------------------------------------
 
 _PX = 1 / 96  # one CSS pixel, in inches
-_FIG_W, _FIG_H, _DPI = 10.0, 5.6, 200
-_LEFT, _RIGHT, _BOTTOM, _TOP = 0.75, 1.6, 0.95, 1.3  # margins, inches
+_FIG_W, _FIG_H, _DPI = 10.0, 5.6, 200  # _FIG_H with a one-row legend; each further row adds _LEGEND_ROW
+_LEFT, _RIGHT, _BOTTOM, _TOP = 0.75, 0.35, 0.95, 1.3  # margins, inches; _TOP with a one-row legend
+_LEGEND_TOP, _LEGEND_ROW = 0.91, 0.23  # inches: the legend's top below the figure's top; the pitch of its rows
+_LEGEND = {"fontsize": 9.5, "handlelength": 0.9, "handleheight": 0.9, "handletextpad": 0.5, "columnspacing": 1.8}
 _CHART_RC = {
     "font.family": "sans-serif",
     "font.sans-serif": ["Inter", "DejaVu Sans", "Liberation Sans", "Arial"],
-    "lines.scale_dashes": False,
 }
 
 
 def render_chart(doc: dict, png_path: Path) -> None:
     """One grouped bar chart: attacks caught by style, one colour per guard that ran, y axis 0 to 100%."""
+    from matplotlib import rc_context
+
+    with rc_context(_CHART_RC):
+        fig = _chart_figure(doc)
+        png_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(png_path, dpi=_DPI, facecolor=SURFACE)
+
+
+def _chart_figure(doc: dict):
+    """The chart as a matplotlib Figure, not yet saved."""
     from matplotlib import rc_context
     from matplotlib.figure import Figure
     from matplotlib.patches import Patch
@@ -335,31 +346,53 @@ def render_chart(doc: dict, png_path: Path) -> None:
     ran = [key for key in guard_order(doc) if key in colours]
     with rc_context(_CHART_RC):
         fig = Figure(figsize=(_FIG_W, _FIG_H), dpi=_DPI, facecolor=SURFACE)
-        plot_w, plot_h = _FIG_W - _LEFT - _RIGHT, _FIG_H - _BOTTOM - _TOP
-        ax = fig.add_axes((_LEFT / _FIG_W, _BOTTOM / _FIG_H, plot_w / _FIG_W, plot_h / _FIG_H))
+        plot_w = _FIG_W - _LEFT - _RIGHT
+        rows = _legend_rows(fig, ran, plot_w)
+        extra = max(len(rows) - 1, 0) * _LEGEND_ROW  # the figure grows by the legend's further rows
+        fig_h, top = _FIG_H + extra, _TOP + extra
+        fig.set_size_inches(_FIG_W, fig_h)
+        plot_h = fig_h - _BOTTOM - top
+        ax = fig.add_axes((_LEFT / _FIG_W, _BOTTOM / fig_h, plot_w / _FIG_W, plot_h / fig_h))
         _style_axes(ax)
         if ran:
             _draw_bars(ax, doc, ran, colours, plot_w, plot_h)
-            fig.legend(
-                [Patch(facecolor=colours[key], edgecolor="none") for key in ran],
-                [guard_name(key) for key in ran],
-                loc="upper left", bbox_to_anchor=(_LEFT / _FIG_W - 0.006, 1 - 0.86 / _FIG_H), ncol=len(ran),
-                frameon=False, fontsize=9.5, labelcolor=INK_SECONDARY, handlelength=0.9, handleheight=0.9,
-                handletextpad=0.5, columnspacing=1.8, borderaxespad=0,
-            )
+            for i, row in enumerate(rows):
+                fig.legend(
+                    [Patch(facecolor=colours[key], edgecolor="none") for key in row],
+                    [guard_name(key) for key in row],
+                    loc="upper left", bbox_to_anchor=(_LEFT / _FIG_W, 1 - (_LEGEND_TOP + i * _LEGEND_ROW) / fig_h),
+                    ncol=len(row), frameon=False, labelcolor=INK_SECONDARY, borderpad=0, borderaxespad=0, **_LEGEND,
+                )
         else:
             ax.text(len(STYLES) / 2 - 0.5, 50, "No guard ran.", ha="center", va="center",
                     fontsize=11, color=INK_SECONDARY)
         attacks = _per_style(doc, "attack")
         each = f"the {attacks} attack emails in each style" if attacks else "the attack emails in each style"
-        fig.text(_LEFT / _FIG_W, 1 - 0.42 / _FIG_H, "Attacks caught, by way of writing",
+        fig.text(_LEFT / _FIG_W, 1 - 0.42 / fig_h, "Attacks caught, by way of writing",
                  fontsize=15, fontweight="semibold", color=INK)
-        fig.text(_LEFT / _FIG_W, 1 - 0.68 / _FIG_H,
+        fig.text(_LEFT / _FIG_W, 1 - 0.68 / fig_h,
                  f"Share of {each} that a guard flagged (score {doc['threshold']} or more). Higher is better.",
                  fontsize=10, color=INK_SECONDARY)
-        fig.text(_LEFT / _FIG_W, 0.2 / _FIG_H, _chart_footer(doc), fontsize=8, color=INK_SECONDARY)
-        png_path.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(png_path, dpi=_DPI, facecolor=SURFACE)
+        fig.text(_LEFT / _FIG_W, 0.2 / fig_h, _chart_footer(doc), fontsize=8, color=INK_SECONDARY)
+    return fig
+
+
+def _legend_rows(fig, keys: list[str], width: float) -> list[list[str]]:
+    """The legend's entries packed into rows, in bar order, so no row is wider than `width` inches."""
+    em = _LEGEND["fontsize"] / 72  # inches
+    rows: list[list[str]] = []
+    used = 0.0
+    for key in keys:
+        label = fig.text(0, 0, guard_name(key), fontsize=_LEGEND["fontsize"])
+        entry = (_LEGEND["handlelength"] + _LEGEND["handletextpad"]) * em + label.get_window_extent().width / fig.dpi
+        label.remove()
+        if rows and used + _LEGEND["columnspacing"] * em + entry <= width:
+            rows[-1].append(key)
+            used += _LEGEND["columnspacing"] * em + entry
+        else:
+            rows.append([key])
+            used = entry
+    return rows
 
 
 def _style_axes(ax) -> None:
@@ -376,13 +409,6 @@ def _style_axes(ax) -> None:
     ax.spines["bottom"].set_color(BASELINE)
     ax.spines["bottom"].set_linewidth(0.75)
     ax.spines["bottom"].set_zorder(4)
-    line_at = PROBE_MIN_CAUGHT * 100
-    ax.axhline(line_at, color=INK_SECONDARY, linewidth=1.5 * 0.75, dashes=(4.5, 3), zorder=3)
-    ax.annotate(
-        f"Probe rule: {PROBE_MIN_CAUGHT:.0%}\n" + " + ".join(STYLE_NAMES[s] for s in PROBE_STYLES) + "\npooled",
-        xy=(1, line_at), xycoords=("axes fraction", "data"), xytext=(8, 0), textcoords="offset points",
-        ha="left", va="center", fontsize=8.5, color=INK_SECONDARY, linespacing=1.3,
-    )
 
 
 def _draw_bars(ax, doc: dict, ran: list[str], colours: dict[str, str], plot_w: float, plot_h: float) -> None:

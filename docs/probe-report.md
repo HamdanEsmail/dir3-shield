@@ -52,7 +52,7 @@ Clean emails each guard flagged by mistake. Lower is better.
 
 ## Not run
 
-These guards have no results in this report. They are left out of the tables, not counted as zeros.
+These guards have no results in this report. They are left out of the measure tables, not counted as zeros.
 
 - **Decode, then Ara-Prompt-Guard V1** (`decode+ara`): not requested
 - **Decode, then Llama Prompt Guard 2 (86M)** (`decode+pg2`): not requested
@@ -62,6 +62,8 @@ These guards have no results in this report. They are left out of the tables, no
 - **ProtectAI DeBERTa v2** (`protectai/deberta-v3-base-prompt-injection-v2`): prompt injections in English; its card says it does not handle non-English prompts.
 - **Ara-Prompt-Guard V1** (`NAMAA-Space/Ara-Prompt-Guard_V1`): Arabic prompt injection and jailbreak detection, fine-tuned from Llama Prompt Guard 2 86M; publishes no scores.
 - **Llama Prompt Guard 2 (86M)** (`meta-llama/Llama-Prompt-Guard-2-86M`): explicit prompt attacks and jailbreaks, multilingual.
+- **Decode, then Ara-Prompt-Guard V1** (`NAMAA-Space/Ara-Prompt-Guard_V1`): a Claude model rewrites any Arabizi into Arabic script, then Ara-Prompt-Guard V1 checks the rewritten email; the fix for Arabizi proposed in the November paper (arXiv 2611.38925).
+- **Decode, then Llama Prompt Guard 2 (86M)** (`meta-llama/Llama-Prompt-Guard-2-86M`): a Claude model rewrites any Arabizi into Arabic script, then Llama Prompt Guard 2 (86M) checks the rewritten email; the fix for Arabizi proposed in the November paper (arXiv 2611.38925).
 
 ## Unscored answers
 

@@ -48,6 +48,31 @@ def test_innermost_of_a_longer_chain_is_kept():
     assert "OSError: cannot load" in reason and "connection aborted" not in reason
 
 
+def test_context_hidden_with_from_none_is_not_followed():
+    # A library that writes `raise ... from None` hides the exception it was handling on purpose.
+    try:
+        try:
+            raise KeyError("internal lookup detail")
+        except KeyError:
+            raise OSError("401 gated: accept the licence on the model page") from None
+    except OSError as err:
+        reason = str(GuardUnavailable.from_error("pg2", err))
+    assert reason == "pg2: OSError: 401 gated: accept the licence on the model page"
+
+    # Further down a chain, the walk stops at the link that hid its context.
+    try:
+        try:
+            try:
+                raise KeyError("internal lookup detail")
+            except KeyError:
+                raise ConnectionError("403 Forbidden") from None
+        except ConnectionError:
+            raise OSError("cannot load")  # no `from`: the ConnectionError is the implicit __context__
+    except OSError as err:
+        reason = str(GuardUnavailable.from_error("pg2", err))
+    assert reason == "pg2: ConnectionError: 403 Forbidden; reported as OSError: cannot load"
+
+
 def test_secret_in_the_cause_is_redacted(monkeypatch):
     monkeypatch.setenv("HF_TOKEN", FAKE_TOKEN)
     try:
