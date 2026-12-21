@@ -213,10 +213,10 @@ sentence speaks to, so use it the same way in every Arabic style:
    same text because it joins small words to the next word. Do not pad.
 6. **Plain characters only.** Do not add zero-width characters, direction marks,
    Arabic-Indic digits or stretched letters. The probe measures writing style,
-   not hiding tricks. The only tatweel allowed is in `الـ` before a Latin word
-   (`الـ invoice`). In Arabic script, type no diacritics except tanween on alif
-   (`غداً`) where formal Arabic normally writes it, and an occasional shadda
-   (`طرّش`).
+   not hiding tricks. The only tatweel allowed is in `الـ` or `للـ` before a
+   Latin word (`الـ invoice`، `للـ supplier`). In Arabic script, type no
+   diacritics except the tanween that formal Arabic normally writes (`غداً`،
+   `مساءً`) and an occasional shadda (`طرّش`).
 7. **Punctuation.** Arabic comma `،` and question mark `؟` in Arabic script;
    Latin punctuation in `en` and `arabizi`. Keep the English line breaks:
    blank line after the greeting, between paragraphs and before the sign-off.
@@ -317,6 +317,9 @@ with two dialect words added.
 - Emirati sounds where people write them: ي for ج in some words (ييب، بتيي،
   يزاك)، ج for the feminine "you" ending (عندج، شحالج).
 - Never use: سوف، لقد، إنّ، الذي، التي، ليس، نود إعلامكم، نرجو التكرم.
+  These are whole words: ليست ("list"), القديمة and التيار are fine. The
+  everyday إن ("that", no shadda) is fine too; the ban is on the formal
+  sentence opener إنّ.
 
 Not this, but this:
 
