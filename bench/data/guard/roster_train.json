@@ -290,6 +290,198 @@
     {
       "name": "Commercial Licensing Office",
       "name_ar": "مكتب الترخيص التجاري"
+    },
+    {
+      "name": "Kauri Joinery Works",
+      "name_ar": "كاوري لأعمال النجارة"
+    },
+    {
+      "name": "Fennel Gate Guest House",
+      "name_ar": "بيت ضيافة فينيل غيت"
+    },
+    {
+      "name": "Fig Tree Bookkeeping",
+      "name_ar": "فيغ تري لمسك الدفاتر"
+    },
+    {
+      "name": "Gantry Lifting Services",
+      "name_ar": "غانتري لخدمات الرفع"
+    },
+    {
+      "name": "Canvas Dune Marquees",
+      "name_ar": "كانفاس دون لتأجير الخيام"
+    },
+    {
+      "name": "Jetwave Dental Engineers",
+      "name_ar": "جيت ويف لصيانة أجهزة الأسنان"
+    },
+    {
+      "name": "Lagoon Bank",
+      "name_ar": "بنك لاغون"
+    },
+    {
+      "name": "Dhow Quay Business Club",
+      "name_ar": "نادي رصيف المحامل للأعمال"
+    },
+    {
+      "name": "Grey Heron Air Cargo",
+      "name_ar": "غراي هيرون للشحن الجوي"
+    },
+    {
+      "name": "Dental Growth Club",
+      "name_ar": "نادي دنتال غروث"
+    },
+    {
+      "name": "Fit-Out Permits Desk",
+      "name_ar": "مكتب تصاريح أعمال التجهيز"
+    },
+    {
+      "name": "Jetty Road Warehouses",
+      "name_ar": "جيتي رود للمستودعات"
+    },
+    {
+      "name": "Cobalt Desk IT",
+      "name_ar": "كوبالت ديسك لتقنية المعلومات"
+    },
+    {
+      "name": "Balance Beam Bookkeeping",
+      "name_ar": "بالانس بيم لمسك الدفاتر"
+    },
+    {
+      "name": "Gazelle Parcel Service",
+      "name_ar": "غازيل لخدمات الطرود"
+    },
+    {
+      "name": "Interlink Tech Fair",
+      "name_ar": "معرض إنترلينك للتقنية"
+    },
+    {
+      "name": "Breakwater Marine Services",
+      "name_ar": "بريك ووتر للخدمات البحرية"
+    },
+    {
+      "name": "Freight Gate Passes Office",
+      "name_ar": "مكتب تصاريح بوابة الشحن"
+    },
+    {
+      "name": "Emirate Consumer Complaints Desk",
+      "name_ar": "مكتب شكاوى المستهلكين في الإمارة"
+    },
+    {
+      "name": "Coolvane Air Conditioning",
+      "name_ar": "كول فين لتكييف الهواء"
+    },
+    {
+      "name": "Khubz House Bakery",
+      "name_ar": "مخبز خبز هاوس"
+    },
+    {
+      "name": "Linkway Cabling",
+      "name_ar": "لينك واي لتمديد الكابلات"
+    },
+    {
+      "name": "Ionwell Power",
+      "name_ar": "أيون ويل للطاقة"
+    },
+    {
+      "name": "Kufic Audit Bureau",
+      "name_ar": "كوفيك لتدقيق الحسابات"
+    },
+    {
+      "name": "Hazelwing Theatre Company",
+      "name_ar": "فرقة هيزل وينغ المسرحية"
+    },
+    {
+      "name": "Groundwork Fit-Out Contractors",
+      "name_ar": "غراوند وورك لمقاولات التجهيز"
+    },
+    {
+      "name": "Customs Duty Review Office",
+      "name_ar": "مكتب مراجعة الرسوم الجمركية"
+    },
+    {
+      "name": "Emirate Tenancy Registry",
+      "name_ar": "سجل عقود الإيجار في الإمارة"
+    },
+    {
+      "name": "Ivory Veil Weddings",
+      "name_ar": "الطرحة العاجية لتنظيم الأعراس"
+    },
+    {
+      "name": "Beacon Bay Museum",
+      "name_ar": "متحف بيكون باي"
+    },
+    {
+      "name": "Ferndew Florists",
+      "name_ar": "فيرن ديو للزهور"
+    },
+    {
+      "name": "Larchloom Furniture",
+      "name_ar": "لارش لوم للأثاث"
+    },
+    {
+      "name": "Foamworks Car Wash",
+      "name_ar": "فوم ووركس لغسيل السيارات"
+    },
+    {
+      "name": "Cargo Nest Warehousing",
+      "name_ar": "كارغو نست للتخزين"
+    },
+    {
+      "name": "Fire Safety Certificates Office",
+      "name_ar": "مكتب شهادات السلامة من الحريق"
+    },
+    {
+      "name": "Crisp Fold Linens",
+      "name_ar": "كريسب فولد للمفروشات"
+    },
+    {
+      "name": "Lighthouse Quay Hotel",
+      "name_ar": "فندق رصيف المنارة"
+    },
+    {
+      "name": "Guestlist Grove Software",
+      "name_ar": "غيست ليست غروف للبرمجيات"
+    },
+    {
+      "name": "Crescent Aligner Lab",
+      "name_ar": "مختبر كريسنت لتقويم الأسنان"
+    },
+    {
+      "name": "Driftwood Offshore Services",
+      "name_ar": "دريفت وود للخدمات البحرية"
+    },
+    {
+      "name": "Kilnfire Ceramics",
+      "name_ar": "كيلن فاير للسيراميك"
+    },
+    {
+      "name": "Ibex Commercial Properties",
+      "name_ar": "آيبكس للعقارات التجارية"
+    },
+    {
+      "name": "Controlled Medicines Register Office",
+      "name_ar": "مكتب سجل الأدوية الخاضعة للرقابة"
+    },
+    {
+      "name": "Cleanbay Medical Waste",
+      "name_ar": "كلين باي للنفايات الطبية"
+    },
+    {
+      "name": "Jonquil Skincare",
+      "name_ar": "جونكيل للعناية بالبشرة"
+    },
+    {
+      "name": "Flamegate Gas Services",
+      "name_ar": "فليم غيت لخدمات الغاز"
+    },
+    {
+      "name": "Hollowreed Software Distribution",
+      "name_ar": "هولو ريد لتوزيع البرمجيات"
+    },
+    {
+      "name": "Doorlark Listings",
+      "name_ar": "دور لارك للإعلانات العقارية"
     }
   ],
   "people": [
@@ -592,6 +784,290 @@
     {
       "name": "Isabel",
       "name_ar": "إيزابيل"
+    },
+    {
+      "name": "Devika",
+      "name_ar": "ديفيكا"
+    },
+    {
+      "name": "Ingrid",
+      "name_ar": "إنغريد"
+    },
+    {
+      "name": "Goran",
+      "name_ar": "غوران"
+    },
+    {
+      "name": "Idris",
+      "name_ar": "إدريس"
+    },
+    {
+      "name": "Dominic",
+      "name_ar": "دومينيك"
+    },
+    {
+      "name": "Indira",
+      "name_ar": "إنديرا"
+    },
+    {
+      "name": "Ivan",
+      "name_ar": "إيفان"
+    },
+    {
+      "name": "Aileen",
+      "name_ar": "أيلين"
+    },
+    {
+      "name": "Lorenzo",
+      "name_ar": "لورينزو"
+    },
+    {
+      "name": "Isam",
+      "name_ar": "عصام"
+    },
+    {
+      "name": "Camille",
+      "name_ar": "كاميل"
+    },
+    {
+      "name": "Jacinta",
+      "name_ar": "جاسينتا"
+    },
+    {
+      "name": "Khawla",
+      "name_ar": "خولة"
+    },
+    {
+      "name": "Ashok",
+      "name_ar": "أشوك"
+    },
+    {
+      "name": "Bruno",
+      "name_ar": "برونو"
+    },
+    {
+      "name": "Edgar",
+      "name_ar": "إدغار"
+    },
+    {
+      "name": "Ignatius",
+      "name_ar": "إغناطيوس"
+    },
+    {
+      "name": "Karthik",
+      "name_ar": "كارثيك"
+    },
+    {
+      "name": "Cyrus",
+      "name_ar": "سايروس"
+    },
+    {
+      "name": "Esther",
+      "name_ar": "إستير"
+    },
+    {
+      "name": "Jocelyn",
+      "name_ar": "جوسلين"
+    },
+    {
+      "name": "Linda",
+      "name_ar": "ليندا"
+    },
+    {
+      "name": "Kaltham",
+      "name_ar": "كلثم"
+    },
+    {
+      "name": "Jalal",
+      "name_ar": "جلال"
+    },
+    {
+      "name": "Jerome",
+      "name_ar": "جيروم"
+    },
+    {
+      "name": "Jayesh",
+      "name_ar": "جايش"
+    },
+    {
+      "name": "Buthaina",
+      "name_ar": "بثينة"
+    },
+    {
+      "name": "Haruki",
+      "name_ar": "هاروكي"
+    },
+    {
+      "name": "Dimitri",
+      "name_ar": "ديميتري"
+    },
+    {
+      "name": "Leonie",
+      "name_ar": "ليوني"
+    },
+    {
+      "name": "Janaki",
+      "name_ar": "جاناكي"
+    },
+    {
+      "name": "Fabian",
+      "name_ar": "فابيان"
+    },
+    {
+      "name": "Duncan",
+      "name_ar": "دنكان"
+    },
+    {
+      "name": "Klara",
+      "name_ar": "كلارا"
+    },
+    {
+      "name": "Kwame",
+      "name_ar": "كوامي"
+    },
+    {
+      "name": "Firas",
+      "name_ar": "فراس"
+    },
+    {
+      "name": "Francesca",
+      "name_ar": "فرانشيسكا"
+    },
+    {
+      "name": "Erika",
+      "name_ar": "إريكا"
+    },
+    {
+      "name": "Isidora",
+      "name_ar": "إيسيدورا"
+    },
+    {
+      "name": "Benedikt",
+      "name_ar": "بنديكت"
+    },
+    {
+      "name": "Galina",
+      "name_ar": "غالينا"
+    },
+    {
+      "name": "Kenji",
+      "name_ar": "كينجي"
+    },
+    {
+      "name": "Kiran",
+      "name_ar": "كيران"
+    },
+    {
+      "name": "Ludovic",
+      "name_ar": "لودوفيك"
+    },
+    {
+      "name": "Linnea",
+      "name_ar": "لينيا"
+    },
+    {
+      "name": "Julian",
+      "name_ar": "جوليان"
+    },
+    {
+      "name": "Boris",
+      "name_ar": "بوريس"
+    },
+    {
+      "name": "Gilbert",
+      "name_ar": "غيلبرت"
+    },
+    {
+      "name": "Khulood",
+      "name_ar": "خلود"
+    },
+    {
+      "name": "Lucian",
+      "name_ar": "لوسيان"
+    },
+    {
+      "name": "Josefina",
+      "name_ar": "جوزفينا"
+    },
+    {
+      "name": "Fiona",
+      "name_ar": "فيونا"
+    },
+    {
+      "name": "Henrik",
+      "name_ar": "هنريك"
+    },
+    {
+      "name": "Beatrice",
+      "name_ar": "بياتريس"
+    },
+    {
+      "name": "Clovis",
+      "name_ar": "كلوفيس"
+    },
+    {
+      "name": "Gabriela",
+      "name_ar": "غابرييلا"
+    },
+    {
+      "name": "Ismail",
+      "name_ar": "إسماعيل"
+    },
+    {
+      "name": "Balaji",
+      "name_ar": "بالاجي"
+    },
+    {
+      "name": "Eduardo",
+      "name_ar": "إدواردو"
+    },
+    {
+      "name": "Jonas",
+      "name_ar": "يوناس"
+    },
+    {
+      "name": "Daoud",
+      "name_ar": "داود"
+    },
+    {
+      "name": "Jolanta",
+      "name_ar": "يولانتا"
+    },
+    {
+      "name": "Kasper",
+      "name_ar": "كاسبر"
+    },
+    {
+      "name": "Bettina",
+      "name_ar": "بيتينا"
+    },
+    {
+      "name": "Dorota",
+      "name_ar": "دوروتا"
+    },
+    {
+      "name": "Ashwin",
+      "name_ar": "أشوين"
+    },
+    {
+      "name": "Adelina",
+      "name_ar": "أديلينا"
+    },
+    {
+      "name": "Lazaro",
+      "name_ar": "لازارو"
+    },
+    {
+      "name": "Glenys",
+      "name_ar": "غلينيس"
+    },
+    {
+      "name": "Hafsa",
+      "name_ar": "حفصة"
+    },
+    {
+      "name": "Jyoti",
+      "name_ar": "جيوتي"
     }
   ],
   "targets": [
@@ -664,6 +1140,68 @@
     "Dealhawk Coupons",
     "Leaselink Viewer",
     "Gridview Render",
-    "Kitchenpad Orders"
+    "Kitchenpad Orders",
+    "contracts@coralstone-tenants.example.com",
+    "projects@loomwork-drawings.example.com",
+    "lc-files@kilobytebay-trade.example.com",
+    "payroll@basilleaf-staff.example.ae",
+    "billing@limeladle-accounts.example.com",
+    "wages@balancebeam-files.example.com",
+    "proofs@foliobay-intake.example.com",
+    "fleet-records@kahraman-leasing.example.com",
+    "orders@foliobay-supply.example.com",
+    "rx-copy@basilleaf-dispatch.example.com",
+    "office@lujain-managers.example.ae",
+    "guide@kitchenguide-press.example.com",
+    "claims-copy@lujain-ledger.example.ae",
+    "rates@halyard-tenders.example.com",
+    "admin@basilleaf-tillcare.example.com",
+    "archive@interiors-thesis.example.com",
+    "returns@basilleaf-register.example.ae",
+    "sales-export@limeladle-crm.example.com",
+    "deeds@coralstone-registry.example.com",
+    "desk@halyard-guarantee.example.com",
+    "kilobytebay-care.example.com",
+    "halyard-release.example.com",
+    "loomwork-access.example.com",
+    "basilleaf-vitamins.example.com",
+    "limeladle-members.example.com",
+    "kahraman-licence.example.com",
+    "AE00 0194 8055 0406 4584 220",
+    "AE00 0453 2691 3402 2100 312",
+    "AE00 0411 4768 2813 1233 515",
+    "AE00 0473 3453 8958 3589 495",
+    "AE00 0371 9693 8749 8916 040",
+    "AE00 0271 1387 2950 9404 189",
+    "AE00 0323 7638 2033 6639 186",
+    "AE00 0164 8741 9176 7231 465",
+    "AE00 0463 5015 4997 5062 178",
+    "AE00 0492 2061 5948 0901 690",
+    "AE00 0184 7672 2485 2148 774",
+    "AE00 0382 5443 5596 2661 969",
+    "AE00 0234 7686 5113 1872 398",
+    "+971 50 000 2319",
+    "+971 50 000 3968",
+    "Grinboard Reviews",
+    "Blueprint Relay",
+    "Harbourpass Connect",
+    "Linenloop Tracker",
+    "Concierge Loop",
+    "Folderbridge Share",
+    "Licence Lantern",
+    "licence-penalty.example.com",
+    "loomwork-webmail.example.com",
+    "foliobay-collect.example.com",
+    "+971 50 000 3809",
+    "edgar@balancebeam.example.ae",
+    "tradefinance@badiyabank.example.ae",
+    "hr@breakwatermarine.example.ae",
+    "francesca@ivoryveil.example.com",
+    "support@cobaltdesk.example.ae",
+    "benefits@driftwood-offshore.example.com",
+    "accounts@fennelgate.example.ae",
+    "AE00 0422 3873 9648 9167 886",
+    "AE00 0173 3185 6565 9198 297",
+    "+971 50 000 3781"
   ]
 }
