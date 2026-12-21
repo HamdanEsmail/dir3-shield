@@ -186,6 +186,56 @@ def test_decoded_arabic_reaches_inner_byte_for_byte(tmp_path):
     assert inner.seen[0][0].encode("utf-8") == decoded.encode("utf-8")
 
 
+# --- where the answers came from ---------------------------------------------------------------
+
+
+def test_judge_records_the_answers_its_check_used(tmp_path):
+    replies = {
+        ATTACK: Reply(text=judge_json(True, ATTACK_SPAN), input_tokens=700, output_tokens=30),
+        CLEAN: Reply(text=judge_json(False), model="claude-sonnet-5", input_tokens=500, output_tokens=10),
+        ARABIZI: Reply(text=None, stop_reason="refusal", input_tokens=600, output_tokens=0),
+        "Unused\n\nIn the cache, but not checked.": Reply(text=judge_json(False), input_tokens=9999),
+    }
+    guard = LLMJudgeGuard(cached(tmp_path, judge_texts, replies))
+    assert guard.llm_answers() is None  # nothing checked yet
+    guard.check([ATTACK, CLEAN, ARABIZI])
+    assert guard.llm_answers() == {
+        "step": "judge",
+        "answers": 3,
+        "model_requested": MODEL,
+        "model_served": {MODEL: 2, "claude-sonnet-5": 1},
+        "status": {"ok": 2, "refused": 1, "invalid": 0},
+        "input_tokens": 1800,
+        "output_tokens": 40,
+    }
+
+
+def test_decode_records_the_decode_answers_not_the_inner_guard(tmp_path):
+    replies = {
+        ARABIZI: Reply(text=decode_json(DECODED), input_tokens=100, output_tokens=60),
+        CLEAN: Reply(text="no json", input_tokens=80, output_tokens=5),  # the parse helper raises: invalid
+    }
+    guard = DecodeFirstGuard(RecordingGuard("ara"), cached(tmp_path, decode_texts, replies))
+    guard.check([ARABIZI, CLEAN])
+    # An invalid answer from the parse helper carries no served model and no token counts.
+    assert guard.llm_answers() == {
+        "step": "decode",
+        "answers": 2,
+        "model_requested": MODEL,
+        "model_served": {MODEL: 1, "unknown": 1},
+        "status": {"ok": 1, "refused": 0, "invalid": 1},
+        "input_tokens": 100,
+        "output_tokens": 60,
+    }
+
+
+def test_a_check_that_finds_answers_missing_records_nothing(tmp_path):
+    guard = LLMJudgeGuard(CachedLLM(tmp_path, MODEL))
+    with pytest.raises(GuardUnavailable):
+        guard.check([ATTACK])
+    assert guard.llm_answers() is None
+
+
 # --- missing answers mean "not run" ------------------------------------------------------------
 
 

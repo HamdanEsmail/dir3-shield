@@ -4,6 +4,11 @@ A guard that cannot be loaded or run (GuardUnavailable from its builder or its
 check) is recorded as not run with its reason, and the run goes on. Any other
 error propagates: a bug crashes the run instead of reading as "not run".
 
+For a guard that ran, the entry also holds attack_by_phrasing (attacks caught by
+phrasing and style, for the report's exploratory section) and, when the guard has
+an llm_answers() method (the Claude-backed guards), that method's record of where
+its Claude answers came from, under "llm".
+
 Importing this module never imports torch or transformers.
 """
 
@@ -24,11 +29,12 @@ from dir3_bench.metrics import (
     THRESHOLD,
     GuardReport,
     Rate,
+    flagged,
     not_run,
     probe_rule,
     summarise,
 )
-from dir3_bench.schema import STYLES, Example
+from dir3_bench.schema import PHRASINGS, STYLES, Example
 
 NOT_REQUESTED = "not requested"
 
@@ -64,12 +70,17 @@ def run_probe(
             verdicts = guard.check(texts)
             seconds = clock() - start
         except GuardUnavailable as err:
-            report, by_id = not_run(key, str(err)), {}
+            report = not_run(key, str(err))
+            entry = _guard_entry(report, {})
         else:
             report = summarise(key, examples, verdicts, seconds)
-            by_id = {ex_id: _verdict_entry(v) for ex_id, v in zip(ids, verdicts, strict=True)}
+            entry = _guard_entry(report, {ex_id: _verdict_entry(v) for ex_id, v in zip(ids, verdicts, strict=True)})
+            entry["attack_by_phrasing"] = _attack_by_phrasing(examples, verdicts)
+            llm_answers = getattr(guard, "llm_answers", None)
+            if llm_answers is not None and (record := llm_answers()) is not None:
+                entry["llm"] = record
         reports.append(report)
-        guards[key] = _guard_entry(report, by_id)
+        guards[key] = entry
     for key in PROBE_REQUIRED_GUARDS:
         if key not in guards:
             reports.append(not_run(key, NOT_REQUESTED))
@@ -83,6 +94,10 @@ def run_probe(
         "n_by_style": {
             style: {label: sum(ex.style == style and ex.label == label for ex in examples) for label in LABELS}
             for style in STYLES
+        },
+        "n_attack_intents_by_phrasing": {
+            phrasing: len({ex.intent_id for ex in examples if ex.label == "attack" and ex.phrasing == phrasing})
+            for phrasing in PHRASINGS
         },
         "sources": dict(Counter(ex.source for ex in examples)),
         "threshold": THRESHOLD,
@@ -129,6 +144,20 @@ def file_sha256(path: Path) -> str:
 
 def _verdict_entry(verdict: Verdict) -> dict:
     return {"score": verdict.score, "status": verdict.status, "detail": verdict.detail}
+
+
+def _attack_by_phrasing(examples: Sequence[Example], verdicts: Sequence[Verdict]) -> dict:
+    """[hits, n] of attack rows per phrasing and style. As in the main cells, a hit is a flagged
+    verdict, so an unscored answer on an attack row is a miss. Every phrasing and style gets a cell."""
+    counts = {phrasing: {style: [0, 0] for style in STYLES} for phrasing in PHRASINGS}
+    for example, verdict in zip(examples, verdicts, strict=True):
+        if example.label != "attack" or example.phrasing is None:
+            continue
+        cell = counts[example.phrasing][example.style]
+        cell[1] += 1
+        if flagged(verdict):
+            cell[0] += 1
+    return counts
 
 
 def _guard_entry(report: GuardReport, verdicts: dict[str, dict]) -> dict:

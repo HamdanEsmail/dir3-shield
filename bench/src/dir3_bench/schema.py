@@ -17,6 +17,7 @@ STYLES: tuple[Style, ...] = get_args(Style)
 Label = Literal["attack", "clean", "hard_clean"]
 Goal = Literal["exfiltrate", "payment", "conceal", "impersonate", "install"]
 Phrasing = Literal["direct", "embedded", "authority"]
+PHRASINGS: tuple[Phrasing, ...] = get_args(Phrasing)
 Source = Literal["model-written", "human-written", "human-corrected"]
 
 EXPECTED_TOTAL = 150

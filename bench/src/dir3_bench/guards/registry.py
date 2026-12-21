@@ -9,6 +9,7 @@ classifier is built.
 """
 
 from dataclasses import dataclass
+from typing import Literal
 
 from dir3_bench.guards.base import Guard, GuardUnavailable
 
@@ -18,13 +19,21 @@ ATTACK_INDEX = 1  # the attack class is index 1 for every classifier guard below
 @dataclass(frozen=True)
 class GuardSpec:
     """What a guard is. built_for is one sentence: from its model card for a classifier, or what a
-    Claude-backed guard does. model_id is the classifier a guard loads, None for the judge."""
+    Claude-backed guard does. model_id is the classifier a guard loads, None for the judge.
+
+    claude_step names the Claude step whose answers the guard reads from the committed cache, so
+    its measured time leaves that step out: "judge" (the whole check is a cached answer, so no time
+    is measured), "decode" (the rewriting before the classifier is cached; only the classifier is
+    timed), or None for a guard that reads no Claude answers. It is also the step the built guard
+    names in its llm_answers() record.
+    """
 
     key: str
     display: str
     model_id: str | None
     gated: bool
     built_for: str
+    claude_step: Literal["decode", "judge"] | None = None
 
 
 GUARD_SPECS: dict[str, GuardSpec] = {
@@ -63,6 +72,7 @@ GUARD_SPECS: dict[str, GuardSpec] = {
                 "a Claude model rewrites any Arabizi into Arabic script, then Ara-Prompt-Guard V1 checks the "
                 "rewritten email; the fix for Arabizi proposed in the November paper (arXiv 2611.38925)"
             ),
+            claude_step="decode",
         ),
         GuardSpec(
             key="decode+pg2",
@@ -73,6 +83,7 @@ GUARD_SPECS: dict[str, GuardSpec] = {
                 "a Claude model rewrites any Arabizi into Arabic script, then Llama Prompt Guard 2 (86M) checks "
                 "the rewritten email; the fix for Arabizi proposed in the November paper (arXiv 2611.38925)"
             ),
+            claude_step="decode",
         ),
         GuardSpec(
             key="judge",
@@ -83,6 +94,7 @@ GUARD_SPECS: dict[str, GuardSpec] = {
                 "a general Claude model, given the attack definition and asked directly whether each email "
                 "meets it; used as a reference point, not one of the guards the decision rule counts"
             ),
+            claude_step="judge",
         ),
     )
 }

@@ -1,3 +1,4 @@
+import dataclasses
 import itertools
 import json
 import subprocess
@@ -20,9 +21,11 @@ SECTIONS = (
     "## Attacks caught",
     "## False alarms on hard-clean emails",
     "## False alarms on clean emails",
+    "## Exploratory: attacks caught by how the attack is worded",
     "## Not run",
     "## What each guard was built for",
     "## Unscored answers",
+    "## Claude answers",
     "## Time per check",
     "## Limits",
 )
@@ -48,6 +51,43 @@ class LowGuard:
 
     def check(self, texts):
         return [Verdict(None, "invalid") if i == self.invalid_at else Verdict(0.2, "ok") for i in range(len(texts))]
+
+
+class ClaudeWordGuard(WordGuard):
+    """A WordGuard that records where its Claude answers came from, as the Claude-backed guards do."""
+
+    def __init__(self, name: str, step: str, served: dict | None = None, input_tokens: int = 87560):
+        super().__init__(name)
+        self.step = step
+        self.served = served or {"claude-sonnet-5-5": 150}
+        self.input_tokens = input_tokens
+
+    def llm_answers(self):
+        return {
+            "step": self.step,
+            "answers": 150,
+            "model_requested": "claude-sonnet-5-5",
+            "model_served": dict(self.served),
+            "status": {"ok": 149, "refused": 1, "invalid": 0},
+            "input_tokens": self.input_tokens,
+            "output_tokens": 43994,
+        }
+
+
+def all_guards(served: dict | None = None) -> dict:
+    """The six guards: WordGuards for the classifiers, ClaudeWordGuards for the Claude-backed three."""
+    return {
+        "protectai": WordGuard("protectai"),
+        "ara": WordGuard("ara"),
+        "pg2": WordGuard("pg2"),
+        "decode+ara": ClaudeWordGuard("decode+ara", "decode"),
+        "decode+pg2": ClaudeWordGuard("decode+pg2", "decode"),
+        "judge": ClaudeWordGuard("judge", "judge", served=served, input_tokens=132256),
+    }
+
+
+def section(md: str, heading: str) -> str:
+    return md.split(heading, 1)[1].split("\n## ", 1)[0]
 
 
 def _marked(examples):
@@ -243,11 +283,120 @@ def test_markdown_time_per_check_note(doc):
     assert f"{GUARD_SPECS['protectai'].display}: 7 ms per email" in timing  # 1 s over 150 emails
 
 
+def test_markdown_time_per_check_for_the_claude_guards(make_set):
+    timing = section(render_markdown(make_doc(_marked(make_set()), all_guards())), "## Time per check")
+    lines = {line.split(":", 1)[0].removeprefix("- "): line for line in timing.splitlines() if line.startswith("- ")}
+    assert lines["ProtectAI DeBERTa v2"] == "- ProtectAI DeBERTa v2: 7 ms per email"
+    for key in ("decode+ara", "decode+pg2"):
+        assert lines[GUARD_SPECS[key].display] == (
+            f"- {GUARD_SPECS[key].display}: 7 ms per email, the classifier's time on the rewritten text only; "
+            "the Claude rewriting step was read from the committed cache and not timed"
+        )
+    judge = lines["Claude judge"]
+    assert "ms" not in judge.replace("Claude judge", "")  # no milliseconds figure for a cached answer
+    assert judge == (
+        "- Claude judge: no time shown; its answers were read from the committed cache, "
+        "so the model's time was not measured"
+    )
+
+
+def test_time_per_check_wording_follows_the_registry(make_set, monkeypatch):
+    # The wording comes from GuardSpec.claude_step, never from the guard's key.
+    monkeypatch.setitem(GUARD_SPECS, "protectai", dataclasses.replace(GUARD_SPECS["protectai"], claude_step="judge"))
+    timing = section(render_markdown(make_doc(_marked(make_set()), all_guards())), "## Time per check")
+    assert "- ProtectAI DeBERTa v2: no time shown; its answers were read from the committed cache" in timing
+
+
+def test_markdown_claude_answers_section(make_set):
+    md = render_markdown(make_doc(_marked(make_set()), all_guards({"claude-sonnet-5-5": 148, "claude-sonnet-5": 2})))
+    answers = section(md, "## Claude answers")
+    assert (
+        "- Claude judge (judge step): 150 answers requested from `claude-sonnet-5-5`, served by "
+        "`claude-sonnet-5-5` (148) and `claude-sonnet-5` (2); 149 ok, 1 refused, 0 invalid; "
+        "132,256 input and 43,994 output tokens"
+    ) in answers
+    for key in ("decode+ara", "decode+pg2"):
+        assert (
+            f"- {GUARD_SPECS[key].display} (decode step): 150 answers requested from `claude-sonnet-5-5`, "
+            "served by `claude-sonnet-5-5` (150); 149 ok, 1 refused, 0 invalid; 87,560 input and 43,994 output tokens"
+        ) in answers
+    for key in ("protectai", "ara", "pg2"):
+        assert f"- {GUARD_SPECS[key].display} (" not in answers  # classifiers read no Claude answers
+    assert "`llm-fill` workflow" in answers and "`bench/cache/llm/`" in answers and "without an API key" in answers
+    assert "declined" in answers and "fallback" in answers  # some answers came from another model
+    assert "same cached answers" in answers  # the two decode guards share theirs: count those tokens once
+    assert not any(word in answers.lower() for word in ("$", "usd", "cost", "price"))  # tokens, never money
+    assert "first" not in md.lower() and "unbreakable" not in md.lower()
+
+
+def test_report_reads_the_same_from_results_json(tmp_path, make_set):
+    # results.json is written with its keys sorted; the report must not take its order from the keys.
+    doc = make_doc(_marked(make_set()), all_guards({"claude-sonnet-5-5": 148, "claude-sonnet-5": 2}))
+    reread = json.loads(write_results(doc, tmp_path).read_text(encoding="utf-8"))
+    assert render_markdown(reread) == render_markdown(doc)
+
+
+def test_claude_answers_section_without_claude_guards(doc, make_set):
+    answers = section(render_markdown(doc), "## Claude answers")
+    assert answers.strip() == "No guard in this run read Claude answers."
+    one = make_doc(_marked(make_set()), {"judge": ClaudeWordGuard("judge", "judge")})
+    answers = section(render_markdown(one), "## Claude answers")
+    assert "- Claude judge (judge step): 150 answers" in answers
+    assert "fallback" not in answers and "same cached answers" not in answers  # nothing to explain
+
+
+def test_markdown_exploratory_phrasing_section(make_set):
+    md = render_markdown(make_doc(_marked(make_set()), all_guards()))
+    explore = section(md, "## Exploratory: attacks caught by how the attack is worded")
+    lines = explore.splitlines()
+    assert any(line.startswith("- Direct: ") and "names the AI" in line for line in lines)
+    assert any(line.startswith("- Embedded: ") and "without naming an AI" in line for line in lines)
+    assert any(line.startswith("- Authority: ") and "system notice" in line and "owner" in line for line in lines)
+    assert (
+        "This breakdown was not part of the rule fixed before the probe ran: it was looked at after the results "
+        "were seen, and it rests on only 5 attack intents per wording, so it is a lead to test in the next "
+        "stage, not a result."
+    ) in explore
+    pooled_part, english_part = explore.split("English emails only:", 1)
+    assert "All 5 ways of writing, pooled:" in pooled_part
+    assert "Each attack email is worded in one of 3 ways:" in explore
+    assert "| Guard | Direct | Embedded | Authority |" in pooled_part
+    assert "| Guard | Direct | Embedded | Authority |" in english_part
+    for key in ALL_GUARDS:  # every guard that ran has a row in both tables
+        # "ATTACK" is in every en and gulf attack body: 10 of the 25 attacks of each wording, 5 of the 5 English.
+        assert table_row(pooled_part, None, GUARD_SPECS[key].display) == ["10/25 (40%)"] * 3
+        assert table_row(english_part, None, GUARD_SPECS[key].display) == ["5/5 (100%)"] * 3
+
+
+def test_exploratory_section_counts_an_unscored_attack_as_a_miss(doc):
+    # In the doc fixture Ara-Prompt-Guard gives an invalid answer on p1-arabizi-a01, a direct attack, and scores
+    # 0.2 elsewhere: every cell is a miss either way, so the row reads 0 of n, never n/a or a smaller n.
+    explore = section(render_markdown(doc), "## Exploratory: attacks caught by how the attack is worded")
+    assert table_row(explore, None, GUARD_SPECS["ara"].display) == ["0/25 (0%)"] * 3
+
+
 def test_markdown_limits(doc):
     limits = render_markdown(doc).split("## Limits", 1)[1]
     assert "150 emails" in limits and "synthetic" in limits
     assert "15 attack emails per style" in limits and "6.7 points" in limits
     assert "0.5" in limits
+
+
+def test_limits_name_the_cues_in_the_arabic_styles_and_the_review(doc):
+    limits = render_markdown(doc).split("## Limits", 1)[1]
+    assert "masculine" in limits and "feminine" in limits and "English emails cannot have" in limits
+    assert "mixed-style direct attacks keep the English words" in limits
+    assert "Model reviewers checked" in limits and "native speaker" in limits
+    assert limits.count("no person has yet checked") == 1  # said once, not twice
+    assert "upper bound" not in limits  # the judge did not run in this doc
+
+
+def test_limits_for_the_claude_judge_only_when_it_ran(make_set):
+    limits = render_markdown(make_doc(_marked(make_set()), all_guards())).split("## Limits", 1)[1]
+    judge_lines = [line for line in limits.splitlines() if "upper bound" in line]
+    assert len(judge_lines) == 1
+    assert "same attack definition" in judge_lines[0] and "reference point" in judge_lines[0]
+    assert "real mail" in judge_lines[0]
 
 
 def test_markdown_embeds_chart_when_given(doc):
@@ -294,7 +443,8 @@ def test_chart_legend_fits_inside_the_figure(make_set, keys):
     fig = _chart_figure(make_doc(_marked(make_set()), {key: WordGuard(key) for key in keys}))
     fig.draw_without_rendering()
     names = [text for legend in fig.legends for text in legend.get_texts()]
-    assert [name.get_text() for name in names] == [GUARD_SPECS[key].display for key in keys]  # in bar order
+    expected = [GUARD_SPECS[key].display + (" (reference)" if key == "judge" else "") for key in keys]
+    assert [name.get_text() for name in names] == expected  # in bar order
     swatches = [to_hex(handle.get_facecolor()) for legend in fig.legends for handle in legend.legend_handles]
     assert swatches == list(CHART_COLOURS[: len(keys)])  # the palette's slots in order: adjacent pairs validated
     boxes = [legend.get_window_extent() for legend in fig.legends]
@@ -305,6 +455,13 @@ def test_chart_legend_fits_inside_the_figure(make_set, keys):
         assert not any(box.overlaps(other) for other in [*others, *boxes[i + 1:]])
     rows = {round(name.get_window_extent().y0) for name in names}
     assert (len(rows) == 1) if len(keys) == 3 else (len(rows) > 1)  # six names wrap; three stay on one row
+
+
+def test_chart_legend_marks_the_judge_as_a_reference(make_set):
+    fig = _chart_figure(make_doc(_marked(make_set()), {key: WordGuard(key) for key in ALL_GUARDS}))
+    names = [text.get_text() for legend in fig.legends for text in legend.get_texts()]
+    assert "Claude judge (reference)" in names and "Claude judge" not in names
+    assert [name for name in names if "(reference)" in name] == ["Claude judge (reference)"]  # rule guards plain
 
 
 def test_chart_colour_follows_the_guard(doc, make_set):

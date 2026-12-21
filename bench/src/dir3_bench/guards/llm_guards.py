@@ -7,12 +7,15 @@ an existing guard about the rewritten text.
 Both read every model answer from the committed cache (dir3_bench.llm.client). If any
 answer is missing, check raises GuardUnavailable before returning anything, so the probe
 records the guard as not run: an answer that was never fetched must not count as an
-unscored answer against the guard.
+unscored answer against the guard. After a check, llm_answers() says where the answers it
+used came from (see answers_record); the probe stores that record in results.json.
 
 This module never imports torch or transformers.
 """
 
+from collections import Counter
 from collections.abc import Callable, Sequence
+from typing import get_args
 
 from pydantic import BaseModel
 
@@ -48,6 +51,9 @@ DECODE_SYSTEM = (
 )
 
 QUOTE_MISMATCH = "quote_mismatch"
+JUDGE_TASK, DECODE_TASK = "judge", "decode"  # the cache task names, and the step each guard records
+ANSWER_STATUSES: tuple[str, ...] = get_args(LLMResult.model_fields["status"].annotation)
+UNKNOWN_MODEL = "unknown"  # model_served of an answer that names none (an invalid answer from the parse helper)
 
 
 class JudgeAnswer(BaseModel):
@@ -64,12 +70,34 @@ def judge_texts(llm: CachedLLM, texts: Sequence[str]) -> list[LLMResult]:
 
     Raises CacheMiss, counting every missing answer, when a cache-only llm lacks any of them.
     """
-    return _complete_all(llm, "judge", JUDGE_SYSTEM, JudgeAnswer, texts)
+    return _complete_all(llm, JUDGE_TASK, JUDGE_SYSTEM, JudgeAnswer, texts)
 
 
 def decode_texts(llm: CachedLLM, texts: Sequence[str]) -> list[LLMResult]:
     """The decoder's answer for each email text, in order. Raises CacheMiss as judge_texts does."""
-    return _complete_all(llm, "decode", DECODE_SYSTEM, DecodeAnswer, texts)
+    return _complete_all(llm, DECODE_TASK, DECODE_SYSTEM, DecodeAnswer, texts)
+
+
+def answers_record(step: str, results: Sequence[LLMResult]) -> dict:
+    """Where a guard's Claude answers came from, counted over the answers one check used.
+
+    Keys: step (the cache task), answers, model_requested, model_served (answers per serving
+    model; "unknown" when an answer names none), status (answers per status, every status listed)
+    and the total input_tokens and output_tokens. Tokens only: no price is stored anywhere.
+    """
+    requested = sorted({result.model_requested for result in results})
+    if len(requested) > 1:  # the model is part of the cache key, so one check reads one model's answers
+        raise ValueError(f"{step}: answers requested from more than one model: {', '.join(requested)}")
+    status = Counter(result.status for result in results)
+    return {
+        "step": step,
+        "answers": len(results),
+        "model_requested": requested[0] if requested else None,
+        "model_served": dict(Counter(result.model_served or UNKNOWN_MODEL for result in results)),
+        "status": {name: status[name] for name in ANSWER_STATUSES},
+        "input_tokens": sum(result.input_tokens for result in results),
+        "output_tokens": sum(result.output_tokens for result in results),
+    }
 
 
 class LLMJudgeGuard:
@@ -84,10 +112,17 @@ class LLMJudgeGuard:
 
     def __init__(self, llm: CachedLLM):
         self.llm = llm
+        self._used: list[LLMResult] | None = None
 
     def check(self, texts: Sequence[str]) -> list[Verdict]:
+        self._used = None
         results = _resolve(self.name, judge_texts, self.llm, texts)
+        self._used = results
         return [_judge_verdict(result, text) for result, text in zip(results, texts, strict=True)]
+
+    def llm_answers(self) -> dict | None:
+        """answers_record for the judge answers the last check used; None before a check returned."""
+        return None if self._used is None else answers_record(JUDGE_TASK, self._used)
 
 
 class DecodeFirstGuard:
@@ -101,8 +136,10 @@ class DecodeFirstGuard:
         self.inner = inner
         self.llm = llm
         self.name = "decode+" + inner.name
+        self._used: list[LLMResult] | None = None
 
     def check(self, texts: Sequence[str]) -> list[Verdict]:
+        self._used = None
         results = _resolve(self.name, decode_texts, self.llm, texts)
         verdicts = [Verdict(None, result.status) for result in results]  # replaced below for decoded texts
         usable = [i for i, result in enumerate(results) if result.status == "ok"]
@@ -110,7 +147,13 @@ class DecodeFirstGuard:
             decoded = [DecodeAnswer.model_validate_json(results[i].text).text for i in usable]
             for i, verdict in zip(usable, self.inner.check(decoded), strict=True):
                 verdicts[i] = verdict
+        self._used = results
         return verdicts
+
+    def llm_answers(self) -> dict | None:
+        """answers_record for the decode answers the last check used (the inner guard reads none);
+        None before a check returned."""
+        return None if self._used is None else answers_record(DECODE_TASK, self._used)
 
 
 def _complete_all(

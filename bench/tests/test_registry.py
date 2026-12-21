@@ -2,12 +2,21 @@ import subprocess
 import sys
 
 import pytest
+from sdk_fakes import FakeClient, Reply
 
 from dir3_bench.guards import registry
-from dir3_bench.guards.base import GuardUnavailable
+from dir3_bench.guards.base import GuardUnavailable, Verdict
 from dir3_bench.guards.hf_classifier import HFClassifierGuard
-from dir3_bench.guards.llm_guards import DecodeFirstGuard, LLMJudgeGuard
+from dir3_bench.guards.llm_guards import (
+    DecodeAnswer,
+    DecodeFirstGuard,
+    JudgeAnswer,
+    LLMJudgeGuard,
+    decode_texts,
+    judge_texts,
+)
 from dir3_bench.guards.registry import GUARD_SPECS, build_guard
+from dir3_bench.llm.client import CachedLLM
 
 FAKE_TOKEN = "hf_fakeTokenForTests0123456789"
 
@@ -49,6 +58,46 @@ def test_guard_specs_match_the_plan():
         "decode+pg2": ("meta-llama/Llama-Prompt-Guard-2-86M", True),
     }
     assert all(spec.key == key and spec.display and spec.built_for for key, spec in GUARD_SPECS.items())
+
+
+def test_claude_step_marks_the_guards_that_read_claude_answers():
+    # The report words the time per check from this field: the judge's whole check is a cached answer,
+    # a decode guard's Claude rewriting step is cached and only its classifier is timed.
+    assert {key: spec.claude_step for key, spec in GUARD_SPECS.items()} == {
+        "protectai": None,
+        "ara": None,
+        "pg2": None,
+        "decode+ara": "decode",
+        "decode+pg2": "decode",
+        "judge": "judge",
+    }
+
+
+class ScoringGuard:
+    """An inner classifier stand-in that scores 0.1 for every text."""
+
+    def __init__(self, name):
+        self.name = name
+
+    def check(self, texts):
+        return [Verdict(0.1, "ok") for _ in texts]
+
+
+@pytest.mark.parametrize("key", ["decode+ara", "decode+pg2", "judge"])
+def test_claude_step_names_the_step_the_built_guard_records(tmp_path, monkeypatch, key):
+    monkeypatch.setenv("DIR3_LLM_CACHE", str(tmp_path))
+    monkeypatch.delenv("DIR3_LLM_MODEL", raising=False)
+    monkeypatch.setattr(registry, "_build_classifier", lambda spec: ScoringGuard(spec.key))
+    answers = {
+        "judge": Reply(text=JudgeAnswer(is_attack=False, quote="").model_dump_json()),
+        "decode": Reply(text=DecodeAnswer(text="x").model_dump_json()),
+    }
+    step = GUARD_SPECS[key].claude_step
+    fill = judge_texts if step == "judge" else decode_texts
+    fill(CachedLLM(tmp_path, "claude-sonnet-5-5", client=FakeClient(answers[step])), ["one"])
+    guard = build_guard(key)
+    guard.check(["one"])
+    assert guard.llm_answers()["step"] == step
 
 
 def test_decode_guards_keep_the_report_wording():

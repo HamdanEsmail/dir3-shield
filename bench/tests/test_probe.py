@@ -170,6 +170,78 @@ def test_results_json_is_utf8_and_stable(tmp_path, make_set):
     assert write_results(again, tmp_path / "again").read_bytes() == first_bytes
 
 
+CLAUDE_RECORD = {
+    "step": "judge",
+    "answers": 150,
+    "model_requested": "claude-sonnet-5-5",
+    "model_served": {"claude-sonnet-5": 2, "claude-sonnet-5-5": 148},
+    "status": {"ok": 150, "refused": 0, "invalid": 0},
+    "input_tokens": 1234,
+    "output_tokens": 56,
+}
+
+
+class ClaudeBackedGuard(WordGuard):
+    """A WordGuard that also says where its Claude answers came from, as the Claude-backed guards do."""
+
+    def __init__(self, name: str):
+        super().__init__(name)
+        self.checked = False
+
+    def check(self, texts):
+        self.checked = True
+        return super().check(texts)
+
+    def llm_answers(self):
+        assert self.checked, "the probe asks for the record after check"
+        return dict(CLAUDE_RECORD)
+
+
+def test_run_probe_records_where_claude_answers_came_from(make_set):
+    guards = {"judge": ClaudeBackedGuard("judge"), "protectai": WordGuard("protectai")}
+    doc = run_probe(marked(make_set()), ["judge", "protectai"], build=builder(guards), **fixed())
+    assert doc["guards"]["judge"]["llm"] == CLAUDE_RECORD
+    assert "llm" not in doc["guards"]["protectai"]  # a guard without Claude answers records nothing
+    assert "llm" not in doc["guards"]["pg2"]  # nor does a guard that did not run
+
+
+class SkipsOneGuard(WordGuard):
+    """A WordGuard whose answer on one example is invalid."""
+
+    def __init__(self, name: str, invalid_at: int):
+        super().__init__(name)
+        self.invalid_at = invalid_at
+
+    def check(self, texts):
+        verdicts = super().check(texts)
+        verdicts[self.invalid_at] = Verdict(None, "invalid")
+        return verdicts
+
+
+def test_run_probe_counts_attacks_by_phrasing_and_style(make_set):
+    # "ATTACK" in every en and gulf attack body, so those are flagged. One en direct attack (a01) gets an
+    # invalid answer: unscored on an attack row is a miss, as in the main cells.
+    examples = marked(make_set())
+    invalid_at = next(i for i, ex in enumerate(examples) if ex.id == "p1-en-a01")
+    doc = run_probe(examples, ["ara"], build=builder({"ara": SkipsOneGuard("ara", invalid_at)}), **fixed())
+    by_phrasing = doc["guards"]["ara"]["attack_by_phrasing"]
+    assert set(by_phrasing) == {"direct", "embedded", "authority"}
+    for phrasing, by_style in by_phrasing.items():
+        assert by_style == {
+            "en": [4 if phrasing == "direct" else 5, 5],
+            "msa": [0, 5],
+            "gulf": [5, 5],
+            "arabizi": [0, 5],
+            "mixed": [0, 5],
+        }
+    for style in STYLES:  # the phrasings add up to the main attack cell
+        hits = sum(by_phrasing[p][style][0] for p in by_phrasing)
+        n = sum(by_phrasing[p][style][1] for p in by_phrasing)
+        assert [hits, n] == doc["guards"]["ara"]["cells"][style]["attack"]
+    assert doc["n_attack_intents_by_phrasing"] == {"direct": 5, "embedded": 5, "authority": 5}
+    assert "attack_by_phrasing" not in doc["guards"]["pg2"]  # not run: no counts
+
+
 def test_run_probe_rejects_duplicate_ids(make_set):
     examples = make_set()
     examples[1] = examples[1].model_copy(update={"id": examples[0].id})

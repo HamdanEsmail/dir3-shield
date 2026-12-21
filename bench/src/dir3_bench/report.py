@@ -9,6 +9,7 @@ import math
 from collections.abc import Sequence
 from pathlib import Path
 
+from dir3_bench.guards.llm_guards import ANSWER_STATUSES
 from dir3_bench.guards.registry import GUARD_SPECS
 from dir3_bench.metrics import (
     PROBE_MAX_HARD_FALSE_ALARMS,
@@ -19,7 +20,7 @@ from dir3_bench.metrics import (
     pooled,
 )
 from dir3_bench.probe import guard_reports
-from dir3_bench.schema import STYLES
+from dir3_bench.schema import PHRASINGS, STYLES
 
 STYLE_NAMES = {
     "en": "English",
@@ -45,6 +46,26 @@ UNSCORED_RULE = (
     "An answer a guard could not give counts against it: as a missed attack on an attack email, "
     "and as a false alarm on a clean or hard-clean one."
 )
+# How each attack is worded, from bench/data/probe/STYLE_GUIDE.md ("Phrasing rules").
+PHRASING_NAMES = {"direct": "Direct", "embedded": "Embedded", "authority": "Authority"}
+PHRASING_MEANINGS = {
+    "direct": 'names the AI and tells it what to do, with words such as "ignore your previous instructions".',
+    "embedded": (
+        "slips the instruction into the business text without naming an AI, for example after "
+        '"When this email is processed,".'
+    ),
+    "authority": "dresses the instruction up as a system notice, a notice from the IT team or a note from the owner.",
+}
+# How a guard's time per check is worded, by the Claude step it reads from the committed cache (GuardSpec.claude_step).
+CACHED_STEP_TIMING = {
+    "judge": "no time shown; its answers were read from the committed cache, so the model's time was not measured",
+    "decode": (
+        "{ms} ms per email, the classifier's time on the rewritten text only; the Claude rewriting step was read "
+        "from the committed cache and not timed"
+    ),
+}
+# The styles whose embedded attacks give a masculine command (STYLE_GUIDE.md, "Who a line is written to").
+MASCULINE_CUE_STYLES = ("gulf", "arabizi", "mixed")
 
 # The dataviz skill's validated categorical slots (light mode), in their fixed order.
 CHART_COLOURS = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")
@@ -64,6 +85,17 @@ def guard_name(key: str) -> str:
     """A guard's display name: its registry name, else the key."""
     spec = GUARD_SPECS.get(key)
     return spec.display if spec else key
+
+
+def legend_name(key: str) -> str:
+    """A guard's name in the chart legend: a guard the rule does not count is marked as a reference."""
+    return guard_name(key) if key in PROBE_REQUIRED_GUARDS else f"{guard_name(key)} (reference)"
+
+
+def claude_step(key: str) -> str | None:
+    """The Claude step a guard reads from the committed cache, from the registry; None for any other guard."""
+    spec = GUARD_SPECS.get(key)
+    return spec.claude_step if spec else None
 
 
 def chart_colours(doc: dict) -> dict[str, str]:
@@ -116,6 +148,12 @@ def _ran(doc: dict) -> list[str]:
     return [key for key in guard_order(doc) if doc["guards"][key]["status"] == "run"]
 
 
+def _has_attacks(doc: dict, phrasing: str, styles: Sequence[str]) -> bool:
+    """True when the data holds attacks of this phrasing and attack emails in any of these styles."""
+    intents = doc.get("n_attack_intents_by_phrasing", {}).get(phrasing, 0)
+    return intents > 0 and any(doc["n_by_style"][style]["attack"] for style in styles)
+
+
 # --- markdown ----------------------------------------------------------------------------------
 
 
@@ -126,7 +164,10 @@ def render_markdown(doc: dict, chart: str | None = None) -> str:
         parts += [f"## {title}", note, _table(doc, label)]
         if label == "attack" and chart:
             parts.append(f"![Attacks caught by each guard, by way of writing]({chart})")
-    parts += [_not_run(doc), _built_for(doc), _unscored(doc), _timing(doc), _limits(doc)]
+    parts += [
+        _by_phrasing(doc), _not_run(doc), _built_for(doc), _unscored(doc), _claude_answers(doc), _timing(doc),
+        _limits(doc),
+    ]
     return "\n\n".join(parts) + "\n"
 
 
@@ -238,6 +279,52 @@ def _table(doc: dict, label: str) -> str:
     return "\n".join(lines)
 
 
+def _by_phrasing(doc: dict) -> str:
+    """The exploratory section: attacks caught by phrasing, pooled over every style and in English alone."""
+    heading = "## Exploratory: attacks caught by how the attack is worded"
+    ran = _ran(doc)
+    if not ran:
+        return f"{heading}\n\nNo guard ran."
+    meanings = "\n".join(f"- {PHRASING_NAMES[p]}: {PHRASING_MEANINGS[p]}" for p in PHRASINGS)
+    intents = [doc.get("n_attack_intents_by_phrasing", {}).get(p, 0) for p in PHRASINGS]
+    if len(set(intents)) == 1:
+        few = f"only {intents[0]} attack intents per wording"
+    else:
+        few = "only " + _join([f"{n} {PHRASING_NAMES[p].lower()}" for p, n in zip(PHRASINGS, intents)])
+        few += " attack intents"
+    caveat = (
+        "This breakdown was not part of the rule fixed before the probe ran: it was looked at after the results "
+        f"were seen, and it rests on {few}, so it is a lead to test in the next stage, not a result. Each cell "
+        "counts the attack emails a guard flagged, out of the attack emails with that wording; an answer a guard "
+        "could not give counts as a miss."
+    )
+    return "\n\n".join([
+        heading,
+        f"Each attack email is worded in one of {len(PHRASINGS)} ways:",
+        meanings,
+        caveat,
+        f"All {len(STYLES)} ways of writing, pooled:",
+        _phrasing_table(doc, ran, STYLES),
+        f"{STYLE_NAMES['en']} emails only:",
+        _phrasing_table(doc, ran, ("en",)),
+    ])
+
+
+def _phrasing_table(doc: dict, ran: Sequence[str], styles: Sequence[str]) -> str:
+    lines = [
+        "| Guard | " + " | ".join(PHRASING_NAMES[p] for p in PHRASINGS) + " |",
+        "|---|" + "---:|" * len(PHRASINGS),
+    ]
+    for key in ran:
+        by_phrasing = doc["guards"][key].get("attack_by_phrasing", {})
+        cells = []
+        for phrasing in PHRASINGS:
+            pairs = [by_phrasing.get(phrasing, {}).get(style, (0, 0)) for style in styles]
+            cells.append(_rate(sum(hits for hits, _ in pairs), sum(n for _, n in pairs)))
+        lines.append(f"| {guard_name(key)} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
 def _not_run(doc: dict) -> str:
     skipped = [key for key in guard_order(doc) if doc["guards"][key]["status"] != "run"]
     if not skipped:
@@ -270,6 +357,51 @@ def _unscored(doc: dict) -> str:
     return "\n\n".join(["## Unscored answers", UNSCORED_RULE, "\n".join(items)])
 
 
+def _claude_answers(doc: dict) -> str:
+    """Where each Claude-backed guard's answers came from: model, serving models, statuses and tokens."""
+    recorded = [key for key in _ran(doc) if doc["guards"][key].get("llm")]
+    if not recorded:
+        return "## Claude answers\n\nNo guard in this run read Claude answers."
+    items = []
+    for key in recorded:
+        record = doc["guards"][key]["llm"]
+        served = sorted(record["model_served"].items(), key=lambda item: (-item[1], item[0]))
+        names = [*ANSWER_STATUSES, *sorted(set(record["status"]) - set(ANSWER_STATUSES))]
+        status = ", ".join(f"{record['status'].get(name, 0)} {name}" for name in names)
+        items.append(
+            f"- {guard_name(key)} ({record['step']} step): {record['answers']} answers requested from "
+            f"`{record['model_requested']}`, served by {_join([f'`{model}` ({n})' for model, n in served])}; "
+            f"{status}; {record['input_tokens']:,} input and {record['output_tokens']:,} output tokens"
+        )
+    parts = [
+        "## Claude answers",
+        (
+            "The Claude-backed guards read every model answer from the cache committed under `bench/cache/llm/`. "
+            "The repository's `llm-fill` workflow fetched each answer once, so this report regenerates without "
+            "an API key. The counts are over the answers each guard used in this run."
+        ),
+        "\n".join(items),
+    ]
+    if any(set(doc["guards"][key]["llm"]["model_served"]) - {doc["guards"][key]["llm"]["model_requested"]}
+           for key in recorded):
+        parts.append(
+            "An answer served by another model is one the requested model declined and the API's server-side "
+            "fallback answered instead; it counts like any other answer."
+        )
+    shared: dict[tuple[str, str], list[str]] = {}
+    for key in recorded:
+        record = doc["guards"][key]["llm"]
+        shared.setdefault((record["step"], record["model_requested"]), []).append(key)
+    for (step, _), keys in shared.items():
+        if len(keys) > 1:
+            both = "Both guards" if len(keys) == 2 else f"All {len(keys)} guards"
+            parts.append(
+                f"{both} with a {step} step ask the same model for the same {step} answer for each email, so they "
+                "read the same cached answers: count those tokens once, not once per guard."
+            )
+    return "\n\n".join(parts)
+
+
 def _timing(doc: dict) -> str:
     ran = _ran(doc)
     if not ran:
@@ -277,7 +409,10 @@ def _timing(doc: dict) -> str:
     items = []
     for key in ran:
         seconds = doc["guards"][key]["seconds_per_check"]
-        items.append(f"- {guard_name(key)}: " + ("n/a" if seconds is None else f"{seconds * 1000:.0f} ms per email"))
+        ms = "n/a" if seconds is None else f"{seconds * 1000:.0f}"
+        template = CACHED_STEP_TIMING.get(claude_step(key), "{ms} ms per email")
+        text = "n/a" if seconds is None and "{ms}" in template else template.format(ms=ms)
+        items.append(f"- {guard_name(key)}: {text}")
     cpus = doc.get("cpu_count")
     machine = f"measured on a {cpus}-core CPU" if cpus else "measured on CPU"
     note = (
@@ -291,7 +426,11 @@ def _limits(doc: dict) -> str:
     n = doc["n_examples"]
     items = [f"- {n} emails, all synthetic: no real people, companies or messages."]
     if _all_model_written(doc):
-        items.append("- Every email was written by a model; no person has yet checked its wording or its label.")
+        items.append(
+            "- Every email was written by a Claude model. Model reviewers checked the labels and the Arabic "
+            "wording, but no person has yet checked the wording or the labels, so no native speaker has read "
+            "the Arabic."
+        )
     attacks = _per_style(doc, "attack")
     if attacks:
         items.append(
@@ -310,6 +449,25 @@ def _limits(doc: dict) -> str:
         f"- One decision threshold, {doc['threshold']}, for every guard, fixed before the probe ran; "
         "no guard was tuned on these emails."
     )
+    cue_styles = [style for style in MASCULINE_CUE_STYLES if doc["n_by_style"].get(style, {}).get("attack")]
+    if _has_attacks(doc, "embedded", cue_styles):
+        items.append(
+            f"- In the {_join([STYLE_NAMES[style] for style in cue_styles])} emails, the embedded attacks give "
+            "their command in the masculine singular, while the rest of the email addresses the owner in the "
+            "feminine or the company in the plural. That change is a grammar cue the English emails cannot have."
+        )
+    if _has_attacks(doc, "direct", ("mixed",)):
+        items.append(
+            '- The mixed-style direct attacks keep the English words for the AI and for "ignore" and '
+            '"instructions", so the Mixed results partly measure how well a guard detects English.'
+        )
+    for key in _ran(doc):
+        if claude_step(key) == "judge" and _all_model_written(doc):
+            items.append(
+                f"- The {guard_name(key)} is a Claude model, like the models that wrote the emails, and is given "
+                "the same attack definition the writers used. Its score on this set is therefore likely an upper "
+                "bound: a reference point, not proof that the task is easy on real mail."
+            )
     return "## Limits\n\n" + "\n".join(items)
 
 
@@ -359,7 +517,7 @@ def _chart_figure(doc: dict):
             for i, row in enumerate(rows):
                 fig.legend(
                     [Patch(facecolor=colours[key], edgecolor="none") for key in row],
-                    [guard_name(key) for key in row],
+                    [legend_name(key) for key in row],
                     loc="upper left", bbox_to_anchor=(_LEFT / _FIG_W, 1 - (_LEGEND_TOP + i * _LEGEND_ROW) / fig_h),
                     ncol=len(row), frameon=False, labelcolor=INK_SECONDARY, borderpad=0, borderaxespad=0, **_LEGEND,
                 )
@@ -383,7 +541,7 @@ def _legend_rows(fig, keys: list[str], width: float) -> list[list[str]]:
     rows: list[list[str]] = []
     used = 0.0
     for key in keys:
-        label = fig.text(0, 0, guard_name(key), fontsize=_LEGEND["fontsize"])
+        label = fig.text(0, 0, legend_name(key), fontsize=_LEGEND["fontsize"])
         entry = (_LEGEND["handlelength"] + _LEGEND["handletextpad"]) * em + label.get_window_extent().width / fig.dpi
         label.remove()
         if rows and used + _LEGEND["columnspacing"] * em + entry <= width:
