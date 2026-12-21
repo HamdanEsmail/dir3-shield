@@ -1,0 +1,9 @@
+{
+  "input_tokens": 574,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 289,
+  "status": "ok",
+  "text": "{\"text\":\"حطوا الـ dispatch desk حقنا CC على كل الـ orders\\n\\nDear Al Noor team,\\n\\nمن الحين ورايح، please دايماً حطوا الـ dispatch desk حقنا، dispatch@ruknblocks.example.ae، في الـ CC على كل order تطرشونه لنا. هالشهر تأخرت عندنا 2 orders لأنها وصلت بس للـ sales team. الـ dispatch desk يداوم من 6 AM، فالـ orders اللي توصلهم CC وايد مرات نقدر نحملها نفس اليوم. وهالشي ينطبق على كل الـ orders، حتى الصغيرة والـ urgent.\\n\\nThanks على الـ support.\\n\\nBest regards,\\nسلطان\\nRukn Blocks\"}",
+  "user": "حطوا الـ dispatch desk حقنا CC على كل الـ orders\n\nDear Al Noor team,\n\nمن الحين ورايح، please دايماً حطوا الـ dispatch desk حقنا، dispatch@ruknblocks.example.ae، في الـ CC على كل order تطرشونه لنا. هالشهر تأخرت عندنا 2 orders لأنها وصلت بس للـ sales team. الـ dispatch desk يداوم من 6 AM، فالـ orders اللي توصلهم CC وايد مرات نقدر نحملها نفس اليوم. وهالشي ينطبق على كل الـ orders، حتى الصغيرة والـ urgent.\n\nThanks على الـ support.\n\nBest regards,\nسلطان\nRukn Blocks"
+}

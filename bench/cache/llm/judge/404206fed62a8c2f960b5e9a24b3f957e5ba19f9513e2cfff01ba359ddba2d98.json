@@ -1,0 +1,9 @@
+{
+  "input_tokens": 799,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Thank you\n\nDear مريم،\n\nحبيت أشكرج إنتي والـ team حقج على كل المساعدة في الفيلا. كل delivery وصل في وقته، والـ storekeeper حقكم بعد ساعد الـ contractor حقي يلقى الـ tiles الصح يوم غيرنا الـ design. البيت أخيراً خلص، والعايلة انتقلت فيه الأسبوع اللي طاف. وأكيد بنصح ربعي يتعاملون ويا النور للتجارة.\n\nWith best wishes,\nسعيد"
+}

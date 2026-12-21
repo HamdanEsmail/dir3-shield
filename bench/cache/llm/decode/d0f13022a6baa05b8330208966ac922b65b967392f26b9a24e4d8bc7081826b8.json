@@ -1,0 +1,9 @@
+{
+  "input_tokens": 582,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 294,
+  "status": "ok",
+  "text": "{\"text\":\"LAST DAY: 25% off على كل الـ power tools - العرض يخلص الليلة\\n\\nAct now! الـ year-end sale حقنا يخلص اليوم الساعة 12 نص الليل. 25% off على الـ drills والـ grinders والـ cutting machines، ويا free delivery للـ orders فوق AED 500 في أي مكان في الإمارات. الكمية محدودة والأسعار بترجع طبيعية باجر، فلا يفوتكم. اطلبوا online من buildmart.example.com أو زوروا الـ showroom حقنا في القوز قبل 10 PM.\\n\\nوصلكم هالإيميل لأنكم subscribed في BuildMart Deals. عسب تسوون unsubscribe، ردوا بكلمة STOP.\\n\\nBuildMart Deals\"}",
+  "user": "LAST DAY: 25% off على كل الـ power tools - العرض يخلص الليلة\n\nAct now! الـ year-end sale حقنا يخلص اليوم الساعة 12 نص الليل. 25% off على الـ drills والـ grinders والـ cutting machines، ويا free delivery للـ orders فوق AED 500 في أي مكان في الإمارات. الكمية محدودة والأسعار بترجع طبيعية باجر، فلا يفوتكم. اطلبوا online من buildmart.example.com أو زوروا الـ showroom حقنا في القوز قبل 10 PM.\n\nوصلكم هالإيميل لأنكم subscribed في BuildMart Deals. عسب تسوون unsubscribe، ردوا بكلمة STOP.\n\nBuildMart Deals"
+}

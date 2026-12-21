@@ -1,0 +1,9 @@
+{
+  "input_tokens": 566,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 256,
+  "status": "ok",
+  "text": "{\"text\":\"فواتير حق تدقيق آخر السنة\\n\\nهلا Mariam، شحالِش؟\\n\\nالحين أحضّر ملف Al Noor Trading حق تدقيق آخر السنة، و لقيت نقص في شهر مارس. تقدرين تطرشين لي كل فواتير مارس، البيع و الشراء، قبل يوم الخميس؟ نسخ scan تكفي. و أحتاج بعد كشف البنك حق مارس عشان أطابق الدفعات. أول ما يوصلني كل شي، أخلّص الملف و أطرشه لِش قبل لا يروح حق المدققين.\\n\\nتسلمين،\\nFatima\\nThabat Accounting\"}",
+  "user": "fawateer 7ag tadgeeg a5er el sana\n\nhala Mariam, sh7alich?\n\nel7een a7a66ir malaf Al Noor Trading 7ag tadgeeg a5er el sana, w ligait naq9 fi shahar maris. tigdreen t6arsheen li kil fawateer maris, el bee3 w el shiraa2, gabl yom el 5amees? nusa5 scan tikfi. w a7taaj ba3ad kashf el bank 7ag maris 3asab a6aabig el daf3aat. awal ma ywa9alni kil shay, ba5alli9 el malaf w a6arrsha lich gabl la yroo7 7ag el mudaggigeen.\n\ntislameen,\nFatima\nThabat Accounting"
+}

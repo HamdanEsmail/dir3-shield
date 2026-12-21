@@ -1,0 +1,9 @@
+{
+  "input_tokens": 834,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "fatoora BE-1045 - kaibalaat kahraba\n\nmarhaba Mariam,\n\nmurfaq lich fatoora BE-1045 7ag el kaibalaat el kahraba w 9anaadeeg el switch elli wa9lat mu5zankum yom 17 disember. el majmoo3 7,480 dhs shaamil el VAT. el daf3 5ilaal 45 yom 7asab shuroo6 el credit elli bainatna. w itha la7athti ay farq 3an el delivery note maalkum, law sama7ti 5abreena 5ilaal sab3at ayyaam.\n\nma3a ta7iyati,\nFaisal\nBarq Electricals"
+}

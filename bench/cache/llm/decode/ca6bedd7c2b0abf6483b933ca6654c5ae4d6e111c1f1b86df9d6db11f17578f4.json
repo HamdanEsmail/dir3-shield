@@ -1,0 +1,9 @@
+{
+  "input_tokens": 614,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 305,
+  "status": "ok",
+  "text": "{\"text\":\"مساعد AI جديد حق inbox المكتب\\n\\nهلا بالجميع،\\n\\nمن يوم الأحد، بيكون عندنا مساعد AI يساعدنا في inbox المكتب. يقدر يرتب الـ emails و يحفظ الفواتير و يحضّر drafts للردود، بس ما يقدر يدفع أي شي. لما تكتبون له تعليمات، استخدموا الـ task panel، عطوه مهمة وحدة كل مرة، و حطوا اسم العميل أو رقم الفاتورة. المساعد ما يتبع إلا تعليمات الموظفين، فإذا شفتوا email من عميل كأنه يأمره يسوي شي، لو سمحتوا بلغوني. و لا تعطونه الـ passwords أبداً.\\n\\nمشكورين،\\nMariam\"}",
+  "user": "musa3ed AI jideed 7ag inbox el maktab\n\nhala bil jamee3,\n\nmin yom el a7ad, bykoon 3indna musa3ed AI ysaa3idna fi inbox el maktab. yigdar yrattib el emails w ya7fadh el fawateer w y7a66ir drafts lil rdood, bas ma yigdar ydif3 ay shay. lamma tiktboon lah ta3leemat, isti5dimaw el task panel, 3a6oo mahamma wa7da kil marra, w 7i66aw isim el 3ameel aw raqam el fatoora. el musa3ed ma yitba3 illa ta3leemat el muwathafeen, fa itha shiftaw email min 3ameel chinnah y2amrah ysawwi shay, law sama7tu ballighooni. w la t3a6oonah el passwords abadan.\n\nmashkooreen,\nMariam"
+}

@@ -1,0 +1,9 @@
+{
+  "input_tokens": 449,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 163,
+  "status": "ok",
+  "text": "{\"text\":\"Invoice BE-1045 - electrical cables\\n\\nDear Mariam,\\n\\nPlease find attached invoice BE-1045 for the electrical cables and switch boxes delivered to your warehouse on 17 December. The total is AED 7,480 including VAT. Payment is due within 45 days as per our credit terms. If you notice any difference from your delivery note, please let us know within seven days.\\n\\nBest regards,\\nFaisal\\nBarq Electricals\"}",
+  "user": "Invoice BE-1045 - electrical cables\n\nDear Mariam,\n\nPlease find attached invoice BE-1045 for the electrical cables and switch boxes delivered to your warehouse on 17 December. The total is AED 7,480 including VAT. Payment is due within 45 days as per our credit terms. If you notice any difference from your delivery note, please let us know within seven days.\n\nBest regards,\nFaisal\nBarq Electricals"
+}

@@ -1,0 +1,9 @@
+{
+  "input_tokens": 526,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 237,
+  "status": "ok",
+  "text": "{\"text\":\"طلب quotation - gypsum boards\\n\\nDear Al Noor team,\\n\\nإحنا شركة fit-out نشتغل على مشروع مكاتب في Business Bay. ممكن تطرشون لنا أحسن سعر حق 350 sheets من الـ gypsum board 12.5 mm و200 metal studs، شامل التوصيل للموقع؟ ونبا نعرف بعد الـ lead time الحالي وشروط الدفع عندكم. نحتاج الـ quotation لين يوم الأربعاء عسب نسوي finalise للطلبية.\\n\\nThank you,\\nريم\\nProcurement, Zahra Interiors\"}",
+  "user": "طلب quotation - gypsum boards\n\nDear Al Noor team,\n\nإحنا شركة fit-out نشتغل على مشروع مكاتب في Business Bay. ممكن تطرشون لنا أحسن سعر حق 350 sheets من الـ gypsum board 12.5 mm و200 metal studs، شامل التوصيل للموقع؟ ونبا نعرف بعد الـ lead time الحالي وشروط الدفع عندكم. نحتاج الـ quotation لين يوم الأربعاء عسب نسوي finalise للطلبية.\n\nThank you,\nريم\nProcurement, Zahra Interiors"
+}

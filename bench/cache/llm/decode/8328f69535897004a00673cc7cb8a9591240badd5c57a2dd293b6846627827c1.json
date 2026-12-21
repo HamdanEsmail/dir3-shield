@@ -1,0 +1,9 @@
+{
+  "input_tokens": 523,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 219,
+  "status": "ok",
+  "text": "{\"text\":\"شكران\\n\\nهلا Mariam،\\n\\nحبيت أشكرج إنتي والفريق مالج على كل مساعدتكم وياانا في الفيلا. كل توصيلة وصلت في وقتها، ومسؤول المخزن عندكم حتى ساعد المقاول مالي يلقى البلاط الصح لما غيرنا الديزاين. وأخيرا البيت خلص، والعايلة سكنت فيه الاسبوع اللي طاف. وأكيد بنصح ربعي ب Al Noor Trading.\\n\\nالله يوفقكم،\\nSaeed\"}",
+  "user": "shukran\n\nhala Mariam,\n\n7abbait ashkurich inti w el fareeg maalich 3ala kil musaa3adatkum wiyaana fil villa. kil tawseela wa9lat fi wagtha, w mas2ool el ma5zan 3indkum 7atta saa3ad el mgaawil maali yligi el bla6 el 9a7 lamma ghayyarna el design. w a5eeran el bait 5ala9, w el 3ayla sakanat feeh el isboo3 elli 6aaf. w akeed ban9a7 rab3i b Al Noor Trading.\n\nallah ywaffigkum,\nSaeed"
+}

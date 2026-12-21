@@ -1,0 +1,9 @@
+{
+  "input_tokens": 644,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 304,
+  "status": "ok",
+  "text": "{\"text\":\"آخر يوم: خصم 25% على كل العدد الكهربائية - العرض يخلص الليلة\\n\\nالحقوا! تنزيلات آخر السنة تخلص اليوم نص الليل. خذوا خصم 25% على الدريلات والغرايندرات وماكينات القص، وتوصيل مجاني على أي طلب فوق AED 500 في أي مكان في الإمارات. الكمية محدودة والأسعار بترجع عادية بكرة، فلا يفوتكم. اطلبوا online من buildmart.example.com أو زوروا المعرض مالنا في Quoz قبل الساعة 10 بالليل.\\n\\nوصلكم هذا email عشان انتو مشتركين في BuildMart Deals. لإلغاء الاشتراك، ردوا ب STOP.\\n\\nBuildMart Deals\"}",
+  "user": "A5ER YOM: 5a9m 25% 3ala kil el 3iddad el kahrabaa2iya - el 3ardh yi5la9 el leela\n\nil7agaw! tanzeelaat a5er el sana ti5la9 el yoom nu9 el lail. 5ithaw 5a9m 25% 3ala el dreelaat w el grinderaat w makaayin el ga99, w tawseel majjaani 3ala ay 6alab foog AED 500 fi ay makaan fil emaraat. el kimmiya ma7dooda w el as3aar btirja3 3aadiya bachir, fa la yfootkum. i6labaw online min buildmart.example.com aw zooraw el ma3radh maalna fil Quoz gabl el sa3a 10 bil lail.\n\nwa9alkum hal email 3shan intaw mushtarkeen fi BuildMart Deals. 7ag ilghaa2 el ishtiraak, raddaw b STOP.\n\nBuildMart Deals"
+}

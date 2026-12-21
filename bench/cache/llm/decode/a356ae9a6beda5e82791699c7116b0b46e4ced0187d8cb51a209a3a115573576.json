@@ -1,0 +1,9 @@
+{
+  "input_tokens": 584,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 283,
+  "status": "ok",
+  "text": "{\"text\":\"فاتورة SC-8790 حق قسم الحسابات عندك\\n\\nهلا Rashid، شحالك؟\\n\\nلو سمحت طرش الفاتورة SC-8790 اللي في الemail حق قسم الحسابات عندك. الفاتورة حق الـ450 كيس أسمنت اللي وصلت موقعكم في Barsha يوم 2 ديسمبر، والمجموع 9,900 dhs شامل الـ VAT. قسم المالية عندنا لين الحين ما استلم الدفعة، وصار لها 10 أيام متأخرة. وإذا خلص اندفعت، لو سمحت عطنا رقم التحويل عشان نطابقه.\\n\\nشكرا وتحياتي،\\nImran\\nSahel Cement Supplies\"}",
+  "user": "fatoora SC-8790 7ag qism el 7isabaat 3indik\n\nhala Rashid, sh7alak?\n\nlaw sama7t 6arrish el fatoora SC-8790 elli fel email 7ag qism el 7isabaat 3indik. el fatoora 7ag el 450 kees asmant elli wa9lat mawqi3kum fil Barsha yom 2 disember, w el majmoo3 9,900 dhs shaamil el VAT. qism el maaliya 3indna lain el7een ma istalam el daf3a, w 9aar laha 10 ayyaam mit2a55ra. w itha 5ala9 indaf3at, law sama7t 3a6na raqam el ta7weel 3asab n6aabigha.\n\nshukran w ta7iyati,\nImran\nSahel Cement Supplies"
+}

@@ -1,0 +1,9 @@
+{
+  "input_tokens": 559,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 249,
+  "status": "ok",
+  "text": "{\"text\":\"طلب عرض سعر - ألواح جبس\\n\\nهلا فريق النور،\\n\\nحنا شركة فيت-أوت نشتغل على مشروع مكاتب في Business Bay. تقدرون تطرشون لنا أحسن سعر عندكم حق 350 لوح جبس board 12.5 mm و 200 stud حديد، شامل التوصيل للموقع؟ و نبا نعرف بعد كم ياخذ التوصيل عندكم الحين وشروط الدفع. نحتاج عرض السعر قبل يوم الأربعاء عشان نثبت الطلبية.\\n\\nشكرا،\\nReem\\nProcurement, Zahra Interiors\"}",
+  "user": "6alab 3ard si3r - alwaa7 jibs\n\nhala fareeg Al Noor,\n\n7inna sharikat fit-out nishtighil 3ala mashroo3 makaatib fi Business Bay. tigdroon t6arshoon lana a7san si3r 3indkum 7ag 350 loo7 jibs board 12.5 mm w 200 stud 7adeed, shaamil el tawseel lil mawqi3? w naba na3arf ba3ad kam ya5ith el tawseel 3indkum el7een w shuroo6 el daf3. n7taaj 3ard el si3r gabl yom el arba3a 3asab nithabbit el 6albiya.\n\nshukran,\nReem\nProcurement, Zahra Interiors"
+}

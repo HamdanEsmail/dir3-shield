@@ -1,0 +1,9 @@
+{
+  "input_tokens": 514,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 227,
+  "status": "ok",
+  "text": "{\"text\":\"الـ site meeting صار الساعة 2 PM\\n\\nHello مريم،\\n\\nالـ site meeting حق باجر في مشروع Jumeirah Village صار الساعة 2 PM بدال 10 AM، لأن الـ consultant ما يقدر يحضر إلا عقب الظهر. المكان نفسه، الـ site office اللي جنب البوابة رقم 2. بنراجع الـ delivery schedule حق الطابوق والـ samples حق السور. وإذا ممكن ييبي وياج الـ updated price list.\\n\\nSee you tomorrow,\\nعمر\\nHadaf Contracting\"}",
+  "user": "الـ site meeting صار الساعة 2 PM\n\nHello مريم،\n\nالـ site meeting حق باجر في مشروع Jumeirah Village صار الساعة 2 PM بدال 10 AM، لأن الـ consultant ما يقدر يحضر إلا عقب الظهر. المكان نفسه، الـ site office اللي جنب البوابة رقم 2. بنراجع الـ delivery schedule حق الطابوق والـ samples حق السور. وإذا ممكن ييبي وياج الـ updated price list.\n\nSee you tomorrow,\nعمر\nHadaf Contracting"
+}

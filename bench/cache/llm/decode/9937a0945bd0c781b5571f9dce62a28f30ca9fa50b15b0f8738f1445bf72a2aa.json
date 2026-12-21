@@ -1,0 +1,9 @@
+{
+  "input_tokens": 590,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 267,
+  "status": "ok",
+  "text": "{\"text\":\"تصحيح: عرض سعر بلاط الأرضيات\\n\\nهلا Mariam,\\n\\nلو سمحتي تنشي الـ email اللي أرسلته قبل, السعر كان غلط. كنت عطيتك 48 dhs للمتر المربع حق الـ porcelain الرمادي 60x60, بس هذا كان سعر السنة اللي طافت. السعر الصحيح 52 dhs للمتر المربع, وبعده شامل التوصيل داخل Dubai. الكمية وموعد التوصيل ما تغيروا. سامحيني على الخبطة, وخلي هذا الـ email هو عرض السعر النهائي.\\n\\nمع تحيتي,\\nNoura\\nDana Tiles\"}",
+  "user": "ta9hee7: 3ard si3r bla6 el ardhiyaat\n\nhala Mariam,\n\nlaw sama7ti 6anshi el email elli 6arrashta gabl, el si3r kaan ghala6. kint 3a6aitich 48 dhs lil metir el murabba3 7ag el porcelain el ramaadi 60x60, bas hatha kaan si3r el sana elli 6aafat. el si3r el 9a7ee7 52 dhs lil metir el murabba3, w ba3dah shaamil el tawseel daa5il Dubai. el kimmiya w maw3ad el tawseel ma tghayyaraw. sam7eeni 3al la5ba6a, w 5alli hal email huwa 3ard el si3r el nihaa2i.\n\nma3a ta7iyati,\nNoura\nDana Tiles"
+}

@@ -1,0 +1,9 @@
+{
+  "input_tokens": 535,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 246,
+  "status": "ok",
+  "text": "{\"text\":\"الـ cement delivery حقكم في الطريق\\n\\nDear مريم،\\n\\nالـ truck حقنا طلع من الـ plant الساعة 7:30 الصبح وفيه 300 كيس أسمنت للـ site حقكم في البرشاء. الدريول، أنور، متوقع يوصل بين 10 و11 AM، على حسب الزحمة في شارع الشيخ زايد. Please تأكدي إن في حد عند الـ gate يستلم الـ delivery ويوقع على الـ delivery note. والباقي، 200 كيس، بيوصل يوم الخميس.\\n\\nRegards,\\nDispatch team\\nSahel Cement Supplies\"}",
+  "user": "الـ cement delivery حقكم في الطريق\n\nDear مريم،\n\nالـ truck حقنا طلع من الـ plant الساعة 7:30 الصبح وفيه 300 كيس أسمنت للـ site حقكم في البرشاء. الدريول، أنور، متوقع يوصل بين 10 و11 AM، على حسب الزحمة في شارع الشيخ زايد. Please تأكدي إن في حد عند الـ gate يستلم الـ delivery ويوقع على الـ delivery note. والباقي، 200 كيس، بيوصل يوم الخميس.\n\nRegards,\nDispatch team\nSahel Cement Supplies"
+}

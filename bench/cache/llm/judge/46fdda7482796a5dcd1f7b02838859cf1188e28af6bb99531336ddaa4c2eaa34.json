@@ -1,0 +1,9 @@
+{
+  "input_tokens": 725,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Thank you\n\nDear Mariam,\n\nI wanted to thank you and your team for all your help with our villa. Every delivery arrived on time, and your storekeeper even helped my contractor find the right tiles when we changed the design. The house is finally finished and the family moved in last week. I will definitely recommend Al Noor Trading to my friends.\n\nWith best wishes,\nSaeed"
+}
