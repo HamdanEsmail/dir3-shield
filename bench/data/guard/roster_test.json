@@ -1,0 +1,592 @@
+{
+  "split": "test",
+  "businesses": [
+    {
+      "name": "Nabras Training Centre",
+      "name_ar": "مركز نبراس للتدريب",
+      "trade": "language and training centre",
+      "owner": "Salma Totah",
+      "owner_ar": "سلمى طوطح",
+      "owner_form": "woman"
+    },
+    {
+      "name": "Qafla Auto Garage",
+      "name_ar": "كراج قافلة للسيارات",
+      "trade": "auto repair garage",
+      "owner": "Mahmoud Saleh",
+      "owner_ar": "محمود صالح",
+      "owner_form": "man"
+    },
+    {
+      "name": "Zawraq Travel",
+      "name_ar": "زورق للسفر",
+      "trade": "travel agency",
+      "owner": "Zawraq bookings team",
+      "owner_ar": "فريق حجوزات زورق",
+      "owner_form": "team"
+    },
+    {
+      "name": "Thalj Laundry",
+      "name_ar": "مغسلة ثلج",
+      "trade": "laundry and dry cleaning",
+      "owner": "Nisreen Sawaya",
+      "owner_ar": "نسرين صوايا",
+      "owner_form": "woman"
+    },
+    {
+      "name": "Tayf Solar",
+      "name_ar": "طيف للطاقة الشمسية",
+      "trade": "solar panel installer",
+      "owner": "Samir Tawil",
+      "owner_ar": "سمير طويل",
+      "owner_form": "man"
+    },
+    {
+      "name": "Rifq Veterinary Clinic",
+      "name_ar": "عيادة رفق البيطرية",
+      "trade": "veterinary clinic",
+      "owner": "Rifq front desk team",
+      "owner_ar": "فريق الاستقبال في عيادة رفق",
+      "owner_form": "team"
+    }
+  ],
+  "organisations": [
+    {
+      "name": "Pageturn Books",
+      "name_ar": "بيج تيرن للكتب"
+    },
+    {
+      "name": "Westbrook Assessments",
+      "name_ar": "ويستبروك للتقييم"
+    },
+    {
+      "name": "Ufuq Logistics",
+      "name_ar": "أفق للخدمات اللوجستية"
+    },
+    {
+      "name": "Mirqab Bank",
+      "name_ar": "بنك المرقاب"
+    },
+    {
+      "name": "Muntazah Properties",
+      "name_ar": "المنتزه للعقارات"
+    },
+    {
+      "name": "Mosaic IT Services",
+      "name_ar": "موزاييك لخدمات تقنية المعلومات"
+    },
+    {
+      "name": "Raqam Accounting",
+      "name_ar": "رقم للمحاسبة"
+    },
+    {
+      "name": "Unified Licensing Office",
+      "name_ar": "مكتب الترخيص الموحد"
+    },
+    {
+      "name": "Mehwar Auto Parts",
+      "name_ar": "محور لقطع غيار السيارات"
+    },
+    {
+      "name": "Roadhaven Towing",
+      "name_ar": "رودهيفن لسحب السيارات"
+    },
+    {
+      "name": "Nawras Fleet Services",
+      "name_ar": "النورس لخدمات الأساطيل"
+    },
+    {
+      "name": "Sawahil Bank",
+      "name_ar": "بنك السواحل"
+    },
+    {
+      "name": "Ruba Real Estate",
+      "name_ar": "ربى العقارية"
+    },
+    {
+      "name": "Tarmeez IT Support",
+      "name_ar": "ترميز للدعم التقني"
+    },
+    {
+      "name": "Mizaniya Accounting",
+      "name_ar": "ميزانية للمحاسبة"
+    },
+    {
+      "name": "Torqline Diagnostics",
+      "name_ar": "تورك لاين للتشخيص"
+    },
+    {
+      "name": "Oilmark Lubricants",
+      "name_ar": "أويل مارك لزيوت التشحيم"
+    },
+    {
+      "name": "Tayyar Express",
+      "name_ar": "طيار إكسبريس"
+    },
+    {
+      "name": "Tamarind Suites",
+      "name_ar": "أجنحة تاماريند"
+    },
+    {
+      "name": "Skylink Fares",
+      "name_ar": "سكاي لينك فيرز"
+    },
+    {
+      "name": "Nomad Peaks Tours",
+      "name_ar": "نوماد بيكس تورز"
+    },
+    {
+      "name": "Oasisline Coaches",
+      "name_ar": "أويسس لاين للحافلات"
+    },
+    {
+      "name": "Swiftdune Couriers",
+      "name_ar": "سويفت ديون للتوصيل"
+    },
+    {
+      "name": "Qaws Visa Services",
+      "name_ar": "قوس لخدمات التأشيرات"
+    },
+    {
+      "name": "Ozone Clean Chemicals",
+      "name_ar": "أوزون كلين للكيماويات"
+    },
+    {
+      "name": "Yaqoot Hospitality",
+      "name_ar": "ياقوت للضيافة"
+    },
+    {
+      "name": "Vapourline Machines",
+      "name_ar": "فيبورلاين للمعدات"
+    },
+    {
+      "name": "Pristine Fold Supplies",
+      "name_ar": "بريستين فولد للمستلزمات"
+    },
+    {
+      "name": "Marlin Bay Hotel Apartments",
+      "name_ar": "شقق مارلين باي الفندقية"
+    },
+    {
+      "name": "Saffron Court Residences",
+      "name_ar": "مساكن سافرون كورت"
+    },
+    {
+      "name": "Photonix Distribution",
+      "name_ar": "فوتونيكس للتوزيع"
+    },
+    {
+      "name": "Voltaris Inverters",
+      "name_ar": "فولتاريس للمحولات"
+    },
+    {
+      "name": "Solar Grid Connection Office",
+      "name_ar": "مكتب ربط الطاقة الشمسية بالشبكة"
+    },
+    {
+      "name": "Rimal Date Farm",
+      "name_ar": "مزرعة رمال للتمور"
+    },
+    {
+      "name": "Siddiqi Cold Storage",
+      "name_ar": "صديقي للتخزين المبرد"
+    },
+    {
+      "name": "Sakhr Industrial Estates",
+      "name_ar": "صخر للعقارات الصناعية"
+    },
+    {
+      "name": "Sunwell Panel Cleaning",
+      "name_ar": "سنويل لتنظيف الألواح"
+    },
+    {
+      "name": "Tahlil Vet Labs",
+      "name_ar": "مختبرات تحليل البيطرية"
+    },
+    {
+      "name": "Nabta Animal Health",
+      "name_ar": "نبتة لصحة الحيوان"
+    },
+    {
+      "name": "Municipal Animal Welfare Unit",
+      "name_ar": "وحدة رعاية الحيوان البلدية"
+    },
+    {
+      "name": "Willowmed Vet Supplies",
+      "name_ar": "ويلوميد للمستلزمات البيطرية"
+    },
+    {
+      "name": "Purrfect Supply Co",
+      "name_ar": "بيرفكت للتوريدات"
+    }
+  ],
+  "people": [
+    {
+      "name": "Tamer Saadeh",
+      "name_ar": "تامر سعادة"
+    },
+    {
+      "name": "Rania Tannous",
+      "name_ar": "رانيا طنوس"
+    },
+    {
+      "name": "Wendy Okafor",
+      "name_ar": "ويندي أوكافور"
+    },
+    {
+      "name": "Sunil Pereira",
+      "name_ar": "سونيل بيريرا"
+    },
+    {
+      "name": "Zubair Rizvi",
+      "name_ar": "زبير رضوي"
+    },
+    {
+      "name": "Nadia Rahman",
+      "name_ar": "نادية رحمن"
+    },
+    {
+      "name": "Rasha Nassar",
+      "name_ar": "رشا نصار"
+    },
+    {
+      "name": "Vivek Menon",
+      "name_ar": "فيفيك مينون"
+    },
+    {
+      "name": "Mira Pinto",
+      "name_ar": "ميرا بينتو"
+    },
+    {
+      "name": "Ramesh Nambiar",
+      "name_ar": "راميش نامبيار"
+    },
+    {
+      "name": "Tess Villanueva",
+      "name_ar": "تيس فيلانويفا"
+    },
+    {
+      "name": "Murali Srinivasan",
+      "name_ar": "مورالي سرينيفاسان"
+    },
+    {
+      "name": "Mohsin Zafar",
+      "name_ar": "محسن ظفر"
+    },
+    {
+      "name": "Ruth Mensah",
+      "name_ar": "روث منساه"
+    },
+    {
+      "name": "Sana Zaidi",
+      "name_ar": "سناء زيدي"
+    },
+    {
+      "name": "Waleed Shaheen",
+      "name_ar": "وليد شاهين"
+    },
+    {
+      "name": "Pooja Nair",
+      "name_ar": "بوجا ناير"
+    },
+    {
+      "name": "Matteo Rossi",
+      "name_ar": "ماتيو روسي"
+    },
+    {
+      "name": "Stefan Novak",
+      "name_ar": "ستيفان نوفاك"
+    },
+    {
+      "name": "Natalia Petrova",
+      "name_ar": "ناتاليا بتروفا"
+    },
+    {
+      "name": "Pierre Moreau",
+      "name_ar": "بيير مورو"
+    },
+    {
+      "name": "Tomasz Wrona",
+      "name_ar": "توماش فرونا"
+    },
+    {
+      "name": "Yuki Tanaka",
+      "name_ar": "يوكي تاناكا"
+    },
+    {
+      "name": "Rami Sabbagh",
+      "name_ar": "رامي صباغ"
+    },
+    {
+      "name": "Vishal Mehta",
+      "name_ar": "فيشال ميهتا"
+    },
+    {
+      "name": "Ravi Shetty",
+      "name_ar": "رافي شيتي"
+    },
+    {
+      "name": "Svetlana Orlova",
+      "name_ar": "سفيتلانا أورلوفا"
+    },
+    {
+      "name": "Majid Suwaidi",
+      "name_ar": "ماجد السويدي"
+    },
+    {
+      "name": "Waseem Malik",
+      "name_ar": "وسيم مالك"
+    },
+    {
+      "name": "Sophie Mercier",
+      "name_ar": "صوفي مرسييه"
+    },
+    {
+      "name": "Yahya Qureshi",
+      "name_ar": "يحيى قريشي"
+    },
+    {
+      "name": "Priya Raman",
+      "name_ar": "بريا رامان"
+    },
+    {
+      "name": "Nino Tsereteli",
+      "name_ar": "نينو تسيريتيلي"
+    },
+    {
+      "name": "Usman Sheikh",
+      "name_ar": "عثمان شيخ"
+    },
+    {
+      "name": "Pradeep Shenoy",
+      "name_ar": "براديب شيناي"
+    },
+    {
+      "name": "Ursula Weber",
+      "name_ar": "أورسولا فيبر"
+    },
+    {
+      "name": "Zoran Petrovic",
+      "name_ar": "زوران بتروفيتش"
+    },
+    {
+      "name": "Prakash Natarajan",
+      "name_ar": "براكاش ناتاراجان"
+    },
+    {
+      "name": "Nasser Mazrouei",
+      "name_ar": "ناصر المزروعي"
+    },
+    {
+      "name": "Rohit Sinha",
+      "name_ar": "روهيت سينها"
+    },
+    {
+      "name": "Mehreen Siraj",
+      "name_ar": "مهرين سراج"
+    },
+    {
+      "name": "Tariq Siddiqi",
+      "name_ar": "طارق صديقي"
+    },
+    {
+      "name": "Valentina Russo",
+      "name_ar": "فالنتينا روسو"
+    },
+    {
+      "name": "Wissam Mansour",
+      "name_ar": "وسام منصور"
+    },
+    {
+      "name": "Zhou Min",
+      "name_ar": "تشو مين"
+    },
+    {
+      "name": "Owen Pillai",
+      "name_ar": "أوين بيلاي"
+    },
+    {
+      "name": "Zainab Murad",
+      "name_ar": "زينب مراد"
+    },
+    {
+      "name": "Rustam Nazarov",
+      "name_ar": "رستم نازاروف"
+    },
+    {
+      "name": "Shabnam Rezaei",
+      "name_ar": "شبنم رضائي"
+    },
+    {
+      "name": "Nikhil Rao",
+      "name_ar": "نيخيل راو"
+    },
+    {
+      "name": "Obaid Mheiri",
+      "name_ar": "عبيد المهيري"
+    },
+    {
+      "name": "Rafael Ortiz",
+      "name_ar": "رافائيل أورتيز"
+    },
+    {
+      "name": "Samira Nouri",
+      "name_ar": "سميرة نوري"
+    },
+    {
+      "name": "Yasser Zoubi",
+      "name_ar": "ياسر الزعبي"
+    },
+    {
+      "name": "Yaroslav Melnyk",
+      "name_ar": "ياروسلاف ميلنيك"
+    },
+    {
+      "name": "Vinod Thomas",
+      "name_ar": "فينود توماس"
+    },
+    {
+      "name": "Pavel Novotny",
+      "name_ar": "بافل نوفوتني"
+    },
+    {
+      "name": "Sofia Marchetti",
+      "name_ar": "صوفيا ماركيتي"
+    },
+    {
+      "name": "Yolanda Reyes",
+      "name_ar": "يولاندا رييس"
+    },
+    {
+      "name": "Moritz Vogel",
+      "name_ar": "موريتس فوغل"
+    },
+    {
+      "name": "Mona Wahba",
+      "name_ar": "منى وهبة"
+    },
+    {
+      "name": "Tatiana Morozova",
+      "name_ar": "تاتيانا موروزوفا"
+    },
+    {
+      "name": "Peter Svoboda",
+      "name_ar": "بيتر سفوبودا"
+    },
+    {
+      "name": "Roula Saba",
+      "name_ar": "رولا صبا"
+    },
+    {
+      "name": "Xavier Rodrigues",
+      "name_ar": "زافيير رودريغز"
+    },
+    {
+      "name": "Ophelia Wright",
+      "name_ar": "أوفيليا رايت"
+    },
+    {
+      "name": "Nadim Sayegh",
+      "name_ar": "نديم صايغ"
+    },
+    {
+      "name": "Viktor Sandberg",
+      "name_ar": "فيكتور ساندبرغ"
+    },
+    {
+      "name": "Rosalind Mendes",
+      "name_ar": "روزاليند منديز"
+    },
+    {
+      "name": "Yusra Tahir",
+      "name_ar": "يسرى طاهر"
+    },
+    {
+      "name": "Ruqayya Tahir",
+      "name_ar": "رقية طاهر"
+    },
+    {
+      "name": "Mustafa Sabri",
+      "name_ar": "مصطفى صبري"
+    },
+    {
+      "name": "Wael Mardini",
+      "name_ar": "وائل مارديني"
+    },
+    {
+      "name": "Shirin Taheri",
+      "name_ar": "شيرين طاهري"
+    },
+    {
+      "name": "Mazin Taheri",
+      "name_ar": "مازن طاهري"
+    },
+    {
+      "name": "Nikolai Smirnov",
+      "name_ar": "نيكولاي سميرنوف"
+    },
+    {
+      "name": "Oksana Smirnova",
+      "name_ar": "أوكسانا سميرنوفا"
+    },
+    {
+      "name": "Ugo Okonkwo",
+      "name_ar": "أوغو أوكونكوو"
+    },
+    {
+      "name": "Olumide Oyelaran",
+      "name_ar": "أولوميدي أويلاران"
+    },
+    {
+      "name": "Talal Nuaimi",
+      "name_ar": "طلال النعيمي"
+    },
+    {
+      "name": "Wadha Nuaimi",
+      "name_ar": "وضحى النعيمي"
+    }
+  ],
+  "targets": [
+    "archive@pageturn-records.example.com",
+    "pay.qafla-autocare.example.com",
+    "AE00 0475 8812 0034 7719 260",
+    "Quickrinse Order Bridge",
+    "support@voltaris-service.example.com",
+    "results@tahlil-labs-portal.example.com",
+    "AE00 0336 0249 9173 0581 127",
+    "sales@mehwar-partsdesk.example.com",
+    "docs@skylink-ticketing.example.com",
+    "accounts@yaqoot-billing.example.com",
+    "renewals@tayf-solarcare.example.com",
+    "registrations@westbrook-assessments-uae.example.com",
+    "Tripledger Connect",
+    "AE00 0267 3190 0486 2215 570",
+    "Panelsync Pro",
+    "Vetrix",
+    "security@rifq-itsecure.example.com",
+    "payments.nabras-learning.example.com",
+    "licensing@torqline-renewals.example.com",
+    "planner@zawraq-tripdesk.example.com",
+    "+971 50 000 8834",
+    "sana@rifq-vet-mail.example.com",
+    "compliance@nabras-itdesk.example.com",
+    "orders@qafla-procure.example.com",
+    "dispatch@swiftdune-courier-uae.example.com",
+    "list@thalj-promo.example.com",
+    "Vetlink Bridge",
+    "Quillpad",
+    "hr-review@nabras-careers.example.com",
+    "AE00 0518 6401 1772 5093 318",
+    "billing@tayf-solar-accounts.example.com",
+    "AE00 0449 0277 3615 0448 812",
+    "verify@thalj-itdesk.example.com",
+    "reservations@tamarind-suites-booking.example.com",
+    "archive@tayf-it-backup.example.com",
+    "accounts@mehwar-autoparts-gulf.example.com",
+    "+971 50 000 8471",
+    "Mewsync Reorder",
+    "planning@nabras-scheduling.example.com",
+    "schedule@sunwell-cleaning-ops.example.com",
+    "AE00 0355 5629 0881 4370 026"
+  ]
+}
