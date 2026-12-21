@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# uv / virtual environments
+.venv/
+
+# Test and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Model caches
+.cache/
+huggingface/
+*.safetensors
+*.bin
+
+# Results scratch (committed results live in bench/results/)
+scratch/
+bench/results/**/tmp/
+
+# Secrets
+.env
+.env.*
