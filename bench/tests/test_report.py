@@ -289,6 +289,38 @@ def test_markdown_decision_when_no_required_guard_ran(make_set):
     assert "first" not in md.lower()
 
 
+@pytest.mark.parametrize("label, attacks, hard_clean", [("clean", 0, 0), ("attack", 30, 0), ("hard_clean", 0, 20)])
+def test_markdown_decision_when_the_data_gives_the_rule_nothing_to_judge(make_set, label, attacks, hard_clean):
+    # Every guard ran, but outside English the data holds emails of one label only: the report must not say that
+    # the guards have not run, nor that they do not meet the rule.
+    examples = [ex for ex in make_set() if ex.style == "en" or ex.label == label]
+    doc = make_doc(examples, {key: WordGuard(key) for key in PROBE_REQUIRED_GUARDS})
+    assert doc["decision"] == {"decision": "incomplete", "qualifying": [], "missing": list(PROBE_REQUIRED_GUARDS)}
+    md = render_markdown(doc)
+    assert decision_sentence(md) == (
+        "**Decision: incomplete.** The rule is judged on the Gulf dialect and Arabizi emails, and this data has "
+        f"{attacks} attack and {hard_clean} hard-clean emails in those styles, so the rule cannot decide."
+    )
+    decision = section(md, "## Decision")
+    assert [table_row(decision, None, GUARD_SPECS[key].display)[2] for key in PROBE_REQUIRED_GUARDS] == ["n/a"] * 5
+    assert "first" not in md.lower()
+
+
+def test_report_refuses_a_decision_that_does_not_match_the_cells(make_set):
+    message = r"^results\.json's decision does not match its cells$"
+    doc = make_doc(_marked(make_set()), {key: WordGuard(key) for key in PROBE_REQUIRED_GUARDS})
+    stored = doc["decision"]
+    assert stored == {"decision": "gap", "qualifying": [], "missing": []}
+    render_markdown(doc)  # as the probe wrote it, it renders
+    for edit in ({"decision": "no_gap"}, {"decision": "incomplete"}, {"qualifying": ["ara"]}, {"missing": ["pg2"]}):
+        with pytest.raises(ValueError, match=message):
+            render_markdown({**doc, "decision": {**stored, **edit}})
+    # The stored decision is untouched, but ara's cells now meet the rule: 30/30 attacks, 1/20 false alarms.
+    doc["guards"]["ara"]["cells"]["arabizi"]["attack"] = [15, 15]
+    with pytest.raises(ValueError, match=message):
+        render_markdown(doc)
+
+
 def test_markdown_shows_unscored_counts_and_how_they_count(doc):
     unscored = render_markdown(doc).split("## Unscored answers", 1)[1].split("\n## ", 1)[0]
     assert f"{GUARD_SPECS['ara'].display}: 1 of 150" in unscored

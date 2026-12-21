@@ -151,7 +151,8 @@ class DecodeFirstGuard:
     def check(self, texts: Sequence[str]) -> list[Verdict]:
         self._used = None
         results = _resolve(self.name, decode_texts, self.llm, texts)
-        verdicts = [Verdict(None, result.status) for result in results]  # replaced below for decoded texts
+        # None keeps a decoded text's place until the inner guard's verdict replaces it below.
+        verdicts = [None if result.status == "ok" else Verdict(None, result.status) for result in results]
         usable = [i for i, result in enumerate(results) if result.status == "ok"]
         if usable:
             decoded = [DecodeAnswer.model_validate_json(results[i].text).text for i in usable]

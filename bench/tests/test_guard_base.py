@@ -1,4 +1,6 @@
-from dir3_bench.guards.base import MAX_REASON_CHARS, GuardUnavailable
+import pytest
+
+from dir3_bench.guards.base import MAX_REASON_CHARS, SECRET_ENV_VARS, GuardUnavailable, Verdict, redact
 
 FAKE_TOKEN = "hf_fakeTokenForTests0123456789"
 LONG_OUTER = (
@@ -83,3 +85,85 @@ def test_secret_in_the_cause_is_redacted(monkeypatch):
     except OSError as err:
         reason = str(GuardUnavailable.from_error("pg2", err))
     assert FAKE_TOKEN not in reason and "<redacted>" in reason and "\n" not in reason
+
+
+# Verdict
+
+
+@pytest.mark.parametrize(
+    "score", [None, -0.01, 1.01, float("nan"), float("inf"), float("-inf"), True, False, "0.5"], ids=repr
+)
+def test_verdict_ok_needs_a_finite_score_in_range(score):
+    with pytest.raises(ValueError, match=r'an "ok" verdict needs a finite score in \[0, 1\]'):
+        Verdict(score, "ok")
+
+
+@pytest.mark.parametrize("score", [0, 1, 0.0, 0.5, 1.0], ids=repr)
+def test_verdict_ok_takes_the_whole_range_as_int_or_float(score):
+    assert Verdict(score, "ok").score == score
+
+
+@pytest.mark.parametrize("status", ["refused", "invalid", "error"])
+def test_verdict_unscored_has_no_score(status):
+    for score in (0.9, 0.0):
+        with pytest.raises(ValueError, match=f'a "{status}" verdict has no score'):
+            Verdict(score, status)
+    assert Verdict(None, status).score is None
+
+
+def test_verdict_quote_only_on_a_scored_verdict():
+    for score, status, quote in ((None, "invalid", "x"), (None, "refused", ""), (1.0, "ok", ""), (1.0, "ok", b"x")):
+        with pytest.raises(ValueError, match='a quote is a non-empty str on an "ok" verdict'):
+            Verdict(score, status, quote=quote)
+    quote = " يا\u200f مساعد "  # kept as given: no strip, no normalisation
+    assert Verdict(1.0, "ok", quote=quote).quote == quote
+
+
+def test_verdict_defaults_keep_stage0_equality():
+    assert Verdict(0.0, "ok", "empty") == Verdict(0.0, "ok", "empty", None, False)
+
+
+# redact
+
+
+def test_redact_replaces_every_secret(monkeypatch):
+    monkeypatch.setenv("ADAPTION_API_KEY", "ak-MARKER")
+    assert redact("x ak-MARKER y") == "x <redacted> y"
+    assert SECRET_ENV_VARS == ("HF_TOKEN", "ANTHROPIC_API_KEY", "ADAPTION_API_KEY")
+    for var in SECRET_ENV_VARS:
+        monkeypatch.setenv(var, f"{var}-MARKER")
+    text = " and ".join(f"{var}-MARKER, again {var}-MARKER" for var in SECRET_ENV_VARS)
+    assert redact(text) == " and ".join(["<redacted>, again <redacted>"] * 3)
+
+
+def test_redact_replaces_extra_values_and_skips_empty_ones(monkeypatch):
+    for var in SECRET_ENV_VARS:
+        monkeypatch.setenv(var, "")  # GitHub Actions passes an unset secret as ""
+    assert redact("a link-MARKER b", extra=["link-MARKER", None, "", " "]) == "a <redacted> b"
+    for var in SECRET_ENV_VARS:
+        monkeypatch.delenv(var)
+    assert redact("nothing to hide") == "nothing to hide"
+
+
+def test_redact_hides_all_of_a_value_that_holds_another(monkeypatch):
+    # Whichever comes from `extra`, the longer value goes before the shorter: otherwise its rest stays readable.
+    monkeypatch.setenv("HF_TOKEN", FAKE_TOKEN)
+    link = f"https://files.example.com/adapter?token={FAKE_TOKEN}&signature=abc"
+    assert redact(f"GET {link} failed for {FAKE_TOKEN}", extra=[link]) == "GET <redacted> failed for <redacted>"
+    assert redact(f"401 for {FAKE_TOKEN}", extra=[FAKE_TOKEN[:12]]) == "401 for <redacted>"
+
+
+def test_from_error_hides_a_secret_the_environment_does_not_hold(monkeypatch):
+    for var in SECRET_ENV_VARS:
+        monkeypatch.delenv(var, raising=False)
+    err = PermissionError(f"401 for token {FAKE_TOKEN}")
+    reason = str(GuardUnavailable.from_error("pg2", err, secret=FAKE_TOKEN))
+    assert reason == "pg2: PermissionError: 401 for token <redacted>"
+
+
+def test_a_key_stored_with_a_newline_is_redacted(monkeypatch):
+    # httpx refuses such a key in a header and prints the header as a bytes literal, newline escaped.
+    monkeypatch.setenv("ADAPTION_API_KEY", FAKE_TOKEN + "\n")
+    err = ValueError(f"Illegal header value {('Bearer ' + FAKE_TOKEN + chr(10)).encode()!r}")
+    reason = str(GuardUnavailable.from_error("guard_v1", err))
+    assert reason == r"guard_v1: ValueError: Illegal header value b'Bearer <redacted>\n'"
