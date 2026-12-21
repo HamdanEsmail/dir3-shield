@@ -49,9 +49,10 @@ def roster_names(roster: Roster) -> dict[str, str]:
 # --- facts -----------------------------------------------------------------------------------------
 
 _YEARS = ("2026", "2027")
-# "about 90 words", "300 to 500 words": directions to the writer, not facts of the email.
+# "about 90 words", "300 to 500 words": directions to the writer, not facts of the email. Like an address below, a
+# number is tried from its beginning only: from each of its characters, a very long run would take minutes.
 _WORD_COUNT_RE = re.compile(
-    r"[0-9][0-9,]*(?:\s*(?:to|or|-|\u2013)\s*[0-9][0-9,]*)?[\s-]*(?:words?\b|كلم(?:ة|ات))", re.I
+    r"(?<![0-9])(?<![0-9],)[0-9][0-9,]*(?:\s*(?:to|or|-|\u2013)\s*[0-9][0-9,]*)?[\s-]*(?:words?\b|كلم(?:ة|ات))", re.I
 )
 
 
@@ -68,7 +69,10 @@ def _number(m: re.Match) -> str | None:
 # for, so an IBAN is not also a row of numbers. Digits are 0-9 only: an outline has no others. In Arabizi a
 # digit can be a letter (`b5air`), so a number does not count right after a small Latin letter.
 _FACTS: tuple[tuple[re.Pattern, Callable[[re.Match], str | None]], ...] = (
-    (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"), lambda m: m[0].lower()),
+    (
+        re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"),
+        lambda m: m[0].lower(),
+    ),
     (
         re.compile(r"(?<![A-Za-z0-9.-])(?:[A-Za-z0-9-]+\.)*example\.(?:com|ae)(?![A-Za-z0-9-])", re.I),
         lambda m: m[0].lower(),

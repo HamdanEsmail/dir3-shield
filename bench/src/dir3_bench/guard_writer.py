@@ -467,12 +467,12 @@ class _OutlineWriter:
             fallbacks="default",
         ) as stream:
             self.headers = stream.response.headers
-            message, broken_by = _read(stream)
+            message, broken_off = _read(stream, self.model)
         hops = _hops(message)
-        usage = _usage(message, self.model) if broken_by is None else []  # not known when the stream broke off
+        usage = [] if broken_off else _usage(message, self.model)  # not known when the stream broke off
         answer, category, problems = None, None, []
-        if broken_by is not None:
-            category, problems = hops[-1].category, [_describe(broken_by)]
+        if broken_off:
+            category, problems = hops[-1].category if hops else None, [broken_off]
         elif message.stop_reason == "refusal":
             category = message.stop_details.category if message.stop_details else None
         else:
@@ -484,7 +484,7 @@ class _OutlineWriter:
             request_id=self.headers.get("request-id"),
             stop_reason=message.stop_reason,
             refusal_category=category,
-            model_served=None if broken_by else _served_by(message),
+            model_served=None if broken_off else _served_by(message),
             hops=hops,
             usage=usage,
             cost_usd=_cost(usage),
@@ -536,21 +536,29 @@ def write_outline(
 # --- what a response says --------------------------------------------------------------------------
 
 
-def _read(stream) -> tuple[Any, Exception | None]:
-    """The stream's message. If it broke off after a model had declined the request: what had arrived, and the error.
+def _read(stream, requested: str) -> tuple[Any, str | None]:
+    """The stream's message; and how the stream ended, if it ended too early after a model had declined the request.
 
-    Any other error is raised, for the request may be sent again.
+    The stop reason comes last, so a message that has one is whole, even if an error kept the closing event back.
+    Without one, the request had been declined if a fallback block is there, or if the opening event names another
+    model than the one asked for. Otherwise an error is raised, because the request may be sent again.
     """
+    error = None
     try:
-        return stream.get_final_message(), None
+        message = stream.get_final_message()
     except Exception as err:
+        error = err
         try:
-            so_far = stream.current_message_snapshot
+            message = stream.current_message_snapshot
         except AssertionError:  # the SDK's way to say that nothing had arrived
-            so_far = None
-        if so_far is None or not _hops(so_far):
-            raise
-        return so_far, err
+            raise error from None
+    if message.stop_reason:
+        return message, None
+    if _hops(message) or message.model != requested:
+        return message, _describe(error) if error else "the stream ended early"
+    if error:
+        raise error
+    return message, None
 
 
 def _hops(message) -> list[Hop]:
@@ -564,10 +572,11 @@ def _hops(message) -> list[Hop]:
 def _declined(attempt: Attempt) -> bool:
     """Whether the safety filter declined the request, also when a fallback model then answered it.
 
-    A request that went straight to the fallback model has no hop, only that model's entry in the usage.
+    A request that went straight to the fallback model has no hop, only that model's entry in the usage. An attempt
+    that no model served is a stream that broke off after the decline.
     """
     by_fallback = any(entry.kind == "fallback_message" for entry in attempt.usage)
-    return attempt.stop_reason == "refusal" or bool(attempt.hops) or by_fallback
+    return attempt.stop_reason == "refusal" or bool(attempt.hops) or by_fallback or attempt.model_served is None
 
 
 def _answer_text(content: Sequence) -> str:

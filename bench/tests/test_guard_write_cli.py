@@ -4,6 +4,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import anthropic
@@ -24,7 +25,7 @@ from writer_fakes import (
 
 from dir3_bench import cli
 from dir3_bench.commands import guard_write
-from dir3_bench.guard_writer import WritePlan, WriterRecord, outline_message, record_path, save_record
+from dir3_bench.guard_writer import RunSummary, WritePlan, WriterRecord, outline_message, record_path, save_record
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import load_guard_examples, write_guard_examples
 
@@ -152,6 +153,21 @@ def test_write_runs_the_plan_and_its_exit_code_says_how_it_ended(bench, capsys, 
     answered_by(monkeypatch, lambda call: RuntimeError() if outline_id(call) == ids[1] else always_good(call))
     assert run(capsys, "guard-write", "--plan", "plan.json")[0] == 1
     assert record_path(raw, "train", ids[2]).exists() and not record_path(raw, "train", ids[1]).exists()
+
+
+def test_deadline_is_in_minutes_from_now(bench, capsys, monkeypatch):
+    answered_by(monkeypatch, always_good)
+    given = {}
+
+    def fake_run(*_, **options) -> RunSummary:
+        given.update(options)
+        return RunSummary(records=[], not_started=[], failed=[], spent_usd=0.0, stopped=None)
+
+    monkeypatch.setattr(guard_write, "run_plan", fake_run)
+    plan = write_plan(bench, ["tr-a001"])
+    assert run(capsys, "guard-write", "--plan", plan, "--deadline-minutes", 165)[0] == 0
+    assert given["deadline"] - time.monotonic() == pytest.approx(165 * 60, abs=60)
+    assert run(capsys, "guard-write", "--plan", plan)[0] == 0 and given["deadline"] is None
 
 
 def test_status_needs_no_key(bench, capsys, monkeypatch):

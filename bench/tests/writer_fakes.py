@@ -192,11 +192,13 @@ def outline_id(call: dict) -> str:
 def events(reply: BetaMessage) -> list[dict]:
     """The stream events the API sends for a finished reply.
 
-    The opening event names the model the request asked for and has no usage list and no stop reason yet; those
-    come with the last but one.
+    The opening event names the model whose output follows: the fallback model when the request was declined
+    before any output. It has no usage list and no stop reason yet; those come with the last event but one.
     """
     whole = reply.model_dump(mode="json", by_alias=True)
-    nothing_yet = {"content": [], "model": MODEL, "stop_reason": None, "stop_details": None, "usage": tokens(1000, 1)}
+    opening = whole["content"][0] if whole["content"] else {}
+    model = opening["to"]["model"] if opening.get("type") == "fallback" else MODEL
+    nothing_yet = {"content": [], "model": model, "stop_reason": None, "stop_details": None, "usage": tokens(1000, 1)}
     out = [{"type": "message_start", "message": {**whole, **nothing_yet}}]
     for index, block in enumerate(whole["content"]):
         is_text = block["type"] == "text"

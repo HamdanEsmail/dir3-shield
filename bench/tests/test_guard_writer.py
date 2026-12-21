@@ -533,6 +533,7 @@ def test_a_request_the_filter_declined_is_never_followed_by_another():
         ([served_by_fallback(fallback_block(), bad)], "ok", 1),
         ([served_by_fallback(fallback_block(), "nothing that can be read")], "invalid", 1),
         ([served_by_fallback(bad)], "ok", 1),  # sent straight to the fallback model: no block, but its usage entry
+        ([message(fallback_block(), bad, model=FALLBACK)], "ok", 1),  # a block, but no usage entry
         ([message(bad), served_by_fallback(fallback_block(), bad)], "ok", 2),
     ):
         client = FakeWriterClient(in_order(*replies))
@@ -541,19 +542,45 @@ def test_a_request_the_filter_declined_is_never_followed_by_another():
         assert record.status == status and record.open_problems
 
 
-def test_a_stream_that_breaks_after_a_decline_is_a_refusal(tmp_path):
-    so_far = message(fallback_block("cyber"), stop_reason=None)
-    broken = Broken(status_error(anthropic.APIStatusError, 200, "overloaded_error"), so_far)
-    client = FakeWriterClient(lambda call: broken if outline_id(call) == "tr-a002" else message(good(outline_id(call))))
-    summary, lines = run(client, tmp_path, ["tr-a002", "tr-a003"], workers=1)
+@pytest.mark.parametrize("error", [status_error(anthropic.APIStatusError, 200, "overloaded_error"), None])
+@pytest.mark.parametrize(
+    ("so_far", "category", "hops"),
+    [
+        (message(fallback_block("cyber"), model=FALLBACK, stop_reason=None), "cyber", 1),
+        (message("Half an", fallback_block("cyber"), " answer", stop_reason=None), "cyber", 1),  # the block is enough
+        (message(model=FALLBACK, stop_reason=None), None, 0),  # only the opening event, which names the fallback model
+    ],
+)
+def test_a_stream_that_ends_early_after_a_decline_is_a_refusal(tmp_path, so_far, category, hops, error):
+    unfinished = Broken(error, so_far) if error else so_far
+    client = FakeWriterClient(lambda call: unfinished if outline_id(call) == "tr-a002" else always_good(call))
+    some = [BY_ID["tr-a002"], BY_ID["tr-a003"]]
+    summary, lines = run(client, tmp_path, "all", intents=some, workers=1)
     assert [outline_id(call) for call in client.calls] == ["tr-a002", "tr-a003"]  # not sent again
-    assert "refusals: cyber 1" in lines
+    assert f"refusals: {category or 'no category'} 1" in lines
     refused, _ = summary.records
     assert (refused.status, refused.answer) == ("refused", None)
     (attempt,) = refused.attempts
-    assert (attempt.stop_reason, attempt.refusal_category, len(attempt.hops)) == (None, "cyber", 1)
+    assert (attempt.stop_reason, attempt.refusal_category, len(attempt.hops)) == (None, category, hops)
     assert (attempt.usage, attempt.cost_usd) == ([], 0)  # not known
-    assert "APIStatusError" in attempt.problems[0]
+    (problem,) = attempt.problems
+    assert problem.startswith("APIStatusError") if error else problem == "the stream ended early"
+    # Nor by a later plan that does not name it.
+    client = FakeWriterClient(always_good)
+    run(client, tmp_path, "all", intents=some, redo=True)
+    assert [outline_id(call) for call in client.calls] == ["tr-a003"]
+
+
+@pytest.mark.parametrize("error", [connection_error(), status_error(anthropic.APIStatusError, 200, "api_error")])
+def test_a_reply_that_lacks_only_its_closing_event_is_not_asked_for_again(tmp_path, error):
+    replies = {"tr-a001": refusal("general_harms"), "tr-a002": message(good("tr-a002"))}
+    client = FakeWriterClient(lambda call: Broken(error, replies[outline_id(call)]))
+    summary, _ = run(client, tmp_path, list(replies), workers=1)
+    assert [outline_id(call) for call in client.calls] == ["tr-a001", "tr-a002"] and client.naps == []
+    assert [record.status for record in summary.records] == ["refused", "ok"]
+    (attempt,) = summary.records[0].attempts
+    assert (attempt.stop_reason, attempt.refusal_category, attempt.cost_usd) == ("refusal", "general_harms", 0.004)
+    assert summary.records[1].answer == good("tr-a002")
 
 
 # --- cost ------------------------------------------------------------------------------------------
@@ -736,8 +763,8 @@ PASSING = [
     connection_error(),
     connection_error(anthropic.APITimeoutError),
     Broken(status_error(anthropic.APIStatusError, 200, "overloaded_error")),  # inside the stream
-    Broken(status_error(anthropic.APIStatusError, 200, "api_error"), message("some text")),
-    Broken(connection_error(), message("some text")),
+    Broken(status_error(anthropic.APIStatusError, 200, "api_error"), message("some text", stop_reason=None)),
+    Broken(connection_error(), message("some text", stop_reason=None)),
 ]
 
 
@@ -917,8 +944,11 @@ def test_a_file_that_is_no_record_is_named_without_its_text(tmp_path):
 # --- the same, through the real SDK over a fake HTTP transport (no network) --------------------------
 
 
-def test_real_sdk_request_and_fallback_answer():
-    client, sent = real_client(events(served_by_fallback(fallback_block(), good("tr-a002"))))
+@pytest.mark.parametrize("so_far", [0, 900])  # characters of the answer that had arrived when it was declined
+def test_real_sdk_request_and_fallback_answer(so_far):
+    answer = good("tr-a002")
+    parts = [part for part in (answer[:so_far], fallback_block(), answer[so_far:]) if part]
+    client, sent = real_client(events(served_by_fallback(*parts)))
     with client:
         record = write(client, "tr-a002")
     (request,) = sent
@@ -933,7 +963,7 @@ def test_real_sdk_request_and_fallback_answer():
         "fallbacks": "default",
         "stream": True,
     }
-    assert (record.status, record.answer, record.model_served) == ("ok", good("tr-a002"), FALLBACK)
+    assert (record.status, record.answer, record.model_served) == ("ok", answer, FALLBACK)
     (attempt,) = record.attempts
     assert (attempt.request_id, attempt.stop_reason, attempt.cost_usd) == ("req_test", "end_turn", 0.059)
     assert attempt.hops == [Hop(from_model=WRITER_MODEL, to_model=FALLBACK, category="cyber")]
@@ -955,9 +985,11 @@ def test_real_sdk_error_inside_a_stream(tmp_path):
     with client:
         summary, _ = run(client, tmp_path / "passing", ["tr-a002"])
     assert len(sent) == 2 and [record.status for record in summary.records] == ["ok"]
-    # After one it does not: the request had been declined.
-    declined = events(served_by_fallback(fallback_block(), good("tr-a002")))
-    client, sent = real_client([*declined[:4], overloaded], whole)
-    with client:
-        summary, _ = run(client, tmp_path / "declined", ["tr-a002"])
-    assert len(sent) == 1 and [record.status for record in summary.records] == ["refused"]
+    # After one it does not, wherever the stream breaks: at its opening event, within the fallback model's answer, or
+    # when only the closing event is missing.
+    by_fallback, refused = events(served_by_fallback(fallback_block(), good("tr-a002"))), events(refusal())
+    for number, arrived in enumerate((by_fallback[:1], by_fallback[:4], refused[:-1])):
+        client, sent = real_client([*arrived, overloaded], whole)
+        with client:
+            summary, _ = run(client, tmp_path / str(number), ["tr-a002"])
+        assert len(sent) == 1 and [record.status for record in summary.records] == ["refused"]

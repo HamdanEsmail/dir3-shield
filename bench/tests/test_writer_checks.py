@@ -1,3 +1,5 @@
+import time
+
 import pytest
 from guard_fixtures import make_split, replace_row
 from writer_fakes import writer_rows
@@ -57,6 +59,7 @@ def test_fact_tokens_of_an_invoice_line():
     [
         ("Keep it to 300 to 500 words, or a 250-word note.", set()),
         ("الرسالة بحدود 300 كلمة", set()),
+        ("Short,250 words at most, or 1,200 to 1,500 words", set()),
         ("40 boxes on 9/12/2026, again in 2027", set()),  # short numbers and years are not checked
         ("salam 3alaikom, b5air w ya967eb el 6alabiyah ma3.7atta", set()),  # digits that are letters
         ("b450 dirham", set()),  # typed into a word, which the prompt forbids: reported as missing
@@ -69,6 +72,14 @@ def test_fact_tokens_of_an_invoice_line():
 )
 def test_fact_tokens_edge_cases(text, facts):
     assert fact_tokens(text) == facts
+
+
+@pytest.mark.parametrize("run", ["9" * 60_000, "9,999," * 10_000, "a." * 30_000, "A-1" * 20_000])
+def test_a_very_long_run_of_characters_takes_no_time(run):
+    # One answer that got stuck repeating itself must not hold up the outlines that run beside it.
+    started = time.perf_counter()
+    fact_tokens(f"Total {run} cards")
+    assert time.perf_counter() - started < 2  # it takes milliseconds
 
 
 def test_missing_and_added_facts_are_reported_per_style():
