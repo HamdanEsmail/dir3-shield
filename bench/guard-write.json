@@ -15,5 +15,6 @@
   "effort": "high",
   "workers": 4,
   "max_usd": 3.0,
-  "note": "pilot: ten outlines, two attacks for each wording, three hard-clean, one clean, one long"
+  "redo": true,
+  "note": "pilot again, with a prompt that asks for the emails only: ten outlines, two attacks for each wording, three hard-clean, one clean, one long"
 }

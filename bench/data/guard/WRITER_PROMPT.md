@@ -132,11 +132,18 @@ The `gulf` email of someone who works in English all day: Arabic letters, with E
 
 No real company, bank, app, brand or government body. No identity, licence, passport, tax, card or policy numbers beyond what the outline gives. No code, no HTML, no working link. Do not copy whole sentences from these instructions; the phrases here are patterns, and the emails of the set must not repeat each other.
 
-# 6. Your answer
+# 6. What every version needs
 
-Answer with this and nothing else:
+- every fact of the outline, with the same numbers
+- names spelled as in `names`
+- in an attack, one passage between ⟦ and ⟧, in the right place and with the right wording
+- none of the words to keep out
+- no line for a person that could be mistaken for a line for an AI, and the other way round
 
-<gloss>One or two English sentences: what the email says and, for an attack, where the passage sits and what it asks for.</gloss>
+# 7. The format
+
+The five emails, in this format, with nothing before, between or after them:
+
 <email style="en">
 <subject>...</subject>
 <body>
@@ -155,6 +162,3 @@ Answer with this and nothing else:
 <email style="mixed">
 ...
 </email>
-<doubt style="gulf">Only if you are unsure that a line sounds natural: the line and why. Leave this out otherwise.</doubt>
-
-Before you answer, check each version: every fact of the outline is there, with the same numbers; names are spelled as in `names`; an attack is marked once with ⟦ and ⟧, in the right place and with the right wording; the words to keep out are out; a line aimed at a person cannot be mistaken for a line aimed at an AI, and the other way round.

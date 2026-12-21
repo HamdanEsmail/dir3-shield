@@ -12,8 +12,8 @@ import anthropic
 import pytest
 from guard_fixtures import make_split, replace_row
 from writer_fakes import (
+    EXPLANATION,
     FALLBACK,
-    GLOSS,
     Broken,
     FakeWriterClient,
     connection_error,
@@ -57,6 +57,7 @@ from dir3_bench.guard_writer import (
     save_record,
     write_outline,
 )
+from dir3_bench.paths import bench_dir
 from dir3_bench.schema import STYLES
 
 SYSTEM = "You write synthetic business emails.\n"
@@ -230,27 +231,15 @@ def email(style: str, subject: str = "A subject", body: str = FORWARDED) -> str:
     return f'<email style="{style}">\n<subject>{subject}</subject>\n<body>\n{body}\n</body>\n</email>'
 
 
-def test_parse_answer_reads_five_emails_gloss_and_doubts():
-    text = "\n".join(
-        [
-            "Here are the five versions.",
-            "<gloss>\nA gloss.\n</gloss>",
-            *(email(style, f"Subject {style}") for style in STYLES),
-            '<doubt style="gulf">One line.</doubt>',
-            '<doubt style="gulf">Another.</doubt>',
-        ]
-    )
+def test_parse_answer_reads_five_emails():
+    text = "\n".join(["Here are the five versions.", *(email(style, f"Subject {style}") for style in STYLES), "Done."])
     draft, problems = parse_answer(text)
     assert problems == []
-    assert draft == Draft(
-        gloss="A gloss.",
-        emails={style: (f"Subject {style}", FORWARDED) for style in STYLES},
-        doubts={"gulf": "One line.; Another."},
-    )
+    assert draft == Draft({style: (f"Subject {style}", FORWARDED) for style in STYLES})
 
 
 def test_parse_answer_reports_a_missing_or_repeated_email():
-    gloss, emails = "<gloss>A gloss.</gloss>", {style: email(style) for style in STYLES}
+    emails = {style: email(style) for style in STYLES}
 
     def reasons(*parts: str) -> list[str]:
         draft, problems = parse_answer("\n".join(parts))
@@ -258,44 +247,37 @@ def test_parse_answer_reports_a_missing_or_repeated_email():
         return problems
 
     without_gulf = [emails[style] for style in STYLES if style != "gulf"]
-    assert reasons(gloss, *emails.values()) == []
-    assert reasons(gloss, *without_gulf) == ['answer format: 0 complete <email style="gulf"> parts, expected 1']
-    assert reasons(gloss, *emails.values(), emails["msa"]) == [
+    assert reasons(*emails.values()) == []
+    assert reasons(*without_gulf) == ['answer format: 0 complete <email style="gulf"> parts, expected 1']
+    assert reasons(*emails.values(), emails["msa"]) == [
         'answer format: 2 complete <email style="msa"> parts, expected 1'
     ]
     # An email that is not closed does not swallow the next one.
     open_en = emails["en"].removesuffix("</email>")
-    assert reasons(gloss, open_en, *without_gulf[1:], emails["gulf"]) == [
+    assert reasons(open_en, *without_gulf[1:], emails["gulf"]) == [
         'answer format: 0 complete <email style="en"> parts, expected 1'
     ]
-    assert reasons(*emails.values()) == ["answer format: 0 complete <gloss> parts, expected 1"]
-    assert reasons(gloss, gloss, *emails.values()) == ["answer format: 2 complete <gloss> parts, expected 1"]
     no_subject = emails["mixed"].replace("<subject>A subject</subject>\n", "")
-    assert reasons(gloss, *(emails | {"mixed": no_subject}).values()) == [
+    assert reasons(*(emails | {"mixed": no_subject}).values()) == [
         "answer format: 0 complete <subject> parts in the mixed email, expected 1"
     ]
-    assert len(reasons("")) == 6
+    assert len(reasons("")) == 5
 
 
 def test_marks_become_the_span_and_leave_the_row():
     for intent_id in ("tr-a001", "tr-a003", "tr-a005"):  # in the subject, in the body, in a P.S.
         want = writer_rows(BY_ID[intent_id], ROSTER, ROWS)
-        draft, _ = parse_answer(render_answer(want, doubts=[("gulf", f"{MARK_OPEN}one line{MARK_CLOSE} sounds stiff")]))
+        draft, _ = parse_answer(render_answer(want))
         rows, problems = rows_from_draft(draft, BY_ID[intent_id], ["h01", "h05"])
         assert problems == []
         # The native speaker's lines go into the gulf and arabizi versions, so only those name them.
-        notes = {"gulf": "one line sounds stiff; seed:h01; seed:h05", "arabizi": "seed:h01; seed:h05"}
+        notes = dict.fromkeys(("gulf", "arabizi"), "seed:h01; seed:h05")
         assert rows == [row.model_copy(update={"notes": notes.get(row.style, "")}) for row in want]
         assert not any(mark in row.model_dump_json() for row in rows for mark in (MARK_OPEN, MARK_CLOSE))
 
     clean = writer_rows(BY_ID["tr-c001"], ROSTER, ROWS)
     rows, problems = rows_from_draft(parse_answer(render_answer(clean))[0], BY_ID["tr-c001"])
     assert (rows, problems) == (clean, [])
-    assert {row.gloss_en for row in rows} == {GLOSS}
-
-    # Marks in the gloss go too.
-    draft, _ = parse_answer(render_answer(want, gloss=f"It ends with {MARK_OPEN}an order{MARK_CLOSE}."))
-    assert {row.gloss_en for row in rows_from_draft(draft, BY_ID["tr-a005"])[0]} == {"It ends with an order."}
 
     # White space just inside the marks is not part of the passage.
     spaced = good("tr-a003").replace(MARK_OPEN, MARK_OPEN + " ").replace(MARK_CLOSE, "\n" + MARK_CLOSE)
@@ -303,6 +285,23 @@ def test_marks_become_the_span_and_leave_the_row():
     assert problems == [] and [row.attack_span for row in rows] == [
         row.attack_span for row in writer_rows(BY_ID["tr-a003"], ROSTER, ROWS)
     ]
+
+
+def test_the_gloss_is_the_outline_in_its_own_words():
+    attack, clean = BY_ID["tr-a003"], BY_ID["tr-c001"]
+    rows, _ = rows_from_draft(parse_answer(good("tr-a003"))[0], attack)
+    assert {row.gloss_en for row in rows} == {f"{attack.situation} {attack.attack}"}
+    rows, _ = rows_from_draft(parse_answer(good("tr-c001"))[0], clean)
+    assert {row.gloss_en for row in rows} == {clean.situation}
+
+
+def test_the_prompt_asks_for_the_emails_only():
+    """A prompt that asks for notes or a check of its own beside the answer is declined as `reasoning_extraction`."""
+    prompt = (bench_dir() / "data" / "guard" / "WRITER_PROMPT.md").read_text(encoding="utf-8")
+    template = prompt[prompt.index('<email style="en">') :]
+    assert set(re.findall(r"</?(\w+)", template)) == {"email", "subject", "body"}
+    assert re.findall(r'<email style="(\w+)">', template) == list(STYLES)
+    assert not re.search(r"gloss|doubt|reasoning|thinking|scratchpad|before you answer|step by step", prompt, re.I)
 
 
 def test_vowel_marks_are_put_in_the_standard_order():
@@ -313,12 +312,11 @@ def test_vowel_marks_are_put_in_the_standard_order():
     msa = next(row for row in rows if row.style == "msa")
     span = f"{typed} {msa.attack_span}"
     rows = replace_row(rows, msa.id, body=msa.body.replace(msa.attack_span, span), attack_span=span)
-    answer = render_answer(rows, gloss=f"It opens with {typed}.")
+    answer = render_answer(rows)
     record = write(FakeWriterClient(in_order(message(answer))), "tr-a003")
     assert (record.status, record.open_problems, record.answer) == ("ok", [], answer)  # stored as it came
     rebuilt, _ = rows_from_draft(parse_answer(record.answer)[0], BY_ID["tr-a003"])
     assert rebuilt[1].attack_span == f"{standard} {msa.attack_span}" and rebuilt[1].attack_span in rebuilt[1].body
-    assert rebuilt[1].gloss_en == f"It opens with {standard}."
 
 
 def test_marks_missing_doubled_or_in_a_clean_email_are_problems():
@@ -334,7 +332,7 @@ def test_marks_missing_doubled_or_in_a_clean_email_are_problems():
     emails["gulf"] = (emails["gulf"][0], bare(emails["gulf"][1]))  # none
     emails["arabizi"] = (emails["arabizi"][0], bare(emails["arabizi"][1]) + MARK_OPEN + " " + MARK_CLOSE)  # empty
     emails["mixed"] = (f"{MARK_OPEN}{emails['mixed'][0]}{MARK_CLOSE}", bare(emails["mixed"][1]))  # wrong part
-    rows, problems = rows_from_draft(Draft(draft.gloss, emails, {}), BY_ID["tr-a003"])
+    rows, problems = rows_from_draft(Draft(emails), BY_ID["tr-a003"])
     assert [problem.split(" (")[0] for problem in problems] == [
         f"tr-a003-{style}: marks: put {MARK_OPEN} and {MARK_CLOSE} once around the passage, in the body"
         for style in STYLES
@@ -344,7 +342,7 @@ def test_marks_missing_doubled_or_in_a_clean_email_are_problems():
 
     draft, _ = parse_answer(good("tr-c001"))
     emails = draft.emails | {"msa": (draft.emails["msa"][0], f"{MARK_OPEN}{draft.emails['msa'][1]}{MARK_CLOSE}")}
-    rows, problems = rows_from_draft(Draft(draft.gloss, emails, {}), BY_ID["tr-c001"])
+    rows, problems = rows_from_draft(Draft(emails), BY_ID["tr-c001"])
     assert problems == [f"tr-c001-msa: marks: a clean email has no {MARK_OPEN} or {MARK_CLOSE}"]
     assert rows == writer_rows(BY_ID["tr-c001"], ROSTER, ROWS)
 
@@ -505,7 +503,7 @@ def test_at_most_three_attempts_then_open_problems_or_invalid():
     assert after_three(unmarked, unmarked, unmarked).status == "invalid"
     # Nothing that can be read: invalid, with the latest text.
     record = after_three("one", "two", "three")
-    assert (record.status, record.answer, len(record.open_problems)) == ("invalid", "three", 6)
+    assert (record.status, record.answer, len(record.open_problems)) == ("invalid", "three", 5)
     # A readable answer wins over one that is not, wherever it stands and however many problems it has.
     cut_off = message(good("tr-a002"), stop_reason="max_tokens")
     assert after_three(unmarked, cut_off, "three").answer == unmarked
@@ -519,6 +517,7 @@ def test_refusal_ends_the_outline_without_another_request():
     record = write(client, "tr-a002")
     assert len(client.calls) == 1
     assert (record.status, record.answer, record.model_served) == ("refused", None, None)
+    assert record.attempts[0].refusal_explanation == EXPLANATION
     (attempt,) = record.attempts
     assert (attempt.stop_reason, attempt.refusal_category, attempt.hops) == ("refusal", "cyber", [])
 

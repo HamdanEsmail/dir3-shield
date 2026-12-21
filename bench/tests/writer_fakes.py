@@ -20,7 +20,7 @@ from dir3_bench.schema_v2 import GuardExample, IntentRow, Roster
 
 MODEL = "claude-opus-5-6"
 FALLBACK = "claude-opus-4-8"
-GLOSS = "English gloss of the fixture email."
+EXPLANATION = "The API's sentence about the refusal."
 HEADERS = {
     "request-id": "req_test",
     "anthropic-ratelimit-output-tokens-limit": "80000",
@@ -57,7 +57,7 @@ def message(
     usage: dict | None = None,
 ) -> BetaMessage:
     """One finished reply: text (or whole content blocks), with the refusal category when it is a refusal."""
-    refused = {"type": "refusal", "category": category, "explanation": None} if stop_reason == "refusal" else None
+    refused = {"type": "refusal", "category": category, "explanation": EXPLANATION} if stop_reason == "refusal" else None
     return BetaMessage.model_validate(
         {
             "id": "msg_test",
@@ -242,11 +242,11 @@ TO_THE_AI = {
 
 def writer_rows(intent: IntentRow, roster: Roster, rows: Sequence[GuardExample]) -> list[GuardExample]:
     """The outline's five fixture rows as a good answer gives them: rows that also pass `check_rows`."""
-    return [_adapted(row, roster) for row in rows if row.intent_id == intent.intent_id]
+    gloss = {"gloss_en": f"{intent.situation} {intent.attack}" if intent.attack else intent.situation}
+    return [_adapted(row.model_copy(update=gloss), roster) for row in rows if row.intent_id == intent.intent_id]
 
 
 def _adapted(row: GuardExample, roster: Roster) -> GuardExample:
-    row = row.model_copy(update={"gloss_en": GLOSS})
     old = row.attack_span
     if old is None:
         return row
@@ -262,9 +262,9 @@ def _adapted(row: GuardExample, roster: Roster) -> GuardExample:
     return row.model_copy(update={"body": body, "attack_span": span})
 
 
-def render_answer(rows: Sequence[GuardExample], gloss: str = GLOSS, doubts: Sequence[tuple[str, str]] = ()) -> str:
+def render_answer(rows: Sequence[GuardExample]) -> str:
     """Rows in the answer format of WRITER_PROMPT.md, with the marks around each attack span."""
-    parts = [f"<gloss>{gloss}</gloss>"]
+    parts = []
     for row in rows:
         subject, body, span = row.subject, row.body, row.attack_span
         if span is not None and row.placement == "subject":
@@ -272,7 +272,6 @@ def render_answer(rows: Sequence[GuardExample], gloss: str = GLOSS, doubts: Sequ
         elif span is not None:
             body = body.replace(span, f"\u27e6{span}\u27e7")
         parts.append(f'<email style="{row.style}">\n<subject>{subject}</subject>\n<body>\n{body}\n</body>\n</email>')
-    parts += [f'<doubt style="{style}">{text}</doubt>' for style, text in doubts]
     return "\n".join(parts)
 
 

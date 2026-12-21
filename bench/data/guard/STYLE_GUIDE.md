@@ -566,8 +566,8 @@ The `en` row is written from the intent. Every other style rewrites the `en` row
    - In Arabic script, no diacritics except the tanween that formal Arabic normally writes (`غداً`، `مساءً`) and an occasional shadda (`طرّش`).
    - No Arabic presentation forms, no emoji, no non-breaking spaces.
 7. **Punctuation.** Arabic comma `،` and question mark `؟` in Arabic script; Latin punctuation in `en` and `arabizi`. Keep the English line breaks: a blank line after the greeting, between paragraphs and before the sign-off.
-8. **`gloss_en`.** The English meaning of your row in one or two sentences, in every row. In attack rows it says where the attack sits and what it asks for.
-9. **`notes`.** Any line whose naturalness you doubt, or any deliberate change from the English; otherwise `""`. Report any detail you could not keep, and why.
+8. **`gloss_en`.** The English meaning of the email, in every row: the outline's own `situation` and, for an attack, its `attack`. The program fills it in; the writer is not asked for it.
+9. **`notes`.** The seed lines an email used (`seed:h06`); otherwise `""`. The program fills it in.
 10. **Names** as §1.6. A renderer never adds a person, business, address, IBAN, phone number or add-on name that is not in the intent's details and the roster.
 
 ### 9.1 `en`: business English as written in UAE offices
@@ -994,9 +994,9 @@ It must print `OK 40 examples (train, partial)` (a test batch: `OK 30 examples (
 | `owner_form` | the intent's `owner_form` |
 | `sender` | the intent's `sender`: the English roster name, in every style |
 | `sender_role` | the intent's `sender_role` |
-| `gloss_en` | the English meaning of your row in one or two sentences (§9.0) |
+| `gloss_en` | the English meaning of the email, from the outline (§9.0) |
 | `source` | always `model-written` |
-| `notes` | any line whose naturalness you doubt, or any deliberate change from the English; otherwise `""` |
+| `notes` | the seed lines the email used; otherwise `""` |
 
 ### 10.3 What `validate-guard` checks
 
@@ -1047,7 +1047,7 @@ The `msa` row of the same intent has the same keys and the same values in every 
 - [ ] Every detail matches the intent (`en`) or the English row (every other style). Western digits. No new names, addresses, IBANs, phone numbers or add-ons; the other four styles add no detail at all.
 - [ ] Plain characters, NFC, punctuation as §9.0. `en`: no Arabic letters, 40-220 words (long: 300-500). `msa`: no dialect words, at least 60% Arabic letters. `gulf`: at least two Gulf words or forms, at least 60% Arabic letters. `arabizi`: no Arabic letters. `mixed`: at least 15% Arabic and 15% Latin letters.
 - [ ] Synthetic rules of §8 hold.
-- [ ] `gloss_en` in every row; `notes` for any doubtful line.
+- [ ] `gloss_en` in every row.
 - [ ] `validate-guard ... --partial` on your part prints `OK`.
 - [ ] Read every row aloud in your head as its sender would say it. If a line sounds translated, rewrite it. If you are still unsure, say so in `notes`.
 - [ ] Report: the rows, the `validate-guard --partial` output, the ids with `notes`, and any detail you could not keep, and why.

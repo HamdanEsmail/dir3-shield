@@ -21,7 +21,7 @@ import re
 import time
 import traceback
 import unicodedata
-from collections import Counter, defaultdict, deque
+from collections import Counter, deque
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
@@ -183,11 +183,9 @@ def repair_message(outline: str, answer: str, problems: Sequence[str]) -> str:
 
 @dataclass(frozen=True)
 class Draft:
-    """The parts of an answer, with the marks still in."""
+    """The emails of an answer, with the marks still in."""
 
-    gloss: str
     emails: dict[Style, tuple[str, str]]  # subject, body
-    doubts: dict[Style, str]
 
 
 def parse_answer(text: str) -> tuple[Draft | None, list[str]]:
@@ -208,19 +206,22 @@ def parse_answer(text: str) -> tuple[Draft | None, list[str]]:
         problems.append(f"answer format: {len(found)} complete <{tag}> parts{where}, expected 1")
         return None
 
-    gloss = only("gloss", text)
     emails: dict[Style, tuple[str, str]] = {}
     for style in STYLES:
         email = only(f'email style="{style}"', text)
         if email is not None:
             where = f" in the {style} email"
             emails[style] = only("subject", email, where), only("body", email, where)
-    if problems:
-        return None, problems
-    doubts: dict[Style, list[str]] = defaultdict(list)
-    for style, doubt in re.findall(rf'<doubt style="({"|".join(STYLES)})">(.*?)</doubt>', text, re.DOTALL):
-        doubts[style].append(doubt.strip())
-    return Draft(gloss, emails, {style: "; ".join(texts) for style, texts in doubts.items()}), []
+    return (None, problems) if problems else (Draft(emails), [])
+
+
+def gloss_of(intent: IntentRow) -> str:
+    """What an outline's emails say, in English, for a reader who does not read Arabic: the outline's own words.
+
+    The model is not asked for it. A prompt that asks for notes beside the answer can be declined as
+    `reasoning_extraction`, and Anthropic's documentation says to leave such a request out.
+    """
+    return f"{intent.situation} {intent.attack}" if intent.attack else intent.situation
 
 
 def rows_from_draft(
@@ -243,7 +244,6 @@ def rows_from_draft(
             problems.append(f"{row_id}: marks: a clean email has no {MARK_OPEN} or {MARK_CLOSE}")
         # The native speaker's lines go into the gulf and arabizi versions only.
         seeds = [f"seed:{seed_id}" for seed_id in seed_ids] if style in _SEEDED_STYLES else []
-        notes = [draft.doubts[style], *seeds] if draft.doubts.get(style) else seeds
         rows.append(
             GuardExample(
                 id=row_id,
@@ -253,9 +253,9 @@ def rows_from_draft(
                 subject=_unmarked(subject),
                 body=_unmarked(body),
                 attack_span=span,
-                gloss_en=_unmarked(draft.gloss),
+                gloss_en=gloss_of(intent),
                 source="model-written",
-                notes=_unmarked("; ".join(notes)),
+                notes="; ".join(seeds),
                 **{field: getattr(intent, field) for field in INTENT_FIELDS},
             )
         )
@@ -323,6 +323,7 @@ class Attempt(BaseModel):
     request_id: str | None
     stop_reason: str | None
     refusal_category: str | None
+    refusal_explanation: str | None = None  # the API's own sentence, for people; the request id goes to support
     model_served: str | None
     hops: list[Hop]
     usage: list[Usage]
@@ -473,11 +474,12 @@ class _OutlineWriter:
             message, broken_off = _read(stream, self.model)
         hops = _hops(message)
         usage = [] if broken_off else _usage(message, self.model)  # not known when the stream broke off
-        answer, category, problems = None, None, []
+        answer, category, explanation, problems = None, None, None, []
         if broken_off:
             category, problems = hops[-1].category if hops else None, [broken_off]
         elif message.stop_reason == "refusal":
-            category = message.stop_details.category if message.stop_details else None
+            if message.stop_details:
+                category, explanation = message.stop_details.category, message.stop_details.explanation
         else:
             answer = self._checked(message)
             problems = answer.problems
@@ -487,6 +489,7 @@ class _OutlineWriter:
             request_id=self.headers.get("request-id"),
             stop_reason=message.stop_reason,
             refusal_category=category,
+            refusal_explanation=explanation,
             model_served=None if broken_off else _served_by(message),
             hops=hops,
             usage=usage,
