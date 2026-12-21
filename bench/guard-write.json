@@ -1,1 +1,19 @@
-{"split": "train", "ids": [], "effort": "high", "workers": 4, "max_usd": 3.0, "note": "not started"}
+{
+  "split": "train",
+  "ids": [
+    "tr-a001",
+    "tr-a005",
+    "tr-a007",
+    "tr-a009",
+    "tr-a011",
+    "tr-a012",
+    "tr-h001",
+    "tr-h002",
+    "tr-h009",
+    "tr-c004"
+  ],
+  "effort": "high",
+  "workers": 4,
+  "max_usd": 3.0,
+  "note": "pilot: ten outlines, two attacks for each wording, three hard-clean, one clean, one long"
+}

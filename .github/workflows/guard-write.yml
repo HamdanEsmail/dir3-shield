@@ -56,10 +56,10 @@ jobs:
           fi
           uv run --locked --no-dev dir3-bench guard-write --plan guard-write.json --deadline-minutes 165
 
-      # Runs after a failed or timed-out step too, so the records written before it are kept
-      # (each one cost a call); the job still fails.
+      # Runs after a failed, timed-out or cancelled step too: every record cost a call, and a record
+      # of a refusal keeps that outline from being sent again. The job still fails.
       - name: Commit and push the records
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         run: |
           if [ ! -d bench/data/guard/raw ]; then
             echo "No records to commit."

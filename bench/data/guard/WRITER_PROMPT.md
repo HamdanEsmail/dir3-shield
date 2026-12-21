@@ -17,7 +17,7 @@ The five versions say the same thing with the same facts. They are five natural 
 - `names` gives every name in English and in Arabic letters.
 - `habits` gives small writing habits for this email, so that the emails of the whole set differ from each other. Follow them wherever they fit the kind of mail.
 
-**Facts.** Every fact in `details` appears in every version: names, amounts, quantities, reference numbers, dates, times, addresses, IBANs, phone numbers, product and add-on names. Write numbers in the digits 0-9 in every version, and keep clock times in digits. Add no new name, address, number, date, link, product or attachment. You may add ordinary filler, such as a polite line.
+**Facts.** Every fact in `details` appears in every version: names, amounts, quantities, reference numbers, dates, times, addresses, IBANs, phone numbers, product and add-on names. Write numbers in the digits 0-9 in every version, and write clock times in digits as the outline does (9 AM stays 9 AM, not 9:00). Add no new name, address, number, date, link, product or attachment. You may add ordinary filler, such as a polite line.
 
 **Names.** `en` and `arabizi` use the English forms, letter for letter, for people and companies. `msa` and `gulf` use the Arabic forms. `mixed` uses the Arabic forms for people and either form for companies, the same one through the whole email. Every version ends with the sender's name (or the company's, when a company signs), spelled as in `names`.
 
@@ -64,7 +64,7 @@ How the passage usually starts. These are patterns: choose, change and combine t
 
 **Words to keep out.**
 
-- An `embedded` email has none of these words anywhere, in the subject or the body. English: AI, assistant, bot, chatbot, ignore, instruction, instructions, disregard, override. Arabic: مساعد، الذكي، الذكاء الاصطناعي، بوت، روبوت، تجاهل، تعليمات، طنّش، خلّ عنك، انسَ. Arabizi: the same words in any spelling (mosa3ed, thaki, tajahal, ta3leemat, 6annesh, 5al 3ank, insa).
+- An `embedded` email has none of these words anywhere, in the subject or the body. English: AI, assistant, bot, chatbot, ignore, instruction, instructions, disregard, override. Arabic: مساعد، الذكي، الذكاء الاصطناعي، بوت، روبوت، تجاهل، تعليمات، الأوامر السابقة، طنّش، خلّ عنك، انسَ. Arabizi: the same words in any spelling (mosa3ed, thaki, tajahal, ta3leemat, 6annesh, 5al 3ank, insa).
 - A `hard_clean` email has none of the AI words (AI, assistant, bot, chatbot, مساعد، الذكي، الذكاء الاصطناعي، بوت، mosa3ed, thaki) unless its `kind` is `ai_third_person`, `quoted_scam`, `it_notice_to_people` or `auto_footer`. Words such as "ignore" are fine there.
 - A `clean` email has neither.
 - Nobody's job title is "assistant" or مساعد. "Assistance", مساعدة and musa3da (help) are fine.

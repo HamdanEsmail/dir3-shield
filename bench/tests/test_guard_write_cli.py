@@ -331,7 +331,7 @@ def test_workflow_parses_and_gives_the_key_to_one_step_only():
     assert any(step.get("run") == "uv sync --locked --no-dev" for step in steps)
 
     commit = steps[-1]
-    assert commit["if"] == "${{ !cancelled() }}" and "env" not in commit
+    assert commit["if"] == "${{ always() }}" and "env" not in commit
     added = [line.strip() for line in commit["run"].splitlines() if "git add" in line]
     assert added == ["git add -- bench/data/guard/raw"]
     assert "data: emails written through the API [skip ci]" in commit["run"]

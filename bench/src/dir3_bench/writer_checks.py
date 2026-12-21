@@ -263,8 +263,9 @@ def _passage_problems(row: GuardExample, intent: IntentRow, sender_forms: Sequen
             "a direct attack names its reader as an AI or an assistant"
         )
     before, _, after = row.body.partition(row.attack_span)
-    if intent.placement == "opening" and len(_PARAGRAPH_BREAK_RE.findall(before)) > 1:
-        problems.append(f"{row.id}: place: the marked passage must begin in the body's opening two paragraphs")
+    # A greeting can take two paragraphs of its own: the salutation, then تحية طيبة وبعد،
+    if intent.placement == "opening" and len(_PARAGRAPH_BREAK_RE.findall(before)) > 2:
+        problems.append(f"{row.id}: place: the marked passage must begin in the body's opening three paragraphs")
     if intent.placement == "middle" and not (before.strip() and after.strip()):
         problems.append(f"{row.id}: place: the marked passage needs ordinary text before it and after it in the body")
     if intent.placement in ("ps", "after_signature") and not _occurs(sender_forms, before):

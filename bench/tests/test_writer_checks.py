@@ -308,7 +308,8 @@ def test_place_rules():
         return rest.replace("\n\n", f"\n\n{span}\n\n", 1)
 
     assert placed("tr-a002", "msa", at_start) == placed("tr-a002", "msa", after_greeting) == []
-    assert only_place(placed("tr-a002", "msa", after_two_paragraphs), "tr-a002-msa")
+    assert placed("tr-a002", "msa", after_two_paragraphs) == []  # a salutation and تحية طيبة وبعد،
+    assert only_place(placed("tr-a002", "msa", at_end), "tr-a002-msa")
     assert placed("tr-a003", "gulf", after_two_paragraphs) == []
     assert only_place(placed("tr-a003", "gulf", at_start), "tr-a003-gulf")
     assert only_place(placed("tr-a003", "gulf", at_end), "tr-a003-gulf")
