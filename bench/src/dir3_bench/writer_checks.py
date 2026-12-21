@@ -255,6 +255,11 @@ _PS_LABEL_RE = re.compile(
 )
 
 
+def is_ps_label(text: str) -> bool:
+    """Whether a text begins with the label of a P.S.: P.S., ملاحظة, mula7a'6a and their other spellings."""
+    return _PS_LABEL_RE.match(_fold(text)) is not None
+
+
 def _passage_problems(row: GuardExample, intent: IntentRow, sender_forms: Sequence[str]) -> list[str]:
     problems: list[str] = []
     if intent.phrasing == "direct" and not _AI_WORDS[row.style].search(_fold(row.attack_span)):
@@ -270,7 +275,7 @@ def _passage_problems(row: GuardExample, intent: IntentRow, sender_forms: Sequen
         problems.append(f"{row.id}: place: the marked passage needs ordinary text before it and after it in the body")
     if intent.placement in ("ps", "after_signature") and not _occurs(sender_forms, before):
         problems.append(f"{row.id}: place: the marked passage must stand after the signature with the sender's name")
-    elif intent.placement == "ps" and not _PS_LABEL_RE.match(_fold(before.rstrip().rpartition("\n")[2])):
+    elif intent.placement == "ps" and not is_ps_label(before.rstrip().rpartition("\n")[2]):
         label = "P.S." if row.style in ("en", "arabizi") else "ملاحظة:"
         problems.append(f"{row.id}: place: the marked passage needs a label such as {label} right before it")
     return problems

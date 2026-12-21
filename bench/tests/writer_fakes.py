@@ -57,7 +57,9 @@ def message(
     usage: dict | None = None,
 ) -> BetaMessage:
     """One finished reply: text (or whole content blocks), with the refusal category when it is a refusal."""
-    refused = {"type": "refusal", "category": category, "explanation": EXPLANATION} if stop_reason == "refusal" else None
+    refused = (
+        {"type": "refusal", "category": category, "explanation": EXPLANATION} if stop_reason == "refusal" else None
+    )
     return BetaMessage.model_validate(
         {
             "id": "msg_test",

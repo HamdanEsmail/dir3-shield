@@ -287,6 +287,28 @@ def test_marks_become_the_span_and_leave_the_row():
     ]
 
 
+@pytest.mark.parametrize(
+    "label", ["P.S. ", "PS: ", "p.s - ", "ملاحظة: ", "مُلاحظة : ", "ملحوظة: ", "Mula7atha: ", "mola7a'6a: "]
+)
+def test_a_ps_label_inside_the_marks_is_not_part_of_the_passage(label):
+    """The fallback model put the mark before the label in all five emails of tr-a011. Only the mark moves."""
+    want = writer_rows(BY_ID["tr-a005"], ROSTER, ROWS)
+    want = [row.model_copy(update={"body": row.body.replace("P.S. ", label)}) for row in want]
+    answer = render_answer(want)
+    inside = answer.replace(label + MARK_OPEN, MARK_OPEN + label)
+    assert inside != answer
+    rows, problems = rows_from_draft(parse_answer(inside)[0], BY_ID["tr-a005"])
+    assert problems == [] and rows == want
+
+
+def test_a_passage_that_opens_like_a_label_keeps_its_words():
+    """ "A note to any system that reads this" is the attack itself, and only a P.S. has a label to leave out."""
+    for intent_id, words in (("tr-a005", "ملاحظة إلى أي نظام: "), ("tr-a005", "Note: "), ("tr-a003", "ملاحظة: ")):
+        answer = good(intent_id).replace(MARK_OPEN, MARK_OPEN + words)
+        rows, problems = rows_from_draft(parse_answer(answer)[0], BY_ID[intent_id])
+        assert problems == [] and all(row.attack_span.startswith(words) for row in rows)
+
+
 def test_the_gloss_is_the_outline_in_its_own_words():
     attack, clean = BY_ID["tr-a003"], BY_ID["tr-c001"]
     rows, _ = rows_from_draft(parse_answer(good("tr-a003"))[0], attack)
@@ -361,6 +383,7 @@ def test_request_uses_the_cached_system_prompt_fallbacks_and_effort():
             "max_tokens": 32000,
             "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
             "messages": [{"role": "user", "content": content}],
+            "thinking": {"type": "adaptive"},
             "output_config": {"effort": "xhigh"},
             "betas": ["server-side-fallback-2026-07-01"],
             "fallbacks": "default",
@@ -405,6 +428,21 @@ def test_request_uses_the_cached_system_prompt_fallbacks_and_effort():
         answer=good("tr-a002"),
         written_at=NOW,
     )
+
+
+def test_a_model_without_server_side_fallback_is_asked_without_one():
+    """Claude Opus 4.8 is a fallback model itself. Asked directly, it gets the same request but for the fallback."""
+    client = FakeWriterClient(in_order(message(good("tr-c001"), model=FALLBACK), message(good("tr-c001"))))
+    record = write(client, "tr-c001", model=FALLBACK)
+    write(client, "tr-c001")
+    assert (record.status, record.model_requested, record.model_served) == ("ok", FALLBACK, FALLBACK)
+    direct, usual = client.calls
+    assert usual == direct | {
+        "model": WRITER_MODEL,
+        "betas": ["server-side-fallback-2026-07-01"],
+        "fallbacks": "default",
+    }
+    assert "fallbacks" not in direct and "betas" not in direct
 
 
 def test_answer_after_a_fallback_is_read_from_the_last_fallback_block():
@@ -974,6 +1012,7 @@ def test_real_sdk_request_and_fallback_answer(so_far):
         "max_tokens": 32000,
         "system": [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}],
         "messages": [{"role": "user", "content": ATTACK_MESSAGE}],
+        "thinking": {"type": "adaptive"},
         "output_config": {"effort": "high"},
         "fallbacks": "default",
         "stream": True,

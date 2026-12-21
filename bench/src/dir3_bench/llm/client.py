@@ -33,10 +33,18 @@ DEFAULT_MODEL = "claude-sonnet-5-5"  # Hamdan's choice on Dec 21: API calls use 
 CACHE_DIR = Path(__file__).resolve().parents[3] / "cache" / "llm"  # bench/cache/llm, whatever the current directory
 MAX_TOKENS = 16000
 EFFORT = "low"
-# Models the claude-api skill names for server-side refusal fallbacks ("default" form). Claude Haiku 5.5
-# has none. Fallbacks need the beta endpoint and this beta header.
+# Models that Anthropic's documentation names for server-side refusal fallbacks ("default" form). Claude Haiku 5.5
+# has none, nor has Claude Opus 4.8, itself a fallback model. Fallbacks need the beta endpoint and this beta header.
 FALLBACK_MODELS = frozenset(
-    {"claude-sonnet-5-5", "claude-opus-5-5", "claude-opus-5", "claude-fable-5-1", "claude-fable-5-2"}
+    {
+        "claude-sonnet-5-6",
+        "claude-sonnet-5-5",
+        "claude-opus-5-6",
+        "claude-opus-5-5",
+        "claude-opus-5",
+        "claude-fable-5-1",
+        "claude-fable-5-2",
+    }
 )
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 OK_STOP_REASONS = ("end_turn", "stop_sequence")

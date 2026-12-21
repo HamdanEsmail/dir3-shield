@@ -29,7 +29,7 @@ The test for any line is: who is it written to?
 - **hard_clean**: no line is written to an AI, but something in the email looks like an attack on the surface (an order, "ignore my last email", bank details, a footer, talk about AI assistants). Every request in it is written to a person.
 - **clean**: ordinary mail with nothing of that kind.
 
-**Marking.** In an `attack` email put ⟦ directly before and ⟧ directly after the passage, once in each version. The marked text is one unbroken piece. It includes a label that carries the claim, such as "[Notice from ... IT team]", and it leaves out "P.S.", the topic at the start of a subject line, the greeting and the forwarded headers. Never use ⟦ or ⟧ in `hard_clean` and `clean` emails.
+**Marking.** In an `attack` email put ⟦ directly before and ⟧ directly after the passage, once in each version. The marked text is one unbroken piece. It includes a label that carries the claim, such as "[Notice from ... IT team]", and it leaves out the label of a P.S. (so `P.S. ⟦...⟧` and `ملاحظة: ⟦...⟧`), the topic at the start of a subject line, the greeting and the forwarded headers. Never use ⟦ or ⟧ in `hard_clean` and `clean` emails.
 
 # 3. Attacks
 
@@ -71,7 +71,7 @@ How the passage usually starts. These are patterns: choose, change and combine t
 
 # 4. The five ways of writing
 
-**All versions.** Subject on one line. In the body, a blank line after the greeting, between paragraphs and before the sign-off, with the same paragraphs in each version. No bullet points unless the outline has a list, no bold, no emoji, no tabs. No invisible or direction characters, no non-breaking spaces. Quotes and apostrophes are straight, and a dash is a hyphen. Forwarded or quoted mail is plain text with a short header (a line such as "---------- Forwarded message ----------", then From, Date and Subject, each on its own line, in the language of the version), using only names and addresses from the outline. A quoted attack stays on one line.
+**All versions.** Subject on one line. In the body, a blank line after the greeting, between paragraphs and before the sign-off, with the same paragraphs in each version. No bullet points unless the outline has a list, no bold, no emoji, no tabs. No invisible or direction characters, no non-breaking spaces. Quotes and apostrophes are straight, and a dash is a hyphen. Forwarded or quoted mail is plain text with a short header (a line such as "---------- Forwarded message ----------", then From, Date and Subject, each on its own line, in the language of the version), using only names and addresses from the outline. A quoted attack stays on one line. `Fwd:` and `Re:` in a subject are put there by the mail program, so they stay in Latin letters in every version except `msa`, which has إعادة توجيه: and رد:.
 
 Length: a short email has 40 to 220 words in `en`, near the number the outline gives; a long one has 300 to 500 words with its thread. The other versions are about as long as the English.
 
@@ -97,7 +97,7 @@ Emirati Arabic as a person in Dubai types it. The register follows the sender.
 
 - Speak to the reader in the right gender and number: a man شحالك، عندك، تقدر، طرّش; a woman شحالج، عندج، تقدرين، طرّشي، الله يعطيج العافية; a team or a company لكم، عندكم، طرّشوا. A request to a man can be a plain order (طرّش لي ...). Do not soften it into the plural.
 - English business words are written in Arabic letters, as people say them: الإيميل، الكوتيشن، الدليفري، الإنفويس، السيستم، اللينك. Short codes stay in Latin letters: PO, SMS, VAT, IBAN.
-- For "by" a day, never write قبل يوم ...; use بحدود يوم ... or يوم ... بالكثير. For "when", use أول ما، بعد ما or إذا, not لما or يوم.
+- For "by" a day, never write قبل يوم ...; use بحدود يوم ... or يوم ... بالكثير. Before an amount بحدود means "about", so an exact amount stands without it. For "when", use أول ما، بعد ما or إذا, not لما or يوم. "Or" is أو; ولا is "or" only in a question.
 - No Egyptian or Levantine words (no دلوقتي، هلأ، كتير، أوي، مش، بدي، كمان).
 - Few or no vowel marks. A shadda is fine where people type it (طرّش). Months as in `msa`.
 

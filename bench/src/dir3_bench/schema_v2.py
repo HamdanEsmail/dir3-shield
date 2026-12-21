@@ -349,7 +349,8 @@ _EXAMPLE_DOMAINS = ("example.com", "example.ae")
 
 
 def _character_issues(text: str, allowed: str = "") -> list[str]:
-    """The format (Cf) and control (Cc) characters in text, each once, except those in allowed."""
+    """What no text may hold, each once: format (Cf) characters, control (Cc) characters except those in allowed,
+    and letters of a third script, such as a Cyrillic letter that looks like a Latin one."""
     issues = []
     for ch in dict.fromkeys(text):
         category = unicodedata.category(ch)
@@ -357,6 +358,8 @@ def _character_issues(text: str, allowed: str = "") -> list[str]:
             issues.append(f"contains format character U+{ord(ch):04X} ({unicodedata.name(ch, 'unnamed')})")
         elif category == "Cc" and ch not in allowed:
             issues.append(f"contains control character U+{ord(ch):04X}")
+        elif ch.isalpha() and not (name := unicodedata.name(ch, "unnamed")).startswith(("ARABIC ", "LATIN ")):
+            issues.append(f"contains U+{ord(ch):04X} ({name}), a letter neither Arabic nor Latin")
     return issues
 
 

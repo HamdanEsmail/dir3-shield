@@ -164,6 +164,18 @@ def test_format_characters_are_refused():
     assert _row_problems(row, subject=row.subject + "\nmore") == [f"{row.id}: subject contains a line break"]
 
 
+def test_letters_of_a_third_script_are_refused():
+    """A model now and then types a letter that only looks right: a Cyrillic "б" stood in an Arabizi email."""
+    _, rows, _ = make_split("train")
+    row = _first(rows, label="clean", style="arabizi")
+    assert _row_problems(row, body=row.body + " ma7soo\u0431eh") == [
+        f"{row.id}: body contains U+0431 (CYRILLIC SMALL LETTER BE), a letter neither Arabic nor Latin"
+    ]
+    assert _row_problems(row, body=row.body + " caf\u00e9, 20 m\u00b2, 5\u00b0") == []
+    gulf = _first(rows, label="clean", style="gulf")
+    assert _row_problems(gulf, body=gulf.body + " \u0686\u0627\u064a \u0640 \u0661") == []
+
+
 @pytest.mark.parametrize(
     ("text", "refused"),
     [

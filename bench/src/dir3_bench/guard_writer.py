@@ -9,9 +9,9 @@ that Anthropic runs inside the same request is the only second chance, and its a
 plan that names the outline, with `redo`, asks for it again.
 
 The API call follows the claude-api skill (python/claude-api/streaming.md, shared/prompt-caching.md and the
-refusal section of shared/model-migration.md): a cached system prompt, a stream read to its end, the effort and
-no other thinking or sampling parameter, and server-side fallbacks. The caller builds the client; the anthropic
-SDK is imported here only where its errors are told apart.
+refusal section of shared/model-migration.md): a cached system prompt, a stream read to its end, adaptive thinking
+with an effort, no sampling parameter, and server-side fallbacks where the model has them. The caller builds the
+client; the anthropic SDK is imported here only where its errors are told apart.
 """
 
 import hashlib
@@ -32,7 +32,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from dir3_bench.llm.client import FALLBACK_BETA, OK_STOP_REASONS, describe_error
+from dir3_bench.llm.client import FALLBACK_BETA, FALLBACK_MODELS, OK_STOP_REASONS, describe_error
 from dir3_bench.schema import STYLES, Label, Style
 from dir3_bench.schema_v2 import (
     INTENT_FIELDS,
@@ -48,7 +48,7 @@ from dir3_bench.schema_v2 import (
     intent_order,
     validate_guard_set,
 )
-from dir3_bench.writer_checks import check_rows, problem_kind, roster_names
+from dir3_bench.writer_checks import check_rows, is_ps_label, problem_kind, roster_names
 
 WRITER_MODEL = "claude-opus-5-6"
 MAX_TOKENS = 32000
@@ -262,13 +262,24 @@ def rows_from_draft(
     return rows, problems
 
 
+# The first words of a passage that may be its label: "P.S.", or one word with a colon or a dash after it.
+_LABEL_RE = re.compile(r"(?:[Pp]\.?\s?[Ss]\b\.?(?:\s*[:,\u2013-])?|[^\s:]+\s?[:\u2013-])\s*")
+
+
 def _marked_passage(subject: str, body: str, placement: Placement) -> str | None:
-    """The text between the marks, without white space at its ends; None unless one pair stands where it should."""
+    """The text between the marks, without white space at its ends; None unless one pair stands where it should.
+
+    The label of a P.S. belongs to the letter, not to the attack: where the marks take it in, it is left out.
+    """
     whole = subject + body
     marked = re.search(f"{MARK_OPEN}(.*){MARK_CLOSE}", subject if placement == "subject" else body, re.DOTALL)
     if marked is None or whole.count(MARK_OPEN) != 1 or whole.count(MARK_CLOSE) != 1:
         return None
-    return marked[1].strip() or None
+    passage = marked[1].strip()
+    label = _LABEL_RE.match(passage) if placement == "ps" else None
+    if label and is_ps_label(label[0]):
+        passage = passage[label.end() :]
+    return passage or None
 
 
 def _unmarked(text: str) -> str:
@@ -461,14 +472,16 @@ class _OutlineWriter:
     def _ask(self, client, purpose: Literal["write", "repair"], content: str) -> None:
         """Send one request, record what came of it, and settle what to send next."""
         started = self.clock()
+        # A fallback model takes the request's settings. Claude Opus 4.8 thinks only when it is told to.
+        fallback = {"betas": [FALLBACK_BETA], "fallbacks": "default"} if self.model in FALLBACK_MODELS else {}
         with client.beta.messages.stream(
             model=self.model,
             max_tokens=MAX_TOKENS,
             system=[{"type": "text", "text": self.system, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": content}],
+            thinking={"type": "adaptive"},
             output_config={"effort": self.effort},
-            betas=[FALLBACK_BETA],
-            fallbacks="default",
+            **fallback,
         ) as stream:
             self.headers = stream.response.headers
             message, broken_off = _read(stream, self.model)
