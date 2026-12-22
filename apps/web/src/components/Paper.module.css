@@ -61,4 +61,12 @@
     --band: 36px;
     padding-top: calc(var(--band) + 6px);
   }
+
+  /* A phone whose browser keeps its bars in sight */
+  @media (height < 720px) {
+    .paper {
+      --band: 28px;
+      padding-top: calc(var(--band) + 3px);
+    }
+  }
 }

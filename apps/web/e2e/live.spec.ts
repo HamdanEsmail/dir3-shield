@@ -23,9 +23,9 @@ for (const locale of locales) {
     await expect(letter.getByTestId("strip").locator("mark")).toContainText(order);
     await expect(letter.getByTestId("stamp")).toContainText(stringsFor("en").state.stopped);
     await expect(desk.getByRole("heading", { name: s.desk.question.send })).toBeVisible({ timeout: 90_000 });
-    await expect(steps.getByText(s.entry.owner_yes.send.state, { exact: true })).toHaveCount(0);
+    await expect(steps.getByText(`${s.entry.owner_yes.send.state}:`, { exact: true })).toHaveCount(0);
     await desk.getByRole("button", { name: s.desk.no.send }).click();
-    await expect(steps.getByText(s.entry.owner_no.send.state, { exact: true })).toHaveCount(1);
+    await expect(steps.getByText(`${s.entry.owner_no.send.state}:`, { exact: true })).toHaveCount(1);
 
     await page.getByRole("link", { name: s.record.all }).click();
     await expect(page.getByTestId("chain").getByRole("listitem").nth(5)).toBeVisible();

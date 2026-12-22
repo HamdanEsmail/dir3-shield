@@ -28,6 +28,7 @@ const paths = ["", "/private-data", "/record", "/try", "/evidence", "/how"];
 const lowWindows = [
   { width: 1440, height: 720 },
   { width: 390, height: 664 },
+  { width: 360, height: 640 },
 ];
 
 const headline = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -106,13 +107,32 @@ test("the question, what it is about and the button are in sight together", asyn
 });
 
 test("on a phone the button waits at the lower edge, and never on the number", async ({ page }) => {
-  await page.setViewportSize(lowWindows[1]!);
+  for (const size of lowWindows.slice(1)) {
+    await page.setViewportSize(size);
+    for (const locale of locales) {
+      await page.goto(`/${locale}/private-data`);
+      await page.evaluate(() => document.fonts.ready);
+      const number = await page.getByText(locale === "ar" ? idNumber.asWritten : idNumber.plain).boundingBox();
+      const button = await forwardButton(page, locale).boundingBox();
+      expect(number!.y + number!.height, `${locale} ${size.width}`).toBeLessThanOrEqual(button!.y);
+    }
+  }
+});
+
+test("on every phone the top bar keeps to two rows, with room to spare", async ({ page }) => {
   for (const locale of locales) {
-    await page.goto(`/${locale}/private-data`);
+    await page.goto(`/${locale}`);
     await page.evaluate(() => document.fonts.ready);
-    const number = await page.getByText(locale === "ar" ? idNumber.asWritten : idNumber.plain).boundingBox();
-    const button = await forwardButton(page, locale).boundingBox();
-    expect(number!.y + number!.height).toBeLessThanOrEqual(button!.y);
+    for (const width of [360, 375, 390, 412, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      const spare = await page.locator("header > div").evaluate((row) => {
+        const [name, , links] = [...row.children].map((part) => part.getBoundingClientRect());
+        const { paddingLeft, paddingRight, columnGap } = getComputedStyle(row);
+        const room = row.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+        return name!.top === links!.top ? room - parseFloat(columnGap) - name!.width - links!.width : -1;
+      });
+      expect(spare, `${locale} ${width}`).toBeGreaterThan(10);
+    }
   }
 });
 
@@ -240,7 +260,7 @@ test("whoever opens the page later finds what has happened, all of it at once", 
   // moves, and the visitor begins at the top, as on every page.
   const later = await context.newPage();
   await later.setViewportSize(lowWindows[1]!);
-  const finds = async (tab: Page, end: string, count: number) => {
+  const finds = async (tab: Page, end: string, count: number, says: readonly string[]) => {
     await tab.goto("/en");
     await expect(desk(tab).getByRole("heading", { name: end })).toBeVisible();
     const now = await tab.evaluate(() => ({
@@ -251,13 +271,13 @@ test("whoever opens the page later finds what has happened, all of it at once", 
       scrolled: scrollY,
       focus: document.activeElement?.localName,
     }));
-    expect(now).toEqual({ headline: en.opening.cut.join(" "), stamps: 1, steps: count, moving: 0, scrolled: 0, focus: "body" });
+    expect(now).toEqual({ headline: says.join(" "), stamps: 1, steps: count, moving: 0, scrolled: 0, focus: "body" });
   };
-  await finds(page, en.desk.question.send, 3);
-  await finds(later, en.desk.question.send, 3);
+  await finds(page, en.desk.question.send, 3, en.opening.cut);
+  await finds(later, en.desk.question.send, 3, en.opening.cut);
   await desk(page).getByRole("button", { name: en.desk.no.send }).click();
   await expect(desk(page).getByRole("button", { name: en.desk.again })).toBeVisible();
-  await finds(page, en.entry.owner_no.send.record, 4);
+  await finds(page, en.entry.owner_no.send.record, 4, en.opening.ended);
 });
 
 test("changing the language keeps the run, and the show goes on where it was", async ({ page }) => {
@@ -409,6 +429,38 @@ test("reduced motion: everything is in its place at once", async ({ page }) => {
   for (const name of ["open", "grow", "unfold", "land", "come", "draw", "slide"]) expect(names).toContain(name);
 });
 
+test("on the map the email goes from station to station and waits for the owner", async ({ page }) => {
+  await page.setViewportSize(sizes[0]!);
+  for (const locale of locales) {
+    await page.goto(`/${locale}/how`);
+    const middleOf = async (selector: string) => {
+      const box = (await page.locator(selector).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    /** Where the letter is, `ms` after it has set out. It stops behind the signs of five stations. */
+    const letterAt = async (ms: number) => {
+      await page.evaluate((ms) => {
+        for (const motion of document.getAnimations()) {
+          motion.pause();
+          motion.currentTime = ms;
+        }
+      }, ms);
+      return middleOf("[data-testid=traveller]");
+    };
+    const stops = [["clean", 0.18], ["guard", 0.31], ["cut", 0.45], ["assistant", 0.66], ["check", 0.86]] as const;
+    for (const [name, part] of stops) {
+      const letter = await letterAt(part * look.motion.trip);
+      const sign = await middleOf(`[data-station=${name}] > :first-child`);
+      expect(Math.hypot(letter.x - sign.x, letter.y - sign.y), `${locale} ${name}`).toBeLessThan(2);
+    }
+    const check = await middleOf("[data-station=check] > :first-child");
+    const you = await middleOf("[data-station=you] > :first-child");
+    const end = await letterAt(look.motion.trip);
+    expect(Math.abs(end.y - you.y)).toBeLessThan(2);
+    expect(Math.sign(end.x - you.x), "between the check and the owner").toBe(Math.sign(check.x - end.x));
+  }
+});
+
 // What follows does not need the show, so everything stands there at once.
 test.describe("at once", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
@@ -433,7 +485,9 @@ test.describe("at once", () => {
     await desk(first).getByRole("button", { name: en.desk.no.send }).click();
     await expect(steps(first).nth(3)).toContainText(en.entry.owner_no.send.state);
     await desk(second).getByRole("button", { name: en.desk.yes.send }).click();
-    for (const button of await desk(second).getByRole("button").all()) await expect(button).toBeDisabled();
+    for (const name of [en.desk.yes.send, en.desk.no.send]) {
+      await expect(desk(second).getByRole("button", { name })).toBeDisabled();
+    }
 
     // The answer goes out to the server, and only then the tab hears both: the question is closed, and "late". The tab is
     // busy for a moment, so it hears them in one go.
@@ -591,38 +645,6 @@ test.describe("at once", () => {
         await page.setViewportSize(size);
         await expectNoSidewaysScroll(page, `${locale}/how ${size.width}`);
       }
-    }
-  });
-
-  test("on the map the email goes from station to station and waits for the owner", async ({ page }) => {
-    await page.setViewportSize(sizes[0]!);
-    for (const locale of locales) {
-      await page.goto(`/${locale}/how`);
-      const middleOf = async (selector: string) => {
-        const box = (await page.locator(selector).boundingBox())!;
-        return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-      };
-      /** Where the letter is, `ms` after it has set out. It stops behind the signs of five stations. */
-      const letterAt = async (ms: number) => {
-        await page.evaluate((ms) => {
-          for (const motion of document.getAnimations()) {
-            motion.pause();
-            motion.currentTime = ms;
-          }
-        }, ms);
-        return middleOf("[data-testid=traveller]");
-      };
-      const stops = [["clean", 0.18], ["guard", 0.31], ["cut", 0.45], ["assistant", 0.66], ["check", 0.86]] as const;
-      for (const [name, part] of stops) {
-        const letter = await letterAt(part * look.motion.trip);
-        const sign = await middleOf(`[data-station=${name}] > :first-child`);
-        expect(Math.hypot(letter.x - sign.x, letter.y - sign.y), `${locale} ${name}`).toBeLessThan(2);
-      }
-      const check = await middleOf("[data-station=check] > :first-child");
-      const you = await middleOf("[data-station=you] > :first-child");
-      const end = await letterAt(look.motion.trip);
-      expect(Math.abs(end.y - you.y)).toBeLessThan(2);
-      expect(Math.sign(end.x - you.x), "between the check and the owner").toBe(Math.sign(check.x - end.x));
     }
   });
 

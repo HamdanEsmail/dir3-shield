@@ -48,6 +48,23 @@
   .headline h1 {
     font-size: calc(26px - var(--heading-less));
   }
+
+  /* A phone whose browser keeps its bars in sight */
+  @media (height < 720px) {
+    .headline {
+      padding-block: 10px 8px;
+    }
+
+    .headline h1 {
+      font-size: calc(25px - var(--heading-less));
+    }
+  }
+
+  @media (width < 375px) {
+    .headline h1 {
+      font-size: calc(24px - var(--heading-less));
+    }
+  }
 }
 
 /* Too low a window for both: there the find counts. */

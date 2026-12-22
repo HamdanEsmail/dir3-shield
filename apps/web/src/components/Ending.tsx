@@ -6,7 +6,7 @@ import { arriveAt, useVisit } from "@/live/useVisit";
 import { type Failure, type Locale, fill, stringsFor } from "@/strings";
 import { pathOf, visit } from "@/view/scenes";
 import type { Stage } from "@/view/show";
-import { hasSent } from "@/view/steps";
+import { answerOf, hasSent, stepOf } from "@/view/steps";
 import styles from "./Ending.module.css";
 import { Tick } from "./TopBar";
 
@@ -33,6 +33,7 @@ export function Ending({
   const hasFailed = phase === "failed";
   const isOver = hasFailed || phase === "done";
   const next = s.desk.next[scene];
+  const answer = answerOf(steps);
 
   useEffect(() => {
     if (!hasFailed) arriveAt(scene);
@@ -52,6 +53,8 @@ export function Ending({
         </span>
       </p>
       <h3 ref={heading} tabIndex={-1}>
+        {/* Eyes find it in the steps beside the letter. Whoever listens hears it here, where the focus goes. */}
+        {answer && <span className="unseen">{stepOf(answer, steps, locale).record}. </span>}
         {hasFailed ? s.desk.failed : next.title}
       </h3>
       {hasFailed ? (

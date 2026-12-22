@@ -177,15 +177,14 @@
   }
 }
 
-/* Many phones are 360 pixels wide. */
-@media (width < 380px) {
+/* The name and the links keep to one row, with room to spare: letters come out a little wider on some phones. */
+@media (width < 430px) {
   .inner {
-    --edge: 14px;
+    column-gap: 4px;
   }
 
-  .brand {
-    gap: 6px;
-    font-size: 22px;
+  .links a {
+    padding-inline: 4px;
   }
 
   .language span {
@@ -193,8 +192,34 @@
   }
 }
 
+@media (width < 400px) {
+  .inner {
+    --edge: 16px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 23px;
+  }
+}
+
+/* Many phones are 360 pixels wide. */
+@media (width < 375px) {
+  .inner {
+    --edge: 14px;
+  }
+
+  .links a {
+    padding-inline: 3px;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+}
+
 /* The smallest phones, and a laptop page made four times as large */
-@media (width < 350px) {
+@media (width < 360px) {
   .inner {
     --edge: 12px;
   }
@@ -202,9 +227,5 @@
   .brand {
     gap: 5px;
     font-size: 20px;
-  }
-
-  .links a {
-    padding-inline: 4px;
   }
 }

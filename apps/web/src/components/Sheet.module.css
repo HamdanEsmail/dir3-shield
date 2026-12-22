@@ -441,6 +441,21 @@
   }
 }
 
+/* A phone 360 pixels wide: the box still stands beside the signature. */
+@container (width < 345px) {
+  .place > .stamp {
+    --stamp-width: 172px;
+  }
+
+  .box {
+    width: 172px;
+  }
+
+  .check {
+    padding: 0 12px;
+  }
+}
+
 /* The line itself comes out of the one pixel in which it was hidden, and then the words unfold around it. */
 @media (prefers-reduced-motion: no-preference) {
   .strip[data-unfolds] {
