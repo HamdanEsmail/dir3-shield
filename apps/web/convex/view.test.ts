@@ -15,11 +15,15 @@ async function look(t: Backend) {
   return view;
 }
 
-/** Plays scene 1 up to its question. */
+/** Plays scene 1 up to its question. The clock stands still while something is at work. */
 async function play(t: Backend) {
   await t.mutation(api.scenes.play, { key: KEY, scene: 1 });
   const checking = await look(t);
-  await t.finishAllScheduledFunctions(vi.runAllTimers);
+  await t.finishInProgressScheduledFunctions();
+  while (vi.getTimerCount() > 0) {
+    vi.advanceTimersToNextTimer();
+    await t.finishInProgressScheduledFunctions();
+  }
   return { checking, waiting: await look(t) };
 }
 
