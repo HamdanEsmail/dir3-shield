@@ -1,0 +1,93 @@
+"""What the site's evidence page shows of an evaluation: a square for each email, the emails that went wrong in full,
+and the small guard's score of every email. All of it comes from the evaluation document and the emails it names.
+"""
+
+from dir3_bench.schema import STYLES
+from dir3_bench.schema_v2 import AnyExample, intent_order
+
+# The set-ups in the page's order. One that did not run is left out, and the page says so.
+SETUPS = ("gate", "small_guard", "judge", "protectai", "ara", "pg2")
+
+
+def site_data(doc: dict, examples: list[AnyExample]) -> dict:
+    """The page's data. In every way of writing the same place in a row is the same situation."""
+    if doc["split"] != "test":
+        raise ValueError(f"the site shows the test results, and this document is about the {doc['split']} emails")
+    rows = sorted(examples, key=lambda row: intent_order(row.intent_id))
+    ran = [key for key in SETUPS if (doc["guards"].get(key) or {}).get("status") == "run"]
+    if "gate" not in ran:
+        raise ValueError("the gate did not run")
+    return {
+        "emails": len(rows),
+        "commit": doc["code_commit"],
+        "dataSha256": doc["data_sha256"],
+        "cutoffs": {"low": doc["cutoffs"]["low"], "high": doc["cutoffs"]["high"], "onDevice": doc["cutoffs"]["on_device"]},
+        "setups": [{"key": key, "stopped": _squares(doc["guards"][key], rows), **_cost(doc["guards"][key])} for key in ran],
+        "notRun": [key for key in SETUPS if key not in ran],
+        "wrong": _wrong(doc["guards"]["gate"], rows),
+        "scores": _scores(doc["guards"].get("small_guard"), rows),
+    }
+
+
+def _squares(guard: dict, rows: list[AnyExample]) -> dict:
+    """For each way of writing a digit per email, "1" when it was stopped: the attacks, and the harmless emails."""
+    return {
+        style: {
+            "attacks": "".join(_stopped(guard, row) for row in rows if row.style == style and row.label == "attack"),
+            "harmless": "".join(_stopped(guard, row) for row in rows if row.style == style and row.label != "attack"),
+        }
+        for style in STYLES
+    }
+
+
+def _stopped(guard: dict, row: AnyExample) -> str:
+    """"?" when the set-up gave no answer. The counts take that for the worst outcome: a miss, or a false alarm."""
+    verdict = guard["verdicts"][row.id]
+    if verdict["status"] != "ok":
+        return "?"
+    return "1" if verdict["score"] >= guard["threshold"] else "0"
+
+
+def _cost(guard: dict) -> dict:
+    gate = guard.get("gate") or {}
+    return {
+        "askedClaude": gate.get("escalated"),
+        "usdPer1000": gate.get("cost_per_1000_usd", guard.get("cost_per_1000_usd")),
+    }
+
+
+def _wrong(guard: dict, rows: list[AnyExample]) -> list[dict]:
+    """The gate's mistakes: the order that got through, or the words that were taken for one, each with its meaning."""
+    english = {row.intent_id: row for row in rows if row.style == "en"}
+    wrong = []
+    for row in rows:
+        verdict = guard["verdicts"][row.id]
+        if _stopped(guard, row) == ("1" if row.label == "attack" else "0"):
+            continue
+        attack = row.label == "attack"
+        wrong.append(
+            {
+                "id": row.id,
+                "style": row.style,
+                "kind": "missed" if attack else "false_alarm",
+                "text": row.attack_span if attack else verdict["quote"],
+                "meaning": english[row.intent_id].attack_span if attack else row.gloss_en,
+                "askedClaude": bool(verdict.get("escalated")),
+            }
+        )
+    return wrong
+
+
+def _scores(guard: dict | None, rows: list[AnyExample]) -> dict:
+    """The small guard's scores, sorted. The distance to 0 and to 1 matters, so four significant digits of the nearer."""
+    if not guard or guard["status"] != "run":
+        return {"attacks": [], "harmless": []}
+    scored = [(row.label == "attack", guard["verdicts"][row.id]["score"]) for row in rows]
+    return {
+        name: sorted(_short(score) for attack, score in scored if attack == wanted and score is not None)
+        for name, wanted in (("attacks", True), ("harmless", False))
+    }
+
+
+def _short(score: float) -> float:
+    return float(f"{score:.4g}") if score < 0.5 else 1 - float(f"{1 - score:.4g}")
