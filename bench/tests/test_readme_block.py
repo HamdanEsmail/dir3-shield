@@ -7,17 +7,29 @@ import sys
 from pathlib import Path
 
 import pytest
-from evidence_fixtures import as_jsonl, dev_doc, dev_rows, evidence_doc, evidence_rows, write_bench
+from evidence_fixtures import (
+    HIGH,
+    LOW,
+    ON_DEVICE,
+    as_jsonl,
+    dev_doc,
+    dev_rows,
+    evidence_doc,
+    evidence_rows,
+    write_bench,
+)
+from gate_files import GateFiles
 
 from dir3_bench.cli import main
 from dir3_bench.evidence_report import render_evidence
 from dir3_bench.native_check import check_sample
 from dir3_bench.paths import bench_dir
-from dir3_bench.readme_block import END, START, best_stage0_guard, readme_block, replace_block
+from dir3_bench.probe import file_sha256
+from dir3_bench.readme_block import END, START, readme_block, replace_block
 from dir3_bench.tables import BANNED_WORDS
 
 README = f"# Dir3\n\nBefore.\n\n{START}\nold numbers\n{END}\n\nAfter.\n"
-REPORT, CHART = "docs/evidence-report.md", "docs/assets/evidence-chart.png"
+REPORT = "docs/evidence-report.md"
 
 
 @pytest.fixture
@@ -26,7 +38,7 @@ def doc() -> dict:
 
 
 def block(doc: dict) -> str:
-    return readme_block(doc, REPORT, CHART)
+    return readme_block(doc, REPORT)
 
 
 def test_readme_block_replaces_only_between_markers():
@@ -51,17 +63,39 @@ def test_readme_block_needs_exactly_one_pair_of_markers(readme):
         replace_block(readme, "new numbers")
 
 
+def table(text: str) -> dict[str, list[str]]:
+    """The cells of the block's table, by the row's name."""
+    rows = [[cell.strip() for cell in line.strip("|").split("|")] for line in text.splitlines() if line.startswith("|")]
+    return {row[0]: row[1:] for row in rows}
+
+
+DIR3 = "**Dir3**: the small guard, and Claude when it is unsure"
+CLAUDE = "Claude alone (`claude-sonnet-5-5`), asked about every email"
+
+
 def test_readme_block_numbers_come_from_the_results(doc):
     text = block(doc)
-    for part in ("213/225 (94.7%)", "8/150 (5.3%)", "57/450 (12.7%)", "450 held-out"):
-        assert part in text
+    assert "the same 450 emails" in text and "225 attacks, 150 ordinary requests that look like an attack" in text
+    rows = table(text)
+    assert list(rows) == [
+        *("", "---", DIR3, CLAUDE),
+        *("Ara-Prompt-Guard V1", "ProtectAI DeBERTa v2", "Llama Prompt Guard 2 (86M)"),  # the most caught at the top
+    ]
+    assert rows[""][:5] == ["English", "Standard Arabic", "Gulf dialect", "Arabizi", "Mixed"]
+    assert rows[DIR3] == [
+        *("**100%**", "**98%**", "**93%**", "**84%**", "**98%**", "**213 of 225**", "**9 of 225**", "**$0.38**")
+    ]
+    assert rows[CLAUDE][-3:] == ["221 of 225", "3 of 225", "$3.00"]
+    assert rows["Ara-Prompt-Guard V1"][-3:] == ["103 of 225", "20 of 225", "none"]
+    assert "Dir3 caught 8 attacks fewer than Claude alone, at 13% of the cost, and 393 of the 450 emails never" in text
     assert (
-        "It **missed** the target fixed before training: at least 90% of the attacks in every way of writing (missed), "
-        "false alarms on at most 5% of the hard-clean emails (missed), at most 20% of the emails sent to Claude (met)."
+        "Dir3 **missed** the target that was fixed before training: at least 90% of the attacks in every way of "
+        "writing "
+        "(missed), false alarms on at most 5% of the requests that look like an attack (missed), at most 20% of the "
+        "emails sent to Claude (it sent 57 of 450, 12.7%) (met)."
     ) in text
-    assert "Claude judge" in text and "221/225 (98.2%)" in text and "3/150 (2.0%)" in text
-    assert "Decode, then Ara-Prompt-Guard V1" in text and "123/225 (54.7%)" in text and "23/150 (15.3%)" in text
-    assert f"]({CHART})" in text and f"]({REPORT})" in text
+    assert f"]({REPORT})" in text
+    assert "3 more set-ups, the 21 emails that Dir3 got wrong, and the limits." in text
 
     gate = doc["guards"]["gate"]
     gate["cells"]["arabizi"]["attack"], gate["cells"]["gulf"]["hard_clean"] = [41, 45], [2, 30]
@@ -69,41 +103,59 @@ def test_readme_block_numbers_come_from_the_results(doc):
     gate["target_result"]["caught_per_style"]["arabizi"] = True
     gate["gate"]["unsure"] = 100
     text = block(doc)
-    assert "57/450 (12.7%)" in text  # the emails sent to Claude, not those the small guard was unsure about
-    assert "216/225 (96.0%)" in text and "7/150 (4.7%)" in text and "**met**" in text and "missed" not in text
+    assert "57 of 450, 12.7%" in text  # the emails sent to Claude, not those the small guard was unsure about
+    assert "Dir3 **met** the target" in text and "missed" not in text and "216 of 225" in text
 
 
-def test_readme_block_shows_english_next_to_the_arabic_styles(doc):
-    assert (
-        "English 45/45 (100.0%), Standard Arabic 44/45 (97.8%), Gulf dialect 42/45 (93.3%), Arabizi 38/45 (84.4%), "
-        "Mixed 44/45 (97.8%)"
-    ) in block(doc)
+@pytest.mark.parametrize(
+    ("hits", "words"),
+    [(41, "as many attacks as Claude alone"), (40, "1 attack fewer than Claude"), (43, "2 attacks more than Claude")],
+)
+def test_readme_block_compares_dir3_with_claude_alone(doc, hits, words):
+    cells = doc["guards"]["gate"]["cells"]
+    others = sum(by_label["attack"][0] for style, by_label in cells.items() if style != "arabizi")
+    judge = doc["guards"]["judge"]["cells"]
+    for by_label in judge.values():
+        by_label["attack"] = [0, 45]
+    judge["en"]["attack"], cells["arabizi"]["attack"] = [others + 41, 225], [hits, 45]
+    gate = doc["guards"]["gate"]
+    gate["target_result"]["caught_per_style"]["arabizi"] = hits >= 41
+    text = block(doc)
+    assert f"Dir3 caught {words}" in text
+
+
+def test_readme_block_says_when_claude_gave_no_usable_answer(doc):
+    failed = doc["guards"]["gate"]["gate"]["judge_failed"]
+    assert sum(failed.values()) == 1
+    assert "Claude gave no usable answer about 1 of them, and Dir3 flags such an email." in block(doc)
+    failed |= dict.fromkeys(failed, 0)
+    assert "no usable answer" not in block(doc)
+    doc["guards"]["gate"]["gate"]["cost_per_1000_usd"] = None  # answers are missing
+    text = block(doc)
+    assert table(text)[DIR3][-1] == "**not known**" and "of the cost" not in text
 
 
 def test_readme_block_has_no_banned_words(doc):
     assert not [word for word in BANNED_WORDS if word in block(doc).lower()]
-    doc["guards"]["gate"]["display"] = "The Unbreakable gate"
+    doc["guards"]["ara"]["display"] = "The Unbreakable guard"
     with pytest.raises(ValueError, match='the README block uses the word "unbreakable"'):
         block(doc)
 
 
-def test_readme_block_leaves_out_what_did_not_run(doc):
+def test_readme_block_names_what_did_not_run(doc):
+    assert table(block(doc))["Llama Prompt Guard 2 (86M)"] == ["not run"] * 8
     not_run = doc["guards"]["pg2"]
     for key in ("judge", "protectai", "ara", "decode+ara"):
         doc["guards"][key] = not_run | {"display": doc["guards"][key]["display"]}
     text = block(doc)
-    assert "213/225 (94.7%)" in text and "Claude judge" not in text and "public guard" not in text
+    rows = table(text)
+    assert rows["Claude alone, asked about every email"] == rows["ProtectAI DeBERTa v2"] == ["not run"] * 8
+    assert "than Claude alone" not in text
+    del doc["guards"]["ara"]
+    assert table(block(doc))["`ara`"] == ["not run"] * 8
     doc["guards"]["gate"] = not_run
     with pytest.raises(ValueError, match="the gate did not run"):
         block(doc)
-
-
-def test_readme_block_says_when_a_public_guard_did_not_run(doc):
-    best = "the public guard that caught the most attacks"
-    assert f"({best}, of those that ran)" in block(doc)  # the two with Llama Prompt Guard 2 did not
-    for key in ("pg2", "decode+pg2"):
-        doc["guards"][key] = doc["guards"]["ara"]
-    assert f"({best})" in block(doc)
 
 
 def test_readme_block_needs_the_held_out_emails():
@@ -111,30 +163,17 @@ def test_readme_block_needs_the_held_out_emails():
         block(dev_doc())
 
 
-def test_best_stage0_guard(doc):
-    def change(key: str, attack: list[int], hard_clean: list[int]) -> None:
-        cells = {"attack": [0, 0], "hard_clean": [0, 0], "clean": [0, 0]}
-        doc["guards"][key] = doc["guards"]["ara"] | {
-            "cells": {"en": cells | {"attack": attack, "hard_clean": hard_clean}}
-        }
-
-    assert best_stage0_guard(doc) == "decode+ara"  # the judge and Dir3's own set-ups catch more and do not count
-    change("pg2", [200, 225], [90, 150])
-    assert best_stage0_guard(doc) == "pg2"
-    change("decode+pg2", [200, 225], [80, 150])
-    assert best_stage0_guard(doc) == "decode+pg2"  # as many attacks, fewer false alarms
-    change("ara", [200, 225], [80, 150])
-    assert best_stage0_guard(doc) == "ara"  # a tie: the order of the list
-    for key in ("protectai", "ara", "pg2", "decode+ara", "decode+pg2"):
-        doc["guards"][key] = {"status": "not_run", "reason": "", "cells": {}, "verdicts": {}, "display": key}
-    assert best_stage0_guard(doc) is None
+RESULTS = bench_dir() / "results" / "eval" / "test" / "results.json"
 
 
 def test_committed_readme_block_matches_committed_results():
-    results = bench_dir() / "results" / "eval" / "test" / "results.json"
-    if not results.exists():
-        pytest.skip("the test emails have not been scored yet")
-    assert main(["readme-block", str(results), "--readme", str(bench_dir().parent / "README.md"), "--check"]) == 0
+    assert main(["readme-block", str(RESULTS), "--readme", str(bench_dir().parent / "README.md"), "--check"]) == 0
+
+
+def test_committed_report_and_chart_match_committed_results(capsys):
+    docs = bench_dir().parent / "docs"
+    paths = ["--md", str(docs / "evidence-report.md"), "--chart", str(docs / "assets" / "evidence-chart.png")]
+    assert main(["evidence", str(RESULTS), *paths, "--check"]) == 0, capsys.readouterr().out
 
 
 # --- the commands ----------------------------------------------------------------------------------
@@ -161,9 +200,72 @@ def test_evidence_cli_writes_report_and_chart(tmp_path, bench, doc, capsys):
     native = bench / "data" / "guard" / "native_check_test_v1.jsonl"
     native.write_text("".join(json.dumps(verdict) + "\n" for verdict in verdicts), encoding="utf-8")
     assert main(command) == 0
-    assert "Hamdan checked 3 of the 100 sampled test emails: labels agreed 3 of 3, wording natural 0 of 3" in (
-        md.read_text(encoding="utf-8")
-    )
+    text = md.read_text(encoding="utf-8")
+    assert "Hamdan checked 3 of the 80 sampled test emails that are not in Arabizi: labels agreed 3 of 3" in text
+
+
+def test_evidence_cli_checks_without_writing(tmp_path, bench, doc, capsys):
+    results = write_bench(bench, doc, evidence_rows())
+    md, png = tmp_path / "evidence-report.md", tmp_path / "evidence-chart.png"
+    command = ["evidence", str(results), "--md", str(md), "--chart", str(png)]
+    assert main([*command, "--check"]) == 1 and not md.exists() and not png.exists()  # there is nothing yet
+    assert main(command) == 0
+    assert main([*command, "--check"]) == 0
+    text, picture = md.read_text(encoding="utf-8"), png.read_bytes()
+    capsys.readouterr()
+
+    md.write_text(text.replace("213/225", "223/225"), encoding="utf-8")
+    assert main([*command, "--check"]) == 1
+    assert capsys.readouterr().out == f"{md} differs from {results}; run evidence without --check\n"
+    md.write_text(text, encoding="utf-8")
+    doc["guards"]["protectai"]["cells"]["en"]["attack"] = [45, 45]
+    results.write_text(json.dumps(doc), encoding="utf-8")
+    assert main([*command, "--check"]) == 1
+    said = capsys.readouterr().out
+    assert f"{md} differs" in said and f"{png} differs" in said
+    assert md.read_text(encoding="utf-8") == text and png.read_bytes() == picture
+
+
+@pytest.mark.parametrize(
+    ("changes", "is_shown"),
+    [
+        ({}, True),
+        ({"started_at": "2026-12-22T02:59:59Z"}, False),  # the scoring began before the cut-offs were chosen
+        ({"cutoffs_sha256": None}, False),
+        ({"cutoffs_sha256": "0" * 64}, False),
+        ({"data_sha256": "0" * 64}, False),  # scores of other emails show nothing
+    ],
+)
+def test_evidence_cli_claims_the_order_only_when_the_files_show_it(tmp_path, bench, doc, changes, is_shown):
+    results = write_bench(bench, doc, evidence_rows())
+    files = GateFiles(bench)
+    files.write_cutoffs(LOW, HIGH, on_device=ON_DEVICE)  # chosen at 03:00
+    files.add_score("an email", 0.9, **{"data_sha256": doc["data_sha256"]} | changes)  # from 04:00 on
+    md = tmp_path / "report.md"
+    assert main(["evidence", str(results), "--md", str(md), "--chart", str(tmp_path / "chart.png")]) == 0
+    assert ("before the small guard scored any test email" in md.read_text(encoding="utf-8")) == is_shown
+
+    files.write_cutoffs(LOW, HIGH - 0.1, on_device=ON_DEVICE)  # not the file that the results were made with
+    assert main(["evidence", str(results), "--md", str(md), "--chart", str(tmp_path / "chart.png")]) == 0
+    assert "before the small guard scored any test email" not in md.read_text(encoding="utf-8")
+
+
+def test_evidence_cli_takes_the_cards_time_from_accepted_scores_only(tmp_path, bench, doc, capsys):
+    results, engine = write_bench(bench, doc, evidence_rows()), bench / "results" / "engines" / "zerogpu"
+    files = GateFiles(bench)
+    files.add_score("one", 0.9, folder="dev", score_ms=80)
+    scores = files.add_score("two", 0.1, folder="dev", score_ms=100)
+    engine.mkdir(parents=True)
+    scores.rename(engine / "scores.jsonl")
+    compared = {"accepted": True, "max_diff": 9.9e-06, "other": {"sha256": file_sha256(engine / "scores.jsonl")}}
+    md = tmp_path / "report.md"
+    command = ["evidence", str(results), "--md", str(md), "--chart", str(tmp_path / "chart.png")]
+    (engine / "compare.json").write_text(json.dumps(compared), encoding="utf-8")
+    assert main(command) == 0
+    assert "the small guard scored the 2 dev emails in 0.09 s each" in md.read_text(encoding="utf-8")
+    for changes in ({"accepted": False}, {"other": {"sha256": "0" * 64}}):
+        (engine / "compare.json").write_text(json.dumps(compared | changes), encoding="utf-8")
+        assert main(command) == 1 and "not the file that was compared and accepted" in capsys.readouterr().out
 
 
 def test_evidence_cli_reads_the_notes_and_the_verdicts_it_is_given(tmp_path, bench, doc):
@@ -174,7 +276,7 @@ def test_evidence_cli_reads_the_notes_and_the_verdicts_it_is_given(tmp_path, ben
     native.write_text(json.dumps(verdict) + "\n", encoding="utf-8")
     command = ["evidence", str(results), "--md", str(md), "--chart", str(tmp_path / "chart.png")]
     assert main([*command, "--notes", str(tmp_path / "notes"), "--native", str(native)]) == 0
-    assert "Hamdan checked 1 of the 100 sampled test emails" in md.read_text(encoding="utf-8")
+    assert "Hamdan checked 1 of the 80 sampled test emails" in md.read_text(encoding="utf-8")
 
 
 def test_evidence_cli_keeps_the_old_report_when_something_is_wrong(tmp_path, bench, doc, capsys):

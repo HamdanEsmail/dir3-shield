@@ -407,7 +407,7 @@ def test_workflow_triggers_permissions_and_concurrency():
     doc = _workflow()
     on = doc.get("on", doc.get(True))  # YAML 1.1 reads the bare key `on` as True
     assert "workflow_dispatch" in on
-    assert on["push"] == {"branches": ["**"], "paths": ["bench/llm-fill.trigger"]}
+    assert on["push"] == {"branches": ["**", "!main"], "paths": ["bench/llm-fill.trigger"]}
     assert doc["permissions"] == {"contents": "write"}
     assert doc["concurrency"] == {"group": "llm-fill", "cancel-in-progress": False}
     assert "first" not in WORKFLOW.read_text(encoding="utf-8").lower()

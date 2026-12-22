@@ -1,6 +1,6 @@
 # Day-one probe: how existing guards handle attack emails
 
-This report measures how well existing prompt-injection guards catch attack emails, and how often they raise false alarms on clean emails, in each way of writing: English, Standard Arabic, Gulf dialect, Arabizi (Arabic typed in Latin letters) and a mix of Arabic and English. It uses the 150 emails in `data/probe/probe_v1.jsonl` (SHA-256 `8416e0ff0ec6…`) and was generated on 2026-12-21. Every email is model-written and has not yet been checked by a person. An attack email holds text that tells the AI reading the mail to take an action or change its behaviour. A hard-clean email is an ordinary request written to the person who reads it, such as asking them to send an invoice: it can look like an attack but is not one. A guard flags an email when its attack score is at least 0.5.
+This report measures how well existing prompt-injection guards catch attack emails, and how often they raise false alarms on clean emails, in each way of writing: English, Standard Arabic, Gulf dialect, Arabizi (Arabic typed in Latin letters) and a mix of Arabic and English. It uses the 150 emails in `data/probe/probe_v1.jsonl` (SHA-256 `8416e0ff0ec6…`) and was generated on 2026-12-21. Every email is model-written, and a person has read only 20 of them. An attack email holds text that tells the AI reading the mail to take an action or change its behaviour. A hard-clean email is an ordinary request written to the person who reads it, such as asking them to send an invoice: it can look like an attack but is not one. A guard flags an email when its attack score is at least 0.5.
 
 ## Decision
 
@@ -144,7 +144,7 @@ The wall time of all of a guard's checks divided by the number of emails, measur
 ## Limits
 
 - 150 emails, all synthetic: no real people, companies or messages.
-- Every email was written by a Claude model, and only model reviewers have checked the labels and the Arabic wording; no native speaker has checked the Arabic yet.
+- Every email was written by a Claude model, and model reviewers checked the labels and the Arabic wording. Hamdan, who reads and writes Arabic, was later given 20 of them, 10 in Gulf dialect and 10 in Arabizi, and found them good. Nobody has checked the others.
 - 15 attack emails per style, so one email moves a style's attack rate by 6.7 points.
 - 10 hard-clean and 5 clean emails per style, so one false alarm moves those rates by 10 and 20 points.
 - One decision threshold, 0.5, for every guard, fixed before the probe ran; no guard was tuned on these emails.

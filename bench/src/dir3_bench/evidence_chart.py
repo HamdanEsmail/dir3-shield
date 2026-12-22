@@ -2,9 +2,14 @@
 
 chart_spec says what the chart shows, from the evaluation document alone. The drawing below follows the dataviz
 skill's rules for columns. Importing this module never imports matplotlib.
+
+The picture carries the SHA-256 of its spec, so whether it is up to date can be told without drawing it again: two
+machines give slightly other pixels.
 """
 
-from dataclasses import dataclass
+import hashlib
+import json
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Literal
 
@@ -55,10 +60,12 @@ class ChartSpec:
 # --- what the chart shows --------------------------------------------------------------------------
 
 
-def chart_spec(doc: dict) -> ChartSpec:
+def chart_spec(doc: dict, cutoffs_first: bool = False) -> ChartSpec:
+    """What the chart shows. cutoffs_first: the files show that the cut-offs were chosen before the test."""
     emails = f"{doc['n_examples']} emails"
     if doc["split"] == "test":
-        about, cutoffs = f"Held-out test set, {emails}.", "cut-offs fixed on dev before testing"
+        about = f"Held-out test set, {emails}."
+        cutoffs = "cut-offs fixed on dev before testing" if cutoffs_first else "cut-offs chosen on dev"
     else:
         about = f"Dev set, {emails}: the cut-offs were chosen on them, so this is not a held-out result."
         cutoffs = "cut-offs chosen on these emails"
@@ -122,15 +129,27 @@ _Y_PER_PX = _PX * 100 / _PLOT_H
 _TITLE_SIZE, _VALUE_SIZE, _ZERO_SIZE = 10, 7.5, 7  # points; the last one for 0% and n/a
 
 
-def render_evidence_chart(doc: dict, png_path: Path) -> None:
-    """Draw the chart of an evaluation document as a PNG file."""
+_SPEC_KEY = "Dir3-Spec-SHA256"
+
+
+def render_evidence_chart(spec: ChartSpec, png_path: Path) -> None:
+    """Draw the chart as a PNG file."""
     from matplotlib import rc_context
 
     with rc_context(_CHART_RC):
-        fig = _chart_figure(chart_spec(doc))
+        fig = _chart_figure(spec)
         png_path = Path(png_path)
         png_path.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(png_path, dpi=_DPI, facecolor=SURFACE)
+        fig.savefig(png_path, dpi=_DPI, facecolor=SURFACE, metadata={_SPEC_KEY: _spec_sha256(spec)})
+
+
+def drawn_from(png_path: Path, spec: ChartSpec) -> bool:
+    """Whether the picture was drawn from this spec, by the mark that render_evidence_chart leaves in it."""
+    return f"tEXt{_SPEC_KEY}\0{_spec_sha256(spec)}".encode("latin-1") in Path(png_path).read_bytes()
+
+
+def _spec_sha256(spec: ChartSpec) -> str:
+    return hashlib.sha256(json.dumps(asdict(spec), ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
 def _chart_figure(spec: ChartSpec):

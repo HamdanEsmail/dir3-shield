@@ -7,7 +7,7 @@ import pytest
 from evidence_fixtures import dev_doc, dev_rows, evidence_doc, evidence_notes, evidence_rows
 from guard_fixtures import replace_row
 
-from dir3_bench.evidence_report import SECTIONS, render_evidence
+from dir3_bench.evidence_report import SECTIONS, CardTime, CutoffsFirst, _at_most, render_evidence
 from dir3_bench.metrics import Rate, target_result
 from dir3_bench.probe import guard_reports
 from dir3_bench.tables import BANNED_WORDS
@@ -24,6 +24,8 @@ DISPLAYS = [
     "Dir3 gate, all mail kept on the device",
 ]
 SMALL, GATE, DEVICE = DISPLAYS[6:]
+ORDER = CutoffsFirst(chosen_at="2026-12-22T03:00:00Z", scored_from="2026-12-22T04:00:00Z")
+COST_AND_TIME = "The gate: emails sent to Claude, cost and time"
 
 
 @pytest.fixture
@@ -31,8 +33,8 @@ def doc() -> dict:
     return evidence_doc()
 
 
-def render(doc: dict, native: dict | None = None, rows: list | None = None, chart: str | None = None) -> str:
-    return render_evidence(doc, evidence_notes(doc), native, evidence_rows() if rows is None else rows, chart)
+def render(doc: dict, native: dict | None = None, rows: list | None = None, **options) -> str:
+    return render_evidence(doc, evidence_notes(doc), native, evidence_rows() if rows is None else rows, **options)
 
 
 def section(doc: dict, title: str, **options) -> str:
@@ -75,18 +77,42 @@ def test_evidence_states_the_emails_and_the_set_ups(doc):
         assert count in measured
     rows = table_rows(measured)
     assert [name for name in rows if name in DISPLAYS] == DISPLAYS
-    assert "0.5 or more" in rows[SMALL][-1] and "0.8000 or more" in rows[GATE][-1] and "0.4000 or more" in rows[DEVICE][-1]
+    assert "0.5 or more" in rows[SMALL][-1]
+    assert "0.8000 or more" in rows[GATE][-1] and "0.4000 or more" in rows[DEVICE][-1]
     assert "`claude-sonnet-5-5`" in rows["Claude judge"][0]
 
 
 def test_evidence_states_cutoffs_were_fixed_on_dev_before_testing(doc):
-    measured = section(doc, "What was measured")
+    measured = section(doc, "What was measured", order=ORDER)
     [cutoffs] = [part for part in measured.split("\n\n") if "`cutoffs-v2`" in part]
-    assert "before any test email was scored" in cutoffs
+    assert "before the small guard scored any test email: at 2026-12-22 03:00:00 UTC" in cutoffs
+    assert "the scoring began at 2026-12-22 04:00:00 UTC. The gate refuses test scores that were made with" in cutoffs
     assert f"`{doc['cutoffs']['sha256'][:12]}`" in cutoffs and f"`{doc['cutoffs']['dev_sha256'][:12]}`" in cutoffs
     assert "The gate's cut-offs are 0.3000 and 0.8000: up to the lower one" in cutoffs
-    assert "as far as at most 15% of the dev emails go to Claude" in cutoffs
-    assert "trained twice" in measured and "still before the test, the procedure" in measured
+
+    # Without files that show the order, the report does not claim it.
+    [cutoffs] = [part for part in section(doc, "What was measured").split("\n\n") if "`cutoffs-v2`" in part]
+    assert "chosen on the dev emails" in cutoffs and "before" not in cutoffs and "refuses" not in cutoffs
+
+
+def test_evidence_tells_how_the_cutoffs_came_about(doc):
+    measured = section(doc, "What was measured")
+    [procedure] = [part for part in measured.split("\n\n") if part.startswith("The procedure reads")]
+    assert "none of Claude's answers" in procedure and "at most 20% of the dev emails in the unsure range" in procedure
+    assert "the same distance in log-odds, as far as at most 15% of the dev emails go to Claude" in procedure
+    assert "trained twice" in measured and "Changed after looking at the dev emails, and before the test" in measured
+    assert "its last two steps: the wider unsure range, and a cut-off of its own for mail that stays" in measured
+
+    doc["cutoffs"] |= {"procedure": "cutoffs-v1", "on_device": None}  # that procedure had two steps fewer
+    measured = section(doc, "What was measured")
+    [procedure] = [part for part in measured.split("\n\n") if part.startswith("The procedure reads")]
+    assert procedure.endswith("the fewest mistakes outside that range.")
+    assert table_rows(measured)[DEVICE][-1] == "the cut-offs file has no cut-off for it"
+
+
+def test_evidence_says_what_an_answer_that_is_not_there_counts_as(doc):
+    measured = section(doc, "What was measured")
+    assert "The gate is the exception, because it always decides: without a usable answer from Claude" in measured
 
 
 def test_evidence_target_lines_say_met_or_missed(doc):
@@ -128,7 +154,7 @@ def test_without_the_gate_there_is_no_target(doc):
     measured = section(doc, "What was measured")
     assert table_rows(measured)[GATE][-1] == "no cut-offs were given" and "The gate's cut-offs are" not in measured
     assert "The gate did not run" in section(doc, "Target: met or missed")
-    assert "The gate did not run" in section(doc, "The gate: emails sent to Claude, cost and time")
+    assert "The gate did not run" in section(doc, COST_AND_TIME)
     assert "The gate did not run" in section(doc, "Where the gate is still wrong")
     assert f"**{GATE}**: `no cut-offs file`" in section(doc, "Not run")
     del doc["guards"]["gate"], doc["guards"]["gate_device"], doc["guards"]["judge"]
@@ -174,7 +200,7 @@ def test_evidence_shows_attacks_by_wording_and_by_goal(doc):
 
 def test_evidence_lists_gate_escalations_cost_and_time(doc):
     doc["guards"]["gate"]["gate"]["judge_failed"] = {"refused": 1, "invalid": 2, "missing": 3}
-    text = section(doc, "The gate: emails sent to Claude, cost and time")
+    text = section(doc, COST_AND_TIME)
     unsure, sent, failed = items(text)
     assert "57/450 (12.7%)" in unsure and "1 of them without a score" in unsure
     assert "57/450 (12.7%)" in sent
@@ -185,18 +211,50 @@ def test_evidence_lists_gate_escalations_cost_and_time(doc):
     assert rows[GATE] == ["$0.38", "3.1 s"]
     assert rows["Claude judge"] == ["$3.00", "1.0 s"]
     assert "2026-12-21" in text and "$2 per million input tokens" in text and "$10 per million output tokens" in text
-    assert "measured on this machine (4 CPUs)" in text
+    assert "measured without a graphics card, on 4 CPUs that other programs used at the same time" in text
+    assert "graphics card that the site uses" not in text
+
+
+def test_evidence_has_the_time_on_the_sites_card(doc):
+    card = CardTime(n=150, ms=89.6, max_diff=9.86e-06, file="results/engines/zerogpu/compare.json")
+    text = section(doc, COST_AND_TIME, card=card)
+    assert "scored the 150 dev emails in 0.09 s each" in text and "`results/engines/zerogpu/compare.json`" in text
+    assert "No score was more than 0.00001 away from the one on the CPUs" in text
+
+
+@pytest.mark.parametrize(
+    ("difference", "bound"),
+    [(9.86e-6, "0.00001"), (1.2e-6, "0.000002"), (1e-5, "0.00001"), (0.04, "0.04"), (0.95, "1"), (3.2, "4"), (0, "0")],
+)
+def test_a_bound_is_rounded_up_to_one_digit(difference, bound):
+    assert _at_most(difference) == bound
+
+
+def test_a_gate_without_all_answers_of_claude_has_no_cost(doc):
+    note = "27 of the 57 answers that it needs from Claude are not stored"
+    doc["guards"]["gate"]["gate"] |= {"cost_per_1000_usd": None, "cost_note": note}
+    text = section(doc, COST_AND_TIME)
+    assert table_rows(text)[GATE][0] == "not known" and f"{GATE}: {note}." in text
+
+
+def test_cost_and_time_of_the_others_stay_without_the_gate(doc):
+    doc["guards"]["gate"] = doc["guards"]["pg2"] | {"display": GATE}
+    rows = table_rows(section(doc, COST_AND_TIME))
+    assert rows[SMALL] == ["none", "3.0 s"] and rows["Claude judge"] == ["$3.00", "1.0 s"] and GATE not in rows
+    for key in ("judge", "small_guard"):
+        doc["guards"][key] = doc["guards"]["pg2"]
+    assert section(doc, COST_AND_TIME).strip().endswith("so there is no cost and no time.")
 
 
 def test_unsure_emails_and_emails_sent_to_claude_are_two_numbers(doc):
     doc["guards"]["gate"]["gate"]["unsure"] = 100
-    unsure, sent, _ = items(section(doc, "The gate: emails sent to Claude, cost and time"))
+    unsure, sent, _ = items(section(doc, COST_AND_TIME))
     assert "100/450 (22.2%)" in unsure and "57/450 (12.7%)" in sent
     assert "57/450 (12.7%)" in items(section(doc, "Target: met or missed"))[2]  # the target is about the emails sent
 
 
 def test_times_that_are_not_known_are_not_shown_as_numbers(doc):
-    title = "The gate: emails sent to Claude, cost and time"
+    title = COST_AND_TIME
     doc["guards"]["gate"]["gate"] |= {"ms_per_email": None, "ms_note": "no recorded time for 23 of 450 emails"}
     doc["guards"]["judge"]["ms_per_email"] = doc["guards"]["small_guard"]["seconds_per_check"] = None
     text = section(doc, title)
@@ -225,7 +283,7 @@ def test_evidence_shows_quote_mismatches_and_decoder_fidelity(doc):
 
 
 def test_evidence_says_when_the_small_guard_was_not_asked_for_the_words(doc):
-    time_and_cost = "The gate: emails sent to Claude, cost and time"
+    time_and_cost = COST_AND_TIME
     assert "not asked" not in section(doc, "Quotes")
     assert "includes writing out the words of the attack" in section(doc, time_and_cost)
 
@@ -345,11 +403,12 @@ def test_evidence_includes_the_dataset_statements(doc):
 
 def test_native_check_pending_and_done(doc):
     assert "Not yet checked by a native speaker." in section(doc, "About the data")
-    nothing = {"sample": 100, "checked": 0, "label_agree": [0, 0], "natural": [0, 0]}
+    nothing = {"sample": 80, "checked": 0, "label_agree": [0, 0], "natural": [0, 0]}
     assert "Not yet checked by a native speaker." in section(doc, "About the data", native=nothing)
-    done = {"sample": 100, "checked": 40, "label_agree": [39, 40], "natural": [35, 40]}
+    done = {"sample": 80, "checked": 40, "label_agree": [39, 40], "natural": [35, 40]}
     text = section(doc, "About the data", native=done)
-    assert "Hamdan checked 40 of the 100 sampled test emails: labels agreed 39 of 40, wording natural 35 of 40" in text
+    assert "Hamdan checked 40 of the 80 sampled test emails that are not in Arabizi: labels agreed 39 of 40" in text
+    assert "wording natural 35 of 40. Nobody who writes Arabizi every day has checked the Arabizi emails." in text
     assert "Not yet checked" not in text
 
 
@@ -357,10 +416,14 @@ def test_evidence_states_the_limits(doc):
     limits = items(section(doc, "Limits"))
     text = "\n".join(limits)
     assert "45 attack, 30 hard-clean and 15 clean emails" in text and "2.2, 3.3 and 6.7 points" in text
-    assert "45 attack situations" in text  # each written in five ways: the pooled numbers rest on these
+    # Each situation is written in five ways, so the numbers over several of them rest on far fewer than 450.
+    assert "45 attack, 30 hard-clean and 15 clean situations" in text and "by wording and by goal" in text
+    assert "The target for false alarms rests on 30 of them." in text
+    assert "No attack here was written against this guard." in text
     assert "synthetic" in text and "model-written" in text and "Claude model" in text
     assert "chosen on the dev emails" in text and "450 of 450 are model-written" in text
     assert "1 of the 450 stored answers that Claude judge used came from `claude-opus-4-8`" in text
+    assert "declines. The gate takes Claude's opinion from the same answers." in text
     doc["sources"] = {"model-written": 449, "human-corrected": 1}
     doc["n_by_style"]["en"]["attack"] = 44
     text = section(doc, "Limits")
@@ -386,10 +449,10 @@ def test_evidence_has_no_banned_words(doc):
 
 def test_evidence_of_a_dev_document_is_no_held_out_claim():
     doc = dev_doc()
-    text = render_evidence(doc, None, None, dev_rows())
+    text = render_evidence(doc, None, None, dev_rows(), order=ORDER)
     assert "on held-out emails" not in text.split("\n", 1)[0] and "150 dev emails" in text
     assert "**This is not a held-out claim.**" in text
-    assert "before any test email was scored" not in text and "chosen on these emails" in text
+    assert "scored any test email" not in text and "chosen on these emails" in text
     assert re.findall(r"^## (.+)$", text, re.MULTILINE) == list(SECTIONS)
     assert "no recorded time for 10 of 150 emails" in text and "There are no notes on this data file." in text
     assert "The small guard was unsure about 10/150 (6.7%) of the emails.\n" in text  # each of them had a score

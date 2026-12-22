@@ -22,10 +22,14 @@ def assert_clean(text: str, where: str) -> None:
 
 def rate_text(rate: Rate, ci: bool = True, digits: int = 0) -> str:
     """A rate as "27/30 (90%; 74–97%)", with its 95% Wilson interval, or without ci as "27/30 (90%)"; "n/a" when
-    there are no emails. digits: decimals of the percentages."""
+    there are no emails. digits: decimals of the percentages. The share gets one more when it would read 0% or 100%
+    and is not: 224 of 225 are 99.6%."""
     if rate.n == 0:
         return "n/a"
-    share = f"{100 * rate.value:.{digits}f}%"
+    share = f"{100 * rate.value:.{digits}f}"
+    if 0 < rate.hits < rate.n and float(share) in (0, 100):
+        share = f"{100 * rate.value:.{digits + 1}f}"
+    share += "%"
     if ci:
         low, high = rate.wilson()
         share += f"; {100 * low:.{digits}f}–{100 * high:.{digits}f}%"

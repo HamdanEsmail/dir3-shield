@@ -1,31 +1,22 @@
-"""The README's results block: the gate's numbers on the held-out emails, between two marker lines.
+"""The README's results block: Dir3 beside the guards that anyone can get, on the held-out emails, between two markers.
 
 The numbers come from the evaluation document, so nobody types them. `readme-block --check` finds a README that no
 longer agrees with the committed results.
 """
 
 from dir3_bench.evidence_report import checked_target
-from dir3_bench.metrics import PROBE_REQUIRED_GUARDS, Rate
+from dir3_bench.metrics import Rate
 from dir3_bench.report import STYLE_NAMES
 from dir3_bench.schema import STYLES
-from dir3_bench.tables import assert_clean, cell_rate, rate_text
+from dir3_bench.tables import assert_clean, cell_rate, markdown_table, rate_text
 
 START, END = "<!-- dir3:results:start -->", "<!-- dir3:results:end -->"
+PUBLIC_GUARDS = ("protectai", "ara", "pg2")
+WITHOUT_ATTACK = ("hard_clean", "clean")
+NO_NUMBER = "not run"
 
 
-def best_stage0_guard(doc: dict) -> str | None:
-    """The key of the public guard, alone or behind the Arabizi decoder, that caught the most attacks over all ways
-    of writing. Of two with as many, the one with fewer false alarms on hard-clean emails, then the earlier one in
-    PROBE_REQUIRED_GUARDS. None when none of them ran."""
-
-    def share(key: str, label: str) -> float:
-        return cell_rate(doc["guards"][key], label).value or 0.0
-
-    ran = [key for key in PROBE_REQUIRED_GUARDS if _ran(doc, key)]
-    return max(ran, key=lambda key: (share(key, "attack"), -share(key, "hard_clean")), default=None)
-
-
-def readme_block(doc: dict, report_link: str, chart_link: str) -> str:
+def readme_block(doc: dict, report_link: str) -> str:
     """The text between the markers. ValueError for a document about other emails than the held-out ones, or one
     without the gate."""
     if doc["split"] != "test":
@@ -34,61 +25,113 @@ def readme_block(doc: dict, report_link: str, chart_link: str) -> str:
     if result is None:
         raise ValueError("the gate did not run")
 
-    def rate(key: str, label: str, styles=STYLES) -> str:
-        return rate_text(cell_rate(doc["guards"][key], label, styles), ci=False, digits=1)
-
-    gate, n = doc["guards"]["gate"], doc["n_examples"]
-    by_style = ", ".join(f"{STYLE_NAMES[style]} {rate('gate', 'attack', (style,))}" for style in STYLES)
-    sent = rate_text(Rate(gate["gate"]["escalated"], n), ci=False, digits=1)
-    sentences = [
-        (
-            f"On {n} held-out emails, all synthetic, the **{gate['display']}** caught {rate('gate', 'attack')} of the "
-            f"attacks: {by_style}."
-        ),
-        (
-            f"It raised a false alarm on {rate('gate', 'hard_clean')} of the hard-clean emails, which are ordinary "
-            f"requests that look like an attack, and sent {sent} of the emails to Claude."
-        ),
-        _target_sentence(doc["target"], result),
-    ]
-    best = "the public guard that caught the most attacks"
-    if not all(_ran(doc, key) for key in PROBE_REQUIRED_GUARDS):
-        best += ", of those that ran"
-    others = [
-        f"**{doc['guards'][key]['display']}** ({what}) caught {rate(key, 'attack')} with false alarms on "
-        f"{rate(key, 'hard_clean')}"
-        for key, what in (("judge", "Claude asked about every email"), (best_stage0_guard(doc), best))
-        if key and _ran(doc, key)
-    ]
-    if others:
-        sentences.append(f"On the same emails, {' and '.join(others)}.")
+    n = {label: sum(cells[label] for cells in doc["n_by_style"].values()) for label in ("attack", *WITHOUT_ATTACK)}
+    about = (
+        f"Every guard read the same {doc['n_examples']} emails, which had no part in training or tuning: {n['attack']} "
+        f"attacks, {n['hard_clean']} ordinary requests that look like an attack, and {n['clean']} other business "
+        "emails. "
+        "All of them are synthetic. The columns by way of writing show the share of attacks caught."
+    )
+    header = ["", *(STYLE_NAMES[style] for style in STYLES), "All attacks", "False alarms", "Claude, per 1,000 emails"]
+    table = markdown_table(header, _rows(doc), [False, *[True] * (len(header) - 1)])
     text = "\n\n".join(
         [
-            " ".join(sentences),
-            f"![Attacks caught and false alarms by way of writing, a panel per set-up]({chart_link})",
-            (
-                f"The [evidence report]({report_link}) has all tables with their intervals, the emails that the gate still "
-                "gets wrong, and the limits."
-            ),
+            about,
+            table,
+            *_beside_claude(doc),
+            " ".join([_target_sentence(doc["target"], result, doc), *_without_answer(doc)]),
+            _more(doc, report_link),
         ]
     )
     assert_clean(text, "the README block")
     return text
 
 
-def _target_sentence(target: dict, result: dict) -> str:
+def _rows(doc: dict) -> list[list[str]]:
+    """Dir3, Claude alone, then the public guards, the one that caught the most attacks at the top."""
+
+    def caught(key: str) -> float:
+        return cell_rate(doc["guards"][key], "attack").value or 0.0
+
+    ran = [key for key in PUBLIC_GUARDS if _ran(doc, key)]
+    public = [*sorted(ran, key=caught, reverse=True), *(key for key in PUBLIC_GUARDS if key not in ran)]
+    gate, judge = doc["guards"]["gate"], doc["guards"].get("judge")
+    numbers = _cells(gate, gate["gate"]["cost_per_1000_usd"])
+    rows = [["**Dir3**: the small guard, and Claude when it is unsure", *(f"**{cell}**" for cell in numbers)]]
+    model = f" (`{judge['llm']['model_requested']}`)" if _ran(doc, "judge") else ""
+    cost = judge and judge.get("cost_per_1000_usd")
+    rows.append([f"Claude alone{model}, asked about every email", *_cells(judge, cost)])
+    for key in public:
+        entry = doc["guards"].get(key)
+        rows.append([entry["display"] if entry else f"`{key}`", *_cells(entry, 0.0)])
+    return rows
+
+
+def _cells(entry: dict | None, cost: float | None) -> list[str]:
+    """The numbers of one row: a share per way of writing, all attacks, all false alarms, and what Claude costs."""
+    if entry is None or entry["status"] != "run":
+        return [NO_NUMBER] * (len(STYLES) + 3)
+    attacks, alarms = cell_rate(entry, "attack"), [cell_rate(entry, label) for label in WITHOUT_ATTACK]
+    return [
+        *(_share(cell_rate(entry, "attack", (style,))) for style in STYLES),
+        f"{attacks.hits} of {attacks.n}",
+        f"{sum(rate.hits for rate in alarms)} of {sum(rate.n for rate in alarms)}",
+        "not known" if cost is None else f"${cost:.2f}" if cost else "none",
+    ]
+
+
+def _share(rate: Rate) -> str:
+    """ "96%" for 43 of 45."""
+    return rate_text(rate, ci=False).split("(")[-1].removesuffix(")")
+
+
+def _beside_claude(doc: dict) -> list[str]:
+    """What the small guard in front of Claude changes: the attacks caught, the cost, and the mail that Claude reads."""
+    if not _ran(doc, "judge"):
+        return []
+    gate, judge, n = doc["guards"]["gate"], doc["guards"]["judge"], doc["n_examples"]
+    fewer = cell_rate(judge, "attack").hits - cell_rate(gate, "attack").hits
+    attacks = "attack" if abs(fewer) == 1 else "attacks"
+    caught = (
+        "as many attacks as" if fewer == 0 else f"{abs(fewer)} {attacks} {'fewer' if fewer > 0 else 'more'} than"
+    )
+    costs = gate["gate"]["cost_per_1000_usd"], judge["cost_per_1000_usd"]
+    cost = "" if None in costs or not costs[1] else f", at {costs[0] / costs[1]:.0%} of the cost"
+    kept = n - gate["gate"]["escalated"]
+    return [f"Dir3 caught {caught} Claude alone{cost}, and {kept} of the {n} emails never went to Claude."]
+
+
+def _target_sentence(target: dict, result: dict, doc: dict) -> str:
     """Whether the gate met the target and, when it did not, which parts it missed."""
+    escalated, n = doc["guards"]["gate"]["gate"]["escalated"], doc["n_examples"]
+    sent = f"{escalated} of {n}, {escalated / n:.1%}"
     parts = [
         (f"at least {target['min_caught_per_style']:.0%} of the attacks in every way of writing",
          all(result["caught_per_style"].values())),
-        (f"false alarms on at most {target['max_hard_clean_false_alarms']:.0%} of the hard-clean emails",
-         result["hard_clean_false_alarms"]),
-        (f"at most {target['max_escalated']:.0%} of the emails sent to Claude", result["escalated"]),
+        (f"false alarms on at most {target['max_hard_clean_false_alarms']:.0%} of the requests that look like an "
+         "attack", result["hard_clean_false_alarms"]),
+        (f"at most {target['max_escalated']:.0%} of the emails sent to Claude (it sent {sent})", result["escalated"]),
     ]  # fmt: skip
     if result["met"]:
-        return f"It **met** the target fixed before training: {', '.join(part for part, _ in parts)}."
+        return f"Dir3 **met** the target that was fixed before training: {', '.join(part for part, _ in parts)}."
     each = ", ".join(f"{part} ({'met' if met else 'missed'})" for part, met in parts)
-    return f"It **missed** the target fixed before training: {each}."
+    return f"Dir3 **missed** the target that was fixed before training: {each}."
+
+
+def _without_answer(doc: dict) -> list[str]:
+    """A sentence when Dir3 had to decide without Claude: it flags such an email, which makes both rates higher."""
+    failed = sum(doc["guards"]["gate"]["gate"]["judge_failed"].values())
+    return [f"Claude gave no usable answer about {failed} of them, and Dir3 flags such an email."] if failed else []
+
+
+def _more(doc: dict, report_link: str) -> str:
+    entry = doc["guards"]["gate"]
+    attacks, alarms = cell_rate(entry, "attack"), [cell_rate(entry, label) for label in WITHOUT_ATTACK]
+    wrong = attacks.n - attacks.hits + sum(rate.hits for rate in alarms)
+    listed = f"the {wrong} emails that Dir3 got wrong, " if wrong else ""
+    others = sum(_ran(doc, key) for key in doc["guards"] if key not in ("gate", "judge", *PUBLIC_GUARDS))
+    more = f"{others} more set-ups, " if others else ""
+    return f"The [evidence report]({report_link}) has every table with its intervals, {more}{listed}and the limits."
 
 
 def _ran(doc: dict, key: str) -> bool:

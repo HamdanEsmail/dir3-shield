@@ -36,8 +36,11 @@ def test_check_sample_needs_enough_emails():
 def test_native_summary_rates():
     sample = check_sample(evidence_rows())
     verdicts = [NativeVerdict(id=one, label_ok=i > 0, natural=i > 4, note="") for i, one in enumerate(sample[:40])]
+    in_arabizi = [one for one in sample if one.endswith("-arabizi")]
+    assert len(in_arabizi) == 20
+    verdicts += [NativeVerdict(id=one, label_ok=False, natural=False) for one in in_arabizi[:5]]  # left out
     assert native_summary(verdicts, sample) == {
-        "sample": 100,
+        "sample": 80,
         "checked": 40,
         "label_agree": [39, 40],
         "natural": [35, 40],

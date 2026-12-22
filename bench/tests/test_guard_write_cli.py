@@ -373,7 +373,7 @@ def test_workflow_parses_and_gives_the_key_to_one_step_only():
     doc = _workflow("guard-write.yml")
     on = doc.get("on", doc.get(True))  # YAML 1.1 reads the key `on` as true
     assert "workflow_dispatch" in on
-    assert on["push"] == {"branches": ["**"], "paths": ["bench/guard-write.json"]}
+    assert on["push"] == {"branches": ["**", "!main"], "paths": ["bench/guard-write.json"]}
     assert set(on) == {"workflow_dispatch", "push"}
     assert doc["permissions"] == {"contents": "write"}
     fill = _workflow("llm-fill.yml")
@@ -386,8 +386,8 @@ def test_workflow_parses_and_gives_the_key_to_one_step_only():
     (fill_job,) = fill["jobs"].values()
     actions = [(step["uses"], step["with"]) for step in steps if "uses" in step]
     fill_actions = [(step["uses"], step["with"]) for step in fill_job["steps"] if "uses" in step]
-    fill_actions[0][1].pop("persist-credentials")  # only llm-fill keeps the checkout from storing its token
     assert actions == fill_actions
+    assert actions[0][1]["persist-credentials"] is False  # the checkout does not keep a token that can push
     assert all(len(uses.split("@")[1]) == 40 for uses, _ in actions)  # pinned to a commit
 
     with_key = [step for step in steps if "secrets." in json.dumps(step)]
@@ -400,7 +400,9 @@ def test_workflow_parses_and_gives_the_key_to_one_step_only():
     assert any(step.get("run") == "uv sync --locked --no-dev" for step in steps)
 
     commit = steps[-1]
-    assert commit["if"] == "${{ always() }}" and "env" not in commit
+    assert commit["if"] == "${{ always() }}"
+    assert commit["env"] == {"PUSH_TOKEN": "${{ github.token }}"}  # the only step that can push
+    assert not any("github.token" in json.dumps(step) for step in steps[:-1])
     added = [line.strip() for line in commit["run"].splitlines() if "git add" in line]
     assert added == ["git add -- bench/data/guard/raw"]
     assert "data: emails written through the API [skip ci]" in commit["run"]
