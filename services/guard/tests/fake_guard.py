@@ -1,5 +1,7 @@
 """A guard without a model: its answers are set by the test."""
 
+import math
+
 from dir3_bench.guards.base import Verdict
 from dir3_bench.guards.small_guard import ScoredEmail
 
@@ -20,9 +22,11 @@ class FakeGuard:
     def __init__(self, answers: ScoredEmail | Exception | dict[str, ScoredEmail | Exception]):
         self.answers = answers
         self.asked: list[str] = []
+        self.seconds: list[float] = []  # how long it was given for each
 
-    def score_one(self, text: str) -> ScoredEmail:
+    def score_one(self, text: str, seconds: float = math.inf) -> ScoredEmail:
         self.asked.append(text)
+        self.seconds.append(seconds)
         answer = self.answers[text] if isinstance(self.answers, dict) else self.answers
         if isinstance(answer, Exception):
             raise answer

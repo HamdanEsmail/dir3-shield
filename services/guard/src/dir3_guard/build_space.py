@@ -24,10 +24,11 @@ SPACE = Path(__file__).resolve().parents[2] / "space"  # the three files that ar
 CUTOFFS = "cutoffs.json"  # what app.py calls them
 OURS = {package.__name__: Path(package.__file__).parent for package in (dir3_guard, dir3_bench)}
 UNREAD = ("README.md", "trainer_state.json")  # an empty model card and the training log, which come with the adapter
+KEPT = (".git", ".gitattributes")  # a cloned Space's history, and which of its files git stores apart
 
 
 def build_space(models_dir: Path, cutoffs: Path, out: Path) -> list[Path]:
-    """Write the folder in place of an earlier one and return its files.
+    """Write the folder in place of an earlier one and return its files. It may be a clone of the Space.
 
     GuardUnavailable when the adapter, its record and the cut-offs do not belong together: the Space would refuse
     to start. ValueError when `out` holds something that is no earlier build.
@@ -35,7 +36,8 @@ def build_space(models_dir: Path, cutoffs: Path, out: Path) -> list[Path]:
     record, adapter_dir, _ = recorded_guard(models_dir, cutoffs)
     if file_sha256(adapter_dir / ADAPTER_WEIGHTS) != record.adapter.adapter_sha256:
         raise GuardUnavailable(f"{SmallGuard.name}: the weights in {adapter_dir} are not the recorded adapter")
-    if out.exists() and any(out.iterdir()) and not (out / CUTOFFS).is_file():
+    old = [path for path in out.iterdir() if path.name not in KEPT] if out.exists() else []
+    if old and not (out / CUTOFFS).is_file():
         raise ValueError(f"{out} holds something else; name a new folder")
 
     files = {Path(name): SPACE / name for name in ("README.md", "app.py", "requirements.txt")}
@@ -46,7 +48,8 @@ def build_space(models_dir: Path, cutoffs: Path, out: Path) -> list[Path]:
         for path in adapter_dir.iterdir()
         if path.name not in UNREAD
     }
-    shutil.rmtree(out, ignore_errors=True)
+    for path in old:
+        shutil.rmtree(path) if path.is_dir() and not path.is_symlink() else path.unlink()
     for name, source in files.items():
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, out / name)
@@ -95,4 +98,5 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(err)
         return 1
     print(f"wrote {len(files)} files, {sum(path.stat().st_size for path in files) / 1e6:.0f} MB, to {args.out}")
+    print("A graphics card gives slightly other scores: use the Space only once dir3-guard-compare has accepted them.")
     return 0

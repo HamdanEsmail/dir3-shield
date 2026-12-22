@@ -6,6 +6,8 @@ the model, takes its place only after compare.py has accepted its scores.
 """
 
 import argparse
+import math
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -19,10 +21,13 @@ from dir3_bench.paths import GUARD_RUN, bench_dir
 MAX_CHARS = 20_000  # the longest text that anyone may ask about
 
 
-class ScoringGuard(Protocol):
-    """Any way of running the guard."""
+QUOTE_LATE = "quote_late"  # there was no time left for the attack's words
 
-    def score_one(self, text: str) -> ScoredEmail: ...
+
+class ScoringGuard(Protocol):
+    """Any way of running the guard. `seconds` is how long it may take."""
+
+    def score_one(self, text: str, seconds: float = math.inf) -> ScoredEmail: ...
 
 
 @dataclass(frozen=True)
@@ -39,6 +44,43 @@ class GuardFailed(Exception):
     """The guard has no score for a text. The message says why and never holds the text."""
 
 
+class TimedGuard(SmallGuard):
+    """The small guard with a time limit.
+
+    Without a graphics card the words of an order take longer than their score, and whoever asks waits for both. When
+    the time is over the score goes out alone. A text that was not read to its end has none: GuardFailed.
+    """
+
+    # On the clock that `generate` stops by, so that both agree on when the time is over.
+    ends_at = math.inf
+    pass_seconds = 0.0  # what the slowest window took; nothing can stop the model while it reads one
+
+    def score_one(self, text: str, seconds: float = math.inf) -> ScoredEmail:
+        self.ends_at, self.pass_seconds = time.time() + seconds, 0.0
+        return super().score_one(text)
+
+    def _is_too_late(self) -> bool:
+        """Whether another pass over a window would end after the time is over."""
+        return time.time() + self.pass_seconds > self.ends_at
+
+    def _last_logits(self, ids: list[int]):
+        if self._is_too_late():
+            raise GuardFailed("the time was over before the whole text was read")
+        start = time.time()
+        logits = super()._last_logits(ids)
+        self.pass_seconds = max(self.pass_seconds, time.time() - start)
+        return logits
+
+    def _quote(self, ids: list[int], text: str) -> tuple[str | None, str]:
+        if self._is_too_late():  # writing begins with reading the window once more
+            return None, QUOTE_LATE
+        left = self.ends_at - time.time()
+        self.model.generation_config.max_time = None if left == math.inf else left
+        found = super()._quote(ids, text)
+        # An answer that was cut off may hold the first half of an order, which stands in the text as well.
+        return (None, QUOTE_LATE) if time.time() > self.ends_at else found
+
+
 def recorded_guard(models_dir: Path, cutoffs: Path) -> tuple[RunRecord, Path, CutoffsFile]:
     """The run record, the adapter's folder and the cut-offs. GuardUnavailable unless they belong together."""
     record, fixed = load_record(models_dir / f"{GUARD_RUN}.json"), read_cutoffs(cutoffs)
@@ -49,17 +91,17 @@ def recorded_guard(models_dir: Path, cutoffs: Path) -> tuple[RunRecord, Path, Cu
     return record, models_dir / GUARD_RUN / "adapter", fixed
 
 
-def load_reference(models_dir: Path, cutoffs: Path, device: str = "cpu") -> tuple[SmallGuard, GuardInfo]:
+def load_reference(models_dir: Path, cutoffs: Path, device: str = "cpu") -> tuple[TimedGuard, GuardInfo]:
     """The recorded guard, which quotes the attack's words from the lower cut-off on: a text below it is clear."""
     record, adapter_dir, fixed = recorded_guard(models_dir, cutoffs)
-    guard = SmallGuard.from_record(record, adapter_dir, quote_from=fixed.low, device=device)
+    guard = TimedGuard.from_record(record, adapter_dir, quote_from=fixed.low, device=device)
     return guard, GuardInfo(record.adapter.adapter_sha256, record.base_revision, fixed.low, "reference")
 
 
-def answer(guard: ScoringGuard, info: GuardInfo, text: str) -> dict:
+def answer(guard: ScoringGuard, info: GuardInfo, text: str, seconds: float = math.inf) -> dict:
     """What a caller learns about a text. GuardFailed when the guard has no score for it."""
     try:
-        scored = guard.score_one(text)
+        scored = guard.score_one(text, seconds)
     except (ScoreNotFinite, GuardUnavailable) as err:
         raise GuardFailed(str(err)) from None
     verdict = scored.verdict

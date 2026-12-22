@@ -59,11 +59,13 @@ type Answer = { ok: true; text: string } | { ok: false; error: "unreachable" | "
 
 async function talk({ GUARD_URL, GUARD_TOKEN }: Env, exchange: (send: Send) => Promise<string>): Promise<Answer> {
   if (!GUARD_URL) return { ok: false, error: "unreachable" };
-  const headers = new Headers({ "content-type": "application/json" });
-  if (GUARD_TOKEN) headers.set("authorization", `Bearer ${GUARD_TOKEN}`);
   const deadline = new AbortController();
   const timer = setTimeout(() => deadline.abort(), TIMEOUT_MS);
   try {
+    // Fails with a message that quotes the token when no header can hold it.
+    const headers = new Headers({ "content-type": "application/json" });
+    const token = GUARD_TOKEN?.trim();
+    if (token) headers.set("authorization", `Bearer ${token}`);
     const text = await exchange(async (path, body) => {
       const method = body ? "POST" : "GET";
       const init = { method, headers, body: body && JSON.stringify(body), signal: deadline.signal };

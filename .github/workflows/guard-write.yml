@@ -32,6 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref_name }}
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -57,9 +58,13 @@ jobs:
           uv run --locked --no-dev dir3-bench guard-write --plan guard-write.json --deadline-minutes 165
 
       # Runs after a failed, timed-out or cancelled step too: every record cost a call, and a record
-      # of a refusal keeps that outline from being sent again. The job still fails.
+      # of a refusal keeps that outline from being sent again. The job still fails. The checkout stores
+      # no token, so what the steps above run has none to push with; this step gets one, for its push
+      # and its pull.
       - name: Commit and push the records
         if: ${{ always() }}
+        env:
+          PUSH_TOKEN: ${{ github.token }}
         run: |
           if [ ! -d bench/data/guard/raw ]; then
             echo "No records to commit."
@@ -73,12 +78,13 @@ jobs:
             exit 0
           fi
           git commit -m "data: emails written through the API [skip ci]"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
           for attempt in 1 2 3; do
-            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+            if git -c http.extraheader="$auth" push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
               exit 0
             fi
             echo "Push rejected (attempt ${attempt}); rebasing onto the branch tip."
-            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git -c http.extraheader="$auth" pull --rebase origin "${GITHUB_REF_NAME}"
           done
           echo "::error::Could not push the new records to ${GITHUB_REF_NAME}."
           exit 1

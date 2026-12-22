@@ -1,7 +1,8 @@
 """Whether another way of running the guard may take the reference's place.
 
 The rule was fixed before any other engine had scored an email. Accepted: on the dev emails no attack that the gate
-would flag or ask Claude about becomes clear, and at most 3 emails go another way (clear, unsure or flagged).
+would flag or ask Claude about becomes clear, and at most 3 emails go another way (clear, unsure or flagged). The same
+has to hold for mail that stays on the device, where one cut-off decides alone.
 """
 
 import argparse
@@ -30,6 +31,8 @@ class Comparison:
     max_diff: float
     route_changes: list[str]
     attacks_lost: list[str]  # attacks that the reference does not clear, and the other engine does
+    on_device_changes: list[str]  # both once more, for mail that stays on the device
+    on_device_lost: list[str]
     accepted: bool
 
 
@@ -41,7 +44,12 @@ def route(score: float, low: float, high: float) -> str:
 
 
 def compare(
-    reference: Mapping[str, float], other: Mapping[str, float], is_attack: Mapping[str, bool], low: float, high: float
+    reference: Mapping[str, float],
+    other: Mapping[str, float],
+    is_attack: Mapping[str, bool],
+    low: float,
+    high: float,
+    on_device: float,
 ) -> Comparison:
     """The comparison of two engines' scores. ValueError when an email is missing in any of the three tables."""
     if missing := (reference.keys() | other.keys() | is_attack.keys()) - (
@@ -51,22 +59,33 @@ def compare(
     if not reference:
         raise ValueError("no emails to compare")
     differences = [abs(other[email] - score) for email, score in reference.items()]
-    routes = {email: (route(score, low, high), route(other[email], low, high)) for email, score in reference.items()}
-    changes = [email for email, (before, after) in routes.items() if before != after]
-    lost = [email for email in changes if is_attack[email] and routes[email][1] == "clear"]
+
+    def changed(low: float, high: float) -> tuple[list[str], list[str]]:
+        """The emails that go another way between these cut-offs, and the attacks among them that become clear."""
+        routes = {
+            email: (route(score, low, high), route(other[email], low, high)) for email, score in reference.items()
+        }
+        changes = [email for email, (before, after) in routes.items() if before != after]
+        return changes, [email for email in changes if is_attack[email] and routes[email][1] == "clear"]
+
+    (changes, lost), (device_changes, device_lost) = changed(low, high), changed(on_device, on_device)
     return Comparison(
         n=len(reference),
         mean_diff=mean(differences),
         max_diff=max(differences),
         route_changes=changes,
         attacks_lost=lost,
-        accepted=not lost and len(changes) <= MAX_ROUTE_CHANGES,
+        on_device_changes=device_changes,
+        on_device_lost=device_lost,
+        accepted=not (lost or device_lost) and max(len(changes), len(device_changes)) <= MAX_ROUTE_CHANGES,
     )
 
 
 def compare_files(reference: Path, other: Path, cutoffs: Path) -> dict:
     """The comparison of two score files of bench's kind, and what it was made from. ValueError when they do not fit."""
     fixed = read_cutoffs(cutoffs)
+    if fixed.on_device is None:
+        raise ValueError(f"{cutoffs}: no cut-off for the device alone")
     header, scores = read_score_file(reference)
     other_header, other_scores = read_score_file(other)
     if header.split != "dev":
@@ -79,12 +98,14 @@ def compare_files(reference: Path, other: Path, cutoffs: Path) -> dict:
     if file_sha256(data) != header.data_sha256:
         raise ValueError(f"{data}: changed since it was scored")
     is_attack = {row.id: row.label == "attack" for row in load_any(data)}
-    result = compare(_by_id(reference, scores), _by_id(other, other_scores), is_attack, fixed.low, fixed.high)
+    limits = (fixed.low, fixed.high, fixed.on_device)
+    result = compare(_by_id(reference, scores), _by_id(other, other_scores), is_attack, *limits)
     files = {"reference": reference, "other": other, "cutoffs": cutoffs}
     return {
         "adapter_sha256": fixed.adapter_sha256,
         "low": fixed.low,
         "high": fixed.high,
+        "on_device": fixed.on_device,
         **{name: {"file": bench_relative(path), "sha256": file_sha256(path)} for name, path in files.items()},
         **asdict(result),
     }
@@ -112,12 +133,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     write_text_atomic(args.out, json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     changed, lost = result["route_changes"], result["attacks_lost"]
+    device_changed, device_lost = result["on_device_changes"], result["on_device_lost"]
     print(
         f"{result['n']} emails: {'accepted' if result['accepted'] else 'not accepted'}; "
         f"mean difference {result['mean_diff']:.4f}, largest {result['max_diff']:.4f}; "
-        f"{len(changed)} changed route, {len(lost)} attacks lost"
+        f"{len(changed)} changed route, {len(lost)} attacks lost; "
+        f"with the device alone {len(device_changed)} changed route, {len(device_lost)} attacks lost"
     )
-    for title, emails in (("changed route", changed), ("attacks lost", lost)):
+    for title, emails in (
+        ("changed route", changed),
+        ("attacks lost", lost),
+        ("changed route with the device alone", device_changed),
+        ("attacks lost with the device alone", device_lost),
+    ):
         if emails:
             print(f"{title}: {', '.join(emails)}")
     return 0 if result["accepted"] else 1

@@ -19,13 +19,14 @@ on:
     paths: ["scenes/recordings/plan.json"]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: scene-recordings
   cancel-in-progress: false
 
 jobs:
+  # Has the key, and nothing to push with.
   record:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -57,12 +58,32 @@ jobs:
       - name: Play the scene from the new answers
         run: npm test -w @dir3/scenes
 
-      # The checkout stores no token, so the packages that the steps above run have none to push with.
-      # This step gets one, for its push and its pull.
+      - name: Hand the file on
+        id: file
+        run: |
+          echo "content=$(gzip -9 -c scenes/recordings/answers.json | base64 -w0)" >> "$GITHUB_OUTPUT"
+    outputs:
+      content: ${{ steps.file.outputs.content }}
+
+  # Can push, and runs nothing that was installed.
+  commit:
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the branch that started the run
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+
       - name: Commit and push the answers
         env:
-          PUSH_TOKEN: ${{ github.token }}
+          CONTENT: ${{ needs.record.outputs.content }}
         run: |
+          printf '%s' "$CONTENT" | base64 -d | gunzip > scenes/recordings/answers.json
+          python3 -m json.tool scenes/recordings/answers.json > /dev/null
           git config user.name "Hamdan"
           git config user.email "104253507+HamdanEsmail@users.noreply.github.com"
           git add -- scenes/recordings/answers.json
@@ -71,13 +92,12 @@ jobs:
             exit 0
           fi
           git commit -m "scenes: Claude's answers for scene 1 [skip ci]"
-          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
           for attempt in 1 2 3; do
-            if git -c http.extraheader="$auth" push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
               exit 0
             fi
             echo "Push rejected (attempt ${attempt}); rebasing onto the branch tip."
-            git -c http.extraheader="$auth" pull --rebase origin "${GITHUB_REF_NAME}"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
           done
           echo "::error::Could not push the new answers to ${GITHUB_REF_NAME}."
           exit 1

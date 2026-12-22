@@ -30,6 +30,21 @@ test("the address may end in a slash; one that is none reaches nobody", async ()
   expect(await guardPort(env)("a text")).toEqual({ ok: false, error: "unreachable" });
 });
 
+test("a token that was set with a line break behind it goes out without it; a broken one goes nowhere", async () => {
+  const requests = services({ guard: () => Response.json(ANSWER) });
+  vi.stubEnv("GUARD_TOKEN", ` ${GUARD_TOKEN}\r\n`);
+  expect(await guardPort(env)("a text")).toEqual(RESULT);
+  expect(requests).toMatchObject([{ authorization: `Bearer ${GUARD_TOKEN}` }]);
+
+  requests.length = 0;
+  for (const broken of ["two\nlines", "رمز"]) {
+    vi.stubEnv("GUARD_TOKEN", broken);
+    expect(await guardPort(env)("a text")).toEqual({ ok: false, error: "unreachable" });
+  }
+  expect(requests).toEqual([]);
+  expect(vi.getTimerCount()).toBe(0);
+});
+
 const wrongAnswers: [string, () => Response, string][] = [
   ["no JSON", () => new Response("<html>Sleeping</html>"), "bad_answer"],
   ["null", () => Response.json(null), "bad_answer"],

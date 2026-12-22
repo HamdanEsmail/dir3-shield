@@ -36,7 +36,11 @@ curl -N https://<space>.hf.space/gradio_api/call/check/<event_id> -H "Authorizat
 #         "adapter_sha256": ..., "engine": "zerogpu"}]
 ```
 
-`quote` holds the attack's words exactly as they stand in the text, or null. A text has 1 to 20,000 characters.
-Texts are neither kept nor written to the log.
+`quote` holds the attack's words exactly as they stand in the text, or null. A text has 1 to 20,000 characters. Eight
+callers may wait; the next one gets the status 503.
+
+This Space is meant to be private: only who has a token for it can call it. No text is written to a file or to the log,
+and there is no link for sharing one. The texts of the last eight callers stay in the program's memory until others take
+their place or it is started again.
 
 The folder is made by `dir3-guard-space` in the Dir3 repository. Change it there, not here.

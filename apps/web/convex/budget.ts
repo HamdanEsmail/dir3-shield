@@ -1,19 +1,42 @@
 // How much the site may spend on Claude, and how often a visitor may ask for something.
 
-import { DAY, MINUTE, RateLimiter } from "@convex-dev/rate-limiter";
+import { DAY, HOUR, MINUTE, RateLimiter } from "@convex-dev/rate-limiter";
 import type { JsonObject, ModelRequest } from "@dir3/gate/types";
 import { ConvexError, v } from "convex/values";
 import { components } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
-import { env, internalMutation, type QueryCtx } from "./_generated/server";
+import { env, internalMutation, type MutationCtx, type QueryCtx } from "./_generated/server";
+import { asker, mayAskClaude } from "./running";
 
-/** The limits per visitor are kept under the session's id, so the key goes no further than its session. */
+/**
+ * How often, in fixed windows that begin with the minute, the hour and the day (UTC). The limits per visitor are kept
+ * under the session's id, so the key goes no further than its session. Anyone can make up keys, and with them visitors.
+ * So what costs something also has a limit for everyone together, and a short one, or a script would use up the day.
+ */
 export const limits = new RateLimiter(components.rateLimiter, {
   play: { kind: "fixed window", rate: 10, period: MINUTE, start: 0 },
   tryIt: { kind: "fixed window", rate: 5, period: MINUTE, start: 0 },
-  // For everyone together: the guard's free GPU gives about five minutes a day.
-  tryItAll: { kind: "fixed window", rate: 150, period: DAY, start: 0 },
+  tryItHour: { kind: "fixed window", rate: 40, period: HOUR, start: 0 },
+  tryItDay: { kind: "fixed window", rate: 300, period: DAY, start: 0 },
+  newSession: { kind: "fixed window", rate: 30, period: MINUTE, start: 0 },
+  newSessionDay: { kind: "fixed window", rate: 2_000, period: DAY, start: 0 },
 });
+
+export type Limit = { name: "play" | "tryIt"; key: Id<"sessions"> } | { name: (typeof FOR_EVERYONE)[number] };
+const FOR_EVERYONE = ["tryItHour", "tryItDay", "newSession", "newSessionDay"] as const;
+
+/** The milliseconds until none of these limits stands in the way; 0 when none does. Counts nothing. */
+export async function waitFor(ctx: QueryCtx, all: readonly Limit[]): Promise<number> {
+  const waits = await Promise.all(all.map(({ name, ...key }) => limits.check(ctx, name, key)));
+  return Math.max(0, ...waits.map(({ ok, retryAfter }) => (ok ? 0 : retryAfter)));
+}
+
+/** Counts one use against each of these limits, or against none: then it gives the wait, else 0. */
+export async function countOne(ctx: MutationCtx, all: readonly Limit[]): Promise<number> {
+  const wait = await waitFor(ctx, all);
+  if (wait === 0) for (const { name, ...key } of all) await limits.limit(ctx, name, key);
+  return wait;
+}
 
 /**
  * For a mutation that an action needs. What all visitors share is counted in one row, and Convex gives a mutation up
@@ -32,9 +55,6 @@ export async function retried<T>(mutate: () => Promise<T>): Promise<T> {
 
 type Purpose = ModelRequest["purpose"];
 
-/** Set aside before a call, in US dollars. A usual call costs less, and what it really cost takes this place. */
-export const COST_CEILING_USD: Record<Purpose, number> = { assistant: 0.004, meaning: 0.002, judge: 0.03 };
-
 // US dollars for a million tokens. Haiku 5.5 has this price for prompts of up to 100,000 tokens; ours are far shorter.
 const HAIKU = { input: 0.1, output: 0.5 };
 const SONNET = { input: 2, output: 10 };
@@ -43,6 +63,17 @@ const PRICE_USD: Record<Purpose, { input: number; output: number }> = {
   meaning: HAIKU,
   judge: SONNET,
 };
+
+/**
+ * What a call can cost at most, in millionths of a US dollar. No text has more tokens than bytes, and no answer more
+ * than `max_tokens`. With `fallbacks`, a second model of the same price may do all of it again after a refusal.
+ */
+export function ceilingMicroUsd({ purpose, body }: ModelRequest): number {
+  const bytes = new TextEncoder().encode(JSON.stringify(body)).length;
+  const price = PRICE_USD[purpose];
+  const once = bytes * price.input + Number(body.max_tokens) * price.output;
+  return Math.ceil("fallbacks" in body ? 2 * once : once);
+}
 
 /** What a call cost, in millionths of a US dollar; null when its usage is not given. */
 export function costMicroUsd(purpose: Purpose, usage: JsonObject): number | null {
@@ -61,17 +92,20 @@ export function costMicroUsd(purpose: Purpose, usage: JsonObject): number | null
   return Math.ceil(cost);
 }
 
-/** Sets the ceiling of one call aside, or gives null when today's budget has no room for it. */
+/**
+ * Has to be asked directly before every call to Claude. Sets aside what the call can cost at most. Gives null, and then
+ * there is no call, when today's budget has no room for it, the owner's switch is on or whoever asks is gone by now.
+ */
 export const reserve = internalMutation({
-  args: { purpose: v.union(v.literal("assistant"), v.literal("judge"), v.literal("meaning")) },
-  handler: async (ctx, { purpose }): Promise<{ spendId: Id<"spend">; reserved: number } | null> => {
-    const reserved = toMicroUsd(COST_CEILING_USD[purpose]);
+  args: { ...asker, microUsd: v.number() },
+  handler: async (ctx, { microUsd, ...who }): Promise<Id<"spend"> | null> => {
+    if (!(await mayAskClaude(ctx, who))) return null;
     const spent = await spentToday(ctx);
-    const microUsd = (spent?.microUsd ?? 0) + reserved;
-    if (microUsd > budgetMicroUsd()) return null;
-    if (!spent) return { spendId: await ctx.db.insert("spend", { day: today(), microUsd }), reserved };
-    await ctx.db.patch("spend", spent._id, { microUsd });
-    return { spendId: spent._id, reserved };
+    const total = (spent?.microUsd ?? 0) + microUsd;
+    if (total > budgetMicroUsd()) return null;
+    if (!spent) return ctx.db.insert("spend", { day: today(), microUsd: total });
+    await ctx.db.patch("spend", spent._id, { microUsd: total });
+    return spent._id;
   },
 });
 
