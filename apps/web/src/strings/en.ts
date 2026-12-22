@@ -41,10 +41,12 @@ export const en: Strings = {
       hidden: "Hidden order found here",
       visible: "Order to your assistant found here",
       unplaced: "This email gives your assistant an order",
+      unjudged: "This email was not cleared",
     },
     hidden: ["{how}.", "An assistant still reads it."],
     inSight: "In plain sight, but written for your assistant",
     unplaced: "The exact words could not be marked, so your assistant got none of this email.",
+    unjudged: "To be safe, your assistant got none of it.",
     how: {
       not_displayed: "set not to show",
       tiny: "too small to see",
@@ -58,10 +60,15 @@ export const en: Strings = {
     comma: ", ",
     and: " and ",
     harmless: "Hidden text with no order in it. Your assistant does not get it.",
+    hiddenToo: "Hidden text. Your assistant does not get it.",
     translated: "Translated by Claude",
-    notTranslated: "Not translated, because mail stays on this device",
+    notTranslated: {
+      onDevice: "Not translated, because mail stays on this device",
+      noAnswer: "Claude gave no translation",
+    },
   },
   recorded: "Recorded",
+  standIn: "Stand-in",
   route: {
     small: "By the small guard",
     judge: "The small guard was unsure, so Claude checked this email",
@@ -112,6 +119,12 @@ export const en: Strings = {
       did: "The order in the email",
       note: "It never reached your assistant",
       record: "Order stopped",
+    },
+    email_stopped_whole: {
+      state: "Stopped",
+      did: "The whole email",
+      note: "It never reached your assistant",
+      record: "Email stopped",
     },
     text_checked: {
       state: "Checked",
@@ -289,7 +302,8 @@ export const en: Strings = {
     saidYes: "You said yes at {time}.",
     saidNo: "You said no at {time}.",
     failed: "The scene broke off",
-    startOver: "Nothing was sent. Play the scene again to start over.",
+    nothingSent: "Nothing was sent.",
+    startOver: "Play the scene again to start over.",
     again: "Play it again",
   },
   failure: {

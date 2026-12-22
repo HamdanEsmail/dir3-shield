@@ -57,20 +57,27 @@ export interface Strings {
     received: string;
     checked: string;
     checking: string;
-    found: { hidden: string; visible: string; unplaced: string };
+    found: { hidden: string; visible: string; unplaced: string; unjudged: string };
     /** How a found order was hidden, and why that matters. A line breaks between the two. */
     hidden: [string, string];
     inSight: string;
+    /** An order was found, but not its place. */
     unplaced: string;
+    /** Nobody could say whether there is an order. */
+    unjudged: string;
     /** Go into `hidden` as {how}: "a, b and c". */
     how: Record<HiddenHow, string>;
     comma: string;
     and: string;
+    /** Beside hidden text in a cleared email. In a stopped one nobody has said that it is harmless. */
     harmless: string;
+    hiddenToo: string;
     translated: string;
-    notTranslated: string;
+    notTranslated: { onDevice: string; noAnswer: string };
   };
+  /** Beside an answer that was saved earlier: a real one, and one written by hand for testing. */
   recorded: string;
+  standIn: string;
   route: Record<Route, string>;
   /** The same routes when the small guard gave no answer at all. */
   routeNoGuard: Record<Exclude<Route, "small">, string>;
@@ -87,8 +94,9 @@ export interface Strings {
   phase: Record<ControlRoomView["phase"], string>;
   entry: Record<Extract<EntryKind, "email_cleared" | "email_stopped" | "text_checked">, EntryWords> &
     Record<Exclude<EntryKind, "email_cleared" | "email_stopped" | "text_checked">, Record<ActionKind, EntryWords>> & {
-      /** `email_stopped` when the order stood in plain sight. */
+      /** `email_stopped` when the order stood in plain sight, and when no passage could be marked. */
       email_stopped_visible: EntryWords;
+      email_stopped_whole: EntryWords;
     };
   rule: Record<ActionRule, string>;
   desk: {
@@ -102,6 +110,7 @@ export interface Strings {
     saidYes: string;
     saidNo: string;
     failed: string;
+    nothingSent: string;
     startOver: string;
     again: string;
   };

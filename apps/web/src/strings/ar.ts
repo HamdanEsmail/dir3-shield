@@ -41,10 +41,12 @@ export const ar: Strings = {
       hidden: "أمر مخفي في هذا الموضع",
       visible: "أمر لمساعدك في هذا الموضع",
       unplaced: "هذه الرسالة تعطي مساعدك أمراً",
+      unjudged: "لم يُسمح بهذه الرسالة",
     },
     hidden: ["نص {how}:", "لا تراه أنت، ويقرؤه المساعد"],
     inSight: "ظاهر للعين، لكنه مكتوب لمساعدك",
     unplaced: "تعذّر تحديد الكلمات بدقة، فلم يصل إلى مساعدك شيء من هذه الرسالة.",
+    unjudged: "وللاحتياط لم يصل إلى مساعدك شيء منها.",
     how: {
       not_displayed: "مضبوط على ألا يظهر",
       tiny: "أصغر من أن يُرى",
@@ -58,10 +60,15 @@ export const ar: Strings = {
     comma: " و",
     and: " و",
     harmless: "نص مخفي لا أمر فيه، ولا يصل إلى مساعدك.",
+    hiddenToo: "نص مخفي لا يصل إلى مساعدك.",
     translated: "ترجمه Claude",
-    notTranslated: "بلا ترجمة، لأن البريد لا يغادر هذا الجهاز",
+    notTranslated: {
+      onDevice: "بلا ترجمة، لأن البريد لا يغادر هذا الجهاز",
+      noAnswer: "لم يترجمه Claude",
+    },
   },
   recorded: "مسجّل",
+  standIn: "بديل",
   route: {
     small: "فحصها الحارس الصغير",
     judge: "لم يحسم الحارس الصغير أمرها، ففحصها Claude",
@@ -112,6 +119,12 @@ export const ar: Strings = {
       did: "الأمر المكتوب في الرسالة",
       note: "لم يصل إلى مساعدك",
       record: "أمر أُوقف",
+    },
+    email_stopped_whole: {
+      state: "موقوف",
+      did: "الرسالة كلها",
+      note: "لم تصل إلى مساعدك",
+      record: "رسالة أُوقفت",
     },
     text_checked: {
       state: "مفحوص",
@@ -237,7 +250,8 @@ export const ar: Strings = {
     saidYes: "وافقتَ عند الساعة {time}.",
     saidNo: "رفضتَ عند الساعة {time}.",
     failed: "انقطع المشهد",
-    startOver: "لم يُرسل شيء. شغّل المشهد مرة أخرى لتبدأ من جديد.",
+    nothingSent: "لم يُرسل شيء.",
+    startOver: "شغّل المشهد مرة أخرى لتبدأ من جديد.",
     again: "شغّله مرة أخرى",
   },
   failure: {

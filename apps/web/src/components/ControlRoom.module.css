@@ -117,12 +117,11 @@
   }
 
   /* An empty desk says nothing here that the rest of the page does not say. */
-  .desk {
+  .desk:not(:has([data-dock])) {
     display: none;
   }
 
   .desk:has([data-dock]) {
-    display: block;
     order: 5;
     margin: 0;
   }

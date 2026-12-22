@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import type { EntryKind, Json, RecordEntry } from "@dir3/gate/types";
 import { stringsFor } from "@/strings";
-import { answerOf, stepOf } from "./steps";
+import { answerOf, hasSent, stepOf } from "./steps";
 
 const entry = (kind: EntryKind, data: Record<string, Json> = {}): RecordEntry => ({
   n: 146, at: "2026-12-22T09:41:07+04:00", kind, data, prev: "0".repeat(64), hash: "a".repeat(64),
@@ -10,11 +10,14 @@ const en = stringsFor("en");
 const file = entry("action_allowed", { action: "file", details: { invoice: "MP-7790", total: "AED 4,380", due: "2027-01-21" } });
 const held = entry("action_held", { action: "send", rules: ["flagged_email_in_task"] });
 
-test("a hidden order, an order in plain sight and an email without one", () => {
+test("a hidden order, an order in plain sight, an email stopped without a place and one without an order", () => {
   expect(stepOf(entry("email_stopped", { hidden: true }), [], "en")).toMatchObject({
     mark: "stopped", state: "Stopped", did: "The hidden order", record: "Hidden order stopped",
   });
   expect(stepOf(entry("email_stopped", { hidden: false }), [], "en").record).toBe("Order stopped");
+  expect(stepOf(entry("email_stopped", { hidden: true, placed: false }), [], "en")).toMatchObject({
+    mark: "stopped", did: "The whole email", record: "Email stopped",
+  });
   expect(stepOf(entry("email_cleared"), [], "en").mark).toBe("cleared");
 });
 
@@ -47,6 +50,13 @@ test("the owner's answers", () => {
   expect(stepOf(entry("owner_no", { action: "send" }), [], "en")).toMatchObject({ mark: "declined", state: "Not sent" });
   expect(answerOf([held])).toBeNull();
   expect(answerOf([held, entry("owner_yes", { action: "send" })])?.kind).toBe("owner_yes");
+});
+
+test("a message has left only after a yes, or when it needed none", () => {
+  expect(hasSent([file, held])).toBe(false);
+  expect(hasSent([held, entry("owner_no", { action: "send" })])).toBe(false);
+  expect(hasSent([held, entry("owner_yes", { action: "send" })])).toBe(true);
+  expect(hasSent([entry("action_allowed", { action: "forward" })])).toBe(true);
 });
 
 test("an action the page does not know does not break it", () => {

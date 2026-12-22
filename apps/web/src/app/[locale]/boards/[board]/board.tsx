@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ControlRoom } from "@/components/ControlRoom";
 import type { Locale } from "@/strings";
 import { boards } from "@/view/boards";
@@ -15,11 +15,14 @@ export function Board({ start, locale }: { start: Name; locale: Locale }) {
   const [name, setName] = useState(start);
   const [deviceOnly, setDeviceOnly] = useState(boards[start].onDeviceOnly);
 
+  // Playing again takes the place of a scene that is still running.
+  const later = useRef<ReturnType<typeof setTimeout>>(undefined);
   const play = (step = 0) => {
+    clearTimeout(later.current);
     const next = scene[step];
     if (!next) return;
     setName(next[0]);
-    if (next[1]) setTimeout(() => play(step + 1), next[1]);
+    if (next[1]) later.current = setTimeout(() => play(step + 1), next[1]);
   };
 
   return (

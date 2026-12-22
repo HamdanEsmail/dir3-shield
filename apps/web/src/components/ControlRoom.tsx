@@ -42,7 +42,14 @@ export function ControlRoom({
           </div>
           <div className={styles.letter}>
             {letter ? (
-              <Letter key={letter.emailId} letter={letter} locale={locale} checkedAt={checked?.at} />
+              <Letter
+                key={letter.emailId}
+                letter={letter}
+                locale={locale}
+                checkedAt={checked?.at}
+                deviceOnly={view.onDeviceOnly}
+                standIn={view.standIn}
+              />
             ) : (
               <Cover locale={locale} onPlay={onPlay} />
             )}

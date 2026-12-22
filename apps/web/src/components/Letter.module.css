@@ -173,12 +173,17 @@
   color: var(--soft);
 }
 
-.harmless {
+.hidden {
   margin: 14px 0;
   padding-inline-start: 14px;
   border-inline-start: 2px solid var(--line);
   font-size: 13px;
+  text-align: left;
   color: var(--soft);
+}
+
+:global([dir="rtl"]) .hidden {
+  text-align: right;
 }
 
 /* The last lines and the stamp, side by side when they fit */

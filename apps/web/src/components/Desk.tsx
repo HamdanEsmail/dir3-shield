@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { type Failure, type Locale, fill, stringsFor } from "@/strings";
-import { answerOf, stepOf } from "@/view/steps";
+import { answerOf, hasSent, stepOf } from "@/view/steps";
 import { clockWithSeconds } from "@/view/time";
 import type { ControlRoomView, QuestionView } from "@/view/types";
 import styles from "./Desk.module.css";
@@ -55,7 +55,9 @@ export function Desk({
             {phase === "failed" ? (
               <>
                 <p>{s.failure[failure as Failure] ?? s.failure.other}</p>
-                <p>{s.desk.startOver}</p>
+                <p>
+                  {!hasSent(steps) && s.desk.nothingSent} {s.desk.startOver}
+                </p>
               </>
             ) : answer ? (
               <p>

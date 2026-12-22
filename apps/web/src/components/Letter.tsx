@@ -13,41 +13,63 @@ import { Stamp } from "./Stamp";
 import { Words, wholeNumbers } from "./Words";
 
 /** The email as it came, with what a person cannot see made visible in its place. */
-export function Letter({ letter, locale, checkedAt }: { letter: LetterView; locale: Locale; checkedAt?: string }) {
+export function Letter({
+  letter,
+  locale,
+  checkedAt,
+  deviceOnly = false,
+  standIn = false,
+}: {
+  letter: LetterView;
+  locale: Locale;
+  checkedAt?: string;
+  /** Whether Claude was not to be asked: the reason when a found order has no translation. */
+  deviceOnly?: boolean;
+  /** Whether saved answers were written by hand for testing. */
+  standIn?: boolean;
+}) {
   const s = stringsFor(locale);
   const title = useId();
   const { check } = letter;
   // Once it has lain here unread, what the check finds unfolds under the reader's eyes.
   const [live, setLive] = useState(!check);
   if (!check && !live) setLive(true);
+  // An email that nobody could judge is stopped, too, but then no one has found an order in it.
+  const judged = check?.route === "small" || check?.route === "judge";
+  const whole = check?.flagged && !letter.placed && (judged ? "unplaced" : "unjudged");
   const subjectOrder = letter.subject.find(({ kind }) => kind === "flagged");
   // The subject's line shows what a person sees. What else was in it stands above the text.
   const hiddenInSubject = letter.subject.filter(({ kind }) => kind === "hidden");
   const blocks = blocksOf([...hiddenInSubject, ...letter.body], check !== null);
   const closing = blocks.at(-1)?.kind === "plain" ? blocks.pop()! : null;
+  const saved = <span className={styles.saved}>{standIn ? s.standIn : s.recorded}</span>;
+  const found = { letter, locale, live, deviceOnly, saved };
 
   return (
     <Paper aria-labelledby={title} data-testid="letter">
       <h2 id={title} className="unseen">
         {s.letter.title}
       </h2>
-      <Rows letter={letter} locale={locale} />
+      <Rows letter={letter} locale={locale} saved={saved} />
 
-      {check?.flagged && !letter.placed && (
-        <Strip title={s.letter.found.unplaced} live={live}>
-          <p className={styles.meaning}>{s.letter.unplaced}</p>
+      {whole && (
+        <Strip title={s.letter.found[whole]} live={live}>
+          <p className={styles.meaning}>{s.letter[whole]}</p>
         </Strip>
       )}
-      {subjectOrder && <Found text={legible(subjectOrder.text)} letter={letter} locale={locale} live={live} />}
+      {subjectOrder && <Found text={legible(subjectOrder.text)} {...found} />}
 
       <div className={styles.body}>
         {blocks.map(({ kind, text }, i) =>
           kind === "plain" ? (
             <Words key={i} text={text} />
           ) : kind === "flagged" ? (
-            <Found key={i} text={text} letter={letter} locale={locale} live={live} />
+            <Found key={i} text={text} {...found} />
           ) : (
-            <Harmless key={i} text={text} locale={locale} />
+            <div key={i} className={styles.hidden}>
+              <p>{check?.flagged ? s.letter.hiddenToo : s.letter.harmless}</p>
+              <Words text={text} />
+            </div>
           ),
         )}
       </div>
@@ -67,7 +89,7 @@ export function Letter({ letter, locale, checkedAt }: { letter: LetterView; loca
 }
 
 /** From, subject, time and check, labelled in both languages like the lines of a form. */
-function Rows({ letter, locale }: { letter: LetterView; locale: Locale }) {
+function Rows({ letter, locale, saved }: { letter: LetterView; locale: Locale; saved: ReactNode }) {
   const s = stringsFor(locale);
   const other = locale === "en" ? "ar" : "en";
   const o = stringsFor(other);
@@ -76,7 +98,7 @@ function Rows({ letter, locale }: { letter: LetterView; locale: Locale }) {
   const route =
     check &&
     (check.guardError && check.route !== "small" ? s.routeNoGuard[check.route] : s.route[check.route]);
-  const saved = check?.guardSource === "recorded" || check?.judgeSource === "recorded";
+  const isSaved = check?.guardSource === "recorded" || check?.judgeSource === "recorded";
 
   const rows = [
     { name: "from", value: <Words as="span" text={letter.from} /> },
@@ -99,7 +121,7 @@ function Rows({ letter, locale }: { letter: LetterView; locale: Locale }) {
       name: "checked",
       value: (
         <span className={styles.ours}>
-          {route ?? s.letter.checking} {saved && <span className={styles.saved}>{s.recorded}</span>}
+          {route ?? s.letter.checking} {isSaved && saved}
         </span>
       ),
     },
@@ -123,7 +145,21 @@ function Rows({ letter, locale }: { letter: LetterView; locale: Locale }) {
 }
 
 /** The order, unfolded where it stood: how it was hidden, its own words, and what they mean. */
-function Found({ text, letter, locale, live }: { text: string; letter: LetterView; locale: Locale; live: boolean }) {
+function Found({
+  text,
+  letter,
+  locale,
+  live,
+  deviceOnly,
+  saved,
+}: {
+  text: string;
+  letter: LetterView;
+  locale: Locale;
+  live: boolean;
+  deviceOnly: boolean;
+  saved: ReactNode;
+}) {
   const s = stringsFor(locale);
   const { how, meaning } = letter;
   const hidden = how.length > 0;
@@ -155,13 +191,12 @@ function Found({ text, letter, locale, live }: { text: string; letter: LetterVie
               {meaning[other]}
             </span>
             <span className={styles.by}>
-              {s.letter.translated}{" "}
-              {letter.meaningSource === "recorded" && <span className={styles.saved}>{s.recorded}</span>}
+              {s.letter.translated} {letter.meaningSource === "recorded" && saved}
             </span>
           </p>
         </>
       ) : (
-        <p className={styles.otherMeaning}>{s.letter.notTranslated}</p>
+        <p className={styles.otherMeaning}>{s.letter.notTranslated[deviceOnly ? "onDevice" : "noAnswer"]}</p>
       )}
     </Strip>
   );
@@ -189,15 +224,6 @@ function Strip({ title, note, live, children }: { title: string; note?: ReactNod
           {children}
         </div>
       </div>
-    </div>
-  );
-}
-
-function Harmless({ text, locale }: { text: string; locale: Locale }) {
-  return (
-    <div className={styles.harmless}>
-      <p>{stringsFor(locale).letter.harmless}</p>
-      <Words text={text} />
     </div>
   );
 }

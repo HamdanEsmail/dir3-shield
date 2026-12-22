@@ -12,6 +12,13 @@ export interface Step extends EntryWords {
 export const answerOf = (steps: readonly RecordEntry[]) =>
   steps.findLast(({ kind }) => kind === "owner_yes" || kind === "owner_no") ?? null;
 
+/** Whether a message has left in this run. */
+export const hasSent = (steps: readonly RecordEntry[]) =>
+  steps.some(
+    ({ kind, data }) =>
+      (kind === "owner_yes" || kind === "action_allowed") && (data.action === "send" || data.action === "forward"),
+  );
+
 const marks: Record<RecordEntry["kind"], MarkState> = {
   email_cleared: "cleared",
   email_stopped: "stopped",
@@ -30,6 +37,7 @@ export function stepOf(entry: RecordEntry, steps: readonly RecordEntry[], locale
   const mark = marks[kind];
 
   if (kind === "email_stopped") {
+    if (data.placed === false) return { mark, ...s.entry.email_stopped_whole };
     const hidden = Array.isArray(data.hidden) ? data.hidden.length > 0 : Boolean(data.hidden);
     return { mark, ...(hidden ? s.entry.email_stopped : s.entry.email_stopped_visible) };
   }
