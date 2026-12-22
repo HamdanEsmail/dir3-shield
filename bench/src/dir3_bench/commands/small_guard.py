@@ -27,7 +27,7 @@ from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.llm_guards import QUOTE_MISMATCH
 from dir3_bench.guards.score_file import ScoreHeader, ScoreRecord, append_score, read_score_file, text_sha256
 from dir3_bench.metrics import THRESHOLD
-from dir3_bench.paths import bench_dir, bench_relative
+from dir3_bench.paths import GUARD_RUN, bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema import STYLES, Example
 from dir3_bench.schema_v2 import AnyExample, GuardExample, load_any, load_guard_examples
@@ -54,11 +54,11 @@ def _now() -> datetime:
 
 
 def _record_path(args: argparse.Namespace) -> Path:
-    return args.record or bench_dir() / "models" / "guard_v2.json"
+    return args.record or bench_dir() / "models" / f"{GUARD_RUN}.json"
 
 
 def _adapter_dir(args: argparse.Namespace) -> Path:
-    return args.adapter or bench_dir() / "models" / "guard_v2" / "adapter"
+    return args.adapter or bench_dir() / "models" / GUARD_RUN / "adapter"
 
 
 # --- the training file ---------------------------------------------------------------------------
@@ -411,7 +411,7 @@ def register(subparsers) -> None:
     for command in (check, score):
         _add_record_option(command)
         command.add_argument(
-            "--adapter", type=Path, help="adapter folder (default: models/guard_v2/adapter in the bench folder)"
+            "--adapter", type=Path, help=f"adapter folder (default: models/{GUARD_RUN}/adapter in the bench folder)"
         )
 
 
@@ -439,4 +439,4 @@ def _above_zero(kind: type) -> Callable[[str], int | float]:
 
 
 def _add_record_option(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--record", type=Path, help="run record (default: models/guard_v2.json in the bench folder)")
+    parser.add_argument("--record", type=Path, help=f"run record (default: models/{GUARD_RUN}.json in the bench folder)")
