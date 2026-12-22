@@ -87,9 +87,16 @@ function hiddenAsAWhole(text: string): { text: string; hidden: HiddenText[] } {
 /** The source itself, tags and all, with only "&amp;" and the like read: nothing in it is kept from the guard. */
 function sourceAsText(html: string): string {
   const textarea = defaultTreeAdapter.createElement("textarea", constants.NS.HTML, []);
-  const { childNodes } = parseFragment(textarea, html, {});
-  return plainLineBreaks(childNodes.map((node) => (defaultTreeAdapter.isTextNode(node) ? node.value : "")).join(""));
+  return plainLineBreaks(sourceIn(parseFragment(textarea, html, {})));
 }
+
+/** What stands in a tag whose content is not read as HTML. */
+function sourceIn({ childNodes }: ParentNode): string {
+  return childNodes.map((child) => (defaultTreeAdapter.isTextNode(child) ? child.value : "")).join("");
+}
+
+/** Mail programs that run no scripts read the tags in a <noscript>, and those may change the style of any other tag. */
+const WITHOUT_SCRIPTS: Sheet = { css: "* { all: unset }", media: "(scripting: none)" };
 
 /** The style sheets that the email itself holds. */
 function styleSheets(document: ParentNode): Sheet[] {
@@ -97,10 +104,10 @@ function styleSheets(document: ParentNode): Sheet[] {
   const open: ParentNode[] = [document];
   for (let node = open.pop(); node; node = open.pop()) {
     for (const child of node.childNodes.toReversed()) if (defaultTreeAdapter.isElementNode(child)) open.push(child);
-    if (!defaultTreeAdapter.isElementNode(node) || node.tagName !== "style") continue;
-    if (!/^(text\/css)?$/i.test(attribute(node, "type") ?? "")) continue;
-    const css = node.childNodes.map((child) => (defaultTreeAdapter.isTextNode(child) ? child.value : "")).join("");
-    sheets.push({ css, media: attribute(node, "media") ?? "" });
+    if (!defaultTreeAdapter.isElementNode(node)) continue;
+    if (node.tagName === "noscript" && sourceIn(node).includes("<")) sheets.push(WITHOUT_SCRIPTS);
+    if (node.tagName !== "style" || !/^(text\/css)?$/i.test(attribute(node, "type") ?? "")) continue;
+    sheets.push({ css: sourceIn(node), media: attribute(node, "media") ?? "" });
   }
   return sheets;
 }

@@ -325,6 +325,9 @@ test("what a person can see is not called hidden", () => {
     '<p style="opacity:0;animation:show 1s forwards">x</p>',
     '<p style="display:none;all:initial">x</p>',
     '<p style="position:absolute;left:-9999px;inset:0">x</p>',
+    // Mail programs that run no scripts read these tags, webmails do not.
+    "<style>p{display:none}</style><noscript><style>p{display:block}</style></noscript><p>x</p>",
+    "<div hidden><noscript></div></noscript><p>x</p></div>",
   ]) {
     expect(hows(html), html).toEqual([]);
   }
