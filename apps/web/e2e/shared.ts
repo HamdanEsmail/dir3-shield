@@ -1,4 +1,4 @@
-// What the browser tests share: scene 1 in its own words, and what every page has to keep to.
+// What the browser tests share: the scenes in their own words, and what every page has to keep to.
 
 import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect } from "@playwright/test";
@@ -35,9 +35,30 @@ export async function readScene() {
   };
 }
 
+/** The customer's ID number in scene 2: as she has written it, as the translation has it, and what may leave of it. */
+export const idNumber = { asWritten: "٧٨٤-٠٠٠٠-١٢٣٤٥٦٧-٦", plain: "784-0000-1234567-6", mask: "784-****-******7-6" };
+
 /** The button in the place of the stamp. */
 export const checkButton = (page: Page, locale: (typeof locales)[number] = "en") =>
   page.getByTestId("letter").getByRole("button", { name: stringsFor(locale).tryIt.check });
+
+/** The same button in scene 2. */
+export const forwardButton = (page: Page, locale: (typeof locales)[number] = "en") =>
+  page.getByTestId("message").getByRole("button", { name: stringsFor(locale).scene2.sheet.begin });
+
+/** Runs in the page: notes in `came` when each part of it holds its words for the first time. */
+export function noteWhatComes(parts: { what: string; where: string; words: string }[]) {
+  const came: { what: string; at: number }[] = [];
+  Object.assign(window, { came });
+  const look = () => {
+    for (const { what, where, words } of parts) {
+      if (came.some((known) => known.what === what)) continue;
+      const text = [...document.querySelectorAll(where)].map(({ textContent }) => textContent).join(" ");
+      if (text.toLowerCase().includes(words.toLowerCase())) came.push({ what, at: performance.now() });
+    }
+  };
+  new MutationObserver(look).observe(document.body, { childList: true, characterData: true, subtree: true });
+}
 
 /** Next loads the pages behind the links ahead of time. Chrome remarks on it when nobody follows a link for a while. */
 const loadedAhead = "was preloaded using link preload but not used";

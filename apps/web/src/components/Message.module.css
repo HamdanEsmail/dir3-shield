@@ -137,11 +137,23 @@
     margin-top: 10px;
   }
 
+  /* Two short ones share a line. */
   .pair {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 16px;
+    direction: inherit;
     background: none;
+  }
+
+  /* The other language goes to the other side, which is where its own lines end. */
+  .pair > p + p {
+    margin-inline-end: auto;
+  }
+
+  .pair + .pair {
+    padding-top: 7px;
   }
 
   .own,
@@ -165,23 +177,41 @@
   }
 
   .end {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 12px;
+    --place: 55px;
+    display: block;
     direction: inherit;
   }
 
   .end .pair {
     display: flex;
-    align-items: start;
-    direction: inherit;
   }
 
-  .end .place > div {
-    width: 212px;
+  /* The email is longer than the window. The button waits at the lower edge until the reader has come to its place. */
+  .end:has(.begin) {
+    display: contents;
   }
 
-  .end .place button {
-    padding-inline: 10px;
+  .end:has(.begin) .pair {
+    margin-top: 13px;
+  }
+
+  .end .begin {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: 0 calc(-1 * var(--side));
+    padding: 10px var(--side) max(12px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--paper) 10px);
+  }
+
+  .begin > div {
+    width: auto;
+    height: auto;
+    border: 0;
+  }
+
+  .begin button {
+    width: 100%;
   }
 }
 

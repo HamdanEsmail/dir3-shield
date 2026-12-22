@@ -162,7 +162,7 @@
 /* The smallest phones, and a laptop page made four times as large */
 @media (width < 350px) {
   .inner {
-    padding-inline: 12px;
+    --edge: 12px;
   }
 
   .brand {

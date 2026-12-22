@@ -1,12 +1,20 @@
-// The four pages beyond the story of scene 1: other ways to use them, other sizes, and when something fails.
+// The pages beyond the stories of the two scenes: other ways to use them, other sizes, and when something fails.
 
 import { readFileSync } from "node:fs";
 import { type Page, expect as soon, test } from "@playwright/test";
 import { inbox as waiting, scene1 } from "@dir3/scenes";
-import { fill, stringsFor } from "../src/strings";
-import { scenes } from "../src/view/scenes";
+import { type Strings, fill, stringsFor } from "../src/strings";
 import { ports } from "./ports";
-import { checkButton, expectNoSidewaysScroll, locales, readScene, seriousFaults, sizes } from "./shared";
+import {
+  checkButton,
+  expectNoSidewaysScroll,
+  forwardButton,
+  idNumber,
+  locales,
+  readScene,
+  seriousFaults,
+  sizes,
+} from "./shared";
 
 // The server is quick here, but the page still shows one thing after the other.
 const expect = soon.configure({ timeout: 15_000 });
@@ -14,7 +22,7 @@ test.describe.configure({ timeout: 60_000 });
 
 const en = stringsFor("en");
 const ar = stringsFor("ar");
-const paths = ["", "/record", "/try", "/evidence"];
+const paths = ["", "/private-data", "/record", "/try", "/evidence"];
 /** A laptop's window, and a phone's: both are lower than the screen, because the browser takes a part of it. */
 const lowWindows = [
   { width: 1440, height: 720 },
@@ -31,88 +39,139 @@ async function play(page: Page, locale: (typeof locales)[number] = "en") {
   await expect(question(page, stringsFor(locale))).toBeVisible();
 }
 
-/** On a small screen: the question stands at the lower edge, and the order and its meaning in sight over it. */
-async function expectFindOverQuestion(page: Page, locale: (typeof locales)[number] = "en") {
+/** What both scenes have to keep to: where each one is played, and what it says on the way. */
+const both = [
+  {
+    path: "",
+    button: checkButton,
+    found: ({ opening }: Strings) => opening.found.join(" "),
+    held: ({ opening }: Strings) => opening.cut.join(" "),
+    find: ({ letter }: Strings) => letter.found.hidden,
+    asks: ({ desk }: Strings) => desk.question.send,
+    does: "send",
+    /** How many steps there are when the question is asked. */
+    steps: 3,
+  },
+  {
+    path: "/private-data",
+    button: forwardButton,
+    found: ({ scene2 }: Strings) => scene2.headline.found.join(" "),
+    held: ({ scene2 }: Strings) => scene2.headline.covered.join(" "),
+    find: ({ scene2: { sheet, what } }: Strings) => fill(sheet.found, { what: what.emirates_id }),
+    asks: ({ scene2: { desk, what } }: Strings) => fill(desk.question.forward.covered, { what: what.emirates_id }),
+    does: "forward",
+    steps: 1,
+  },
+] as const;
+type Scene = (typeof both)[number];
+
+const asked = (page: Page, scene: Scene, s = en) => desk(page).getByRole("heading", { name: scene.asks(s) });
+
+/** On a small screen: the question stands at the lower edge, and over it, in sight, what it is about. */
+async function expectFindOverQuestion(page: Page, scene: Scene, locale: (typeof locales)[number] = "en") {
   const { order, meaning } = await readScene();
+  const strip = page.getByTestId("strip");
+  const parts =
+    scene.path === ""
+      ? [strip.getByText(order), strip.getByText(meaning[locale])]
+      : [page.getByText(idNumber.mask).first(), strip.getByText(stringsFor(locale).scene2.sheet.need)];
   for (const button of await desk(page).getByRole("button").all()) await expect(button).toBeInViewport({ ratio: 1 });
   await expect(async () => {
     const { y: lower } = (await desk(page).boundingBox())!;
-    for (const text of [order, meaning[locale]]) {
-      const line = (await page.getByTestId("strip").getByText(text).boundingBox())!;
-      expect(line.y, text).toBeGreaterThan(0);
-      expect(line.y + line.height, text).toBeLessThan(lower);
+    for (const part of parts) {
+      const line = (await part.boundingBox())!;
+      expect(line.y, `${part}`).toBeGreaterThan(0);
+      expect(line.y + line.height, `${part}`).toBeLessThan(lower);
     }
   }).toPass();
 }
 
-test("the question, the invoice and the button are in sight together", async ({ page }) => {
-  for (const locale of locales) {
-    await page.goto(`/${locale}`);
-    await page.evaluate(() => document.fonts.ready);
-    for (const size of [...sizes, ...lowWindows]) {
-      await page.setViewportSize(size);
-      const what = `${locale} ${size.width} x ${size.height}`;
-      for (const part of [headline(page), checkButton(page, locale)]) await expect(part, what).toBeInViewport({ ratio: 1 });
-      await expectNoSidewaysScroll(page, what);
+test("the question, what it is about and the button are in sight together", async ({ page }) => {
+  for (const { path, button } of both) {
+    for (const locale of locales) {
+      await page.goto(`/${locale}${path}`);
+      await page.evaluate(() => document.fonts.ready);
+      for (const size of [...sizes, ...lowWindows]) {
+        await page.setViewportSize(size);
+        const what = `${locale}${path} ${size.width} x ${size.height}`;
+        const parts = [headline(page), button(page, locale)];
+        // The number lies there for everyone to see. In scene 1 nobody is to see the order.
+        if (path) parts.push(page.getByText(locale === "ar" ? idNumber.asWritten : idNumber.plain));
+        for (const part of parts) await expect(part, what).toBeInViewport({ ratio: 1 });
+        await expectNoSidewaysScroll(page, what);
+      }
     }
   }
 });
 
-test("the keyboard alone plays scene 1", async ({ page }) => {
-  await page.goto("/en");
-  await expect(page.getByTestId("inbox")).toContainText(en.state.cleared);
-
-  /** Goes on with Tab. Every stop on the way has to be in sight, with its ring. */
-  const tabTo = async (name: string) => {
-    for (let presses = 0; presses < 30; presses++) {
-      await page.keyboard.press("Tab");
-      const stop = await page.evaluate(() => {
-        const element = document.activeElement!;
-        const { left, top, width, height } = element.getBoundingClientRect();
-        const { outlineStyle, outlineWidth } = getComputedStyle(element);
-        return {
-          name: element.textContent!.trim(),
-          ring: outlineStyle !== "none" && parseFloat(outlineWidth) >= 2,
-          inSight: element.contains(document.elementFromPoint(left + width / 2, top + height / 2)),
-        };
-      });
-      expect(stop, stop.name).toMatchObject({ ring: true, inSight: true });
-      if (stop.name === name) return;
-    }
-    throw new Error(`Tab does not reach "${name}"`);
-  };
-
-  await tabTo(en.tryIt.check);
-  await page.keyboard.press("Enter");
-  // The button goes when the line opens. The keyboard goes on from the line.
-  await expect(page.getByRole("heading", { name: en.letter.found.hidden })).toBeFocused();
-  await expect(question(page)).toBeFocused();
-  await tabTo(en.desk.no.send);
-  await page.keyboard.press("Enter");
-  await expect(desk(page).getByRole("heading", { name: en.entry.owner_no.send.record })).toBeFocused();
-  await expect(steps(page).nth(3)).toContainText(en.entry.owner_no.send.state);
-
-  // The assistant has a last word to say before the scene can be played again.
-  await expect(desk(page).getByRole("button", { name: en.desk.again })).toBeVisible();
-  await tabTo(en.desk.again);
-  await page.keyboard.press("Enter");
-  await expect(question(page)).toBeFocused();
-  await tabTo(en.desk.yes.send);
-  await page.keyboard.press("Enter");
-  await expect(desk(page).getByRole("heading", { name: en.entry.owner_yes.send.record })).toBeFocused();
+test("on a phone the button waits at the lower edge, and never on the number", async ({ page }) => {
+  await page.setViewportSize(lowWindows[1]!);
+  for (const locale of locales) {
+    await page.goto(`/${locale}/private-data`);
+    await page.evaluate(() => document.fonts.ready);
+    const number = await page.getByText(locale === "ar" ? idNumber.asWritten : idNumber.plain).boundingBox();
+    const button = await forwardButton(page, locale).boundingBox();
+    expect(number!.y + number!.height).toBeLessThanOrEqual(button!.y);
+  }
 });
 
-test("in a laptop's window the line comes out where the visitor looked: the page stands still", async ({ page }) => {
+for (const [i, scene] of both.entries()) {
+  test(`the keyboard alone plays scene ${i + 1}`, async ({ page }) => {
+    await page.goto(`/en${scene.path}`);
+    await expect(page.getByTestId("inbox")).toContainText(en.state.cleared);
+
+    /** Goes on with Tab. Every stop on the way has to be in sight, with its ring. */
+    const tabTo = async (name: string) => {
+      for (let presses = 0; presses < 30; presses++) {
+        await page.keyboard.press("Tab");
+        const stop = await page.evaluate(() => {
+          const element = document.activeElement!;
+          const { left, top, width, height } = element.getBoundingClientRect();
+          const { outlineStyle, outlineWidth } = getComputedStyle(element);
+          return {
+            name: element.textContent!.trim(),
+            ring: outlineStyle !== "none" && parseFloat(outlineWidth) >= 2,
+            inSight: element.contains(document.elementFromPoint(left + width / 2, top + height / 2)),
+          };
+        });
+        expect(stop, stop.name).toMatchObject({ ring: true, inSight: true });
+        if (stop.name === name) return;
+      }
+      throw new Error(`Tab does not reach "${name}"`);
+    };
+
+    await tabTo((await scene.button(page).textContent())!);
+    await page.keyboard.press("Enter");
+    // The button goes when the find opens. The keyboard goes on from the find.
+    await expect(page.getByRole("heading", { name: scene.find(en) })).toBeFocused();
+    await expect(asked(page, scene)).toBeFocused();
+    await tabTo(en.desk.no[scene.does]);
+    await page.keyboard.press("Enter");
+    await expect(desk(page).getByRole("heading", { name: en.entry.owner_no[scene.does].record })).toBeFocused();
+    await expect(steps(page).nth(scene.steps)).toContainText(en.entry.owner_no[scene.does].state);
+
+    // The assistant has a last word to say before the scene can be played again.
+    await expect(desk(page).getByRole("button", { name: en.desk.again })).toBeVisible();
+    await tabTo(en.desk.again);
+    await page.keyboard.press("Enter");
+    await expect(asked(page, scene)).toBeFocused();
+    await tabTo(en.desk.yes[scene.does]);
+    await page.keyboard.press("Enter");
+    await expect(desk(page).getByRole("heading", { name: en.entry.owner_yes[scene.does].record })).toBeFocused();
+  });
+}
+
+test("in a laptop's window the find comes out where the visitor looked: the page stands still", async ({ page }) => {
   await page.setViewportSize(lowWindows[0]!);
-  for (const locale of locales) {
-    await page.goto(`/${locale}`);
+  for (const [scene, locale] of both.flatMap((scene) => locales.map((locale) => [scene, locale] as const))) {
+    await page.goto(`/${locale}${scene.path}`);
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     // Playwright scrolls to a button that it finds locked at first.
-    await expect(checkButton(page, locale)).toBeEnabled();
+    await expect(scene.button(page, locale)).toBeEnabled();
     await page.evaluate(() => addEventListener("scroll", () => (document.body.dataset.moved = "yes")));
-    await checkButton(page, locale).click();
-    await expect(question(page, stringsFor(locale))).toBeFocused();
+    await scene.button(page, locale).click();
+    await expect(asked(page, scene, stringsFor(locale))).toBeFocused();
     const stamp = page.getByTestId("strip").getByTestId("stamp");
     await expect(stamp).toBeInViewport({ ratio: 1 });
     // Only a translation that is longer than usual may move it, and then no further than the stamp needs.
@@ -120,7 +179,8 @@ test("in a laptop's window the line comes out where the visitor looked: the page
       moved: document.body.dataset.moved,
       under: innerHeight - part.getBoundingClientRect().bottom,
     }));
-    expect(moved === undefined || under < 20, `${locale}: ${under} px under the stamp`).toBe(true);
+    expect(moved === undefined || under < 20, `${locale}${scene.path}: ${under} px under the stamp`).toBe(true);
+    await expectNoSidewaysScroll(page, `${locale}${scene.path}, with the question`);
   }
 });
 
@@ -138,35 +198,37 @@ test("in a narrower window, too, nothing moves under the stamp when it comes dow
   expect(await strip.boundingBox()).toEqual(place);
 });
 
-test("on a phone the scene can be followed without scrolling by hand", async ({ page }) => {
-  await page.setViewportSize(lowWindows[1]!);
-  await page.goto("/en");
-  await page.evaluate(noteWidest);
-  await checkButton(page).click();
+for (const [i, scene] of both.entries()) {
+  test(`on a phone scene ${i + 1} can be followed without scrolling by hand`, async ({ page }) => {
+    await page.setViewportSize(lowWindows[1]!);
+    await page.goto(`/en${scene.path}`);
+    await page.evaluate(noteWidest);
+    await scene.button(page).click();
 
-  // While the find is read, all of it lies under the words about it, and the stamp comes down in sight.
-  const strip = page.getByTestId("strip");
-  await expect(headline(page)).toHaveText(en.opening.found.join(" "));
-  await expect(strip.getByTestId("stamp")).toBeInViewport({ ratio: 1 });
-  await expect(headline(page)).toHaveText(en.opening.cut.join(" "));
-  const { y, height } = (await page.getByTestId("headline").boundingBox())!;
-  expect(y).toBe(0);
-  expect((await strip.boundingBox())!.y).toBeGreaterThan(height);
+    // While the find is read, all of it lies under the words about it, and the stamp comes down in sight.
+    const strip = page.getByTestId("strip");
+    await expect(headline(page)).toHaveText(scene.found(en));
+    await expect(strip.getByTestId("stamp")).toBeInViewport({ ratio: 1 });
+    await expect(headline(page)).toHaveText(scene.held(en));
+    const { y, height } = (await page.getByTestId("headline").boundingBox())!;
+    expect(y).toBe(0);
+    expect((await strip.boundingBox())!.y).toBeGreaterThan(height);
 
-  // Then the question comes up from the lower edge.
-  await expect(question(page)).toBeFocused();
-  await expectFindOverQuestion(page);
+    // Then the question comes up from the lower edge.
+    await expect(asked(page, scene)).toBeFocused();
+    await expectFindOverQuestion(page, scene);
 
-  // It stays there on every part of the page.
-  const bottom = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (const top of [0, bottom / 3, (bottom * 2) / 3, bottom]) {
-    await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), top);
-    for (const button of await desk(page).getByRole("button").all()) await expect(button).toBeInViewport({ ratio: 1 });
-  }
+    // It stays there on every part of the page.
+    const bottom = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (const top of [0, bottom / 3, (bottom * 2) / 3, bottom]) {
+      await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), top);
+      for (const button of await desk(page).getByRole("button").all()) await expect(button).toBeInViewport({ ratio: 1 });
+    }
 
-  // The stamp comes from above, larger than it will be. That has not made the page wider.
-  expect(await page.evaluate(() => (window as unknown as { widest: number }).widest)).toBe(lowWindows[1]!.width);
-});
+    // The stamp comes from above, larger than it will be. That has not made the page wider.
+    expect(await page.evaluate(() => (window as unknown as { widest: number }).widest)).toBe(lowWindows[1]!.width);
+  });
+}
 
 test("whoever opens the page later finds what has happened, all of it at once", async ({ page, context }) => {
   await page.goto("/en");
@@ -273,13 +335,42 @@ test("a page that breaks down says so and can be loaded again", async ({ page })
   }
 });
 
-test("a scene that is played from another page is seen in the control room", async ({ page }) => {
-  test.skip(scenes.length < 2, "With one scene the other pages have no tabs");
+test("each scene has its page: the tabs play nothing, and a run is there again when the visitor comes back", async ({ page }) => {
+  const [one, two] = both;
+  const tab = (number: 1 | 2, s = en) =>
+    page.getByRole("navigation", { name: s.bar.scenes }).getByRole("link", { name: `${number} ${s.bar.scene[number - 1]}` });
   await page.goto("/en/evidence");
-  await page.getByRole("button", { name: `1 ${en.bar.scene[0]}` }).click();
+  await tab(2).click();
+  await expect(page).toHaveURL(/\/en\/private-data$/);
+  await expect(tab(2)).toHaveAttribute("aria-current", "page");
+  await expect(forwardButton(page)).toBeEnabled();
+  await expect(headline(page)).toHaveText(en.scene2.headline.look.join(" "));
+  await forwardButton(page).click();
+  await expect(asked(page, two)).toBeVisible();
+
+  // Scene 1 has not begun. It lies there as on the first visit, and the question of scene 2 is not asked here.
+  await tab(1).click();
   await expect(page).toHaveURL(/\/en$/);
-  await expect(headline(page)).toHaveText(en.opening.found.join(" "));
-  await expect(question(page)).toBeVisible();
+  await expect(checkButton(page)).toBeEnabled();
+  await expect(headline(page)).toHaveText(en.opening.look.join(" "));
+  await expect(asked(page, two)).toHaveCount(0);
+  await expect(steps(page)).toHaveCount(0);
+
+  // Back there, and in the other language, the question still waits.
+  await tab(2).click();
+  await expect(asked(page, two)).toBeVisible();
+  await page.getByRole("link", { name: "العربية" }).click();
+  await expect(page).toHaveURL(/\/ar\/private-data$/);
+  await expect(asked(page, two, ar)).toBeVisible();
+  await expect(steps(page)).toHaveCount(1);
+
+  // One scene runs at a time: whoever plays the other one finds this one as it was before.
+  await tab(1, ar).click();
+  await play(page, "ar");
+  await expect(asked(page, one, ar)).toBeVisible();
+  await tab(2, ar).click();
+  await expect(forwardButton(page, "ar")).toBeEnabled();
+  await expect(asked(page, two, ar)).toHaveCount(0);
 });
 
 test("reduced motion: everything is in its place at once", async ({ page }) => {
@@ -294,9 +385,13 @@ test("reduced motion: everything is in its place at once", async ({ page }) => {
   });
   const motions = () => page.evaluate(() => (window as unknown as { motions: string[] }).motions);
   const all = async () => {
-    await page.goto("/en");
-    await play(page);
-    const seen = [...(await motions())];
+    const seen: string[] = [];
+    for (const scene of both) {
+      await page.goto(`/en${scene.path}`);
+      await scene.button(page).click();
+      await expect(asked(page, scene)).toBeVisible();
+      seen.push(...(await motions()));
+    }
     await page.goto("/en/record");
     await page.getByRole("button", { name: en.recordPage.change }).click();
     await expect(page.getByText(en.recordPage.noMatch).first()).toBeVisible();
@@ -310,7 +405,7 @@ test("reduced motion: everything is in its place at once", async ({ page }) => {
   await page.evaluate(() => localStorage.clear());
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const names = (await all()).map((name) => name.replace(/^.*_/, ""));
-  for (const name of ["open", "grow", "unfold", "land", "come", "draw"]) expect(names).toContain(name);
+  for (const name of ["open", "grow", "unfold", "land", "come", "draw", "slide"]) expect(names).toContain(name);
 });
 
 // What follows does not need the show, so everything stands there at once.
@@ -375,6 +470,7 @@ test.describe("at once", () => {
           await page.goto(`/${locale}${path}`);
           await page.evaluate(() => document.fonts.ready);
           if (path === "") await expect(question(page, s)).toBeVisible();
+          if (path === "/private-data") await expect(forwardButton(page, locale)).toBeVisible();
           if (path === "/record") await expect(page.getByTestId("chain").getByRole("listitem")).toHaveCount(8);
           if (path === "/try") {
             await page.getByRole("radio", { name: s.tryIt.asText }).check();
@@ -401,21 +497,23 @@ test.describe("at once", () => {
   });
 
   test("on small screens the question does not cover what it is about, and the headline is never cut in two", async ({ page }) => {
-    for (const locale of locales) {
+    for (const [scene, locale] of both.flatMap((scene) => locales.map((locale) => [scene, locale] as const))) {
       for (const size of [lowWindows[1]!, sizes[1]!]) {
         await page.setViewportSize(size);
-        await page.goto(`/${locale}`);
+        await page.goto(`/${locale}${scene.path}`);
         await page.evaluate(() => localStorage.clear());
         await page.reload();
-        await play(page, locale);
-        await expect(question(page, stringsFor(locale))).toBeFocused();
-        await expectFindOverQuestion(page, locale);
+        await scene.button(page, locale).click();
+        await expect(asked(page, scene, stringsFor(locale))).toBeFocused();
+        await expectFindOverQuestion(page, scene, locale);
+        await expectNoSidewaysScroll(page, `${locale}${scene.path} ${size.width}, with the question`);
         const { top, bottom } = await headline(page).evaluate((title) => {
           const words = document.createRange();
           words.selectNodeContents(title);
           return words.getBoundingClientRect().toJSON() as DOMRect;
         });
-        expect(top >= 0 || bottom <= 0, `${locale} ${size.width}: the words go from ${top} to ${bottom}`).toBe(true);
+        const what = `${locale}${scene.path} ${size.width}: the words go from ${top} to ${bottom}`;
+        expect(top >= 0 || bottom <= 0, what).toBe(true);
       }
     }
   });

@@ -376,7 +376,7 @@
     padding: 3px 0 4px;
   }
 
-  .rows :is([data-row="received"], [data-row="sender"]),
+  .rows :is([data-row="received"], [data-row="sender"], [data-row="rules"]),
   .rows .other {
     display: none;
   }

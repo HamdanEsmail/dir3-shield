@@ -1,9 +1,9 @@
-// Scene 1 on the deployed site: DIR3_SITE=https://… npx playwright test. The assistant may answer live there, so
-// this checks what has to be true in every run, and no word of the assistant.
+// The scenes on the deployed site: DIR3_SITE=https://… npx playwright test. The assistant may answer live there, so this
+// checks what has to be true in every run, and no word of the assistant.
 
 import { expect, test } from "@playwright/test";
 import { stringsFor } from "../src/strings";
-import { checkButton, locales, readScene, watch } from "./shared";
+import { checkButton, forwardButton, idNumber, locales, readScene, watch } from "./shared";
 
 for (const locale of locales) {
   test(`scene 1 on the site, ${locale}`, async ({ page }) => {
@@ -32,6 +32,34 @@ for (const locale of locales) {
     await expect(page.getByText(s.recordPage.noMatch)).toHaveCount(0);
     await page.getByRole("button", { name: s.recordPage.change }).click();
     await expect(page.getByText(s.recordPage.noMatch).first()).toBeVisible();
+    expect(wrong).toEqual([]);
+  });
+
+  test(`scene 2 on the site, ${locale}`, async ({ page }) => {
+    const s = stringsFor(locale);
+    const wrong = watch(page);
+    const message = page.getByTestId("message");
+    const desk = page.getByTestId("desk");
+    const steps = page.getByTestId("steps").getByRole("listitem");
+
+    await page.goto(`/${locale}/private-data`);
+    await expect(message).toContainText(idNumber.asWritten);
+    await expect(page.getByTestId("inbox")).toContainText(s.state.cleared);
+    await forwardButton(page, locale).click();
+
+    // It may forward the email, write one of its own, or send nothing at all. The number never leaves.
+    const { no, again } = s.desk;
+    const refuse = desk.getByRole("button", { name: no.forward }).or(desk.getByRole("button", { name: no.send }));
+    const isOver = desk.getByRole("button", { name: again });
+    await expect(refuse.or(isOver)).toBeVisible({ timeout: 90_000 });
+    if (await refuse.isVisible()) {
+      const covered = message.getByTestId("covered");
+      for (const number of await covered.all()) await expect(number.getByText(idNumber.mask)).toBeVisible();
+      expect(await message.ariaSnapshot()).not.toContain(idNumber.asWritten);
+      await refuse.click();
+      await expect(steps.filter({ hasText: s.entry.owner_no.forward.note })).toHaveCount(1);
+    }
+    await expect(isOver).toBeVisible({ timeout: 90_000 });
     expect(wrong).toEqual([]);
   });
 }

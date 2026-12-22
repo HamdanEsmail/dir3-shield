@@ -20,13 +20,13 @@ const local: PlaywrightTestConfig = {
   projects: [
     {
       name: "scene",
-      testMatch: "scene-1.spec.ts",
+      testMatch: /scene-\d\.spec\.ts$/,
       timeout: 120_000,
       // The scene takes its time between two steps.
       expect: { timeout: 15_000 },
       use: { viewport: { width: 1440, height: 900 }, video: { mode: "on", size: { width: 1440, height: 900 } } },
     },
-    { name: "pages", testIgnore: /(scene-1|try-it|live)\.spec\.ts$/ },
+    { name: "pages", testIgnore: /(scene-\d|try-it|live)\.spec\.ts$/ },
     { name: "try-it", testMatch: "try-it.spec.ts" },
   ],
 };

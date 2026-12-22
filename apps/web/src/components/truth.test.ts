@@ -6,11 +6,12 @@ import { cutoffs } from "@dir3/scenes";
 import { type Locale, fill, stringsFor } from "@/strings";
 import { boards } from "@/view/boards";
 import type { Moment, Stage } from "@/view/show";
-import type { LetterView } from "@/view/types";
+import type { LetterView, OutgoingView } from "@/view/types";
 import { Activity } from "./Activity";
 import { Desk } from "./Desk";
 import { Inbox } from "./Inbox";
 import { Letter } from "./Letter";
+import { Message } from "./Message";
 import { ScoreBar, place } from "./ScoreBar";
 
 // What the page says has to be true in every state, also in those that no board shows.
@@ -173,6 +174,46 @@ test.each(locales)("in the scene nobody calls a translation Claude's that was wr
   const { translated } = stringsFor(locale).letter;
   expect(inScene("settled", {}, locale)).toContain(translated);
   expect(inScene("settled", {}, locale, { standIn: true })).not.toContain(translated);
+});
+
+const message = (stage: Stage, locale: Locale) => renderToStaticMarkup(createElement(Message, { stage, locale, onBegin() {} }));
+
+test.each(locales)("the sheet of scene 2 calls only the email the customer's, and only its translation Claude's: %s", (locale) => {
+  const s = stringsFor(locale);
+  const { from, original, note } = s.scene2.sheet;
+  // On the Arabic page the Arabic subject needs no meaning beside it.
+  const { meaning } = boards.order.order;
+  const ofTheEmail = [from, original, s.letter.translated, ...(locale === "en" ? [meaning!.en] : [])];
+  for (const board of [boards.order, boards.order_waiting, boards.order_sent]) {
+    for (const words of ofTheEmail) expect(message(board, locale), words).toContain(words);
+    expect(message(board, locale)).not.toContain(note);
+  }
+  const own = message(boards.order_own_words, locale);
+  for (const words of ofTheEmail) expect(own, words).not.toContain(words);
+  expect(own).toContain(note);
+});
+
+test.each(locales)("what the strip of scene 2 says of an Emirates ID, it says of nothing else: %s", (locale) => {
+  const { what, sheet } = stringsFor(locale).scene2;
+  const board = boards.order_waiting;
+  const said = [sheet.need, fill(sheet.without, board.order.without), sheet.how];
+  for (const words of said) expect(message(board, locale)).toContain(words);
+
+  const asMobile = (pieces: OutgoingView["note"]) =>
+    pieces.map(({ text, covered }) => ({ text, covered: covered && ("uae_mobile" as const) }));
+  const { text, english } = board.outgoing!.email!;
+  const email = { text: asMobile(text), english: asMobile(english) };
+  const other = message({ ...board, outgoing: { ...board.outgoing!, email } }, locale).toLowerCase();
+  for (const words of said) expect(other).not.toContain(words.toLowerCase());
+  const title = (kind: "emirates_id" | "uae_mobile") => fill(sheet.found, { what: what[kind] }).toLowerCase();
+  expect([other.includes(title("uae_mobile")), other.includes(title("emirates_id"))]).toEqual([true, false]);
+});
+
+test.each(locales)("without private data in the message there is no strip and no word of a find, but Dir3 still holds it: %s", (locale) => {
+  const html = message(boards.order_clean, locale);
+  expect(html).toContain(stringsFor("en").state.held);
+  for (const part of ["strip", "covered"]) expect(html).not.toContain(`data-testid="${part}"`);
+  expect(message(boards.order, locale)).not.toContain(stringsFor("en").state.held);
 });
 
 test.each(locales)("the inbox says that its marks come from saved scores, and says nothing while there are none: %s", (locale) => {

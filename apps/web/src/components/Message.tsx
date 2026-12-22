@@ -62,7 +62,7 @@ export function Message({ stage, locale, onBegin }: { stage: Stage; locale: Loca
             value: <Subject {...{ stage, locale }} />,
           },
           {
-            name: "checked",
+            name: "rules",
             label: ({ letter }) => letter.checked,
             value: (
               <span className={sheet.ours}>
@@ -116,7 +116,7 @@ export function Message({ stage, locale, onBegin }: { stage: Stage; locale: Loca
       <div className={styles.end} data-gives-way={(lastFind >= 0 && strip.unfolds) || undefined}>
         {closing && <Paragraph passage={closing} {...paragraph} />}
         {lastFind < 0 && !isOver && (
-          <div className={`${sheet.place} ${styles.place}`}>
+          <div className={`${sheet.place} ${styles.place} ${stamp ? "" : styles.begin}`}>
             {stamp || (
               <div className={sheet.box}>
                 <Begin
