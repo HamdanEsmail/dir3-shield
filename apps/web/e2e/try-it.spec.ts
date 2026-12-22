@@ -6,6 +6,7 @@ import { cutoffs } from "@dir3/scenes";
 import { fill, stringsFor } from "../src/strings";
 import { examples } from "../src/view/examples";
 import { askedOften, guardSays, hiddenOrder, openOrder } from "./fakes";
+import { ports } from "./ports";
 import { locales, seriousFaults, watch } from "./shared";
 
 const s = stringsFor("en");
@@ -109,6 +110,14 @@ test("with the switch on, the small guard decides alone and Claude is not asked"
 
   const onDeviceOnly = page.getByRole("switch", { name: s.inbox.deviceOnly });
   await onDeviceOnly.check();
+  // It moves at once. The server hears of it a moment later, but not from a page that has been left by then.
+  const key = await page.evaluate(() => localStorage.getItem("dir3.key"));
+  await expect
+    .poll(async () => {
+      const data = { path: "sessions:view", args: { key }, format: "json" };
+      return (await (await request.post(`http://127.0.0.1:${ports.backend}/api/query`, { data })).json()).value.onDeviceOnly;
+    })
+    .toBe(true);
   for (const text of texts) {
     await paste(page, text, "asText");
     await expect(onDeviceOnly).toBeChecked();

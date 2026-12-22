@@ -3,7 +3,7 @@
 # exists only as the repository secret ANTHROPIC_API_KEY: tests, the probe and the report read the
 # committed cache and never call the API.
 #
-# Start a run by creating or changing bench/llm-fill.trigger and pushing it (any branch), or
+# Start a run by creating or changing bench/llm-fill.trigger and pushing it (any branch but main), or
 # from the Actions tab. A run that stops at its deadline ends with exit code 3, so the job shows as
 # failed; started again, it goes on with the answers that are still missing. The repository variable
 # DIR3_LLM_MODEL, when set, picks the model; otherwise claude-sonnet-5-5.
@@ -13,7 +13,7 @@ name: llm-fill
 on:
   workflow_dispatch:
   push:
-    branches: ["**"]
+    branches: ["**", "!main"] # a merge brings the results with it
     paths: ["bench/llm-fill.trigger"]
 
 permissions:
