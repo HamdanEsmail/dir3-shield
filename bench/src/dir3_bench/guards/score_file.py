@@ -129,7 +129,7 @@ def _same_answer(one: ScoreRecord, two: ScoreRecord) -> bool:
 class ScoreFileGuard:
     """The small guard as its stored scores: the same verdicts, without the model."""
 
-    name = "guard_v1"
+    name = "small_guard"
 
     def __init__(self, records: Mapping[str, ScoreRecord]):
         self.records = records  # by text_sha256

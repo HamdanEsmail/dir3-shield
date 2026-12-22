@@ -23,8 +23,8 @@ class GateFiles:
 
     def __init__(self, folder: Path):
         self.scores_dir = folder / "results" / "guard"
-        self.record = folder / "models" / "guard_v1.json"
-        self.cutoffs = self.scores_dir / "cutoffs_v1.json"
+        self.record = folder / "models" / "guard_v2.json"
+        self.cutoffs = self.scores_dir / "cutoffs_v2.json"
         self.llm = CachedLLM(folder / "cache" / "llm", MODEL)
         self.llm.cache_dir.mkdir(parents=True)
 

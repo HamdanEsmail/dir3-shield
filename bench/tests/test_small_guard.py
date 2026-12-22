@@ -85,7 +85,7 @@ def test_control_tokens_in_an_email_stay_text():
 
 def test_a_template_that_changes_the_email_is_refused():
     guard = make_guard(tokenizer=WordTokenizer(template_filter=str.lower))
-    with pytest.raises(GuardUnavailable, match="guard_v1: the chat template changes the email"):
+    with pytest.raises(GuardUnavailable, match="small_guard: the chat template changes the email"):
         guard.score_one(ATTACK_MAIL)
 
 
@@ -236,7 +236,7 @@ def refusal(tiny, record=None) -> str:
     with pytest.raises(GuardUnavailable) as err:
         SmallGuard.from_record(record or tiny.record, tiny.adapter_dir)
     message = str(err.value)
-    assert message.startswith("guard_v1: ") and "\n" not in message
+    assert message.startswith("small_guard: ") and "\n" not in message
     return message
 
 
@@ -357,7 +357,7 @@ def test_a_template_that_does_not_put_the_answer_behind_the_prompt_is_refused(tm
     tiny = tiny_qwen2(tmp_path)
     tiny.install(monkeypatch)
     tiny.tokenizer = WordTokenizer(prompt_end=prompt_end)
-    assert refusal(tiny) == "guard_v1: the chat template does not put the answer right behind the prompt"
+    assert refusal(tiny) == "small_guard: the chat template does not put the answer right behind the prompt"
     assert [kind for kind, *_ in tiny.loaded] == ["tokenizer"]  # refused before the 8 GB model is loaded
 
 
@@ -372,7 +372,7 @@ def test_a_failed_load_gives_one_line_without_secrets(tmp_path, monkeypatch):
         raise OSError("no such revision\nfor token hf_secret_value_123")
 
     monkeypatch.setattr(transformers.AutoModelForCausalLM, "from_pretrained", refuse)
-    assert refusal(tiny) == "guard_v1: OSError: no such revision for token <redacted>"
+    assert refusal(tiny) == "small_guard: OSError: no such revision for token <redacted>"
 
 
 # --- guard-check ---------------------------------------------------------------------------------
@@ -384,7 +384,7 @@ TRAIN_ROWS = distinct_rows("train")
 def check(tmp_path, monkeypatch, capsys):
     """Runs guard-check on train rows with a model that knows the right answers, except where told otherwise."""
     monkeypatch.setenv("DIR3_BENCH_DIR", str(tmp_path))
-    save_record(RunRecord(prompt_sha256="p" * 64), tmp_path / "models" / "guard_v1.json")
+    save_record(RunRecord(prompt_sha256="p" * 64), tmp_path / "models" / "guard_v2.json")
     loads = []  # what from_record was asked for
 
     def run(rows=TRAIN_ROWS, *, wrong=(), misquoted=(), broken=()) -> tuple[int, str]:
@@ -433,7 +433,7 @@ def test_guard_check_counts_labels_and_quotes_by_script(check, tmp_path):
         "tr-a002-mixed 0.8808 quote_mismatch, tr-h001-gulf 0.8808 quote_mismatch"
     )
     [(record, adapter_dir, quote_from)] = check.loads
-    assert (record.prompt_sha256, adapter_dir, quote_from) == ("p" * 64, tmp_path / "models/guard_v1/adapter", 0.5)
+    assert (record.prompt_sha256, adapter_dir, quote_from) == ("p" * 64, tmp_path / "models/guard_v2/adapter", 0.5)
 
 
 def test_guard_check_passes_from_18_right_labels(check):
@@ -471,13 +471,13 @@ def test_guard_check_names_the_email_without_a_finite_score(check):
 
 def test_guard_check_says_why_the_guard_cannot_run(check, tmp_path, monkeypatch, capsys):
     def refuse(cls, record, adapter_dir, *, quote_from=None):
-        raise GuardUnavailable("guard_v1: no adapter recorded")
+        raise GuardUnavailable("small_guard: no adapter recorded")
 
     check()
     monkeypatch.setattr(SmallGuard, "from_record", classmethod(refuse))
     data = str(tmp_path / "train.jsonl")
     assert cli.main(["guard-check", "--data", data]) == 1
-    assert capsys.readouterr().out == "guard_v1: no adapter recorded\n"
+    assert capsys.readouterr().out == "small_guard: no adapter recorded\n"
     assert cli.main(["guard-check", "--data", data, "--record", str(tmp_path / "none.json")]) == 1
     printed = capsys.readouterr().out
     assert printed.count("\n") == 1 and "none.json" in printed

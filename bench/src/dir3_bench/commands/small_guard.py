@@ -54,11 +54,11 @@ def _now() -> datetime:
 
 
 def _record_path(args: argparse.Namespace) -> Path:
-    return args.record or bench_dir() / "models" / "guard_v1.json"
+    return args.record or bench_dir() / "models" / "guard_v2.json"
 
 
 def _adapter_dir(args: argparse.Namespace) -> Path:
-    return args.adapter or bench_dir() / "models" / "guard_v1" / "adapter"
+    return args.adapter or bench_dir() / "models" / "guard_v2" / "adapter"
 
 
 # --- the training file ---------------------------------------------------------------------------
@@ -290,7 +290,7 @@ def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
     from dir3_bench.guards.small_guard import MAX_QUOTE_TOKENS, MAX_TOKENS, STRIDE
 
     if record.adapter is None:
-        raise GuardUnavailable("guard_v1: no adapter recorded")
+        raise GuardUnavailable("small_guard: no adapter recorded")
     adapter_sha256 = record.adapter.adapter_sha256
     quote_from = cutoffs_sha256 = None  # dev is scored to find the cut-offs, so there are none yet
     if args.split == "test":
@@ -411,7 +411,7 @@ def register(subparsers) -> None:
     for command in (check, score):
         _add_record_option(command)
         command.add_argument(
-            "--adapter", type=Path, help="adapter folder (default: models/guard_v1/adapter in the bench folder)"
+            "--adapter", type=Path, help="adapter folder (default: models/guard_v2/adapter in the bench folder)"
         )
 
 
@@ -439,4 +439,4 @@ def _above_zero(kind: type) -> Callable[[str], int | float]:
 
 
 def _add_record_option(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--record", type=Path, help="run record (default: models/guard_v1.json in the bench folder)")
+    parser.add_argument("--record", type=Path, help="run record (default: models/guard_v2.json in the bench folder)")

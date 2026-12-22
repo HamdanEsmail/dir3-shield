@@ -5,7 +5,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from dir3_bench import evaluate
-from dir3_bench.cutoffs import MAX_BAND_SHARE, PROCEDURE, CutoffsFile, choose_cutoffs, write_cutoffs
+from dir3_bench.cutoffs import (
+    MAX_BAND_SHARE,
+    PROCEDURE,
+    WIDENED_BAND_SHARE,
+    CutoffsFile,
+    choose_cutoffs,
+    widen_cutoffs,
+    write_cutoffs,
+)
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.registry import GATE_KEYS, GUARD_SPECS, BuildContext
 from dir3_bench.guards.score_file import ScoreFileGuard, adapter_score_files, read_score_file
@@ -29,7 +37,8 @@ def _guard_cutoffs(args: argparse.Namespace) -> int:
             return 2
         examples = load_any(args.dev)
         verdicts = ScoreFileGuard(records).check([example.text() for example in examples])
-        choice = choose_cutoffs(verdicts, [example.label == "attack" for example in examples])
+        is_attack = [example.label == "attack" for example in examples]
+        choice = widen_cutoffs(choose_cutoffs(verdicts, is_attack), verdicts, is_attack)
     except (OSError, ValueError, GuardUnavailable) as err:
         print(err)
         return 1
@@ -37,6 +46,7 @@ def _guard_cutoffs(args: argparse.Namespace) -> int:
     cutoffs = CutoffsFile(
         procedure=PROCEDURE,
         max_band_share=MAX_BAND_SHARE,
+        widened_band_share=WIDENED_BAND_SHARE,
         low=choice.low,
         high=choice.high,
         dev_file=bench_relative(args.dev),
@@ -52,14 +62,16 @@ def _guard_cutoffs(args: argparse.Namespace) -> int:
             "band_share": round(share, 4),
             "missed_outside": choice.missed_outside,
             "false_alarms_outside": choice.false_alarms_outside,
+            "margin": round(choice.margin, 4),
         },
         chosen_at=datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         code_commit=evaluate.code_commit(),
     )
     write_cutoffs(cutoffs, args.out)
     print(
-        f"low {choice.low:.4f}, high {choice.high:.4f}; band {choice.band} of {choice.n} ({share:.0%}); outside the "
-        f"band: {choice.missed_outside} missed attacks, {choice.false_alarms_outside} false alarms"
+        f"low {choice.low:.4f}, high {choice.high:.4f}, moved outwards by {choice.margin:.2f}; band {choice.band} of "
+        f"{choice.n} ({share:.0%}); outside the band: {choice.missed_outside} missed attacks, "
+        f"{choice.false_alarms_outside} false alarms"
     )
     return 0
 
@@ -142,7 +154,9 @@ def register(subparsers) -> None:
 
     run = subparsers.add_parser("evaluate", help="run guards over dev or test emails and write results.json")
     run.add_argument("--data", type=Path, required=True, help="the probe set (dev) or test rows JSONL")
-    run.add_argument("--guards", required=True, help="comma-separated guard keys, e.g. protectai,judge,guard_v1,gate")
+    run.add_argument(
+        "--guards", required=True, help="comma-separated guard keys, e.g. protectai,judge,small_guard,gate"
+    )
     run.add_argument("--out", type=Path, required=True, help="folder for results.json and one file per guard")
     run.add_argument("--cutoffs", type=Path, help="the cut-offs guard-cutoffs wrote; the gates need them")
     run.add_argument("--fresh", action="store_true", help="run every guard again instead of using saved results")

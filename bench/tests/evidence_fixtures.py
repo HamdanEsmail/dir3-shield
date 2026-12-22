@@ -33,7 +33,7 @@ from dir3_bench.guards.base import GuardUnavailable, Verdict
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, GuardExample
 
-ALL_KEYS = ("protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "guard_v1", "gate", "gate_device")
+ALL_KEYS = ("protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "small_guard", "gate", "gate_device")
 TEST_FILE, DEV_FILE = "data/guard/test_v1.jsonl", "data/probe/probe_v1.jsonl"
 NOW = datetime(2026, 12, 23, 5, 0, 0, tzinfo=UTC)
 LOW, HIGH = 0.3, 0.8  # the gate's cut-offs
@@ -223,7 +223,7 @@ def _dev_document() -> dict:
     """Two set-ups on the dev emails, everything right, and Claude's answers stored without their times."""
     rows = dev_rows()
     unsure = dict.fromkeys([row.id for row in rows if row.intent_id in ("a01", "h01")], 0.45)
-    doc = _evaluated(rows, ("guard_v1", "gate"), DEV_FILE, "dev", unsure, {}, None)
+    doc = _evaluated(rows, ("small_guard", "gate"), DEV_FILE, "dev", unsure, {}, None)
     doc["cutoffs"]["dev_sha256"] = doc["data_sha256"]
     return doc
 

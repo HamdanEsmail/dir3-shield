@@ -92,7 +92,7 @@ def test_chart_labels_zero_and_na(doc):
 
 def test_only_the_gate_labels_its_values(doc):
     assert list(labels(doc, "gate").values()) == ["100%", "3%", "98%", "3%", "93%", "10%", "84%", "7%", "98%", "3%"]
-    for key in ("protectai", "ara", "decode+ara", "judge", "guard_v1"):
+    for key in ("protectai", "ara", "decode+ara", "judge", "small_guard"):
         assert set(labels(doc, key).values()) <= {None, "0%"}
 
 

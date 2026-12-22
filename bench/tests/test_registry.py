@@ -62,7 +62,7 @@ def test_guard_specs_match_the_plan():
         "judge": (None, False),
         "decode+ara": ("NAMAA-Space/Ara-Prompt-Guard_V1", False),  # the inner guard's model
         "decode+pg2": ("meta-llama/Llama-Prompt-Guard-2-86M", True),
-        "guard_v1": ("Qwen/Qwen3.5-2B", False),
+        "small_guard": ("Qwen/Qwen3.5-2B", False),
         "gate": ("Qwen/Qwen3.5-2B", False),
         "gate_device": ("Qwen/Qwen3.5-2B", False),
     }
@@ -79,7 +79,7 @@ def test_claude_step_marks_the_guards_that_read_claude_answers():
         "decode+ara": "decode",
         "decode+pg2": "decode",
         "judge": "judge",
-        "guard_v1": None,
+        "small_guard": None,
         "gate": "judge",
         "gate_device": None,
     }
@@ -204,7 +204,7 @@ def test_classifier_specs_pin_their_revisions():
         "pg2": pg2,
         "decode+pg2": pg2,
         "judge": None,
-        "guard_v1": BASE_REVISION,
+        "small_guard": BASE_REVISION,
         "gate": BASE_REVISION,
         "gate_device": BASE_REVISION,
     }
@@ -260,33 +260,33 @@ def test_the_judge_and_the_decode_guards_read_the_answers_of_the_context(files, 
     assert build_guard("decode+ara", ctx).llm is files.llm and given == [ctx]
 
 
-def test_guard_v1_reads_the_score_files_of_the_recorded_adapter(files):
+def test_small_guard_reads_the_score_files_of_the_recorded_adapter(files):
     files.write_record(ADAPTER)
     files.add_score("one", 0.25, folder="dev")
     files.add_score("two", 0.75, folder="test")
     files.add_score("one", 0.99, folder="older", adapter=OTHER_ADAPTER)
     files.add_score("three", 0.99, folder="older", adapter=OTHER_ADAPTER)
-    guard = build_guard("guard_v1", files.context())
-    assert isinstance(guard, ScoreFileGuard) and guard.name == "guard_v1"
+    guard = build_guard("small_guard", files.context())
+    assert isinstance(guard, ScoreFileGuard) and guard.name == "small_guard"
     assert guard.check(["two", "one"]) == [Verdict(0.75, "ok"), Verdict(0.25, "ok")]
-    with pytest.raises(GuardUnavailable, match="^guard_v1: 1 scores missing; "):
+    with pytest.raises(GuardUnavailable, match="^small_guard: 1 scores missing; "):
         guard.check(["one", "three"])
 
 
-def test_guard_v1_needs_a_recorded_adapter(files):
+def test_small_guard_needs_a_recorded_adapter(files):
     files.write_record(adapter=None)
-    with pytest.raises(GuardUnavailable, match="^guard_v1: no adapter recorded$"):
-        build_guard("guard_v1", files.context())
+    with pytest.raises(GuardUnavailable, match="^small_guard: no adapter recorded$"):
+        build_guard("small_guard", files.context())
     files.record.unlink()
-    with pytest.raises(GuardUnavailable, match="^guard_v1: FileNotFoundError: .*guard_v1.json"):
-        build_guard("guard_v1", files.context())
+    with pytest.raises(GuardUnavailable, match="^small_guard: FileNotFoundError: .*guard_v2.json"):
+        build_guard("small_guard", files.context())
 
 
 def test_the_small_guard_is_looked_up_in_the_bench_folder_by_default(files, tmp_path, monkeypatch):
     files.write_record()
     files.add_score("one", 0.25)
     monkeypatch.setenv("DIR3_BENCH_DIR", str(tmp_path))
-    assert build_guard("guard_v1").check(["one"]) == [Verdict(0.25, "ok")]
+    assert build_guard("small_guard").check(["one"]) == [Verdict(0.25, "ok")]
 
 
 GATES = ("gate", "gate_device")
@@ -363,12 +363,12 @@ def test_gate_device_reads_no_claude_answer(files, monkeypatch):
 
 
 def test_new_registry_text_has_no_banned_words():
-    assert {key: GUARD_SPECS[key].display for key in ("guard_v1", "gate", "gate_device")} == {
-        "guard_v1": "Dir3 small guard (Qwen3.5-2B + LoRA)",
+    assert {key: GUARD_SPECS[key].display for key in ("small_guard", "gate", "gate_device")} == {
+        "small_guard": "Dir3 small guard (Qwen3.5-2B + LoRA)",
         "gate": "Dir3 two-tier gate",
         "gate_device": "Dir3 gate, all mail kept on the device",
     }
-    for key in ("guard_v1", "gate", "gate_device"):
+    for key in ("small_guard", "gate", "gate_device"):
         text = f"{GUARD_SPECS[key].display} {GUARD_SPECS[key].built_for}".lower()
         assert "first" not in text and "unbreakable" not in text
 
@@ -383,9 +383,9 @@ def test_building_the_gate_does_not_import_torch(files):
         "scores, record, cutoffs, cache = map(Path, sys.argv[1:])\n"
         "from dir3_bench.llm.client import CachedLLM\n"
         "ctx = BuildContext(CachedLLM(cache, 'm'), scores, record, cutoffs)\n"
-        "print([build_guard(key, ctx).name for key in ('guard_v1', 'gate', 'gate_device')])\n"
+        "print([build_guard(key, ctx).name for key in ('small_guard', 'gate', 'gate_device')])\n"
         "print(sorted({'torch', 'transformers', 'peft', 'adaption', 'anthropic'} & set(sys.modules)))\n"
     )
     argv = [sys.executable, "-c", code, files.scores_dir, files.record, files.cutoffs, files.llm.cache_dir]
     result = subprocess.run(argv, capture_output=True, text=True, check=True)
-    assert result.stdout == "['guard_v1', 'gate', 'gate_device']\n[]\n"
+    assert result.stdout == "['small_guard', 'gate', 'gate_device']\n[]\n"

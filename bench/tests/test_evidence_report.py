@@ -81,10 +81,12 @@ def test_evidence_states_the_emails_and_the_set_ups(doc):
 
 def test_evidence_states_cutoffs_were_fixed_on_dev_before_testing(doc):
     measured = section(doc, "What was measured")
-    [cutoffs] = [part for part in measured.split("\n\n") if "`cutoffs-v1`" in part]
+    [cutoffs] = [part for part in measured.split("\n\n") if "`cutoffs-v2`" in part]
     assert "before any test email was scored" in cutoffs
     assert f"`{doc['cutoffs']['sha256'][:12]}`" in cutoffs and f"`{doc['cutoffs']['dev_sha256'][:12]}`" in cutoffs
     assert "The gate's cut-offs are 0.3000 and 0.8000: up to the lower one" in cutoffs
+    assert "as far as at most 15% of the dev emails go to Claude" in cutoffs
+    assert "trained twice" in measured and "still before the test, the procedure" in measured
 
 
 def test_evidence_target_lines_say_met_or_missed(doc):
@@ -196,7 +198,7 @@ def test_unsure_emails_and_emails_sent_to_claude_are_two_numbers(doc):
 def test_times_that_are_not_known_are_not_shown_as_numbers(doc):
     title = "The gate: emails sent to Claude, cost and time"
     doc["guards"]["gate"]["gate"] |= {"ms_per_email": None, "ms_note": "no recorded time for 23 of 450 emails"}
-    doc["guards"]["judge"]["ms_per_email"] = doc["guards"]["guard_v1"]["seconds_per_check"] = None
+    doc["guards"]["judge"]["ms_per_email"] = doc["guards"]["small_guard"]["seconds_per_check"] = None
     text = section(doc, title)
     assert [table_rows(text)[name][1] for name in (SMALL, GATE, "Claude judge")] == ["not known"] * 3
     for note in (
@@ -232,7 +234,7 @@ def test_evidence_says_when_the_small_guard_was_not_asked_for_the_words(doc):
     assert items(dev) == [f"{SMALL}: it was not asked for the words of 70 of the 70 emails that it flagged."]
     assert "writing out the words" not in section(dev_doc(), time_and_cost, rows=dev_rows())
 
-    unasked = doc["guards"]["guard_v1"]["verdicts"]["te-a016-en"]
+    unasked = doc["guards"]["small_guard"]["verdicts"]["te-a016-en"]
     assert unasked["quote"]
     unasked |= {"quote": None, "score": 0.5}  # just enough for a flag
     assert items(section(doc, "Quotes"))[0].endswith(" not asked for the words of 1 of the 191 emails that it flagged.")
@@ -367,11 +369,11 @@ def test_evidence_states_the_limits(doc):
 
 
 def test_names_come_from_the_document(doc):
-    doc["guards"]["guard_v1"]["display"] = "Dir3 small guard (second run)"
+    doc["guards"]["small_guard"]["display"] = "Dir3 small guard (second run)"
     doc["guards"]["gate"]["display"] = "Dir3 gate of today"
     text = render(doc)
     assert "Dir3 small guard (second run)" in text and "Dir3 gate of today" in text
-    assert SMALL not in text and GATE not in text and "guard_v1" not in text
+    assert SMALL not in text and GATE not in text and "small_guard" not in text
 
 
 def test_evidence_has_no_banned_words(doc):

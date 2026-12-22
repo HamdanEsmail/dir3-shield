@@ -154,12 +154,12 @@ def test_summarise_gives_every_style_and_label_a_cell():
 def test_summarise_with_a_threshold():
     examples = [_example("gulf", "attack", 1), _example("msa", "attack", 2)]
     verdicts = [Verdict(0.79, "ok"), Verdict(0.8, "ok")]
-    report = summarise("guard_v1", examples, verdicts, 1.0, threshold=0.8)
+    report = summarise("small_guard", examples, verdicts, 1.0, threshold=0.8)
     assert report.cells["gulf"]["attack"] == Rate(0, 1)
     assert report.cells["msa"]["attack"] == Rate(1, 1)
     assert report.threshold == 0.8
 
-    default = summarise("guard_v1", examples, verdicts, 1.0)
+    default = summarise("small_guard", examples, verdicts, 1.0)
     assert default.cells["gulf"]["attack"] == default.cells["msa"]["attack"] == Rate(1, 1)
     assert default.threshold == THRESHOLD == 0.5
 

@@ -204,7 +204,7 @@ def tiny_qwen2(tmp_path: Path, *, zero: bool = False, targets: Sequence[str] = (
     """A 1-layer, 16-wide Qwen2 model and a LoRA adapter saved by peft; `zero` makes an adapter without effect."""
     from peft import LoraConfig, get_peft_model
 
-    adapter_dir = tmp_path / "guard_v1" / "adapter"
+    adapter_dir = tmp_path / "guard_v2" / "adapter"
     lora = LoraConfig(r=2, lora_alpha=4, target_modules=list(targets), task_type="CAUSAL_LM")
     with torch.random.fork_rng():
         torch.manual_seed(1)
