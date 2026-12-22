@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { Session } from "@/live/useSession";
 import type { Locale } from "@/strings";
+import { Foot } from "./Foot";
 import { Notice } from "./Notice";
 import styles from "./Page.module.css";
 import { TopBar } from "./TopBar";
@@ -24,6 +25,7 @@ export function Page({
       <TopBar locale={locale} />
       <Notice session={session} broken={broken} locale={locale} />
       <main className={styles.main}>{children}</main>
+      <Foot locale={locale} />
     </div>
   );
 }

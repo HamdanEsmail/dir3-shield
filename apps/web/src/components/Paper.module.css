@@ -43,6 +43,10 @@
   mask-composite: intersect;
 }
 
+.paper[data-quiet]::after {
+  opacity: 0.16;
+}
+
 /* A phone, or a window so low that the last lines and the stamp would lie under its edge */
 @media (width >= 800px) and (height < 840px) {
   .paper {
@@ -56,5 +60,13 @@
     --side: 18px;
     --band: 36px;
     padding-top: calc(var(--band) + 6px);
+  }
+
+  /* A phone whose browser keeps its bars in sight */
+  @media (height < 720px) {
+    .paper {
+      --band: 28px;
+      padding-top: calc(var(--band) + 3px);
+    }
   }
 }

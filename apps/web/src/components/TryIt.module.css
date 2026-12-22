@@ -1,7 +1,8 @@
+/* The form, then the sheet, then what is good to know: on a phone in this order, else the sheet beside both */
 .sides {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 740px);
-  gap: 56px;
+  grid-template: "form sheet" auto "more sheet" 1fr / minmax(0, 1fr) minmax(0, 740px);
+  gap: 22px 56px;
   align-items: start;
 }
 
@@ -18,8 +19,12 @@
 
 /* What has come of it so far */
 
+.more {
+  grid-area: more;
+}
+
 .tally {
-  margin-top: 16px;
+  margin-bottom: 14px;
   font-size: 14px;
 }
 
@@ -39,8 +44,8 @@
 }
 
 .tally dt {
-  font-size: 13px;
-  line-height: 17px;
+  font-size: 14px;
+  line-height: 18px;
   color: var(--soft);
 }
 
@@ -184,20 +189,23 @@
 .note {
   max-width: 560px;
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 20px;
   color: var(--soft);
 }
 
-.device {
-  margin-top: 18px;
-  padding-top: 10px;
-  border-top: 1px solid color-mix(in srgb, var(--soft) 26%, var(--desk));
+.more :is(.note, .invite) {
+  margin-top: 14px;
+}
+
+.invite a {
+  text-underline-offset: 4px;
 }
 
 /* The sheet and the score under it */
 
 .sheet {
+  grid-area: sheet;
   display: grid;
   gap: 30px;
   scroll-margin-top: 12px;
@@ -251,7 +259,7 @@
 @media (width < 1200px) {
   .sides {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: 32px;
+    column-gap: 32px;
   }
 
   .title {
@@ -271,7 +279,8 @@
   }
 
   .sides {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template: "form" "sheet" "more" / minmax(0, 1fr);
+    row-gap: 28px;
   }
 
   .sheet {
@@ -287,27 +296,14 @@
     flex: 1 1 100%;
   }
 
-  /* One row, which runs out over the edge of the page. A part of the next one shows that there is more. */
-  .examples {
-    display: flex;
-    margin-inline: -20px;
-    padding-inline: 20px;
-    overflow-x: auto;
-    scroll-padding-inline: 20px;
-    scrollbar-width: none;
-  }
-
-  .examples li {
-    flex: none;
-  }
-
   .examples button {
-    white-space: nowrap;
+    padding-inline: 11px;
+    line-height: 20px;
   }
 
   /* Safari enlarges the page for a field with smaller letters. */
   .form textarea {
-    height: 142px;
+    height: 210px;
     font-size: 16px;
   }
 }

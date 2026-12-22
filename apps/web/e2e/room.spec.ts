@@ -3,7 +3,9 @@
 import { readFileSync } from "node:fs";
 import { type Page, expect as soon, test } from "@playwright/test";
 import { inbox as waiting, scene1 } from "@dir3/scenes";
-import { type Strings, fill, stringsFor } from "../src/strings";
+import { look } from "../src/design/look";
+import { type Strings, fill, stations, stringsFor } from "../src/strings";
+import { pages } from "../src/view/scenes";
 import { ports } from "./ports";
 import {
   checkButton,
@@ -22,11 +24,12 @@ test.describe.configure({ timeout: 60_000 });
 
 const en = stringsFor("en");
 const ar = stringsFor("ar");
-const paths = ["", "/private-data", "/record", "/try", "/evidence"];
+const paths = ["", "/private-data", "/record", "/try", "/evidence", "/how", "/claude"];
 /** A laptop's window, and a phone's: both are lower than the screen, because the browser takes a part of it. */
 const lowWindows = [
   { width: 1440, height: 720 },
   { width: 390, height: 664 },
+  { width: 360, height: 640 },
 ];
 
 const headline = (page: Page) => page.getByRole("heading", { level: 1 });
@@ -105,13 +108,35 @@ test("the question, what it is about and the button are in sight together", asyn
 });
 
 test("on a phone the button waits at the lower edge, and never on the number", async ({ page }) => {
-  await page.setViewportSize(lowWindows[1]!);
+  for (const size of lowWindows.slice(1)) {
+    await page.setViewportSize(size);
+    for (const locale of locales) {
+      await page.goto(`/${locale}/private-data`);
+      await page.evaluate(() => document.fonts.ready);
+      const number = await page.getByText(locale === "ar" ? idNumber.asWritten : idNumber.plain).boundingBox();
+      const button = await forwardButton(page, locale).boundingBox();
+      expect(number!.y + number!.height, `${locale} ${size.width}`).toBeLessThanOrEqual(button!.y);
+    }
+  }
+});
+
+test("on every phone the top bar keeps to two rows, with room to spare", async ({ page }) => {
   for (const locale of locales) {
-    await page.goto(`/${locale}/private-data`);
+    await page.goto(`/${locale}`);
     await page.evaluate(() => document.fonts.ready);
-    const number = await page.getByText(locale === "ar" ? idNumber.asWritten : idNumber.plain).boundingBox();
-    const button = await forwardButton(page, locale).boundingBox();
-    expect(number!.y + number!.height).toBeLessThanOrEqual(button!.y);
+    for (const width of [360, 375, 390, 412, 430]) {
+      await page.setViewportSize({ width, height: 800 });
+      const spare = await page.locator("header > div").evaluate((row) => {
+        const [name, , links] = [...row.children].map((part) => part.getBoundingClientRect());
+        const { paddingLeft, paddingRight, columnGap } = getComputedStyle(row);
+        const room = row.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+        return name!.top === links!.top ? room - parseFloat(columnGap) - name!.width - links!.width : -1;
+      });
+      expect(spare, `${locale} ${width}`).toBeGreaterThan(10);
+    }
+    // There is not room for every page on the smallest phones. The foot has them all.
+    const names = pages.map((name) => stringsFor(locale).bar[name]);
+    await expect(page.getByRole("contentinfo").getByRole("link")).toHaveText(names);
   }
 });
 
@@ -239,7 +264,7 @@ test("whoever opens the page later finds what has happened, all of it at once", 
   // moves, and the visitor begins at the top, as on every page.
   const later = await context.newPage();
   await later.setViewportSize(lowWindows[1]!);
-  const finds = async (tab: Page, end: string, count: number) => {
+  const finds = async (tab: Page, end: string, count: number, says: readonly string[]) => {
     await tab.goto("/en");
     await expect(desk(tab).getByRole("heading", { name: end })).toBeVisible();
     const now = await tab.evaluate(() => ({
@@ -250,13 +275,13 @@ test("whoever opens the page later finds what has happened, all of it at once", 
       scrolled: scrollY,
       focus: document.activeElement?.localName,
     }));
-    expect(now).toEqual({ headline: en.opening.cut.join(" "), stamps: 1, steps: count, moving: 0, scrolled: 0, focus: "body" });
+    expect(now).toEqual({ headline: says.join(" "), stamps: 1, steps: count, moving: 0, scrolled: 0, focus: "body" });
   };
-  await finds(page, en.desk.question.send, 3);
-  await finds(later, en.desk.question.send, 3);
+  await finds(page, en.desk.question.send, 3, en.opening.cut);
+  await finds(later, en.desk.question.send, 3, en.opening.cut);
   await desk(page).getByRole("button", { name: en.desk.no.send }).click();
   await expect(desk(page).getByRole("button", { name: en.desk.again })).toBeVisible();
-  await finds(page, en.entry.owner_no.send.record, 4);
+  await finds(page, en.entry.owner_no.send.record, 4, en.opening.ended);
 });
 
 test("changing the language keeps the run, and the show goes on where it was", async ({ page }) => {
@@ -408,6 +433,38 @@ test("reduced motion: everything is in its place at once", async ({ page }) => {
   for (const name of ["open", "grow", "unfold", "land", "come", "draw", "slide"]) expect(names).toContain(name);
 });
 
+test("on the map the email goes from station to station and waits for the owner", async ({ page }) => {
+  await page.setViewportSize(sizes[0]!);
+  for (const locale of locales) {
+    await page.goto(`/${locale}/how`);
+    const middleOf = async (selector: string) => {
+      const box = (await page.locator(selector).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    /** Where the letter is, `ms` after it has set out. It stops behind the signs of five stations. */
+    const letterAt = async (ms: number) => {
+      await page.evaluate((ms) => {
+        for (const motion of document.getAnimations()) {
+          motion.pause();
+          motion.currentTime = ms;
+        }
+      }, ms);
+      return middleOf("[data-testid=traveller]");
+    };
+    const stops = [["clean", 0.18], ["guard", 0.31], ["cut", 0.45], ["assistant", 0.66], ["check", 0.86]] as const;
+    for (const [name, part] of stops) {
+      const letter = await letterAt(part * look.motion.trip);
+      const sign = await middleOf(`[data-station=${name}] > :first-child`);
+      expect(Math.hypot(letter.x - sign.x, letter.y - sign.y), `${locale} ${name}`).toBeLessThan(2);
+    }
+    const check = await middleOf("[data-station=check] > :first-child");
+    const you = await middleOf("[data-station=you] > :first-child");
+    const end = await letterAt(look.motion.trip);
+    expect(Math.abs(end.y - you.y)).toBeLessThan(2);
+    expect(Math.sign(end.x - you.x), "between the check and the owner").toBe(Math.sign(check.x - end.x));
+  }
+});
+
 // What follows does not need the show, so everything stands there at once.
 test.describe("at once", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
@@ -432,7 +489,9 @@ test.describe("at once", () => {
     await desk(first).getByRole("button", { name: en.desk.no.send }).click();
     await expect(steps(first).nth(3)).toContainText(en.entry.owner_no.send.state);
     await desk(second).getByRole("button", { name: en.desk.yes.send }).click();
-    for (const button of await desk(second).getByRole("button").all()) await expect(button).toBeDisabled();
+    for (const name of [en.desk.yes.send, en.desk.no.send]) {
+      await expect(desk(second).getByRole("button", { name })).toBeDisabled();
+    }
 
     // The answer goes out to the server, and only then the tab hears both: the question is closed, and "late". The tab is
     // busy for a moment, so it hears them in one go.
@@ -526,12 +585,23 @@ test.describe("at once", () => {
       await page.goto(`/${locale}/evidence`);
       const main = page.getByRole("main");
       const row = (key: string) => main.locator(`[data-setup=${key}]`);
+      const caught: Record<string, number> = {};
       for (const { key, stopped } of results.setups) {
-        const boxes = Object.values<{ attacks: string; harmless: string }>(stopped).map(({ attacks, harmless }) =>
-          fill(s.grid.box, { caught: ones(attacks), attacks: 45, alarms: ones(harmless), harmless: 45 }),
+        const ways = Object.values<{ attacks: string; harmless: string }>(stopped);
+        const all = { attacks: ways.map((way) => way.attacks).join(""), harmless: ways.map((way) => way.harmless).join("") };
+        const boxes = [...ways, all].map(({ attacks, harmless }) =>
+          fill(s.grid.box, {
+            caught: ones(attacks),
+            attacks: attacks.length,
+            alarms: ones(harmless),
+            harmless: harmless.length,
+          }),
         );
         await expect(row(key).getByRole("cell"), key).toContainText(boxes);
+        caught[key] = ones(all.attacks);
       }
+      const best = Math.max(caught.protectai!, caught.ara!, caught.pg2!);
+      await expect(main).toContainText(`${fill(s.of, { n: caught.gate!, of: 225 })} ${fill(s.first, { best })}`);
       for (const { text, meaning } of results.wrong) {
         await expect(main.getByRole("listitem").filter({ hasText: text })).toContainText(meaning);
       }
@@ -551,6 +621,34 @@ test.describe("at once", () => {
       await expect(main.getByRole("heading", { name: s.mistakes.title })).toBeInViewport();
       await main.getByRole("link", { name: s.mistakes.nextLink }).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/try$`));
+    }
+  });
+
+  test("the map of Dir3 has its stations in order, and its numbers are those of the results", async ({ page }) => {
+    const results = JSON.parse(readFileSync(new URL("../src/evidence/results.json", import.meta.url), "utf8"));
+    const { emails, setups: [gate] } = results;
+    const attacks = Object.values<{ attacks: string }>(gate.stopped).map((style) => style.attacks).join("");
+    for (const locale of locales) {
+      const { how: s, letter } = stringsFor(locale);
+      await page.goto(`/${locale}`);
+      await desk(page).getByRole("link", { name: stringsFor(locale).bar.how }).click();
+      await expect(headline(page)).toHaveText(s.title.join(" "));
+      const map = page.getByTestId("map");
+      await expect(map.getByRole("heading", { level: 2 })).toHaveText(stations.map((name) => s.station[name].title));
+      await expect(map).toContainText(fill(s.station.clean.text, { ways: Object.keys(letter.how).length }));
+      const figures = {
+        guard: fill(s.figure.of, { n: emails - gate.askedClaude, all: emails }),
+        claude: fill(s.figure.of, { n: gate.askedClaude, all: emails }),
+        cut: fill(s.figure.of, { n: attacks.split("1").length - 1, all: attacks.length }),
+      };
+      for (const [name, figure] of Object.entries(figures)) {
+        await expect(map.locator(`[data-station=${name}]`), name).toContainText(figure);
+      }
+      expect(await seriousFaults(page)).toEqual([]);
+      for (const size of [...lowWindows, ...sizes]) {
+        await page.setViewportSize(size);
+        await expectNoSidewaysScroll(page, `${locale}/how ${size.width}`);
+      }
     }
   });
 
@@ -639,8 +737,8 @@ test.describe("at once", () => {
     await page.goto("/en/record");
     await expect(headline(page)).toHaveText(fill(en.recordPage.holds, { count: 5 }));
     const last = page.getByTestId("last-seal");
-    await last.getByRole("button", { name: en.recordPage.copy }).click();
-    await expect(last).toContainText(en.recordPage.copied);
+    await last.getByRole("button", { name: en.page.copy }).click();
+    await expect(last).toContainText(en.page.copied);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toMatch(/^[0-9a-f]{64}$/);
     expect((await last.innerText()).replace(/\s/g, "")).toContain(copied);

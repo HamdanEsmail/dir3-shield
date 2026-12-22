@@ -1,0 +1,25 @@
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 32px;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: 0 var(--edge) 28px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+/* The padding gives a finger more room than the word takes. */
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: -12px;
+}
+
+.foot a {
+  padding: 12px;
+  text-underline-offset: 4px;
+}

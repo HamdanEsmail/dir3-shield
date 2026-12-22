@@ -1,6 +1,6 @@
 .top {
   display: grid;
-  grid-template: "words sheet" auto "goals sheet" 1fr / minmax(316px, 1fr) minmax(0, 940px);
+  grid-template: "words sheet" auto "goals sheet" 1fr / minmax(316px, 1fr) minmax(0, 972px);
   gap: 20px 48px;
   align-items: start;
 }
@@ -26,21 +26,29 @@
 }
 
 .words h1 {
-  font-size: calc(38px - var(--heading-less));
-  line-height: 48px;
+  font-size: calc(26px - var(--heading-less));
+  line-height: 34px;
 }
 
 .words p {
-  margin-top: 14px;
-  font-size: 16px;
+  margin-top: 12px;
+  line-height: 23px;
+}
+
+.words .first {
+  margin-top: 8px;
+  font-size: 18px;
   line-height: 26px;
 }
 
-.met b {
+.first b {
   display: block;
-  font-size: 20px;
+  font: 600 calc(64px - 3 * var(--heading-less)) / 72px var(--font-heading);
+  word-spacing: var(--heading-gap);
+}
+
+.met b {
   font-weight: 600;
-  line-height: 28px;
 }
 
 .goals a {
@@ -109,8 +117,15 @@
 
 @container (width >= 760px) {
   .grid :is(td, th):first-child {
-    width: 22%;
+    width: 20%;
     padding-inline-start: var(--in);
+  }
+
+  /* The sums */
+  .grid :is(td, th):last-child:not(:only-child) {
+    width: 58px;
+    padding-inline-end: var(--in);
+    text-align: end;
   }
 }
 
@@ -133,12 +148,31 @@
   vertical-align: top;
 }
 
+.sum {
+  font-variant-numeric: tabular-nums;
+}
+
+.sum b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.sum b + span {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
 .grid tbody th span {
   display: block;
-  padding-inline-end: 14px;
-  font-size: 13px;
+  padding-inline-end: 12px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 18px;
+  line-height: 19px;
   color: var(--soft);
 }
 
@@ -198,7 +232,19 @@
 
 .targets {
   display: grid;
-  gap: 20px;
+  gap: 14px;
+}
+
+/* The name and the result on one line, the ruler and the note under them */
+.targets li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.targets li > :is(.ruler, p:last-child) {
+  grid-column: 1 / -1;
 }
 
 .targets h3 {
@@ -207,27 +253,31 @@
 }
 
 .targets li > p:last-child {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 19px;
+  color: var(--soft);
 }
 
 .result {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font: 600 calc(28px - var(--heading-less)) / 38px var(--font-heading);
+  gap: 12px;
+}
+
+.result b {
+  font: 600 calc(20px - var(--heading-less)) / 30px var(--font-heading);
   word-spacing: var(--heading-gap);
 }
 
 /* A missed target looks like a met one that has not been filled in. */
 .result span {
-  padding: 2px 11px;
+  padding: 1px 9px;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-tag);
   background: var(--paper);
-  font: 600 14px/22px var(--font-interface);
-  word-spacing: normal;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
 }
 
 [data-met] .result span {
@@ -237,8 +287,8 @@
 
 .ruler {
   position: relative;
-  height: 12px;
-  margin: 9px 0 12px;
+  height: 10px;
+  margin: 8px 0 9px;
   border: 1.5px solid var(--ink);
   background: var(--paper);
 }
@@ -246,14 +296,14 @@
 /* Where the result has to land */
 .zone {
   position: absolute;
-  inset-block: -7px;
+  inset-block: -6px;
   border: 1.5px dashed var(--ink);
   background: color-mix(in srgb, var(--ink) 11%, var(--paper));
 }
 
 .hand {
   position: absolute;
-  inset-block: -7px;
+  inset-block: -6px;
   width: 6px;
   margin-inline-start: -3px;
   background: var(--ink);
@@ -438,7 +488,7 @@
     line-height: 15px;
   }
 
-  .grid thead td,
+  .grid thead :is(td, th:last-child),
   .sample {
     display: none;
   }
@@ -452,7 +502,30 @@
   }
 
   .grid tbody th {
+    grid-column: 1 / -2;
+  }
+
+  .grid .group th {
     grid-column: 1 / -1;
+  }
+
+  /* The sum of the attacks stands at the end of the line with the name. */
+  .grid tbody .sum {
+    grid-area: 1 / -2;
+    justify-self: end;
+    white-space: nowrap;
+    padding: 0;
+  }
+
+  .sum b::before {
+    content: attr(data-all);
+    margin-inline-end: 6px;
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .sum b + span {
+    display: none;
   }
 
   .grid tbody th span {
@@ -523,24 +596,24 @@
 }
 
 @media (width < 800px) {
-  .words h1 {
-    font-size: calc(29px - var(--heading-less));
-    line-height: 38px;
-  }
-
   .words p {
-    margin-top: 8px;
-    font-size: 15px;
-    line-height: 23px;
+    margin-top: 6px;
+    line-height: 22px;
   }
 
-  .met b {
-    font-size: 18px;
-    line-height: 26px;
+  .words .first {
+    margin-top: 4px;
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .first b {
+    font-size: calc(54px - 3 * var(--heading-less));
+    line-height: 56px;
   }
 
   .words {
-    margin-bottom: 18px;
+    margin-bottom: 10px;
   }
 
   .top > :nth-child(2) {

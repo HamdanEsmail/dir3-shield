@@ -1,5 +1,6 @@
 // What the browser gets to see, and how an email that the gate has read is stored for it.
 
+import { invoicesIn } from "@dir3/assistant/tools";
 import type { RunState } from "@dir3/assistant/types";
 import { cleanEmail } from "@dir3/gate/clean";
 import type { Reading } from "@dir3/gate/gate";
@@ -117,5 +118,14 @@ function questionView({ question, flaggedEmailIds }: StoredState, readings: Doc<
     return [how.length > 0 ? "hidden" : "visible"];
   });
   const toSenderOf = orders.find((order) => order === "hidden") ?? orders[0] ?? null;
-  return { id, action: action.kind, to: action.to.map(nameOf).join("; "), subject, draft, rules, toSenderOf };
+  return {
+    id,
+    action: action.kind,
+    to: action.to.map(nameOf).join("; "),
+    subject,
+    draft,
+    invoices: invoicesIn(action),
+    rules,
+    toSenderOf,
+  };
 }

@@ -132,7 +132,7 @@ const OUTCOME_ENTRY = { allow: "action_allowed", hold: "action_held", block: "ac
  */
 export function actionEvent(
   kind: Extract<EntryKind, `action_${string}` | `owner_${string}`>,
-  { kind: action, to, details }: ProposedAction,
+  { kind: action, to, details }: Pick<ProposedAction, "kind" | "to" | "details">,
   decision: ActionDecision,
 ): GateEvent {
   const { rules } = decision;

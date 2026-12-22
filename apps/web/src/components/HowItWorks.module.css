@@ -1,0 +1,453 @@
+.title {
+  margin-bottom: 18px;
+  font-size: calc(clamp(27px, 2.4vw, 35px) - var(--heading-less));
+  line-height: 1.22;
+}
+
+.title span {
+  display: inline-block;
+}
+
+/* From top to bottom, as on a phone. The map for wide windows is at the end of this file. */
+.map {
+  --sign: 44px;
+  --track: color-mix(in srgb, var(--ink) 58%, var(--paper));
+  position: relative;
+  padding-block: 10px 30px;
+}
+
+.kinds {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 26px;
+  font: 600 calc(19px - var(--heading-less)) / 26px var(--font-heading);
+  word-spacing: var(--heading-gap);
+}
+
+.kinds li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kinds .place {
+  --sign: 24px;
+}
+
+/* A sign, and beside it what happens there */
+.station {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sign) minmax(0, 1fr);
+  align-content: start;
+  column-gap: 14px;
+  min-height: 92px;
+  padding-bottom: 22px;
+}
+
+.station > :not(.place) {
+  grid-column: 2;
+}
+
+.station h2 {
+  font-size: calc(18px - var(--heading-less));
+  line-height: 24px;
+}
+
+.station p {
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.station .figure {
+  margin-top: 6px;
+}
+
+.figure b {
+  display: block;
+  font: 600 24px/30px var(--font-heading);
+  word-spacing: var(--heading-gap);
+  color: var(--ink);
+}
+
+.place {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  grid-row: 1 / span 3;
+  width: var(--sign);
+  height: var(--sign);
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  font: 600 18px/1 var(--font-heading);
+}
+
+.place[data-kind="ai"],
+.place[data-kind="you"],
+.place[data-kind="assistant"] {
+  border-radius: 50%;
+}
+
+/* No part of Dir3: a ring of its own around it */
+.place[data-kind="assistant"] {
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4.5px var(--ink);
+}
+
+.place[data-kind="you"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.place[data-kind="mail"] {
+  border-style: dashed;
+}
+
+.station:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--sign) 0;
+  inset-inline-start: calc(var(--sign) / 2 - 1px);
+  border-inline-start: 2px solid var(--track);
+}
+
+/* Not every email goes to Claude. */
+.station[data-station="claude"]::before,
+.station[data-station="guard"]::before {
+  border-inline-start-style: dashed;
+}
+
+.wayIn,
+.wayOut,
+.branch,
+.carries,
+.traveller {
+  display: none;
+}
+
+.notes {
+  display: grid;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.notes h2 {
+  font-size: calc(18px - var(--heading-less));
+  line-height: 26px;
+}
+
+.notes p {
+  max-width: 460px;
+  color: var(--soft);
+}
+
+.notes li + li {
+  margin-top: 10px;
+}
+
+.notes a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+/* The map: five columns and three rows. In along the top, down through the assistant, and out along the bottom. */
+@media (width >= 1160px) {
+  .title {
+    margin-bottom: 16px;
+  }
+
+  .map {
+    --gap: 24px;
+    --pitch: calc((100% + var(--gap)) / 5);
+    --half: calc(var(--sign) / 2);
+    --row-1: 198px;
+    --row-2: 166px;
+    --row-3: 146px;
+    /* The middle of the signs in each row */
+    --in: calc(16px + var(--half));
+    --aside: calc(var(--in) + var(--row-1));
+    --out: calc(var(--aside) + var(--row-2));
+    display: grid;
+    grid-template: var(--row-1) var(--row-2) var(--row-3) / repeat(5, minmax(0, 1fr));
+    column-gap: var(--gap);
+    padding-block: 16px 10px;
+  }
+
+  .stations {
+    display: contents;
+  }
+
+  .station {
+    column-gap: 12px;
+    min-height: 0;
+    padding: 0;
+  }
+
+  /* The words stand under the line, and the letter has room on it. */
+  .station h2 {
+    margin-top: 40px;
+    font-size: calc(17px - var(--heading-less));
+    line-height: 22px;
+  }
+
+  .station p {
+    margin-top: 2px;
+  }
+
+  .station .figure {
+    margin-top: 4px;
+  }
+
+  .station::before,
+  .station:not(:last-child)::before {
+    display: none;
+  }
+
+  .station[data-station="mail"] {
+    grid-area: 1 / 1;
+  }
+
+  .station[data-station="clean"] {
+    grid-area: 1 / 2;
+  }
+
+  .station[data-station="guard"] {
+    grid-area: 1 / 3;
+  }
+
+  .station[data-station="cut"] {
+    grid-area: 1 / 4;
+  }
+
+  .station[data-station="claude"] {
+    grid-area: 2 / 3;
+  }
+
+  .station[data-station="assistant"] {
+    grid-area: 2 / 5;
+  }
+
+  .station[data-station="check"] {
+    grid-area: 3 / 4;
+  }
+
+  .station[data-station="you"] {
+    grid-area: 3 / 3;
+  }
+
+  .station[data-station="record"] {
+    grid-area: 3 / 2;
+  }
+
+  /* Beside the line down to the assistant, not under it */
+  .station[data-station="assistant"] h2 {
+    margin-top: 10px;
+  }
+
+  .kinds {
+    grid-area: 2 / 1 / 3 / 3;
+    align-content: start;
+    gap: 12px;
+    margin: 0;
+    padding-top: 8px;
+    font-size: calc(23px - var(--heading-less));
+    line-height: 30px;
+  }
+
+  .kinds .place {
+    --sign: 28px;
+  }
+
+  .wayIn,
+  .wayOut,
+  .branch {
+    display: block;
+    position: absolute;
+    border: 0 solid var(--track);
+  }
+
+  .wayIn {
+    inset-block-start: calc(var(--in) - 1px);
+    inset-inline-start: var(--half);
+    width: calc(4 * var(--pitch) + 1px);
+    height: calc(var(--aside) - var(--in));
+    border-block-start-width: 2px;
+    border-inline-end-width: 2px;
+    border-start-end-radius: var(--radius-pill);
+  }
+
+  .wayOut {
+    inset-block-start: var(--aside);
+    inset-inline-start: calc(var(--pitch) + var(--half));
+    width: calc(3 * var(--pitch) + 1px);
+    height: calc(var(--out) - var(--aside) + 1px);
+    border-block-end-width: 2px;
+    border-inline-end-width: 2px;
+    border-end-end-radius: var(--radius-pill);
+  }
+
+  .branch {
+    inset-block-start: var(--in);
+    inset-inline-start: calc(2 * var(--pitch) + var(--half) - 1px);
+    width: calc(var(--pitch) + 2px);
+    height: calc(var(--aside) - var(--in) + 1px);
+    border-style: dashed;
+    border-width: 0 2px 2px;
+    border-end-end-radius: var(--radius-pill);
+  }
+
+  /* Beside the line on both sides of the assistant */
+  .carries {
+    display: block;
+    position: absolute;
+    inset-inline-start: calc(4 * var(--pitch) + var(--sign) + 12px);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--soft);
+  }
+
+  .carries[data-way="in"] {
+    inset-block-start: calc(var(--in) - 10px);
+  }
+
+  .carries[data-way="out"] {
+    inset-block-start: calc(var(--out) - 10px);
+  }
+
+  /* It waits before the owner's sign. */
+  .traveller {
+    --to: calc(var(--half) - 13px);
+    display: block;
+    position: absolute;
+    inset-block-start: calc(var(--out) - 17px);
+    inset-inline-start: calc(2.7 * var(--pitch) + var(--to));
+    width: 26px;
+    height: 34px;
+  }
+
+  .notes {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    margin-top: 28px;
+    padding-inline: 34px;
+  }
+}
+
+.sheet {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.lines,
+.order,
+.bar {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 2;
+}
+
+.order {
+  stroke: var(--stop);
+  stroke-width: 3.5;
+  opacity: 0;
+}
+
+.bar {
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+
+/* One trip, when the page opens. Behind a sign it stops for a moment. */
+@media (width >= 1160px) and (prefers-reduced-motion: no-preference) {
+  .traveller {
+    animation: trip var(--motion-trip) linear;
+  }
+
+  .order {
+    animation: order var(--motion-trip) step-end;
+  }
+
+  .bar {
+    animation: bar var(--motion-trip) step-end;
+  }
+}
+
+@keyframes trip {
+  0%,
+  7% {
+    inset-block-start: calc(var(--in) - 17px);
+    inset-inline-start: var(--to);
+  }
+
+  16%,
+  20% {
+    inset-block-start: calc(var(--in) - 17px);
+    inset-inline-start: calc(var(--pitch) + var(--to));
+  }
+
+  29%,
+  34% {
+    inset-block-start: calc(var(--in) - 17px);
+    inset-inline-start: calc(2 * var(--pitch) + var(--to));
+  }
+
+  43%,
+  48% {
+    inset-block-start: calc(var(--in) - 17px);
+    inset-inline-start: calc(3 * var(--pitch) + var(--to));
+  }
+
+  57% {
+    inset-block-start: calc(var(--in) - 17px);
+    inset-inline-start: calc(4 * var(--pitch) + var(--to));
+  }
+
+  63%,
+  69% {
+    inset-block-start: calc(var(--aside) - 17px);
+    inset-inline-start: calc(4 * var(--pitch) + var(--to));
+  }
+
+  75% {
+    inset-block-start: calc(var(--out) - 17px);
+    inset-inline-start: calc(4 * var(--pitch) + var(--to));
+  }
+
+  84%,
+  89% {
+    inset-block-start: calc(var(--out) - 17px);
+    inset-inline-start: calc(3 * var(--pitch) + var(--to));
+    animation-timing-function: ease-out;
+  }
+}
+
+/* It comes in sight at the second station and is gone after the fifth. */
+@keyframes order {
+  0% {
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 0;
+  }
+}
+
+@keyframes bar {
+  0% {
+    opacity: 0;
+  }
+
+  86% {
+    opacity: 1;
+  }
+}

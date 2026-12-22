@@ -128,6 +128,8 @@ jobs:
             echo "::error file=$FILE::\"site\" has to be empty or an address such as https://dir3.example.com"
             exit 1
           }
+          # The push that makes a branch comes after nothing. What it brings is what differs from main.
+          if [[ "$BEFORE" =~ ^0+$ ]]; then BEFORE=origin/main; fi
           if [ -z "$site" ]; then
             echo "There is no site yet. Its address goes into $FILE."
           elif [ "$EVENT" = push ] && git diff --quiet "$BEFORE" HEAD -- "$FILE"; then

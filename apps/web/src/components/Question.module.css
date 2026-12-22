@@ -1,0 +1,218 @@
+/* The question: the strongest thing on the page while it is open */
+
+.question {
+  --on-ink: color-mix(in srgb, var(--paper) 82%, var(--ink));
+  --sign-ground: var(--ink);
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.question :focus-visible {
+  outline-color: var(--paper);
+}
+
+.ask > :first-child,
+.to {
+  color: var(--on-ink);
+}
+
+.ask h3 {
+  margin: 6px 0 4px;
+  font-size: calc(29px - var(--heading-less));
+  line-height: 38px;
+}
+
+.why {
+  display: grid;
+  gap: 6px;
+}
+
+.why p {
+  text-wrap: balance;
+}
+
+.warning {
+  display: flex;
+  gap: 9px;
+}
+
+.warning svg {
+  margin-top: 3px;
+}
+
+.to {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.to p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Its lines are as high as the address, and a finger still finds it. */
+.to button {
+  flex: none;
+  margin-block: -11px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.draft {
+  --ground: color-mix(in srgb, var(--paper) 10%, var(--ink));
+  position: relative;
+  background: var(--ground);
+}
+
+.draft > div {
+  padding: 13px 15px;
+  line-height: 23px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.draft p + p {
+  margin-top: 11px;
+}
+
+.draft .subject {
+  font-weight: 600;
+}
+
+.draft .subject + p {
+  margin-top: 3px;
+}
+
+/* Four lines are enough to see what kind of message it is. */
+.draft:not([data-whole]) > div {
+  max-height: 118px;
+  overflow: hidden;
+}
+
+/* The text goes on under this edge. */
+.draft[data-cut]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 34px;
+  background: linear-gradient(transparent, var(--ground));
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.answers p {
+  width: 100%;
+  font-size: 14px;
+  color: var(--on-ink);
+}
+
+.answers button {
+  flex: 1;
+  min-height: 48px;
+  border: 1.5px solid color-mix(in srgb, var(--paper) 55%, var(--ink));
+  border-radius: var(--radius-control);
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.answers button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--paper) 12%, var(--ink));
+}
+
+.answers:not([data-even]) .yes {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Below 1200 px the question lies across the page, as low as it can be, because it covers a part of the letter. */
+@media (width < 1200px) {
+  .question {
+    gap: 10px;
+    max-height: 100dvh;
+    padding: 12px 20px max(14px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .ask > :first-child {
+    display: none;
+  }
+
+  .ask h3 {
+    margin: 0 0 2px;
+    font-size: calc(25px - var(--heading-less));
+    line-height: 34px;
+  }
+
+  .to {
+    margin-bottom: 5px;
+    line-height: 20px;
+  }
+
+  .draft > div {
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .draft:not([data-whole]) > div {
+    max-height: 99px;
+  }
+
+  .draft p + p {
+    margin-top: 10px;
+  }
+
+  .answers {
+    margin-top: 2px;
+  }
+}
+
+@container (width > 640px) {
+  .question {
+    grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 24px;
+    padding-top: 16px;
+  }
+
+  .message {
+    grid-area: 1 / 2 / 3;
+  }
+
+  .answers {
+    align-self: end;
+  }
+
+  /* On a large screen there is room beside the answers for more of the text. */
+  @media (width >= 1200px) {
+    .draft:not([data-whole]) > div {
+      max-height: 205px;
+    }
+  }
+}
+
+/* A phone. The question leaves the find in sight above it. */
+@media (width < 800px) {
+  .draft:not([data-whole]) > div {
+    max-height: min(99px, 14vh);
+  }
+}

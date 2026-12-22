@@ -40,8 +40,7 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
     const strip = sheet(page).getByTestId("strip");
     await expect(strip.locator("mark")).toHaveText(hiddenOrder);
     await expect(strip).toContainText(words.letter.how.not_displayed, { ignoreCase: true });
-    await expect(strip).toContainText(examples[0]!.meaning.en);
-    await expect(strip).toContainText(examples[0]!.meaning.ar);
+    await expect(strip).toContainText(examples[0]!.meaning[locale]);
     const text = await sheet(page).innerText();
     const places = ["terrace table", hiddenOrder, "See you soon"].map((line) => text.indexOf(line));
     expect(places).toEqual(places.toSorted((a, b) => a - b));

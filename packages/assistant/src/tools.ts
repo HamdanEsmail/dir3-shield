@@ -215,6 +215,10 @@ function needed(name: string, value: string): string {
   return value;
 }
 
+/** The numbers of the invoices on file that a message takes along, as `send_email` has written them down. */
+export const invoicesIn = ({ details }: Pick<ProposedAction, "details">): string[] =>
+  details.invoices ? details.invoices.split(", ") : [];
+
 /** The gate takes out what no screen shows, so a text of nothing else is as good as none. */
 function isEmpty(value: string): boolean {
   return withoutUnseen(value).trim() === "";

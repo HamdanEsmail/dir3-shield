@@ -33,10 +33,6 @@
   padding: 0 20px;
 }
 
-.activity {
-  padding: 30px 20px 28px;
-}
-
 .desk {
   position: relative;
   z-index: 1;
@@ -45,12 +41,18 @@
   scroll-margin-bottom: 12px;
 }
 
-.record {
-  padding: 24px var(--edge);
+.activity {
+  padding: 22px var(--edge) 28px;
 }
 
-/* A small laptop or a tablet: the inbox beside one wide column. The question, and later what came of
-   it, stays in sight at the lower edge until the reader has passed the place where it stands. */
+.record {
+  grid-column: 1 / -1;
+  padding-block: 26px 34px;
+  padding-inline: 20px var(--edge);
+}
+
+/* A small laptop or a tablet: the inbox beside one wide column. The question, and later the way to the next scene,
+   stays in sight at the lower edge until the reader has passed the place where it stands. */
 @media (width < 1200px) {
   .room {
     --inbox: 260px;
@@ -66,26 +68,16 @@
   }
 
   .columns,
-  .column {
+  .side {
     display: contents;
   }
 
-  .sheet {
-    order: 1;
-  }
-
   .desk {
-    order: 2;
     padding-top: 26px;
   }
 
-  .activity {
-    order: 3;
-  }
-
   .record {
-    order: 4;
-    padding-top: 0;
+    padding: 0 var(--edge) 28px;
   }
 
   .desk:has([data-dock]) {
@@ -109,11 +101,6 @@
 
   .sheet {
     padding-inline: 10px;
-  }
-
-  .activity,
-  .record {
-    padding-inline: var(--edge);
   }
 
   .inbox {

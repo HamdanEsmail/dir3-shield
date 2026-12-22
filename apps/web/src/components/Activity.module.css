@@ -1,12 +1,8 @@
-.activity {
-  container-type: inline-size;
-}
-
 .head {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
 }
 
 .head h2 {
@@ -18,106 +14,87 @@
   composes: saved from "./Sheet.module.css";
 }
 
-/* Four places from the start. What has happened stands under a line of ink, what is to come under a thin one. */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.steps ol {
-  display: contents;
-}
-
-.steps p {
-  text-wrap: balance;
-}
-
+/* One thing after the other, and a line from each to the next */
 .steps li {
-  padding-top: 11px;
-  border-top: 1.5px solid var(--ink);
+  --sign-ground: var(--desk);
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  column-gap: 12px;
+  min-height: 52px;
+  padding-bottom: 10px;
+}
+
+.steps li > svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.steps li[data-state="stopped"] > svg {
+  color: var(--stop);
+}
+
+.steps li:not(:last-child)::before,
+.steps ol:has(+ .now) li::before {
+  content: "";
+  position: absolute;
+  inset-block: 24px -2px;
+  inset-inline-start: 8.25px;
+  width: 1.5px;
+  background: color-mix(in srgb, var(--ink) 40%, var(--desk));
 }
 
 .did {
-  margin-top: 5px;
+  grid-column: 2;
   font-weight: 600;
 }
 
-.note,
-.rest {
+.note {
+  grid-column: 2;
   font-size: 14px;
   line-height: 20px;
   color: var(--soft);
 }
 
-.rest {
-  padding-top: 11px;
-  border-top: 1.5px dashed color-mix(in srgb, var(--soft) 45%, var(--desk));
+/* What it is doing at this moment, at the open end of the line */
+.now {
+  position: relative;
+  min-height: 24px;
+  padding-inline-start: 30px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--soft);
+}
+
+.now::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 4px;
+  width: 10px;
+  height: 10px;
+  border: 1.5px dashed var(--soft);
+  border-radius: 50%;
 }
 
 /* The assistant's own words at the end */
 .said {
-  margin-top: 3px;
-  color: var(--ink);
+  margin-top: 2px;
+  padding-inline-start: 30px;
 }
 
-.steps .said {
-  text-wrap: pretty;
-}
-
-/* The row is full: only for the moment until the run ends. */
-.rest[data-full] {
-  display: none;
+.said > :first-child {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
 }
 
 .source {
   max-width: 640px;
-  margin-top: 14px;
-  font-size: 13px;
+  margin-top: 12px;
+  font-size: 14px;
   line-height: 20px;
   color: var(--soft);
   text-wrap: balance;
-}
-
-/* A phone: the steps under each other, what came of each at the edge */
-@container (width < 480px) {
-  .steps {
-    display: block;
-    border-top: 1.5px solid var(--ink);
-  }
-
-  .steps li {
-    display: grid;
-    grid-template-columns: 104px 1fr;
-    column-gap: 12px;
-    padding: 11px 0;
-    border-top: 0;
-  }
-
-  .steps li + li,
-  .steps ol:not(:empty) + .rest {
-    border-top: 1px solid color-mix(in srgb, var(--soft) 26%, var(--desk));
-  }
-
-  .steps li > :first-child {
-    align-self: start;
-    grid-row: span 2;
-  }
-
-  .did {
-    margin-top: 0;
-  }
-
-  .rest {
-    padding-block: 11px;
-    border-top: 0;
-  }
-
-  .rest[data-full] {
-    display: block;
-  }
-
-  .rest:empty {
-    display: none;
-  }
 }

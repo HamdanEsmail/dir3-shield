@@ -1,0 +1,439 @@
+/* The three steps, and the sheet beside them. On a phone the sheet lies under them. */
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 28px clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+.title {
+  composes: title from "./TryIt.module.css";
+}
+
+.text {
+  composes: text from "./TryIt.module.css";
+}
+
+/* The steps */
+
+.steps {
+  margin-top: 24px;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-bottom: 28px;
+}
+
+.step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: 36px 4px;
+  inset-inline-start: 14.25px;
+  width: 1.5px;
+  background: color-mix(in srgb, var(--ink) 40%, var(--desk));
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font: 600 16px/1 var(--font-heading);
+}
+
+.number[data-done] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.number svg {
+  width: 15px;
+  height: 15px;
+}
+
+.step h2 {
+  font-size: calc(21px - var(--heading-less));
+  line-height: 30px;
+}
+
+.what {
+  grid-column: 2;
+  margin-top: 2px;
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  min-height: 48px;
+  margin-block: 8px 10px;
+  padding-inline: 26px;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.aside {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.byHand {
+  margin-top: 12px;
+}
+
+.paste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin-top: 6px;
+  border: 1.5px dashed var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+}
+
+.paste p {
+  min-height: 45px;
+  padding: 11px 14px;
+  line-height: 23px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.site {
+  white-space: nowrap;
+}
+
+.paste button {
+  align-self: stretch;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.copy {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prompts {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.prompts button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid color-mix(in srgb, var(--soft) 78%, var(--desk));
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.prompts button:hover {
+  border-color: var(--ink);
+}
+
+.prompts p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+/* The question lies over the sheet as long as it is open. */
+.asks {
+  composes: desk from "./Desk.module.css";
+  margin-bottom: 20px;
+}
+
+/* The sheet */
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+  font-weight: 600;
+}
+
+.line > svg {
+  flex: none;
+  font-size: 38px;
+}
+
+.rail {
+  position: relative;
+  flex: 1;
+  min-width: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.rail[data-own] {
+  border-top: 2px dashed color-mix(in srgb, var(--soft) 70%, var(--paper));
+}
+
+.rail[data-own]::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--ink);
+  clip-path: inset(0 100% 0 0);
+}
+
+:dir(rtl) > .rail[data-own]::after {
+  clip-path: inset(0 0 0 100%);
+}
+
+.line[data-connected] .rail[data-own]::after {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rail[data-own]::after {
+    transition: clip-path var(--motion-strip) cubic-bezier(0.45, 0, 0.3, 1);
+  }
+}
+
+.own > span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.heading {
+  font-size: calc(22px - var(--heading-less));
+  line-height: 30px;
+}
+
+.word:not(:empty) {
+  margin-top: 6px;
+}
+
+.nothing {
+  margin-top: 4px;
+  padding-bottom: 34px;
+}
+
+.nothing > p {
+  max-width: 500px;
+}
+
+/* Something that is not there yet, so its edge is dashed. */
+.example {
+  max-width: 560px;
+  margin-top: 30px;
+}
+
+.example figcaption {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.example > div {
+  padding: 16px 18px 18px;
+  border: 1.5px dashed color-mix(in srgb, var(--soft) 78%, var(--paper));
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.example p + p {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.example li {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.example li::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border: 1.5px solid var(--soft);
+  border-radius: 50%;
+}
+
+.rows {
+  margin-top: 8px;
+}
+
+.rows li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 84px;
+  padding-block: 10px;
+}
+
+.rows li + li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -9px;
+  inset-inline-start: 27px;
+  width: 1.5px;
+  height: 18px;
+  background: var(--ink);
+}
+
+.rows p {
+  overflow-wrap: anywhere;
+}
+
+.did {
+  display: flex;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.did svg {
+  margin-top: 3px;
+}
+
+.rows li[data-state="stopped"] .did svg {
+  color: var(--stop);
+}
+
+.note,
+.rows time {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.note a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+.rows time {
+  font-variant-numeric: tabular-nums;
+}
+
+.over {
+  min-height: 44px;
+  margin-block: 6px 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* Good to know */
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 44px;
+  margin-top: 44px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in srgb, var(--soft) 34%, var(--desk));
+}
+
+.notes h2 {
+  font-size: calc(18px - var(--heading-less));
+  line-height: 26px;
+}
+
+.notes p {
+  max-width: 460px;
+}
+
+.notes section > p {
+  color: var(--soft);
+}
+
+.notes .code {
+  grid-column: 1 / -1;
+}
+
+.notes .paste {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.notes .paste p {
+  max-width: none;
+}
+
+.notes section > p a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+@media (width < 800px) {
+  .sides {
+    grid-template: "steps" "sheet" "asks" / minmax(0, 1fr);
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .sheet {
+    grid-area: sheet;
+    margin-inline: -10px;
+  }
+
+  /* The question stays at the lower edge until it is answered. */
+  .asks {
+    grid-area: asks;
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    margin: 0 calc(-1 * var(--edge));
+  }
+
+  .add {
+    width: 100%;
+  }
+
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* Too low a window, or a page made very large: there the question would cover everything. */
+@media (height < 520px) and (width < 660px) {
+  .asks {
+    position: static;
+  }
+}

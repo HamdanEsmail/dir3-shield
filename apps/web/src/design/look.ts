@@ -18,7 +18,7 @@ export const look: {
   word: { box: [x: number, y: number, width: number, height: number]; em: number; path: string };
   radius: Record<"tag" | "control" | "pill", string>;
   /** In milliseconds. With reduced motion there is none. */
-  motion: Record<"strip" | "bar" | "stamp" | "slip", number>;
+  motion: Record<"strip" | "rest" | "bar" | "stamp" | "slip" | "trip", number>;
   stamp: Record<StampState, { box: [300, 190]; path: string }>;
   /** Small signs beside a word, in a 20 by 20 box. They repeat the shapes of the stamps. */
   mark: Record<MarkState, { frame: string; sign: string; solid: boolean }>;
@@ -27,7 +27,7 @@ export const look: {
     desk: "#D8E1E2",
     paper: "#FCFDFD",
     ink: "#17274B",
-    soft: "#4F5E7D",
+    soft: "#465472",
     line: "#C3CED4",
     /** For Stopped, and for nothing else. */
     stop: "#C4122F",
@@ -63,12 +63,16 @@ export const look: {
   motion: {
     /** The hidden line grows out of its place. */
     strip: 600,
+    /** It lies there alone before its meaning comes up. */
+    rest: 2000,
     /** A bar slides over what is covered. */
     bar: 320,
     /** The stamp comes down. */
     stamp: 180,
     /** A sheet slides in. */
     slip: 200,
+    /** An email goes the whole way on the map of Dir3. */
+    trip: 12_000,
   },
   stamp: {
     cleared: {

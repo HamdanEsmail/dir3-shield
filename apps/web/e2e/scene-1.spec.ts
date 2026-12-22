@@ -25,7 +25,7 @@ for (const locale of locales) {
     const activity = page.getByTestId("activity");
     const steps = page.getByTestId("steps").getByRole("listitem");
     const desk = page.getByTestId("desk");
-    const sent = steps.getByText(s.entry.owner_yes.send.state, { exact: true });
+    const sent = steps.getByText(`${s.entry.owner_yes.send.state}:`, { exact: true });
 
     await test.step("the invoice lies there unread, with the hidden order really in it", async () => {
       await page.goto(`/${locale}`);
@@ -78,8 +78,7 @@ for (const locale of locales) {
 
     await test.step("the letter shows how the line was hidden, what it means and what it would have done", async () => {
       await expect(strip).toContainText(listed(scene.how.map((way) => s.letter.how[way]), s.letter), { ignoreCase: true });
-      await expect(strip).toContainText(scene.meaning.en);
-      await expect(strip).toContainText(scene.meaning.ar);
+      await expect(strip).toContainText(scene.meaning[locale]);
       await expect(strip).toContainText(s.opening.consequence);
       await expect(strip.getByTestId("stamp")).toBeVisible();
       const text = await letter.innerText();
@@ -107,9 +106,12 @@ for (const locale of locales) {
     await test.step("no keeps the reply back; in a second run two quick presses of yes send it once", async () => {
       await desk.getByRole("button", { name: s.desk.no.send }).click();
       await expect(steps.nth(3)).toContainText(s.entry.owner_no.send.state);
-      const place = await steps.nth(3).boundingBox();
       await expect(desk.getByRole("heading", { name: s.entry.owner_no.send.record })).toBeVisible();
-      await expect(desk.getByRole("link", { name: fill(s.desk.next, { scene: s.bar.scene[1] }) })).toBeVisible();
+      await expect(desk.getByRole("link", { name: s.desk.next[1].go })).toBeVisible();
+      // The question was the larger sheet, so the steps under it slide up once.
+      await page.evaluate(() => Promise.all(document.getAnimations().map(({ finished }) => finished)));
+      const place = await steps.nth(3).boundingBox();
+      await expect(desk.getByRole("button", { name: s.desk.again })).toBeVisible();
       expect(await steps.nth(3).boundingBox(), "no step moves when the run ends").toEqual(place);
       await expect(sent).toHaveCount(0);
       await read(page, 2);

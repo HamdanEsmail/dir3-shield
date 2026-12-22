@@ -13,8 +13,16 @@ export const viewport: Viewport = { themeColor: look.colour.paper };
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  const { title, description } = stringsFor(locale === "ar" ? "ar" : "en").page;
-  return { title, description, icons };
+  const { title, description, picture } = stringsFor(locale === "ar" ? "ar" : "en").page;
+  // The picture is made by tools/share-picture.mjs.
+  const images = [{ url: "/share.jpg", width: 2400, height: 1260, alt: picture }];
+  return {
+    title,
+    description,
+    icons,
+    openGraph: { type: "website", siteName: "Dir3", title, description, images },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 /** Every other word in the place of a language is an address that leads nowhere. */
