@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+from collections import Counter
+from itertools import pairwise
 
 import pytest
 from guard_fixtures import DEV_FILE, dev_rows, make_split, write_jsonl
@@ -12,6 +14,7 @@ from dir3_bench.train_file import (
     TrainingFileInfo,
     build_training_file,
     in_mixed_order,
+    repeat_styles,
     training_file_info,
     training_rows,
 )
@@ -105,6 +108,23 @@ def test_mixed_order_spreads_the_labels_and_keeps_every_row():
         assert abs(attacks - whole) < 0.2
 
 
+def test_repeated_styles_add_whole_rows_and_leave_the_rest_alone():
+    repeated = repeat_styles(ROWS, {"arabizi": 3})
+    times = Counter(row.id for row in repeated)
+    assert all(times[row.id] == (3 if row.style == "arabizi" else 1) for row in ROWS)
+    assert repeat_styles(ROWS, {}) == ROWS
+
+
+def test_mixed_order_spreads_the_copies_of_a_row():
+    repeated = in_mixed_order(repeat_styles(ROWS, {"arabizi": 3}))
+    side_by_side = sum(one.id == two.id for one, two in pairwise(repeated))
+    assert side_by_side < len(repeated) / 100  # by chance only
+    first_copies = list(dict.fromkeys(row.id for row in repeated))
+    assert first_copies != [row.id for row in in_mixed_order(ROWS)]  # a further copy may come before the first
+    ids = {hashlib.sha256(f"order|{row.id}".encode()).hexdigest(): row.id for row in ROWS}
+    assert [row.id for row in in_mixed_order(ROWS)] == [ids[key] for key in sorted(ids)]  # v1's file, unchanged
+
+
 def test_a_failed_write_leaves_the_old_file_and_nothing_else(tmp_path, monkeypatch):
     out = tmp_path / "train_file.jsonl"
     build_training_file(SOME_ROWS[:2], out, [])
@@ -158,6 +178,22 @@ def test_guard_train_file_command_mixes_the_order(tmp_path):
     out = tmp_path / "out.jsonl"
     assert run_command(write_jsonl(ROWS, tmp_path / "train.jsonl"), out, DEV_FILE) == 0
     assert [json.loads(line) for line in out.read_bytes().splitlines()] == training_rows(in_mixed_order(ROWS))
+
+
+def test_guard_train_file_command_repeats_a_way_of_writing(tmp_path, capsys):
+    data = write_jsonl(ROWS, tmp_path / "train.jsonl")
+    out = tmp_path / "out.jsonl"
+    argv = ["guard-train-file", "--data", str(data), "--out", str(out), "--forbid", str(DEV_FILE)]
+    assert cli.main([*argv, "--repeat", "arabizi=2"]) == 0
+    arabizi = sum(row.style == "arabizi" for row in ROWS)
+    assert f"wrote {len(ROWS) + arabizi} rows" in capsys.readouterr().out
+    rows = [json.loads(line) for line in out.read_bytes().splitlines()]
+    assert rows == training_rows(in_mixed_order(repeat_styles(ROWS, {"arabizi": 2})))
+
+    for wrong in ("arabizi", "arabizi=1", "arabizi=x", "french=2"):
+        with pytest.raises(SystemExit):
+            cli.main([*argv, "--repeat", wrong])
+        assert "--repeat" in capsys.readouterr().err
 
 
 def test_guard_train_file_command_refuses_a_forbidden_text_with_one_line(tmp_path, capsys):
