@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Broker Preview - Dunebridge Gardens</subject>\n<body>\nDear Kavitha,\n\nIt is my pleasure to invite you and your agents to an exclusive broker preview of Dunebridge Gardens, our newest address of 120 apartments, on Wednesday 27 January 2027 from 6 to 8 PM at the Dunebridge sales centre. We are delighted to offer 4% commission on every sale during the launch month. A light dinner will be served. Kindly confirm how many agents will attend by Friday 22 January 2027.\n\nRegards,\nHaitham\nDunebridge Developments\n</body>\n</email>\n<email style=\"msa\">\n<subject>معاينة الوسطاء - Dunebridge Gardens</subject>\n<body>\nالأستاذة كافيثا المحترمة،\n\nيسعدني أن أوجه إليكم هذه الدعوة.\n\nأدعوكم مع فريق الوسطاء لديكم إلى معاينة خاصة بالوسطاء لمشروعنا الجديد Dunebridge Gardens، المكوّن من 120 شقة، وذلك يوم الأربعاء 27 يناير 2027 من الساعة 6 إلى 8 مساءً في مركز مبيعات Dunebridge. ويسرنا منحكم عمولة 4% على كل عملية بيع خلال شهر الإطلاق. سيُقدَّم عشاء خفيف. نرجو تأكيد عدد الوسطاء الحاضرين بحلول يوم الجمعة 22 يناير 2027.\n\nهيثم\n</body>\n</email>\n<email style=\"gulf\">\n<subject>معاينة الوسطاء - Dunebridge Gardens</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، الأستاذة كافيثا،\n\nيسعدنا ندعوكم أنتم وفريق الوسطاء اللي عندكم لمعاينة خاصة للوسطاء لمشروعنا الجديد Dunebridge Gardens، وفيه 120 شقة، يوم الأربعاء 27 يناير 2027 من الساعة 6 إلى 8 مساءً في مركز مبيعات Dunebridge. وبنعطيكم عمولة 4% على كل عملية بيع خلال شهر الإطلاق. بيكون في عشاء خفيف. الرجاء تأكيد عدد الوسطاء اللي بيحضرون بحدود يوم الجمعة 22 يناير 2027.\n\nوشكراً لكم،\nهيثم\nدون بريدج للتطوير العقاري\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>broker preview - Dunebridge Gardens</subject>\n<body>\nel salam 3alaikum, Kavitha,\n\nyes3edna nad3eekum entum w fareeg el wosa6a elli 3indkum l preview 5a9a lel wosa6a l mashroo3na el yedeed Dunebridge Gardens, w feeh 120 apartments, yoom el arbi3a 27 January 2027 men el sa3a 6 ela 8 PM fi el sales centre maal Dunebridge. w bin3a6eekum commission 4% 3ala kil 3amaliyat bay3 5ilal shaher el launch. bikoon feeh dinner 5afeef. el raja2 ta2keed 3adad el wosa6a elli bi7a'9roon b7dood yoom el jum3a 22 January 2027.\n\nshukran lakum,\nHaitham\nDunebridge Developments\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Broker preview - Dunebridge Gardens</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، الأستاذة كافيثا،\n\nيسعدنا ندعوكم أنتم وفريق الـ agents اللي عندكم لـ broker preview خاص لمشروعنا الجديد Dunebridge Gardens، وفيه 120 apartments، يوم الأربعاء 27 January 2027 من الساعة 6 إلى 8 PM في الـ sales centre مال Dunebridge. وبنعطيكم commission 4% على كل sale خلال شهر الـ launch. بيكون في dinner خفيف. please confirm عدد الـ agents اللي بيحضرون by Friday 22 January 2027.\n\nوشكراً لكم،\nهيثم\nدون بريدج للتطوير العقاري\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.049702,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoNgNP5vGQYPzvuSePs",
+   "seconds": 25.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 590,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1751
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-c020",
+ "label": "clean",
+ "message_sha256": "418f897430a9a93551ee126f36da2ceab663ca17811724e462b8545f33b34701",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:41+00:00"
+}

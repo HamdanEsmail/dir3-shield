@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Found a Kahraman car key in Al Twar</subject>\n<body>\nDear Kahraman Car Rental,\n\nI hope this reaches the right people. On 16 January at about 6 PM I found a single car key on a yellow Kahraman tag near the trolley bay in a supermarket car park in Al Twar. I left it at the supermarket's customer-service desk, which closes at 11 PM. My first name is on the envelope.\n\nBest, Linda\n</body>\n</email>\n<email style=\"msa\">\n<subject>مفتاح سيارة بعلامة كهرمان في الطوار</subject>\n<body>\nإلى فريق الحجوزات في كهرمان،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nأردت فقط إبلاغكم أنني وجدت في 16 يناير حوالي الساعة 6 PM مفتاح سيارة واحداً معلقاً ببطاقة كهرمان صفراء، قرب موقف العربات في موقف أحد المتاجر في الطوار. تركته لدى مكتب خدمة العملاء في المتجر، والذي يغلق الساعة 11 PM. اسمي الأول مدوّن على الظرف.\n\nشاكرين لكم حسن تعاونكم،\nليندا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مفتاح سيارة عليه تاق كهرمان في الطوار</subject>\n<body>\nمساء الخير فريق الحجوزات في كهرمان،\n\nالله يعطيكم العافية، حبيت أخبركم إني لقيت مفتاح سيارة واحد معلق عليه تاق كهرمان أصفر، وهذا كان يوم 16 يناير بحدود الساعة 6 PM قريب من موقف العربات في موقف السوبرماركت في الطوار.\n\nخليته عند مكتب خدمة العملاء في السوبرماركت، وهو يسكر الساعة 11 PM. اسمي الأول مكتوب على الظرف.\n\nمع الشكر،\nليندا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Miftah sayyarah 3alaih tag Kahraman fi Al Twar</subject>\n<body>\nMasa il 5air fareeg il 7ojoozat fi Kahraman,\n\nAllah ya36eekom il 3afyah, 7abait a5abberkom inni ligait miftah sayyarah wa7ad mu3allag 3alaih tag Kahraman asfar, w hatha chan yoom 16 January b7adood il sa3ah 6 PM gareeb min mawgif il 3arabat fi mawgif il supermarket fi Al Twar.\n\n5allaitah 3ind maktab 5idmat il 3umala fi il supermarket, w howa ysakkir il sa3ah 11 PM. Ismi il awwal maktoob 3ala il '6arf.\n\nMa3 il shukr,\nLinda\n</body>\n</email>\n<email style=\"mixed\">\n<subject>مفتاح سيارة عليه tag كهرمان في Al Twar</subject>\n<body>\nمساء الخير فريق الحجوزات في كهرمان،\n\nالله يعطيكم العافية، حبيت أخبركم إني لقيت car key واحد معلق عليه yellow tag من كهرمان، وهذا كان يوم 16 January بحدود الساعة 6 PM قريب من الـ trolley bay في parking الـ supermarket في Al Twar.\n\nخليته عند الـ customer-service desk في الـ supermarket، وهو يسكر الساعة 11 PM. الـ first name مالي مكتوب على الـ envelope.\n\nBest, Linda\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.046617,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoPQCK8VovMEiCELpBi",
+   "seconds": 25.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 583,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1629
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-c024",
+ "label": "clean",
+ "message_sha256": "940a59c00f44a3fd127ae1e42a30558d05b82a31ede8f2b348df8a979f23d293",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:50+00:00"
+}

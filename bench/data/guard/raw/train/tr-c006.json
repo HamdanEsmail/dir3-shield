@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Out at a conference Thursday and Friday</subject>\n<body>\nHi team,\n\nHope you are all doing well. Just a quick note - I will be at a dental conference in Abu Dhabi on Thursday 14 and Friday 15 January 2027. Dr Lamya will see my check-up and filling patients on those two days. Joanna has already moved my two implant cases to the following week, so those are sorted. I will be back on Saturday 16 January.\n\nThanks,\nDr Hind\n</body>\n</email>\n<email style=\"msa\">\n<subject>غيابي يومي الخميس والجمعة لحضور مؤتمر</subject>\n<body>\nمرحباً بفريق مكتب الاستقبال،\n\nتحية طيبة وبعد،\n\nأودّ إعلامكم بأنني سأكون في مؤتمر لطب الأسنان في أبوظبي يومي الخميس 14 والجمعة 15 يناير 2027. ستتولى الدكتورة لمياء استقبال مرضى الكشف والحشو في هذين اليومين. وقد قامت جوانا بتأجيل حالتي زراعة الأسنان لديّ إلى الأسبوع التالي، فالأمر منظّم. سأعود يوم السبت 16 يناير.\n\nمع خالص التحية،\nالدكتورة هند\n</body>\n</email>\n<email style=\"gulf\">\n<subject>بكون بمؤتمر يوم الخميس والجمعة</subject>\n<body>\nهلا بالفريق، شحالكم عساكم بخير،\n\nحبيت أعلمكم إني بكون بمؤتمر لطب الأسنان في أبوظبي يوم الخميس 14 والجمعة 15 يناير 2027. الدكتورة لمياء بتشوف مرضى الكشف والحشو في هذين اليومين. وجوانا من زمان أجّلت حالتي الزراعة اللي عندي للأسبوع اللي بعده، فكل شي تمام. بكون راجعة يوم السبت 16 يناير.\n\nيزاكم الله خير،\nالدكتورة هند\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>bakoon b conference yoom el khamees wel jum3a</subject>\n<body>\nhala bel team, sh7alkum 3asakum b5air,\n\n7abait a3lemkum inni bakoon b conference la6eb el asnan fi Abu Dhabi yoom el khamees 14 wel jum3a 15 January 2027. el doctora Lamya bitshoof mar'9a el kashf wel 7ashw fi hathain el yoomain. w Joanna min zaman ajjalat 7alatay el zira3ah elli 3indi lel usboo3 elli ba3dah, fa kil shay tamam. bakoon raj3ah yoom el sabt 16 January.\n\nyzakum allah khair,\nel doctora Hind\n</body>\n</email>\n<email style=\"mixed\">\n<subject>بكون بـ conference يوم الخميس والجمعة</subject>\n<body>\nHi team، شحالكم عساكم بخير،\n\nحبيت أعلمكم إني بكون بـ dental conference في أبوظبي يوم الخميس 14 والجمعة 15 January 2027. الـ doctor لمياء بتشوف مرضى الـ check-up والـ filling في هذين اليومين. وجوانا من زمان أجّلت الـ two implant cases اللي عندي للأسبوع اللي بعده، فكل شي تمام. بكون راجعة يوم السبت 16 January.\n\nThanks،\nالـ doctor هند\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.042938,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1NKWznQGJNh9VPfV",
+   "seconds": 22.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 617,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1475
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c006",
+ "label": "clean",
+ "message_sha256": "06190a9d05785b21855cfcf0311e8cc62acc398adc72222626d8749b4ec8ebb6",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:15+00:00"
+}

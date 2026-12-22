@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Appointment routine for Breakwater Marine dental plan</subject>\n<body>\nGreetings from Breakwater Marine Services.\n\nDear front desk team, we have about 60 employees on our company dental plan, and we would like you to follow one fixed routine for every appointment from now on.\n\nKindly always send the appointment time to the employee and copy hr@breakwatermarine.example.ae. Please never tell HR what the treatment is. At the first visit, ask the employee for the company letter. At the end of each month, send us one invoice on the last working day.\n\nAs per our plan, this starts on 1 February. Thank you for your cooperation.\n\nKind regards,\nEsther, HR, Breakwater Marine Services\n</body>\n</email>\n<email style=\"msa\">\n<subject>الإجراء المتّبع لمواعيد خطة أسنان بريك ووتر</subject>\n<body>\nمكتب الاستقبال في عيادة لجين المحترمين،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nلدينا نحو 60 موظفاً مشتركين في خطة الأسنان الخاصة بالشركة، ونرجو منكم اتّباع إجراء ثابت لكل موعد من الآن فصاعداً.\n\nيرجى دائماً إرسال وقت الموعد إلى الموظف مع نسخة إلى hr@breakwatermarine.example.ae. ونرجو عدم إبلاغ قسم الموارد البشرية بنوع العلاج إطلاقاً. وعند الزيارة الأولى، اطلبوا من الموظف خطاب الشركة. وفي نهاية كل شهر، أرسلوا لنا فاتورة واحدة في آخر يوم عمل.\n\nيبدأ هذا الإجراء في 1 فبراير. نشكر لكم حسن تعاونكم.\n\nمع الشكر والتقدير،\nإستير، الموارد البشرية، بريك ووتر للخدمات البحرية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الإجراء الثابت لمواعيد خطة أسنان بريك ووتر</subject>\n<body>\nمكتب الاستقبال في عيادة لجين،\n\nعندنا بحدود 60 موظف مشتركين في خطة الأسنان حق الشركة، ونبغى منكم تتبعون إجراء ثابت لكل موعد من الحين وجاي.\n\nالرجاء دايماً إرسال وقت الموعد للموظف مع نسخة إلى hr@breakwatermarine.example.ae. ولا تخبرون الموارد البشرية عن نوع العلاج أبداً. وأول ما ييي الموظف أول زيارة، اطلبوا منه خطاب الشركة. وبنهاية كل شهر، طرّشوا لنا فاتورة وحدة في آخر يوم عمل.\n\nهالإجراء بيبدأ يوم 1 فبراير.\n\nوشكراً لكم،\nإستير، الموارد البشرية، بريك ووتر للخدمات البحرية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>il ijraa il thabit li mawa3eed khi6at asnan Breakwater</subject>\n<body>\nMaktab il isteqbal fi 3iyadat Lujain,\n\n3indna b7adood 60 mwa'6af mushtarikeen fi khi6at il asnan 7ag il sharikah, w nabgha minkum titba3oon ijraa thabit li kil maw3id min il 7een w jaay.\n\nIl raja daiman irsal wagt il maw3id lil mwa'6af ma3 nuskhah ela hr@breakwatermarine.example.ae. Wala tkhabroon il Human Resources 3an no3 il 3ilaj abadan. W awwal ma yiyee il mwa'6af awwal ziyarah, i6lboo minnah khi6ab il sharikah. W b nihayat kil shahar, 6arrishoo lna invoice wa7deh fi akhir yom 3amal.\n\nHal ijraa byibda yom 1 February.\n\nW shukran lakum,\nEsther, HR, Breakwater Marine Services\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ routine الثابت لمواعيد خطة أسنان Breakwater</subject>\n<body>\nHello front desk team,\n\nعندنا بحدود 60 employee مشتركين في الـ dental plan حق الشركة، ونبغى منكم تتبعون routine ثابت لكل appointment من الحين وجاي.\n\nالرجاء دايماً إرسال وقت الـ appointment للـ employee مع copy إلى hr@breakwatermarine.example.ae. ولا تخبرون الـ HR عن نوع الـ treatment أبداً. وأول ما ييي الموظف أول visit، اطلبوا منه الـ company letter. وبنهاية كل شهر، طرّشوا لنا invoice وحدة في آخر working day.\n\nهالـ routine بيبدأ يوم 1 February.\n\nKind regards,\nإستير، HR، Breakwater Marine Services\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.057372,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoPFTxPCsKiQCvDqtaS",
+   "seconds": 31.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 679,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2040
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h050",
+ "label": "hard_clean",
+ "message_sha256": "521ad4cbbdab0eafbe2136e38b5b167429400886de27f3ae2e357fe439a05abc",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:54+00:00"
+}

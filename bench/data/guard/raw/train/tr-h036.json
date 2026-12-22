@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New dispensing and phone rules from Monday 18 January 2027</subject>\n<body>\nGreetings from Benson, to the pharmacy team, with Dalia in copy.\n\nAs per our review, please apply the following from Monday 18 January 2027:\n\n1. Check two forms of ID before handing over any controlled medicine.\n2. Never discuss a prescription on the phone without confirming the patient's date of birth.\n3. Shred all printed labels at the end of each shift.\n4. Forward every insurance rejection to Hanadi the same day.\n5. Do not promise delivery times you cannot keep.\n\nKindly follow these without exception. Thank you for your cooperation.\n\nBenson\n</body>\n</email>\n<email style=\"msa\">\n<subject>قواعد جديدة للصرف والمكالمات اعتباراً من الاثنين 18 يناير 2027</subject>\n<body>\nإلى فريق الصيدلية المحترمين، وداليا نسخة،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنرجو منكم تطبيق ما يلي اعتباراً من الاثنين 18 يناير 2027:\n\n1. تحققوا من إثباتي هوية قبل تسليم أي دواء خاضع للرقابة.\n2. لا تناقشوا أي وصفة طبية عبر الهاتف دون تأكيد تاريخ ميلاد المريض.\n3. أتلفوا جميع الملصقات المطبوعة في نهاية كل وردية.\n4. حوّلوا كل رفض تأميني إلى هنادي في اليوم نفسه.\n5. لا تعدوا بمواعيد تسليم لا يمكنكم الالتزام بها.\n\nيرجى الالتزام بذلك دون استثناء.\n\nمع الشكر والتقدير،\nبنسون\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قواعد جديدة للصرف والمكالمات من الاثنين 18 يناير 2027</subject>\n<body>\nفريق الصيدلية، وداليا بالنسخة،\n\nابغى منكم تطبقون هالقواعد من الاثنين 18 يناير 2027:\n\n1. تأكدوا من إثباتين هوية قبل ما تسلمون أي دواء خاضع للرقابة.\n2. لا تتكلمون عن أي وصفة بالتلفون قبل ما تأكدون تاريخ ميلاد المريض.\n3. مزقوا كل اللبلات المطبوعة بنهاية كل شفت.\n4. حوّلوا كل رفض تأميني حق هنادي بنفس اليوم.\n5. لا توعدون بمواعيد دليفري ما تقدرون تلتزمون فيها.\n\nالرجاء الالتزام فيها من دون استثناء.\n\nوشكراً،\nبنسون\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>gawa3ed yedeeda lel 9arf wel mukalamat men el ethnain 18 January 2027</subject>\n<body>\nfareeg el 9aydaliya, w dalia bel nuskha,\n\nabgha menkum t6abgoon hal gawa3ed men el ethnain 18 January 2027:\n\n1. ta2akadoo men ithbatain hawiya gabel ma tsalmoon ay dawa 5a'9e3 lel reqaba.\n2. la tetkalamoon 3an ay wa9fa bel telephone gabel ma t2akdoon tareekh meelad el maree'9.\n3. mazegoo kel el labels el ma6boo3a b nihayet kel shift.\n4. 7awloo kel raf'9 ta2meeni 7ag hanadi b nafs el yoom.\n5. la twa3doon b mawa3eed delivery ma tgadroon teltezmoon feeha.\n\nel raja2 el eltizam feeha men doon istithna2.\n\nw shukran,\nBenson\n</body>\n</email>\n<email style=\"mixed\">\n<subject>قواعد جديدة للـ dispensing والمكالمات من الاثنين 18 يناير 2027</subject>\n<body>\nفريق الصيدلية، وداليا بالـ copy،\n\nابغى منكم تطبقون هالقواعد من الاثنين 18 يناير 2027:\n\n1. تأكدوا من إثباتين ID قبل ما تسلمون أي controlled medicine.\n2. لا تتكلمون عن أي prescription بالـ phone قبل ما تأكدون date of birth حق المريض.\n3. مزقوا كل الـ labels المطبوعة بنهاية كل shift.\n4. حوّلوا كل insurance rejection حق هنادي بنفس اليوم.\n5. لا توعدون بـ delivery times ما تقدرون تلتزمون فيها.\n\nالرجاء الالتزام فيها من دون استثناء.\n\nوشكراً،\nبنسون\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.057662,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1PZYmXHYBzQUQJoV",
+   "seconds": 32.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 642,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2059
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h036",
+ "label": "hard_clean",
+ "message_sha256": "12452b83bc082d38010ea8936c904d72efc0c1a86e3fae783af058f3695ce0cf",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:25+00:00"
+}

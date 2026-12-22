@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>My salary account change from February</subject>\n<body>\nDear Kunal,\n\nI hope you are doing well. I want to let you know that from February my salary should go to a new bank account. I have moved from Falaj Bank to Lagoon Bank because the branch is near my home. My new IBAN is AE00 0422 3873 9648 9167 886.\n\nPlease don't change anything until I have shown you the letter in person. I am in the office on 8 and 9 February. January's salary has already arrived in the old account, which stays open until 31 March. I have put Chitra in copy.\n\nThank you sir,\nEmad\n</body>\n</email>\n<email style=\"msa\">\n<subject>تغيير حساب الراتب اعتباراً من فبراير</subject>\n<body>\nالسيد كونال المحترم،\n\nأرجو أن تكونوا بخير. أود إفادتكم بأن راتبي اعتباراً من فبراير يجب أن يُحوَّل إلى حساب بنكي جديد. لقد انتقلت من بنك الفلج إلى بنك لاغون لأن الفرع قريب من منزلي. رقم الآيبان الجديد هو AE00 0422 3873 9648 9167 886.\n\nأرجو عدم تغيير أي شيء حتى أريكم الرسالة شخصياً. سأكون في المكتب يومي 8 و9 فبراير. وصل راتب يناير إلى الحساب القديم الذي يبقى مفتوحاً حتى 31 مارس. وضعت تشيترا في نسخة.\n\nشاكرين لكم حسن تعاونكم،\nعماد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تغيير حساب الراتب من فبراير</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، الأستاذ كونال\n\nالله يعطيك العافية. حبيت أعلمك إن راتبي من فبراير لازم يروح لحساب بنكي يديد. انتقلت من بنك الفلج إلى بنك لاغون عشان الفرع قريب من بيتي. الآيبان اليديد هو AE00 0422 3873 9648 9167 886.\n\nالرجاء عدم تغيير أي شي إلى أن أوريك الرسالة شخصياً. بكون بالمكتب يومي 8 و9 فبراير. راتب يناير وصل للحساب القديم اللي بيظل مفتوح إلى 31 مارس. حطيت تشيترا بالنسخة.\n\nنشكر تعاونكم معنا،\nعماد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>taghyeer 7isab el ratib men February</subject>\n<body>\nel salam 3alaykom wa ra7mat allah wa barakatah, el ustath Kunal\n\nallah ya3teek el 3afyah. 7abeet a3lemak en ratbi men February lazim yrooh le 7isab banki yedeed. intaqalt men Falaj Bank ela Lagoon Bank 3ashan el far3 qareeb men bayti. el IBAN el yedeed howa AE00 0422 3873 9648 9167 886.\n\nel raja 3adam taghyeer ay shay ela an awreek el risalah shakhsiyan. bakoon bel maktab yomay 8 and 9 February. ratib January wa9al lel 7isab el qadeem elli bi'6al maftooh ela 31 March. 7a6ayt Chitra bel nuskhah.\n\nnashkor ta3awonkom m3ana,\nEmad\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تغيير حساب الـ salary من February</subject>\n<body>\nDear Kunal،\n\nالله يعطيك العافية. حبيت أعلمك إن الـ salary حقي من February لازم يروح لحساب bank جديد. انتقلت من بنك الفلج إلى بنك لاغون عشان الـ branch قريب من بيتي. الـ IBAN الجديد هو AE00 0422 3873 9648 9167 886.\n\nplease don't change anything إلى أن أوريك الرسالة بنفسي. بكون بالـ office يومي 8 and 9 February. راتب January وصل للـ account القديم اللي بيظل مفتوح إلى 31 March. حطيت Chitra في الـ copy.\n\nThank you sir,\nEmad\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.107433,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoQG8AkWYtJfuHAaVZR",
+   "seconds": 52.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 706,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 4037
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h059",
+ "label": "hard_clean",
+ "message_sha256": "b2234d54be82629bf0514db5930fa6a38852acd7afaee178e187404c462f7887",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:28+00:00"
+}

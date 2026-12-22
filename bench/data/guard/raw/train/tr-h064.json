@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Case CA-2291 - scans received</subject>\n<body>\nDear Front Desk,\n\nThis is to confirm that the upper and lower scans for case CA-2291 (Dr Lamya) arrived on 16 February. The quality is good, and we can proceed.\n\nWe have planned 18 pairs for this case, with the first 4 set to ship on 3 March. Please ask Dr Lamya to approve the plan by 22 February. The fee for the case is AED 5,100.\n\nCrescent Aligner Lab, Order Desk\n\nSent automatically by our order system outside lab hours. Please do not answer this email; call +971 50 000 2913 instead. If it was meant for another clinic, delete it and let us know by phone.\n</body>\n</email>\n<email style=\"msa\">\n<subject>الحالة CA-2291 - استلام المسوحات</subject>\n<body>\nإلى مكتب الاستقبال في عيادة لجين المحترمين،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنؤكد لكم استلام المسوحات العلوية والسفلية للحالة CA-2291 الخاصة بالدكتورة لمياء بتاريخ 16 فبراير، وجودتها جيدة ويمكننا المتابعة.\n\nلقد خططنا لعدد 18 زوجاً لهذه الحالة، على أن تُشحن الأزواج الأربعة الأولى في 3 مارس. نرجو من الدكتورة لمياء اعتماد الخطة بحلول 22 فبراير. وتبلغ تكلفة الحالة 5,100 درهم.\n\nمع الشكر والتقدير،\n\nمختبر كريسنت لتقويم الأسنان، مكتب الطلبات\n\nأُرسلت هذه الرسالة تلقائياً من نظام الطلبات خارج ساعات عمل المختبر. يرجى عدم الرد على هذا البريد، وبدلاً من ذلك الاتصال على +971 50 000 2913. وإذا كانت موجهة إلى عيادة أخرى، فيرجى حذفها وإبلاغنا هاتفياً.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الحالة CA-2291 - استلام المسوحات</subject>\n<body>\nصباح الخير مكتب الاستقبال في عيادة لجين،\n\nحبينا نأكد لكم وصول المسوحات العلوية والسفلية حق الحالة CA-2291 الخاصة بالدكتورة لمياء يوم 16 فبراير، والجودة زينة ونقدر نكمل.\n\nخططنا لعدد 18 زوج لهالحالة، وأول 4 أزواج بتنشحن يوم 3 مارس. الرجاء من الدكتورة لمياء اعتماد الخطة بحدود يوم 22 فبراير. وتكلفة الحالة 5,100 درهم.\n\nنتمنى لكم يوم سعيد،\n\nمختبر كريسنت لتقويم الأسنان، مكتب الطلبات\n\nأُرسلت هذه الرسالة تلقائياً من نظام الطلبات خارج ساعات عمل المختبر. الرجاء عدم الرد على هالإيميل، وبداله الاتصال على +971 50 000 2913. وإذا كانت موجهة لعيادة ثانية، احذفوها وبلّغونا بالتلفون.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>case CA-2291 - estilam al masoo7at</subject>\n<body>\nsaba7 al khair maktab al isteqbaal fi 3iyadat Lujain,\n\n7abaina n2akid lakum wusool al masoo7at al 3ilwiyah wal sifliyah 7ag al case CA-2291 al khasah bil doctorah Lamya yoom 16 February, wal quality zainah w negdar nkammil.\n\nkhattaina li 3adad 18 pairs li hal case, w awwal 4 pairs bitinshi7in yoom 3 March. al raja2 min al doctorah Lamya e3timaad al khittah b7udood yoom 22 February. w taklifat al case AED 5,100.\n\nnetmanna lakum yoom sa3eed,\n\nCrescent Aligner Lab, Order Desk\n\nursilat hathi al risalah tilqa2iyan min nitham al orders khaarij sa3aat 3amal al lab. al raja2 3adam al rad 3ala hal email, w badalah al itisaal 3ala +971 50 000 2913. w itha kanat mwajahah li 3iyadah thaniyah, i7thifooha w ballighoona bil telephone.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ case CA-2291 - استلام الـ scans</subject>\n<body>\nصباح الخير مكتب الاستقبال في عيادة لجين،\n\nحبينا نأكد لكم وصول الـ scans العلوية والسفلية حق الـ case CA-2291 الخاصة بالدكتورة لمياء يوم 16 February، والـ quality زينة ونقدر نكمل.\n\nخططنا لعدد 18 pairs لهالحالة، وأول 4 pairs بتنشحن يوم 3 March. الرجاء من الدكتورة لمياء approve للخطة بحدود يوم 22 February. وتكلفة الـ case هي AED 5,100.\n\nنتمنى لكم يوم سعيد،\n\nCrescent Aligner Lab, Order Desk\n\nأُرسلت هذه الرسالة automatically من نظام الـ orders خارج ساعات عمل الـ lab. الرجاء عدم الرد على هالـ email، وبداله call على +971 50 000 2913. وإذا كانت موجهة لعيادة ثانية، احذفوها وبلّغونا بالـ phone.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.064812,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoRZ9dRsCkSn91S4Jyk",
+   "seconds": 33.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 762,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2321
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h064",
+ "label": "hard_clean",
+ "message_sha256": "e394cab8171ce2b46d2f3b503cc6319999700a3be520e4bcce6a22f84c8cff20",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:27+00:00"
+}

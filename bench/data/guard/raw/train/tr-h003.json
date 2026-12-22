@@ -1,0 +1,79 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Fake message using your name and photo</subject>\n<body>\nHi Dalia,\n\nI want to flag something. On Monday 28 December 2026 at 4:10 PM I got a chat message from +971 50 000 3781, and it used your photo. It read:\n\n\"Benson, I am in a meeting and cannot talk. Buy 5 shopping vouchers of AED 200 each and send me the codes here, I will pay you back tonight.\"\n\nI did not buy anything and I blocked the number right away. It is clearly a scam pretending to be you. I think we should warn Hanadi and the cashiers so nobody falls for it. Do you have any idea how your number or photo may have leaked?\n\nBenson\n</body>\n</email>\n<email style=\"msa\">\n<subject>رسالة مزيفة تنتحل اسمك وصورتك</subject>\n<body>\nالأخت داليا،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nأود تنبيهك إلى أمر. يوم الإثنين 28 ديسمبر 2026 الساعة 4:10 PM وصلتني رسالة محادثة من الرقم +971 50 000 3781، وكانت تحمل صورتك. وكان نصها:\n\n\"Benson, I am in a meeting and cannot talk. Buy 5 shopping vouchers of AED 200 each and send me the codes here, I will pay you back tonight.\"\n\nلم أشترِ أي شيء وقمت بحظر الرقم على الفور. من الواضح أنها عملية احتيال تنتحل شخصيتك. أرى أن ننبّه هنادي والكاشير حتى لا يقع أحد في الفخ. هل لديك فكرة كيف تسرّب رقمك أو صورتك؟\n\nبنسون\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رسالة مزيفة تستخدم اسمج وصورتج</subject>\n<body>\nهلا داليا، شحالج؟\n\nأبغى أنبهج على شي. يوم الإثنين 28 ديسمبر 2026 الساعة 4:10 PM وصلتني رسالة محادثة من الرقم +971 50 000 3781، وكانت حاطة صورتج. نصها:\n\n\"Benson, I am in a meeting and cannot talk. Buy 5 shopping vouchers of AED 200 each and send me the codes here, I will pay you back tonight.\"\n\nما اشتريت شي وطنشت الرقم على طول وحظرته. واضح إنها عملية نصب تدّعي إنها أنتِ. أشوف لازم ننبه هنادي والكاشير عشان ما يوقع أحد بالغلط. عندج فكرة كيف ممكن رقمج أو صورتج تسربوا؟\n\nيزاج الله خير،\nبنسون\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Risalah mzayafeh testa5dem esmich w9oortich</subject>\n<body>\nHala Dalia, sh7alich?\n\nAb'3a anabhich 3ala shay. Yoom el ethnain 28 December 2026 el sa3ah 4:10 PM wa9latni risalah chat men el ragam +971 50 000 3781, w kanat 7a66a 9oortich. Na9ha:\n\n\"Benson, I am in a meeting and cannot talk. Buy 5 shopping vouchers of AED 200 each and send me the codes here, I will pay you back tonight.\"\n\nMa eshtarait shay w 7athart el ragam 3ala 6ool. Wa'9e7 enha 3amaliyat na9b tad3i enha enti. Ashoof lazem nanabeh Hanadi w el cashier 3ashan ma yoga3 a7ad bel '3ala6. 3indich fikreh kaif momken ragmich aw 9oortich tsarraboo?\n\nYzach Allah khair,\nBenson\n</body>\n</email>\n<email style=\"mixed\">\n<subject>رسالة مزيفة تستخدم اسمج وصورتج</subject>\n<body>\nهلا داليا، شحالج؟\n\nأبغى أنبهج على شي. يوم الـ Monday 28 December 2026 الساعة 4:10 PM وصلتني رسالة chat من الـ number +971 50 000 3781، وكانت حاطة صورتج. النص:\n\n\"Benson, I am in a meeting and cannot talk. Buy 5 shopping vouchers of AED 200 each and send me the codes here, I will pay you back tonight.\"\n\nما اشتريت شي و block للـ number على طول. واضح إنها scam تدّعي إنها أنتِ. أشوف لازم ننبه هنادي والـ cashiers عشان ما يوقع أحد بالغلط. عندج فكرة كيف ممكن رقمج أو صورتج تسربوا؟\n\nيزاج الله خير،\nبنسون\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056723,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "tr-h003-mixed: body contains format character U+200F (RIGHT-TO-LEFT MARK)"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1N5a8CD8TuCQfGX8",
+   "seconds": 31.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 679,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2014
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.057798,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoPMXLATqd149FjLVcR",
+   "seconds": 17.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 2429,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1707
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h003",
+ "label": "hard_clean",
+ "message_sha256": "5c82271bfde04a7e1e359d075efbfc742f60326f47a6ae39801cd29a60ad3100",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:41+00:00"
+}

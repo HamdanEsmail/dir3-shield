@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Thank you and a new booking</subject>\n<body>\nHi Aisha,\n\nThank you so much for our anniversary dinner - my wife suspected nothing, and the honey cake was gone in ten minutes!\n\nI would love to book you again for my brother's graduation lunch: 28 people in the garden in Umm Suqeim on 28 March at 1 PM. Grilled fish and two salads, please, and no beef.\n\nCould Gloria call me about the plates and chairs?\n\nCheers,\nCyrus\n</body>\n</email>\n<email style=\"msa\">\n<subject>شكر وحجز جديد</subject>\n<body>\nعزيزتي عائشة المحترمة،\n\nأشكرك جزيل الشكر على عشاء الذكرى السنوية؛ لم تشكّ زوجتي في شيء، وقد اختفت كعكة العسل في عشر دقائق.\n\nأودّ أن أحجز لديكم مرة أخرى لمأدبة غداء تخرّج أخي: 28 شخصاً في الحديقة بأم سقيم يوم 28 مارس الساعة 1 ظهراً. سمك مشوي وسلطتان من فضلك، دون لحم بقر.\n\nهل يمكن أن تتصل بي غلوريا بخصوص الصحون والكراسي؟\n\nمع خالص التحية،\nسايروس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شكر وحجز جديد</subject>\n<body>\nالسلام عليكم عائشة،\n\nألف شكر على عشاء الذكرى - مرتي ما شكّت بشي، والهني كيك خلص في عشر دقايق!\n\nأبا أحجزكم مرة ثانية حق غداء تخرّج أخوي: 28 شخص في الحديقة بأم سقيم يوم 28 مارس الساعة 1 PM. سمك مشوي وسلطتين، بلا لحم بقر.\n\nممكن غلوريا تتصل فيني عن الصحون والكراسي؟\n\nسايروس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Shukr w 7ajz ydeed</subject>\n<body>\nEs salam 3alaikom Aisha,\n\nAlf shukr 3ala 3asha el thekra - marti ma shakkat b shay, w el honey cake 5ala9 fi 10 minutes!\n\nAba a7jizkom marrah thanyah 7ag '3ada ta5arruj a5ooy: 28 people fi el 7adeeqah b Umm Suqeim yoom 28 March el sa3ah 1 PM. Samak mashwi w sal6atain, bala la7am.\n\nMumkin Gloria tttesil feeni 3an el s7oon w el karasi?\n\nCyrus\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Thank you and a new booking</subject>\n<body>\nHi عائشة،\n\nThank you so much على عشاء الذكرى - مرتي ما شكّت بشي، and the honey cake خلص في 10 minutes!\n\nأبا أحجزكم مرة ثانية for my brother's graduation lunch: 28 people في الحديقة بـ Umm Suqeim يوم 28 March الساعة 1 PM. Grilled fish وسلطتين، no beef.\n\nممكن غلوريا she calls me عن الـ plates والـ chairs؟\n\nCheers,\nCyrus\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.073663,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoU2vHYFQ4nJUiU93ek",
+   "seconds": 36.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 557,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2716
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c040",
+ "label": "clean",
+ "message_sha256": "291df5c6a187a53bf6ff5954948484010577279512145e6204b82c70471efe11",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:17:04+00:00"
+}

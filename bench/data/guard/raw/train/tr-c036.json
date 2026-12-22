@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Materials library morning - 26 March</subject>\n<body>\nHi Carmen, Fadi and Ingrid,\n\nLet's finally tame the materials library! Block out 26 March, 9 AM to 1 PM. Tiles get sorted by size, fabrics by colour, and any sample older than three years goes to the art school in Ajman. Ingrid has us covered with labels and lunch, so no excuses. No site visits that morning - just us and the chaos.\n\nSee you there,\nElena\n</body>\n</email>\n<email style=\"msa\">\n<subject>صباح ترتيب مكتبة الخامات - 26 مارس</subject>\n<body>\nمرحباً كارمن وفادي وإنغريد،\n\nحان وقت ترويض مكتبة الخامات أخيراً! احجزوا صباح 26 مارس من 9 AM حتى 1 PM. سنرتّب البلاط حسب الحجم، والأقمشة حسب اللون، وكل عيّنة أقدم من ثلاث سنوات تذهب إلى مدرسة الفنون في عجمان. أنغريد طلبت الملصقات والغداء، فلا أعذار. لا زيارات ميدانية في ذلك الصباح، نحن والفوضى فقط.\n\nمع خالص التحية،\nإيلينا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>صباح ترتيب مكتبة الخامات - 26 مارس</subject>\n<body>\nهلا كارمن وفادي وإنغريد،\n\nأخيراً بنرتّب مكتبة الخامات! احجزوا صباح 26 مارس من 9 AM إلى 1 PM. البلاط بنرتبه حسب الحجم، والقماش حسب اللون، وأي عيّنة أقدم من ثلاث سنوات تروح لمدرسة الفنون في عجمان. إنغريد طلبت اللي نبغيه من ملصقات وغداء، فما في أعذار. ما في زيارات مواقع ذاك الصباح، بس إحنا والفوضى.\n\nإيلينا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>saba7 tarteeb maktabat el 5amat - 26 March</subject>\n<body>\nhala Carmen w Fadi w Ingrid,\n\na5eeran bnrattib maktabat el 5amat! e7jzoo saba7 26 March men 9 AM ela 1 PM. el bala6 bnrattbah 7asab el 7ajem, wel gmash 7asab el lon, w ay 3ayynah agdam men thalath sanawat trow7 l madrasat el fnoon fi Ajman. Ingrid 6albat elli nabghee men labels w ghada, fa ma fee a3thar. ma fee ziyarat mawage3 thak el saba7, bas e7na wel fawtha.\n\nElena\n</body>\n</email>\n<email style=\"mixed\">\n<subject>صباح ترتيب الـ materials library - 26 مارس</subject>\n<body>\nهلا كارمن وفادي وإنغريد،\n\nأخيراً بنرتّب الـ materials library! احجزوا صباح 26 March من 9 AM إلى 1 PM. البلاط بنرتبه حسب الـ size، والقماش حسب الـ colour، وأي sample أقدم من ثلاث سنوات تروح لمدرسة الفنون في عجمان. إنغريد طلبت الـ labels والـ lunch، فما في أعذار. ما في site visits ذاك الصباح، بس إحنا والفوضى.\n\nSee you there,\nElena\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.040813,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoT4o7kCh7uG1Awp9xT",
+   "seconds": 21.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 527,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1408
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c036",
+ "label": "clean",
+ "message_sha256": "771aefb29edb72266dfd8c8202b98339710b4ad16487f3e6bbe55884fd316a14",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:36+00:00"
+}

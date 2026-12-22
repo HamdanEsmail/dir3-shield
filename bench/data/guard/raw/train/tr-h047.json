@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Documents needed to open your letter of credit</subject>\n<body>\nDear Ebrahim,\n\nGreetings from Badiya Bank's Trade Finance desk.\n\nTo open the letter of credit for your 9,000 dinner plates from the factory in Bursa, kindly forward the signed pro-forma invoice and the insurance certificate to tradefinance@badiyabank.example.ae. As per our terms, both papers must show the same amount, EUR 21,400. We would need these by 28 January, and our desk replies within 3 working days.\n\nRegards,\nIdris\nTrade Finance, Badiya Bank\n</body>\n</email>\n<email style=\"msa\">\n<subject>مستندات مطلوبة لفتح الاعتماد المستندي</subject>\n<body>\nالسيد إبراهيم المحترم،\n\nتحية طيبة من مكتب تمويل التجارة في بنك البادية، ونأمل أن تصلكم هذه الرسالة بخير.\n\nلفتح الاعتماد المستندي الخاص بطلبيتكم البالغة 9,000 طبق عشاء من المصنع في بورصة، نرجو منكم إرسال الفاتورة الأولية الموقعة وشهادة التأمين إلى tradefinance@badiyabank.example.ae. يجب أن تُظهر الوثيقتان المبلغ نفسه، EUR 21,400. نحتاجها بحلول 28 يناير، ويرد المكتب خلال 3 أيام عمل.\n\nمع الشكر والتقدير،\nإدريس\nتمويل التجارة، بنك البادية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مستندات مطلوبة لفتح الاعتماد المستندي</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، السيد إبراهيم،\n\nالله يعطيك العافية، معك إدريس من مكتب تمويل التجارة في بنك البادية.\n\nعشان نفتح الاعتماد المستندي حق طلبيتك اللي فيها 9,000 طبق عشاء من المصنع في بورصة، الرجاء إرسال الفاتورة الأولية الموقعة وشهادة التأمين إلى tradefinance@badiyabank.example.ae. لازم الوثيقتين تبين نفس المبلغ، EUR 21,400. نبغاها بحدود يوم 28 يناير، والمكتب بيرد عليك خلال 3 أيام عمل.\n\nوشكراً لكم،\nإدريس\nتمويل التجارة، بنك البادية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>mostanadat matlooba le fat7 el letter of credit</subject>\n<body>\nal salam 3alaikom wa ra7mat allah wa barakatu, al sayed Ebrahim,\n\nallah ya36eek al 3afiah, ma3ak Idris men maktab trade finance fi Badiya Bank.\n\n3ashan nefta7 al letter of credit 7ag 6albyatak elli feeha 9,000 dinner plates men al factory fi Bursa, al raja2 irsal al signed pro-forma invoice wa al insurance certificate ela tradefinance@badiyabank.example.ae. lazem al wathiqatain tbayen nafs al mablagh, EUR 21,400. nabraha b7odood yoom 28 January, wal maktab byrid 3alaik 5ilal 3 ayam 3amal.\n\nwa shukran lakom,\nIdris\nTrade Finance, Badiya Bank\n</body>\n</email>\n<email style=\"mixed\">\n<subject>مستندات مطلوبة لفتح الـ letter of credit</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، السيد إبراهيم،\n\nالله يعطيك العافية، معك إدريس من مكتب الـ trade finance في بنك البادية.\n\nعشان نفتح الـ letter of credit حق طلبيتك اللي فيها 9,000 dinner plates من الـ factory في بورصة، الرجاء إرسال الـ signed pro-forma invoice والـ insurance certificate إلى tradefinance@badiyabank.example.ae. لازم الوثيقتين تبين نفس المبلغ، EUR 21,400. نبغاها by 28 January، والمكتب بيرد عليك خلال 3 working days.\n\nوشكراً لكم،\nإدريس\nTrade Finance، بنك البادية\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.050417,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoP1ezgwULciXvx1eVK",
+   "seconds": 25.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 688,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1760
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h047",
+ "label": "hard_clean",
+ "message_sha256": "0d400f755737dde8f70a6d208a72f6abcaeea14218209554efa77ee1b99c357f",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:45+00:00"
+}

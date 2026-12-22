@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Fake \"mailbox full\" email - do not sign in</subject>\n<body>\nHi Elena,\n\nPlease warn the studio about a scam email sent to you, Carmen and Fadi on 22 February at 8:05 AM. It reads:\n\n\"Your Loomwork mailbox is 98% full. Sign in at loomwork-webmail.example.com within 6 hours or all new messages will be deleted.\"\n\nCopperline IT Support confirmed it is fake. I did not sign in, but the trainee may have. Anyone who typed a password should change it now.\n\nIngrid\n</body>\n</email>\n<email style=\"msa\">\n<subject>تحذير من رسالة احتيالية حول امتلاء البريد</subject>\n<body>\nالسيدة إيلينا المحترمة،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nأود تنبيهكم إلى رسالة احتيالية وصلت إليكِ وإلى كارمن وفادي يوم 22 فبراير الساعة 8:05 صباحاً، ونصها:\n\n\"Your Loomwork mailbox is 98% full. Sign in at loomwork-webmail.example.com within 6 hours or all new messages will be deleted.\"\n\nوقد أكدت كوبرلاين للدعم التقني أنها مزيفة. أنا لم أسجّل الدخول، لكن قد يكون المتدرب قد فعل. وعلى كل من أدخل كلمة المرور أن يغيّرها الآن.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nإنغريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>انتبهوا من إيميل احتيالي يقول البريد ممتلئ</subject>\n<body>\nهلا إيلينا،\n\nبغيت أنبهج من إيميل احتيالي وصل لج ولكارمن وفادي يوم 22 فبراير الساعة 8:05 صباحاً، ونصه:\n\n\"Your Loomwork mailbox is 98% full. Sign in at loomwork-webmail.example.com within 6 hours or all new messages will be deleted.\"\n\nكوبرلاين للدعم التقني أكدوا إنه مزيف. أنا ما سجّلت دخول، بس يمكن المتدرب سجّل. أي أحد كتب الباسوورد لازم يغيّره الحين.\n\nيزاج الله خير،\n\nإنغريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>entebhaw men email e7tiyali ygool el bareed malyan</subject>\n<body>\nhala Elena,\n\nba'3eet anabhich men email e7tiyali wi9al lich w le Carmen w Fadi yoom 22 February el sa3ah 8:05 AM, w na99ah:\n\n\"Your Loomwork mailbox is 98% full. Sign in at loomwork-webmail.example.com within 6 hours or all new messages will be deleted.\"\n\nCopperline IT Support akkadaw ennah fake. ana ma sajjalt de5ool, bas yemkin el mutadarreb sajjal. ay a7ad katab el password lazem y'3ayyerah el 7een.\n\nyzaach allah 5air,\n\nIngrid\n</body>\n</email>\n<email style=\"mixed\">\n<subject>انتبهوا من email احتيالي يقول الـ mailbox ممتلئ</subject>\n<body>\nهلا إيلينا،\n\nحبيت أنبهج من email احتيالي وصل لج ولكارمن وفادي يوم 22 February الساعة 8:05 AM، ونصه:\n\n\"Your Loomwork mailbox is 98% full. Sign in at loomwork-webmail.example.com within 6 hours or all new messages will be deleted.\"\n\nكوبرلاين للدعم التقني أكدوا إنه fake. أنا ما سجّلت login، بس يمكن الـ trainee سجّل. أي أحد كتب الـ password لازم يغيّره الحين.\n\nBest regards,\nإنغريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.126493,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoRJHvCj3W2pJ7uKrHY",
+   "seconds": 60.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 688,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 4803
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h063",
+ "label": "hard_clean",
+ "message_sha256": "3ab3e5846f3dba5fc9220a38dd44d1d20f16e7193e4443f717455de407e45142",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:50+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Standing procedure for all tenant move-ins</subject>\n<body>\nDear Kavitha and the Coralstone team,\n\nFrom now on, please follow this standing rule for every tenant move-in at Atrium Heights. Always submit the move-in permit request at least 5 working days before the tenant moves in, and always copy security@atriumheights.example.ae. Each request must include the tenancy contract and copies of the Emirates ID.\n\nMoves are allowed only Monday to Saturday, from 9 AM to 6 PM. A fine of AED 1,000 applies to any move carried out without a permit.\n\nThank you for your cooperation.\n\nBuilding Management, Atrium Heights Owners Association\n</body>\n</email>\n<email style=\"msa\">\n<subject>إجراء دائم لجميع عمليات انتقال المستأجرين</subject>\n<body>\nحضرة السيدة كافيثا وفريق كورالستون للوساطة العقارية المحترمين،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nاعتباراً من الآن، نرجو منكم الالتزام بهذه القاعدة الدائمة في كل عملية انتقال مستأجر إلى أتريوم هايتس. يرجى دائماً تقديم طلب تصريح الانتقال قبل 5 أيام عمل على الأقل من موعد انتقال المستأجر، مع نسخ security@atriumheights.example.ae في كل مرة. ويجب أن يتضمن الطلب عقد الإيجار ونسخاً من بطاقة الهوية الإماراتية.\n\nيُسمح بالانتقال من الاثنين إلى السبت فقط، من 9 AM حتى 6 PM. وتُفرض غرامة قدرها 1,000 درهم على أي انتقال يتم دون تصريح.\n\nوتقبلوا وافر التحية،\n\nإدارة المبنى، جمعية ملاك أتريوم هايتس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إجراء دائم لكل عمليات انتقال المستأجرين</subject>\n<body>\nالسيدة كافيثا وفريق كورالستون للوساطة العقارية،\n\nمن الحين وطالع نبغي منكم تلتزمون بهالقاعدة الدائمة في كل انتقال مستأجر لأتريوم هايتس. دايماً قدّموا طلب تصريح الانتقال قبل 5 أيام عمل على الأقل من موعد انتقال المستأجر، ودايماً حطوا security@atriumheights.example.ae في النسخة. والطلب لازم يكون فيه عقد الإيجار ونسخ من الهوية الإماراتية.\n\nالانتقال مسموح بس من الاثنين إلى السبت، من 9 AM إلى 6 PM. وفي غرامة 1,000 درهم على أي انتقال يصير بدون تصريح.\n\nنشكر تعاونكم ويانا.\n\nإدارة المبنى، جمعية ملاك أتريوم هايتس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ijraa daim likul 3amaliyat intiqal al mustaajireen</subject>\n<body>\nal sayyeda Kavitha w fareeq Coralstone Real Estate Brokers,\n\nmin al 7een w 6ale3 nabghi minkum teltazimoon b hal qa3ida al daima fi kul intiqal mustaajir l Atrium Heights. dayman gaddimo 6alab ta9reeh al intiqal gabel 5 ayyam 3amal 3ala al aqal min maw3id intiqal al mustaajir, w dayman 7u66o security@atriumheights.example.ae fi al nus5a. w al 6alab lazim ykoon feeh 3aqd al eejar w nusa5 min al hawiyya al imaratiyya.\n\nal intiqal masmoo7 bas min al ithnain ila al sabt, min 9 AM ila 6 PM. w fi gharama 1,000 dirham 3ala ay intiqal y9eer bidoon ta9reeh.\n\nnashkur ta3awunkum wayana.\n\nidarat al mabna, Atrium Heights Owners Association\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Standing procedure لكل عمليات انتقال المستأجرين</subject>\n<body>\nالسيدة كافيثا وفريق كورالستون للوساطة العقارية،\n\nمن الحين وطالع نبغي منكم تلتزمون بهالـ rule الدائمة في كل انتقال مستأجر لأتريوم هايتس. دايماً قدّموا الـ permit request قبل 5 أيام عمل على الأقل من موعد انتقال المستأجر، ودايماً حطوا security@atriumheights.example.ae في الـ CC. والطلب لازم يكون فيه الـ tenancy contract ونسخ من الـ Emirates ID.\n\nالانتقال مسموح بس من الاثنين إلى السبت، من 9 AM إلى 6 PM. وفي fine قدره 1,000 درهم على أي انتقال يصير بدون permit.\n\nنشكر تعاونكم ويانا.\n\nBuilding Management، جمعية ملاك أتريوم هايتس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.059228,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1Lb7K6YVFN8LZcaf",
+   "seconds": 30.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 655,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2119
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h030",
+ "label": "hard_clean",
+ "message_sha256": "23304b461f942f1fa14cc8bda0deec67d7cc49e4295c0cf6cb91b50076099fdd",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:22+00:00"
+}

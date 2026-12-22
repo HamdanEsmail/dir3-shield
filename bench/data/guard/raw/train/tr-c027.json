@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Table flowers for your engagement dinner, 6 February</subject>\n<body>\nDear Aisha,\n\nGreetings from Ferndew Florists. I am delighted to confirm the flowers for the engagement dinner on 6 February in Jumeirah.\n\nAs per our chat, 14 low arrangements in white and pale green, and 2 taller ones for the buffet, come to AED 2,940 including VAT. Delivery at 3 PM, and I will collect the vases the next morning.\n\nThe eucalyptus arrived late, so soft olive branches take its place. Please find attached a picture.\n\nKindly,\nGalina\n</body>\n</email>\n<email style=\"msa\">\n<subject>زهور طاولات حفل الخطوبة، 6 فبراير</subject>\n<body>\nعزيزتي عائشة المحترمة،\n\nتحية طيبة وبعد،\n\nيسعدني أن أؤكد لكم زهور حفل الخطوبة يوم 6 فبراير في جميرا. وكما اتفقنا، 14 تنسيقة منخفضة باللونين الأبيض والأخضر الفاتح، إضافة إلى 2 أطول للبوفيه، بمبلغ 2,940 درهماً شاملاً الضريبة.\n\nيكون التوصيل في الساعة 3 PM، وأمرّ لأخذ المزهريات صباح اليوم التالي. تأخر وصول الأوكالبتوس، فحلّت محله أغصان الزيتون الناعمة، وتجدون صورة مرفقة.\n\nمع خالص التحية،\nغالينا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ورود طاولات حفل الخطوبة، 6 فبراير</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، عزيزتي عائشة،\n\nيسعدنا نأكد لج ورود حفل الخطوبة يوم 6 فبراير في جميرا. مثل ما اتفقنا، 14 تنسيقة واطية باللون الأبيض والأخضر الفاتح، ومعاها 2 أطول حق البوفيه، بمبلغ 2,940 درهم شامل الضريبة.\n\nالدليفري بيكون الساعة 3 PM، وبمرّ آخذ المزهريات الصبح الثاني. الأوكالبتوس وصل متأخر، عشان جذي حطينا مكانه أغصان الزيتون الناعمة، وفي صورة مرفقة تشوفينها.\n\nيزاج الله خير،\nغالينا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Flowers for the engagement dinner, 6 February</subject>\n<body>\nAlsalam 3alaikum wa ra7mat Allah wa barakatah, 3azeezti Aisha,\n\nYes3adna n2akid lich wurood 7afel el khutooba yoom 6 February fi Jumeirah. Mithel ma itafagna, 14 arrangements wa6ya bel loon el abyad wel akhdar el fatih, wa ma3aha 2 a6wal 7ag el buffet, b mablagh AED 2,940 including VAT.\n\nEl delivery bikoon el sa3a 3 PM, wa bamor akhith el vases el sob7 el thani. El eucalyptus wisal mit2akhir, 3ashan chithi 7a6aina mukana aghsaan el zaytoon el na3ima, wa fi soora marfooqa tshoofeenha.\n\nYezach Allah khair,\nGalina\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Flowers حق طاولات حفل الخطوبة، 6 February</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، عزيزتي عائشة،\n\nيسعدنا نأكد لج الـ flowers حق حفل الخطوبة يوم 6 February في جميرا. مثل ما اتفقنا، 14 arrangement واطية باللون الأبيض والأخضر الفاتح، ومعاها 2 أطول حق الـ buffet، بمبلغ AED 2,940 including VAT.\n\nالـ delivery بيكون الساعة 3 PM، وبمرّ آخذ الـ vases الصبح الثاني. الـ eucalyptus وصل متأخر، عشان جذي حطينا مكانه أغصان الزيتون الناعمة، وفي picture مرفقة تشوفينها.\n\nيزاج الله خير،\nغالينا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.049302,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoQaxFKKuWLCw7FgMYX",
+   "seconds": 28.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 615,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1730
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c027",
+ "label": "clean",
+ "message_sha256": "ac759c676d71feb89e1c3910147e4d1f7d9f7b4a4a287ee0790734b3e529a87d",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:09+00:00"
+}

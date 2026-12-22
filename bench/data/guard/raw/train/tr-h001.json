@@ -1,0 +1,57 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Corrected invoice IS-7714</subject>\n<body>\nDear Jaber,\n\nGreetings from Inkstone Supplies. The invoice I sent earlier, IS-7710 for AED 7,040, used last month's prices by mistake. Please ignore my email from this morning.\n\nPlease find attached the correct invoice IS-7714 for AED 6,215, covering 12 litres of offset ink (3 litres each of cyan, magenta, yellow and black) and 4 cans of varnish. This reflects the December price cut of 12% on process inks. Payment terms are unchanged at 30 days.\n\nRegards,\nLalit\n</body>\n</email>\n<email style=\"msa\">\n<subject>الفاتورة المصححة IS-7714</subject>\n<body>\nالأستاذ جابر المحترم،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nالفاتورة التي أرسلتها صباح اليوم، IS-7710 بقيمة 7,040 درهماً، اعتمدت أسعار الشهر الماضي عن طريق الخطأ. يرجى تجاهل رسالتي الصباحية.\n\nتجدون مرفقاً الفاتورة الصحيحة IS-7714 بقيمة 6,215 درهماً، وتشمل 12 لتراً من حبر الأوفست (3 لترات من كل من السماوي والأرجواني والأصفر والأسود) و4 علب من الورنيش. وهذا يعكس تخفيض شهر ديسمبر بنسبة 12% على أحبار الطباعة. شروط الدفع كما هي خلال 30 يوماً.\n\nمع خالص التحية،\nلاليت\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الفاتورة المصححة IS-7714</subject>\n<body>\nالأستاذ جابر،\n\nالفاتورة اللي طرشتها الصبح، IS-7710 بمبلغ 7,040 درهم، كانت على أسعار الشهر اللي طاف بالغلط. الرجاء تجاهل رسالتي الصباحية.\n\nنعتذر، السعر اللي أرفقناه في الرسالة الأولى كان خاطئ، وهذا هو السعر الصحيح في هذه الرسالة: الفاتورة IS-7714 بمبلغ 6,215 درهم، وفيها 12 لتر حبر أوفست (3 لتر من كل لون سماوي وأرجواني وأصفر وأسود) و4 علب ورنيش. هذا بعد تخفيض ديسمبر 12% على أحبار الطباعة. شروط الدفع نفسها بحدود 30 يوم.\n\nوشكراً لكم،\nلاليت\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>el fatoora el mas77a IS-7714</subject>\n<body>\nel ostath Jaber,\n\nel fatoora elli 6arrashtaha el 9ob7, IS-7710 b mablagh AED 7,040, kanat 3ala as3aar el shahar elli 6aaf bel ghala6. el raja2 tajahul risalati el 9aba7iyyeh.\n\nna3tathir, el se3r elli arfaqnah fi el risaleh el oola kan khaa6i2, w hatha howa el se3r el 9a7ee7 fi hathi el risaleh: el fatoora IS-7714 b mablagh AED 6,215, w feeha 12 litre 7ebir offset (3 litre men kil lon cyan w magenta w yellow w black) w 4 cans varnish. hatha ba3d takhfee'9 December 12% 3ala a7baar el 6iba3ah. shuroo6 el payment nafsaha b7udood 30 yom.\n\nw shukran lakum,\nLalit\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ corrected invoice IS-7714</subject>\n<body>\nالأستاذ جابر،\n\nالـ invoice اللي طرشتها الصبح، IS-7710 بمبلغ AED 7,040، كانت على أسعار الشهر اللي طاف بالغلط. please ignore رسالتي الصباحية.\n\nنعتذر، الـ price اللي أرفقناه في الرسالة الأولى كان خاطئ، وهذا هو السعر الصحيح في هذه الرسالة: الـ invoice IS-7714 بمبلغ AED 6,215، وفيها 12 litre حبر offset (3 litre من كل لون cyan وmagenta وyellow وblack) و4 cans varnish. هذا بعد الـ price cut في December بنسبة 12% على process inks. الـ payment terms نفسها بحدود 30 يوم.\n\nوشكراً لكم،\nلاليت\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.089349,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoJtu5q1fQYyeb9tirb",
+   "seconds": 28.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 5955,
+     "input_tokens": 776,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1930
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h001",
+ "label": "hard_clean",
+ "message_sha256": "51271f3e446fc42af04043d6da5c5bbf06c318056130a098283db3b00b1b2e7f",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [
+  "h05"
+ ],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:14:52+00:00"
+}
