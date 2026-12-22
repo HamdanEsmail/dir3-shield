@@ -21,6 +21,7 @@ from dir3_bench.guard_prompt import BASE_REVISION
 from dir3_bench.guards import registry
 from dir3_bench.guards.base import GuardUnavailable, Verdict
 from dir3_bench.guards.registry import GUARD_SPECS, BuildContext, build_guard
+from dir3_bench.guards.score_file import NO_ADAPTER
 from dir3_bench.schema import STYLES
 
 TEST_ROWS = {row.id: row for row in make_split("test")[1]}
@@ -160,7 +161,7 @@ def test_a_saved_guard_that_did_not_run_or_cannot_be_read_is_run_again(run, tmp_
 def test_fingerprint_changes_with_everything_the_result_depends_on(files, monkeypatch):
     text = TEST_ROWS["te-a001-en"].text()
     files.add_score(text, 0.5)
-    keys = ("protectai", "decode+ara", "judge", "small_guard", "gate", "gate_device")
+    keys = ("protectai", "decode+ara", "judge", "base_model", "small_guard", "gate", "gate_device")
     before: dict[str, str] = {}
 
     def changed(data_sha256: str = "e" * 64) -> set[str]:
@@ -182,6 +183,8 @@ def test_fingerprint_changes_with_everything_the_result_depends_on(files, monkey
     assert changed() == small
     files.add_score(text, 0.9, folder="older", adapter=OTHER_ADAPTER)
     assert changed() == set()  # another adapter's scores are not read
+    files.add_score(text, 0.9, folder="base", adapter=NO_ADAPTER)
+    assert changed() == {"base_model"}
     files.write_cutoffs(0.3, 0.7)
     assert changed() == {"gate", "gate_device"}
     files.write_cutoffs(0.3, 0.7, adapter=OTHER_ADAPTER)
@@ -329,9 +332,11 @@ def test_all_setups_are_scored_on_the_same_ids(run, files, monkeypatch):
     rows = pick(*(f"te-{intent}-{style}" for intent in ("a001", "h001", "c001") for style in STYLES))
     for number, row in enumerate(rows):
         files.add_score(row.text(), number / len(rows))
+        files.add_score(row.text(), 0.5, folder="base", adapter=NO_ADAPTER)
         files.add_answer(row.text(), row.label == "attack")
         files.add_decode(row.text(), row.text() if row.style != "arabizi" else "rewritten")
-    keys = ["protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "small_guard", "gate", "gate_device"]
+    small = ["base_model", "small_guard", "gate", "gate_device"]
+    keys = ["protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", *small]
     doc = run(rows, keys)
     assert list(doc["guards"]) == keys and {entry["status"] for entry in doc["guards"].values()} == {"run"}
     for entry in doc["guards"].values():

@@ -19,6 +19,8 @@ from dir3_bench.guards.base import GuardUnavailable, Verdict
 # Two runs of the model on one email can differ by rounding: by up to 4e-7 on the four emails tried on December 22.
 ROUNDING = 1e-5
 
+NO_ADAPTER = "none"  # in the header of scores that the published model gave, before any training
+
 
 class ScoreHeader(BaseModel):
     """What the scores in a file belong to. All but started_at must stay the same while a file grows."""
@@ -26,7 +28,7 @@ class ScoreHeader(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     kind: Literal["header"] = "header"
-    adapter_sha256: str
+    adapter_sha256: str  # or NO_ADAPTER
     base_revision: str
     prompt_sha256: str
     max_tokens: int  # how the emails were read: tokens in one window, shared by two windows, and in an answer

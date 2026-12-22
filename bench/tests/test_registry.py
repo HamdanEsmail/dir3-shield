@@ -20,7 +20,7 @@ from dir3_bench.guards.llm_guards import (
     judge_texts,
 )
 from dir3_bench.guards.registry import GUARD_SPECS, BuildContext, build_guard
-from dir3_bench.guards.score_file import ScoreFileGuard
+from dir3_bench.guards.score_file import NO_ADAPTER, ScoreFileGuard
 from dir3_bench.guards.two_tier import Opinion
 from dir3_bench.llm.client import CachedLLM
 
@@ -62,6 +62,7 @@ def test_guard_specs_match_the_plan():
         "judge": (None, False),
         "decode+ara": ("NAMAA-Space/Ara-Prompt-Guard_V1", False),  # the inner guard's model
         "decode+pg2": ("meta-llama/Llama-Prompt-Guard-2-86M", True),
+        "base_model": ("Qwen/Qwen3.5-2B", False),
         "small_guard": ("Qwen/Qwen3.5-2B", False),
         "gate": ("Qwen/Qwen3.5-2B", False),
         "gate_device": ("Qwen/Qwen3.5-2B", False),
@@ -79,6 +80,7 @@ def test_claude_step_marks_the_guards_that_read_claude_answers():
         "decode+ara": "decode",
         "decode+pg2": "decode",
         "judge": "judge",
+        "base_model": None,
         "small_guard": None,
         "gate": "judge",
         "gate_device": None,
@@ -204,6 +206,7 @@ def test_classifier_specs_pin_their_revisions():
         "pg2": pg2,
         "decode+pg2": pg2,
         "judge": None,
+        "base_model": BASE_REVISION,
         "small_guard": BASE_REVISION,
         "gate": BASE_REVISION,
         "gate_device": BASE_REVISION,
@@ -271,6 +274,13 @@ def test_small_guard_reads_the_score_files_of_the_recorded_adapter(files):
     assert guard.check(["two", "one"]) == [Verdict(0.75, "ok"), Verdict(0.25, "ok")]
     with pytest.raises(GuardUnavailable, match="^small_guard: 1 scores missing; "):
         guard.check(["one", "three"])
+
+
+def test_the_model_before_the_training_reads_the_scores_made_without_an_adapter(files):
+    files.add_score("one", 0.25, adapter=NO_ADAPTER, folder="base")
+    files.add_score("one", 0.75, folder="test")  # the trained guard's
+    guard = build_guard("base_model", files.context())  # no run record here: none is needed
+    assert guard.check(["one"]) == [Verdict(0.25, "ok")]
 
 
 def test_small_guard_needs_a_recorded_adapter(files):

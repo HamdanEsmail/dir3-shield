@@ -6,7 +6,8 @@ without the model dependencies installed. The Claude-backed guards (judge,
 decode+ara, decode+pg2, gate) read the committed answer cache only, through
 default_llm(live=False); a decode guard imports torch only when its inner
 classifier is built. The small guard and the two gates read its stored scores,
-so they need no model either.
+so they need no model either. The same model before its training has stored scores
+of its own.
 """
 
 from collections.abc import Callable
@@ -101,6 +102,13 @@ def _small_guard(spec: GuardSpec, ctx: BuildContext) -> Guard:
     from dir3_bench.guards.score_file import ScoreFileGuard
 
     return ScoreFileGuard.from_dir(ctx.scores_path(), recorded_adapter(spec, ctx))
+
+
+def _before_training(spec: GuardSpec, ctx: BuildContext) -> Guard:
+    """The stored scores of the published model."""
+    from dir3_bench.guards.score_file import NO_ADAPTER, ScoreFileGuard
+
+    return ScoreFileGuard.from_dir(ctx.scores_path(), NO_ADAPTER)
 
 
 def recorded_adapter(spec: GuardSpec, ctx: BuildContext) -> str:
@@ -231,6 +239,18 @@ GUARD_SPECS: dict[str, GuardSpec] = {
             builder=_judge,
         ),
         GuardSpec(
+            key="base_model",
+            display="Qwen3.5-2B before the training",
+            model_id=BASE_MODEL,
+            gated=False,
+            built_for=(
+                "the small guard's open 2B model as published, asked the same question without the adapter; it shows "
+                "what the training adds and flags at score 0.5 or more"
+            ),
+            revision=BASE_REVISION,
+            builder=_before_training,
+        ),
+        GuardSpec(
             key="small_guard",
             display="Dir3 small guard (Qwen3.5-2B + LoRA)",
             model_id=BASE_MODEL,
@@ -273,6 +293,7 @@ GUARD_SPECS: dict[str, GuardSpec] = {
 }
 
 
+BASE_KEY = "base_model"
 GATE_KEYS = ("gate", "gate_device")  # they need the cut-offs
 SMALL_GUARD_KEYS = ("small_guard", *GATE_KEYS)  # they read the small guard's stored scores
 

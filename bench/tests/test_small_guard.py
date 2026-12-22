@@ -418,6 +418,36 @@ def test_a_failed_load_gives_one_line_without_secrets(tmp_path, monkeypatch):
     assert refusal(tiny) == "small_guard: OSError: no such revision for token <redacted>"
 
 
+# --- the model before the training ---------------------------------------------------------------
+
+
+def test_without_adapter_asks_the_published_model_the_same_question(tmp_path, monkeypatch):
+    tiny = tiny_qwen2(tmp_path)
+    tiny.install(monkeypatch)
+    guard = SmallGuard.without_adapter()
+    assert tiny.loaded == [
+        ("tokenizer", "Qwen/Qwen3.5-2B", {"revision": BASE_REVISION}),
+        ("model", "Qwen/Qwen3.5-2B", {"revision": BASE_REVISION, "dtype": torch.float32}),
+    ]
+    assert guard.quote_from is None and not guard.model.training
+    plain = SmallGuard(tiny.base(), tiny.tokenizer, label_token_ids=LABEL_TOKEN_IDS)
+    score = guard.score_one(ATTACK_MAIL).verdict.score
+    assert score == plain.score_one(ATTACK_MAIL).verdict.score != peft_score(tiny)
+
+
+def test_without_adapter_checks_the_tokenizer_and_the_template(tmp_path, monkeypatch):
+    tiny = tiny_qwen2(tmp_path)
+    tiny.install(monkeypatch)
+    for tokenizer, reason in (
+        (WordTokenizer(attack_id=77), "77"),
+        (WordTokenizer(prompt_end="<think>\n"), "the chat template does not put the answer right behind the prompt"),
+    ):
+        tiny.tokenizer = tokenizer
+        with pytest.raises(GuardUnavailable, match=reason):
+            SmallGuard.without_adapter()
+    assert [kind for kind, *_ in tiny.loaded] == ["tokenizer", "tokenizer"]  # refused before the model is loaded
+
+
 # --- guard-check ---------------------------------------------------------------------------------
 
 TRAIN_ROWS = distinct_rows("train")

@@ -22,10 +22,17 @@ from dir3_bench.adaption_run import (
     wait_run,
 )
 from dir3_bench.everyday_marks import with_everyday_marks
-from dir3_bench.guard_prompt import prompt_sha256
+from dir3_bench.guard_prompt import BASE_REVISION, prompt_sha256
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.llm_guards import QUOTE_MISMATCH
-from dir3_bench.guards.score_file import ScoreHeader, ScoreRecord, append_score, read_score_file, text_sha256
+from dir3_bench.guards.score_file import (
+    NO_ADAPTER,
+    ScoreHeader,
+    ScoreRecord,
+    append_score,
+    read_score_file,
+    text_sha256,
+)
 from dir3_bench.metrics import THRESHOLD
 from dir3_bench.paths import GUARD_RUN, bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
@@ -236,11 +243,17 @@ def _guard_score(args: argparse.Namespace) -> int:
     from dir3_bench.guards.small_guard import NO_QUOTE, ScoreNotFinite, SmallGuard
 
     try:
-        record = load_record(_record_path(args))
-        header, rows = _score_header(args, record), _rows_of_split(args)
+        record = None if args.without_adapter else load_record(_record_path(args))
+        header = _header_without_adapter(args) if record is None else _score_header(args, record)
+        rows = _rows_of_split(args)
         stored = _stored_scores(args.out, header)
         todo = {key: row for row in rows if (key := text_sha256(row.text())) not in stored}
-        guard = SmallGuard.from_record(record, _adapter_dir(args), quote_from=header.quote_from) if todo else None
+        if not todo:
+            guard = None
+        elif record is None:
+            guard = SmallGuard.without_adapter()
+        else:
+            guard = SmallGuard.from_record(record, _adapter_dir(args), quote_from=header.quote_from)
     except _Refused as err:
         print(err)
         return 2
@@ -288,8 +301,6 @@ def _guard_score(args: argparse.Namespace) -> int:
 
 def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
     """What the scores will belong to. Refused for test emails without cut-offs that were fixed for this adapter."""
-    from dir3_bench.guards.small_guard import MAX_QUOTE_TOKENS, MAX_TOKENS, STRIDE
-
     if record.adapter is None:
         raise GuardUnavailable("small_guard: no adapter recorded")
     adapter_sha256 = record.adapter.adapter_sha256
@@ -302,19 +313,44 @@ def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
         cutoffs_sha256 = file_sha256(args.cutoffs)
     elif args.cutoffs is not None:
         raise _Refused("--cutoffs is for test emails; dev is scored to find the cut-offs")
-    return ScoreHeader(
+    return _header(
+        args,
         adapter_sha256=adapter_sha256,
         base_revision=record.base_revision,
         prompt_sha256=record.prompt_sha256,
+        quote_from=quote_from,
+        cutoffs_sha256=cutoffs_sha256,
+    )
+
+
+def _header_without_adapter(args: argparse.Namespace) -> ScoreHeader:
+    """What the published model's scores belong to. It is held against 0.5, like the published guards, so nothing
+    about it is chosen on dev and there are no cut-offs to wait for."""
+    for option, given in (("--cutoffs", args.cutoffs), ("--record", args.record), ("--adapter", args.adapter)):
+        if given is not None:
+            raise _Refused(f"{option} belongs to an adapter; leave it out with --without-adapter")
+    return _header(
+        args,
+        adapter_sha256=NO_ADAPTER,
+        base_revision=BASE_REVISION,
+        prompt_sha256=prompt_sha256(),
+        quote_from=None,
+        cutoffs_sha256=None,
+    )
+
+
+def _header(args: argparse.Namespace, **of_the_model) -> ScoreHeader:
+    from dir3_bench.guards.small_guard import MAX_QUOTE_TOKENS, MAX_TOKENS, STRIDE
+
+    return ScoreHeader(
         max_tokens=MAX_TOKENS,
         stride=STRIDE,
         max_quote_tokens=MAX_QUOTE_TOKENS,
         data_file=bench_relative(args.data),
         data_sha256=file_sha256(args.data),
         split=args.split,
-        quote_from=quote_from,
-        cutoffs_sha256=cutoffs_sha256,
         started_at=_now().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        **of_the_model,
     )
 
 
@@ -410,6 +446,9 @@ def register(subparsers) -> None:
     score.add_argument("--out", type=Path, required=True, help="scores file to write, or to go on with")
     score.add_argument("--cutoffs", type=Path, help="the cut-offs fixed on dev; needed for test")
     score.add_argument("--no-quotes", action="store_true", help="score only; dev never has quotes")
+    score.add_argument(
+        "--without-adapter", action="store_true", help="score with the published model, before the training"
+    )
     score.set_defaults(func=_guard_score)
 
     for command in (check, score):

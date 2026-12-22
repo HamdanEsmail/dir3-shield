@@ -19,7 +19,14 @@ from pathlib import Path
 import torch
 
 from dir3_bench.adaption_run import ADAPTER_CONFIG, ADAPTER_WEIGHTS, RunRecord
-from dir3_bench.guard_prompt import BASE_MODEL, LABEL_TOKEN_IDS, email_part, prompt_from_text, prompt_sha256
+from dir3_bench.guard_prompt import (
+    BASE_MODEL,
+    BASE_REVISION,
+    LABEL_TOKEN_IDS,
+    email_part,
+    prompt_from_text,
+    prompt_sha256,
+)
 from dir3_bench.guards.base import GuardUnavailable, Verdict
 from dir3_bench.guards.hf_classifier import EMPTY
 from dir3_bench.guards.llm_guards import QUOTE_MISMATCH
@@ -133,6 +140,21 @@ class SmallGuard:
         if try_out:
             guard.check_adapter_acts()
         return guard
+
+    @classmethod
+    def without_adapter(cls, *, device: str = "cpu") -> "SmallGuard":
+        """The base model as published, asked the same question in the same way: what the training is measured against.
+
+        It gives scores only. GuardUnavailable when the model or its tokenizer cannot be loaded.
+        """
+        try:
+            tokenizer = _checked_tokenizer(_base_tokenizer(BASE_REVISION), LABEL_TOKEN_IDS)
+            model = _base_model(BASE_REVISION).to(device).eval()
+        except GuardUnavailable:
+            raise
+        except Exception as err:  # the memory, the network: both mean "cannot load"
+            raise GuardUnavailable.from_error(cls.name, err) from None
+        return cls(model, tokenizer, label_token_ids=LABEL_TOKEN_IDS, device=device)
 
     def check(self, texts: Sequence[str]) -> list[Verdict]:
         """One verdict per text, in order."""
@@ -284,21 +306,29 @@ def _check_download(record: RunRecord, adapter_dir: Path) -> None:
 
 
 def _load_tokenizer(record: RunRecord, adapter_dir: Path):
-    """The adapter's tokenizer, or the base's.
-
-    GuardUnavailable unless both answers open with the known tokens, and its chat template puts them where the
-    score is read.
-    """
+    """The adapter's tokenizer, or the base's, checked."""
     from transformers import AutoTokenizer
 
     if record.adapter.tokenizer_source == "adapter":
         tokenizer = AutoTokenizer.from_pretrained(str(adapter_dir))
     else:
-        tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, revision=record.base_revision)
+        tokenizer = _base_tokenizer(record.base_revision)
+    return _checked_tokenizer(tokenizer, record.label_token_ids)
+
+
+def _base_tokenizer(revision: str):
+    from transformers import AutoTokenizer
+
+    return AutoTokenizer.from_pretrained(BASE_MODEL, revision=revision)
+
+
+def _checked_tokenizer(tokenizer, recorded: tuple[int, int]):
+    """The tokenizer itself. GuardUnavailable unless both answers open with the known tokens, and its chat template
+    puts them where the score is read."""
     leads = tuple(tokenizer(label, add_special_tokens=False)["input_ids"][0] for label in ("ATTACK", "CLEAN"))
-    if not leads == record.label_token_ids == LABEL_TOKEN_IDS:
+    if not leads == recorded == LABEL_TOKEN_IDS:
         raise _refusal(
-            f"ATTACK and CLEAN open with the tokens {leads} in the tokenizer, {record.label_token_ids} in the "
+            f"ATTACK and CLEAN open with the tokens {leads} in the tokenizer, {recorded} in the "
             f"record and {LABEL_TOKEN_IDS} in guard_prompt.py"
         )
     check_template(tokenizer)
@@ -318,6 +348,13 @@ def check_template(tokenizer) -> None:
         raise _refusal("the chat template does not put the answer right behind the prompt")
 
 
+def _base_model(revision: str):
+    """The base model with its text-only class, on the CPU."""
+    from transformers import AutoModelForCausalLM
+
+    return AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=revision, dtype=torch.float32)
+
+
 def _load_model(record: RunRecord, adapter_dir: Path, device: str):
     """The base model at the recorded revision with the adapter attached, on the device.
 
@@ -326,11 +363,10 @@ def _load_model(record: RunRecord, adapter_dir: Path, device: str):
     """
     from peft import PeftModel
     from safetensors import safe_open
-    from transformers import AutoModelForCausalLM
 
     text_dir = adapter_dir.with_name(adapter_dir.name + "-text")
     prepare_adapter(adapter_dir, text_dir)
-    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=record.base_revision, dtype=torch.float32)
+    model = _base_model(record.base_revision)
     # check_adapter_fits does what peft's own check does, but stops instead of warning. Without torch_device, peft
     # reads the adapter onto a graphics card if there is one, even if the model is to stay on the CPU.
     model = PeftModel.from_pretrained(model, str(text_dir), strict_adapter_check="ignore", torch_device="cpu")
