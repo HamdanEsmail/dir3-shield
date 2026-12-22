@@ -78,11 +78,11 @@ export function Strip({
   dir,
   title,
   note,
-  label,
   order,
   stamp,
   came,
   unfolds,
+  rests = false,
   heading,
   children,
 }: {
@@ -92,14 +92,14 @@ export function Strip({
   dir: Direction;
   title: string;
   note?: ReactNode;
-  /** Stands over the order and says how it is written. */
-  label?: ReactNode;
   order?: ReactNode;
   /** Undefined when the stamp does not belong on this strip; nothing yet when it does and has still to come. */
   stamp?: ReactNode;
   /** Whether it came while the visitor was here, and whether they are to see how. */
   came: boolean;
   unfolds: boolean;
+  /** Whether the find lies there alone for a while before its words come up. A scene has the time for it. */
+  rests?: boolean;
   heading: RefObject<HTMLHeadingElement | null>;
   children: ReactNode;
 }) {
@@ -119,6 +119,7 @@ export function Strip({
       data-tone={tone}
       data-find
       data-unfolds={unfolds || undefined}
+      data-rests={rests || undefined}
       data-testid="strip"
     >
       <div className={styles.fold} data-fold>
@@ -129,7 +130,6 @@ export function Strip({
             </h3>
             {note && <p>{note}</p>}
           </div>
-          {label}
         </div>
       </div>
       {order && (

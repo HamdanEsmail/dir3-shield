@@ -1,0 +1,8 @@
+.foot {
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: 0 var(--edge) 28px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}

@@ -1,0 +1,151 @@
+/* As dark as the question before it: the place where the visitor goes on stays the strongest on the page. */
+.ending {
+  --on-ink: color-mix(in srgb, var(--paper) 82%, var(--ink));
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ending :focus-visible {
+  outline-color: var(--paper);
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--on-ink);
+}
+
+.boxes {
+  display: flex;
+  gap: 5px;
+}
+
+.boxes > span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid color-mix(in srgb, var(--paper) 45%, var(--ink));
+  border-radius: var(--radius-tag);
+}
+
+.boxes > [data-been] {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.ending h3 {
+  margin: 10px 0 4px;
+  font-size: calc(26px - var(--heading-less));
+  line-height: 34px;
+}
+
+.ending h3 + p {
+  text-wrap: balance;
+}
+
+.ending p + p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--on-ink);
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.go {
+  flex: 1 0 100%;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 4px 20px;
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.go:hover {
+  background: color-mix(in srgb, var(--paper) 88%, var(--ink));
+}
+
+.ways button,
+.skip {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.ways button[data-waits] {
+  visibility: hidden;
+}
+
+/* At the lower edge of a small screen it is only as high as it has to be. */
+@media (width < 1200px) {
+  .ending {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 24px;
+    min-height: 0;
+    padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+  }
+
+  .ending > * {
+    grid-column: 1;
+  }
+
+  .done {
+    justify-content: start;
+  }
+
+  .ending h3 {
+    margin: 2px 0;
+    font-size: calc(21px - var(--heading-less));
+    line-height: 28px;
+  }
+
+  .ending .ways {
+    grid-area: 1 / 2 / span 4;
+    max-width: 260px;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@media (width < 660px) {
+  .ending {
+    display: block;
+  }
+
+  .text {
+    display: none;
+  }
+
+  .ending .ways {
+    max-width: none;
+    margin-top: 8px;
+  }
+}

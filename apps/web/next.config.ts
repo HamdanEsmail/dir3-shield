@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/", destination: "/en", permanent: false },
-      { source: "/:page(try|evidence|record)", destination: "/en/:page", permanent: false },
+      { source: "/:page(how|try|evidence|record)", destination: "/en/:page", permanent: false },
     ];
   },
 

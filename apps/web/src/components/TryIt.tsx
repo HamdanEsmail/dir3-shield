@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cleanEmail } from "@dir3/gate/clean";
 import { segments } from "@dir3/gate/passages";
-import { count, results, setupOf, stoppedIn, ways } from "@/evidence";
+import { count, results, setupOf, stoppedInAll } from "@/evidence";
 import { useReady } from "@/live/useReady";
 import { type Trouble, useDeviceOnly, useSession, useView } from "@/live/useSession";
+import { arriveAt } from "@/live/useVisit";
 import { type Locale, fill, stringsFor } from "@/strings";
 import { examples } from "@/view/examples";
 import type { LetterView } from "@/view/types";
@@ -96,6 +97,7 @@ export function TryIt({ locale }: { locale: Locale }) {
     if (answer.ok) {
       const { letter, checkId, ms } = answer;
       put({ result: { letter, checkId, ms, at: new Date().toISOString(), deviceOnly, report: null } });
+      arriveAt(3);
     } else if (answer.reason === "too_many") {
       const ms = answer.retryAfterMs ?? 0;
       return { kind: "wait", limit: ms <= 60_000 ? "checks" : ms <= 3_600_000 ? "checksHour" : "checksToday", ms };
@@ -119,7 +121,6 @@ export function TryIt({ locale }: { locale: Locale }) {
         <div>
           <h1 className={styles.title}>{s.title}</h1>
           <p className={styles.text}>{s.text}</p>
-          <Tally locale={locale} />
           <fieldset className={styles.form} disabled={!ready}>
             <legend className="unseen">{s.title}</legend>
             <ul className={styles.examples} aria-label={s.examples}>
@@ -184,26 +185,14 @@ export function TryIt({ locale }: { locale: Locale }) {
                 {s.check}
               </button>
               <div className={styles.state} role="status">
-                {checking && <p>{s.checking}</p>}
+                {checking && <p>{deviceOnly ? s.checkingAlone : s.checking}</p>}
                 {checking && <Slow text={s.slow} />}
                 {problem && <p data-testid="problem">{problem}</p>}
                 {/* The stamp says it to those who see the sheet. */}
                 {result && <p className="unseen">{all.state[result.letter.check?.flagged ? "stopped" : "cleared"]}</p>}
               </div>
             </div>
-            <p className={styles.note}>{s.note}</p>
-            <div className={styles.device}>
-              <DeviceOnly
-                on={view ? view.onDeviceOnly : null}
-                disabled={checking}
-                locale={locale}
-                onChange={(on) => {
-                  // What was found does not hold for the other setting.
-                  put({ result: null });
-                  turnDeviceOnly(on);
-                }}
-              />
-            </div>
+            <p className={styles.note}>{s.noRealMail}</p>
           </fieldset>
         </div>
 
@@ -212,13 +201,27 @@ export function TryIt({ locale }: { locale: Locale }) {
           {result?.checkId && <Doubt result={result} disabled={isBusy("report")} locale={locale} onReport={() => reportIt(result)} />}
           {result?.letter.check && <ScoreBar check={result.letter.check} ms={result.ms} locale={locale} />}
         </div>
+
+        <div className={styles.more}>
+          <Tally locale={locale} />
+          <DeviceOnly
+            on={view ? view.onDeviceOnly : null}
+            disabled={checking}
+            locale={locale}
+            onChange={(on) => {
+              // What was found does not hold for the other setting.
+              put({ result: null });
+              turnDeviceOnly(on);
+            }}
+          />
+          <p className={styles.note}>{s.note}</p>
+        </div>
       </div>
     </Page>
   );
 }
 
-const [gate] = [setupOf(results, "gate")!];
-const attacks = ways.flatMap((way) => stoppedIn(gate.stopped[way]).attacks);
+const { attacks } = stoppedInAll(setupOf(results, "gate")!);
 
 /** What all visitors have done so far. It changes while the page is open. */
 function Tally({ locale }: { locale: Locale }) {

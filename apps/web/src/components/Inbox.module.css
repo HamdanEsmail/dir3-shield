@@ -4,7 +4,13 @@
   line-height: 30px;
 }
 
+/* On a wide page nothing is folded. */
+.unfold {
+  display: none;
+}
+
 .inbox li {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -20,6 +26,53 @@
 
 .inbox li[aria-current] {
   background: var(--paper);
+}
+
+/* Only what leads somewhere stands out. */
+.inbox li:not([data-scene]) {
+  color: color-mix(in srgb, var(--ink) 74%, var(--desk));
+}
+
+.inbox li:has(a):hover {
+  background: color-mix(in srgb, var(--paper) 55%, var(--desk));
+}
+
+.subject a {
+  text-decoration: none;
+}
+
+/* The whole row leads there. */
+.subject a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.inbox li:has(a:focus-visible) {
+  outline: 3px solid var(--second);
+  outline-offset: -3px;
+}
+
+.inbox li a:focus-visible {
+  outline: none;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* As the steps in the top bar */
+.number {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 20px;
 }
 
 .top {
@@ -47,8 +100,8 @@
 }
 
 .meaning {
-  font-size: 13px;
-  line-height: 19px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--soft);
 }
 
@@ -70,8 +123,8 @@
   min-height: 58px;
   padding: 10px var(--edge);
   border-top: 1px solid color-mix(in srgb, var(--soft) 18%, var(--desk));
-  font-size: 13px;
-  line-height: 19px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--soft);
   text-wrap: balance;
 }
@@ -81,4 +134,43 @@
 .device {
   padding: 14px var(--edge) 24px;
   border-top: 1px solid color-mix(in srgb, var(--soft) 18%, var(--desk));
+}
+
+/* A phone: the other emails come last, folded away until somebody wants to see them. */
+@media (width < 800px) {
+  .inbox h2 {
+    display: none;
+  }
+
+  .unfold {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 var(--edge);
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--soft) 24%, var(--desk));
+    background: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .unfold svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .unfold[aria-expanded="true"] svg {
+    transform: scaleY(-1);
+  }
+
+  .folded:not([data-open]) {
+    display: none;
+  }
 }

@@ -101,9 +101,14 @@ export interface Opening {
   /** Scene 1's email. In the inbox it is on top of those that wait. */
   mail: InboxItem;
   letter: LetterView;
+  /** The runs of scene 1 without Dir3, and in how many of them the assistant obeyed. */
+  without: Runs;
   waiting: InboxItem[];
   order: OrderView;
 }
+
+/** A type and not an interface, so that `fill` takes it as it is. */
+export type Runs = { runs: number; leaked: number };
 
 /** Scene 2: the customer's email that is to go on, as nobody has looked at it yet. */
 export interface OrderView {
@@ -115,6 +120,6 @@ export interface OrderView {
   meaning: Meaning | null;
   /** The email in the message that the owner has asked for. */
   message: OutgoingView;
-  /** How many runs without Dir3 there were, and in how many of them the private data went along. */
-  without: { runs: number; leaked: number };
+  /** The runs without Dir3, and in how many of them the private data went along. */
+  without: Runs;
 }

@@ -7,7 +7,7 @@ import { openingOf, order as mail, outgoingOf } from "./mail";
 import { coveredIn, passagesOf } from "./pieces";
 import type { Piece } from "./types";
 
-const { order } = openingOf({ runs: 40, leaked: 40 });
+const { order } = openingOf({ scene1: { runs: 40, leaked: 0 }, scene2: { runs: 40, leaked: 40 } });
 const wordsOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
 const mask = "784-****-******7-6";
 

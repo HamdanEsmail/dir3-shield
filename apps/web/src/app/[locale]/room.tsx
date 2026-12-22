@@ -11,7 +11,7 @@ export function Room({ locale, scene }: { locale: Locale; scene: SceneNumber }) 
     <LiveRoom
       locale={locale}
       scene={scene}
-      opening={openingOf(withoutDir3("scene-2"))}
+      opening={openingOf({ scene1: withoutDir3("scene-1"), scene2: withoutDir3("scene-2") })}
       standIn={{ assistant: answers.standIn, guard: scores.standIn || cutoffs.standIn }}
     />
   );

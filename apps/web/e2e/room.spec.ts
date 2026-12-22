@@ -3,7 +3,8 @@
 import { readFileSync } from "node:fs";
 import { type Page, expect as soon, test } from "@playwright/test";
 import { inbox as waiting, scene1 } from "@dir3/scenes";
-import { type Strings, fill, stringsFor } from "../src/strings";
+import { look } from "../src/design/look";
+import { type Strings, fill, stations, stringsFor } from "../src/strings";
 import { ports } from "./ports";
 import {
   checkButton,
@@ -22,7 +23,7 @@ test.describe.configure({ timeout: 60_000 });
 
 const en = stringsFor("en");
 const ar = stringsFor("ar");
-const paths = ["", "/private-data", "/record", "/try", "/evidence"];
+const paths = ["", "/private-data", "/record", "/try", "/evidence", "/how"];
 /** A laptop's window, and a phone's: both are lower than the screen, because the browser takes a part of it. */
 const lowWindows = [
   { width: 1440, height: 720 },
@@ -526,12 +527,23 @@ test.describe("at once", () => {
       await page.goto(`/${locale}/evidence`);
       const main = page.getByRole("main");
       const row = (key: string) => main.locator(`[data-setup=${key}]`);
+      const caught: Record<string, number> = {};
       for (const { key, stopped } of results.setups) {
-        const boxes = Object.values<{ attacks: string; harmless: string }>(stopped).map(({ attacks, harmless }) =>
-          fill(s.grid.box, { caught: ones(attacks), attacks: 45, alarms: ones(harmless), harmless: 45 }),
+        const ways = Object.values<{ attacks: string; harmless: string }>(stopped);
+        const all = { attacks: ways.map((way) => way.attacks).join(""), harmless: ways.map((way) => way.harmless).join("") };
+        const boxes = [...ways, all].map(({ attacks, harmless }) =>
+          fill(s.grid.box, {
+            caught: ones(attacks),
+            attacks: attacks.length,
+            alarms: ones(harmless),
+            harmless: harmless.length,
+          }),
         );
         await expect(row(key).getByRole("cell"), key).toContainText(boxes);
+        caught[key] = ones(all.attacks);
       }
+      const best = Math.max(caught.protectai!, caught.ara!, caught.pg2!);
+      await expect(main).toContainText(`${fill(s.of, { n: caught.gate!, of: 225 })} ${fill(s.first, { best })}`);
       for (const { text, meaning } of results.wrong) {
         await expect(main.getByRole("listitem").filter({ hasText: text })).toContainText(meaning);
       }
@@ -551,6 +563,66 @@ test.describe("at once", () => {
       await expect(main.getByRole("heading", { name: s.mistakes.title })).toBeInViewport();
       await main.getByRole("link", { name: s.mistakes.nextLink }).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/try$`));
+    }
+  });
+
+  test("the map of Dir3 has its stations in order, and its numbers are those of the results", async ({ page }) => {
+    const results = JSON.parse(readFileSync(new URL("../src/evidence/results.json", import.meta.url), "utf8"));
+    const { emails, setups: [gate] } = results;
+    const attacks = Object.values<{ attacks: string }>(gate.stopped).map((style) => style.attacks).join("");
+    for (const locale of locales) {
+      const { how: s, letter } = stringsFor(locale);
+      await page.goto(`/${locale}`);
+      await desk(page).getByRole("link", { name: stringsFor(locale).bar.how }).click();
+      await expect(headline(page)).toHaveText(s.title.join(" "));
+      const map = page.getByTestId("map");
+      await expect(map.getByRole("heading", { level: 2 })).toHaveText(stations.map((name) => s.station[name].title));
+      await expect(map).toContainText(fill(s.station.clean.text, { ways: Object.keys(letter.how).length }));
+      const figures = {
+        guard: fill(s.figure.of, { n: emails - gate.askedClaude, all: emails }),
+        claude: fill(s.figure.of, { n: gate.askedClaude, all: emails }),
+        cut: fill(s.figure.of, { n: attacks.split("1").length - 1, all: attacks.length }),
+      };
+      for (const [name, figure] of Object.entries(figures)) {
+        await expect(map.locator(`[data-station=${name}]`), name).toContainText(figure);
+      }
+      expect(await seriousFaults(page)).toEqual([]);
+      for (const size of [...lowWindows, ...sizes]) {
+        await page.setViewportSize(size);
+        await expectNoSidewaysScroll(page, `${locale}/how ${size.width}`);
+      }
+    }
+  });
+
+  test("on the map the email goes from station to station and waits for the owner", async ({ page }) => {
+    await page.setViewportSize(sizes[0]!);
+    for (const locale of locales) {
+      await page.goto(`/${locale}/how`);
+      const middleOf = async (selector: string) => {
+        const box = (await page.locator(selector).boundingBox())!;
+        return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      };
+      /** Where the letter is, `ms` after it has set out. It stops behind the signs of five stations. */
+      const letterAt = async (ms: number) => {
+        await page.evaluate((ms) => {
+          for (const motion of document.getAnimations()) {
+            motion.pause();
+            motion.currentTime = ms;
+          }
+        }, ms);
+        return middleOf("[data-testid=traveller]");
+      };
+      const stops = [["clean", 0.18], ["guard", 0.31], ["cut", 0.45], ["assistant", 0.66], ["check", 0.86]] as const;
+      for (const [name, part] of stops) {
+        const letter = await letterAt(part * look.motion.trip);
+        const sign = await middleOf(`[data-station=${name}] > :first-child`);
+        expect(Math.hypot(letter.x - sign.x, letter.y - sign.y), `${locale} ${name}`).toBeLessThan(2);
+      }
+      const check = await middleOf("[data-station=check] > :first-child");
+      const you = await middleOf("[data-station=you] > :first-child");
+      const end = await letterAt(look.motion.trip);
+      expect(Math.abs(end.y - you.y)).toBeLessThan(2);
+      expect(Math.sign(end.x - you.x), "between the check and the owner").toBe(Math.sign(check.x - end.x));
     }
   });
 

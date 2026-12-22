@@ -50,7 +50,7 @@
 }
 
 .ask > :first-child,
-.message > p {
+.to {
   color: var(--on-ink);
 }
 
@@ -78,10 +78,31 @@
   margin-top: 3px;
 }
 
-.message > p {
+.to {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 8px;
   font-size: 14px;
+}
+
+.to p {
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/* Its lines are as high as the address, and a finger still finds it. */
+.to button {
+  flex: none;
+  margin-block: -11px;
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
 .draft {
@@ -101,31 +122,32 @@
   margin-top: 11px;
 }
 
-.draft button {
-  position: relative;
-  width: 100%;
-  min-height: 44px;
-  border: 0;
-  background: none;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
+/* Four lines are enough to see what kind of message it is. */
+.draft:not([data-whole]) > div {
+  max-height: 118px;
+  overflow: hidden;
 }
 
 /* The text goes on under this edge. */
-.draft button::before {
+.draft[data-cut]::after {
   content: "";
   position: absolute;
-  inset: -24px 0 100%;
+  inset: auto 0 0;
+  height: 34px;
   background: linear-gradient(transparent, var(--ground));
 }
 
 .answers {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 4px;
+}
+
+.answers p {
+  width: 100%;
+  font-size: 14px;
+  color: var(--on-ink);
 }
 
 .answers button {
@@ -149,60 +171,6 @@
   color: var(--ink);
 }
 
-/* What came of it */
-
-.result {
-  padding: 22px;
-  border: 1px solid color-mix(in srgb, var(--soft) 30%, var(--desk));
-}
-
-.result h3 {
-  font-size: calc(20px - var(--heading-less));
-  line-height: 28px;
-}
-
-.result p {
-  margin-top: 4px;
-  font-size: 14px;
-  color: var(--soft);
-}
-
-.next {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 20px;
-  margin-top: 16px;
-}
-
-.next a {
-  display: grid;
-  place-items: center;
-  min-height: 48px;
-  padding: 4px 20px;
-  border-radius: var(--radius-control);
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-.next a:hover {
-  background: color-mix(in srgb, var(--ink) 88%, var(--paper));
-}
-
-.next button {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
 /* Below 1200 px the question lies across the page, as low as it can be, because it covers a part of the letter. */
 @media (width < 1200px) {
   .question {
@@ -222,14 +190,9 @@
     line-height: 34px;
   }
 
-  .message > p {
+  .to {
     margin-bottom: 5px;
     line-height: 20px;
-  }
-
-  .draft:not([data-whole]) > div {
-    max-height: 40vh;
-    overflow: hidden;
   }
 
   .draft > div {
@@ -238,37 +201,16 @@
     line-height: 20px;
   }
 
+  .draft:not([data-whole]) > div {
+    max-height: 99px;
+  }
+
   .draft p + p {
     margin-top: 10px;
   }
 
   .answers {
     margin-top: 2px;
-  }
-
-  .result {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
-    padding: 14px 20px max(14px, env(safe-area-inset-bottom));
-    border-width: 1.5px 0 0;
-    border-color: var(--ink);
-    background: var(--paper);
-  }
-
-  .result h3 {
-    font-size: calc(18px - var(--heading-less));
-    line-height: 24px;
-  }
-
-  .result p {
-    margin-top: 0;
-  }
-
-  .next {
-    flex: none;
-    margin-top: 0;
   }
 }
 
@@ -301,23 +243,9 @@
   }
 }
 
-/* A phone. In a low window the reply gives way, so that the find's meaning can be read above the question. */
+/* A phone. The question leaves the find in sight above it. */
 @media (width < 800px) {
   .draft:not([data-whole]) > div {
-    max-height: min(176px, 23vh);
-  }
-}
-
-@container (width < 480px) {
-  .result {
-    flex-wrap: wrap;
-  }
-
-  .next {
-    width: 100%;
-  }
-
-  .next a {
-    flex: 1;
+    max-height: min(99px, 14vh);
   }
 }

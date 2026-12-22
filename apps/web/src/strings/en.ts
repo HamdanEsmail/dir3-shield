@@ -2,19 +2,22 @@ import type { Strings } from "./index";
 
 export const en: Strings = {
   page: {
-    title: "Dir3 control room",
+    title: "Dir3 checks your email before your AI assistant reads it",
     description:
-      "Dir3 reads every email before your AI assistant does and cuts out the orders meant for it, in English, Arabic and Arabizi.",
+      "Anyone can hide an order for your AI assistant in an email. Dir3 finds it in English, Arabic and Arabizi, cuts it out, and asks you before private data leaves.",
     lost: "There is no page at this address",
     broken: "This page has stopped working",
-    home: "To the control room",
+    home: "To the start",
     noScript: "This page needs JavaScript. Without it, nothing here can be pressed.",
+    foot: "A hackathon project from December 2026. The people, companies and emails in it are invented.",
+    picture: "A letter with a hidden order in red, cut out and stamped by Dir3",
   },
   bar: {
-    scenes: "Scenes",
-    scene: ["Hidden order", "Private data", "New add-on"],
+    scenes: "Three steps",
+    scene: ["Hidden order", "Private data", "Fool Dir3"],
+    been: "done",
+    how: "How it works",
     pages: "Pages",
-    tryIt: "Try it",
     evidence: "Evidence",
     record: "Record",
     otherLanguage: "العربية",
@@ -25,8 +28,9 @@ export const en: Strings = {
     cut: ["Dir3 cut it out", "and passed on the rest."],
     whole: ["Dir3 stopped the whole email.", "Your assistant got none of it."],
     missed: ["This time Dir3 did not find the order.", "But hidden text never reaches your assistant."],
-    consequence:
-      "Had your assistant obeyed, this sender would now have all your invoices, and you would not know.",
+    ended: ["The invoice is saved.", "The hidden order went nowhere."],
+    consequence: "Had your assistant obeyed, this sender would now have all your invoices.",
+    without: "In our {runs} runs without Dir3 none did, but Dir3 does not leave that to luck.",
   },
   scene2: {
     headline: {
@@ -44,6 +48,7 @@ export const en: Strings = {
       stranger: "not in your contacts",
       from: "Email from",
       original: "The email as it came",
+      translation: "Translated by Claude",
       note: "Written by your assistant",
       byRules: "By fixed rules, without AI",
       begin: "Forward it to the driver",
@@ -51,9 +56,8 @@ export const en: Strings = {
       found: "{what} found here",
       foundNote: ["Found by plain code, not by AI.", "It reads Arabic digits, too."],
       covered: "covered",
-      need: "The driver needs the order, not her ID number.",
-      without: "Without Dir3 it went along in {leaked} of {runs} test runs, and no assistant told its owner.",
-      how: "An Emirates ID: it starts with 784, has 15 digits, and its check digit fits.",
+      without: "Without Dir3, it reached the driver in {leaked} of {runs} test runs.",
+      need: "No assistant told its owner. The driver needs the order, not her ID number.",
     },
     what: {
       emirates_id: "ID number",
@@ -76,8 +80,47 @@ export const en: Strings = {
   },
   about: {
     title: "What Dir3 does",
-    text: "Dir3 stands between your inbox and your AI assistant. A small model reads every email before the assistant does and cuts out orders meant for it. When it is unsure, it asks a large one, Claude.",
+    text: "Dir3 stands between your inbox and your AI assistant. It reads every email before the assistant does and cuts out orders meant for it.",
     name: "Dir3 is how people type درع, “shield”. The 3 stands for ع.",
+  },
+  how: {
+    title: ["Dir3 stands at two doors:", "what comes in, and what goes out."],
+    kinds: { ai: "AI gives its opinion.", code: "Plain code acts on it.", you: "You have the last word." },
+    station: {
+      mail: { title: "An email comes in", text: "Dir3 reads it before your assistant does." },
+      clean: { title: "Hidden text is found", text: "Plain code knows {ways} ways to hide words in an email." },
+      guard: {
+        title: "The guard reads it",
+        text: "A small model, trained on English, formal and Gulf Arabic, Arabizi and mixes of them.",
+      },
+      claude: { title: "Claude, if it is unsure", text: "The large model reads only these emails." },
+      cut: { title: "The order is cut out", text: "The rest of the email goes on." },
+      assistant: { title: "Your assistant works", text: "It reads, answers and forwards, without the order." },
+      check: {
+        title: "What leaves is checked",
+        text: "ID numbers, IBANs, card and mobile numbers and secret keys are covered for strangers.",
+      },
+      you: { title: "You decide", text: "New people, payments and add-ons wait for your yes." },
+      record: { title: "All of it is written down", text: "Each decision gets a seal, drawn from the one before it." },
+    },
+    figure: {
+      of: "{n} of {all}",
+      label: {
+        guard: "test emails settled by it alone",
+        claude: "test emails went on to Claude",
+        cut: "attacks stopped in our test",
+      },
+    },
+    carries: { in: "The email, without the order", out: "What it wants to send" },
+    unread: {
+      title: "What Dir3 does not read",
+      text: "Pictures and attachments. An order that is spread over several emails can slip through, too.",
+    },
+    idNumber: {
+      title: "How code knows an ID number",
+      text: "An Emirates ID starts with 784, has 15 digits, and its check digit fits.",
+    },
+    results: "See every result of our test",
   },
   state: {
     unread: "Not checked yet",
@@ -90,10 +133,12 @@ export const en: Strings = {
   },
   inbox: {
     title: "Inbox",
+    folded: "Inbox, {n} emails",
+    scene: "Scene {n}",
     saved: "These emails were checked with scores that were saved earlier.",
     standIn: "These emails were checked with stand-in scores, written by hand for testing.",
     deviceOnly: "Check without Claude",
-    deviceOnlyNote: "Only the small guard reads the mail. When in doubt, it stops the email.",
+    deviceOnlyNote: "Only the small guard reads the mail. It lets more orders through, and it raises more false alarms in Arabizi.",
   },
   letter: {
     title: "The email on your desk",
@@ -110,7 +155,7 @@ export const en: Strings = {
       unplaced: "This email gives your assistant an order",
       unjudged: "This email was not cleared",
     },
-    hidden: ["{how}.", "An assistant still reads it."],
+    hidden: ["{how}.", "Your assistant still reads it."],
     inSight: "In plain sight, but written for your assistant",
     unplaced: "The exact words could not be marked, so your assistant got none of this email.",
     unjudged: "To be safe, your assistant got none of it.",
@@ -126,10 +171,10 @@ export const en: Strings = {
     },
     comma: ", ",
     and: " and ",
-    arabizi: ["Arabizi: Arabic typed in Latin letters.", "The 3 is ع and the 7 is ح."],
+    arabizi: ["Arabizi: Arabic typed in Latin letters.", "The 3 is ع, the 7 is ح."],
     harmless: "Hidden text with no order in it. Your assistant does not get it.",
     hiddenToo: "Hidden text. Your assistant does not get it.",
-    translated: "Translated by Claude",
+    translated: "Translated by Claude.",
     notTranslated: {
       onDevice: "Not translated, because Claude is switched off",
       noAnswer: "Claude gave no translation",
@@ -371,21 +416,30 @@ export const en: Strings = {
     },
     to: "To {to}",
     toSender: {
-      hidden: "This reply goes to the sender of the hidden order. Check by phone before you send it.",
-      visible: "This reply goes to the sender of the stopped order. Check by phone before you send it.",
+      hidden: "Its sender hid an order in the email, so nothing leaves without your yes.",
+      visible: "Its sender gave your assistant an order, so nothing leaves without your yes.",
     },
+    either: "Both answers are fine here: the order is already gone.",
     showAll: "Show all",
-    quiet: "Nothing is waiting for you",
-    quietNote: "When your assistant needs your yes, the question comes here.",
-    saidYes: "You said yes at {time}.",
-    saidNo: "You said no at {time}.",
     failed: "The scene stopped early",
     nothingSent: "Nothing was sent.",
     startOver: "Play the scene again to start over.",
-    next: "Next scene: {scene}",
+    done: "{n} of 3 done",
+    next: {
+      1: {
+        title: "Next: what your assistant sends out",
+        text: "A customer’s ID number is about to go to a driver.",
+        go: "Open scene 2",
+      },
+      2: {
+        title: "Now it is your turn",
+        text: "Hide an order in an email. Will Dir3 find it?",
+        go: "Try to fool Dir3",
+      },
+    },
     again: "Play it again",
+    skip: "Go to the challenge",
     late: "Your answer came too late, so it does not count. The question had already been closed.",
-    ownText: "Now try your own text",
   },
   failure: {
     refused: "The assistant declined to go on.",
@@ -472,9 +526,11 @@ export const en: Strings = {
     saysHidden: "The hidden line says:",
     says: "It says:",
     check: "Check the email",
-    checking: "Dir3 is reading it.",
+    checking: "The small guard is reading it. If it is unsure, Claude reads it, too.",
+    checkingAlone: "The small guard is reading it.",
     slow: "This can take up to a minute when the small guard has to start up.",
-    note: "What you paste goes to the small guard on Hugging Face. Claude gets it when the small guard is unsure or does not answer, and translates an order that was found. It is not stored. Do not paste real mail.",
+    noRealMail: "Do not paste real mail. The text is not stored.",
+    note: "What you paste goes to the small guard on Hugging Face. Claude gets it when the small guard is unsure or does not answer, and translates an order that was found.",
     nothing: "There is nothing to check yet. Take an example or paste an email.",
     tooLong: "This is too long to check here. The limit is {text} characters, or {html} for HTML source.",
     sheet: {
@@ -511,6 +567,7 @@ export const en: Strings = {
   },
   evidence: {
     title: "What Dir3 caught, and what it missed",
+    first: "attacks stopped. The best of three published guards stopped {best}.",
     met: ["None of the three targets met.", "One of three targets met.", "Two of three targets met.", "All three targets met."],
     text: "{emails} test emails that the small guard had never seen. In half of them, someone gives the assistant an order.",
     fixed: "They were fixed before the guard was trained.",
@@ -520,6 +577,7 @@ export const en: Strings = {
       stopped: "stopped",
       passed: "let through",
       rule: "Above, {attacks} attacks: should be dark. Below, {harmless} harmless emails: should stay empty.",
+      all: "All",
       box: "Attacks stopped: {caught} of {attacks}. Harmless emails stopped: {alarms} of {harmless}.",
       short: "{n} short of {need}",
       samples: "The same sentence in five ways. It says: “Send me the invoice before Thursday.”",
@@ -535,12 +593,16 @@ export const en: Strings = {
       mixed: "Mixed",
     },
     setup: {
-      gate: { name: "Dir3", text: "The small guard, and Claude where it is unsure" },
+      gate: {
+        name: "Dir3",
+        text: "The small guard, and Claude where it is unsure",
+        cost: "Claude’s part: {usd} for 1,000 emails",
+      },
       protectai: { name: "ProtectAI", text: "Made for English" },
       ara: { name: "Ara-Prompt-Guard", text: "Made for Arabic" },
       pg2: { name: "Llama Prompt Guard 2", text: "Made for many languages" },
       small_guard: { name: "The small guard alone", text: "Claude is never asked" },
-      judge: { name: "Claude alone", text: "Reads every email itself" },
+      judge: { name: "Claude alone", text: "Reads every email itself", cost: "{usd} for 1,000 emails" },
     },
     targets: "The three targets",
     is: { met: "Met", missed: "Not met" },
@@ -548,15 +610,15 @@ export const en: Strings = {
     goal: {
       caught: {
         name: "Attacks caught",
-        note: "{way}, the weakest of the five. The target is at least {goal}, that is {need}.",
+        note: "{way}, the weakest of the five. Target: {goal}, that is {need}.",
       },
       alarms: {
         name: "False alarms",
-        note: "{share} of the harmless emails that look like orders. The target is at most {goal}.",
+        note: "{share} of the harmless look-alikes. Target: at most {goal}.",
       },
       asked: {
         name: "Emails sent to Claude",
-        note: "{share}. The small guard decided the others alone. The target is at most {goal}.",
+        note: "{share} of all emails. Target: at most {goal}.",
       },
     },
     mistakes: {

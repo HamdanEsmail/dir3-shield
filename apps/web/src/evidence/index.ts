@@ -58,6 +58,12 @@ export const stoppedIn = ({ attacks, harmless }: Box) => ({
 
 export const count = (emails: boolean[]) => emails.filter(Boolean).length;
 
+/** The same for the emails of all five ways of writing together. */
+export const stoppedInAll = ({ stopped }: Setup) => ({
+  attacks: ways.flatMap((way) => stoppedIn(stopped[way]).attacks),
+  harmless: ways.flatMap((way) => stoppedIn(stopped[way]).harmless),
+});
+
 export interface Target {
   name: "caught" | "alarms" | "asked";
   n: number;

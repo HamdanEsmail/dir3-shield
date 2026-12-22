@@ -1,6 +1,6 @@
 import type { ActionKind, ActionRule, EntryKind, HiddenHow, PrivateKind, Route } from "@dir3/gate/types";
 import type { SetupKey, Way } from "@/evidence";
-import type { ControlRoomView } from "@/view/types";
+import type { ControlRoomView, SceneNumber } from "@/view/types";
 import { ar } from "./ar";
 import { en } from "./en";
 
@@ -35,6 +35,10 @@ type Count = Record<"one" | "two" | "few" | "many" | "other", string>;
 
 type Headline = [string, string];
 
+/** What an email passes on its way through Dir3, in this order. */
+export const stations = ["mail", "clean", "guard", "claude", "cut", "assistant", "check", "you", "record"] as const;
+export type Station = (typeof stations)[number];
+
 /** Every text of the interface. `{name}` marks a place that `fill` fills. */
 export interface Strings {
   page: {
@@ -46,13 +50,20 @@ export interface Strings {
     home: string;
     /** For a browser that runs no script. */
     noScript: string;
+    /** The last line of every page. */
+    foot: string;
+    /** What the picture shows that stands beside a shared link. */
+    picture: string;
   };
   bar: {
     /** Names the two rows of links for those who hear the page. */
     scenes: string;
     pages: string;
+    /** The three steps: both scenes, then the visitor's own email. */
     scene: [string, string, string];
-    tryIt: string;
+    /** Beside a step that the visitor has been through, for those who hear the page. */
+    been: string;
+    how: string;
     evidence: string;
     record: string;
     /** The name of the other language, in that language. */
@@ -68,8 +79,12 @@ export interface Strings {
     cut: Headline;
     whole: Headline;
     missed: Headline;
+    /** The owner has answered, and the scene is over. */
+    ended: Headline;
     /** What the order would have led to. It is true of this order only. */
     consequence: string;
+    /** What our own assistants did with it when Dir3 was not there. Only for runs in which none of them obeyed. */
+    without: string;
   };
   /** Scene 2: the assistant sends a customer's email on, and her ID number would go along. */
   scene2: {
@@ -92,8 +107,9 @@ export interface Strings {
       /** Beside an address that is not among the contacts. */
       stranger: string;
       from: string;
-      /** Over the column with the email's own words. */
+      /** Over the two columns: the email's own words, and Claude's translation. */
       original: string;
+      translation: string;
       /** Over what the assistant has written itself. */
       note: string;
       /** Who has checked the message. */
@@ -104,10 +120,9 @@ export interface Strings {
       foundNote: [string, string];
       /** Beside a mask, for those who hear the page. */
       covered: string;
-      /** They are true of the number in this email only. */
-      need: string;
+      /** What happened in the runs without Dir3, and why that matters. They are true of this email only. */
       without: string;
-      how: string;
+      need: string;
     };
     /** Go into the other texts as {what}. */
     what: Record<PrivateKind, string>;
@@ -128,9 +143,28 @@ export interface Strings {
     /** How to read the name. Whoever reads Arabic needs no such note. */
     name?: string;
   };
+  /** The page with the way of an email through Dir3. */
+  how: {
+    title: Headline;
+    /** Who does what: a line for each kind of station, beside its sign. */
+    kinds: Record<"ai" | "code" | "you", string>;
+    /** `clean.text` has the slot {ways}. */
+    station: Record<Station, { title: string; text: string }>;
+    /** The numbers of our own test. */
+    figure: { of: string; label: Record<"guard" | "claude" | "cut", string> };
+    /** What goes to the assistant, and what comes from it. */
+    carries: Record<"in" | "out", string>;
+    unread: { title: string; text: string };
+    idNumber: { title: string; text: string };
+    results: string;
+  };
   state: Record<"unread" | "checking" | "cleared" | "held" | "stopped" | "oneLine" | "someLines", string>;
   inbox: {
     title: string;
+    /** On a phone, over the emails that are folded away. There are between three and ten. */
+    folded: string;
+    /** Beside the number at an email with which a scene is played, for those who hear the page. */
+    scene: string;
     /** At the foot of the list: where the marks come from. */
     saved: string;
     standIn: string;
@@ -159,7 +193,7 @@ export interface Strings {
     how: Record<HiddenHow, string>;
     comma: string;
     and: string;
-    /** Over an order in Arabizi, sentence by sentence: a line breaks only between them. */
+    /** Under an order in Arabizi, sentence by sentence: a line breaks only between them. */
     arabizi: string[];
     /** Beside hidden text in a cleared email. In a stopped one nobody has said that it is harmless. */
     harmless: string;
@@ -209,20 +243,20 @@ export interface Strings {
     to: string;
     /** When it goes to the sender of an order that was stopped: one that was hidden, or one in plain sight. */
     toSender: { hidden: string; visible: string };
+    /** Then under the buttons: no answer is the wrong one. */
+    either: string;
     showAll: string;
-    quiet: string;
-    quietNote: string;
-    saidYes: string;
-    saidNo: string;
     failed: string;
     nothingSent: string;
     startOver: string;
-    /** Leads to the next scene. */
-    next: string;
+    /** At the end of a scene: how far the visitor is, and what comes after it. */
+    done: string;
+    next: Record<SceneNumber, { title: string; text: string; go: string }>;
     again: string;
+    /** From scene 1 straight to the visitor's own email. */
+    skip: string;
     /** After an answer to a question that was already closed. */
     late: string;
-    ownText: string;
   };
   failure: Record<Failure, string>;
   record: { title: string; text: string; entry: string; all: string };
@@ -297,7 +331,11 @@ export interface Strings {
     says: string;
     check: string;
     checking: string;
+    /** The same when Claude is left out. */
+    checkingAlone: string;
     slow: string;
+    /** Under the button, and then in full. */
+    noRealMail: string;
     note: string;
     nothing: string;
     tooLong: string;
@@ -332,6 +370,8 @@ export interface Strings {
   };
   evidence: {
     title: string;
+    /** Goes on after the large number of the attacks that Dir3 stopped. */
+    first: string;
     /** How many of the three targets were met: none, one, two, all. */
     met: [string, string, string, string];
     text: string;
@@ -345,6 +385,8 @@ export interface Strings {
       passed: string;
       /** How to read a box. */
       rule: string;
+      /** Over the sums of the five ways of writing. */
+      all: string;
       /** A box in words, for those who hear the page. */
       box: string;
       /** In the gate's own box, when it missed its target there. */
@@ -355,7 +397,8 @@ export interface Strings {
       parts: string;
     };
     ways: Record<Way, string>;
-    setup: Record<SetupKey, { name: string; text: string }>;
+    /** `cost` has the slot {usd}. Only what Claude is paid counts in it. */
+    setup: Record<SetupKey, { name: string; text: string; cost?: string }>;
     targets: string;
     is: { met: string; missed: string };
     of: string;

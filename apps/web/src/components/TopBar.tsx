@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useVisit } from "@/live/useVisit";
 import { type Locale, stringsFor } from "@/strings";
-import { scenes } from "@/view/scenes";
+import { visit } from "@/view/scenes";
 import type { SceneNumber } from "@/view/types";
 import styles from "./TopBar.module.css";
 import { Word } from "./Word";
 
-/** The name, the scenes and the other pages. */
+/** The name, the three steps of a visit and the other pages. */
 export function TopBar({
   locale,
   scene = null,
@@ -18,11 +19,12 @@ export function TopBar({
   scene?: SceneNumber | null;
 }) {
   const s = stringsFor(locale);
+  const been = useVisit();
   const other = locale === "en" ? "ar" : "en";
   // The same page in the other language.
   const here = usePathname().replace(/^\/(en|ar)(?=\/|$)/, "");
   const pages = [
-    { path: "/try", name: s.bar.tryIt },
+    { path: "/how", name: s.bar.how },
     { path: "/evidence", name: s.bar.evidence },
     { path: "/record", name: s.bar.record },
   ];
@@ -37,16 +39,19 @@ export function TopBar({
           {locale === "ar" && latin}
         </Link>
 
-        <nav className={styles.scenes} aria-label={s.bar.scenes}>
-          {scenes.map(({ number, path }) => (
+        <nav className={styles.steps} aria-label={s.bar.scenes}>
+          {visit.map(({ number, path }) => (
             <Link
               key={number}
-              className={styles.scene}
+              className={styles.step}
               href={`/${locale}${path}`}
-              aria-current={number === scene ? "page" : undefined}
+              aria-current={(scene ? number === scene : path !== "" && here === path) ? "page" : undefined}
             >
-              <span className={styles.number}>{number}</span>
+              <span className={styles.number} data-been={been.has(number) || undefined}>
+                {been.has(number) ? <Tick /> : number}
+              </span>
               {s.bar.scene[number - 1]}
+              {been.has(number) && <span className="unseen"> ({s.bar.been})</span>}
             </Link>
           ))}
         </nav>
@@ -63,5 +68,14 @@ export function TopBar({
         </nav>
       </div>
     </header>
+  );
+}
+
+/** In the place of the number of a step that is behind the visitor. */
+export function Tick() {
+  return (
+    <svg className={styles.tick} viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2.4 6.4L5 8.9L9.8 3.4" />
+    </svg>
   );
 }

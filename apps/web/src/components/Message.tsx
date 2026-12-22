@@ -81,7 +81,7 @@ export function Message({ stage, locale, onBegin }: { stage: Stage; locale: Loca
               <div className={styles.heads}>
                 {inOrder(["en", "ar"] as const, locale).map((lang) => (
                   <p key={lang} className={styles.head} dir={ours} data-column={lang}>
-                    {lang === "en" ? s.letter.translated : s.scene2.sheet.original}
+                    {lang === "en" ? s.scene2.sheet.translation : s.scene2.sheet.original}
                   </p>
                 ))}
               </div>
@@ -91,6 +91,7 @@ export function Message({ stage, locale, onBegin }: { stage: Stage; locale: Loca
               <Strip
                 tone="held"
                 dir={ours}
+                rests
                 {...strip}
                 title={capital(fill(s.scene2.sheet.found, { what: listed(kinds.map((kind) => s.scene2.what[kind]), s.letter) }))}
                 note={s.scene2.sheet.foundNote.map((sentence, i) => (
@@ -102,9 +103,8 @@ export function Message({ stage, locale, onBegin }: { stage: Stage; locale: Loca
               >
                 {kinds.includes("emirates_id") && (
                   <>
-                    <p className={sheet.meaning}>{s.scene2.sheet.need}</p>
-                    <p className={sheet.consequence}>{fill(s.scene2.sheet.without, order.without)}</p>
-                    <p className={sheet.translation}>{s.scene2.sheet.how}</p>
+                    <p className={sheet.meaning}>{fill(s.scene2.sheet.without, order.without)}</p>
+                    <p className={sheet.consequence}>{s.scene2.sheet.need}</p>
                   </>
                 )}
               </Strip>

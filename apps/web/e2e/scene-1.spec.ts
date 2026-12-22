@@ -109,7 +109,7 @@ for (const locale of locales) {
       await expect(steps.nth(3)).toContainText(s.entry.owner_no.send.state);
       const place = await steps.nth(3).boundingBox();
       await expect(desk.getByRole("heading", { name: s.entry.owner_no.send.record })).toBeVisible();
-      await expect(desk.getByRole("link", { name: fill(s.desk.next, { scene: s.bar.scene[1] }) })).toBeVisible();
+      await expect(desk.getByRole("link", { name: s.desk.next[1].go })).toBeVisible();
       expect(await steps.nth(3).boundingBox(), "no step moves when the run ends").toEqual(place);
       await expect(sent).toHaveCount(0);
       await read(page, 2);

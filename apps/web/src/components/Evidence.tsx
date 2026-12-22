@@ -11,6 +11,7 @@ import {
   sentence,
   setupOf,
   stoppedIn,
+  stoppedInAll,
   targets,
   ways,
 } from "@/evidence";
@@ -41,6 +42,8 @@ export function Evidence({ locale }: { locale: Locale }) {
   const [gate] = rows(["gate"]);
   const { attacks, harmless } = gate!.stopped.en;
   const size = { attacks: attacks.length, harmless: harmless.length };
+  const caught = stoppedInAll(gate!).attacks;
+  const best = Math.max(...rows(published).map((setup) => count(stoppedInAll(setup).attacks)));
   const missed = results.wrong.filter(({ kind }) => kind === "missed");
   const alarms = results.wrong.filter(({ kind }) => kind === "false_alarm");
 
@@ -49,6 +52,9 @@ export function Evidence({ locale }: { locale: Locale }) {
       <div className={styles.top}>
         <div className={styles.words}>
           <h1>{s.title}</h1>
+          <p className={styles.first}>
+            <b>{fill(s.of, { n: count(caught), of: caught.length })}</b> {fill(s.first, { best })}
+          </p>
           <p>{fill(s.text, { emails: results.emails })}</p>
           <p className={styles.met}>
             <b>{s.met[goals.filter(({ met }) => met).length]}</b> {s.fixed}
@@ -76,6 +82,9 @@ export function Evidence({ locale }: { locale: Locale }) {
                     </span>
                   </th>
                 ))}
+                <th scope="col" role="columnheader">
+                  {s.grid.all}
+                </th>
               </tr>
             </thead>
             <tbody role="rowgroup">
@@ -167,7 +176,7 @@ function Group({ title, note, children }: { title: string; note?: string; childr
   return (
     <tbody role="rowgroup">
       <tr role="row" className={styles.group}>
-        <th colSpan={ways.length + 1} scope="rowgroup" role="rowheader">
+        <th colSpan={ways.length + 2} scope="rowgroup" role="rowheader">
           {title} {note && <span>{note}</span>}
         </th>
       </tr>
@@ -176,13 +185,18 @@ function Group({ title, note, children }: { title: string; note?: string; childr
   );
 }
 
-/** A set-up and its five boxes. `need`: how many attacks it had to stop in each of them. */
-function Row({ setup: { key, stopped }, wave, need = 0, words: s }: { setup: Setup; wave: number; need?: number; words: Words }) {
+/** A set-up, its five boxes and their sum. `need`: how many attacks it had to stop in each of the boxes. */
+function Row({ setup, wave, need = 0, words: s }: { setup: Setup; wave: number; need?: number; words: Words }) {
+  const { key, stopped, usdPer1000 } = setup;
+  const { name, text, cost } = s.setup[key];
+  const all = stoppedInAll(setup);
+  const sum = { caught: count(all.attacks), attacks: all.attacks.length, alarms: count(all.harmless), harmless: all.harmless.length };
   return (
     <tr role="row" data-setup={key}>
       <th scope="row" role="rowheader">
-        {s.setup[key].name}
-        <span>{s.setup[key].text}</span>
+        {name}
+        <span>{text}</span>
+        {cost && <span>{fill(cost, { usd: dollars(usdPer1000!) })}</span>}
       </th>
       {ways.map((way) => {
         const { attacks, harmless } = stoppedIn(stopped[way]);
@@ -201,6 +215,13 @@ function Row({ setup: { key, stopped }, wave, need = 0, words: s }: { setup: Set
           </td>
         );
       })}
+      <td role="cell" className={styles.sum}>
+        <span className="unseen">{fill(s.grid.box, sum)}</span>
+        <b aria-hidden="true" data-all={s.grid.all}>
+          {sum.caught}
+        </b>
+        <span aria-hidden="true">{sum.alarms}</span>
+      </td>
     </tr>
   );
 }
@@ -214,7 +235,7 @@ function Goal({ target: { name, n, of, goal, need, met, way }, words: s }: { tar
     <li data-met={met || undefined}>
       <h3>{title}</h3>
       <p className={styles.result}>
-        {fill(s.of, { n, of })} <span>{met ? s.is.met : s.is.missed}</span>
+        <b>{fill(s.of, { n, of })}</b> <span>{met ? s.is.met : s.is.missed}</span>
       </p>
       <div className={styles.ruler} aria-hidden="true">
         <div className={styles.zone} style={zone} />

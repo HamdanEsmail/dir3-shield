@@ -261,6 +261,7 @@ const forwardQuestion: QuestionView = {
 export const opening: Opening = {
   mail: invoiceMail("unread"),
   letter: unread,
+  without: { runs: 40, leaked: 0 },
   waiting: waitingMail.map((mail) => ({ ...mail, state: "checking" })),
   order: customer,
 };
@@ -276,6 +277,7 @@ const start: Stage = {
   onDeviceOnly: false,
   inbox: [opening.mail, ...waitingMail],
   letter: unread,
+  without: opening.without,
   order: customer,
   outgoing: null,
   said: null,

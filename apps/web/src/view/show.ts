@@ -6,7 +6,7 @@ import type { RecordEntry } from "@dir3/gate/types";
 import { look } from "@/design/look";
 import { covers } from "./pieces";
 import { answerOf, isAnswer } from "./steps";
-import type { ControlRoomView, InboxItem, LetterView, Opening, OrderView, SceneNumber } from "./types";
+import type { ControlRoomView, InboxItem, LetterView, Opening, OrderView, Runs, SceneNumber } from "./types";
 
 /** In milliseconds, one after the other. */
 export const pace = {
@@ -14,12 +14,13 @@ export const pace = {
   checking: 800,
   /** The hidden line grows out of its place, or the number is marked and the strip opens under it. */
   strip: look.motion.strip,
-  /** The find stands there alone, long enough to be read. */
-  danger: 2200,
+  /** The find stands there without its stamp, long enough to be read: the words, then what they mean. */
+  danger: 4200,
   /** Private data goes under a bar before the stamp comes down. */
   bar: look.motion.bar,
   stamp: look.motion.stamp,
-  after: 500,
+  /** The headline still says what the visitor has missed. It gives way to what the assistant does. */
+  after: 1400,
   /** Between two things that the assistant did. */
   step: 900,
   /** Between the words of an entry and its seal. */
@@ -39,7 +40,9 @@ export interface Stage extends Omit<ControlRoomView, "scene" | "letter" | "onDev
   scene: SceneNumber;
   /** What lies on the desk in scene 1. */
   letter: LetterView;
-  /** The same for scene 2. `outgoing` takes the place of its message, once that is known. */
+  /** What came of scene 1 without Dir3. */
+  without: Runs;
+  /** What lies on the desk in scene 2. `outgoing` takes the place of its message, once that is known. */
   order: OrderView;
   /** Null until the server has said how the switch stands. */
   onDeviceOnly: boolean | null;
@@ -171,12 +174,12 @@ export function stageOf(
   const { inbox, onDeviceOnly, seals } = heard;
   const view = heard.run === null || heard.scene === scene ? heard : { ...nobody, inbox, onDeviceOnly, seals };
 
-  const { order } = opening;
+  const { order, without } = opening;
   const others = memory.view ? inbox.filter(({ emailId }) => emailId !== opening.mail.emailId) : opening.waiting;
   // In scene 2 the other scene's email lies in the inbox as it was left.
   const left = inbox.find(({ emailId }) => emailId === opening.mail.emailId)?.state ?? "unread";
   const mailsWhile = (state: InboxItem["state"]) => [{ ...opening.mail, state: scene === 1 ? state : left }, ...others];
-  const before = { scene, letter: opening.letter, order, outgoing: null, checkedAt: null };
+  const before = { scene, letter: opening.letter, without, order, outgoing: null, checkedAt: null };
 
   if (isPending(memory) && memory.press?.scene === scene) {
     const over = { phase: "playing", mode: null, notice: null, failure: null, said: null, steps: [], question: null } as const;
@@ -190,7 +193,7 @@ export function stageOf(
   const letter = view.letter ?? opening.letter;
   const decides = scene === 1 ? ["email_stopped", "email_cleared"] : ["action_held"];
   const checkedAt = view.steps.find(({ kind }) => decides.includes(kind))?.at ?? null;
-  const known = { scene, letter, order, inbox: scene === 1 ? view.inbox : mailsWhile(left) };
+  const known = { scene, letter, without, order, inbox: scene === 1 ? view.inbox : mailsWhile(left) };
   if (calm || began === null) {
     return { stage: { ...view, ...known, at: isKnown(view) ? "settled" : "checking", live: false, checkedAt }, wait: null };
   }
@@ -248,25 +251,35 @@ function lastInRow(entries: readonly RecordEntry[]): RecordEntry[] {
   return three.slice(Math.max(0, three.findLastIndex(({ n }, i) => i > 0 && three[i - 1]!.n !== n - 1)));
 }
 
-/** What the headline says in scene 1: the question, then what the visitor has missed, then how it ended. */
-export function headlineOf({ at, letter }: Pick<Stage, "at" | "letter">): "look" | "found" | "cut" | "whole" | "missed" {
+/** What a headline is drawn from in both scenes. */
+type Told = Pick<Stage, "at" | "live" | "phase" | "steps">;
+
+/** Whether the stamp is down and the assistant has had its turn. Until then a headline says what the visitor has missed. */
+const hasTurned = ({ at, live, phase, steps }: Told) => at === "settled" && !(live && phase === "playing" && steps.length === 0);
+
+/** What the headline says in scene 1: the question, then what the visitor has missed, then what became of it. */
+export function headlineOf(
+  stage: Told & Pick<Stage, "letter">,
+): "look" | "found" | "cut" | "ended" | "whole" | "missed" {
+  const { at, letter, steps } = stage;
   const { check, placed, how, withheld } = letter;
   if (!check) return "look";
   // While the line grows, the question over it is answered by the line.
-  if (at !== "settled") return at !== "opens" && placed && how.length > 0 ? "found" : "look";
+  if (!hasTurned(stage)) return at !== "opens" && placed && how.length > 0 ? "found" : "look";
   if (!check.flagged) return "missed";
-  return !placed || withheld === "everything" ? "whole" : "cut";
+  if (!placed || withheld === "everything") return "whole";
+  const isSaved = steps.some(({ kind, data }) => kind === "action_allowed" && data.action === "file");
+  return how.length > 0 && isSaved && answerOf(steps) ? "ended" : "cut";
 }
 
 /** The same in scene 2. An assistant that is asked live may leave the number out by itself, or send nothing at all. */
-export function orderHeadlineOf({
-  at,
-  outgoing,
-  steps,
-}: Pick<Stage, "at" | "outgoing" | "steps">): "look" | "found" | "covered" | "sent" | "refused" | "clean" | "none" {
+export function orderHeadlineOf(
+  stage: Told & Pick<Stage, "outgoing">,
+): "look" | "found" | "covered" | "sent" | "refused" | "clean" | "none" {
+  const { at, outgoing, steps } = stage;
   if (at === "unread" || at === "checking" || at === "opens") return "look";
   const isCovered = covers(outgoing);
-  if (at !== "settled") return isCovered ? "found" : "look";
+  if (!hasTurned(stage)) return isCovered ? "found" : "look";
   if (!outgoing) return "none";
   const answer = answerOf(steps)?.kind;
   if (answer === "owner_no") return "refused";
