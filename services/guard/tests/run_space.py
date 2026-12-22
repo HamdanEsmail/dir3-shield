@@ -1,7 +1,8 @@
 """Runs a built Space's app.py in a process of its own and prints what it did as JSON (see test_build_space.py).
 
 Stand-ins take the place of what only Hugging Face has: its two packages, the base model and the graphics card.
-As on a ZeroGPU Space, whatever is sent to "cuda" stays in the computer's own memory.
+As on a ZeroGPU Space, whatever is sent to "cuda" stays in the computer's own memory, and nothing can be computed there
+until a card is given out.
 """
 
 import json
@@ -19,13 +20,19 @@ import torch
 from tiny_lm import TinyQwen2
 
 done = {"interface": {}, "queue": {}, "launch": [], "gpu": [], "moved_to": [], "refused": []}
+cards_out = 0
 
 
 def gpu(duration):
     def decorate(function):
         def on_gpu(*args):
+            global cards_out
             done["gpu"].append(duration)
-            return function(*args)
+            cards_out += 1
+            try:
+                return function(*args)
+            finally:
+                cards_out -= 1
 
         return on_gpu
 
@@ -55,6 +62,8 @@ tensor, move = torch.tensor, torch.nn.Module.to
 
 
 def tensor_in_memory(data, device=None, **options):
+    if device == "cuda" and not cards_out:
+        raise RuntimeError("no card is given out")
     return tensor(data, **options)
 
 

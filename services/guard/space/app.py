@@ -13,7 +13,10 @@ from dir3_guard.engine import MAX_CHARS, answer, load_reference
 
 HERE = Path(__file__).resolve().parent
 
-guard, info = load_reference(HERE / "models", HERE / "cutoffs.json", device="cuda")
+# Loading ends with a try-out of the adapter. No card is given out yet, so that happens on the processor.
+guard, info = load_reference(HERE / "models", HERE / "cutoffs.json")
+guard.model.to("cuda")
+guard.device = "cuda"
 info = dataclasses.replace(info, engine="zerogpu")
 
 

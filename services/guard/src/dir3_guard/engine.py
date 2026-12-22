@@ -91,10 +91,10 @@ def recorded_guard(models_dir: Path, cutoffs: Path) -> tuple[RunRecord, Path, Cu
     return record, models_dir / GUARD_RUN / "adapter", fixed
 
 
-def load_reference(models_dir: Path, cutoffs: Path, device: str = "cpu") -> tuple[TimedGuard, GuardInfo]:
+def load_reference(models_dir: Path, cutoffs: Path) -> tuple[TimedGuard, GuardInfo]:
     """The recorded guard, which quotes the attack's words from the lower cut-off on: a text below it is clear."""
     record, adapter_dir, fixed = recorded_guard(models_dir, cutoffs)
-    guard = TimedGuard.from_record(record, adapter_dir, quote_from=fixed.low, device=device)
+    guard = TimedGuard.from_record(record, adapter_dir, quote_from=fixed.low)
     return guard, GuardInfo(record.adapter.adapter_sha256, record.base_revision, fixed.low, "reference")
 
 
