@@ -18,7 +18,7 @@ import pytest
 import torch
 from tiny_lm import TinyQwen2
 
-done = {"interface": {}, "launched": 0, "gpu": [], "moved_to": [], "refused": []}
+done = {"interface": {}, "queue": {}, "launch": [], "gpu": [], "moved_to": [], "refused": []}
 
 
 def gpu(duration):
@@ -38,8 +38,11 @@ class Interface:
         done["interface"] = {name: value for name, value in options.items() if isinstance(value, (str, bool))}
         done["fn"] = fn
 
-    def launch(self):
-        done["launched"] += 1
+    def queue(self, **options):
+        done["queue"] = options
+
+    def launch(self, **options):
+        done["launch"].append(options)
 
 
 spaces, gradio = types.ModuleType("spaces"), types.ModuleType("gradio")
@@ -71,11 +74,11 @@ runpy.run_path(str(folder / "app.py"), run_name="__main__")
 
 check = done.pop("fn")
 done["answer"] = check(text)
-for refused in ("", "x" * 20_001):
+for refused in ("", "x" * 20_001, None, 7, ["a text"]):
     try:
         check(refused)
     except gradio.Error:
-        done["refused"].append(len(refused))
+        done["refused"].append(len(refused) if isinstance(refused, str) else repr(refused))
 ours = [module for name, module in sorted(sys.modules.items()) if name.startswith("dir3_")]
 done["modules"] = [module.__file__ for module in ours]
 print(json.dumps(done))

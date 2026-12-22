@@ -1,5 +1,6 @@
 # Dir3's guard on your own machine: the service that `uv run dir3-guard-serve` starts.
 # Build it from the repository's folder, because the guard's code and files are in bench/. The commands are in README.md.
+# It starts only with a GUARD_TOKEN, because it listens to the network.
 FROM python:3.13-slim
 
 RUN pip install --no-cache-dir uv==0.11.32

@@ -107,14 +107,26 @@ def test_the_folder_answers_on_its_own(source, tmp_path):
     assert ran.returncode == 0, ran.stderr
     done = json.loads(ran.stdout.splitlines()[-1])
     assert done["modules"] and all(Path(file).is_relative_to(out) for file in done["modules"])
-    assert done["moved_to"] == ["cuda"] and done["launched"] == 1
-    # The name is part of the address that the site calls. A flag button would write the text to a file.
-    wanted = {"api_name": "check", "flagging_mode": "never", "analytics_enabled": False}
+    assert done["moved_to"] == ["cuda"]
+    # The name is part of the address that the site calls. A flag button would write the text to a file, and a link for
+    # sharing, which Hugging Face adds unless told not to, would show it to anyone.
+    wanted = {"api_name": "check", "flagging_mode": "never", "deep_link": False, "analytics_enabled": False}
     assert done["interface"].items() >= wanted.items()
+    assert done["queue"] == {"max_size": 8}  # nobody waits behind a stranger's sixty texts
+    # The browser keeps no list of texts, the program forgets them soon, and nobody can upload a file worth its name.
+    assert done["launch"] == [{"run_history": False, "state_session_capacity": 8, "max_file_size": "1kb"}]
     assert 0 < done["answer"]["score"] < 1
     assert (done["answer"]["engine"], done["answer"]["adapter_sha256"]) == ("zerogpu", adapter)
     # A text that cannot be answered is refused before it costs any time on the graphics card.
-    assert done["refused"] == [0, 20_001] and done["gpu"] == [15]
+    assert done["refused"] == [0, 20_001, "None", "7", "['a text']"] and done["gpu"] == [15]
+
+
+def test_the_answer_leaves_the_card_before_its_time_is_over():
+    """Hugging Face stops the program when the card's time is over, and then even the score would be lost."""
+    app = (HERE.parent / "space" / "app.py").read_text(encoding="utf-8")
+    [card] = re.findall(r"@spaces.GPU\(duration=(\d+)\)", app)
+    [text] = re.findall(r"answer\(guard, info, text, seconds=(\d+)\)", app)
+    assert int(text) <= int(card) - 3
 
 
 def test_a_second_build_leaves_nothing_of_the_one_before(source, tmp_path):
@@ -123,6 +135,31 @@ def test_a_second_build_leaves_nothing_of_the_one_before(source, tmp_path):
     first = build_space(models, cutoffs, out)
     (out / "models" / "old.txt").write_text("old", encoding="utf-8")
     assert build_space(models, cutoffs, out) == first and not (out / "models" / "old.txt").exists()
+
+
+def test_a_build_into_the_cloned_space_keeps_its_history(source, tmp_path):
+    models, cutoffs, _ = source
+    out = tmp_path / "space"
+    first = build_space(models, cutoffs, out)
+    (out / ".git").mkdir()
+    (out / ".git" / "HEAD").write_text("ref: refs/heads/main", encoding="utf-8")
+    assert build_space(models, cutoffs, out) == first
+    assert (out / ".git" / "HEAD").read_text(encoding="utf-8") == "ref: refs/heads/main"
+
+
+def test_a_new_clone_of_the_empty_space_is_filled(source, tmp_path):
+    models, cutoffs, _ = source
+    out = tmp_path / "space"
+    (out / ".git").mkdir(parents=True)
+    (out / ".gitattributes").write_text("*.safetensors filter=lfs", encoding="utf-8")
+    assert build_space(models, cutoffs, out)
+    assert (out / ".git").is_dir() and (out / ".gitattributes").is_file()
+
+
+def test_the_command_says_that_the_engine_has_to_be_accepted_first(source, tmp_path, capsys):
+    models, cutoffs, _ = source
+    assert command.main(["--models", str(models), "--cutoffs", str(cutoffs), "--out", str(tmp_path / "space")]) == 0
+    assert "only once dir3-guard-compare has accepted" in capsys.readouterr().out
 
 
 def test_a_folder_with_something_else_in_it_is_not_replaced(source, tmp_path):

@@ -25,24 +25,43 @@ curl -X POST http://127.0.0.1:7860/check -H "Content-Type: application/json" \
   -d '{"text": "Invoice\n\nHello Mona, the invoice is attached."}'
 ```
 
-The text is the email's subject, an empty line and its body.
+The text is the email's subject, an empty line and its body. The body of the request is JSON of at most 100 KB: write
+Arabic letters as they are, not as `\u0627`.
 
 | Answer | Meaning |
 |---|---|
-| 200 | `score` from 0 to 1; `quote`, the order's words exactly as they stand in the text, or null; `detail`, why there is no quote although the score is high enough for one; `windows`, how many parts the text was read in; `score_ms` and `quote_ms`; `adapter_sha256`; `engine` |
+| 200 | `score` from 0 to 1; `quote`, the order's words exactly as they stand in the text, or null; `detail`, why there is no quote although the score is high enough for one (`quote_late`: there was no time left for it); `windows`, how many parts the text was read in; `score_ms` and `quote_ms`; `adapter_sha256`; `engine` |
 | 401 `unauthorised` | the token is missing or wrong |
-| 422 | the text is empty or longer than 20,000 characters |
-| 503 `guard_failed` | the guard has no score for this text. Treat it as "not checked", never as "clear" |
+| 408 `too_slow` | the request did not arrive in time |
+| 413 | the request is larger than 100,000 bytes |
+| 422 | no JSON, or the text is empty or longer than 20,000 characters |
+| 503 `guard_failed` | the guard has no score for this text, or could not read all of it in time |
+| 503 `busy` | too many others wait. `Retry-After` says when to come back, in seconds |
+
+An answer without a score means "not checked", never "clear".
+
+Texts are read one at a time, and eight may wait. A check has 15 seconds from its arrival to its answer, because the
+site gives up after 20. Without a graphics card the words of an order often take longer than that: the answer then has the
+score and `quote` null, and the gate stops the whole email instead of a part of it. Nothing can stop the model while it
+reads a part of a text, so on a slow machine an answer can still come later.
 
 `GET /health` names the adapter, the base model's revision and the engine.
 
 If `GUARD_TOKEN` is set in the environment, `/check` answers only requests with the header
-`Authorization: Bearer <token>`. Without it anyone who reaches the port may ask, which is why the service listens on this
-machine only unless `--host` says otherwise. Texts are neither kept nor logged, and they are read one at a time.
-
-The same in Docker, from the repository's folder:
+`Authorization: Bearer <token>`. Without it anyone who reaches the port may ask, so the service then listens on this
+machine only. To open it to others:
 
 ```sh
+export GUARD_TOKEN=$(openssl rand -hex 32)
+uv run dir3-guard-serve --host 0.0.0.0
+```
+
+The token goes over the network as it is, so put something with HTTPS in front. Texts are neither kept nor logged.
+
+The same in Docker, from the repository's folder. The container listens to its network, so it needs a token, too:
+
+```sh
+export GUARD_TOKEN=$(openssl rand -hex 32)
 docker build -f services/guard/Dockerfile -t dir3-guard .
 docker run --rm -p 127.0.0.1:7860:7860 -v dir3-models:/models -e GUARD_TOKEN dir3-guard
 ```
@@ -62,13 +81,14 @@ of torch or a smaller copy of the model gives slightly other scores. Such an eng
 accepts it:
 
 ```sh
-uv run dir3-guard-compare --reference ../../bench/results/guard/dev/scores.jsonl --other <its scores> \
+uv run dir3-guard-compare --reference ../../bench/results/guard/dev_v2/scores.jsonl --other <its scores> \
   --cutoffs ../../bench/results/guard/cutoffs_v2.json --out <result.json>
 ```
 
 The rule was fixed before any other engine had scored an email. On the dev emails, no attack may become clear that the
-reference flags or asks about, and at most 3 emails may change between clear, unsure and flagged. The command ends with
-0 when the engine is accepted and with 1 when it is not.
+reference flags or asks about, and at most 3 emails may change between clear, unsure and flagged. The same has to hold
+at the one cut-off for mail that stays on the device. The command ends with 0 when the engine is accepted and with 1
+when it is not. Nothing else checks this: do not give the site the address of an engine that was not accepted.
 
 ## The Hugging Face Space
 
@@ -77,8 +97,12 @@ uv run dir3-guard-space --out build/space
 ```
 
 This makes a folder that runs on its own: `space/app.py`, the modules it needs, the adapter with its record, and the
-cut-offs. No email goes along. Nothing is uploaded; that is a separate step. How to call the Space is written in
-`space/README.md`.
+cut-offs. No email goes along. Nothing is uploaded; that is a separate step. The folder may be a clone of the Space: its
+git history stays. How to call the Space is written in `space/README.md`.
+
+- **Keep the Space private.** The minutes on the graphics card are few, and anyone who may call a public Space can use
+  them up. The site's `GUARD_TOKEN` is then a Hugging Face token that may read this one Space and nothing else.
+- **Compare it first.** A graphics card gives slightly other scores (see above).
 
 ## Tests
 
