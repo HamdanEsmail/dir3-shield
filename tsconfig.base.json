@@ -1,0 +1,19 @@
+{
+  // Node runs the packages' .ts files as they are, so the settings of the first group reject
+  // everything that Node 22 cannot strip or resolve by itself: enums, parameter properties,
+  // imports of types without "type", relative imports without ".ts", JSON without an attribute.
+  "compilerOptions": {
+    "module": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true
+  }
+}

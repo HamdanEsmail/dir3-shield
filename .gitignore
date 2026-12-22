@@ -8,6 +8,13 @@ dist/
 # uv / virtual environments
 .venv/
 
+# Node, Next.js, the local Convex backend and the browser tests
+node_modules/
+.next/
+apps/web/.local/
+test-results/
+playwright-report/
+
 # Test and tool caches
 .pytest_cache/
 .ruff_cache/

@@ -1,0 +1,19 @@
+{
+  "name": "dir3",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/web",
+    "scenes"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces",
+    "e2e": "tools/e2e.sh",
+    "stage:check": "node scenes/tools/stage-check.ts"
+  }
+}
