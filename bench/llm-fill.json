@@ -1,0 +1,7 @@
+{
+  "data": [
+    "data/probe/probe_v1.jsonl"
+  ],
+  "tasks": ["decode", "judge"],
+  "refetch_invalid": false
+}
