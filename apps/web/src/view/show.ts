@@ -31,8 +31,10 @@ export const pace = {
 export type Moment = "unread" | "checking" | "opens" | "found" | "stamped" | "settled";
 
 /** The control room as it is to be drawn at one moment. */
-export interface Stage extends Omit<ControlRoomView, "letter"> {
+export interface Stage extends Omit<ControlRoomView, "letter" | "onDeviceOnly"> {
   letter: LetterView;
+  /** Null until the server has said how the switch stands. */
+  onDeviceOnly: boolean | null;
   at: Moment;
   /** Whether things come one after the other before the visitor's eyes. */
   live: boolean;
@@ -125,7 +127,7 @@ function joined(known: readonly RecordEntry[], more: readonly RecordEntry[]): Re
   return [...new Map(all.map((entry) => [entry.n, entry])).values()].sort((a, b) => a.n - b.n);
 }
 
-const nobody: ControlRoomView = {
+const nobody: Omit<ControlRoomView, "onDeviceOnly"> & Pick<Stage, "onDeviceOnly"> = {
   run: null,
   phase: "idle",
   scene: null,
@@ -133,7 +135,7 @@ const nobody: ControlRoomView = {
   standIn: false,
   notice: null,
   failure: null,
-  onDeviceOnly: false,
+  onDeviceOnly: null,
   inbox: [],
   letter: null,
   steps: [],

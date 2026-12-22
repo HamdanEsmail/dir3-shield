@@ -181,7 +181,7 @@ export function TryIt({
             <p className={styles.note}>{s.note}</p>
             <div className={styles.device}>
               <DeviceOnly
-                on={deviceOnly}
+                on={view ? view.onDeviceOnly : null}
                 disabled={checking}
                 locale={locale}
                 onChange={(on) => {

@@ -12,7 +12,8 @@ export function DeviceOnly({
   locale,
   onChange,
 }: {
-  on: boolean;
+  /** Null as long as nobody knows. Then it cannot be turned: it may stand where the visitor wants it. */
+  on: boolean | null;
   disabled?: boolean;
   locale: Locale;
   onChange(on: boolean): void;
@@ -26,8 +27,8 @@ export function DeviceOnly({
         <input
           type="checkbox"
           role="switch"
-          checked={on}
-          disabled={disabled || !ready}
+          checked={on ?? false}
+          disabled={disabled || !ready || on === null}
           aria-describedby={note}
           onChange={(event) => onChange(event.target.checked)}
         />

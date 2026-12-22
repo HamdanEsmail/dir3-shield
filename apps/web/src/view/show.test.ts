@@ -22,7 +22,7 @@ const { inbox, seals: earlier } = boards.unread;
 const waitingMail = inbox.slice(1);
 const mail = opening.mail.emailId;
 
-const idle: ControlRoomView = { ...boards.waiting, run: null, phase: "idle", scene: null, mode: null, inbox: waitingMail, letter: null, steps: [], question: null, seals: earlier };
+const idle: ControlRoomView = { ...boards.waiting, onDeviceOnly: false, run: null, phase: "idle", scene: null, mode: null, inbox: waitingMail, letter: null, steps: [], question: null, seals: earlier };
 const asked = (run: number): ControlRoomView => ({ ...idle, run, phase: "playing", scene: 1, mode: "recorded", inbox: boards.checking.inbox, letter: boards.checking.letter });
 const [stopped, filed, held, sent] = boards.sent.steps as [RecordEntry, RecordEntry, RecordEntry, RecordEntry];
 const found = (run: number): ControlRoomView => ({ ...asked(run), inbox: boards.waiting.inbox, letter: boards.waiting.letter, steps: [stopped], seals: [...earlier.slice(1), stopped] });
@@ -86,12 +86,14 @@ test("before the server has said a word, the unread invoice lies on the desk and
   expect(stage).toMatchObject({ at: "unread", phase: "idle", letter: opening.letter, steps: [], question: null, seals: [] });
   expect(stage.inbox.map(({ emailId }) => emailId)).toEqual([mail, ...waitingMail.map(({ emailId }) => emailId)]);
   expect(stage.inbox.map(({ state }) => state)).toEqual(["unread", ...Array(5).fill("checking")]);
+  // Nor does the page know how the switch stands.
+  expect(stage.onDeviceOnly).toBeNull();
   expect(wait).toBeNull();
 
   // The server knows of five emails that it has cleared, and of no sixth one.
   const known = page({ view: idle }).at(0);
   expect(known.inbox.map(({ state }) => state)).toEqual(["unread", ...Array(5).fill("cleared")]);
-  expect(known).toMatchObject({ at: "unread", letter: opening.letter, seals: earlier });
+  expect(known).toMatchObject({ at: "unread", letter: opening.letter, seals: earlier, onDeviceOnly: false });
 });
 
 test("the press counts at once, before the server has heard of it", () => {

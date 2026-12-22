@@ -8,6 +8,11 @@
   cursor: pointer;
 }
 
+.label:has(:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .note {
   font-size: 13px;
   line-height: 19px;
@@ -25,7 +30,7 @@
   background:
     linear-gradient(var(--ink), var(--ink)) no-repeat 3px 3px / 15px 15px,
     var(--paper);
-  cursor: pointer;
+  cursor: inherit;
 }
 
 .label input:checked {

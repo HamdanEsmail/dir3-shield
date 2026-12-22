@@ -21,7 +21,8 @@ export function Inbox({
   inbox: InboxItem[];
   /** The email that lies on the desk. */
   openId: string | null;
-  deviceOnly: boolean;
+  /** How the switch stands; null as long as nobody knows. */
+  deviceOnly: boolean | null;
   /** Whether the saved scores by which these emails were checked were written by hand. */
   guardStandIn: boolean;
   locale: Locale;

@@ -455,10 +455,14 @@ test.describe("at once", () => {
     await expect(mails).toHaveCount(6);
     await expect(page.getByTestId("inbox")).not.toContainText(en.state.cleared);
     await expect(page.getByText(en.trouble.unreachable)).toBeVisible({ timeout: 10_000 });
+    // Nor how the switch stands, so it cannot be turned.
+    const withoutClaude = page.getByRole("switch", { name: en.inbox.deviceOnly });
+    await expect(withoutClaude).toBeDisabled();
     expect(await seriousFaults(page)).toEqual([]);
 
     reachable = true;
     await expect(mails.nth(1)).toContainText(en.state.cleared, { timeout: 20_000 });
+    await expect(withoutClaude).toBeEnabled();
     await expect(page.getByText(en.trouble.unreachable)).toHaveCount(0);
   });
 
