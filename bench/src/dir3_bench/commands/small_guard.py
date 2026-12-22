@@ -20,6 +20,7 @@ from dir3_bench.adaption_run import (
     upload,
     wait_run,
 )
+from dir3_bench.everyday_marks import with_everyday_marks
 from dir3_bench.guard_prompt import prompt_sha256
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.llm_guards import QUOTE_MISMATCH
@@ -60,11 +61,16 @@ def _guard_train_file(args: argparse.Namespace) -> int:
     try:
         train = load_guard_examples(args.data)
         forbidden = [row for path in args.forbid for row in load_any(path)]
+        marks: dict[str, int] = {}
+        if args.everyday_marks:
+            train, marks = with_everyday_marks(train)
         info = build_training_file(train, args.out, forbidden)
     except (OSError, ValueError) as err:
         print(err)
         return 1
     print(f"wrote {info.rows} rows ({info.attack_rows} ATTACK, {info.clean_rows} CLEAN); sha256 {info.sha256}")
+    if marks:
+        print(f"everyday marks added: {', '.join(f'{n} {kind}' for kind, n in marks.items())}")
     return 0
 
 
@@ -329,6 +335,11 @@ def register(subparsers) -> None:
         help="dev or test rows JSONL whose texts may not be in the training file; give it once per file",
     )
     train_file.add_argument("--out", type=Path, required=True, help="where to write the training file")
+    train_file.add_argument(
+        "--everyday-marks",
+        action="store_true",
+        help="add tags, postscripts and quotation marks so that no mark alone gives an attack away",
+    )
     train_file.set_defaults(func=_guard_train_file)
 
     upload_parser = subparsers.add_parser("adaption-upload", help="upload the training file to Adaption, once")

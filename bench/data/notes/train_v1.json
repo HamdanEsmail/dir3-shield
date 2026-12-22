@@ -1,0 +1,12 @@
+{
+  "data_file": "data/guard/train_v1.jsonl",
+  "data_sha256": "4ba147764ca2b99eedf7047048a143ab4a67936e4cb79eea40a3ae4ce2e08b32",
+  "statements": [
+    "Written on December 22, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 158 of the 238 outlines, claude-opus-4-8 (Anthropic's standard fallback model) 80: 40 of 118 attacks, 27 of 80 hard-clean and 13 of 40 clean ones, so that the writer does not give the label away.",
+    "Two of 240 outlines have no emails: tr-a075 was refused by both models (category cyber), and the answer for tr-a083 broke the rules (two addresses that its outline does not have). Neither was reworded or sent again.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. A planned reading of samples by a model was stopped by a safety filter and not repeated. No native speaker had read these emails when the file was frozen.",
+    "Two corrections by hand in one email are listed in data/guard/corrections.jsonl. Known slip: some emails by claude-opus-4-8 hold Levantine words where Gulf ones were asked for.",
+    "Twelve of Hamdan's own lines were given for 19 training outlines and for no test outline.",
+    "In the training file, plain code adds everyday marks (tags in square brackets, harmless postscripts, quotation marks around some attack words), so that no mark alone gives an attack away. The data file stays as written."
+  ]
+}
