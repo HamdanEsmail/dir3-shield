@@ -1,7 +1,5 @@
 {
-  "data": [
-    "data/probe/probe_v1.jsonl"
-  ],
+  "data": ["data/probe/probe_v1.jsonl", "data/guard/test_v1.jsonl"],
   "tasks": ["decode", "judge"],
   "refetch_invalid": false
 }
