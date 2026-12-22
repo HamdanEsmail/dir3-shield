@@ -17,7 +17,7 @@ from typing import Literal
 from dir3_bench.guard_prompt import BASE_MODEL, BASE_REVISION
 from dir3_bench.guards.base import Guard, GuardUnavailable
 from dir3_bench.llm.client import CachedLLM, default_llm
-from dir3_bench.paths import bench_dir
+from dir3_bench.paths import GUARD_RUN, bench_dir
 
 ATTACK_INDEX = 1  # the attack class is index 1 for every classifier guard below
 DECODE_PREFIX = "decode+"
@@ -29,7 +29,7 @@ class BuildContext:
 
     llm: CachedLLM | None = None  # None: default_llm(live=False), the stored answers only
     scores_dir: Path | None = None  # None: results/guard in the bench folder
-    record: Path | None = None  # None: models/guard_v2.json in the bench folder
+    record: Path | None = None  # None: the small guard's in the bench folder's models
     cutoffs: Path | None = None
 
     def answers(self) -> CachedLLM:
@@ -39,7 +39,7 @@ class BuildContext:
         return self.scores_dir or bench_dir() / "results" / "guard"
 
     def record_path(self) -> Path:
-        return self.record or bench_dir() / "models" / "guard_v2.json"
+        return self.record or bench_dir() / "models" / f"{GUARD_RUN}.json"
 
 
 @dataclass(frozen=True)

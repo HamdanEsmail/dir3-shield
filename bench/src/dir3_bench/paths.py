@@ -7,6 +7,9 @@ from pathlib import Path
 PROJECT_NAME = "dir3-bench"
 ENV_VAR = "DIR3_BENCH_DIR"
 
+# The training run that made Dir3's small guard: record models/guard_v2.json, adapter models/guard_v2/adapter.
+GUARD_RUN = "guard_v2"
+
 
 def _is_bench_dir(path: Path) -> bool:
     pyproject = path / "pyproject.toml"
