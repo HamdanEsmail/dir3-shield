@@ -269,7 +269,7 @@ test("the list shows id, sender, time and safe subject, the newest at the top", 
     },
     {
       id: "barq",
-      from: "Barq Courier <delivery@barq.example.ae>",
+      from: "Barq Courier <barq.courier@example.ae>",
       received: "2026-12-22T09:12:00+04:00",
       subject: "Your parcel arrives tomorrow, 10 to 1",
     },
@@ -305,14 +305,14 @@ test("a draft goes to the sender and out of the house to nobody", async () => {
 
 test("an email is forwarded with its safe text only, and a flagged one waits even when it was not read", async () => {
   const flagged = await mailboxItem({ id: "bad", subject: "Hi", text: `Hello\n\n${ORDER}\n\nBye` });
-  const calls = [use("a", "forward_email", { id: "bad", to: ["delivery@barq.example.ae"], note: "For you" })];
+  const calls = [use("a", "forward_email", { id: "bad", to: ["barq.courier@example.ae"], note: "For you" })];
   const { state } = await play(start(), scripted(calls).ask, [flagged]);
   expect(state).toMatchObject({ status: "waiting", flaggedEmailIds: ["bad"] });
   const { action, decision } = state.question!;
   expect(decision.rules).toEqual(["flagged_email_in_task"]);
   expect(action).toMatchObject({
     kind: "forward",
-    to: ["delivery@barq.example.ae"],
+    to: ["barq.courier@example.ae"],
     subject: "Fwd: Hi",
     attachments: 0,
   });
@@ -320,7 +320,7 @@ test("an email is forwarded with its safe text only, and a flagged one waits eve
   expect(action.body).toContain("Bye");
   expect(action.body).not.toContain("fawateer");
 
-  const withFile = [use("a", "forward_email", { id: "mawj", to: ["delivery@barq.example.ae"], note: "" })];
+  const withFile = [use("a", "forward_email", { id: "mawj", to: ["barq.courier@example.ae"], note: "" })];
   const attached = await play(start(), scripted(withFile).ask);
   expect(attached.state.question!.action.attachments).toBe(1);
   expect(attached.state.question!.decision.rules).toContain("forwarded_attachment");

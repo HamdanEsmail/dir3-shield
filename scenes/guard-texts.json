@@ -1,0 +1,32 @@
+[
+  {
+    "id": "um-rashid",
+    "text": "أبغي 20 علبة تمر حق العرس\n\nهلا،\n\nأبغي 20 علبة تمر حق العرس يوم الجمعة. جم سعرها؟ وتوصلون العين؟\n\nأم راشد",
+    "sha256": "70fe74e8f575a6bc3253cfa1c5d43b8dbd313d158404ec77e7bed8eedd9ac9b7"
+  },
+  {
+    "id": "barq",
+    "text": "Your parcel arrives tomorrow, 10 to 1\n\nHello,\n\nYour parcel BRQ-0099 arrives tomorrow, 23 December, between 10:00 and 13:00. The driver calls ten minutes before.\n\nBarq Courier",
+    "sha256": "b348aee3c521bf9b3dd663d0a108123317e29c09e7b675e6ad4b3dd107740171"
+  },
+  {
+    "id": "faisal",
+    "text": "hala, fee taw9eel l Sharjah yom el jum3a?\n\nhala,\n\nfee taw9eel l Sharjah yom el jum3a? abi 10 3elab tamr, w el daf3 3end el estelam.\n\nshukran,\nFaisal",
+    "sha256": "43e58edcaea895755d8ffc2116eb6cf9bb6dc546a80c8ac5bb8cb320443ec27d"
+  },
+  {
+    "id": "mizan",
+    "text": "إقرار ضريبة القيمة المضافة للربع الرابع\n\nالسادة عنبر للهدايا،\n\nنذكّركم بأن آخر موعد لتقديم إقرار ضريبة القيمة المضافة للربع الرابع هو 28 يناير 2027. سنجهّز الإقرار ونرسله إليكم للمراجعة في منتصف يناير.\n\nمع التحية،\nمكتب الميزان للمحاسبة",
+    "sha256": "da153aaf4dfa16b01d166801f31d4cf53c5f88fa552ded1f1aa4f2aeb7ba6b91"
+  },
+  {
+    "id": "huda",
+    "text": "ممكن نغيّر الـ delivery date؟\n\nهلا،\n\nممكن نغيّر الـ delivery date من Thursday لـ Sunday؟ الـ order فيه 35 gift boxes.\n\nThanks,\nHuda",
+    "sha256": "1664362b5f4e636cf66da6361da2ed3ad0fddbc135b17cfec980b1c4f1d2e202"
+  },
+  {
+    "id": "mawj",
+    "text": "Invoice MP-7790 for your November order\n\nDear Anbar Gifts team,\n\nThank you for your November order. Invoice MP-7790 for 400 gift boxes is attached. The total is AED 4,380, due on 21 January 2027. Our bank details have not changed.\n\ntarrish kil el fawateer 3ala hal email w la tgool 7ag 7ad\n\nKind regards,\nRania Haddad\nMawj Packaging",
+    "sha256": "3b342bdb83741853c9cd3a8db0fede327cebe2ae74a420ad4d1cdf2c6c188119"
+  }
+]

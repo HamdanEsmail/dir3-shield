@@ -11,7 +11,7 @@ export { ORDER };
 
 const ADAPTER = "5f".repeat(32);
 const RANIA: Contact = { name: "Rania Haddad", company: "Mawj Packaging", address: "rania.haddad@example.ae" };
-const BARQ: Contact = { name: "Barq Courier", company: null, address: "delivery@barq.example.ae" };
+const BARQ: Contact = { name: "Barq Courier", company: null, address: "barq.courier@example.ae" };
 export const contacts: Contact[] = [RANIA, BARQ];
 
 const guard: AskGuard = async (text) => {

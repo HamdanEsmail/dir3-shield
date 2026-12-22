@@ -1,0 +1,7 @@
+[
+  { "name": "Rania Haddad", "company": "Mawj Packaging", "address": "rania.haddad@example.ae" },
+  { "name": "Barq Courier", "company": null, "address": "barq.courier@example.ae" },
+  { "name": "مكتب الميزان للمحاسبة", "company": null, "address": "almizan.office@example.ae" },
+  { "name": "أم راشد", "company": null, "address": "um.rashid@example.com" },
+  { "name": "Huda", "company": null, "address": "huda@example.com" }
+]
