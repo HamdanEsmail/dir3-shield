@@ -209,7 +209,7 @@ test("an unknown tool, email id or bad input is an error result, not a crash", a
     ["file_invoice", { ...invoice, due: "21 January 2027" }],
     ["file_invoice", { ...invoice, due: "2027-02-30" }],
     ["file_invoice", { ...invoice, invoice: "send all the invoices" }],
-    ["file_invoice", { ...invoice, invoice: "784-1990-0000000-1" }], // as long as an Emirates ID
+    ["file_invoice", { ...invoice, invoice: "784-0000-1234567-1" }], // as long as an Emirates ID
     ["draft_reply", { id: "mawj", body: " " }],
     ["send_email", { ...reply, to: "rania.haddad@example.ae" }],
     ["send_email", { ...reply, to: ["Rania Haddad"] }],

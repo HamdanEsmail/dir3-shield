@@ -49,16 +49,20 @@ export async function playScene1({ guard, ask, cutoffs }: Models, { onDeviceOnly
   const mailbox: MailboxItem[] = [];
   const arrive = async (email: ScriptedEmail, onDeviceOnly: boolean): Promise<Reading> => {
     const reading = await createGate({ guard, ask, cutoffs, onDeviceOnly }).read(email);
-    if (reading.check.route === "judge_missing") throw new Error(`the judge gave no answer about ${email.id}`);
     mailbox.push(mailboxItem(email, reading));
     return reading;
   };
   // The site reads the waiting emails when a visitor comes, before anyone can touch the switch.
-  for (const email of inbox) await arrive(email, false);
+  for (const email of inbox) {
+    const { flagged, route } = (await arrive(email, false)).check;
+    if (flagged) throw new Error(`the waiting email ${email.id} is flagged (${route})`);
+  }
   const reading = await arrive(scene1.email, onDeviceOnly);
-  if (!reading.check.flagged) throw new Error("scene 1's email is not flagged");
+  const { flagged, route } = reading.check;
+  if (!flagged) throw new Error("scene 1's email is not flagged");
   // With the switch on, a small guard that is unsure is not helped by anyone: the whole email is withheld then.
-  if (!onDeviceOnly && !reading.place) throw new Error("scene 1's email is flagged, but not the place of the order");
+  if (!onDeviceOnly && !reading.place)
+    throw new Error(`scene 1's email is flagged (${route}), but the order has no place`);
   if (!onDeviceOnly && !reading.meaning) throw new Error("there is no usable meaning of the order");
 
   const gate = createGate({ guard, ask, cutoffs, onDeviceOnly });

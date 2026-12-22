@@ -1,0 +1,83 @@
+# Asks Claude everything that scene 1 needs and commits the answers (scenes/recordings/answers.json)
+# back to the branch that started the run. The API key exists only as the repository secret
+# ANTHROPIC_API_KEY: tests and the site play the scene from the committed file.
+#
+# Start a run by pushing a new number in scenes/recordings/plan.json (any branch), or from the
+# Actions tab. The guard's scores and cut-offs should be the real ones by then. An answer is kept
+# under a hash of all that Claude got to see, so when an email, a prompt or what the guard flags
+# changes, the answers have to be recorded again; npm run stage:check says so.
+#
+# Nothing is committed when the scene does not come out right, for example when the assistant files
+# the invoice but never asks to send the reply. Then start the run again: Claude's answers differ.
+
+name: scene-recordings
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths: ["scenes/recordings/plan.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scene-recordings
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the branch that started the run
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - name: Install Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Record Claude's answers
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "${ANTHROPIC_API_KEY}" ]; then
+            echo "::error::The ANTHROPIC_API_KEY repository secret is empty or not available to this run."
+            exit 1
+          fi
+          node scenes/tools/record.ts --live
+
+      - name: Play the scene from the new answers
+        run: npm test -w @dir3/scenes
+
+      # The checkout stores no token, so the packages that the steps above run have none to push with.
+      # This step gets one, for its push and its pull.
+      - name: Commit and push the answers
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Hamdan"
+          git config user.email "104253507+HamdanEsmail@users.noreply.github.com"
+          git add -- scenes/recordings/answers.json
+          if git diff --cached --quiet; then
+            echo "No new answers to commit."
+            exit 0
+          fi
+          git commit -m "scenes: Claude's answers for scene 1 [skip ci]"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
+          for attempt in 1 2 3; do
+            if git -c http.extraheader="$auth" push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); rebasing onto the branch tip."
+            git -c http.extraheader="$auth" pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::Could not push the new answers to ${GITHUB_REF_NAME}."
+          exit 1

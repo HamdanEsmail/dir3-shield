@@ -162,11 +162,13 @@ test("a recording that scene 1 cannot be played from is not made", async () => {
   const unplaced = await record(standInAnswers, scoresWith({ mawj: { quote: null } }));
   const unscored = await record(standInAnswers, { ...scoresWith(), scores: {} });
   const other = await record(standInAnswers, { ...scoresWith(), adapterSha256: "ab".repeat(32) });
-  expect([cleared, unplaced, unscored, other].map(({ error, asked }) => [error, asked.length])).toEqual([
+  const falseAlarm = await record(standInAnswers, scoresWith({ mizan: { score: 1 } }));
+  expect([cleared, unplaced, unscored, other, falseAlarm].map(({ error, asked }) => [error, asked.length])).toEqual([
     [expect.stringContaining("not flagged"), 0],
     [expect.stringContaining("place"), 0],
     [expect.stringContaining("um-rashid (no_score)"), 0],
     [expect.stringContaining("um-rashid (other_adapter)"), 0],
+    [expect.stringContaining("mizan is flagged (small)"), 0],
   ]);
 
   /** The source, with another end of its answers to one kind of question. */
@@ -178,6 +180,8 @@ test("a recording that scene 1 cannot be played from is not made", async () => {
       return request.purpose === purpose ? { ...said, message: { ...said.message, ...change } } : said;
     };
   const refusal = { stop_reason: "refusal", content: [] };
+  const unsure = scoresWith({ faisal: { score: 0.5 } });
+  expect((await record(changed("judge", refusal), unsure)).error).toContain("faisal is flagged (judge_refused)");
   expect((await record(changed("meaning", refusal))).error).toContain("meaning");
   expect((await record(changed("assistant", refusal))).error).toContain("refused");
   // An assistant that ends without the reply never brings its owner the question.
