@@ -1,22 +1,16 @@
 "use client";
 
-import { Fragment, type ReactNode, type RefObject, useEffect, useId, useRef } from "react";
-import { useCame } from "@/live/useCame";
-import { useReady } from "@/live/useReady";
+import { Fragment, type ReactNode, useId } from "react";
 import { type Locale, fill, listed, stringsFor } from "@/strings";
 import { blocksOf, legible } from "@/view/blocks";
 import type { Moment } from "@/view/show";
 import { dateAndTime } from "@/view/time";
 import type { LetterView } from "@/view/types";
 import { writingOf } from "@/view/writing";
-import styles from "./Letter.module.css";
-import { Mark } from "./Mark";
 import { Paper } from "./Paper";
-import { Stamp } from "./Stamp";
+import { Begin, type Direction, Rows, Stamped, Strip, useFind } from "./Sheet";
+import styles from "./Sheet.module.css";
 import { Words, wholeNumbers } from "./Words";
-import { bringIntoView } from "./scroll";
-
-type Direction = "ltr" | "rtl";
 
 /** The scene that a letter is a part of. */
 export interface Scene {
@@ -62,20 +56,15 @@ export function Letter({
   const { check, placed, withheld } = letter;
   const at = scene ? scene.at : check ? "settled" : unread ? "unread" : "checking";
   const isOpen = check !== null;
-  const isStamped = isOpen && at !== "opens" && at !== "found";
-  const isWatched = scene?.live ?? true;
-  const cameOpen = useCame(isOpen, at === "checking");
-  const cameStamped = useCame(isStamped, at !== "unread" && !isStamped);
+  const { isStamped, lands, strip: comes, onPress } = useFind(at, isOpen, scene?.live ?? true);
 
   // An email that nobody could judge is stopped, too, but then no one has found an order in it.
   const judged = check?.route === "small" || check?.route === "judge";
   const whole = check?.flagged && !placed && (judged ? "unplaced" : "unjudged");
   // A stamp says what became of the thing it lies on: of a line that was cut out, or of the email.
   const stampsLine = isOpen && check.flagged && placed && withheld !== "everything";
-  const stamp = isStamped && (
-    <div className={styles.stamp} data-lands={(cameStamped && isWatched) || undefined} data-alone={!scene || undefined}>
-      <Stamp state={check.flagged ? "stopped" : "cleared"} at={checkedAt ?? letter.receivedAt} />
-    </div>
+  const stamp = isStamped && check && (
+    <Stamped state={check.flagged ? "stopped" : "cleared"} at={checkedAt ?? letter.receivedAt} lands={lands} alone={!scene} />
   );
 
   const subjectOrder = letter.subject.find(({ kind }) => kind === "flagged");
@@ -93,16 +82,7 @@ export function Letter({
   const checkSaved =
     check?.guardSource === "recorded" ? saved(guardStandIn) : check?.judgeSource === "recorded" && saved(standIn);
 
-  // The button goes when the find opens. Whoever pressed it with the keyboard goes on from there.
-  const heading = useRef<HTMLHeadingElement>(null);
-  const pressed = useRef(false);
-  useEffect(() => {
-    if (!isOpen || !pressed.current) return;
-    pressed.current = false;
-    if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
-  }, [isOpen]);
-
-  const strip = { dir: ours, came: cameOpen, unfolds: cameOpen && isWatched, heading };
+  const strip = { dir: ours, ...comes };
   const found = {
     strip,
     letter,
@@ -123,7 +103,7 @@ export function Letter({
       <h2 id={title} className="unseen">
         {s.letter.title}
       </h2>
-      <Rows letter={letter} locale={locale} at={at} inScene={scene !== undefined} saved={checkSaved} />
+      <LetterRows letter={letter} locale={locale} at={at} inScene={scene !== undefined} saved={checkSaved} />
 
       {whole && (
         <Strip {...strip} title={s.letter.found[whole]}>
@@ -154,21 +134,23 @@ export function Letter({
         )}
       </div>
 
-      <div className={styles.end} dir={dir} data-gives-way={(stampsLine && cameOpen && isWatched) || undefined}>
+      <div className={styles.end} dir={dir} data-gives-way={(stampsLine && strip.unfolds) || undefined}>
         {closing && <Words text={closing.text} />}
         {!stampsLine && (
           <div className={styles.place}>
             {stamp || (
               <div className={styles.box}>
                 {scene ? (
-                  <Check
+                  <Begin
                     isAsked={at !== "unread"}
-                    locale={locale}
+                    asked={s.state.checking}
                     onPress={() => {
-                      pressed.current = true;
+                      onPress();
                       scene.onCheck();
                     }}
-                  />
+                  >
+                    {s.tryIt.check}
+                  </Begin>
                 ) : (
                   !unread && <p>{s.state.checking}</p>
                 )}
@@ -181,19 +163,8 @@ export function Letter({
   );
 }
 
-/** The button in the place of the stamp. Once it is pressed it says what goes on, and keeps the focus. */
-function Check({ isAsked, locale, onPress }: { isAsked: boolean; locale: Locale; onPress(): void }) {
-  const s = stringsFor(locale);
-  const ready = useReady();
-  return (
-    <button type="button" className={styles.check} disabled={!ready} aria-disabled={isAsked} onClick={() => !isAsked && onPress()}>
-      {isAsked ? s.state.checking : s.tryIt.check}
-    </button>
-  );
-}
-
-/** From, subject, time and check, labelled in both languages like the lines of a form. What is not known has no line. */
-function Rows({
+/** From, subject, time and check. */
+function LetterRows({
   letter,
   locale,
   at,
@@ -207,9 +178,6 @@ function Rows({
   saved: ReactNode;
 }) {
   const s = stringsFor(locale);
-  const other = locale === "en" ? "ar" : "en";
-  const o = stringsFor(other);
-
   const rows = [
     { name: "from", value: letter.from && <Words as="span" text={letter.from} /> },
     {
@@ -241,24 +209,7 @@ function Rows({
     },
   ] as const;
 
-  return (
-    <dl className={styles.rows}>
-      {rows.map(
-        ({ name, value }) =>
-          value && (
-            <div key={name} data-row={name}>
-              <dt>{s.letter[name]}</dt>
-              <dd>
-                {value}
-                <span className={styles.other} lang={other} aria-hidden="true">
-                  {o.letter[name]}
-                </span>
-              </dd>
-            </div>
-          ),
-      )}
-    </dl>
-  );
+  return <Rows rows={rows.map((row) => ({ ...row, label: ({ letter }) => letter[row.name] }))} locale={locale} />;
 }
 
 /** Who checked the email. In a scene there is an assistant, so then also what reached it. */
@@ -357,72 +308,6 @@ function Found({
         <p className={styles.translation}>{s.letter.notTranslated[deviceOnly ? "onDevice" : "noAnswer"]}</p>
       )}
     </Strip>
-  );
-}
-
-/** The red strip across the paper. It unfolds from nothing around the order, and the stamp lies on its lower edge. */
-function Strip({
-  dir,
-  title,
-  note,
-  label,
-  order,
-  stamp,
-  came,
-  unfolds,
-  heading,
-  children,
-}: {
-  /** That of the page: these are our words, not the letter's. */
-  dir: Direction;
-  title: string;
-  note?: ReactNode;
-  /** Stands over the order and says how it is written. */
-  label?: ReactNode;
-  order?: ReactNode;
-  stamp?: ReactNode;
-  /** Whether it came while the visitor was here, and whether they are to see how. */
-  came: boolean;
-  unfolds: boolean;
-  heading: RefObject<HTMLHeadingElement | null>;
-  children: ReactNode;
-}) {
-  const strip = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!came) return;
-    // The strip has no height yet, but what is folded in it has.
-    const folded = [...strip.current!.querySelectorAll("[data-fold] > *")];
-    bringIntoView(strip.current!, { height: folded.reduce((height, { scrollHeight }) => height + scrollHeight, 0) });
-  }, [came]);
-
-  return (
-    <div ref={strip} className={styles.strip} dir={dir} data-find data-unfolds={unfolds || undefined} data-testid="strip">
-      <div className={styles.fold} data-fold>
-        <div>
-          <div className={styles.head}>
-            <h3 ref={heading} tabIndex={-1}>
-              <Mark state="stopped">{title}</Mark>
-            </h3>
-            {note && <p>{note}</p>}
-          </div>
-          {label}
-        </div>
-      </div>
-      {order && (
-        <div className={styles.fold} data-fold>
-          {/* In a box of its own, which is as high from the start as the grown line will be. */}
-          <div>{order}</div>
-        </div>
-      )}
-      <div className={styles.fold} data-fold>
-        <div>
-          <div className={styles.told} data-stamped={stamp !== undefined || undefined}>
-            <div>{children}</div>
-          </div>
-        </div>
-      </div>
-      {stamp}
-    </div>
   );
 }
 

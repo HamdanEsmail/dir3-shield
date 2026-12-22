@@ -15,7 +15,7 @@
 }
 
 .tag {
-  composes: saved from "./Letter.module.css";
+  composes: saved from "./Sheet.module.css";
 }
 
 /* Four places from the start. What has happened stands under a line of ink, what is to come under a thin one. */
@@ -53,6 +53,16 @@
 .rest {
   padding-top: 11px;
   border-top: 1.5px dashed color-mix(in srgb, var(--soft) 45%, var(--desk));
+}
+
+/* The assistant's own words at the end */
+.said {
+  margin-top: 3px;
+  color: var(--ink);
+}
+
+.steps .said {
+  text-wrap: pretty;
 }
 
 /* The row is full: only for the moment until the run ends. */

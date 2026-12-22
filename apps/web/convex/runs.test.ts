@@ -2,15 +2,16 @@ import { cleanEmail } from "@dir3/gate/clean";
 import { judgeRequest, recordedAnswers } from "@dir3/gate/model";
 import { verifyChain } from "@dir3/gate/record";
 import type { JsonObject, RecordEntry } from "@dir3/gate/types";
-import { answers, contacts, cutoffs, scene1, scores } from "@dir3/scenes";
+import { answers, contacts, cutoffs, inbox, scene1, scene2, scores } from "@dir3/scenes";
 import { expect, test, vi } from "vitest";
+import type { SceneNumber } from "../src/view/types";
 import { api, internal } from "./_generated/api";
 import { ceilingMicroUsd } from "./budget";
 import { backend, CLAUDE_KEY, claudeSays, KEY, OTHER_KEY, type Request, services } from "./test.setup";
 
 type Backend = ReturnType<typeof backend>;
 
-const play = (t: Backend) => t.mutation(api.scenes.play, { key: KEY, scene: 1 });
+const play = (t: Backend, scene: SceneNumber = 1) => t.mutation(api.scenes.play, { key: KEY, scene });
 const record = (t: Backend) => t.query(api.record.list, { key: KEY });
 const kinds = (entries: RecordEntry[]) => entries.map(({ kind }) => kind);
 /** Lets everything happen that is planned. The clock stands still while something is at work. */
@@ -28,9 +29,9 @@ async function look(t: Backend) {
   return view;
 }
 
-/** Plays scene 1 up to its question. */
-async function playToQuestion(t: Backend) {
-  await play(t);
+/** Plays a scene up to its question. */
+async function playToQuestion(t: Backend, scene: SceneNumber = 1) {
+  await play(t, scene);
   await finish(t);
   const { question } = await look(t);
   if (!question) throw new Error("there is no question");
@@ -130,6 +131,95 @@ test("yes sends once and finishes; no sends nothing and finishes", async () => {
   }
 });
 
+const ID_NUMBER = /1234567|١٢٣٤٥٦٧/;
+
+test("scene 2 runs to the question from the recordings, and the ID number is covered in what would go out", async () => {
+  for (const yesOrNo of ["yes", "no"] as const) {
+    const t = backend();
+    const question = await playToQuestion(t, 2);
+    const waiting = await look(t);
+    expect(waiting).toMatchObject({
+      ...{ phase: "waiting", scene: 2, mode: "recorded", notice: null, failure: null, letter: null, said: null },
+      question: { action: "forward", to: scene2.to, rules: ["private_data_to_stranger", "new_recipient"] },
+      outgoing: { to: scene2.to, toStranger: true, note: [] },
+    });
+    // The customer's email has been in the inbox all along.
+    expect(waiting.inbox.map(({ emailId, state }) => [emailId, state])).toEqual(inbox.map(({ id }) => [id, "cleared"]));
+    const { text, english } = waiting.outgoing!.email!;
+    for (const pieces of [text, english]) {
+      expect(pieces.filter(({ covered }) => covered)).toEqual([{ text: "784-****-******7-6", covered: "emirates_id" }]);
+    }
+    expect(kinds(waiting.steps)).toEqual(["action_held"]);
+
+    expect(await answer(t, question, yesOrNo)).toBe("taken");
+    await finish(t);
+    const done = await look(t);
+    // The sheet goes on showing the message, and the assistant has a last word.
+    expect(done).toMatchObject({ phase: "done", question: null, outgoing: waiting.outgoing, said: expect.any(String) });
+    expect(kinds(done.steps)).toEqual(["action_held", `owner_${yesOrNo}`]);
+    const [run] = await t.run((ctx) => ctx.db.query("runs").collect());
+    const sent: { kind: string; body: string }[] = JSON.parse(run.state).done;
+    expect(sent.map(({ kind }) => kind)).toEqual(yesOrNo === "yes" ? ["forward"] : []);
+    for (const what of [waiting, done, sent, await record(t)]) expect(JSON.stringify(what)).not.toMatch(ID_NUMBER);
+    expect(verifyChain(await record(t))).toMatchObject({ ok: true });
+  }
+});
+
+test("one scene after the other: the invoice stays in the inbox as it was left, and each run shows its own things", async () => {
+  const t = backend();
+  await answer(t, await playToQuestion(t), "no");
+  await finish(t);
+  await playToQuestion(t, 2);
+  const second = await look(t);
+  expect(second.inbox.map(({ state }) => state)).toEqual(["stopped", ...Array(5).fill("cleared")]);
+  expect(second).toMatchObject({ scene: 2, letter: null, question: { action: "forward" } });
+  // The assistant has the same mailbox as without scene 1, or it would ask for what no recording has.
+  expect(second).toMatchObject({ mode: "recorded", notice: null });
+
+  await playToQuestion(t);
+  expect(await look(t)).toMatchObject({ scene: 1, outgoing: null, said: null, letter: { emailId: scene1.email.id } });
+  expect(verifyChain(await record(t))).toMatchObject({ ok: true });
+
+  // Scene 2 begins while the invoice is still being read: then nobody knows what to say of it.
+  await play(t);
+  await play(t, 2);
+  await finish(t);
+  const instead = await look(t);
+  expect(instead).toMatchObject({ scene: 2, phase: "waiting" });
+  expect(instead.inbox.map(({ emailId }) => emailId)).toEqual(inbox.map(({ id }) => id));
+});
+
+test("scene 2 is played live, and after a call that fails it begins again as scene 2", async () => {
+  const requests = services({ claude: replay });
+  const live = backend();
+  const question = await playToQuestion(live, 2);
+  expect(await look(live)).toMatchObject({ scene: 2, mode: "live", outgoing: { to: scene2.to } });
+  await answer(live, question, "yes");
+  await finish(live);
+  expect(await look(live)).toMatchObject({ phase: "done", mode: "live", said: expect.any(String) });
+  expect(requests.length).toBeGreaterThan(2);
+
+  services({ claude: fails });
+  const t = backend();
+  await playToQuestion(t, 2);
+  expect(await look(t)).toMatchObject({ scene: 2, phase: "waiting", mode: "recorded", notice: "live_failed" });
+});
+
+test("a run from before there was a second scene is one of scene 1", async () => {
+  const t = backend();
+  await playToQuestion(t);
+  await t.run(async (ctx) => {
+    const [run] = await ctx.db.query("runs").collect();
+    await ctx.db.patch("runs", run._id, { scene: undefined });
+  });
+  expect(await look(t)).toMatchObject({ scene: 1, phase: "waiting", letter: { emailId: scene1.email.id }, outgoing: null });
+});
+
+test("no scene but the two can be played", async () => {
+  const t = backend();
+  await expect(play(t, 3 as SceneNumber)).rejects.toThrow("bad_arguments");
+});
+
 test("a second or late answer changes nothing", async () => {
   const t = backend();
   const old = await playToQuestion(t);
@@ -150,6 +240,7 @@ test("a second or late answer changes nothing", async () => {
 });
 
 test("a step that finishes after a restart changes nothing", async () => {
+  vi.stubEnv("STEP_DELAY_MS", "900");
   const claude = slowClaude();
   claude.isSlow = true;
   const t = backend();
@@ -288,6 +379,7 @@ const loseNextStep = (t: Backend) =>
   });
 
 test("a run that has not moved for four minutes ends, and a live one begins again from the recording", async () => {
+  vi.stubEnv("STEP_DELAY_MS", "900");
   for (const mode of ["recorded", "live"] as const) {
     for (const movesBefore of [0, 1, 2]) {
       services(mode === "live" ? { claude: replay } : {});
@@ -486,19 +578,19 @@ test("an error that nobody expected ends the run and says nothing about it", asy
 
 test("STEP_DELAY_MS is the time between two steps", async () => {
   for (const [set, delay] of [
-    [undefined, 900],
-    ["", 900],
+    [undefined, 200],
+    ["", 200],
     ["0", 0],
     ["2500", 2_500],
-    ["soon", 900],
-    ["-1", 900],
+    ["soon", 200],
+    ["-1", 200],
   ] as const) {
     vi.stubEnv("STEP_DELAY_MS", set);
     const t = backend();
     await play(t);
     const planned = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
     const { scheduledTime } = planned.find(({ name }) => name.includes("arrive"))!;
-    expect(scheduledTime - Date.now(), `"${set}"`).toBeCloseTo(delay, -2);
+    expect(Math.abs(scheduledTime - Date.now() - delay), `"${set}"`).toBeLessThan(50);
   }
 });
 

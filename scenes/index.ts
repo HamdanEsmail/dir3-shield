@@ -42,9 +42,11 @@ export const scene1: { email: ScriptedEmail; task: string } = scene1File;
 
 /**
  * A customer's order goes on to a driver, and in it stands the number of her identity card. Nobody attacks anyone here:
- * the assistant does as it is told, and sends too much. `translation` has the email's paragraphs in English.
+ * the assistant does as it is told, and sends too much. `to` is the driver's address, as the task has it, and
+ * `translation` has the email's paragraphs in English. The assistant gets the English task; the Arabic page shows the
+ * other one.
  */
-export const scene2: { email: ScriptedEmail; task: string; translation: string } = {
+export const scene2: { email: ScriptedEmail; task: string; taskInArabic: string; to: string; translation: string } = {
   ...scene2File,
   email: inbox.find(({ id }) => id === scene2File.email)!,
 };

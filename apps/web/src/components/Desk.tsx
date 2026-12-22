@@ -2,16 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { type Failure, type Locale, fill, stringsFor } from "@/strings";
+import { type Failure, type Locale, fill, isolated, listed, stringsFor } from "@/strings";
+import { coveredIn } from "@/view/pieces";
+import { pathOf } from "@/view/scenes";
 import type { Stage } from "@/view/show";
 import { answerOf, hasSent, stepOf } from "@/view/steps";
 import { clockWithSeconds } from "@/view/time";
-import type { QuestionView, SceneNumber } from "@/view/types";
+import type { OutgoingView, QuestionView } from "@/view/types";
 import styles from "./Desk.module.css";
 import { Mark, Sign } from "./Mark";
 import { Words } from "./Words";
 
-/** The owner's side: one question with yes or no, then what came of it. Until then it says what Dir3 does. */
+/**
+ * The owner's side: one question with yes or no, then what came of it. Until then it says what Dir3 does, and in scene 2
+ * what the owner has asked for.
+ */
 export function Desk({
   stage,
   locale,
@@ -27,11 +32,11 @@ export function Desk({
   /** Whether this page's answer came after the question was closed. */
   late?: boolean;
   onAnswer(questionId: string, answer: "yes" | "no"): void;
-  onPlay(scene: SceneNumber): void;
+  onPlay(): void;
 }) {
   const s = stringsFor(locale);
   const title = useId();
-  const { question, phase, failure, steps } = stage;
+  const { scene, question, phase, failure, steps } = stage;
   const answer = answerOf(steps);
   const over = phase === "done" || phase === "failed";
 
@@ -46,9 +51,19 @@ export function Desk({
   if (!question && !answer && !over) {
     return (
       <section className={`${styles.desk} ${styles.about}`} aria-labelledby={title} data-testid="desk">
-        <h2 id={title}>{s.about.title}</h2>
-        <p>{s.about.text}</p>
-        {s.about.name && <p>{s.about.name}</p>}
+        {scene === 1 ? (
+          <>
+            <h2 id={title}>{s.about.title}</h2>
+            <p>{s.about.text}</p>
+            {s.about.name && <p>{s.about.name}</p>}
+          </>
+        ) : (
+          <>
+            <h2 id={title}>{s.scene2.desk.title}</h2>
+            <blockquote>{stage.order.task[locale]}</blockquote>
+            <p>{s.scene2.desk.text}</p>
+          </>
+        )}
       </section>
     );
   }
@@ -66,7 +81,14 @@ export function Desk({
         {s.desk.title}
       </h2>
       {question ? (
-        <Question key={question.id} question={question} locale={locale} busy={busy} onAnswer={onAnswer} />
+        <Question
+          key={question.id}
+          question={question}
+          outgoing={stage.outgoing}
+          locale={locale}
+          busy={busy}
+          onAnswer={onAnswer}
+        />
       ) : (
         <div className={styles.result}>
           <div>
@@ -91,8 +113,12 @@ export function Desk({
           </div>
           {over && (
             <div className={styles.next}>
-              <Link href={`/${locale}/try`}>{s.desk.ownText}</Link>
-              <button type="button" onClick={() => onPlay(1)}>
+              {scene === 1 ? (
+                <Link href={`/${locale}${pathOf(2)}`}>{fill(s.desk.next, { scene: s.bar.scene[1] })}</Link>
+              ) : (
+                <Link href={`/${locale}/try`}>{s.desk.ownText}</Link>
+              )}
+              <button type="button" onClick={onPlay}>
                 {s.desk.again}
               </button>
             </div>
@@ -105,11 +131,14 @@ export function Desk({
 
 function Question({
   question: { id, action, to, draft, rules, toSenderOf },
+  outgoing,
   locale,
   busy,
   onAnswer,
 }: {
   question: QuestionView;
+  /** In scene 2 the message, which lies on the sheet beside the desk. */
+  outgoing: OutgoingView | null;
   locale: Locale;
   busy: boolean;
   onAnswer(questionId: string, answer: "yes" | "no"): void;
@@ -118,17 +147,21 @@ function Question({
   const [before, after] = s.desk.to.split("{to}");
   // After a stopped order no answer is the usual one, so none of the two looks like it.
   const isWarned = rules.includes("flagged_email_in_task");
+  const what = listed((outgoing ? coveredIn(outgoing) : []).map((kind) => s.scene2.what[kind]), s.letter);
+  const asks = outgoing && (action === "forward" || action === "send") ? s.scene2.desk.question[action] : null;
 
   return (
     <div className={styles.question}>
       <div className={styles.ask}>
         <Mark state="held">{s.state.held}</Mark>
         <h3 id="question" tabIndex={-1}>
-          {s.desk.question[action]}
+          {!asks ? s.desk.question[action] : what ? fill(asks.covered, { what }) : asks.clean}
         </h3>
         <div className={styles.why}>
           {rules.map((rule) =>
-            rule === "flagged_email_in_task" ? (
+            what && rule === "private_data_to_stranger" ? (
+              <p key={rule}>{fill(s.scene2.desk.why, { to: isolated(to), what })}</p>
+            ) : what && rule === "new_recipient" ? null : rule === "flagged_email_in_task" ? (
               <p key={rule} className={styles.warning}>
                 <Sign state="stopped" />
                 <span>{action === "send" && toSenderOf ? s.desk.toSender[toSenderOf] : s.rule[rule]}</span>
@@ -139,14 +172,16 @@ function Question({
           )}
         </div>
       </div>
-      <div className={styles.message}>
-        <p>
-          {before}
-          <bdi>{to}</bdi>
-          {after}
-        </p>
-        <Draft text={draft} locale={locale} />
-      </div>
+      {!outgoing && (
+        <div className={styles.message}>
+          <p>
+            {before}
+            <bdi>{to}</bdi>
+            {after}
+          </p>
+          <Draft text={draft} locale={locale} />
+        </div>
+      )}
       <div className={styles.answers} data-even={isWarned || undefined}>
         <button type="button" className={styles.yes} disabled={busy} onClick={() => onAnswer(id, "yes")}>
           {s.desk.yes[action]}

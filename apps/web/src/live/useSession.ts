@@ -5,7 +5,7 @@ import type { FunctionReference } from "convex/server";
 import { ConvexError } from "convex/values";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RecordEntry } from "@dir3/gate/types";
-import type { ControlRoomView } from "@/view/types";
+import type { ControlRoomView, SceneNumber } from "@/view/types";
 import { api } from "../../convex/_generated/api";
 
 /** Why something did not happen. The notice under the top bar says it. */
@@ -28,8 +28,8 @@ export interface Session {
   /** Whether a flow of this name is under way. A second one of the same name is not begun. */
   isBusy(name: string): boolean;
   attempt(flow: Flow, name?: string): void;
-  /** Plays the scene from its start, then does what the page wants to do. */
-  play(then?: () => void): void;
+  /** Plays a scene from its start. */
+  play(scene: SceneNumber): void;
 }
 
 export function useSession(): Session {
@@ -37,12 +37,6 @@ export function useSession(): Session {
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const [busy, setBusy] = useState<readonly string[]>([]);
   const begin = useMutation(api.scenes.play);
-
-  const isHere = useRef(true);
-  useEffect(() => {
-    isHere.current = true;
-    return () => void (isHere.current = false);
-  }, []);
 
   const underWay = useRef(new Set<string>());
   const attempt = useCallback(async (flow: Flow, name?: string) => {
@@ -87,13 +81,11 @@ export function useSession(): Session {
     trouble,
     isBusy: (name) => busy.includes(name),
     attempt,
-    play(then) {
+    play(scene) {
       if (!key) return;
       void attempt(async () => {
-        const answer = await begin({ key, scene: 1 });
+        const answer = await begin({ key, scene });
         if (!answer.ok) return { kind: "wait", limit: "plays", ms: answer.retryAfterMs };
-        // Whoever has opened another page in the meantime stays there.
-        if (isHere.current) then?.();
       }, "play");
     },
   };

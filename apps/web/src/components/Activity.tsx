@@ -4,6 +4,7 @@ import type { Stage } from "@/view/show";
 import { stepOf } from "@/view/steps";
 import styles from "./Activity.module.css";
 import { Mark } from "./Mark";
+import { Words } from "./Words";
 
 /** As many steps stand in a row. A usual run has no more. */
 const COLUMNS = 4;
@@ -21,17 +22,18 @@ export function Activity({
 }) {
   const s = stringsFor(locale);
   const title = useId();
-  const { phase, at, mode, standIn, notice, steps, letter } = stage;
+  const { scene, phase, at, mode, standIn, notice, steps, letter, said } = stage;
 
-  // Until the stamp is down the assistant has nothing, whatever the server has already done.
-  const now = phase === "playing" && at !== "settled" ? s.activity.checking : s.phase[phase];
+  // Until the stamp is down the assistant of scene 1 has nothing, whatever the server has already done.
+  const isKept = scene === 1 && phase === "playing" && at !== "settled";
+  const now = isKept ? s.activity.checking : scene === 2 && phase === "idle" ? s.scene2.idle : s.phase[phase];
   const isUnderWay = phase === "idle" || phase === "playing";
   const inRow = steps.length % COLUMNS;
 
   const source = standIn ? "standIn" : mode;
-  // The score of a scene's email is a saved one, in a live run, too.
+  // The score of scene 1's email is a saved one, in a live run, too.
   const guard =
-    letter.check?.guardSource === "live"
+    scene === 2 || letter.check?.guardSource === "live"
       ? null
       : standIn === guardStandIn && mode !== "live"
         ? "guardToo"
@@ -58,14 +60,20 @@ export function Activity({
             );
           })}
         </ol>
-        {(isUnderWay || inRow > 0) && (
-          <p
+        {(isUnderWay || inRow > 0 || said) && (
+          <div
             className={styles.rest}
-            data-full={(steps.length > 0 && inRow === 0) || undefined}
+            data-full={(steps.length > 0 && inRow === 0 && !said) || undefined}
             style={{ gridColumn: `${inRow + 1} / -1` }}
           >
-            {isUnderWay && now}
-          </p>
+            {isUnderWay && <p>{now}</p>}
+            {said && (
+              <>
+                <p>{s.scene2.says}</p>
+                <Words className={styles.said} text={said} />
+              </>
+            )}
+          </div>
         )}
       </div>
       {source && (

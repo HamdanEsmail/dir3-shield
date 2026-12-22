@@ -6,20 +6,20 @@ import { isCalm } from "@/live/calm";
 import { useCame } from "@/live/useCame";
 import { type Locale, stringsFor } from "@/strings";
 import type { Stage } from "@/view/show";
-import type { SceneNumber } from "@/view/types";
 import { Activity } from "./Activity";
 import styles from "./ControlRoom.module.css";
 import { Desk } from "./Desk";
 import { Headline } from "./Headline";
 import { Inbox } from "./Inbox";
 import { Letter } from "./Letter";
+import { Message } from "./Message";
 import { RecordStrip } from "./RecordStrip";
 import { TopBar } from "./TopBar";
 import { bringIntoView } from "./scroll";
 
 /**
- * The whole screen at one moment. The source has the order in which things come about: the question over the letter, the
- * letter, what the assistant did with it, what it asks the owner, the record, and then the other emails.
+ * The whole screen at one moment. The source has the order in which things come about: the question over the sheet, the
+ * sheet, what the assistant did, what it asks the owner, the record, and then the other emails.
  */
 export function ControlRoom({
   stage,
@@ -41,11 +41,12 @@ export function ControlRoom({
   /** Whether an answer is on its way, and whether the last one came too late. */
   busy?: boolean;
   late?: boolean;
-  onPlay(scene: SceneNumber): void;
+  /** Plays the scene that is on the desk, from its start. */
+  onPlay(): void;
   onAnswer(questionId: string, answer: "yes" | "no"): void;
   onDeviceOnly(on: boolean): void;
 }) {
-  const { letter, at, live, question } = stage;
+  const { scene, letter, at, live, question } = stage;
 
   // Whoever plays the scene again from further down sees it from its start.
   const headline = useRef<HTMLDivElement>(null);
@@ -70,24 +71,28 @@ export function ControlRoom({
 
   return (
     <div className={styles.room}>
-      <TopBar locale={locale} scene={stage.scene} onPlay={onPlay} />
+      <TopBar locale={locale} scene={scene} />
       {notice}
       <main className={styles.main}>
         <div className={styles.wide}>
           <Headline ref={headline} stage={stage} locale={locale} />
           <div className={styles.columns}>
             <div className={styles.column}>
-              <div className={styles.letter}>
-                <Letter
-                  key={letter.emailId}
-                  letter={letter}
-                  locale={locale}
-                  checkedAt={stage.checkedAt ?? undefined}
-                  scene={{ at, live, consequence: stringsFor(locale).opening.consequence, onCheck: () => onPlay(1) }}
-                  // A saved translation is missing only when the switch was on as Dir3 read the email.
-                  deviceOnly={stage.mode === "recorded"}
-                  standIn={stage.standIn}
-                />
+              <div className={styles.sheet}>
+                {scene === 1 ? (
+                  <Letter
+                    key={letter.emailId}
+                    letter={letter}
+                    locale={locale}
+                    checkedAt={stage.checkedAt ?? undefined}
+                    scene={{ at, live, consequence: stringsFor(locale).opening.consequence, onCheck: onPlay }}
+                    // A saved translation is missing only when the switch was on as Dir3 read the email.
+                    deviceOnly={stage.mode === "recorded"}
+                    standIn={stage.standIn}
+                  />
+                ) : (
+                  <Message stage={stage} locale={locale} onBegin={onPlay} />
+                )}
               </div>
               <div className={styles.activity}>
                 <Activity stage={stage} locale={locale} guardStandIn={guardStandIn} />
@@ -106,7 +111,7 @@ export function ControlRoom({
         <div className={styles.inbox}>
           <Inbox
             inbox={stage.inbox}
-            openId={letter.emailId}
+            openId={scene === 1 ? letter.emailId : stage.order.emailId}
             deviceOnly={stage.onDeviceOnly}
             guardStandIn={guardStandIn}
             locale={locale}

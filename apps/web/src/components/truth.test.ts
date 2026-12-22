@@ -269,9 +269,14 @@ test.each(locales)("the desk says what Dir3 does until it is needed, and nothing
   const { about, desk: words } = stringsFor(locale);
   for (const stage of [boards.unread, boards.checking, boards.found, boards.stopped]) expect(desk(stage, locale)).toContain(about.text);
   for (const stage of [boards.waiting, boards.sent, boards.failed]) expect(desk(stage, locale)).not.toContain(about.text);
-  const cleared = desk({ ...boards.stopped, phase: "done" }, locale);
-  expect(cleared).toContain(words.quiet);
-  expect(cleared).toContain(words.ownText);
+  expect(desk({ ...boards.stopped, phase: "done" }, locale)).toContain(words.quiet);
+});
+
+test.each(locales)("after a scene comes the next one, and after the last one the visitor's own text: %s", (locale) => {
+  const { bar, desk: words } = stringsFor(locale);
+  const leadsTo = (stage: Stage) => /<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/.exec(desk(stage, locale))?.slice(1);
+  expect(leadsTo(boards.sent)).toEqual([`/${locale}/private-data`, fill(words.next, { scene: bar.scene[1] })]);
+  expect(leadsTo(boards.order_sent)).toEqual([`/${locale}/try`, words.ownText]);
 });
 
 // The gate stops from `high` on, clears up to `low`, and stops when both are the same number.

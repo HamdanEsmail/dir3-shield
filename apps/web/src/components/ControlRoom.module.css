@@ -29,7 +29,7 @@
   align-items: start;
 }
 
-.letter {
+.sheet {
   padding: 0 20px;
 }
 
@@ -70,7 +70,7 @@
     display: contents;
   }
 
-  .letter {
+  .sheet {
     order: 1;
   }
 
@@ -107,7 +107,7 @@
     display: contents;
   }
 
-  .letter {
+  .sheet {
     padding-inline: 10px;
   }
 

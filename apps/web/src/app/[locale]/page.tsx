@@ -1,16 +1,8 @@
-import { answers, cutoffs, scores } from "@dir3/scenes";
-import { LiveRoom } from "@/components/LiveRoom";
 import type { Locale } from "@/strings";
-import { openingOf } from "@/view/mail";
+import { Room } from "./room";
 
-/** The control room. */
+/** Scene 1: the order that an email hides. */
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
-  return (
-    <LiveRoom
-      locale={locale as Locale}
-      opening={openingOf()}
-      standIn={{ assistant: answers.standIn, guard: scores.standIn || cutoffs.standIn }}
-    />
-  );
+  return <Room locale={locale as Locale} scene={1} />;
 }

@@ -1,4 +1,4 @@
-import type { ActionKind, ActionRule, EntryKind, HiddenHow, Route } from "@dir3/gate/types";
+import type { ActionKind, ActionRule, EntryKind, HiddenHow, PrivateKind, Route } from "@dir3/gate/types";
 import type { SetupKey, Way } from "@/evidence";
 import type { ControlRoomView } from "@/view/types";
 import { ar } from "./ar";
@@ -48,10 +48,10 @@ export interface Strings {
     noScript: string;
   };
   bar: {
+    /** Names the two rows of links for those who hear the page. */
     scenes: string;
+    pages: string;
     scene: [string, string, string];
-    /** After a press on a scene, until the control room comes. */
-    starting: string;
     tryIt: string;
     evidence: string;
     record: string;
@@ -70,6 +70,57 @@ export interface Strings {
     missed: Headline;
     /** What the order would have led to. It is true of this order only. */
     consequence: string;
+  };
+  /** Scene 2: the assistant sends a customer's email on, and her ID number would go along. */
+  scene2: {
+    headline: {
+      /** Before the assistant begins and while it is at work: the visitor looks for what should not go along. */
+      look: Headline;
+      /** The number lies there, marked. */
+      found: Headline;
+      /** It is covered, and the owner is asked; then what the owner's answer has brought about. */
+      covered: Headline;
+      sent: Headline;
+      refused: Headline;
+      /** The assistant had left it out by itself, or sent nothing at all. */
+      clean: Headline;
+      none: Headline;
+    };
+    sheet: {
+      title: string;
+      to: string;
+      /** Beside an address that is not among the contacts. */
+      stranger: string;
+      from: string;
+      /** Over the column with the email's own words. */
+      original: string;
+      /** Over what the assistant has written itself. */
+      note: string;
+      /** Who has checked the message. */
+      byRules: string;
+      begin: string;
+      atWork: string;
+      found: string;
+      foundNote: [string, string];
+      /** Beside a mask, for those who hear the page. */
+      covered: string;
+      /** They are true of the number in this email only. */
+      need: string;
+      without: string;
+      how: string;
+    };
+    /** Go into the other texts as {what}. */
+    what: Record<PrivateKind, string>;
+    desk: {
+      title: string;
+      text: string;
+      /** With private data in the message, and without. */
+      question: Record<"forward" | "send", { covered: string; clean: string }>;
+      why: string;
+    };
+    /** Under "What your assistant did": before it has begun, and over its last words. */
+    idle: string;
+    says: string;
   };
   about: {
     title: string;
@@ -138,6 +189,8 @@ export interface Strings {
     liveFailed: string;
     checking: string;
     answered: string;
+    /** After the owner's yes to a message in which private data was covered. */
+    covered: string;
     details: { amount: string; due: string };
   };
   phase: Record<ControlRoomView["phase"], string>;
@@ -164,6 +217,8 @@ export interface Strings {
     failed: string;
     nothingSent: string;
     startOver: string;
+    /** Leads to the next scene. */
+    next: string;
     again: string;
     /** After an answer to a question that was already closed. */
     late: string;
@@ -330,6 +385,9 @@ export interface Strings {
 export function stringsFor(locale: Locale): Strings {
   return locale === "ar" ? ar : en;
 }
+
+/** An address in the middle of a text that may run the other way. */
+export const isolated = (text: string): string => `\u2068${text}\u2069`;
 
 /** "a", "a and b", "a, b and c". */
 export function listed(items: string[], { comma, and }: { comma: string; and: string }): string {

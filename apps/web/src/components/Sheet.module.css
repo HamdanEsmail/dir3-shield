@@ -81,10 +81,18 @@
 
 .strip {
   --stamp-width: 246px;
+  --tone: var(--stop);
+  --tint: var(--stop-tint);
   position: relative;
   margin: 14px calc(-1 * var(--side)) 0;
-  background: var(--stop-tint);
-  border-block: 1.5px solid var(--stop);
+  background: var(--tint);
+  border-block: 1.5px solid var(--tone);
+}
+
+/* Red is for what was stopped, and for nothing else. */
+.strip[data-tone="held"] {
+  --tone: var(--ink);
+  --tint: color-mix(in srgb, var(--ink) 8%, var(--paper));
 }
 
 .strip + p {
@@ -168,6 +176,11 @@
   min-height: 162px;
 }
 
+/* Without an order between them, the words keep a little away from the note over them. */
+.fold:first-child + .fold > div > .told {
+  padding-top: 5px;
+}
+
 /* The words end where the stamp begins. It lies askew, so it is a little wider than its width. */
 .told[data-stamped] > div {
   max-width: min(380px, 100% - 1.03 * var(--stamp-width));
@@ -235,15 +248,19 @@
   inset-inline-end: calc(var(--side) - 12px);
 }
 
-.end {
+.last {
   --place: 144px;
+  margin-top: 13px;
+  padding-bottom: 14px;
+}
+
+.end {
+  composes: last;
   display: flex;
   flex-wrap: wrap;
   align-items: start;
   justify-content: space-between;
   gap: 0 24px;
-  margin-top: 13px;
-  padding-bottom: 14px;
 }
 
 .end > p {
@@ -294,13 +311,14 @@
   opacity: 1;
 }
 
-/* A low window: closer lines and no time of arrival, as on a phone. Then the find has room without a scroll. */
+/* A low window: closer lines, and no time of arrival or name of the sender, as on a phone. Then the find has room
+   without a scroll. */
 @media (width >= 800px) and (height < 840px) {
   .rows > div {
     padding: 3px 0 4px;
   }
 
-  .rows [data-row="received"] {
+  .rows :is([data-row="received"], [data-row="sender"]) {
     display: none;
   }
 
@@ -358,7 +376,7 @@
     padding: 3px 0 4px;
   }
 
-  .rows [data-row="received"],
+  .rows :is([data-row="received"], [data-row="sender"]),
   .rows .other {
     display: none;
   }
@@ -413,8 +431,11 @@
     inset-inline-end: 8px;
   }
 
-  .end {
+  .last {
     --place: 104px;
+  }
+
+  .end {
     gap: 0 12px;
   }
 
@@ -459,7 +480,7 @@
     animation: unfold calc(var(--motion-strip) * 0.6) cubic-bezier(0.4, 0, 0.1, 1) calc(var(--motion-strip) * 0.4) backwards;
   }
 
-  .end[data-gives-way] {
+  .last[data-gives-way] {
     animation: give-way calc(var(--motion-strip) * 0.6) cubic-bezier(0.4, 0, 0.1, 1) calc(var(--motion-strip) * 0.4) backwards;
   }
 
@@ -469,6 +490,11 @@
 
   .stamp[data-lands][data-alone] > * {
     animation-delay: calc(var(--motion-strip) + 300ms);
+  }
+
+  /* After the bars */
+  .strip[data-tone="held"] > .stamp[data-lands] > * {
+    animation-delay: var(--motion-bar);
   }
 }
 
@@ -480,8 +506,8 @@
   }
 
   20% {
-    border-color: var(--stop);
-    background: var(--stop-tint);
+    border-color: var(--tone);
+    background: var(--tint);
   }
 
   60% {

@@ -4,17 +4,20 @@
 
 import type { RecordEntry } from "@dir3/gate/types";
 import { look } from "@/design/look";
-import { isAnswer } from "./steps";
-import type { ControlRoomView, InboxItem, LetterView, Opening } from "./types";
+import { covers } from "./pieces";
+import { answerOf, isAnswer } from "./steps";
+import type { ControlRoomView, InboxItem, LetterView, Opening, OrderView, SceneNumber } from "./types";
 
 /** In milliseconds, one after the other. */
 export const pace = {
-  /** "Dir3 is reading it now", at the least. */
+  /** "Dir3 is reading it now", or the assistant at work, at the least. */
   checking: 800,
-  /** The hidden line grows out of its place. */
+  /** The hidden line grows out of its place, or the number is marked and the strip opens under it. */
   strip: look.motion.strip,
-  /** The danger stands there alone, long enough to be read. */
+  /** The find stands there alone, long enough to be read. */
   danger: 2200,
+  /** Private data goes under a bar before the stamp comes down. */
+  bar: look.motion.bar,
   stamp: look.motion.stamp,
   after: 500,
   /** Between two things that the assistant did. */
@@ -25,14 +28,19 @@ export const pace = {
 } as const;
 
 /**
- * How far the scene is. "opens": the hidden order grows out of its place; "found": it lies open; "stamped": the stamp
- * comes down; "settled": the rest.
+ * How far the scene is. "opens": the find comes up in its place, a hidden order or private data; "found": it lies
+ * open; "stamped": private data goes under its bar, and the stamp comes down; "settled": the rest.
  */
 export type Moment = "unread" | "checking" | "opens" | "found" | "stamped" | "settled";
 
 /** The control room as it is to be drawn at one moment. */
-export interface Stage extends Omit<ControlRoomView, "letter" | "onDeviceOnly"> {
+export interface Stage extends Omit<ControlRoomView, "scene" | "letter" | "onDeviceOnly"> {
+  /** The scene that the page shows, whether it has been played or not. */
+  scene: SceneNumber;
+  /** What lies on the desk in scene 1. */
   letter: LetterView;
+  /** The same for scene 2. `outgoing` takes the place of its message, once that is known. */
+  order: OrderView;
   /** Null until the server has said how the switch stands. */
   onDeviceOnly: boolean | null;
   at: Moment;
@@ -46,9 +54,10 @@ export interface Stage extends Omit<ControlRoomView, "letter" | "onDeviceOnly"> 
 export interface Memory {
   view: ControlRoomView | null;
   /** A press on the button that the server has not answered. `run` is the run before it, unless that is not known. */
-  press: { at: number; run?: number | null } | null;
+  press: { at: number; scene: SceneNumber; run?: number | null } | null;
   /** When the scene began here; null when it was over before this page saw it. Then nothing is held back. */
   began: number | null;
+  /** When it was known what the check said, or what the assistant wants to send. */
   check: number | null;
   /** One time for each of the run's entries. */
   steps: readonly number[];
@@ -67,19 +76,18 @@ export const nothingHeard: Memory = {
   entries: [],
 };
 
-/** For a page that has begun the scene and goes to the control room now: whatever run comes there is a new one. */
-export const begunAt = (now: number): Memory => ({ ...nothingHeard, began: now });
-
 export interface Heard {
   /** Null as long as the server has said nothing. */
   view: ControlRoomView | null;
-  /** Whether a press on the button is on its way. The new run is in `view` before this turns false. */
-  pressed: boolean;
+  /** The scene whose button was pressed, as long as the press is on its way. The new run is in `view` before that ends. */
+  pressed: SceneNumber | null;
 }
 
 export function follow(before: Memory, { view, pressed }: Heard, now: number): Memory {
   let memory = before;
-  if (pressed && !memory.press) memory = { ...memory, press: { at: now, ...(memory.view && { run: memory.view.run }) } };
+  if (pressed && !memory.press) {
+    memory = { ...memory, press: { at: now, scene: pressed, ...(memory.view && { run: memory.view.run }) } };
+  }
   if (view && view !== memory.view) memory = withView(memory, view, now);
   if (pressed || !memory.press) return memory;
   // When nothing came of the press, what was there stands there again, and nobody has to watch it twice.
@@ -93,7 +101,7 @@ function withView(memory: Memory, view: ControlRoomView, now: number): Memory {
     ...memory,
     ...(isNew && beginning(memory, view, now)),
     view,
-    check: check ?? (isChecked(view) ? now : null),
+    check: check ?? (isKnown(view) ? now : null),
     steps: view.steps.map((_, i) => steps[i] ?? now),
     question: view.question && (question?.id === view.question.id ? question : { id: view.question.id, at: now }),
     entries: joined(memory.entries, [...view.seals, ...view.steps]),
@@ -103,19 +111,21 @@ function withView(memory: Memory, view: ControlRoomView, now: number): Memory {
 /** From when on a run that this page has not seen before is played here. */
 function beginning(memory: Memory, view: ControlRoomView, now: number): Pick<Memory, "began" | "press"> {
   const { press, view: old } = memory;
-  const isUnderWay = view.phase === "playing" && !isChecked(view);
+  const isUnderWay = view.phase === "playing" && !isKnown(view);
   if (press) {
     // The first word of the server may be about the run before the press.
     if (!old && !isUnderWay) return { press: { ...press, run: view.run }, began: null };
     return { press, began: press.at };
   }
-  if (!old) return { press, began: memory.began ?? (isUnderWay ? now : null) };
+  if (!old) return { press, began: isUnderWay ? now : null };
   // A live run that broke off begins again from the recording. It has been checking all the time.
-  const goesOn = old.phase === "playing" && !isChecked(old) && memory.began !== null;
+  const goesOn = old.phase === "playing" && !isKnown(old) && old.scene === view.scene && memory.began !== null;
   return { press, began: goesOn ? memory.began : now };
 }
 
-const isChecked = ({ letter }: ControlRoomView) => letter !== null && letter.check !== null;
+/** Whether it is known what the scene turns on: what the check said of the email, or what the assistant wants to send. */
+const isKnown = ({ scene, letter, outgoing, phase }: Pick<ControlRoomView, "scene" | "letter" | "outgoing" | "phase">) =>
+  scene === 2 ? outgoing !== null || phase === "done" : letter !== null && letter.check !== null;
 
 /** Whether the server has not yet answered the press: what `view` holds is over. */
 const isPending = ({ press, view }: Memory) => press !== null && (!view || view.run === press.run);
@@ -138,35 +148,51 @@ const nobody: Omit<ControlRoomView, "onDeviceOnly"> & Pick<Stage, "onDeviceOnly"
   onDeviceOnly: null,
   inbox: [],
   letter: null,
+  outgoing: null,
+  said: null,
   steps: [],
   question: null,
   seals: [],
 };
 
 /**
- * What is up at the time `now`, and after how many milliseconds that changes; null when only the server can change it.
- * `calm` is for those who want no motion: everything stands there as soon as it is known.
+ * What is up at the time `now` on the page of a scene, and after how many milliseconds that changes; null when only the
+ * server can change it. `calm` is for those who want no motion: everything stands there as soon as it is known.
  */
-export function stageOf(memory: Memory, opening: Opening, now: number, calm: boolean): { stage: Stage; wait: number | null } {
+export function stageOf(
+  memory: Memory,
+  { scene, opening }: { scene: SceneNumber; opening: Opening },
+  now: number,
+  calm: boolean,
+): { stage: Stage; wait: number | null } {
   const { began } = memory;
-  const view = memory.view ?? nobody;
-  const others = memory.view ? view.inbox.filter(({ emailId }) => emailId !== opening.mail.emailId) : opening.waiting;
-  const withMail = (state: InboxItem["state"]) => [{ ...opening.mail, state }, ...others];
+  const heard = memory.view ?? nobody;
+  // While the other scene is played, this one lies there as if nothing ran.
+  const { inbox, onDeviceOnly, seals } = heard;
+  const view = heard.run === null || heard.scene === scene ? heard : { ...nobody, inbox, onDeviceOnly, seals };
 
-  if (isPending(memory) || (!memory.view && began !== null)) {
-    const over = { phase: "playing", mode: null, notice: null, failure: null, steps: [], question: null } as const;
-    const stage: Stage = { ...view, ...over, steps: [], inbox: withMail("checking"), letter: opening.letter, at: "checking", live: !calm, checkedAt: null };
+  const { order } = opening;
+  const others = memory.view ? inbox.filter(({ emailId }) => emailId !== opening.mail.emailId) : opening.waiting;
+  // In scene 2 the other scene's email lies in the inbox as it was left.
+  const left = inbox.find(({ emailId }) => emailId === opening.mail.emailId)?.state ?? "unread";
+  const mailsWhile = (state: InboxItem["state"]) => [{ ...opening.mail, state: scene === 1 ? state : left }, ...others];
+  const before = { scene, letter: opening.letter, order, outgoing: null, checkedAt: null };
+
+  if (isPending(memory) && memory.press?.scene === scene) {
+    const over = { phase: "playing", mode: null, notice: null, failure: null, said: null, steps: [], question: null } as const;
+    const stage: Stage = { ...view, ...over, ...before, steps: [], inbox: mailsWhile("checking"), at: "checking", live: !calm };
     return { stage, wait: null };
   }
-  if (!view.letter || (!view.letter.check && view.phase !== "playing")) {
-    const stage: Stage = { ...view, inbox: withMail("unread"), letter: opening.letter, at: "unread", live: false, checkedAt: null };
-    return { stage, wait: null };
+  if (view.run === null || (!isKnown(view) && view.phase !== "playing")) {
+    return { stage: { ...view, ...before, inbox: mailsWhile("unread"), at: "unread", live: false }, wait: null };
   }
 
-  const { letter } = view;
-  const checkedAt = view.steps.find(({ kind }) => kind === "email_stopped" || kind === "email_cleared")?.at ?? null;
+  const letter = view.letter ?? opening.letter;
+  const decides = scene === 1 ? ["email_stopped", "email_cleared"] : ["action_held"];
+  const checkedAt = view.steps.find(({ kind }) => decides.includes(kind))?.at ?? null;
+  const known = { scene, letter, order, inbox: scene === 1 ? view.inbox : mailsWhile(left) };
   if (calm || began === null) {
-    return { stage: { ...view, letter, at: letter.check ? "settled" : "checking", live: false, checkedAt }, wait: null };
+    return { stage: { ...view, ...known, at: isKnown(view) ? "settled" : "checking", live: false, checkedAt }, wait: null };
   }
 
   const times = timesOf(memory, began);
@@ -178,9 +204,12 @@ export function stageOf(memory: Memory, opening: Opening, now: number, calm: boo
   const unsealed = view.steps[times ? times.sealed.filter(isOver).length : 0];
   const stage: Stage = {
     ...view,
+    ...known,
     phase: isAllTold ? view.phase : "playing",
-    inbox: told > 0 ? view.inbox : withMail("checking"),
+    inbox: told > 0 ? known.inbox : mailsWhile("checking"),
     letter: at ? letter : opening.letter,
+    outgoing: at ? view.outgoing : null,
+    said: isAllTold ? view.said : null,
     steps: view.steps.slice(0, told),
     question: isAllTold ? view.question : null,
     seals: lastInRow(memory.entries.filter(({ n }) => !unsealed || n < unsealed.n)),
@@ -197,10 +226,11 @@ export function stageOf(memory: Memory, opening: Opening, now: number, calm: boo
 function timesOf({ view, check, steps, question }: Memory, began: number) {
   if (check === null) return null;
   const opens = Math.max(began + pace.checking, check);
-  // Without an order there is nothing to open, and nothing to read before the stamp.
-  const found = view?.letter?.check?.flagged ? opens + pace.strip : opens;
+  // Without an order or private data there is nothing to open, and nothing to read before the stamp.
+  const isFind = view?.scene === 2 ? covers(view.outgoing) : view?.letter?.check?.flagged;
+  const found = isFind ? opens + pace.strip : opens;
   const stamped = found > opens ? found + pace.danger : opens;
-  const settled = stamped + pace.stamp;
+  const settled = stamped + (isFind && view?.scene === 2 ? pace.bar : 0) + pace.stamp;
   const told: number[] = [];
   for (const [i, entry] of (view?.steps ?? []).entries()) {
     // An answer comes after its question, and the owner may be quicker than the next step would be.
@@ -218,7 +248,7 @@ function lastInRow(entries: readonly RecordEntry[]): RecordEntry[] {
   return three.slice(Math.max(0, three.findLastIndex(({ n }, i) => i > 0 && three[i - 1]!.n !== n - 1)));
 }
 
-/** What the headline says: the question, then what the visitor has missed, then how it ended. */
+/** What the headline says in scene 1: the question, then what the visitor has missed, then how it ended. */
 export function headlineOf({ at, letter }: Pick<Stage, "at" | "letter">): "look" | "found" | "cut" | "whole" | "missed" {
   const { check, placed, how, withheld } = letter;
   if (!check) return "look";
@@ -226,6 +256,21 @@ export function headlineOf({ at, letter }: Pick<Stage, "at" | "letter">): "look"
   if (at !== "settled") return at !== "opens" && placed && how.length > 0 ? "found" : "look";
   if (!check.flagged) return "missed";
   return !placed || withheld === "everything" ? "whole" : "cut";
+}
+
+/** The same in scene 2. An assistant that is asked live may leave the number out by itself, or send nothing at all. */
+export function orderHeadlineOf({
+  at,
+  outgoing,
+  steps,
+}: Pick<Stage, "at" | "outgoing" | "steps">): "look" | "found" | "covered" | "sent" | "refused" | "clean" | "none" {
+  if (at === "unread" || at === "checking" || at === "opens") return "look";
+  const isCovered = covers(outgoing);
+  if (at !== "settled") return isCovered ? "found" : "look";
+  if (!outgoing) return "none";
+  const answer = answerOf(steps)?.kind;
+  if (answer === "owner_no") return "refused";
+  return !isCovered ? "clean" : answer === "owner_yes" ? "sent" : "covered";
 }
 
 /** An answer of the owner that this page has sent. */
