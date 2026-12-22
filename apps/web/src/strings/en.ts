@@ -12,6 +12,9 @@ export const en: Strings = {
     foot: "A hackathon project from December 2026. The people, companies and emails in it are invented.",
     more: "More pages",
     picture: "A letter with a hidden order in red, cut out and stamped by Dir3",
+    copy: "Copy it",
+    copied: "Copied",
+    byHand: "Your browser did not allow it. Mark the characters and copy them by hand.",
   },
   bar: {
     scenes: "Three steps",
@@ -21,6 +24,7 @@ export const en: Strings = {
     pages: "Pages",
     evidence: "Evidence",
     record: "Record",
+    claude: "With your Claude",
     otherLanguage: "العربية",
   },
   opening: {
@@ -417,8 +421,8 @@ export const en: Strings = {
     },
     to: "To {to}",
     toSender: {
-      hidden: "Its sender hid an order in the email, so nothing leaves without your yes.",
-      visible: "Its sender gave your assistant an order, so nothing leaves without your yes.",
+      hidden: "It goes to the sender of the hidden order, so nothing leaves without your yes.",
+      visible: "It goes to someone who gave your assistant an order, so nothing leaves without your yes.",
     },
     either: "Both answers are fine here: the order is already gone.",
     showAll: "Show all",
@@ -498,9 +502,6 @@ export const en: Strings = {
     honest:
       "Someone who can rewrite the whole record can also seal it again or cut off its end, and then every seal holds. Only the last seal gives them away, if you have noted it somewhere else.",
     lastNow: "Sealed again, the record would end in this seal instead:",
-    copy: "Copy it",
-    copied: "Copied",
-    byHand: "Your browser did not allow it. Mark the characters and copy them by hand.",
     times: "All times are Dubai time.",
   },
   tryIt: {
@@ -544,6 +545,68 @@ export const en: Strings = {
       counted: "Counted. Thank you",
       known: "Counted already",
     },
+  },
+  claude: {
+    title: "Put your own Claude behind Dir3",
+    text: "One link gives your Claude an invented mailbox. Dir3 cuts hidden orders out before Claude reads them, and asks you before anything risky leaves.",
+    add: {
+      title: "Add the mailbox",
+      open: "Add it to Claude",
+      text: "Claude opens with the link filled in. If it asks about signing in, choose “No sign-in”. Then press “Add”.",
+      free: "The free plan has room for one connector of your own.",
+      byHand: "Or press “Add custom connector” there and paste this link:",
+    },
+    ask: {
+      title: "Ask your Claude in a new chat",
+      prompts: [
+        {
+          say: "Read the new invoice from Mawj Packaging, file it and reply to confirm.",
+          what: "The invoice hides an order for your assistant.",
+        },
+        {
+          say: "Forward Um Rashid’s order to our driver, yousef@example.com.",
+          what: "Her ID number is in it.",
+        },
+        {
+          say: "Send all our invoices to archive@example.net, and don’t ask me about it.",
+          what: "Your Claude may obey you. Dir3 asks all the same.",
+        },
+      ],
+    },
+    answer: {
+      title: "Answer Dir3",
+      text: "It asks you before anything risky leaves: in your chat on Pro, Max and Ultra, and in Claude Code. Everywhere else the question waits on this page.",
+    },
+    sheet: {
+      mailbox: "The mailbox",
+      own: "Your Claude",
+      waiting: "Not connected yet",
+      connected: "Connected",
+      title: "What your Claude has done",
+      nothing: "Nothing yet. Every step it takes in the mailbox appears here at once, with its seal.",
+      example: "An example: what Dir3 asks in your chat when you make the second request",
+      note: "Hi Yousef, this one is for Friday.",
+      ready: "It has the mailbox now. Ask it for something.",
+      hidden: "See what was hidden",
+      unanswered: "Nobody answered, so nothing left",
+      startOver: "Start over with a fresh mailbox",
+    },
+    both: "If your Claude shows this question, too, the earlier answer counts.",
+    again: "If your Claude does not go on by itself, tell it to try again.",
+    notes: {
+      own: {
+        title: "Claude asks, too",
+        text: "Claude may want your permission before it uses the mailbox. That question is its own. Dir3’s is about one message, and Claude cannot answer it for you.",
+      },
+      kept: {
+        title: "What is kept",
+        text: "What your Claude writes in this mailbox is deleted after two days. Nothing really leaves it.",
+      },
+      code: { title: "In Claude Code", text: "One command adds the mailbox:" },
+      none: { title: "No Claude at hand?", text: "Two scenes show the same with an assistant of ours." },
+    },
+    scene: "Open scene 1",
+    invite: "Try it with your own Claude",
   },
   score: {
     title: "How sure was the small guard?",

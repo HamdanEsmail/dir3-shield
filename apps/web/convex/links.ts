@@ -6,10 +6,12 @@ import { demoOffice } from "@dir3/connector/demo";
 import { answer as answered, NOTHING_YET, openQuestions, serve as step } from "@dir3/connector/serve";
 import type { Asked, Call, Past, Reply, Step } from "@dir3/connector/serve";
 import type { Language } from "@dir3/connector/words";
-import type { JsonObject } from "@dir3/gate/types";
+import { actionEvent } from "@dir3/gate/gate";
+import { canonicalJson } from "@dir3/gate/record";
+import type { JsonObject, RecordEntry } from "@dir3/gate/types";
 import { ConvexError } from "convex/values";
 import { nameOf } from "../src/view/mail";
-import type { LinkView, QuestionView } from "../src/view/types";
+import type { HeldView, LinkView } from "../src/view/types";
 import type { Doc } from "./_generated/dataModel";
 import { mutation, type MutationCtx, query, type QueryCtx } from "./_generated/server";
 import { countOne } from "./budget";
@@ -63,11 +65,8 @@ export const view = query({
     const link = await findLink(ctx, key);
     if (!link) return null;
     const newest = await newestEntries(ctx, link.sessionId, SHOWN);
-    const past = pastOf(link);
-    return {
-      steps: newest.filter(({ n }) => n > link.since),
-      questions: openQuestions(past, Date.now()).map(questionView),
-    };
+    const steps = newest.filter(({ n }) => n > link.since);
+    return { steps, questions: openQuestions(pastOf(link), Date.now()).map((asked) => heldView(asked, steps)) };
   },
 });
 
@@ -139,6 +138,19 @@ function replyIn(reply: Reply | null): Reply | null {
 }
 
 /** What would go out: the text of the decision, in which private data is masked. */
-function questionView({ id, action, decision: { subject, body, rules }, toSenderOf }: Asked): QuestionView {
-  return { id, action: action.kind, to: action.to.map(nameOf).join("; "), subject, draft: body, rules, toSenderOf };
+function heldView({ id, action, decision, toSenderOf }: Asked, steps: readonly RecordEntry[]): HeldView {
+  const { subject, body, rules, covered } = decision;
+  const data = canonicalJson(actionEvent("action_held", action, decision).data);
+  const entry = steps.findLast((step) => step.kind === "action_held" && canonicalJson(step.data) === data);
+  return {
+    id,
+    action: action.kind,
+    to: action.to.map(nameOf).join("; "),
+    subject,
+    draft: body,
+    rules,
+    toSenderOf,
+    covered: [...new Set(covered.map(({ kind }) => kind))],
+    entry: entry?.n ?? null,
+  };
 }

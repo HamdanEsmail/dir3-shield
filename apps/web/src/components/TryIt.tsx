@@ -215,6 +215,9 @@ export function TryIt({ locale }: { locale: Locale }) {
             }}
           />
           <p className={styles.note}>{s.note}</p>
+          <p className={styles.invite}>
+            <Link href={`/${locale}/claude`}>{all.claude.invite}</Link>
+          </p>
         </div>
       </div>
     </Page>

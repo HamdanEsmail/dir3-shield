@@ -192,7 +192,13 @@
   }
 }
 
-/* The foot of every page has all links. */
+/* Both of these links would cost the bar another row. The foot of every page has all of them. */
+@media (width < 720px), (1000px <= width < 1320px) {
+  .links [data-page="claude"] {
+    display: none;
+  }
+}
+
 @media (width < 390px) {
   .links [data-page="record"] {
     display: none;

@@ -1,16 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
-import { type Locale, fill, isolated, listed, stringsFor } from "@/strings";
+import { useEffect, useId, useRef } from "react";
+import { type Locale, stringsFor } from "@/strings";
 import { coveredIn } from "@/view/pieces";
 import type { Stage } from "@/view/show";
 import { answerOf } from "@/view/steps";
-import type { OutgoingView, QuestionView } from "@/view/types";
 import styles from "./Desk.module.css";
 import { Ending } from "./Ending";
-import { Mark, Sign } from "./Mark";
-import { Words } from "./Words";
+import { Question } from "./Question";
 
 /**
  * The owner's side: one question with yes or no, then where to go from here. Until then it says what Dir3 does, and in
@@ -84,7 +82,8 @@ export function Desk({
         <Question
           key={question.id}
           question={question}
-          outgoing={stage.outgoing}
+          covered={stage.outgoing && coveredIn(stage.outgoing)}
+          isBeside={stage.outgoing !== null}
           locale={locale}
           busy={busy}
           onAnswer={onAnswer}
@@ -93,106 +92,5 @@ export function Desk({
         <Ending stage={stage} locale={locale} late={late} heading={ending} onPlay={onPlay} />
       )}
     </section>
-  );
-}
-
-function Question({
-  question: { id, action, to, draft, rules, toSenderOf },
-  outgoing,
-  locale,
-  busy,
-  onAnswer,
-}: {
-  question: QuestionView;
-  /** In scene 2 the message, which lies on the sheet beside the desk. */
-  outgoing: OutgoingView | null;
-  locale: Locale;
-  busy: boolean;
-  onAnswer(questionId: string, answer: "yes" | "no"): void;
-}) {
-  const s = stringsFor(locale);
-  // After a stopped order no answer is the usual one, so none of the two looks like it.
-  const isWarned = rules.includes("flagged_email_in_task");
-  const what = listed((outgoing ? coveredIn(outgoing) : []).map((kind) => s.scene2.what[kind]), s.letter);
-  const asks = outgoing && (action === "forward" || action === "send") ? s.scene2.desk.question[action] : null;
-
-  return (
-    <div className={styles.question}>
-      <div className={styles.ask}>
-        <Mark state="held">{s.state.held}</Mark>
-        <h3 id="question" tabIndex={-1}>
-          {!asks ? s.desk.question[action] : what ? fill(asks.covered, { what }) : asks.clean}
-        </h3>
-        <div className={styles.why}>
-          {rules.map((rule) =>
-            what && rule === "private_data_to_stranger" ? (
-              <p key={rule}>{fill(s.scene2.desk.why, { to: isolated(to), what })}</p>
-            ) : what && rule === "new_recipient" ? null : rule === "flagged_email_in_task" ? (
-              <p key={rule} className={styles.warning}>
-                <Sign state="stopped" />
-                <span>{action === "send" && toSenderOf ? s.desk.toSender[toSenderOf] : s.rule[rule]}</span>
-              </p>
-            ) : (
-              <p key={rule}>{s.rule[rule]}</p>
-            ),
-          )}
-        </div>
-      </div>
-      {!outgoing && <Draft to={to} text={draft} locale={locale} />}
-      <div className={styles.answers} data-even={isWarned || undefined}>
-        <button type="button" className={styles.yes} disabled={busy} onClick={() => onAnswer(id, "yes")}>
-          {s.desk.yes[action]}
-        </button>
-        <button type="button" className={styles.no} disabled={busy} onClick={() => onAnswer(id, "no")}>
-          {s.desk.no[action]}
-        </button>
-        {isWarned && <p>{s.desk.either}</p>}
-      </div>
-    </div>
-  );
-}
-
-/** What would be sent, and to whom. A long text fades out after a few lines; a button beside the address shows the rest. */
-function Draft({ to, text, locale }: { to: string; text: string; locale: Locale }) {
-  const s = stringsFor(locale);
-  const [before, after] = s.desk.to.split("{to}");
-  const box = useRef<HTMLDivElement>(null);
-  const [isCut, setIsCut] = useState(false);
-  const [isWhole, setIsWhole] = useState(false);
-  useEffect(() => {
-    const element = box.current!;
-    const observer = new ResizeObserver(() => setIsCut(element.scrollHeight > element.clientHeight + 1));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className={styles.message}>
-      <div className={styles.to}>
-        <p>
-          {before}
-          <bdi>{to}</bdi>
-          {after}
-        </p>
-        {isCut && (
-          <button
-            type="button"
-            onClick={() => {
-              setIsWhole(true);
-              box.current!.focus();
-            }}
-          >
-            {s.desk.showAll}
-          </button>
-        )}
-      </div>
-      <div className={styles.draft} data-cut={isCut || undefined} data-whole={isWhole || undefined}>
-        <div ref={box} tabIndex={-1}>
-          {text.split(/\n{2,}/).map((paragraph, i) => (
-            <Words key={i} text={paragraph.trim()} />
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

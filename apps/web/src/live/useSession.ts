@@ -33,7 +33,7 @@ export interface Session {
 }
 
 export function useSession(): Session {
-  const key = useSyncExternalStore(onOtherTab, keptKey, () => null);
+  const key = useKey("dir3.key");
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const [busy, setBusy] = useState<readonly string[]>([]);
   const begin = useMutation(api.scenes.play);
@@ -147,22 +147,29 @@ export function useCutOff(): boolean {
   return isCutOff;
 }
 
-// The key: made once and kept in the browser, so that every tab and both languages show the same run.
+// A key: made once and kept in the browser under a name, so that every tab and both languages show the same run.
 
-const STORED_AS = "dir3.key";
-let own: string | null = null;
+const own = new Map<string, string>();
 
-function keptKey(): string {
+/** Null until the page runs in a browser. */
+export const useKey = (name: "dir3.key" | "dir3.link"): string | null =>
+  useSyncExternalStore(onOtherTab, () => keptKey(name), () => null);
+
+function keptKey(name: string): string {
   try {
-    const kept = localStorage.getItem(STORED_AS);
+    const kept = localStorage.getItem(name);
     if (kept && /^[0-9a-f]{32}$/.test(kept)) return kept;
-    own ??= newKey();
-    localStorage.setItem(STORED_AS, own);
+    localStorage.setItem(name, ownKey(name));
   } catch {
     // The browser keeps nothing for this page. The key then lasts as long as the page is open.
-    own ??= newKey();
   }
-  return own;
+  return ownKey(name);
+}
+
+function ownKey(name: string): string {
+  const key = own.get(name) ?? newKey();
+  own.set(name, key);
+  return key;
 }
 
 const newKey = () =>

@@ -146,6 +146,10 @@
   color: var(--soft);
 }
 
+.notes li + li {
+  margin-top: 10px;
+}
+
 .notes a {
   color: var(--ink);
   text-underline-offset: 4px;

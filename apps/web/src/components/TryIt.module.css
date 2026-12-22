@@ -194,8 +194,12 @@
   color: var(--soft);
 }
 
-.more .note {
+.more :is(.note, .invite) {
   margin-top: 14px;
+}
+
+.invite a {
+  text-underline-offset: 4px;
 }
 
 /* The sheet and the score under it */

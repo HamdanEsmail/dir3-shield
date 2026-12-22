@@ -35,6 +35,9 @@ type Count = Record<"one" | "two" | "few" | "many" | "other", string>;
 
 type Headline = [string, string];
 
+/** Something to tell an assistant, and what will come of it. */
+type Prompt = { say: string; what: string };
+
 /** What an email passes on its way through Dir3, in this order. */
 export const stations = ["mail", "clean", "guard", "claude", "cut", "assistant", "check", "you", "record"] as const;
 export type Station = (typeof stations)[number];
@@ -56,6 +59,10 @@ export interface Strings {
     more: string;
     /** What the picture shows that stands beside a shared link. */
     picture: string;
+    /** On a button beside something to copy, and what came of it. */
+    copy: string;
+    copied: string;
+    byHand: string;
   };
   bar: {
     /** Names the two rows of links for those who hear the page. */
@@ -68,6 +75,7 @@ export interface Strings {
     how: string;
     evidence: string;
     record: string;
+    claude: string;
     /** The name of the other language, in that language. */
     otherLanguage: string;
   };
@@ -308,9 +316,6 @@ export interface Strings {
     honest: string;
     /** Over the seal that the changed record would end in. */
     lastNow: string;
-    copy: string;
-    copied: string;
-    byHand: string;
     times: string;
   };
   tryIt: {
@@ -344,6 +349,42 @@ export interface Strings {
     sheet: { title: string; text: string };
     /** The visitor says that Dir3 was wrong: a cleared email had an order in it, or a stopped one was harmless. */
     report: Record<"missed" | "false_alarm", { question: string; yes: string }> & { counted: string; known: string };
+  };
+  /** The page with the link for the visitor's own Claude. What is in quotation marks stands so on Claude's own pages. */
+  claude: {
+    title: string;
+    text: string;
+    /** The button that opens Claude, what to do there, and the link for those who add it by themselves. */
+    add: { title: string; open: string; text: string; free: string; byHand: string };
+    ask: { title: string; prompts: [Prompt, Prompt, Prompt] };
+    answer: { title: string; text: string };
+    sheet: {
+      /** The two ends of the line that runs through Dir3, and whether it reaches the second one. */
+      mailbox: string;
+      own: string;
+      waiting: string;
+      connected: string;
+      title: string;
+      /** While there is no step: before the app has come, and after it. */
+      nothing: string;
+      ready: string;
+      /** Over the question that Dir3 asks about the second prompt, and what Claude writes above the forwarded email. */
+      example: string;
+      note: string;
+      /** At a stopped email. It leads to scene 1. */
+      hidden: string;
+      /** In the place of "Waiting for your answer" once the question is closed. */
+      unanswered: string;
+      startOver: string;
+    };
+    /** Under the question, and after an answer on this page. */
+    both: string;
+    again: string;
+    notes: Record<"own" | "kept" | "code" | "none", { title: string; text: string }>;
+    /** Leads to scene 1. */
+    scene: string;
+    /** On the pages that lead here. */
+    invite: string;
   };
   score: {
     title: string;

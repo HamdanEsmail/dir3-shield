@@ -24,7 +24,7 @@ test.describe.configure({ timeout: 60_000 });
 
 const en = stringsFor("en");
 const ar = stringsFor("ar");
-const paths = ["", "/private-data", "/record", "/try", "/evidence", "/how"];
+const paths = ["", "/private-data", "/record", "/try", "/evidence", "/how", "/claude"];
 /** A laptop's window, and a phone's: both are lower than the screen, because the browser takes a part of it. */
 const lowWindows = [
   { width: 1440, height: 720 },
@@ -737,8 +737,8 @@ test.describe("at once", () => {
     await page.goto("/en/record");
     await expect(headline(page)).toHaveText(fill(en.recordPage.holds, { count: 5 }));
     const last = page.getByTestId("last-seal");
-    await last.getByRole("button", { name: en.recordPage.copy }).click();
-    await expect(last).toContainText(en.recordPage.copied);
+    await last.getByRole("button", { name: en.page.copy }).click();
+    await expect(last).toContainText(en.page.copied);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     expect(copied).toMatch(/^[0-9a-f]{64}$/);
     expect((await last.innerText()).replace(/\s/g, "")).toContain(copied);

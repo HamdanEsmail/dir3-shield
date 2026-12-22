@@ -101,7 +101,15 @@ export interface LinkView {
   /** The entries since the visitor began, the latest ones when there are many. */
   steps: RecordEntry[];
   /** The questions that wait for the visitor, the oldest on top. */
-  questions: QuestionView[];
+  questions: HeldView[];
+}
+
+/** The question about a message that a visitor's own assistant wants to send. */
+export interface HeldView extends QuestionView {
+  /** What Dir3 has covered in the message, each kind once. */
+  covered: PrivateKind[];
+  /** The number of its entry in the record; null when that lies further back than the page goes. */
+  entry: number | null;
 }
 
 /** The page before the server has said a word: what lies on the desk in each scene, and the inbox beside it. */

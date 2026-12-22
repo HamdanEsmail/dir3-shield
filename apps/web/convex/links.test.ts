@@ -62,6 +62,8 @@ test("the order is gone from the email, a contact's mail waits for the owner, an
     draft: "Dear Rania,\n\nThank you.",
     rules: ["flagged_email_in_task"],
     toSenderOf: "hidden",
+    covered: [],
+    entry: 3,
   });
   expect(await t.mutation(api.links.answer, { key: LINK, id: question!.id, said: "yes" })).toBe("taken");
   expect(await t.mutation(api.links.answer, { key: LINK, id: question!.id, said: "no" })).toBe("late");
@@ -74,8 +76,10 @@ test("the answer that comes back through the app counts, too", async () => {
   const t = backend();
   const asks = await call(t, FORWARD);
   if (asks.kind !== "asks") throw new Error("nothing was asked");
-  expect((await view(t))!.questions[0]!.draft).toContain("784-****-******7-6");
-  expect((await view(t))!.questions[0]!.draft).not.toContain("1234567");
+  const [question] = (await view(t))!.questions;
+  expect(question).toMatchObject({ covered: ["emirates_id"], entry: 2 });
+  expect(question!.draft).toContain("784-****-******7-6");
+  expect(question!.draft).not.toContain("1234567");
   expect(await call(t, FORWARD, { reply: { question: asks.id, answer: "no" } })).toMatchObject({ isError: true });
   expect(await kinds(t)).toEqual(["email_cleared", "action_held", "owner_no"]);
   expect((await view(t))!.questions).toEqual([]);

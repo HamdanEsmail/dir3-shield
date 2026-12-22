@@ -132,7 +132,7 @@ export function questionOf({ action, decision, toSenderOf }: Held, language: Lan
     message: [
       `${words.holding[kind]} ${action.to.join(", ")}${isTo}`,
       ...reasons,
-      words.begins(beginningOf(decision.body)),
+      words.begins(beginningOf(decision.body, language)),
     ].join(" "),
     title: words.answer,
     yes: data === "" ? words.yes[kind] : words.yesCovered[kind](data),
@@ -162,8 +162,10 @@ const coveredIn = ({ covered }: ActionDecision, words: Words): string =>
   [...new Set(covered.map(({ kind }) => words.private[kind]))].join(words.and);
 
 /** The first words of a message in one line. */
-function beginningOf(body: string): string {
-  const line = body.replace(/\s+/g, " ").trim();
-  if (line.length <= 220) return line;
-  return `${line.slice(0, 220).replace(/\s\S*$/, "")} …`;
+function beginningOf(body: string, language: Language): string {
+  const text = body.replace(/\s*\n\s*/g, "\n").replace(/[^\S\n]+/g, " ").trim();
+  const start = text.length <= 220 ? text : `${text.slice(0, 220).replace(/\s\S*$/, "")} …`;
+  if (language === "en" && !/\p{Script=Arabic}/u.test(start)) return start.replaceAll("\n", " ");
+  // Where both scripts meet, every line keeps its own direction (U+2068 to U+2069), or their words would change places.
+  return start.replace(/.+/g, "\u2068$&\u2069").replaceAll("\n", " ");
 }

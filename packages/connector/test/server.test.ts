@@ -169,6 +169,18 @@ describe("the question to the owner", () => {
     expect(message).toMatch(/ …”$/);
   });
 
+  test("each quoted line keeps its own direction where Arabic and Latin letters meet", async () => {
+    for (const language of ["en", "ar"] as const) {
+      const { call, asked } = await open({ answers: says("no"), desk: new Desk(language) });
+      await call("forward_email", FORWARD);
+      expect(asked[0].message).toContain(
+        "\u2068For Friday.\u2069 \u2068From: أم راشد <um.rashid@example.com>\u2069 " +
+          "\u2068Subject: أبغي 20 علبة تمر حق العرس\u2069 \u2068هلا،\u2069 ",
+      );
+      expect(asked[0].message.split("\u2068")).toHaveLength(asked[0].message.split("\u2069").length);
+    }
+  });
+
   test("closed without an answer it sends nothing, and waits on the page", async () => {
     const { call, desk } = await open({ answers: () => ({ action: "cancel" }) });
     const { all } = await call("forward_email", FORWARD);

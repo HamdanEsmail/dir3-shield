@@ -13,4 +13,4 @@ export type StepNumber = SceneNumber | 3;
 export const visit: readonly { number: StepNumber; path: string }[] = [...scenes, { number: 3, path: "/try" }];
 
 /** The pages beside the visit. Their addresses are their names. */
-export const pages = ["how", "evidence", "record"] as const;
+export const pages = ["how", "evidence", "record", "claude"] as const;

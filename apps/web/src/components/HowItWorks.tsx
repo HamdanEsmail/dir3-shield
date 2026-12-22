@@ -99,9 +99,14 @@ export function HowItWorks({ locale }: { locale: Locale }) {
             <p>{note.text}</p>
           </section>
         ))}
-        <p>
-          <Link href={`/${locale}/evidence`}>{s.how.results}</Link>
-        </p>
+        <ul>
+          <li>
+            <Link href={`/${locale}/evidence`}>{s.how.results}</Link>
+          </li>
+          <li>
+            <Link href={`/${locale}/claude`}>{s.claude.invite}</Link>
+          </li>
+        </ul>
       </div>
     </Page>
   );
