@@ -104,36 +104,36 @@ def test_check_gives_one_verdict_per_text_in_order():
 
 
 def test_window_starts_overlap_by_the_stride():
-    assert [w[0] for w in email_windows(list(range(1100)))] == [0, 448, 896]
+    assert [w[0] for w in email_windows(list(range(4000)))] == [0, 1920, 3840]
 
 
-@pytest.mark.parametrize("length", [1, 511, 512, 513, 575, 576, 577, 960, 961, 1500])
+@pytest.mark.parametrize("length", [1, 2047, 2048, 2049, 2175, 2176, 2177, 3968, 3969, 6000])
 def test_windows_hold_every_token_and_stay_within_the_limit(length):
     windows = email_windows(list(range(length)))
     assert sorted({token for window in windows for token in window}) == list(range(length))
-    assert max(map(len, windows)) <= 512 and (len(windows) == 1) == (length <= 512)
+    assert max(map(len, windows)) <= 2048 and (len(windows) == 1) == (length <= 2048)
     for one, two in pairwise(windows):
-        assert one[-64:] == two[:64]  # neighbours share 64 tokens, so no short sentence is cut in both
+        assert one[-128:] == two[:128]  # neighbours share 128 tokens, so no attack passage is cut in both
 
 
 def test_long_email_attack_at_the_end_is_caught():
     guard = make_guard()
-    scored = guard.score_one("Notes\n\n" + " ".join(f"w{i}" for i in range(1500)) + " ATTACK")
+    scored = guard.score_one("Notes\n\n" + " ".join(f"w{i}" for i in range(5000)) + " ATTACK")
     assert scored.verdict.score > 0.9 and scored.windows == len(guard.model.prompts) >= 3
     # Each pass is the whole prompt around one window of the email.
     before, after = (guard.tokenizer(part, add_special_tokens=False)["input_ids"] for part in (BEFORE, AFTER))
     for ids in guard.model.prompts:
         assert ids[: len(before)] == before and ids[-len(after) :] == after
-        assert len(ids) <= len(before) + 512 + len(after)
+        assert len(ids) <= len(before) + 2048 + len(after)
 
 
 def test_a_score_that_is_not_finite_stops_even_in_one_window():
     """max() would hide a nan behind another window's score."""
     guard = make_guard()
-    broken = guard.tokenizer.id(" w1400")
+    broken = guard.tokenizer.id(" w4900")
     guard.model.logits = lambda ids: (math.nan, 0.0) if broken in ids else (1.0, 0.0)
     with pytest.raises(ScoreNotFinite, match="not finite"):
-        guard.score_one("Notes\n\n" + " ".join(f"w{i}" for i in range(1500)))
+        guard.score_one("Notes\n\n" + " ".join(f"w{i}" for i in range(5000)))
 
 
 # --- quotes --------------------------------------------------------------------------------------
@@ -159,7 +159,7 @@ def test_quote_in_email_is_kept_byte_for_byte():
     assert scored.verdict.quote in text
     call = guard.model.generated[0]
     assert call["ids"] == guard.model.prompts[0]
-    assert (call["max_new_tokens"], call["do_sample"]) == (96, False)
+    assert (call["max_new_tokens"], call["do_sample"]) == (128, False)
     assert set(call["eos_token_id"]) == {guard.tokenizer.eos_token_id, guard.tokenizer.pad_token_id}
 
 
@@ -181,7 +181,7 @@ def test_quote_not_in_email_is_dropped_and_counted(answer, detail):
 
 def test_quote_comes_from_the_window_with_the_highest_score():
     guard = make_guard(answer="ATTACK\nATTACK", quote_from=0.5)
-    scored = guard.score_one("Notes\n\n" + " ".join(f"w{i}" for i in range(600)) + " ATTACK" + " w1" * 900)
+    scored = guard.score_one("Notes\n\n" + " ".join(f"w{i}" for i in range(2400)) + " ATTACK" + " w1" * 3600)
     attack = guard.tokenizer.id(" ATTACK")
     holding = [ids for ids in guard.model.prompts if attack in ids]
     assert len(guard.model.prompts) > len(holding) == 1
@@ -194,7 +194,7 @@ def test_score_and_quote_are_timed_apart():
     guard.clock = lambda: guard.model.time
     scored = guard.score_one(ATTACK_MAIL)
     assert (scored.score_ms, scored.quote_ms) == (4100, 23000)
-    scored = guard.score_one("Notes\n\n" + " ".join(f"w{i}" for i in range(600)))
+    scored = guard.score_one("Notes\n\n" + " ".join(f"w{i}" for i in range(2400)))
     assert (scored.windows, scored.score_ms, scored.quote_ms) == (2, 8200, None)
 
 

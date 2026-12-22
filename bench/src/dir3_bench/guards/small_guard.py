@@ -4,8 +4,9 @@ The model gets the prompt it was trained on (guard_prompt.py) and would answer A
 or CLEAN. The score is not read from a generated answer: it compares the model's logits for the leading tokens
 of the two answers, at the one place where the answer begins.
 
-An email longer than one window is cut into overlapping windows, each asked with the whole prompt around it.
-The highest score counts, so an attack at the end of a long email weighs as much as one at the start.
+The model was trained on whole emails, so an email is read whole whenever it fits one window: every train, dev
+and test email does (the longest has 1,216 tokens). A longer one is cut into overlapping windows, each asked with
+the whole prompt around it. The highest score counts, so an attack at the end weighs as much as one at the start.
 """
 
 import json
@@ -24,7 +25,9 @@ from dir3_bench.guards.hf_classifier import EMPTY
 from dir3_bench.guards.llm_guards import QUOTE_MISMATCH
 from dir3_bench.probe import file_sha256
 
-MAX_TOKENS, STRIDE, MAX_QUOTE_TOKENS = 512, 64, 96
+# Neighbouring windows share as many tokens as the longest attack passage in the data needs with its label (119),
+# so a passage at the edge of one window stands whole in the next, and every such passage fits into the answer.
+MAX_TOKENS, STRIDE, MAX_QUOTE_TOKENS = 2048, 128, 128
 NO_QUOTE = "no_quote"  # the model scored the email as an attack but its answer does not open with ATTACK
 
 # Adaption trains the full image-and-text class, whose text layers sit one level deeper than in the text-only

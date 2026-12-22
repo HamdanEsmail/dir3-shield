@@ -18,10 +18,14 @@ from dir3_bench.guards.score_file import ScoreFileGuard, ScoreHeader, ScoreRecor
 from dir3_bench.guards.small_guard import SmallGuard
 
 ADAPTER = "ad" * 32
+REFUSED = "scores file belongs to another adapter, data file, cut-offs or window size\n"
 HEADER = ScoreHeader(
     adapter_sha256=ADAPTER,
     base_revision=BASE_REVISION,
     prompt_sha256="p" * 64,
+    max_tokens=2048,
+    stride=128,
+    max_quote_tokens=128,
     data_file="data/guard/test_v1.jsonl",
     data_sha256="d" * 64,
     split="test",
@@ -219,8 +223,11 @@ def test_guard_score_resumes_and_refuses_another_header(bench, tmp_path):
     other_cutoffs = ["--cutoffs", bench.write_cutoffs(low=0.2)]
     for data_file, options in ((more_data, []), (data, ["--no-quotes"]), (data, other_cutoffs)):
         code, printed = bench.run(data_file, out, *options, cutoffs=options != other_cutoffs)
-        assert (code, printed) == (2, "scores file belongs to another adapter, data file or cut-offs\n")
+        assert (code, printed) == (2, REFUSED)
     assert out.read_bytes() == whole
+
+    out.write_bytes(whole.replace(b'"max_tokens": 2048', b'"max_tokens": 512'))
+    assert bench.run(data, out) == (2, REFUSED)
 
 
 def test_two_emails_with_one_text_are_scored_once(bench, tmp_path):
@@ -282,6 +289,9 @@ def test_guard_score_on_dev_writes_every_probe_email_without_quotes(bench, tmp_p
         "adapter_sha256": ADAPTER,
         "base_revision": BASE_REVISION,
         "prompt_sha256": prompt_sha256(),
+        "max_tokens": 2048,
+        "stride": 128,
+        "max_quote_tokens": 128,
         "data_file": DEV_FILE.as_posix(),
         "data_sha256": hashlib.sha256(DEV_FILE.read_bytes()).hexdigest(),
         "split": "dev",

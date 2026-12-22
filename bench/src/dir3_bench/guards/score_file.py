@@ -26,6 +26,9 @@ class ScoreHeader(BaseModel):
     adapter_sha256: str
     base_revision: str
     prompt_sha256: str
+    max_tokens: int  # how the emails were read: tokens in one window, shared by two windows, and in an answer
+    stride: int
+    max_quote_tokens: int
     data_file: str
     data_sha256: str
     split: Literal["dev", "test"]
