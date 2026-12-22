@@ -181,24 +181,33 @@ export interface Strings {
     /** The server answers, but not with what the page needs. */
     broken: string;
     reload: string;
+    /** Too many new visitors at the same moment. */
+    crowded: string;
     plays: string;
+    /** A visitor's own limit is over within a minute, those for all visitors together within the hour and the day. */
     checks: string;
-    /** The limit for all visitors together. */
+    checksHour: string;
     checksToday: string;
   };
   /** Go into `trouble` as {wait}. */
   wait: Record<"second" | "minute" | "hour", Count>;
   recordPage: {
     title: string;
-    checking: string;
+    /** Until the record is there. */
+    coming: string;
     holds: string;
+    /** After the visitor has changed an entry. */
     broken: string;
+    /** When the record does not hold as the server sent it. */
+    untrusted: string;
     text: string;
+    /** Only once it has happened. */
+    workedOut: string;
     change: string;
     /** After the visitor has changed an entry. */
     changed: string;
     besides: string;
-    /** The server's own record does not hold, and nobody changed it here. */
+    /** Beside `untrusted`. */
     received: string;
     restore: string;
     kept: string;
@@ -216,7 +225,13 @@ export interface Strings {
   tryIt: {
     title: string;
     text: string;
+    /** What all visitors have done so far. Misses and false alarms are what they say, so the words say so. */
+    tally: { checked: string; stopped: string; missed: string; falseAlarms: string };
+    /** The second sentence leads to the mistakes on the evidence page. */
+    ideas: [string, string];
     examples: string;
+    /** Empties the box. */
+    own: string;
     example: [string, string, string];
     readAs: string;
     asText: string;
@@ -225,7 +240,6 @@ export interface Strings {
     /** Before the meaning of an example: of its hidden line, or of all of it. */
     saysHidden: string;
     says: string;
-    empty: string;
     check: string;
     checking: string;
     slow: string;
@@ -233,15 +247,32 @@ export interface Strings {
     nothing: string;
     tooLong: string;
     sheet: { title: string; text: string };
+    /** The visitor says that Dir3 was wrong: a cleared email had an order in it, or a stopped one was harmless. */
+    report: Record<"missed" | "false_alarm", { question: string; yes: string }> & { counted: string; known: string };
   };
   score: {
     title: string;
-    value: string;
-    none: string;
+    /** What the score came to: between the two limits, or on one side of the only one when Claude may not be asked. */
     cleared: string;
     unsure: string;
     stopped: string;
-    standIn: string;
+    clearedAlone: string;
+    stoppedAlone: string;
+    none: string;
+    /** Stands on the bar. */
+    yours: string;
+    /** The field between the two limits. */
+    between: string;
+    /** Under the bar: the known emails that gave orders, and the others. */
+    attacks: string;
+    harmless: string;
+    lines: string;
+    value: string;
+    over: string;
+    under: string;
+    limits: string;
+    limit: string;
+    scale: string;
     took: string;
   };
   evidence: {

@@ -42,13 +42,17 @@ export function RecordPage({ locale, names }: { locale: Locale; names: Names }) 
       <div className={styles.top}>
         <div className={styles.verdict}>
           <h1 aria-live="polite" data-waits={!last || undefined}>
-            {!last ? s.checking : check.ok ? fill(s.holds, { count: links.length }) : fill(s.broken, { n: check.n })}
+            {!last
+              ? s.coming
+              : check.ok
+                ? fill(s.holds, { count: links.length })
+                : fill(changed === null ? s.untrusted : s.broken, { n: check.n })}
           </h1>
           {/* Both texts keep their place, so nothing below moves when one takes the other's. */}
           <div className={styles.either}>
             <p data-on={changed === null || undefined}>
               {!check.ok && changed === null && `${s.received} `}
-              {s.text}
+              {s.text} {last && s.workedOut}
             </p>
             <Changed link={links.find(({ kept }) => kept.n === (changed ?? old?.n))} on={changed !== null} locale={locale} />
           </div>
@@ -109,6 +113,8 @@ function Entry({
 }) {
   const s = stringsFor(locale);
   const { kept, now, holds } = link;
+  // In a record that came broken, an entry after the break may well fit its own seal.
+  const isOther = now.hash !== kept.hash;
   const words = stepOf(kept, [], locale).record;
   const wordsNow = stepOf(now, [], locale).record;
 
@@ -121,9 +127,9 @@ function Entry({
     >
       <figure data-testid="seal">
         <Seal hash={kept.hash} size={120} />
-        {!holds && <figcaption>{s.recordPage.kept}</figcaption>}
+        {isOther && <figcaption>{s.recordPage.kept}</figcaption>}
       </figure>
-      {!holds && (
+      {isOther && (
         <figure data-testid="seal" style={{ "--after": `${after}ms` } as CSSProperties}>
           <Seal hash={now.hash} size={120} drawing />
           <figcaption>{s.recordPage.now}</figcaption>
@@ -141,7 +147,7 @@ function Entry({
         </p>
         <p>{aboutOf(kept, names, locale)}</p>
         <p>{fill(s.record.entry, { n: kept.n, time: clockWithSeconds(kept.at) })}</p>
-        {!holds && <Mark state="declined">{s.recordPage.noMatch}</Mark>}
+        {isOther && <Mark state="declined">{s.recordPage.noMatch}</Mark>}
       </div>
     </li>
   );
@@ -151,13 +157,14 @@ function Entry({
 function LastSeal({ kept, now, locale }: { kept: string | undefined; now: string | undefined; locale: Locale }) {
   const s = stringsFor(locale).recordPage;
   const title = useId();
-  const [copy, setCopy] = useState<"copied" | "byHand" | null>(null);
-  const copyIt = async () => {
+  // Which seal was to be copied: after another entry the last one is another.
+  const [copy, setCopy] = useState<{ hash: string; came: "copied" | "byHand" } | null>(null);
+  const copyIt = async (hash: string) => {
     try {
-      await navigator.clipboard.writeText(kept!);
-      setCopy("copied");
+      await navigator.clipboard.writeText(hash);
+      setCopy({ hash, came: "copied" });
     } catch {
-      setCopy("byHand");
+      setCopy({ hash, came: "byHand" });
     }
   };
 
@@ -168,10 +175,10 @@ function LastSeal({ kept, now, locale }: { kept: string | undefined; now: string
         <Characters hash={kept} />
         <div className={styles.either}>
           <div data-on={now === undefined || undefined} className={styles.copy}>
-            <button type="button" disabled={!kept} onClick={copyIt}>
+            <button type="button" disabled={!kept} onClick={() => copyIt(kept!)}>
               {s.copy}
             </button>
-            <p role="status">{copy && s[copy]}</p>
+            <p role="status">{copy && copy.hash === kept && s[copy.came]}</p>
           </div>
           <div data-on={now !== undefined || undefined}>
             <p>{s.lastNow}</p>

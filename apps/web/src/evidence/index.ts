@@ -42,6 +42,8 @@ export interface Results {
   setups: Setup[];
   notRun: string[];
   wrong: Mistake[];
+  /** What the small guard gave to each of the emails, from 0 to 1. */
+  scores: { attacks: number[]; harmless: number[] };
 }
 
 export const results = data as Results;

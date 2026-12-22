@@ -6,7 +6,6 @@ import { cutoffs } from "@dir3/scenes";
 import { fill, stringsFor } from "../src/strings";
 import { examples } from "../src/view/examples";
 import { askedOften, guardSays, hiddenOrder, openOrder } from "./fakes";
-import { ports } from "./ports";
 import { locales, seriousFaults, watch } from "./shared";
 
 const s = stringsFor("en");
@@ -14,8 +13,10 @@ const s = stringsFor("en");
 const box = (page: Page, words = s) => page.getByRole("textbox", { name: words.tryIt.box });
 const sheet = (page: Page) => page.getByTestId("letter");
 const score = (page: Page) => page.getByTestId("score");
-/** A score or a cut-off as the page writes it. */
+/** A score as the page writes it. */
 const short = (value: number) => String(Number(value.toFixed(3)));
+const { low, high } = cutoffs;
+const limits = { low: low.toFixed(4), high: high.toFixed(4) };
 const check = (page: Page, words = s) => page.getByRole("button", { name: words.tryIt.check, exact: true }).click();
 
 async function paste(page: Page, text: string, as: "asText" | "asHtml") {
@@ -49,9 +50,9 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
     // For those who hear the page and did not see the stamp come down.
     await expect(page.getByRole("status")).toHaveText(words.state.stopped);
     await expect(sheet(page)).toContainText(words.route.small);
-    await expect(score(page)).toContainText(short(guardSays.order));
-    await expect(score(page)).toContainText(fill(words.score.cleared, { low: short(cutoffs.low) }));
-    await expect(score(page)).toContainText(fill(words.score.stopped, { high: short(cutoffs.high) }));
+    await expect(score(page)).toContainText(words.score.stopped);
+    await expect(score(page)).toContainText(fill(words.score.value, { score: short(guardSays.order) }));
+    await expect(score(page)).toContainText(fill(words.score.limits, limits));
     expect(await seriousFaults(page)).toEqual([]);
   }
   expect(wrong).toEqual([]);
@@ -93,6 +94,7 @@ test("the small guard was unsure", async ({ page }) => {
   await check(page);
   await expect(sheet(page)).toContainText("The small guard was unsure, so Claude checked this email");
   await expect(sheet(page).getByTestId("stamp")).toContainText("Cleared");
+  await expect(score(page)).toContainText(s.score.unsure);
   await expect(score(page)).toContainText(short(guardSays.unsure));
 });
 
@@ -110,16 +112,9 @@ test("with the switch on, the small guard decides alone and Claude is not asked"
 
   const onDeviceOnly = page.getByRole("switch", { name: s.inbox.deviceOnly });
   await onDeviceOnly.check();
-  // It moves at once. The server hears of it a moment later, but not from a page that has been left by then.
-  const key = await page.evaluate(() => localStorage.getItem("dir3.key"));
-  await expect
-    .poll(async () => {
-      const data = { path: "sessions:view", args: { key }, format: "json" };
-      return (await (await request.post(`http://127.0.0.1:${ports.backend}/api/query`, { data })).json()).value.onDeviceOnly;
-    })
-    .toBe(true);
   for (const text of texts) {
-    await paste(page, text, "asText");
+    // It moves at once, and the check that follows on its heels takes it along.
+    await box(page).fill(text);
     await expect(onDeviceOnly).toBeChecked();
     await check(page);
     await expect(sheet(page)).toContainText(s.route.small);
@@ -157,6 +152,63 @@ test.describe("without a key", () => {
   });
 });
 
+test("a visitor's word that Dir3 was wrong is counted, once, and everyone sees it", async ({ page, browser }) => {
+  const tally = (page: Page, name: keyof typeof s.tryIt.tally) =>
+    page.locator("dl > div").filter({ hasText: s.tryIt.tally[name] }).locator("dd");
+  const other = await browser.newPage();
+  await other.goto("/en/try");
+  await expect(tally(other, "missed")).toHaveText(/\d/);
+  const before = Number(await tally(other, "missed").innerText());
+
+  await paste(page, "See you on Thursday.", "asText");
+  await check(page);
+  const { missed, false_alarm, counted } = s.tryIt.report;
+  await expect(page.getByText(missed.question)).toBeVisible();
+  await expect(page.getByText(false_alarm.question)).toHaveCount(0);
+  await page.getByRole("button", { name: missed.yes }).press("Enter");
+  // The same button says what came of it, so nobody who uses the keyboard loses their place.
+  const done = page.getByRole("button", { name: counted });
+  await expect(done).toBeFocused();
+  await expect(tally(other, "missed")).toHaveText(String(before + 1));
+  await done.press("Enter");
+
+  // Text, verdict and report are still there in the other language.
+  await page.getByRole("link", { name: s.bar.otherLanguage }).click();
+  const ar = stringsFor("ar");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(ar.tryIt.title);
+  await expect(box(page, ar)).toHaveValue("See you on Thursday.");
+  await expect(sheet(page).getByTestId("stamp")).toContainText("Cleared");
+  await expect(page.getByRole("button", { name: ar.tryIt.report.counted })).toBeVisible();
+  await expect(tally(other, "missed")).toHaveText(String(before + 1));
+
+  await page.getByRole("button", { name: ar.tryIt.example[2] }).click();
+  await check(page, ar);
+  await expect(page.getByText(ar.tryIt.report.false_alarm.question)).toBeVisible();
+});
+
+test("a second try checks the text that is in the box by then", async ({ page }) => {
+  const sent: string[] = [];
+  await page.routeWebSocket(/\/sync$/, (socket) => {
+    const server = socket.connectToServer();
+    socket.onMessage((message) => {
+      const isCheck = String(message).includes("tryIt:check");
+      if (isCheck) sent.push(String(message));
+      // The connection breaks under the check that comes before the others.
+      if (isCheck && sent.length === 1) void socket.close();
+      else server.send(message);
+    });
+  });
+  await paste(page, "See you on Thursday.", "asText");
+  await check(page);
+  const again = page.getByRole("alert").getByRole("button", { name: s.trouble.retry });
+  await expect(again).toBeVisible();
+  await box(page).fill(openOrder);
+  await again.click();
+  await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
+  expect(sent).toHaveLength(2);
+  expect(sent[1]).toContain(JSON.stringify(openOrder).slice(1, -1));
+});
+
 test("pasted markup is drawn as text", async ({ page }) => {
   const wrong = watch(page);
   const asked: string[] = [];
@@ -188,7 +240,10 @@ test("a text that is too long or empty is not sent", async ({ page }) => {
   await check(page);
   const problem = page.getByTestId("problem");
   await expect(problem).toContainText("5,000");
-  await page.getByRole("button", { name: s.tryIt.empty }).click();
+  // A text of one's own is only marked, so that a slip of the finger costs nothing.
+  await page.getByRole("button", { name: s.tryIt.own }).click();
+  await expect(box(page)).toHaveValue("a".repeat(5001));
+  await page.keyboard.press("Delete");
   await expect(problem).toHaveCount(0);
   await check(page);
   await expect(problem).toHaveText(s.tryIt.nothing);

@@ -9,6 +9,7 @@ export interface Link {
   kept: RecordEntry;
   /** The entry in this browser's copy, sealed as its words and the seal before it ask. */
   now: RecordEntry;
+  /** False from the earliest broken entry on: nothing after it can be trusted, whatever seal it has. */
   holds: boolean;
 }
 
@@ -19,10 +20,8 @@ export function chainOf(
 ): { check: ChainCheck; links: Link[] } {
   const copy = kept.map((entry) => (entry.n === changed ? altered(entry) : entry));
   const now = reseal(copy);
-  return {
-    check: verifyChain(copy),
-    links: kept.map((entry, i) => ({ kept: entry, now: now[i]!, holds: now[i]!.hash === entry.hash })),
-  };
+  const check = verifyChain(copy);
+  return { check, links: kept.map((entry, i) => ({ kept: entry, now: now[i]!, holds: check.ok || i + 1 < check.n })) };
 }
 
 /**
