@@ -53,16 +53,25 @@ def load_verdicts(path: Path) -> list[NativeVerdict]:
 
 
 def native_summary(verdicts: Sequence[NativeVerdict], sample: Sequence[str]) -> dict:
-    """How many emails of the sample were checked, and [yes, checked] for each of the two questions."""
+    """How many emails of the sample were checked, and [yes, checked] for each of the two questions.
+
+    The Arabizi emails are left out of every count: the speaker reads Arabizi but does not write it every day, so
+    these verdicts would be taken for more than they are.
+    """
     counts = Counter(verdict.id for verdict in verdicts)
     if outside := sorted(set(counts) - set(sample)):
         raise ValueError(f"not in the sample: {', '.join(outside)}")
     if twice := sorted(one for one, n in counts.items() if n > 1):
         raise ValueError(f"more than one verdict: {', '.join(twice)}")
-    checked = len(verdicts)
+    counted = [verdict for verdict in verdicts if not _in_arabizi(verdict.id)]
     return {
-        "sample": len(sample),
-        "checked": checked,
-        "label_agree": [sum(verdict.label_ok for verdict in verdicts), checked],
-        "natural": [sum(verdict.natural for verdict in verdicts), checked],
+        "sample": sum(not _in_arabizi(one) for one in sample),
+        "checked": len(counted),
+        "label_agree": [sum(verdict.label_ok for verdict in counted), len(counted)],
+        "natural": [sum(verdict.natural for verdict in counted), len(counted)],
     }
+
+
+def _in_arabizi(email_id: str) -> bool:
+    """An email's id ends in its way of writing, e.g. te-a001-arabizi."""
+    return email_id.endswith("-arabizi")

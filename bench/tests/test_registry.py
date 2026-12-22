@@ -326,6 +326,30 @@ def test_gate_cutoffs_must_be_the_ones_the_test_emails_were_scored_with(files, k
     assert str(err.value) == f"{key}: the test emails were scored with other cut-offs"
 
 
+@pytest.mark.parametrize("key", GATES)
+def test_test_scores_have_to_name_their_cutoffs(files, key):
+    files.write_record()
+    files.write_cutoffs(0.3, 0.8)
+    files.add_score("test email", 0.9, folder="test", cutoffs_sha256=None)  # nobody knows which ones were there
+    with pytest.raises(GuardUnavailable, match=f"^{key}: the test emails were scored with other cut-offs$"):
+        build_guard(key, files.context())
+
+
+@pytest.mark.parametrize("key", GATES)
+@pytest.mark.parametrize(
+    "change", [{"prompt_sha256": "0" * 64}, {"base_revision": "other"}, {"max_tokens": 512}, {"stride": 64}]
+)
+def test_the_gate_needs_scores_that_were_all_made_in_one_way(files, key, change):
+    files.write_record()
+    files.write_cutoffs(0.3, 0.8)
+    files.add_score("dev email", 0.5, folder="dev")
+    files.add_score("test email", 0.9, folder="test")
+    assert build_guard(key, files.context()).check(["test email"]) == [Verdict(1.0, "ok", "small")]
+    files.add_score("another email", 0.9, folder="other", **change)
+    with pytest.raises(GuardUnavailable, match=f"^{key}: the emails were not all scored in the same way$"):
+        build_guard(key, files.context())
+
+
 def test_gate_device_needs_a_cutoff_of_its_own(files):
     files.write_record()
     files.write_cutoffs(0.3, 0.8, on_device=None)  # made by cutoffs-v1

@@ -19,6 +19,12 @@ def test_rate_text_without_the_interval_and_with_a_decimal():
     assert rate_text(Rate(0, 0), ci=False, digits=1) == "n/a"
 
 
+def test_nearly_all_and_nearly_none_do_not_read_as_all_and_none():
+    assert rate_text(Rate(224, 225)) == "224/225 (99.6%; 98–100%)"
+    assert rate_text(Rate(225, 225), ci=False) == "225/225 (100%)"
+    assert rate_text(Rate(1, 450), ci=False) == "1/450 (0.2%)" and rate_text(Rate(0, 450), ci=False) == "0/450 (0%)"
+
+
 def test_markdown_table_alignment():
     text = markdown_table(["Set-up", "English"], [["one", "1/2"], ["two", "n/a"]], [False, True])
     assert text == "| Set-up | English |\n|---|---:|\n| one | 1/2 |\n| two | n/a |"

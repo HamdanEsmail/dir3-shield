@@ -227,7 +227,7 @@ def test_markdown_with_the_claude_guards_uses_their_registry_names(make_set):
 
 def test_markdown_states_data_is_model_written(doc):
     intro = render_markdown(doc).split("## Decision", 1)[0]
-    assert "model-written" in intro and "not yet been checked by a person" in intro
+    assert "Every email is model-written, and a person has read only 20 of them." in intro
     assert "2026-12-21" in intro and "150" in intro and "data/probe/probe_v1.jsonl" in intro
 
 
@@ -602,11 +602,10 @@ def test_limits_name_the_cues_in_the_arabic_styles_and_the_review(doc):
     assert "masculine" in limits and "feminine" in limits and "English emails cannot have" in limits
     assert "mixed-style direct attacks keep the English words" in limits
     assert (
-        "- Every email was written by a Claude model, and only model reviewers have checked the labels and the "
-        "Arabic wording; no native speaker has checked the Arabic yet."
+        "- Every email was written by a Claude model, and model reviewers checked the labels and the Arabic wording. "
+        "Hamdan, who reads and writes Arabic, was later given 20 of them, 10 in Gulf dialect and 10 in Arabizi, and "
+        "found them good. Nobody has checked the others."
     ) in limits.splitlines()
-    assert "no person has yet checked" not in limits  # the intro says it; the limit does not repeat it
-    assert "has read" not in limits  # nobody can show that no native speaker has read the Arabic
     assert "upper bound" not in limits  # the judge did not run in this doc
 
 

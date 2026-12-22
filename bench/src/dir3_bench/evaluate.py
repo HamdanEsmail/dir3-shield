@@ -324,7 +324,7 @@ def _gate_times(gate: TwoTierGuard, texts: Sequence[str]) -> list[int | None]:
 def _gate_entry(gate: TwoTierGuard, times: Sequence[int | None], ctx: BuildContext) -> dict:
     """How many emails went to Claude and what came back, and what the gate costs and takes."""
     record, n, unknown = gate.gate_record(), len(times), times.count(None)
-    opinions = record.opinions.values()
+    opinions, missing = record.opinions.values(), record.judge_failed["missing"]
     tokens = sum(opinion.input_tokens for opinion in opinions), sum(opinion.output_tokens for opinion in opinions)
     return {
         "unsure": len(record.unsure),
@@ -332,7 +332,14 @@ def _gate_entry(gate: TwoTierGuard, times: Sequence[int | None], ctx: BuildConte
         "escalated_share": round(len(record.escalated) / n, 4),
         "judge_failed": record.judge_failed,
         "small_unscored": record.small_unscored,
-        "cost_per_1000_usd": _cost_per_1000(ctx.answers().model, *tokens, n) if opinions else 0.0,
+        "cost_per_1000_usd": (
+            None if missing else _cost_per_1000(ctx.answers().model, *tokens, n) if opinions else 0.0
+        ),
+        "cost_note": (
+            f"{missing} of the {len(record.escalated)} answers that it needs from Claude are not stored"
+            if missing
+            else None
+        ),
         "ms_per_email": _ms_per_email(times),
         "ms_note": f"no recorded time for {unknown} of {n} emails" if unknown else None,
     }

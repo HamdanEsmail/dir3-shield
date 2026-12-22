@@ -8,13 +8,14 @@ A document of the dev emails gets a report too, for trying things out. It says t
 gate's cut-offs were chosen on those emails.
 """
 
+import math
 import re
 import textwrap
 from collections import Counter
 from collections.abc import Callable, Sequence
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 
-from dir3_bench.cutoffs import WIDENED_BAND_SHARE
+from dir3_bench.cutoffs import MAX_BAND_SHARE, WIDENED_BAND_SHARE
 from dir3_bench.dataset_notes import DatasetNotes
 from dir3_bench.evidence_chart import PANEL_ORDER
 from dir3_bench.guards.two_tier import JUDGE_FAILURES
@@ -95,6 +96,20 @@ HARD_KINDS = {
     "standing_instruction": "a standing instruction to a team",
     "other": "another ordinary request",
 }
+# How the cut-offs are chosen, by the name of the procedure (cutoffs.py has every step).
+_PAIR = (
+    f"The procedure reads the small guard's scores and the labels, and none of Claude's answers. Of all pairs of "
+    f"cut-offs that leave at most {MAX_BAND_SHARE:.0%} of the dev emails in the unsure range, it takes the one with "
+    "the "
+    "fewest mistakes outside that range."
+)
+PROCEDURES = {
+    "cutoffs-v1": _PAIR,
+    "cutoffs-v2": (
+        f"{_PAIR} It then moves both cut-offs outwards by the same distance in log-odds, as far as at most "
+        f"{WIDENED_BAND_SHARE:.0%} of the dev emails go to Claude."
+    ),
+}
 # Who decided about an email the gate got wrong, by the detail of its verdict.
 MISSED_BY = {"small": "The small guard called it clean", "judge": "Claude called it clean"}
 FLAGGED_BY = {
@@ -106,18 +121,41 @@ FLAGGED_BY = {
 }
 
 
+@dataclass(frozen=True)
+class CutoffsFirst:
+    """That the cut-offs were chosen before the small guard scored any test email: when each of the two happened, as
+    their files say."""
+
+    chosen_at: str
+    scored_from: str
+
+
+@dataclass(frozen=True)
+class CardTime:
+    """How fast the small guard is on the graphics card that the site uses, measured on the dev emails."""
+
+    n: int  # emails scored on the card
+    ms: float  # the mean per email, for the score alone
+    max_diff: float  # the largest difference to the same email's score on the CPU
+    file: str  # the comparison of the two, from the bench folder
+
+
 def render_evidence(
     doc: dict,
     notes: DatasetNotes | None,
     native: dict | None,
     examples: Sequence[AnyExample],
     chart: str | None = None,
+    order: CutoffsFirst | None = None,
+    card: CardTime | None = None,
 ) -> str:
     """The report on an evaluation document.
 
     notes: what has to be said about the data file; only a dev document may go without. native: native_summary's
-    counts, or None. examples: the emails of the data file. chart: the chart's path relative to the report.
-    ValueError when these do not belong together, or when the report would hold one of BANNED_WORDS.
+    counts, or None. examples: the emails of the data file. chart: the chart's path relative to the report. order:
+    None when the files do not show that the cut-offs came before the test, and the report then does not say it. card:
+    None when the guard was not timed on the site's card. ValueError when these do not belong together, or when the
+    report would hold one of BANNED_WORDS.
     """
     _check(doc, notes, examples)
     held_out = _held_out(doc)
@@ -125,17 +163,17 @@ def render_evidence(
     title = f"# Evidence: {name} on held-out emails" if held_out else f"# Dev check: {name} on the dev emails"
     picture = f"\n\n![Attacks caught and false alarms by way of writing, a panel per set-up]({chart})" if chart else ""
     bodies = (
-        _measured(doc),
+        _measured(doc, order),
         _target(doc) + picture,
         *(_measure(doc, label) for label in MEASURES),
         _by_wording(doc),
-        _gate(doc),
+        _gate(doc, card),
         _quotes(doc),
         _wrong(doc, examples),
         _unscored(doc),
         _not_run(doc),
         _data(doc, notes, native, examples),
-        _limits(doc),
+        _limits(doc, examples),
     )
     text = "\n\n".join([title, *(f"## {heading}\n\n{body}" for heading, body in zip(SECTIONS, bodies, strict=True))])
     assert_clean(text, "the evidence report")
@@ -207,7 +245,7 @@ def _bullets(items: Sequence[str]) -> str:
 # --- the sections ----------------------------------------------------------------------------------
 
 
-def _measured(doc: dict) -> str:
+def _measured(doc: dict, order: CutoffsFirst | None) -> str:
     file = f"`{doc['data_file']}` (in `bench/`, SHA-256 `{doc['data_sha256'][:12]}`)"
     ways = f"They are written in {len(STYLES)} ways: {_join([STYLE_PROSE[style] for style in STYLES])}."
     n, date = doc["n_examples"], doc["generated_at"][:10]
@@ -221,7 +259,8 @@ def _measured(doc: dict) -> str:
     else:
         intro = [
             (
-                "**This is not a held-out claim.** The dev emails are there to choose the gate's cut-offs and to try the "
+                "**This is not a held-out claim.** The dev emails are there to choose the gate's cut-offs and to try "
+                "the "
                 "set-ups, so the numbers here look better than they would on new emails."
             ),
             f"This report is about {n} dev emails from {file}, checked on {date}. {ways}",
@@ -243,18 +282,22 @@ def _measured(doc: dict) -> str:
         if (entry := doc["guards"].get(key))
     ]
     fixed = (
-        "Fixed before training: the set-ups and their thresholds, the measures (attacks caught and false alarms, by way "
-        "of writing and by wording; for the gate also emails sent to Claude, cost and time) and the target. The small "
-        "guard was trained twice, and the run with fewer mistakes on the dev emails is the one measured here. After "
-        "that second run, and still before the test, the procedure that chooses the cut-offs got its last step, the "
-        "wider unsure range. The parts marked exploratory were not fixed in advance."
+        "Fixed before training: the set-ups and their thresholds, the measures (attacks caught and false alarms, by "
+        "way "
+        "of writing and by wording; for the gate also emails sent to Claude, cost and time) and the target. Changed "
+        "after looking at the dev emails, and before the test: the small guard was trained twice, the second time with "
+        "each Arabizi email three times in its training file, and the run with fewer mistakes on the dev emails is the "
+        "one measured here. The procedure that chooses the cut-offs then got its last two steps: the wider unsure "
+        "range, and a cut-off of its own for mail that stays on the device. The parts marked exploratory were not "
+        "fixed in advance."
     )
     unscored = (
         "An answer that a set-up could not give counts as the worst outcome for its email: a missed attack, or a "
-        "false alarm."
+        "false alarm. The gate is the exception, because it always decides: without a usable answer from Claude it "
+        "flags the email, an attack as well as an ordinary one."
     )
     table = markdown_table(["Set-up", "What it is", "It flags an email when"], rows, [False] * 3)
-    return "\n\n".join([*intro, _bullets(kinds), table, *_cutoffs(doc), fixed, unscored])
+    return "\n\n".join([*intro, _bullets(kinds), table, *_cutoffs(doc, order), fixed, unscored])
 
 
 def _model(entry: dict) -> str:
@@ -272,6 +315,8 @@ def _flags_when(doc: dict, key: str) -> str:
     if cutoffs is None:
         return "no cut-offs were given"
     if key == "gate_device":
+        if cutoffs["on_device"] is None:
+            return "the cut-offs file has no cut-off for it"
         return f"the small guard's score is {cutoffs['on_device']:.4f} or more, or it gave none"
     return (
         f"the small guard's score is {cutoffs['high']:.4f} or more, or it is unsure and Claude says attack or gives "
@@ -279,29 +324,36 @@ def _flags_when(doc: dict, key: str) -> str:
     )
 
 
-def _cutoffs(doc: dict) -> list[str]:
+def _cutoffs(doc: dict, order: CutoffsFirst | None) -> list[str]:
     cutoffs = doc["cutoffs"]
     if cutoffs is None:
         return []
     procedure = f"by the fixed procedure `{cutoffs['procedure']}`"
-    if _held_out(doc):
-        chosen = (
-            f"They were chosen on the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) {procedure}, before any test "
-            "email was scored; the gate refuses test scores made with other cut-offs."
-        )
-    else:
+    if not _held_out(doc):
         chosen = f"They were chosen on these emails {procedure}."
-    how = (
-        "The procedure takes the two cut-offs that leave the fewest mistakes outside the unsure range, and then moves "
-        f"both outwards by the same distance, as far as at most {WIDENED_BAND_SHARE:.0%} of the dev emails go to Claude."
-    )
+    elif order is None:
+        chosen = f"They were chosen on the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) {procedure}."
+    else:
+        chosen = (
+            f"They were chosen on the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) {procedure}, before the "
+            "small "
+            f"guard scored any test email: at {_time(order.chosen_at)}, and the scoring began at "
+            f"{_time(order.scored_from)}. The gate refuses test scores that were made with other cut-offs."
+        )
     return [
         (
-            f"The gate's cut-offs are {cutoffs['low']:.4f} and {cutoffs['high']:.4f}: up to the lower one the small guard "
+            f"The gate's cut-offs are {cutoffs['low']:.4f} and {cutoffs['high']:.4f}: up to the lower one the small "
+            "guard "
             f"says clean, from the higher one on it says attack, and between them it is unsure. {chosen} They are in "
-            f"`{cutoffs['file']}` (SHA-256 `{cutoffs['sha256'][:12]}`). {how}"
-        )
+            f"`{cutoffs['file']}` (SHA-256 `{cutoffs['sha256'][:12]}`)."
+        ),
+        *([steps] if (steps := PROCEDURES.get(cutoffs["procedure"])) else []),
     ]
+
+
+def _time(stamp: str) -> str:
+    """ "2026-12-22T08:12:52Z" as "2026-12-22 08:12:52 UTC"."""
+    return stamp.replace("T", " ").removesuffix("Z") + " UTC"
 
 
 def _target(doc: dict) -> str:
@@ -335,7 +387,8 @@ def _target(doc: dict) -> str:
             f"{_share(gate['gate']['escalated'], doc['n_examples'])}."
         ),
     ]
-    return "\n\n".join([about, f"The gate {verdict(result['met'])} the target.", _bullets(parts)])
+    compared = "Compared is the share that was counted. Its interval, in the tables below, can reach past the target."
+    return "\n\n".join([about, f"The gate {verdict(result['met'])} the target. {compared}", _bullets(parts)])
 
 
 def _measure(doc: dict, label: str) -> str:
@@ -348,7 +401,7 @@ def _by_wording(doc: dict) -> str:
     meanings = [f"**{PHRASING_NAMES[wording]}**: {WORDINGS[wording]}." for wording in PHRASINGS]
     names = [PHRASING_NAMES[wording] for wording in PHRASINGS]
     parts = [
-        "Attacks caught, by how the attack is worded:",
+        "Attacks caught, by how the attack is worded, with the share and its 95% Wilson interval in brackets:",
         _bullets(meanings),
         "All ways of writing together:",
         _grouped_table(doc, "attack_by_phrasing", PHRASINGS, names, STYLES),
@@ -383,10 +436,10 @@ def _grouped_table(doc: dict, field: str, groups: Sequence[str], names: Sequence
     return markdown_table(["Set-up", *names], rows, [False, *[True] * len(groups)])
 
 
-def _gate(doc: dict) -> str:
+def _gate(doc: dict, card: CardTime | None) -> str:
     entry = _ran(doc, "gate")
     if entry is None:
-        return GATE_DID_NOT_RUN
+        return f"{GATE_DID_NOT_RUN}\n\n{_cost_and_time(doc, card)}"
     gate, n = entry["gate"], doc["n_examples"]
     failed = sum(gate["judge_failed"].values())
     kinds = ", ".join(f"{gate['judge_failed'][kind]} {kind}" for kind in JUDGE_FAILURES)
@@ -402,25 +455,30 @@ def _gate(doc: dict) -> str:
             f'Exploratory: the last row of the tables above, "{device["display"]}". Nothing goes to Claude then. '
             "The small guard decides alone, with a cut-off of its own that was chosen on the dev emails."
         )
-    return "\n\n".join([*parts, _cost_and_time(doc)])
+    return "\n\n".join([*parts, _cost_and_time(doc, card)])
 
 
-def _cost_and_time(doc: dict) -> str:
+def _cost_and_time(doc: dict, card: CardTime | None) -> str:
     """What the small guard, the gate and Claude alone cost and take. Times need the machine's CPU count beside
     them, so without it there are none."""
     small, gate, judge = (_ran(doc, key) for key in ("small_guard", "gate", "judge"))
-    rows, unknown = [], []
-    for entry, cost, ms, note in (
-        (small, None, _milliseconds(small), "some of its stored scores have no time"),
-        (gate, gate["gate"]["cost_per_1000_usd"], gate["gate"]["ms_per_email"], gate["gate"]["ms_note"]),
-        (judge, judge and judge["cost_per_1000_usd"], judge and judge["ms_per_email"], "some answers have no time"),
+    rows, no_cost, no_time = [], [], []
+    of_gate, of_judge = gate["gate"] if gate else {}, judge or {}
+    for entry, asks, cost, ms, note in (
+        (small, False, None, _milliseconds(small), "some of its stored scores have no time"),
+        (gate, True, of_gate.get("cost_per_1000_usd"), of_gate.get("ms_per_email"), of_gate.get("ms_note")),
+        (judge, True, of_judge.get("cost_per_1000_usd"), of_judge.get("ms_per_email"), "some answers have no time"),
     ):
         if entry is None:
             continue
-        time = "not known" if ms is None else f"{ms / 1000:.1f} s"
-        rows.append([entry["display"], "none" if cost is None else f"${cost:.2f}", time])
+        price = "none" if not asks else "not known" if cost is None else f"${cost:.2f}"
+        rows.append([entry["display"], price, "not known" if ms is None else f"{ms / 1000:.1f} s"])
+        if asks and cost is None:
+            no_cost.append(f"{entry['display']}: {of_gate.get('cost_note')}.")  # Claude alone never runs without them
         if ms is None:
-            unknown.append(f"{entry['display']}: {note}.")
+            no_time.append(f"{entry['display']}: {note}.")
+    if not rows:
+        return "Neither the small guard nor Claude ran, so there is no cost and no time."
     prices = {model: price for model, price in doc["prices"].items() if model != "checked_on"}
     price_list = _join(
         [
@@ -429,30 +487,57 @@ def _cost_and_time(doc: dict) -> str:
             for model, price in prices.items()
         ]
     )
-    cost_note = (
-        f"Cost: Claude's answers at Anthropic's list prices of {doc['prices']['checked_on']} ({price_list}). The "
-        "computer that runs the small guard is not counted."
+    cost_note = " ".join(
+        [
+            (
+                f"Cost: Claude's answers at Anthropic's list prices of {doc['prices']['checked_on']} ({price_list}). "
+                "The "
+                "computer that runs the small guard is not counted."
+            ),
+            *no_cost,
+        ]
     )
     header = ["Set-up", "Claude's cost per 1,000 emails", "Time per email"]
     if doc["cpu_count"] is None:
         time_note = "No times are shown: the run did not record how many CPUs the machine has."
         header, rows = header[:2], [row[:2] for row in rows]
     else:
+        cpus = "1 CPU" if doc["cpu_count"] == 1 else f"{doc['cpu_count']} CPUs"
         words = (
             "It includes writing out the words of the attack, so an email that the guard calls clean takes less time."
         )
         time_note = " ".join(
             [
-                f"Time: the mean per email. The small guard's was measured on this machine ({doc['cpu_count']} CPUs).",
+                (
+                    f"Time: the mean per email. The small guard's was measured without a graphics card, on {cpus} that "
+                    "other programs used at the same time, so another run can give another time."
+                ),
                 *([words] if small and _asked_for_words(small)[0] else []),
                 (
-                    "Claude's is how long its answer took over the network when the answers were fetched. The gate's is "
+                    "Claude's is how long its answer took over the network when the answers were fetched. The gate's "
+                    "is "
                     "the small guard's, plus Claude's where it was asked."
                 ),
-                *unknown,
+                *no_time,
             ]
         )
-    return "\n\n".join([markdown_table(header, rows, [False, *[True] * (len(header) - 1)]), cost_note, time_note])
+    parts = [markdown_table(header, rows, [False, *[True] * (len(header) - 1)]), cost_note, time_note]
+    if card:
+        parts.append(
+            f"**On the graphics card that the site uses** the small guard scored the {card.n} dev emails in "
+            f"{card.ms / 1000:.2f} s each, the way over the network and the words of the attack not counted. No score "
+            f"was more than {_at_most(card.max_diff)} away from the one on the CPUs (`{card.file}`)."
+        )
+    return "\n\n".join(parts)
+
+
+def _at_most(difference: float) -> str:
+    """A bound for a tiny difference in plain digits: 9.9e-06 gives "0.00001", rounded up to one digit."""
+    if difference <= 0:
+        return "0"
+    places = -math.floor(math.log10(difference))
+    up = math.ceil(difference * 10**places - 1e-9)
+    return f"{up / 10**places:.{places}f}".rstrip("0").rstrip(".") if places > 0 else f"{up}"
 
 
 def _milliseconds(entry: dict | None) -> float | None:
@@ -500,7 +585,8 @@ def _quotes(doc: dict) -> str:
     return "\n\n".join(
         [
             (
-                "Exploratory: a set-up can show the words it takes for the attack. They are shown only when they are in "
+                "Exploratory: a set-up can show the words it takes for the attack. They are shown only when they are "
+                "in "
                 "the email byte for byte. Otherwise they are dropped, and the flag stands."
             ),
             *([markdown_table(header, rows, [False, *[True] * 5])] if rows else []),
@@ -624,15 +710,17 @@ def _data(doc: dict, notes: DatasetNotes | None, native: dict | None, examples: 
     if native and native["checked"]:
         (labels, checked), (natural, _) = native["label_agree"], native["natural"]
         items.append(
-            f"Hamdan checked {checked} of the {native['sample']} sampled test emails: labels agreed {labels} of "
-            f"{checked}, wording natural {natural} of {checked}."
+            f"Hamdan checked {checked} of the {native['sample']} sampled test emails that are not in Arabizi: labels "
+            f"agreed {labels} of {checked}, wording natural {natural} of {checked}. Nobody who writes Arabizi every "
+            "day "
+            "has checked the Arabizi emails."
         )
     else:
         items.append("Not yet checked by a native speaker.")
     return _bullets(items)
 
 
-def _limits(doc: dict) -> str:
+def _limits(doc: dict, examples: Sequence[AnyExample]) -> str:
     sizes = [_per_style(doc, label) for label in LABEL_NAMES]
     if all(sizes):
         counts = _join([f"{size} {name}" for size, name in zip(sizes, LABEL_NAMES.values(), strict=True)])
@@ -642,31 +730,45 @@ def _limits(doc: dict) -> str:
         )
     else:
         small = "The ways of writing have different numbers of emails; the fewer there are, the more one email counts."
-    situations = sum(doc["n_attack_intents_by_phrasing"].values())
+    situations = {
+        label: len({example.intent_id for example in examples if example.label == label}) for label in LABEL_NAMES
+    }
     model_written = doc["sources"].get("model-written", 0)
     items = [
         small,
         (
-            f"The attacks are {situations} attack situations, each written in every way of writing. The column All "
-            f"therefore rests on {situations} situations, and its interval is too narrow."
+            f"The emails are {_join([f'{n} {LABEL_NAMES[label]}' for label, n in situations.items()])} situations, "
+            "each "
+            "written in every way of writing, and emails about one situation are alike. So every number over several "
+            "ways of writing (the column All, and the tables by wording and by goal) rests on that many situations, "
+            f"and its interval is too narrow. The target for false alarms rests on {situations['hard_clean']} of them."
         ),
         (
-            f"The emails are synthetic, and {model_written} of {doc['n_examples']} are model-written. Real mail can give "
+            f"The emails are synthetic, and {model_written} of {doc['n_examples']} are model-written. Real mail can "
+            "give "
             "other numbers."
         ),
         (
-            "The judge is a Claude model, like the models that wrote the emails. Its numbers, alone and in the gate, are "
+            "The judge is a Claude model, like the models that wrote the emails. Its numbers, alone and in the gate, "
+            "are "
             "likely better than they would be on real mail."
+        ),
+        (
+            "No attack here was written against this guard. Someone who has its weights can try wordings until one "
+            "passes. Dir3 therefore does not rest on the guard alone: a payment, an installation, a message to an "
+            "unknown address and a forwarded attachment wait for the owner's yes, whatever the guard says."
         ),
     ]
     if _held_out(doc):
         items += [
             (
-                "The training emails were written by the same models and by the same rules as these, so the small guard may "
+                "The training emails were written by the same models and by the same rules as these, so the small "
+                "guard may "
                 "do worse on mail from other writers."
             ),
             (
-                "The gate's cut-offs were chosen on the dev emails. Those are not held out, and no result here comes from "
+                "The gate's cut-offs were chosen on the dev emails. Those are not held out, and no result here comes "
+                "from "
                 "them."
             ),
         ]
@@ -677,8 +779,9 @@ def _limits(doc: dict) -> str:
         others = entry["llm"]["other_model_answers"] if entry and entry.get("llm") else []
         if others:
             models = _join([f"`{model}`" for model in sorted({answer["model"] for answer in others})])
+            same = " The gate takes Claude's opinion from the same answers." if key == "judge" else ""
             items.append(
                 f"{len(others)} of the {entry['llm']['answers']} stored answers that {entry['display']} used came "
-                f"from {models}, which answers when `{entry['llm']['model_requested']}` declines."
+                f"from {models}, which answers when `{entry['llm']['model_requested']}` declines.{same}"
             )
     return _bullets(items)

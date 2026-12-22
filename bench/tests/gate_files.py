@@ -1,6 +1,7 @@
 """What a finished small guard leaves behind, made in a temporary folder: its run record, its score files,
 the cut-offs and Claude's stored answers. The registry's guards read these as they read the committed ones."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -68,7 +69,11 @@ class GateFiles:
     def add_score(
         self, text: str, score: float | None, *, folder: str = "test", adapter: str = ADAPTER, **fields
     ) -> Path:
-        """One more line in <folder>/scores.jsonl. A field of the header or of the score can be given by name."""
+        """One more line in <folder>/scores.jsonl. A field of the header or of the score can be given by name.
+
+        Test scores name the cut-offs that are there when they are made, as guard-score writes them."""
+        split = folder if folder in ("dev", "test") else "test"
+        fixed = split == "test" and self.cutoffs.exists()
         header = {
             "adapter_sha256": adapter,
             "base_revision": BASE_REVISION,
@@ -78,9 +83,9 @@ class GateFiles:
             "max_quote_tokens": 128,
             "data_file": "data/guard/test_v1.jsonl",
             "data_sha256": "e" * 64,
-            "split": folder if folder in ("dev", "test") else "test",
+            "split": split,
             "quote_from": None,
-            "cutoffs_sha256": None,
+            "cutoffs_sha256": hashlib.sha256(self.cutoffs.read_bytes()).hexdigest() if fixed else None,
             "started_at": "2026-12-22T04:00:00Z",
         }
         record = {

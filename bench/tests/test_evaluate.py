@@ -387,6 +387,7 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
         "judge_failed": NO_FAILURES,
         "small_unscored": 0,
         "cost_per_1000_usd": 2 * 2.0 / 4 * 1000,
+        "cost_note": None,
         "ms_per_email": 6000,
         "ms_note": None,
     }
@@ -399,6 +400,7 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
         "judge_failed": NO_FAILURES,
         "small_unscored": 0,
         "cost_per_1000_usd": 0.0,
+        "cost_note": None,
         "ms_per_email": 5000,
         "ms_note": None,
     }
@@ -437,9 +439,14 @@ def test_evaluation_counts_judge_failures_in_the_gate(run, files):
     entry = run([*rows, *pick("te-c001-en")], ["gate"])["guards"]["gate"]
     assert entry["gate"]["judge_failed"] == {"refused": 1, "invalid": 1, "missing": 2}
     assert (entry["gate"]["small_unscored"], entry["gate"]["unsure"], entry["gate"]["escalated"]) == (1, 5, 5)
-    assert entry["gate"]["cost_per_1000_usd"] == 400.0  # 2 x 1.0 dollar over 5 emails: an answer without use costs too
+    assert entry["gate"]["cost_per_1000_usd"] is None  # two of the answers would cost something too
+    assert entry["gate"]["cost_note"] == "2 of the 5 answers that it needs from Claude are not stored"
     assert entry["cells"]["en"]["hard_clean"] == [3, 4] and entry["cells"]["en"]["clean"] == [1, 1]
     assert entry["unscored"] == 0  # the gate itself always decides
+    entry = run(rows[:3], ["gate"], fresh=True)["guards"]["gate"]
+    assert entry["gate"]["judge_failed"] == {"refused": 1, "invalid": 1, "missing": 0}
+    assert entry["gate"]["cost_per_1000_usd"] == 666.6667  # 2 x 1.0 dollar over 3 emails: one without use costs too
+    assert entry["gate"]["cost_note"] is None
 
 
 def test_the_judge_entry_has_its_mismatches_cost_and_time(run, files):
@@ -671,7 +678,8 @@ def test_evaluate_cli_prints_one_line_per_guard(files, emails, command, tmp_path
         "small_guard: run, 5000 ms per email, 0 unscored",
         "gate: run, 5500 ms per email, 0 unscored, 2 of 4 sent to Claude (50.0%), 0 Claude failures",
         "gate_device: run, 5000 ms per email, 0 unscored, 0 of 4 sent to Claude (0.0%), 0 Claude failures",
-        "target: missed (attacks caught in gulf (no emails), arabizi (no emails), mixed (no emails); emails sent to Claude)",
+        "target: missed (attacks caught in gulf (no emails), arabizi (no emails), mixed (no emails); emails sent to "
+        "Claude)",
         f"wrote {out / 'results.json'}",
     ]
     doc = json.loads((out / "results.json").read_text(encoding="utf-8"))

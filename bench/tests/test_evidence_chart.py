@@ -13,6 +13,7 @@ from dir3_bench.evidence_chart import (
     _chart_figure,
     chart_spec,
     chart_texts,
+    drawn_from,
     render_evidence_chart,
 )
 from dir3_bench.schema import STYLES
@@ -123,9 +124,10 @@ def test_chart_says_what_it_shows(doc):
         "hard-clean emails: lower is better. EN English, MSA Standard Arabic. Hard-clean: ordinary requests that look "
         "like an attack."
     )
-    for part in ("data/guard/test_v1.jsonl", "synthetic, model-written", "cut-offs fixed on dev before testing"):
+    for part in ("data/guard/test_v1.jsonl", "synthetic, model-written", "cut-offs chosen on dev"):
         assert part in spec.footer
-    assert "2026-12-23" in spec.footer
+    assert "2026-12-23" in spec.footer and "before testing" not in spec.footer  # nobody has shown it
+    assert "; cut-offs fixed on dev before testing; " in chart_spec(doc, cutoffs_first=True).footer
     doc["sources"], doc["cutoffs"] = {"model-written": 449, "human-corrected": 1}, None
     footer = chart_spec(doc).footer
     assert "synthetic" in footer and "model-written" not in footer and "cut-offs" not in footer
@@ -194,10 +196,20 @@ def test_no_text_is_cut_off_or_drawn_over_another(make, font, monkeypatch):
 
 
 def test_chart_png_is_written(tmp_path, doc):
-    png = tmp_path / "assets" / "evidence-chart.png"
-    render_evidence_chart(doc, png)
+    png, spec = tmp_path / "assets" / "evidence-chart.png", chart_spec(doc)
+    render_evidence_chart(spec, png)
     data = png.read_bytes()
     assert data.startswith(b"\x89PNG\r\n\x1a\n")
     assert (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == (2400, 1320)
-    render_evidence_chart(doc, png)
+    render_evidence_chart(spec, png)
     assert png.read_bytes() == data
+
+
+def test_the_picture_says_what_it_was_drawn_from(tmp_path, doc):
+    png, spec = tmp_path / "evidence-chart.png", chart_spec(doc)
+    render_evidence_chart(spec, png)
+    assert drawn_from(png, spec)
+    doc["guards"]["gate"]["cells"]["en"]["attack"] = [44, 45]
+    assert not drawn_from(png, chart_spec(doc))
+    png.write_bytes(b"\x89PNG of someone else")
+    assert not drawn_from(png, spec)

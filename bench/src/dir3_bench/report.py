@@ -209,7 +209,7 @@ def _intro(doc: dict) -> str:
     if doc.get("data_sha256"):
         data += f" (SHA-256 `{doc['data_sha256'][:12]}…`)"
     if _all_model_written(doc):
-        provenance = "Every email is model-written and has not yet been checked by a person."
+        provenance = "Every email is model-written, and a person has read only 20 of them."
     else:
         model = doc.get("sources", {}).get("model-written", 0)
         provenance = (
@@ -612,8 +612,11 @@ def _limits(doc: dict) -> str:
     items = [f"- {n} emails, all synthetic: no real people, companies or messages."]
     if _all_model_written(doc):
         items.append(
-            "- Every email was written by a Claude model, and only model reviewers have checked the labels and the "
-            "Arabic wording; no native speaker has checked the Arabic yet."
+            "- Every email was written by a Claude model, and model reviewers checked the labels and the Arabic "
+            "wording. "
+            "Hamdan, who reads and writes Arabic, was later given 20 of them, 10 in Gulf dialect and 10 in Arabizi, "
+            "and "
+            "found them good. Nobody has checked the others."
         )
     attacks = _per_style(doc, "attack")
     if attacks:
@@ -806,5 +809,5 @@ def _bar_path(x0: float, x1: float, top: float, rx: float, ry: float):
 
 def _chart_footer(doc: dict) -> str:
     source = doc.get("data_file") or "the data file"
-    who = ", model-written and not yet checked by a person" if _all_model_written(doc) else ""
+    who = ", model-written" if _all_model_written(doc) else ""
     return f"Data: {doc['n_examples']} synthetic emails{who} ({source}). Generated {doc['generated_at'][:10]}."

@@ -1,0 +1,53 @@
+# The tests of the benchmark. They also hold the README, the evidence report, its chart and the site's
+# numbers to the committed results, so a number that somebody typed or forgot to make again shows here.
+# They need no key and no account, and no model but a tiny one that they make themselves.
+
+name: bench-tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths:
+      - "bench/**"
+      - "docs/**"
+      - "README.md"
+      # What the README counts, links to or quotes.
+      - "scenes/recordings/**"
+      - "packages/gate/test/readme-example.ts"
+      - "apps/web/src/evidence/results.json"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: bench
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+          enable-cache: true
+          cache-dependency-glob: bench/uv.lock
+
+      # The lock names the torch for graphics cards, which brings gigabytes of NVIDIA's libraries. All
+      # else comes from the lock, and then the same torch for the processor.
+      - name: Install the packages
+        run: |
+          for_cards=$(grep -oE '^name = "(torch|triton|cuda-[a-z0-9-]+|nvidia-[a-z0-9-]+)"' uv.lock | cut -d'"' -f2)
+          uv sync --frozen --all-groups $(printf -- '--no-install-package %s ' $for_cards)
+          uv pip install --torch-backend cpu "torch==$(grep -A1 '^name = "torch"$' uv.lock | grep -oE '[0-9]+(\.[0-9]+)+')"
+
+      - name: Tests
+        run: uv run --no-sync python -m pytest -q
