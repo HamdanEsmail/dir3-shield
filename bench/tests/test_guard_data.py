@@ -7,6 +7,7 @@ import pytest
 
 from dir3_bench import cli
 from dir3_bench.paths import bench_dir
+from dir3_bench.repair_set import COUNTS, intents_path, validate_repair_intents
 from dir3_bench.schema import STYLES, load_examples
 from dir3_bench.schema_v2 import (
     NEAR_DUP_LIMIT,
@@ -40,12 +41,17 @@ def roster(split):
 
 
 def test_rosters_are_disjoint():
-    assert roster_problems(roster("train"), roster("test")) == []
+    assert roster_problems(roster("train"), roster("test"), roster("dev")) == []
 
 
 @pytest.mark.parametrize("split", SPLITS)
 def test_outlines_are_valid(split):
     assert validate_intents(load_intents(GUARD / f"intents_{split}.jsonl"), split, roster(split)) == []
+
+
+@pytest.mark.parametrize("split", COUNTS)
+def test_outlines_of_the_repair_set_are_valid(split):
+    assert validate_repair_intents(load_intents(intents_path(GUARD, split)), split, roster(split)) == []
 
 
 @pytest.mark.parametrize("split", SPLITS)

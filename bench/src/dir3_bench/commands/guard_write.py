@@ -2,6 +2,9 @@
 
 Only `guard-write` without --status or --show calls the API. It runs in the guard-write workflow, where the key
 is; everything else works from the committed records.
+
+A plan file holds one plan or a list of them, which run one after the other. The outlines of the repair set have the
+same system prompt with REPAIR_PROMPT.md after it.
 """
 
 import argparse
@@ -30,6 +33,8 @@ from dir3_bench.guard_writer import (
     text_sha256,
 )
 from dir3_bench.paths import bench_dir
+from dir3_bench.repair_set import EmailSet, as_dev_example, in_repair_set, intents_path
+from dir3_bench.schema import Example, load_examples
 from dir3_bench.schema_v2 import (
     SPLIT_PREFIX,
     GuardExample,
@@ -37,12 +42,14 @@ from dir3_bench.schema_v2 import (
     Roster,
     Split,
     intent_order,
+    load_guard_examples,
     load_intents,
     load_roster,
     merge_guard_rows,
     validate_guard_set,
     write_guard_examples,
 )
+from dir3_bench.train_file import write_text_atomic
 from dir3_bench.writer_checks import check_rows, closest_pairs
 
 KEY_VAR = "ANTHROPIC_API_KEY"
@@ -63,16 +70,26 @@ def _guard_dir() -> Path:
     return bench_dir() / "data" / "guard"
 
 
-def _load_plan(path: Path) -> WritePlan:
+def _load_plans(path: Path) -> list[WritePlan]:
+    """The plan of a file, or its plans in order."""
+    text = path.read_bytes()
     try:
-        return WritePlan.model_validate_json(path.read_bytes())
+        if text.lstrip().startswith(b"["):
+            return TypeAdapter(list[WritePlan]).validate_json(text)
+        return [WritePlan.model_validate_json(text)]
     except ValidationError as err:
         raise ValueError(f"{path}: invalid plan: {err}") from err
 
 
-def _load_split(split: Split) -> tuple[list[IntentRow], Roster]:
+def _load_split(split: Split, email_set: EmailSet = "main") -> tuple[list[IntentRow], Roster]:
     guard = _guard_dir()
-    return load_intents(guard / f"intents_{split}.jsonl"), load_roster(guard / f"roster_{split}.json")
+    outlines = intents_path(guard, split) if email_set == "repair" else guard / f"intents_{split}.jsonl"
+    return load_intents(outlines), load_roster(guard / f"roster_{split}.json")
+
+
+def _system_prompt(email_set: EmailSet) -> str:
+    names = ("WRITER_PROMPT.md", "REPAIR_PROMPT.md") if email_set == "repair" else ("WRITER_PROMPT.md",)
+    return "\n".join((_guard_dir() / name).read_bytes().decode("utf-8") for name in names)  # no newline translation
 
 
 def _load_seeds() -> Seeds:
@@ -105,28 +122,38 @@ def _load_seeds() -> Seeds:
 
 
 def _guard_write(args: argparse.Namespace) -> int:
-    """0: every outline of the plan has a record. 3: stopped by the budget or the deadline. 1: an error."""
+    """0: every outline of the plans has a record. 3: stopped by the budget or the deadline. 1: an error.
+
+    A plan that ends with anything but 0 is the last one that runs.
+    """
+    deadline = None if args.deadline_minutes is None else time.monotonic() + 60 * args.deadline_minutes
     try:
-        plan = _load_plan(args.plan)
-        if not (plan.ids or args.show or args.status):
-            print("nothing to write: the plan names no outline")
-            return 0
-        intents, roster = _load_split(plan.split)
-        seeds = _load_seeds()
-        system = (_guard_dir() / "WRITER_PROMPT.md").read_bytes().decode("utf-8")  # no newline translation
-        if args.show:
-            return _show(args.show, intents, roster, system, seeds)
-        if args.status:
-            return _status(plan, intents, roster, system, seeds)
-        if not os.environ.get(KEY_VAR):
-            print(f"{KEY_VAR} is not set: the emails are written by the guard-write workflow, where the key is")
-            return 1
-        deadline = None if args.deadline_minutes is None else time.monotonic() + 60 * args.deadline_minutes
-        raw = _guard_dir() / "raw"
-        summary = run_plan(_client(), plan, intents, roster, system=system, out_dir=raw, seeds=seeds, deadline=deadline)
+        for plan in _load_plans(args.plan):
+            result = _run_one(plan, args, deadline)
+            if result or args.show:
+                return result
     except (OSError, ValueError) as err:
         print(err)
         return 1
+    return 0
+
+
+def _run_one(plan: WritePlan, args: argparse.Namespace, deadline: float | None) -> int:
+    if not (plan.ids or args.show or args.status):
+        print("nothing to write: the plan names no outline")
+        return 0
+    intents, roster = _load_split(plan.split, plan.set)
+    seeds = _load_seeds()
+    system = _system_prompt(plan.set)
+    if args.show:
+        return _show(args.show, intents, roster, system, seeds)
+    if args.status:
+        return _status(plan, intents, roster, system, seeds)
+    if not os.environ.get(KEY_VAR):
+        print(f"{KEY_VAR} is not set: the emails are written by the guard-write workflow, where the key is")
+        return 1
+    raw = _guard_dir() / "raw"
+    summary = run_plan(_client(), plan, intents, roster, system=system, out_dir=raw, seeds=seeds, deadline=deadline)
     if summary.failed:  # so is a run that an error stopped
         return 1
     return 3 if summary.stopped else 0
@@ -178,8 +205,8 @@ def _guard_rows(args: argparse.Namespace) -> int:
     An answer that broke a rule is used once it has corrections. Exit 1 when a row breaks a rule of the validator.
     """
     try:
-        intents, roster = _load_split(args.split)
-        by_hand = _load_corrections(args.split)
+        intents, roster = _load_split(args.split, args.set)
+        by_hand = _load_corrections(args.split, args.set)
         used: list[WriterRecord] = []
         rows: list[GuardExample] = []
         left_out: list[str] = []
@@ -237,11 +264,25 @@ def _guard_rows(args: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
-def _load_corrections(split: Split) -> dict[str, list[Correction]]:
-    """A split's corrections by outline, in the file's order."""
+def _guard_dev_file(args: argparse.Namespace) -> int:
+    """One file with every email that the cut-offs are chosen on."""
+    try:
+        rows: list[Example] = [*load_examples(args.probe), *map(as_dev_example, load_guard_examples(args.rows))]
+        lines = [json.dumps(row.model_dump(), ensure_ascii=False) + "\n" for row in rows]
+        write_text_atomic(args.out, "".join(lines))
+    except (OSError, ValueError) as err:
+        print(err)
+        return 1
+    print(f"wrote {len(rows)} emails to {args.out}")
+    return 0
+
+
+def _load_corrections(split: Split, email_set: EmailSet) -> dict[str, list[Correction]]:
+    """The corrections of a split's emails in this set, by outline, in the file's order."""
     by_outline: dict[str, list[Correction]] = {}
     for correction in load_corrections(_guard_dir() / "corrections.jsonl"):
-        if correction.id.startswith(SPLIT_PREFIX[split]):
+        its_set: EmailSet = "repair" if in_repair_set(correction.intent_id) else "main"
+        if correction.id.startswith(SPLIT_PREFIX[split]) and its_set == email_set:
             by_outline.setdefault(correction.intent_id, []).append(correction)
     return by_outline
 
@@ -275,5 +316,12 @@ def register(subparsers) -> None:
 
     rows = subparsers.add_parser("guard-rows", help="build a split's rows from the stored answers and check them")
     rows.add_argument("--split", choices=get_args(Split), required=True)
+    rows.add_argument("--set", choices=get_args(EmailSet), default="main", help="the main emails or the repair set")
     rows.add_argument("--out", type=Path, required=True, help="rows JSONL file to write")
     rows.set_defaults(func=_guard_rows)
+
+    dev = subparsers.add_parser("guard-dev-file", help="put the probe set and the repair set's dev rows in one file")
+    dev.add_argument("--probe", type=Path, required=True, help="the probe set")
+    dev.add_argument("--rows", type=Path, required=True, help="the repair set's dev rows")
+    dev.add_argument("--out", type=Path, required=True, help="the emails for the cut-offs, in the probe set's format")
+    dev.set_defaults(func=_guard_dev_file)

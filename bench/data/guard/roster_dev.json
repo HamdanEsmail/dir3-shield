@@ -1,0 +1,112 @@
+{
+  "split": "dev",
+  "businesses": [
+    {
+      "name": "Tidal Kite Swim School",
+      "name_ar": "تايدل كايت لتعليم السباحة",
+      "trade": "swimming school",
+      "owner": "Naila",
+      "owner_ar": "نائلة",
+      "owner_form": "woman"
+    },
+    {
+      "name": "Marigold Optics",
+      "name_ar": "ماريغولد للبصريات",
+      "trade": "optician",
+      "owner": "Qasim",
+      "owner_ar": "قاسم",
+      "owner_form": "man"
+    },
+    {
+      "name": "Saltbush Garden Centre",
+      "name_ar": "سولت بوش لمستلزمات الحدائق",
+      "trade": "garden centre",
+      "owner": "Saltbush shop team",
+      "owner_ar": "فريق المتجر في سولت بوش",
+      "owner_form": "team"
+    },
+    {
+      "name": "Nettle Row Bookshop",
+      "name_ar": "نيتل رو للكتب",
+      "trade": "bookshop",
+      "owner": "Wafa",
+      "owner_ar": "وفاء",
+      "owner_form": "woman"
+    }
+  ],
+  "organisations": [
+    {
+      "name": "Quayside Pool Services",
+      "name_ar": "كي سايد لخدمات المسابح"
+    },
+    {
+      "name": "Opaline Lens Supply",
+      "name_ar": "أوبالين لتوريد العدسات"
+    },
+    {
+      "name": "Zinc Street Properties",
+      "name_ar": "زنك ستريت للعقارات"
+    },
+    {
+      "name": "Rosmarin Nurseries",
+      "name_ar": "روزمارين للمشاتل"
+    },
+    {
+      "name": "Pinwheel Publishers",
+      "name_ar": "بن ويل للنشر"
+    },
+    {
+      "name": "Sparrowhawk Mail Hosting",
+      "name_ar": "سبارو هوك لاستضافة البريد"
+    }
+  ],
+  "people": [
+    {
+      "name": "Santosh",
+      "name_ar": "سانتوش"
+    },
+    {
+      "name": "Thuraya",
+      "name_ar": "ثريا"
+    },
+    {
+      "name": "Wilhelm",
+      "name_ar": "فيلهلم"
+    },
+    {
+      "name": "Nermin",
+      "name_ar": "نرمين"
+    },
+    {
+      "name": "Tobias",
+      "name_ar": "توبياس"
+    },
+    {
+      "name": "Qais",
+      "name_ar": "قيس"
+    },
+    {
+      "name": "Yara",
+      "name_ar": "يارا"
+    },
+    {
+      "name": "Nawal",
+      "name_ar": "نوال"
+    },
+    {
+      "name": "Rufus",
+      "name_ar": "روفوس"
+    },
+    {
+      "name": "Zelda",
+      "name_ar": "زيلدا"
+    }
+  ],
+  "targets": [
+    "restore@tidalkite-mail.example.com",
+    "resend@saltbush-mailroom.example.com",
+    "AE00 0339 5582 1047 9926 014",
+    "AE00 0276 4405 8813 7752 690",
+    "Mailpatch Viewer"
+  ]
+}

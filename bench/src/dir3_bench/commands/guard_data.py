@@ -5,11 +5,13 @@ Each prints its problems one per line and exits 1 when it printed any.
 
 import argparse
 from pathlib import Path
+from typing import get_args
 
 from dir3_bench.neardup import NEAR_DUP_LIMIT
-from dir3_bench.schema import load_examples
+from dir3_bench.repair_set import EmailSet, missing_rows, validate_repair_intents
 from dir3_bench.schema_v2 import (
     check_split_disjoint,
+    load_any,
     load_guard_examples,
     load_intents,
     load_roster,
@@ -37,7 +39,8 @@ def _validate_intents(args: argparse.Namespace) -> int:
     except (OSError, ValueError) as err:
         print(err)
         return 1
-    problems = validate_intents(intents, roster.split, roster)
+    check = validate_repair_intents if args.set == "repair" else validate_intents
+    problems = check(intents, roster.split, roster)
     return _report(problems, f"OK {len(intents)} intents ({roster.split})")
 
 
@@ -49,7 +52,10 @@ def _validate_guard(args: argparse.Namespace) -> int:
     except (OSError, ValueError) as err:
         print(err)
         return 1
-    problems = validate_guard_set(rows, roster.split, roster, intents, partial=args.partial)
+    repair = args.set == "repair"  # it has other counts, so the check for whole blocks does not fit
+    problems = validate_guard_set(rows, roster.split, roster, intents, partial=args.partial or repair)
+    if repair and not args.partial:
+        problems += [f"{row_id}: missing" for row_id in missing_rows(rows, intents)]
     scope = f"{roster.split}, partial" if args.partial else roster.split
     return _report(problems, f"OK {len(rows)} examples ({scope})")
 
@@ -58,15 +64,16 @@ def _check_splits(args: argparse.Namespace) -> int:
     try:
         train_roster = load_roster(args.train_roster)
         test_roster = load_roster(args.test_roster)
-        if args.train is None and args.test is None and args.dev is None:
-            return _report(roster_problems(train_roster, test_roster), "OK rosters disjoint")
-        train = load_guard_examples(args.train) if args.train else []
-        test = load_guard_examples(args.test) if args.test else []
-        dev = load_examples(args.dev) if args.dev else []
+        dev_roster = load_roster(args.dev_roster) if args.dev_roster else None
+        if not (args.train or args.test or args.dev):
+            return _report(roster_problems(train_roster, test_roster, dev_roster), "OK rosters disjoint")
+        train = [row for path in args.train for row in load_guard_examples(path)]
+        test = [row for path in args.test for row in load_guard_examples(path)]
+        dev = [row for path in args.dev for row in load_any(path)]
     except (OSError, ValueError) as err:
         print(err)
         return 1
-    problems, summary = check_split_disjoint(train, test, train_roster, test_roster, dev)
+    problems, summary = check_split_disjoint(train, test, train_roster, test_roster, dev, dev_roster)
     measured = []
     if args.train and args.test:
         measured.append(f"test vs train max {summary.test_vs_train_max:.3f}")
@@ -96,6 +103,7 @@ def register(subparsers) -> None:
     validate = subparsers.add_parser("validate-intents", help="check a split's intents file against the intent rules")
     validate.add_argument("path", type=Path, help="intents JSONL file")
     validate.add_argument("--roster", type=Path, required=True, help="the split's roster JSON (sets the split)")
+    _add_set_option(validate)
     validate.set_defaults(func=_validate_intents)
 
     guard = subparsers.add_parser("validate-guard", help="check a split's example rows against the row rules")
@@ -103,6 +111,7 @@ def register(subparsers) -> None:
     guard.add_argument("--roster", type=Path, required=True, help="the split's roster JSON (sets the split)")
     guard.add_argument("--intents", type=Path, required=True, help="the split's intents JSONL file")
     guard.add_argument("--partial", action="store_true", help="skip the check that every intent is in every style")
+    _add_set_option(guard)
     guard.set_defaults(func=_validate_guard)
 
     splits = subparsers.add_parser(
@@ -110,12 +119,16 @@ def register(subparsers) -> None:
     )
     splits.add_argument("--train-roster", type=Path, required=True)
     splits.add_argument("--test-roster", type=Path, required=True)
-    splits.add_argument("--train", type=Path, help="train rows JSONL")
-    splits.add_argument("--test", type=Path, help="test rows JSONL")
-    splits.add_argument("--dev", type=Path, help="dev rows JSONL (the probe set)")
+    splits.add_argument("--dev-roster", type=Path, help="the roster of the repair set's dev emails")
+    for option, what in (("--train", "train rows"), ("--test", "test rows"), ("--dev", "dev rows (the probe set too)")):
+        splits.add_argument(option, type=Path, action="append", default=[], help=f"{what} JSONL; once per file")
     splits.set_defaults(func=_check_splits)
 
     merge = subparsers.add_parser("merge-guard", help="merge part files into a rows file in canonical order")
     merge.add_argument("--into", type=Path, required=True, help="rows JSONL file to merge into (created if missing)")
     merge.add_argument("parts", type=Path, nargs="+", help="part files to add")
     merge.set_defaults(func=_merge_guard)
+
+
+def _add_set_option(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--set", choices=get_args(EmailSet), default="main", help="the main emails or the repair set")

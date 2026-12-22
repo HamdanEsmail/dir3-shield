@@ -33,6 +33,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from dir3_bench.llm.client import FALLBACK_BETA, FALLBACK_MODELS, OK_STOP_REASONS, describe_error
+from dir3_bench.repair_set import EmailSet
 from dir3_bench.schema import STYLES, Label, Style
 from dir3_bench.schema_v2 import (
     INTENT_FIELDS,
@@ -156,6 +157,7 @@ def outline_message(intent: IntentRow, roster: Roster, seed_texts: Sequence[str]
             ("wording", intent.phrasing),
             ("place", intent.placement),
             ("kind", intent.hard_kind),
+            ("fault", intent.fault),
             ("mailbox", f"{business.name}, {business.trade}; read by {business.owner} (a {intent.owner_form})"),
             ("sender", f"{intent.sender} ({intent.sender_role})"),
             ("length", "long, with a quoted or forwarded thread" if intent.long else "short"),
@@ -298,6 +300,7 @@ class WritePlan(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    set: EmailSet = "main"  # the repair set has its own outlines and more rules in the prompt
     split: Split
     ids: list[str] | Literal["all"]
     model: str = WRITER_MODEL

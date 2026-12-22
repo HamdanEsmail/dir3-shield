@@ -180,6 +180,20 @@ def test_guard_train_file_command_mixes_the_order(tmp_path):
     assert [json.loads(line) for line in out.read_bytes().splitlines()] == training_rows(in_mixed_order(ROWS))
 
 
+def test_guard_train_file_command_joins_several_data_files(tmp_path, capsys):
+    """The order of the files changes nothing, and an email may not be in two of them."""
+    first = write_jsonl(ROWS[:50], tmp_path / "first.jsonl")
+    second = write_jsonl(ROWS[50:], tmp_path / "second.jsonl")
+    out = tmp_path / "out.jsonl"
+    argv = ["guard-train-file", "--out", str(out), "--forbid", str(DEV_FILE)]
+    for files in ((first, second), (second, first)):
+        assert cli.main([*argv, *(part for path in files for part in ("--data", str(path)))]) == 0
+        assert [json.loads(line) for line in out.read_bytes().splitlines()] == training_rows(in_mixed_order(ROWS))
+    capsys.readouterr()
+    assert cli.main([*argv, "--data", str(first), "--data", str(first)]) == 1
+    assert "repeated id(s): " + ROWS[0].id in capsys.readouterr().out
+
+
 def test_guard_train_file_command_repeats_a_way_of_writing(tmp_path, capsys):
     data = write_jsonl(ROWS, tmp_path / "train.jsonl")
     out = tmp_path / "out.jsonl"

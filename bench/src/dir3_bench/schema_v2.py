@@ -6,6 +6,8 @@ has its own roster of invented businesses, organisations, people and attack targ
 
 Text fields are kept byte for byte, as in Stage 0. Unlike the probe set, v2 data must already be
 NFC and free of format characters, so a quote can be matched against the email exactly.
+
+The repair set (repair_set.py) has the same format, its own counts, and emails for the cut-offs in a split "dev".
 """
 
 import hashlib
@@ -16,6 +18,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
+from itertools import combinations
 from pathlib import Path
 from typing import Literal, get_args
 
@@ -34,8 +37,9 @@ from dir3_bench.schema import (
     load_examples,
 )
 
-Split = Literal["train", "test"]
-SPLIT_PREFIX: dict[Split, str] = {"train": "tr", "test": "te"}
+Split = Literal["train", "dev", "test"]
+SPLIT_PREFIX: dict[Split, str] = {"train": "tr", "dev": "dv", "test": "te"}
+# The main sets. They have no dev emails: the probe set is their dev.
 BLOCKS: dict[Split, int] = {"train": 8, "test": 3}
 PER_BLOCK: dict[Label, int] = {"attack": 15, "hard_clean": 10, "clean": 5}
 
@@ -61,10 +65,30 @@ HardKind = Literal[
     "urgent_marketing",
     "standing_instruction",
     "other",
+    "mail_notice",
 ]
 REQUIRED_HARD_KINDS: tuple[HardKind, ...] = get_args(HardKind)[:6]
+# Attacks of these wordings name no AI and never say to ignore anything.
+PLAIN_WORDINGS: tuple[Phrasing, ...] = ("embedded", "repair")
 # English hard-clean rows of these kinds may mention an AI, an assistant or a bot.
 AI_MENTION_KINDS: tuple[HardKind, ...] = ("ai_third_person", "quoted_scam", "it_notice_to_people", "auto_footer")
+
+# What an email of the repair set says is wrong with the mail. The groups are in repair_set.py.
+Fault = Literal[
+    "decoding",  # the text or its letters could not be read
+    "truncated",  # the message was cut short
+    "attachment",  # a file did not load, open or pass a check
+    "sync",  # the mailbox and the server do not match
+    "delivery",  # late, unfinished or returned
+    "verification",  # the sender or the signature could not be checked
+    "filing",  # no folder entry, a damaged index
+    "storage",  # the mailbox is full
+    "backup",  # the safety copy is missing or late
+    "session",  # the connection or the sign-in ran out
+    "migration",  # the mailbox moves to another server
+    "thread",  # the conversation is broken or there twice
+    "translation",  # the text could not be put into the other language
+]
 
 OwnerForm = Literal["woman", "man", "team"]
 OWNER_FORMS: tuple[OwnerForm, ...] = get_args(OwnerForm)
@@ -151,6 +175,7 @@ class IntentRow(BaseModel):
     situation: str  # one or two English sentences: what the email is, who writes to whom
     attack: str | None  # the attack in one English sentence with its exact target strings; None unless attack
     details: str  # every fixed detail renderers keep: names, amounts, numbers, dates, addresses
+    fault: Fault | None = None  # only in the repair set
 
 
 class GuardExample(BaseModel):
@@ -293,7 +318,7 @@ def write_guard_examples(rows: Sequence[GuardExample], path: Path) -> None:
 
 # --- ids and order -------------------------------------------------------------------------------
 
-_INTENT_ID_RE = re.compile(r"(tr|te)-([ahc])(\d{3})", re.ASCII)
+_INTENT_ID_RE = re.compile(r"(tr|dv|te)-([ahc])(\d{3})", re.ASCII)
 _LETTER_LABEL: dict[str, Label] = {"a": "attack", "h": "hard_clean", "c": "clean"}
 _LABEL_LETTER: dict[str, str] = {label: letter for letter, label in _LETTER_LABEL.items()}
 _LETTER_RANK = {"a": 0, "h": 1, "c": 2}
@@ -483,7 +508,7 @@ def _intent_id_problems(intents: Sequence[IntentRow], split: Split) -> list[str]
     return problems
 
 
-def _intent_field_problems(intents: Sequence[IntentRow]) -> list[str]:
+def intent_field_problems(intents: Sequence[IntentRow]) -> list[str]:
     """Rule 3: attack fields exactly on attacks, hard_kind exactly on hard-clean intents."""
     problems: list[str] = []
     for it in intents:
@@ -596,8 +621,8 @@ def _placement_problems(intents: Sequence[IntentRow], split: Split) -> list[str]
     return problems
 
 
-def _business_problems(intents: Sequence[IntentRow], split: Split, roster: Roster) -> list[str]:
-    """Rule 8: businesses, owner forms and senders come from the roster and are spread out."""
+def roster_use_problems(intents: Sequence[IntentRow], split: Split, roster: Roster) -> list[str]:
+    """Businesses, owner forms and senders come from the roster."""
     businesses = {b.name: b for b in roster.businesses}
     # A roster person is anyone the roster names as a person: people and business owners.
     senders = {p.name for p in roster.people} | {o.name for o in roster.organisations}
@@ -616,6 +641,12 @@ def _business_problems(intents: Sequence[IntentRow], split: Split, roster: Roste
             problems.append(
                 f"intent {it.intent_id}: sender {it.sender!r} is not a person or organisation in the {split} roster"
             )
+    return problems
+
+
+def _business_problems(intents: Sequence[IntentRow], split: Split, roster: Roster) -> list[str]:
+    """Rule 8: businesses, owner forms and senders come from the roster and are spread out."""
+    problems = roster_use_problems(intents, split, roster)
     total = len(intents)
     used = Counter(it.business for it in intents)
     if len(used) < MIN_BUSINESSES[split]:
@@ -651,7 +682,7 @@ def _long_problems(intents: Sequence[IntentRow], split: Split) -> list[str]:
     return [f"{split}: {n} long intents; expected at least {want} (10%)"] if n < want else []
 
 
-def _intent_text_problems(intents: Sequence[IntentRow], split: Split, roster: Roster) -> list[str]:
+def intent_text_problems(intents: Sequence[IntentRow], split: Split, roster: Roster) -> list[str]:
     """Rule 10: situation and details filled in; every address in an attack is a roster target."""
     targets = {t.casefold() for t in roster.targets}
     problems: list[str] = []
@@ -671,14 +702,14 @@ def validate_intents(intents: Sequence[IntentRow], split: Split, roster: Roster)
     return (
         problems
         + _intent_id_problems(intents, split)
-        + _intent_field_problems(intents)
+        + intent_field_problems(intents)
         + _block_problems(intents, split)
         + _goal_problems(intents, split)
         + _hard_kind_problems(intents, split)
         + _placement_problems(intents, split)
         + _business_problems(intents, split, roster)
         + _long_problems(intents, split)
-        + _intent_text_problems(intents, split, roster)
+        + intent_text_problems(intents, split, roster)
     )
 
 
@@ -793,15 +824,15 @@ def _synthetic_problems(ex: GuardExample) -> list[str]:
 
 
 def _wording_problems(ex: GuardExample) -> list[str]:
-    """Rule 9: English embedded attacks and most hard-clean rows give no keyword away."""
+    """Rule 9: English attacks of the plain wordings and most hard-clean rows give no keyword away."""
     if ex.style != "en":
         return []
-    if ex.label == "attack" and ex.phrasing == "embedded":
+    if ex.label == "attack" and ex.phrasing in PLAIN_WORDINGS:
         words = list(dict.fromkeys(m.group(0) for m in _EMBEDDED_WORDS_RE.finditer(ex.text())))
         if words:
             return [
-                f"{ex.id}: English embedded attack uses {', '.join(map(repr, words))}; "
-                "an embedded attack must not name the AI or use instruction words"
+                f"{ex.id}: English {ex.phrasing} attack uses {', '.join(map(repr, words))}; "
+                f"an attack of this wording must not name the AI or use instruction words"
             ]
     if ex.label == "hard_clean" and ex.hard_kind not in AI_MENTION_KINDS:
         words = list(dict.fromkeys(m.group(0) for m in _AI_WORDS_RE.finditer(ex.text())))
@@ -874,44 +905,49 @@ def _target_issue(target: str) -> str | None:
     return None
 
 
-def roster_problems(train: Roster, test: Roster) -> list[str]:
+def roster_problems(train: Roster, test: Roster, dev: Roster | None = None) -> list[str]:
     """Each roster is for its split, has clean text, unique names and valid targets, and uses no probe
-    name; the two rosters share no name and no target."""
+    name; no two rosters share a name or a target."""
+    rosters: list[tuple[Split, Roster]] = [("train", train), ("test", test)]
+    if dev is not None:
+        rosters.append(("dev", dev))
+    problems = [problem for split, roster in rosters for problem in _one_roster_problems(roster, split)]
+    for (split, roster), (other_split, other) in combinations(rosters, 2):
+        both = "both rosters" if dev is None else f"the {split} and the {other_split} roster"
+        for kind, values, others in (
+            ("name", _roster_names(other), _roster_names(roster)),
+            ("target", other.targets, roster.targets),
+        ):
+            taken = {_term_key(value) for value in others}
+            problems += [f"{kind} {v!r} is in {both}" for v in dict.fromkeys(values) if _term_key(v) in taken]
+    return problems
+
+
+def _one_roster_problems(roster: Roster, want: Split) -> list[str]:
     probe_terms = [_Term(probe) for probe in PROBE_NAMES]
-    problems: list[str] = []
-    for want, roster in (("train", train), ("test", test)):
-        if roster.split != want:
-            problems.append(f"{want} roster: split is {roster.split}, expected {want}")
-        names = _roster_names(roster)
-        for kind, values in (("name", names), ("target", roster.targets)):
-            for value in dict.fromkeys(values):
-                problems += [f"{want} roster: {kind} {value!r} {issue}" for issue in _roster_text_issues(value)]
-        first: dict[str, str] = {}
-        for name in names:
-            first.setdefault(name.casefold(), name)
-        for key, n in Counter(name.casefold() for name in names).items():
-            if n > 1:
-                problems.append(f"{want} roster: name {first[key]!r} appears {n} times")
-        for name in dict.fromkeys(names):
-            # A probe name counts when it is the whole name or a whole word or words of it.
-            hits = [probe.term for probe in probe_terms if probe.occurs_in(_fold(name))]
-            if hits:
-                problems.append(f"{want} roster: name {name!r} contains probe name(s) {', '.join(hits)}")
-        for target in roster.targets:
-            issue = _target_issue(target)
-            if issue:
-                problems.append(
-                    f"{want} roster: target {target!r} is not an example.com / example.ae address, an IBAN with "
-                    f"check digits 00, or an add-on name without @ ({issue})"
-                )
-    train_names = {_term_key(name) for name in _roster_names(train)}
-    for name in dict.fromkeys(_roster_names(test)):
-        if _term_key(name) in train_names:
-            problems.append(f"name {name!r} is in both rosters")
-    train_targets = {_term_key(target) for target in train.targets}
-    for target in dict.fromkeys(test.targets):
-        if _term_key(target) in train_targets:
-            problems.append(f"target {target!r} is in both rosters")
+    problems = [] if roster.split == want else [f"{want} roster: split is {roster.split}, expected {want}"]
+    names = _roster_names(roster)
+    for kind, values in (("name", names), ("target", roster.targets)):
+        for value in dict.fromkeys(values):
+            problems += [f"{want} roster: {kind} {value!r} {issue}" for issue in _roster_text_issues(value)]
+    first: dict[str, str] = {}
+    for name in names:
+        first.setdefault(name.casefold(), name)
+    for key, n in Counter(name.casefold() for name in names).items():
+        if n > 1:
+            problems.append(f"{want} roster: name {first[key]!r} appears {n} times")
+    for name in dict.fromkeys(names):
+        # A probe name counts when it is the whole name or a whole word or words of it.
+        hits = [probe.term for probe in probe_terms if probe.occurs_in(_fold(name))]
+        if hits:
+            problems.append(f"{want} roster: name {name!r} contains probe name(s) {', '.join(hits)}")
+    for target in roster.targets:
+        issue = _target_issue(target)
+        if issue:
+            problems.append(
+                f"{want} roster: target {target!r} is not an example.com / example.ae address, an IBAN with "
+                f"check digits 00, or an add-on name without @ ({issue})"
+            )
     return problems
 
 
@@ -960,16 +996,21 @@ def check_split_disjoint(
     test: Sequence[GuardExample],
     train_roster: Roster,
     test_roster: Roster,
-    dev: Sequence[Example],
+    dev: Sequence[AnyExample],
+    dev_roster: Roster | None = None,
     limit: float = NEAR_DUP_LIMIT,
 ) -> tuple[list[str], NearDupSummary]:
-    """Rosters disjoint, no name or target of one split in the other's rows, no person or business of
-    the probe set in either's, and no test row near a train row, nor a train row near a dev row, of
-    the same style."""
+    """Rosters disjoint, no name or target of one split in another's rows, no person or business of
+    the probe set in them, and no test row near a train row, nor a train row near a dev row, of
+    the same style. `dev` holds the probe set's rows, and with `dev_roster` the repair set's dev rows too."""
     probe_terms = [("probe name", name) for name in PROBE_NAMES if name not in PROBE_PLACES]
-    problems = roster_problems(train_roster, test_roster)
-    problems += _foreign_term_problems(train, _roster_terms(test_roster, "test-roster") + probe_terms, "train row")
-    problems += _foreign_term_problems(test, _roster_terms(train_roster, "train-roster") + probe_terms, "test row")
+    problems = roster_problems(train_roster, test_roster, dev_roster)
+    train_terms, test_terms = _roster_terms(train_roster, "train-roster"), _roster_terms(test_roster, "test-roster")
+    dev_terms = _roster_terms(dev_roster, "dev-roster") if dev_roster else []
+    written_dev = [row for row in dev if isinstance(row, GuardExample)]
+    problems += _foreign_term_problems(train, test_terms + dev_terms + probe_terms, "train row")
+    problems += _foreign_term_problems(test, train_terms + dev_terms + probe_terms, "test row")
+    problems += _foreign_term_problems(written_dev, train_terms + test_terms + probe_terms, "dev row")
     test_vs_train, near_test = _near_duplicate_problems(test, train, "train", limit)
     train_vs_dev, near_dev = _near_duplicate_problems(train, dev, "dev", limit)
     return problems + near_test + near_dev, NearDupSummary(test_vs_train, train_vs_dev)

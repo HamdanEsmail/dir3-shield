@@ -90,13 +90,14 @@ def run(capsys, *argv) -> tuple[int, str]:
 
 
 def test_plan_file_is_validated_and_the_committed_one_is_valid(bench, capsys):
-    committed = WritePlan.model_validate_json((BENCH / "guard-write.json").read_bytes())
-    assert committed.split in ("train", "test") and committed.max_usd > 0
+    committed = guard_write._load_plans(BENCH / "guard-write.json")
+    assert committed and all(isinstance(plan, WritePlan) and plan.max_usd > 0 for plan in committed)
 
     plan = WritePlan(split="train", ids="all", max_usd=1)
     assert (plan.model, plan.effort, plan.workers, plan.redo, plan.note) == ("claude-opus-5-6", "high", 6, False, "")
+    assert plan.set == "main"
     for changes in (
-        {"split": "dev"}, {"ids": "some"}, {"effort": "extreme"}, {"workers": 0}, {"workers": 17},
+        {"split": "all"}, {"set": "other"}, {"ids": "some"}, {"effort": "extreme"}, {"workers": 0}, {"workers": 17},
         {"max_usd": 0}, {"max_usd": float("inf")}, {"budget": 3},
     ):  # fmt: skip
         with pytest.raises(ValidationError):
