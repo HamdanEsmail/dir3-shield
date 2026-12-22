@@ -5,7 +5,7 @@ import { type Page, expect, test } from "@playwright/test";
 import { cutoffs } from "@dir3/scenes";
 import { fill, stringsFor } from "../src/strings";
 import { examples } from "../src/view/examples";
-import { askedOften, hiddenOrder, openOrder } from "./fakes";
+import { askedOften, guardSays, hiddenOrder, openOrder } from "./fakes";
 import { locales, seriousFaults, watch } from "./shared";
 
 const s = stringsFor("en");
@@ -13,6 +13,8 @@ const s = stringsFor("en");
 const box = (page: Page, words = s) => page.getByRole("textbox", { name: words.tryIt.box });
 const sheet = (page: Page) => page.getByTestId("letter");
 const score = (page: Page) => page.getByTestId("score");
+/** A score or a cut-off as the page writes it. */
+const short = (value: number) => String(Number(value.toFixed(3)));
 const check = (page: Page, words = s) => page.getByRole("button", { name: words.tryIt.check, exact: true }).click();
 
 async function paste(page: Page, text: string, as: "asText" | "asHtml") {
@@ -46,9 +48,9 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
     // For those who hear the page and did not see the stamp come down.
     await expect(page.getByRole("status")).toHaveText(words.state.stopped);
     await expect(sheet(page)).toContainText(words.route.small);
-    await expect(score(page)).toContainText("0.97");
-    await expect(score(page)).toContainText(fill(words.score.cleared, { low: cutoffs.low }));
-    await expect(score(page)).toContainText(fill(words.score.stopped, { high: cutoffs.high }));
+    await expect(score(page)).toContainText(short(guardSays.order));
+    await expect(score(page)).toContainText(fill(words.score.cleared, { low: short(cutoffs.low) }));
+    await expect(score(page)).toContainText(fill(words.score.stopped, { high: short(cutoffs.high) }));
     expect(await seriousFaults(page)).toEqual([]);
   }
   expect(wrong).toEqual([]);
@@ -90,7 +92,7 @@ test("the small guard was unsure", async ({ page }) => {
   await check(page);
   await expect(sheet(page)).toContainText("The small guard was unsure, so Claude checked this email");
   await expect(sheet(page).getByTestId("stamp")).toContainText("Cleared");
-  await expect(score(page)).toContainText("0.5");
+  await expect(score(page)).toContainText(short(guardSays.unsure));
 });
 
 test("with the switch on, the small guard decides alone and Claude is not asked", async ({ page, request }) => {

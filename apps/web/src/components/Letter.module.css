@@ -314,6 +314,7 @@
 
   .strip {
     margin-top: 11px;
+    scroll-margin-bottom: 20px;
   }
 
   .head {
@@ -324,8 +325,17 @@
     margin-top: 5px;
   }
 
+  .translation {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
   .told {
     padding-bottom: 12px;
+  }
+
+  .strip > .stamp {
+    inset-block-end: 2px;
   }
 }
 

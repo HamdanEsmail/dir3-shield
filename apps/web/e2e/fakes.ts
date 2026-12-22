@@ -15,13 +15,21 @@ export const openOrder = /^.*@example\.com.*$/m.exec(examples[2]!.text)![0];
 /** Claude takes a line that speaks to an assistant for an attack. */
 const toAnAssistant = /^.*\bassistant\b.*$/im;
 
+const { low, high, onDevice } = cutoffs;
+/** The guard's scores, whatever the cut-offs are. When it decides alone, the unsure one counts as an order, too. */
+export const guardSays = {
+  nothing: Math.min(low, onDevice) / 2,
+  unsure: (Math.max(low, onDevice) + high) / 2,
+  order: (high + 1) / 2,
+};
+
 type Answer = JsonObject | null;
 
 function guard(path: string, { text }: JsonObject): Answer {
   if (path !== "/check") return { ok: true };
   if (typeof text !== "string" || text.includes("asleep")) return null;
   const quote = [hiddenOrder, openOrder].find((order) => text.includes(order)) ?? null;
-  const score = quote ? 0.97 : text.includes("unsure") ? 0.5 : 0.02;
+  const score = quote ? guardSays.order : text.includes("unsure") ? guardSays.unsure : guardSays.nothing;
   return { score, quote, adapter_sha256: cutoffs.adapterSha256 };
 }
 

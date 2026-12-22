@@ -66,6 +66,7 @@
   font-size: 13px;
   line-height: 20px;
   color: var(--soft);
+  text-wrap: balance;
 }
 
 /* A phone: the steps under each other, what came of each at the edge */

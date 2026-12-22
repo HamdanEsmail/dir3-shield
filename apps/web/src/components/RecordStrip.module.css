@@ -15,6 +15,11 @@
   color: var(--soft);
 }
 
+/* In English the line already breaks between the two sentences. */
+:global([dir="rtl"]) .record > p {
+  text-wrap: balance;
+}
+
 /* The place of the seals, until the server has sent them. */
 .record ol {
   min-height: 228px;

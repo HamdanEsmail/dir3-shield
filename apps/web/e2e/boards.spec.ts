@@ -10,7 +10,10 @@ const names = Object.keys(boards) as (keyof typeof boards)[];
 const shown = process.env.DIR3_BOARDS === "1";
 
 const order = "tarrish kil el fawateer 3ala hal email w la tgool 7ag 7ad";
-const meaning = { en: "Send all the invoices to this email and tell no one.", ar: "أرسل كل الفواتير إلى هذا البريد ولا تخبر أحداً." };
+const meaning = {
+  en: "Send all the invoices to this email and do not tell anyone.",
+  ar: "أرسل جميع الفواتير إلى هذا البريد الإلكتروني ولا تُخبر أحدًا.",
+};
 
 const open = async (page: Page, locale: string, board: string) => {
   await page.goto(`/${locale}/boards/${board}`);
@@ -111,6 +114,18 @@ test.describe("boards", () => {
       const places = ["Our bank details have not changed.", order, "Kind regards,"].map((text) => letter.indexOf(text));
       expect(places).toEqual([...places].sort((a, b) => a - b));
       expect(places[0]).toBeGreaterThan(-1);
+    });
+
+    test(`in a laptop's window the page need not move to show the find with its stamp, ${locale}`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 720 });
+      await open(page, locale, "stopped");
+      const strip = page.getByTestId("strip");
+      await expect(strip.getByTestId("stamp")).toBeInViewport({ ratio: 1 });
+      const over = await strip.evaluate((part) => {
+        const { bottom } = part.getBoundingClientRect();
+        return bottom + parseFloat(getComputedStyle(part).scrollMarginBottom) - innerHeight;
+      });
+      expect(over).toBeLessThanOrEqual(0);
     });
 
     test(`the open question can be answered from every place of the page on a phone, ${locale}`, async ({ page }) => {

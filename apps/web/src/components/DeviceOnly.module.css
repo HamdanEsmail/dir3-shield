@@ -17,6 +17,7 @@
   font-size: 13px;
   line-height: 19px;
   color: var(--soft);
+  text-wrap: balance;
 }
 
 .label input {

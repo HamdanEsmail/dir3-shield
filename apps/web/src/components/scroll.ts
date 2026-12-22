@@ -1,6 +1,9 @@
 import { isCalm } from "@/live/calm";
 
-/** So much room is left over a part, and under it: there the stamp reaches over the edge of its strip. */
+/**
+ * So much room is left over a part, and under it: there the stamp reaches over the edge of its strip. A part that needs
+ * less under it says so with its `scroll-margin-bottom`.
+ */
 const OVER = 12;
 const UNDER = 32;
 
@@ -15,7 +18,7 @@ export function bringIntoView(part: Element, { height, covered = 0 }: { height?:
   const above = document.querySelector("[data-stays]");
   const stays = above !== null && getComputedStyle(above).position === "sticky";
   const most = top - OVER - (stays ? above.getBoundingClientRect().height : 0);
-  const floor = innerHeight - covered - UNDER;
+  const floor = innerHeight - covered - (parseFloat(getComputedStyle(part).scrollMarginBottom) || UNDER);
 
   let by = bottom > floor ? Math.min(bottom - floor, most) : Math.min(0, most);
   // One that does not stay is in sight or out of it, but never cut in two.
