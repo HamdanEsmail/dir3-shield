@@ -30,9 +30,10 @@ export function LiveRoom({
 
   const turnDeviceOnly = useDeviceOnly(session);
   const answer = useMutation(api.runs.answer);
-  const [late, setLate] = useState(false);
-  // It was said of the question before this one.
-  if (late && questionId) setLate(false);
+  // The question that this page has answered, and whether that was too late. The server's word may come before the page
+  // has taken the question away: until then it stays locked. What was said of it is not said of the next one.
+  const [answered, setAnswered] = useState<{ questionId: string; late: boolean } | null>(null);
+  if (answered && questionId && questionId !== answered.questionId) setAnswered(null);
 
   // A question that comes up gets the focus: that is where the keyboard is needed, and a screen reader reads it out. One
   // that the page has brought with it does not: there the visitor begins at the top.
@@ -52,12 +53,16 @@ export function LiveRoom({
       locale={locale}
       guardStandIn={standIn.guard}
       notice={<Notice session={session} broken={broken} locale={locale} />}
-      busy={isBusy("answer")}
-      late={late}
+      busy={isBusy("answer") || (answered !== null && answered.questionId === questionId)}
+      late={answered !== null && answered.late}
       onPlay={() => play()}
       onAnswer={(questionId, said) => {
         if (!key) return;
-        attempt(async () => setLate((await answer({ key, questionId, answer: said })) === "late"), "answer");
+        const send = async () => {
+          const reply = await answer({ key, questionId, answer: said });
+          setAnswered({ questionId, late: reply === "late" });
+        };
+        attempt(send, "answer");
       }}
       onDeviceOnly={turnDeviceOnly}
     />

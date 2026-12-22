@@ -293,12 +293,12 @@ test("a live run that breaks off while it checks goes on checking; later it begi
   expect(p.run()[1]).toMatchObject([9_000 + opens, { at: "opens" }]);
 });
 
-test("the owner's answer shows at once, and so does the end of the run", () => {
+test("the owner's answer shows at once, however quick they were, and so does the end of the run", () => {
   const p = page({ view: idle });
   p.press();
   p.answered(waiting(1));
   const [asksAt] = p.run().at(-1)!;
-  p.at(asksAt + 300);
+  p.at(asksAt + 40);
   const answered = p.hear({ view: { ...waiting(1), phase: "playing", question: null, steps: boards.sent.steps, seals: boards.sent.seals } });
   expect(answered).toMatchObject({ phase: "playing", question: null });
   expect(numbers(answered.steps)).toEqual([146, 147, 148, 149]);

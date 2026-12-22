@@ -262,7 +262,10 @@ test("reduced motion: everything is in its place at once", async ({ page }) => {
   await page.addInitScript(() => {
     const names: string[] = [];
     Object.assign(window, { motions: names });
-    document.addEventListener("animationstart", ({ animationName }) => names.push(animationName));
+    // "wait" moves nothing: the record page says that it is still checking only when that takes a moment.
+    document.addEventListener("animationstart", ({ animationName }) => {
+      if (!animationName.endsWith("_wait")) names.push(animationName);
+    });
     document.addEventListener("transitionrun", ({ propertyName }) => names.push(propertyName));
   });
   const motions = () => page.evaluate(() => (window as unknown as { motions: string[] }).motions);
@@ -312,11 +315,16 @@ test.describe("at once", () => {
     await desk(second).getByRole("button", { name: en.desk.yes.send }).click();
     for (const button of await desk(second).getByRole("button").all()) await expect(button).toBeDisabled();
 
-    // The answer goes out to the server, and only then the tab hears both: the question is closed, and "late".
+    // The answer goes out to the server, and only then the tab hears both: the question is closed, and "late". The tab is
+    // busy for a moment, so it hears them in one go.
     await expect.poll(() => unheard!.length).toBeGreaterThan(1);
     const heard = unheard;
     unheard = null;
+    const isFree = second.evaluate(() => {
+      for (const end = performance.now() + 500; performance.now() < end; );
+    });
     for (const tell of heard) tell();
+    await isFree;
     await expect(desk(second)).toContainText(en.desk.late);
     await expect(desk(second).getByRole("heading", { name: en.entry.owner_no.send.record })).toBeVisible();
     for (const tab of [first, second]) await expect(steps(tab)).toHaveCount(4);

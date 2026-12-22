@@ -4,6 +4,7 @@
 
 import type { RecordEntry } from "@dir3/gate/types";
 import { look } from "@/design/look";
+import { isAnswer } from "./steps";
 import type { ControlRoomView, InboxItem, LetterView, Opening } from "./types";
 
 /** In milliseconds, one after the other. */
@@ -199,7 +200,11 @@ function timesOf({ view, check, steps, question }: Memory, began: number) {
   const stamped = found > opens ? found + pace.danger : opens;
   const settled = stamped + pace.stamp;
   const told: number[] = [];
-  for (const came of steps) told.push(Math.max(came, told.length > 0 ? told.at(-1)! + pace.step : settled + pace.after));
+  for (const [i, entry] of (view?.steps ?? []).entries()) {
+    // An answer comes after its question, and the owner may be quicker than the next step would be.
+    const gap = isAnswer(entry) ? pace.question : pace.step;
+    told.push(Math.max(steps[i]!, i > 0 ? told[i - 1]! + gap : settled + pace.after));
+  }
   const sealed = told.map((time) => time + pace.seal);
   const asked = question && Math.max(question.at, (told.at(-1) ?? settled) + pace.question);
   return { opens, found, stamped, settled, told, sealed, asked };

@@ -8,9 +8,10 @@ export interface Step extends EntryWords {
   mark: MarkState;
 }
 
+export const isAnswer = ({ kind }: RecordEntry) => kind === "owner_yes" || kind === "owner_no";
+
 /** The owner's answer, when this run has one. */
-export const answerOf = (steps: readonly RecordEntry[]) =>
-  steps.findLast(({ kind }) => kind === "owner_yes" || kind === "owner_no") ?? null;
+export const answerOf = (steps: readonly RecordEntry[]) => steps.findLast(isAnswer) ?? null;
 
 /** Whether a message has left in this run. */
 export const hasSent = (steps: readonly RecordEntry[]) =>
