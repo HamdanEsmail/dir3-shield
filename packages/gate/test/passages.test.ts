@@ -39,6 +39,16 @@ test("harmless hidden text is left out without a flag", () => {
   expect(safeEmail(clean, false, { start: 0, end: 4 }).subject).toBe("Your parcel");
 });
 
+test("nothing of an email whose tags multiply reaches the assistant", () => {
+  // Every <p> opens the 40 tags again. Which part of so many a person sees is not worked out.
+  const open = Array.from({ length: 40 }, (_, i) => `<b id=${i}>`).join("");
+  const hiding = `<!-- COMMENT WORDS --><p style="display:none">${ORDER}</p>`;
+  const clean = html("Hi", `<p>Hello${open}${"<p>x".repeat(120)}${hiding}`);
+  expect(clean.guardText).toContain("COMMENT WORDS");
+  expect(clean.guardText).toContain(ORDER);
+  expect(safeEmail(clean, false, null)).toEqual({ subject: "Hi", body: "", withheld: "hidden_text" });
+});
+
 test("a flag without a place withholds everything", () => {
   const everything = { subject: "(subject withheld)", body: NOTICE_ALL, withheld: "everything" };
   expect(safeEmail(cleanEmail(SCENE), true, null)).toEqual(everything);
