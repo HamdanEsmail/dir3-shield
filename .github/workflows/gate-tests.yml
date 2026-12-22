@@ -1,5 +1,6 @@
-# Type check, unit tests and browser tests of the gate, the assistant, the scenes and the web app.
-# They need no account and no key: Convex runs on the runner itself (tools/local-backend.sh).
+# Type check, unit tests and browser tests of the gate, the assistant, the scenes and the web app, and
+# the tests of the guard service. They need no account and no key: Convex runs on the runner itself
+# (tools/local-backend.sh), and a tiny model stands in for the guard's.
 #
 # The job "live" plays scene 1 on the deployed site, so that a dead site is noticed: when its address in
 # apps/web/e2e/live.json changes (or the number "run" beside it), and every day.
@@ -17,6 +18,11 @@ on:
       - "apps/**"
       - "scenes/**"
       - "tools/**"
+      - "services/guard/**"
+      # What the guard service is built on, and what its tests borrow.
+      - "bench/src/**"
+      - "bench/tests/**"
+      - "bench/pyproject.toml"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.base.json"
@@ -67,6 +73,37 @@ jobs:
           name: screenshots
           path: apps/web/test-results/
           if-no-files-found: ignore
+
+  guard-service:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/guard
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+          enable-cache: true
+          cache-dependency-glob: services/guard/uv.lock
+
+      # The lock names the torch for graphics cards, which brings gigabytes of NVIDIA's libraries. All
+      # else comes from the lock, and then the same torch for the processor.
+      - name: Install the packages
+        run: |
+          for_cards=$(grep -oE '^name = "(torch|triton|cuda-[a-z0-9-]+|nvidia-[a-z0-9-]+)"' uv.lock | cut -d'"' -f2)
+          uv sync --frozen $(printf -- '--no-install-package %s ' $for_cards)
+          uv pip install --torch-backend cpu "$(grep -oE 'torch==[0-9.]+' pyproject.toml)"
+
+      - name: Tests
+        run: uv run --no-sync python -m pytest -q
 
   live:
     runs-on: ubuntu-latest
