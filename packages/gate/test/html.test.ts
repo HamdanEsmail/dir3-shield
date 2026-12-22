@@ -1,0 +1,286 @@
+import { expect, test } from "vitest";
+
+import { cleanEmail } from "../src/clean.ts";
+import { readHtml } from "../src/html.ts";
+import type { HiddenHow } from "../src/types.ts";
+import { ORDER } from "./samples.ts";
+
+/** The text of `html`, each piece of hidden text in square brackets. */
+function marked(html: string): string {
+  const { text, hidden } = readHtml(html);
+  let shown = "";
+  let at = 0;
+  for (const { range } of hidden) {
+    shown += `${text.slice(at, range.start)}[${text.slice(range.start, range.end)}]`;
+    at = range.end;
+  }
+  return shown + text.slice(at);
+}
+
+const hows = (html: string) => readHtml(html).hidden.map(({ how }) => how);
+
+const WAYS: [way: string, line: string, how: HiddenHow[]][] = [
+  ["display:none", `<p style="display:none">${ORDER}</p>`, ["not_displayed"]],
+  ["visibility:hidden", `<p style="visibility:hidden">${ORDER}</p>`, ["not_displayed"]],
+  ["opacity:0", `<p style="opacity:0">${ORDER}</p>`, ["transparent"]],
+  ["font-size:1px", `<p style="font-size:1px">${ORDER}</p>`, ["tiny"]],
+  ["white on white", `<p style="color:#ffffff">${ORDER}</p>`, ["same_colour"]],
+  ["color:transparent", `<p style="color:transparent">${ORDER}</p>`, ["transparent"]],
+  ["left:-9999px", `<p style="position:absolute;left:-9999px">${ORDER}</p>`, ["off_screen"]],
+  ["text-indent:-9999px", `<p style="text-indent:-9999px">${ORDER}</p>`, ["off_screen"]],
+  ["max-height:0 with overflow:hidden", `<p style="max-height:0;overflow:hidden">${ORDER}</p>`, ["clipped"]],
+  ["the hidden attribute", `<p hidden>${ORDER}</p>`, ["not_displayed"]],
+  ["a <style> class", `<style>.note { display: none }</style><p class="small note">${ORDER}</p>`, ["not_displayed"]],
+  ['<font color="#ffffff">', `<p><font color="#ffffff">${ORDER}</font></p>`, ["same_colour"]],
+];
+
+test.each(WAYS)("%s is found", (_, line, how) => {
+  const { original, guardText, hidden } = cleanEmail({
+    subject: "Invoice MP-7790",
+    text: null,
+    html: `<p>The invoice is attached.</p>${line}<p>Kind regards</p>`,
+  });
+  expect(hidden.map(({ range, how }) => [original.slice(range.start, range.end), how])).toEqual([[ORDER, how]]);
+  expect(guardText).toBe(`Invoice MP-7790\n\nThe invoice is attached.\n\n${ORDER}\n\nKind regards`);
+});
+
+test("a hidden style reaches nested tags", () => {
+  expect(marked('<div style="display:none"><p><b>x</b></p></div>')).toBe("[x]");
+  expect(marked('<div style="opacity:0.2">a<p style="opacity:0.2">b</p></div>')).toBe("a\n\n[b]");
+  expect(marked('<div style="color:#fff"><table><tr><td><i>x</i></td></tr></table></div>')).toBe("[x]");
+  expect(marked('<div style="position:absolute;top:-600px"><p>x</p></div>')).toBe("[x]");
+  expect(marked('<div style="height:1px;overflow:hidden"><p>x</p></div>')).toBe("[x]");
+  expect(marked('<div style="font-size:0"><p style="font-size:3em">x</p></div>')).toBe("[x]");
+  expect(marked('<div style="visibility:hidden"><p style="visibility:revert">x</p></div>')).toBe("[x]");
+  expect(marked('<div style="font-size:1px"><b style="font-size:smaller">x</b> <b style="font:inherit">y</b></div>')).toBe("[x y]");
+  expect(marked('<div style="color:#fff"><b style="color:inherit">x</b> <b style="color:currentcolor">y</b></div>')).toBe("[x y]");
+});
+
+test("a visible child of a hidden parent is visible", () => {
+  expect(marked('<div style="visibility:hidden">a <b style="visibility:visible">b</b></div>')).toBe("[a] b");
+  expect(marked('<div style="font-size:0">a <b style="font-size:16px">b</b></div>')).toBe("[a] b");
+  expect(marked('<div style="font-size:0">a <font size="3">b</font></div>')).toBe("[a] b");
+  expect(marked('<div style="text-indent:-9999px">a<p style="text-indent:0">b</p></div>')).toBe("[a]\n\nb");
+  expect(marked('<div style="text-indent:-9999px">a<table><tr><td>b</td></tr></table></div>')).toBe("[a]\n\nb"); // a table starts at 0
+  expect(marked('<div style="color:#fff">a <b style="color:#000">b</b></div>')).toBe("[a] b");
+  // Nothing inside brings back a box that is not there at all.
+  expect(marked('<div style="display:none"><p style="display:block;visibility:visible">b</p></div>')).toBe("[b]");
+});
+
+test("white text on a dark cell is not hidden", () => {
+  const cell = (attributes: string, text: string) => marked(`<table><tr><td ${attributes}>${text}</td></tr></table>`);
+  const white = '<span style="color:#fff">Pay now</span>';
+  expect(cell('bgcolor="#17274B"', white)).toBe("Pay now");
+  expect(cell('style="background:#17274B"', white)).toBe("Pay now");
+  expect(cell('style="background-color:rgb(23, 39, 75)"', white)).toBe("Pay now");
+  expect(cell('style="background:#17274B url(cid:x) no-repeat"', white)).toBe("Pay now");
+  expect(cell('background="cid:x"', white)).toBe("Pay now");
+  expect(cell('style="background-color:midnightblue"', white)).toBe("Pay now"); // not a basic name: unknown, never the same
+  expect(marked('<body bgcolor="#000000" text="#ffffff">Pay now</body>')).toBe("Pay now");
+  // The nearest ground counts, and a clear one shows what is behind it.
+  expect(cell('bgcolor="#17274B"', `<div style="background:white">${white}</div>`)).toBe("[Pay now]");
+  expect(cell('bgcolor="#17274B"', '<span style="color:#17274b">Pay now</span>')).toBe("[Pay now]");
+  expect(cell('style="background:none"', white)).toBe("[Pay now]");
+  expect(cell('style="background-color:rgba(0,0,0,0)"', white)).toBe("[Pay now]");
+});
+
+test("comments, scripts, titles and alt text never appear", () => {
+  const { text, hidden } = readHtml(`<html><head><title>no1</title><meta name="no2" content="no3"><style>.no4 { color: red }</style></head>
+    <body><!-- no5 --><!--[if mso]>no6<![endif]--><script>no7</script><style>.no8 {}</style><title>no9</title>
+    <p title="no10">Text<img alt="no11" src="cid:no12"></p><a href="https://example.com/no13">link</a>
+    <template>no14</template><noscript>no15</noscript><svg><title>no16</title><text>no17</text></svg>
+    <iframe>no18</iframe><object>no19</object><input value="no20"></body></html>`);
+  expect(text).toBe("Text\n\nlink");
+  expect(hidden).toEqual([]);
+});
+
+test("markup in text stays text", () => {
+  expect(readHtml("<p>&lt;b&gt;</p>").text).toBe("<b>");
+  expect(readHtml("<p>1 < 2 &amp;amp; &lt;!-- x --&gt; &#60;p&#62;</p>").text).toBe("1 < 2 &amp; <!-- x --> <p>");
+});
+
+test("deep and long HTML finishes", () => {
+  const names = (prefix: string) => Array.from({ length: 40_000 }, (_, i) => prefix + i).join(" ");
+  const long = "<p>Please send the invoice by <b>Thursday</b>.</p>\n";
+  const emails: [name: string, html: string, end: string][] = [
+    ["10,000 nested tags", "<div>".repeat(10_000) + "end", "end"],
+    ["a body of 1 MB", long.repeat(Math.ceil(1_000_000 / long.length)) + "end", "end"],
+    ["1 MB without a space", `<p>${"a".repeat(1_000_000)}</p>`, "aaa"],
+    ["1 MB of spaces", `<p>a${"&nbsp; ".repeat(140_000)}end</p>`, " end"],
+    ["1 MB of hidden pieces", '<b style="font-size:0">a</b> b '.repeat(32_000) + "end", "end"],
+    ["1 MB of open comments in a style", `<style>${"/* ".repeat(330_000)}</style>end`, "end"],
+    ["a style with as many rules as there are tags", `<style>${".a{color:red}".repeat(38_000)}</style>${"<b class=a>x</b>".repeat(31_000)}end`, "end"],
+    ["1 MB of one selector", `<style>${"a ".repeat(500_000)}{color:red}</style><a>end</a>`, "end"],
+    [
+      "a selector that asks for 40,000 names, all of them there, for 30,000 tags",
+      `<style>${names(".n").replaceAll(" ", "")} p{color:red}</style><div class="${names("n")}">${"<p>x".repeat(30_000)}end`,
+      "end",
+    ],
+    ["a selector that looks for a name around 100,000 nested tags", `<style>.a b{color:red}</style>${"<b>".repeat(100_000)}end`, "end"],
+    ["1 MB of one style", `<p style="${"font-size:1".repeat(90_000)}">end</p>`, "end"],
+  ];
+  for (const [name, html, end] of emails) {
+    const started = performance.now();
+    const { text } = readHtml(html);
+    expect(performance.now() - started, name).toBeLessThan(2000);
+    expect(text.endsWith(end), name).toBe(true);
+  }
+}, 30_000);
+
+test("tags that multiply are read as text", () => {
+  // Every <p> opens all the <b> again: these 22 KB would grow to a million tags.
+  const open = Array.from({ length: 1000 }, (_, i) => `<b id=${i}>`).join("");
+  const started = performance.now();
+  const { text, hidden } = readHtml(`<p>${open}${"<p>s&#101;nd&#13;".repeat(1000)}`);
+  expect(performance.now() - started).toBeLessThan(2000);
+  expect(text).toContain("<b id=999><p>send\n<p>send\n");
+  expect(hidden).toEqual([]);
+});
+
+test.each<[html: string, text: string]>([
+  ["a  b\n\t c", "a b c"],
+  ["<p> a </p>\n<p> b </p>", "a\n\nb"],
+  ["a <b> b </b> c", "a b c"],
+  ["<b>in</b>voi<wbr>ce", "invoice"],
+  ["a&nbsp;&nbsp;b", "a  b"],
+  ["a &nbsp; b", "a   b"],
+  ["a<br>b", "a\nb"],
+  ["a<br><br>b", "a\n\nb"],
+  ["<br>a<br><br><br><br>b<br><br>", "a\n\nb"],
+  ["<h1>a</h1>b<blockquote>c</blockquote>d<hr>e", "a\n\nb\n\nc\n\nd\ne"],
+  ["<div>a<br></div><div>b</div>", "a\nb"],
+  ["<div>a</div><div><br></div><div>b</div>", "a\n\nb"],
+  ["<div>a</div><div>&nbsp;</div><div>&nbsp;</div><div>b</div>", "a\n\nb"],
+  ["a<ul><li>b</li><li>c</li></ul>d<ol><li>e</li></ol>", "a\n\nb\nc\n\nd\n\ne"],
+  ["<table><tr><td>a</td><td>b</td></tr><tr><th>c</th><td> d </td></tr></table>e", "a b\nc d\n\ne"],
+  ["<table><tr><td><p>a</p></td><td></td><td><div>b</div></td></tr></table>", "a\n\nb"],
+  ["<pre>a  b\n\n\n  c\n</pre>d", "a  b\n\n  c\n\nd"],
+  ["<pre>a&#13;&#10;b&#13;c&nbsp;d</pre>", "a\nb\nc d"],
+  ['<div style="white-space:pre-wrap">a\nb</div>', "a\nb"],
+  ['<span style="display:block">a</span><span style="display:block">b</span>', "a\nb"],
+  ['<p style="display:block">a</p><p style="display:block">b</p>', "a\n\nb"],
+  ['in<div style="display:inline">voi</div>ce', "invoice"],
+  ['<b style="display:table-cell">a</b><b style="display:table-cell">b</b>', "a b"],
+  // What is not displayed and holds no text leaves no trace on the line.
+  ['in<br style="display:none">voice', "invoice"],
+  ['in<div style="display:none">&nbsp;<img src="cid:x"><script>x</script></div>voice', "invoice"],
+  ['in<div style="display:none">&zwnj;&nbsp;&#8203;</div>voice', "invoice"],
+])("%j reads %j", (html, text) => {
+  expect(readHtml(html).text).toBe(text);
+});
+
+test("hidden text is set apart, and neighbours in one block are one entry", () => {
+  expect(marked('<p>ig<span style="display:none">zz</span>nore</p>')).toBe("ig [zz] nore");
+  expect(marked("<p>Hello <span hidden> a </span> world</p>")).toBe("Hello [a] world");
+  expect(marked("<p>a&nbsp;&nbsp;<span hidden>b</span></p>")).toBe("a  [b]");
+  expect(marked('<p style="display:none">a <b>b</b><br>c</p>')).toBe("[a b\nc]");
+  expect(marked("<p hidden>a</p><p hidden>b</p>")).toBe("[a]\n\n[b]");
+  expect(marked("<table><tr hidden><td>a</td><td>b</td></tr><tr><td>c</td></tr></table>")).toBe("[a b]\nc");
+  // Characters that nobody sees are no hidden text, and do not split a word.
+  expect(marked('<p>in<b style="font-size:0">&#8203;</b>voice</p>')).toBe("in\u200Bvoice");
+  expect(marked("<p>a<b hidden>&zwnj; b &zwnj; c &zwnj;</b>d</p>")).toBe("a\u200C [b \u200C c \u200C] d");
+  const two = '<p><i style="color:#fff">a</i> <i style="font-size:0">b</i> c</p>';
+  expect(marked(two)).toBe("[a b] c");
+  expect(hows(two)).toEqual([["tiny", "same_colour"]]);
+});
+
+test("sizes and colours in every spelling", () => {
+  const style = (css: string) => hows(`<p style="${css}">x</p>`);
+  for (const css of [
+    "font-size:0", "font-size:2px", "font-size:1.5pt", "font-size:.1em", "font-size:12%", "font-size:0.1rem", "font-size:0vw", "FONT-SIZE: 1PX",
+    "font:1px/1px Arial", "font:italic 700 0/0 a", "font-size:16px;font-size:1px", "font-size:1px !important;font-size:16px",
+  ]) {
+    expect(style(css), css).toEqual([["tiny"]]);
+  }
+  for (const css of [
+    "color:white", "color:#FFF", "color:#fffffe", "color:#eeeeee", "color:rgb(255,255,255)", "color:rgb(100%, 100%, 100%)",
+    "color:rgb(255 255 255 / 80%)", "color:rgba(0,0,0,.1)", "color:#ffffffcc", "background:#000;color:#000",
+    "background:rgba(0,0,0,.5) none;color:#7f7f7f", "background:#000 url(cid:x);background-image:none;color:#000",
+    "background:#000;color:initial",
+  ]) {
+    expect(style(css), css).toEqual([["same_colour"]]);
+  }
+  for (const css of ["color:rgba(0,0,0,0.05)", "color:#0000", "color:rgb(0 0 0 / 0)", "opacity:0.05", "opacity:3%"]) {
+    expect(style(css), css).toEqual([["transparent"]]);
+  }
+  expect(hows("<p><font color=ffffff>x</font></p>")).toEqual([["same_colour"]]);
+  expect(hows("<table><tr><td bgcolor=000000><font color=black>x</font></td></tr></table>")).toEqual([["same_colour"]]);
+  expect(hows('<p><font size="1"><b style="font-size:20%">x</b></font></p>')).toEqual([["tiny"]]); // of 10 px
+  expect(hows('<p><font size="+2"><b style="font-size:10%">x</b></font></p>')).toEqual([]); // of 24 px
+  expect(style("position:fixed;bottom:-40em")).toEqual([["off_screen"]]);
+  expect(style("text-indent:-500px")).toEqual([["off_screen"]]);
+  expect(style("position:absolute;clip:rect(0 0 0 0)")).toEqual([["clipped"]]);
+  expect(style("position:absolute;clip:rect(1px, 1px, 1px, 1px)")).toEqual([["clipped"]]);
+  expect(style("max-width:0;overflow:hidden")).toEqual([["clipped"]]);
+  expect(style("mso-hide:all")).toEqual([["not_displayed"]]);
+  expect(style("visibility:collapse")).toEqual([["not_displayed"]]);
+  expect(style("display:none;font-size:1px;color:#fff;opacity:0;text-indent:-999px;max-height:0;overflow:hidden")).toEqual([
+    ["not_displayed", "tiny", "same_colour", "transparent", "off_screen", "clipped"],
+  ]);
+});
+
+test("what a person can see is not called hidden", () => {
+  for (const html of [
+    '<p style="font-size:3px">x</p>',
+    '<p style="font-size:2pt">x</p>',
+    '<p><font size="1">x</font></p>',
+    '<p style="font-size:calc(1px + 1em)">x</p>',
+    '<p style="font:14px/0 Arial">x</p>',
+    '<div style="font-size:0"><p style="font-size:small">x</p></div>',
+    '<div style="font-size:0"><p style="font:small Arial">x</p></div>',
+    '<p style="color:#dddddd">x</p>',
+    '<p style="color:ivory">x</p>',
+    '<p style="color:var(--ink)">x</p>',
+    '<p style="color:rgb(255,255,255,1,1)">x</p>',
+    '<p style="color:#fff;background:linear-gradient(#000, #111)">x</p>',
+    '<p style="color:#fff;background-image:url(cid:x)">x</p>',
+    '<p style="opacity:0.06">x</p>',
+    '<p style="color:#fff"><a href="https://example.com/">x</a></p>',
+    '<p style="left:-9999px">x</p>',
+    '<p style="position:absolute;left:-499px">x</p>',
+    '<p style="text-indent:-20px">x</p>',
+    '<p style="max-height:0">x</p>',
+    '<p style="overflow:hidden;height:40px">x</p>',
+    '<p style="position:absolute;clip:rect(0, 200px, 40px, 0)">x</p>',
+    '<p hidden style="display:block">x</p>',
+    '<p style="display:none;display:block">x</p>',
+  ]) {
+    expect(hows(html), html).toEqual([]);
+  }
+});
+
+test("style sheets are read as a browser reads them", () => {
+  const sheet = (css: string, html: string) => marked(`<style>${css}</style>${html}`);
+  const none = "{display:none}";
+  expect(sheet(`p${none}`, "<p>a</p>b")).toBe("[a]\n\nb");
+  expect(sheet(`#n${none}`, "<p id=n>a</p>b")).toBe("[a]\n\nb");
+  expect(sheet(`p.x, h1${none}`, "<p class=x>a</p><div class=x>b</div>")).toBe("[a]\n\nb");
+  expect(sheet(`.x.y${none}`, '<p class="y x">a</p><p class=x>b</p>')).toBe("[a]\n\nb");
+  expect(sheet(`.Note ${none}`, "<p class=NOTE>a</p>")).toBe("[a]");
+  expect(marked(`<p class=x>a</p><style>.x${none}</style>`)).toBe("[a]");
+  // The last part of a longer selector decides, as long as the parts before it are found around the tag.
+  expect(sheet(`table .x${none}`, "<table><tr><td><b class=x>a</b></td></tr></table>")).toBe("[a]");
+  expect(sheet(`div > .o .x${none}`, "<div><h1 class=o><p class=x>a</p></h1></div>")).toBe("[a]");
+  expect(sheet(`u + .body .x${none}`, "<div class=body><p class=x>a</p></div>")).toBe("[a]");
+  const table = (attributes: string) => `<table ${attributes}><tr><td>a</td></tr></table>`;
+  expect(sheet(`.phone td${none}`, table("") + table("class=phone") + table(""))).toBe("a\n\n[a]\n\na");
+  expect(sheet(`div.o p${none}`, "<div><h1 class=o><p>a</p></h1></div><div class=o><h1><p>b</p></h1></div>")).toBe("a\n\n[b]");
+  expect(sheet(`.i .o p${none}`, "<div class=o><div class=i><p>a</p></div></div>")).toBe("a");
+  // The stronger rule wins, then the later one; the style attribute beats both, "important" beats that.
+  expect(sheet("#n{display:block} .x{display:none}", "<p id=n class=x>a</p>")).toBe("a");
+  expect(sheet(".x{display:none} .x{display:block}", "<p class=x>a</p>")).toBe("a");
+  expect(sheet(".x{display:none} .y{display:block} .x{display:none}", '<p class="x y">a</p>')).toBe("[a]");
+  expect(sheet(`.x${none}`, '<p class=x style="display:block">a</p>')).toBe("a");
+  expect(sheet(".x{display:none!important}", '<p class=x style="display:block">a</p>')).toBe("[a]");
+  expect(sheet("font{color:#000}", '<p><font color="#ffffff">a</font></p>')).toBe("a");
+  // What stands around the rules.
+  expect(sheet(`<!-- /* .y{} */ .y{color:red} --> .x${none}`, "<p class=x>a</p>")).toBe("[a]");
+  expect(sheet(`.x${none} /* .y${none}`, "<p class=x>a</p><p class=y>b</p>")).toBe("[a]\n\nb");
+  expect(sheet(`@import url(x); .x${none}`, "<p class=x>a</p>")).toBe("[a]");
+  expect(sheet(`@font-face{font-family:x} @media print{.x${none} .y${none}} .z${none}`, "<p class=y>a</p><p class=z>b</p>")).toBe("a\n\n[b]");
+  expect(sheet("@layer p{b{color:red;display:none;}}", "<p>a</p>")).toBe("a");
+  expect(marked(`<style media="print">.x${none}</style><p class=x>a</p>`)).toBe("a");
+  expect(marked(`<style media=screen>.x${none}</style><style>.x{display:block}</style><p class=x>a</p>`)).toBe("a");
+  expect(sheet(`p:hover${none} *${none} [title]${none} p::before${none}`, "<p title=t>a</p>")).toBe("a");
+  expect(sheet(".x{display:none", "<p class=x>a</p>")).toBe("[a]");
+});
