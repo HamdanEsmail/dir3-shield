@@ -439,4 +439,4 @@ def _above_zero(kind: type) -> Callable[[str], int | float]:
 
 
 def _add_record_option(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--record", type=Path, help=f"run record (default: models/{GUARD_RUN}.json in the bench folder)")
+    parser.add_argument("--record", type=Path, help=f"run record (default: models/{GUARD_RUN}.json in the bench)")

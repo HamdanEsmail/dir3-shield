@@ -7,7 +7,7 @@ from pathlib import Path
 PROJECT_NAME = "dir3-bench"
 ENV_VAR = "DIR3_BENCH_DIR"
 
-# The training run that made Dir3's small guard: its record is models/guard_v2.json, its adapter models/guard_v2/adapter.
+# The training run that made Dir3's small guard: record models/guard_v2.json, adapter models/guard_v2/adapter.
 GUARD_RUN = "guard_v2"
 
 
