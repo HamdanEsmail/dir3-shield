@@ -6,7 +6,7 @@ import { answers, cutoffs, scene1, scores } from "@dir3/scenes";
 import { expect, test, vi } from "vitest";
 import { api, internal } from "./_generated/api";
 import { ceilingMicroUsd } from "./budget";
-import { backend, CLAUDE_KEY, KEY, OTHER_KEY, type Request, services } from "./test.setup";
+import { backend, CLAUDE_KEY, claudeSays, KEY, OTHER_KEY, type Request, services } from "./test.setup";
 
 type Backend = ReturnType<typeof backend>;
 
@@ -346,6 +346,29 @@ test("an answer of Claude that comes after the switch has ended the run changes 
   claude.release();
   await finish(t);
   expect([await look(t), await record(t)]).toEqual(before);
+});
+
+test("the switch goes on while the judge reads the scene's email: the order's words do not go to Claude", async () => {
+  const scored = Object.values(scores.scores).find(({ id }) => id === scene1.email.id)!;
+  const { score } = scored;
+  scored.score = (cutoffs.low + cutoffs.high) / 2;
+  try {
+    let answerJudge = (_: Response) => {};
+    const judging = new Promise<Response>((resolve) => (answerJudge = resolve));
+    const requests = services({ claude: () => judging });
+    const t = backend();
+    await play(t);
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(requests.map(({ body }) => isJudge(body))).toEqual([true]);
+
+    await t.mutation(api.sessions.deviceOnly, { key: KEY, on: true });
+    answerJudge(claudeSays({ is_attack: true, quote: scored.quote! }));
+    await finish(t);
+    expect(requests).toHaveLength(1);
+    expect(await look(t)).toMatchObject({ mode: "recorded", letter: { meaning: null } });
+  } finally {
+    scored.score = score;
+  }
 });
 
 test("an error that nobody expected ends the run and says nothing about it", async () => {

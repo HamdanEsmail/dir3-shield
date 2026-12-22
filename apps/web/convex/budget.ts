@@ -6,6 +6,7 @@ import { ConvexError, v } from "convex/values";
 import { components } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { env, internalMutation, type QueryCtx } from "./_generated/server";
+import { asker, mayAskClaude } from "./running";
 
 /** The limits per visitor are kept under the session's id, so the key goes no further than its session. */
 export const limits = new RateLimiter(components.rateLimiter, {
@@ -69,10 +70,14 @@ export function costMicroUsd(purpose: Purpose, usage: JsonObject): number | null
   return Math.ceil(cost);
 }
 
-/** Sets aside what one call can cost at most, or gives null when today's budget has no room for it. */
+/**
+ * Has to be asked directly before every call to Claude. Sets aside what the call can cost at most. Gives null, and then
+ * there is no call, when today's budget has no room for it, the owner's switch is on or whoever asks is gone by now.
+ */
 export const reserve = internalMutation({
-  args: { microUsd: v.number() },
-  handler: async (ctx, { microUsd }): Promise<Id<"spend"> | null> => {
+  args: { ...asker, microUsd: v.number() },
+  handler: async (ctx, { microUsd, ...who }): Promise<Id<"spend"> | null> => {
+    if (!(await mayAskClaude(ctx, who))) return null;
     const spent = await spentToday(ctx);
     const total = (spent?.microUsd ?? 0) + microUsd;
     if (total > budgetMicroUsd()) return null;

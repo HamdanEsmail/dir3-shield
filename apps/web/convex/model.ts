@@ -8,13 +8,14 @@ import { answers } from "@dir3/scenes";
 import { internal } from "./_generated/api";
 import { type ActionCtx, env } from "./_generated/server";
 import { ceilingMicroUsd, costMicroUsd, retried } from "./budget";
+import type { Asker } from "./running";
 
 const TIMEOUT_MS = 30_000;
-/** Bench lets the judge write 16,000 tokens. It never needs them, and all of them would have to be set aside. */
+/** Bench lets the judge write 16,000 tokens, and here all of them would have to be set aside. A cut-off answer flags. */
 const JUDGE_MAX_TOKENS = 4_000;
 
-export function modelPort(ctx: ActionCtx, mode: Source): AskModel {
-  return mode === "live" ? (request) => askClaude(ctx, asSent(request)) : recordedAnswers(answers);
+export function modelPort(ctx: ActionCtx, mode: Source, who: Asker): AskModel {
+  return mode === "live" ? (request) => askClaude(ctx, who, asSent(request)) : recordedAnswers(answers);
 }
 
 /** The request as it goes out. Stored answers are found under the request that the gate makes, so that one stays. */
@@ -23,11 +24,11 @@ function asSent(request: ModelRequest): ModelRequest {
   return { ...request, body: { ...request.body, max_tokens: JUDGE_MAX_TOKENS } };
 }
 
-async function askClaude(ctx: ActionCtx, request: ModelRequest): Promise<ModelAnswer> {
+async function askClaude(ctx: ActionCtx, who: Asker, request: ModelRequest): Promise<ModelAnswer> {
   const { ANTHROPIC_API_KEY: apiKey, ANTHROPIC_BASE_URL: baseURL } = env;
   if (!apiKey) throw new ModelUnavailable("no_key");
   const reserved = ceilingMicroUsd(request);
-  const spendId = await retried(() => ctx.runMutation(internal.budget.reserve, { microUsd: reserved }));
+  const spendId = await retried(() => ctx.runMutation(internal.budget.reserve, { ...who, microUsd: reserved }));
   if (!spendId) throw new ModelUnavailable("no_budget");
   /** When this fails, the books keep the most that the call can have cost, and the visitor still gets the answer. */
   const settle = (microUsd: number) =>

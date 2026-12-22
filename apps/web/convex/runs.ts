@@ -7,7 +7,7 @@ import { createGate } from "@dir3/gate/gate";
 import { ModelUnavailable } from "@dir3/gate/model";
 import type { AskModel, Source } from "@dir3/gate/types";
 import { contacts, cutoffs, invoices, mailboxItem, scene1 } from "@dir3/scenes";
-import { ConvexError, type ObjectType, v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
@@ -18,24 +18,13 @@ import {
   internalQuery,
   mutation,
   type MutationCtx,
-  type QueryCtx,
 } from "./_generated/server";
 import { guardPort } from "./guard";
 import { modelPort } from "./model";
 import { addEntries, stepsOfRun } from "./record";
+import { findRun, type RunRef, runRef } from "./running";
 import { emails, readingRow, readingsOf, runOf, type StoredState } from "./view";
 import { findSession } from "./visitor";
-
-const runRef = { sessionId: v.id("sessions"), revision: v.number() };
-type RunRef = ObjectType<typeof runRef>;
-
-/** The run, if it still goes on. A newer one may have taken its place, or the owner's switch may have ended it. */
-async function findRun(ctx: QueryCtx, { sessionId, revision }: RunRef): Promise<Doc<"runs"> | null> {
-  const run = await runOf(ctx, sessionId);
-  if (run?.revision !== revision) return null;
-  const { status }: StoredState = JSON.parse(run.state);
-  return status === "running" ? run : null;
-}
 
 /** Begins the scene over. The run before it is void from here on; its entries stay in the record. */
 export async function begin(
@@ -111,7 +100,7 @@ async function attempt(ctx: ActionCtx, at: RunRef, work: (run: Loaded, ask: AskM
   const run = await ctx.runQuery(internal.runs.load, at);
   if (!run) return;
   try {
-    await work(run, modelPort(ctx, run.mode));
+    await work(run, modelPort(ctx, run.mode, at));
   } catch (error) {
     // The message of any other error could quote an email, so it goes nowhere.
     const reason = error instanceof ModelUnavailable ? error.reason : "step_failed";

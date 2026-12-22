@@ -22,7 +22,8 @@ export type TryItResult =
   | { ok: true; letter: LetterView; ms: number }
   | { ok: false; reason: "too_long" | "empty" | "too_many"; retryAfterMs: number | null };
 
-type Paste = { key: string; text: string; html: boolean };
+/** `onDeviceOnly`: the switch as the page shows it, which may not have arrived here yet. The stricter of the two counts. */
+type Paste = { key: string; text: string; html: boolean; onDeviceOnly?: boolean };
 
 /** What may be pasted, in UTF-16 units, as the browser counts them. */
 const MAX_LENGTH = { text: 5_000, html: 20_000 };
@@ -30,9 +31,10 @@ const MAX_LENGTH = { text: 5_000, html: 20_000 };
 const MAX_GUARD_TEXT = 20_000;
 
 export const check = action({
-  handler: async (ctx, { key, text, html }: Paste): Promise<TryItResult> => {
+  handler: async (ctx, { key, text, html, onDeviceOnly: isSwitchOn = false }: Paste): Promise<TryItResult> => {
     if (!isKey(key)) throw new ConvexError("bad_key");
-    if (typeof text !== "string" || typeof html !== "boolean") throw new ConvexError("bad_arguments");
+    const isPaste = typeof text === "string" && typeof html === "boolean" && typeof isSwitchOn === "boolean";
+    if (!isPaste) throw new ConvexError("bad_arguments");
     const tooLong = { ok: false, reason: "too_long", retryAfterMs: null } as const;
     if (text.length > (html ? MAX_LENGTH.html : MAX_LENGTH.text)) return tooLong;
     const email: RawEmail = {
@@ -50,9 +52,11 @@ export const check = action({
     const admission = await retried(() => ctx.runMutation(internal.tryIt.admit, { key }));
     if (!admission.ok) return { ok: false, reason: "too_many", retryAfterMs: admission.retryAfterMs };
 
-    const { sessionId, onDeviceOnly } = admission;
+    const { sessionId } = admission;
+    const onDeviceOnly = isSwitchOn || admission.onDeviceOnly;
     const startedAt = Date.now();
-    const gate = createGate({ guard: guardPort(env), ask: modelPort(ctx, "live"), cutoffs, onDeviceOnly });
+    const ask = modelPort(ctx, "live", { sessionId });
+    const gate = createGate({ guard: guardPort(env), ask, cutoffs, onDeviceOnly });
     const reading = await gate.read(email);
     const ms = Date.now() - startedAt;
     const { email: _, ...data } = reading.event.data;

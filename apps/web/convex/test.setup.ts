@@ -46,6 +46,13 @@ export function backend(modules: Record<string, () => Promise<unknown>> = {}) {
   return t;
 }
 
+/** The id of a visitor's session. */
+export const sessionOf = (t: ReturnType<typeof backend>, key: string) =>
+  t.run(async (ctx) => {
+    const sessions = await ctx.db.query("sessions").collect();
+    return sessions.find((session) => session.key === key)!._id;
+  });
+
 export interface Request {
   to: "guard" | "claude";
   method: string;

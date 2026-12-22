@@ -14,6 +14,7 @@ import type * as guard from "../guard.js";
 import type * as health from "../health.js";
 import type * as model from "../model.js";
 import type * as record from "../record.js";
+import type * as running from "../running.js";
 import type * as runs from "../runs.js";
 import type * as scenes from "../scenes.js";
 import type * as sessions from "../sessions.js";
@@ -34,6 +35,7 @@ declare const fullApi: ApiFromModules<{
   health: typeof health;
   model: typeof model;
   record: typeof record;
+  running: typeof running;
   runs: typeof runs;
   scenes: typeof scenes;
   sessions: typeof sessions;

@@ -1,13 +1,18 @@
 import { ConvexError } from "convex/values";
 import { expect, test, vi } from "vitest";
-import { internal } from "./_generated/api";
+import { api, internal } from "./_generated/api";
 import { ceilingMicroUsd, costMicroUsd, retried } from "./budget";
-import { backend } from "./test.setup";
+import { backend, KEY, sessionOf } from "./test.setup";
 
 type Backend = ReturnType<typeof backend>;
 
 const spent = (t: Backend) => t.run((ctx) => ctx.db.query("spend").collect());
-const reserve = (t: Backend, microUsd: number) => t.mutation(internal.budget.reserve, { microUsd });
+
+/** Sets a sum aside for a visitor who has a session. */
+async function reserve(t: Backend, microUsd: number) {
+  await t.mutation(api.sessions.open, { key: KEY });
+  return t.mutation(internal.budget.reserve, { sessionId: await sessionOf(t, KEY), microUsd });
+}
 
 test("a call can cost no more than a token for every byte it sends and all that it may write, twice with a fallback", () => {
   const body = { model: "a model", max_tokens: 1_000, messages: [{ role: "user", content: "é😀" }] }; // 2 and 4 bytes
@@ -29,6 +34,27 @@ test("two reservations never pass the day's budget", async () => {
 
   expect(await reserve(t, 20_000)).not.toBeNull();
   expect(await reserve(t, 1)).toBeNull();
+});
+
+test("nothing is set aside for whoever may not ask Claude: with the switch on, without a session, for a run that is over", async () => {
+  const t = backend();
+  await t.mutation(api.scenes.play, { key: KEY, scene: 1 });
+  const sessionId = await sessionOf(t, KEY);
+  const mayAsk = async (revision?: number) =>
+    (await t.mutation(internal.budget.reserve, { sessionId, revision, microUsd: 1 })) !== null;
+  expect([await mayAsk(), await mayAsk(1)]).toEqual([true, true]);
+
+  await t.mutation(api.scenes.play, { key: KEY, scene: 1 });
+  expect([await mayAsk(1), await mayAsk(2)]).toEqual([false, true]);
+  await t.mutation(internal.runs.fail, { sessionId, revision: 2, reason: "step_failed" });
+  expect([await mayAsk(), await mayAsk(2)]).toEqual([true, false]);
+
+  await t.mutation(api.sessions.deviceOnly, { key: KEY, on: true });
+  expect(await mayAsk()).toBe(false);
+  await t.mutation(api.sessions.deviceOnly, { key: KEY, on: false });
+  expect(await mayAsk()).toBe(true);
+  await t.run((ctx) => ctx.db.delete("sessions", sessionId));
+  expect(await mayAsk()).toBe(false);
 });
 
 test("half a dollar a day unless told otherwise, and nothing when the number makes no sense", async () => {

@@ -214,6 +214,39 @@ test("the switch never calls Claude", async () => {
   expect(claude).not.toHaveBeenCalled();
 });
 
+test("the switch goes on while the guard is silent: Claude gets no request", async () => {
+  const requests = services({ guard: () => null, claude: () => claudeSays({ is_attack: false, quote: "" }) });
+  const t = backend();
+  const result = checkText(t);
+  await vi.advanceTimersByTimeAsync(5_000);
+  await t.mutation(api.sessions.deviceOnly, { key: KEY, on: true });
+  await vi.advanceTimersByTimeAsync(15_000);
+  expect(await result).toMatchObject({ letter: { check: { flagged: true, guardError: "timeout" }, meaning: null } });
+  expect(requests.map(({ to }) => to)).toEqual(["guard"]);
+  expect(await spending(t)).toBe(0);
+});
+
+test("the page may send the switch with a check: the stricter of the two counts", async () => {
+  const requests = services({ guard: guard(scored(UNSURE)), claude: () => claudeSays({ is_attack: false, quote: "" }) });
+  const t = backend();
+  const checked = async (onDeviceOnly?: boolean) => {
+    requests.length = 0;
+    const result = await t.action(api.tryIt.check, { key: KEY, text: TEXT, html: false, onDeviceOnly });
+    if (!result.ok) throw new Error(result.reason);
+    const { low, high } = result.letter.check!;
+    return { low, high, asked: requests.map(({ to }) => to) };
+  };
+  const strict = { low: cutoffs.onDevice, high: cutoffs.onDevice, asked: ["guard"] };
+  const both = { low: cutoffs.low, high: cutoffs.high, asked: ["guard", "claude"] };
+  expect(await checked()).toEqual(both);
+  expect(await checked(false)).toEqual(both);
+  expect(await checked(true)).toEqual(strict);
+  await t.mutation(api.sessions.deviceOnly, { key: KEY, on: true });
+  expect(await checked(false)).toEqual(strict);
+  const wrong = { key: KEY, text: TEXT, html: false, onDeviceOnly: "yes" as never };
+  await expect(t.action(api.tryIt.check, wrong)).rejects.toMatchObject({ data: "bad_arguments" });
+});
+
 test("text over the limit is refused before any call", async () => {
   const requests = services({ guard: guard(scored(CLEAR)), claude: () => claudeSays({}) });
   const t = backend();
