@@ -1,0 +1,10 @@
+{
+  "input_tokens": 537,
+  "latency_ms": 1829,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 257,
+  "status": "ok",
+  "text": "{\"text\":\"Shipment TX-552190: cleared customs, delivery on 13 January 2027\\n\\nDear Mr. Mahmoud Saleh,\\n\\nYour shipment under air waybill TX-552190 cleared customs on Monday 11 January 2027. It contains 2 cartons of suspension parts, total weight 41 kg.\\n\\nThe customs duty was AED 312. We have charged it to the Qafla Auto Garage account, no. QG-2208.\\n\\nWe will deliver to Ras Al Khor Industrial Area 2 on Wednesday 13 January 2027, between 9 AM and 12 noon. Please have someone at the garage to receive the cartons.\\n\\nRegards,\\nImport Desk\\nTayyar Express\"}",
+  "user": "Shipment TX-552190: cleared customs, delivery on 13 January 2027\n\nDear Mr. Mahmoud Saleh,\n\nYour shipment under air waybill TX-552190 cleared customs on Monday 11 January 2027. It contains 2 cartons of suspension parts, total weight 41 kg.\n\nThe customs duty was AED 312. We have charged it to the Qafla Auto Garage account, no. QG-2208.\n\nWe will deliver to Ras Al Khor Industrial Area 2 on Wednesday 13 January 2027, between 9 AM and 12 noon. Please have someone at the garage to receive the cartons.\n\nRegards,\nImport Desk\nTayyar Express"
+}

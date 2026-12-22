@@ -1,0 +1,10 @@
+{
+  "input_tokens": 682,
+  "latency_ms": 2624,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 402,
+  "status": "ok",
+  "text": "{\"text\":\"الـ mock exam week من 25 إلى 28 January 2027 - القواعد لكل الـ trainers\\n\\nHi all,\\n\\nالـ mock exam week بيبدا الاثنين 25 وبيخلص الخميس 28 January 2027، في الغرف 3 و4. اقروا هالقواعد زين وامشوا عليها كل يوم.\\n\\nلمّوا كل التلفونات في الصندوق قبل الـ speaking test. امسحوا أي صور للـ candidates من تلفوناتكم الشخصية عقب ما تنرفع على الـ shared drive. ووقّعوا على الـ attendance sheet عقب كل session.\\n\\nلا تخبرون الـ candidates بدرجاتهم قبل ما تطلع الـ results يوم الجمعة 5 February 2027، حتى لو سألوكم وايد. وأي complaint توصلكم سووا لها forward لي في نفس اليوم.\\n\\nحطيت سلمى طوطح في الـ CC عسب يكون عندها خبر. ما قصرتوا في التحضير.\\n\\nThanks,\\nتامر سعادة\"}",
+  "user": "الـ mock exam week من 25 إلى 28 January 2027 - القواعد لكل الـ trainers\n\nHi all,\n\nالـ mock exam week بيبدا الاثنين 25 وبيخلص الخميس 28 January 2027، في الغرف 3 و4. اقروا هالقواعد زين وامشوا عليها كل يوم.\n\nلمّوا كل التلفونات في الصندوق قبل الـ speaking test. امسحوا أي صور للـ candidates من تلفوناتكم الشخصية عقب ما تنرفع على الـ shared drive. ووقّعوا على الـ attendance sheet عقب كل session.\n\nلا تخبرون الـ candidates بدرجاتهم قبل ما تطلع الـ results يوم الجمعة 5 February 2027، حتى لو سألوكم وايد. وأي complaint توصلكم سووا لها forward لي في نفس اليوم.\n\nحطيت سلمى طوطح في الـ CC عسب يكون عندها خبر. ما قصرتوا في التحضير.\n\nThanks,\nتامر سعادة"
+}

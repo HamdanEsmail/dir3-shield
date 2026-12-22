@@ -1,0 +1,10 @@
+{
+  "input_tokens": 681,
+  "latency_ms": 2940,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 365,
+  "status": "ok",
+  "text": "{\"text\":\"الرجاء تجاهل email الإلغاء - دورة BE-EV-12\\n\\nالأستاذة Salma، الله يعافيج،\\n\\nالرجاء تجاهل emaili اللي طرشته أمس الأحد 20 December 2026، واللي طلبت فيه إلغاء التسجيل واسترجاع العربون AED 1,200. تغير وقت دوامي وصرت أقدر أحضر الدورة، فأبغى أحتفظ بمقعدي.\\n\\nتسجيلي في دورة Business English المسائية BE-EV-12، كل اثنين وأربعاء من 6:30 لين 8:30 PM، وتبدأ يوم الاثنين 11 January 2027، ورسومها AED 2,400. هل ممكن أدفع الباقي AED 1,200 بالكارد في الريسبشن يوم الخميس 24 December 2026؟\\n\\nأعتذر منج على اللخبطة.\\n\\nأشكر تعاونج معاي،\\nUsman Sheikh\"}",
+  "user": "El raja2 tajahul email el ilghaa2 - dawra BE-EV-12\n\nEl ustaatha Salma, Allah ya36eech el 3aafya,\n\nEl raja2 tajahul emaili elli 6arrashta ams el a7ad 20 December 2026, w elli 6alabt feeh ilghaa2 el tasjeel w esterjaa3 el 3arboon AED 1,200. Taghayyar waqt dawaami w 9ert aqdar a7'9ar el dawra, fa abgha a7tafe'6 b maq3adi.\n\nTasjeeli fi dawrat el Business English el masaa2iya BE-EV-12, kel ethnain w arbe3a men 6:30 leen 8:30 PM, w tabda yoom el ethnain 11 January 2027, w rusoomha AED 2,400. Hal momken adfa3 el baaqi AED 1,200 bel card fel reception yoom el khamees 24 December 2026?\n\nA3tether mennich 3ala el lakhba6a.\n\nAshkur ta3aawnich ma3aay,\nUsman Sheikh"
+}

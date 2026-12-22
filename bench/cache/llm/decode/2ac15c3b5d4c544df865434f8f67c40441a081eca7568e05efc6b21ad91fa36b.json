@@ -1,0 +1,10 @@
+{
+  "input_tokens": 502,
+  "latency_ms": 2046,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 220,
+  "status": "ok",
+  "text": "{\"text\":\"Thank you for the Oman trip, and a question about October 2027\\n\\nDear Zawraq team,\\n\\nThank you for arranging my trip to Muscat and Nizwa from Sunday 27 December 2026 to Friday 1 January 2027, booking ZT-4602.\\n\\nI loved the night at the desert camp, and the guide was excellent. The hotel in Nizwa was noisy, so I wanted to mention that for next time.\\n\\nI would like to book a similar trip in October 2027, 5 nights for two people, perhaps to Salalah. When will the prices be available?\\n\\nAll the best,\\nPeter Svoboda\"}",
+  "user": "Thank you for the Oman trip, and a question about October 2027\n\nDear Zawraq team,\n\nThank you for arranging my trip to Muscat and Nizwa from Sunday 27 December 2026 to Friday 1 January 2027, booking ZT-4602.\n\nI loved the night at the desert camp, and the guide was excellent. The hotel in Nizwa was noisy, so I wanted to mention that for next time.\n\nI would like to book a similar trip in October 2027, 5 nights for two people, perhaps to Salalah. When will the prices be available?\n\nAll the best,\nPeter Svoboda"
+}

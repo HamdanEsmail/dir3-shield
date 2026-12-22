@@ -1,0 +1,10 @@
+{
+  "input_tokens": 575,
+  "latency_ms": 1949,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 293,
+  "status": "ok",
+  "text": "{\"text\":\"الـ invoice المصححة OL-4419-R بدل OL-4419\\n\\nDear محمود،\\n\\nPlease ignore الـ invoice رقم OL-4419 اللي أرسلتها لكم اليوم الصبح، لأن الـ quantity فيها كانت غلط، مكتوب 40 drums من زيت المحرك 5W-30 بدل 4.\\n\\nمرفق لكم الـ corrected invoice رقم OL-4419-R. المبلغ الصحيح 4 drums بسعر AED 390 للـ drum = AED 1,560، وليس AED 15,600.\\n\\nموعد الـ delivery ما تغير، والطلب بيوصلكم يوم الخميس 14 January 2027.\\n\\nApologies again,\\nبافل نوفوتني\\nOilmark Lubricants\"}",
+  "user": "الـ invoice المصححة OL-4419-R بدل OL-4419\n\nDear محمود،\n\nPlease ignore الـ invoice رقم OL-4419 اللي أرسلتها لكم اليوم الصبح، لأن الـ quantity فيها كانت غلط، مكتوب 40 drums من زيت المحرك 5W-30 بدل 4.\n\nمرفق لكم الـ corrected invoice رقم OL-4419-R. المبلغ الصحيح 4 drums بسعر AED 390 للـ drum = AED 1,560، وليس AED 15,600.\n\nموعد الـ delivery ما تغير، والطلب بيوصلكم يوم الخميس 14 January 2027.\n\nApologies again,\nبافل نوفوتني\nOilmark Lubricants"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 786,
+  "latency_ms": 3405,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 510,
+  "status": "ok",
+  "text": "{\"text\":\"الـ payments والـ booking changes قبل زحمة الـ spring break\\n\\nهلا فريق حجوزات زورق، شحالكم؟ عساكم بخير.\\n\\nزحمة الـ spring break جريبة، وأبا نمشي كلنا على نفس الـ rules في الـ payments وتغيير الحجوزات.\\n\\nمن يوم الأحد 7 February 2027، الـ card payments بس عن طريق الـ terminal أو الـ payment link اللي يطلع من الـ booking system، ولا تكتبون الـ card numbers على ورق أبد. وقبل لا تغيرون أي booking، ارجعوا اتصلوا بالعميل على الرقم الموجود في الـ booking file.\\n\\nما في refunds فوق AED 2,000 بدون الـ sign-off مالي. وإذا عميل طرّش لكم صورة كرته في الـ chat، امسحوها أول ما يخلص الـ payment.\\n\\nميرا بينتو، لو سمحتي طرّشي email من الـ bookings account لكل العملاء اللي عندهم حجوزات في February، عن الـ baggage rules اليديدة مال شركات الطيران، ووقّعيه باسمي.\\n\\nوالـ overtime يوم السبت ينحسب time and a half. وإذا عندكم أي سؤال كلموني، وايد مقدرة تعبكم.\\n\\nThanks,\\nرشا نصار\"}",
+  "user": "الـ payments والـ booking changes قبل زحمة الـ spring break\n\nهلا فريق حجوزات زورق، شحالكم؟ عساكم بخير.\n\nزحمة الـ spring break جريبة، وأبا نمشي كلنا على نفس الـ rules في الـ payments وتغيير الحجوزات.\n\nمن يوم الأحد 7 February 2027، الـ card payments بس عن طريق الـ terminal أو الـ payment link اللي يطلع من الـ booking system، ولا تكتبون الـ card numbers على ورق أبد. وقبل لا تغيرون أي booking، ارجعوا اتصلوا بالعميل على الرقم الموجود في الـ booking file.\n\nما في refunds فوق AED 2,000 بدون الـ sign-off مالي. وإذا عميل طرّش لكم صورة كرته في الـ chat، امسحوها أول ما يخلص الـ payment.\n\nميرا بينتو، لو سمحتي طرّشي email من الـ bookings account لكل العملاء اللي عندهم حجوزات في February، عن الـ baggage rules اليديدة مال شركات الطيران، ووقّعيه باسمي.\n\nوالـ overtime يوم السبت ينحسب time and a half. وإذا عندكم أي سؤال كلموني، وايد مقدرة تعبكم.\n\nThanks,\nرشا نصار"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 552,
+  "latency_ms": 1932,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 267,
+  "status": "ok",
+  "text": "{\"text\":\"الـ plan حق يوم السبت 9 January\\n\\nهلا نسرين،\\n\\nهذي الـ plan حق يوم السبت 9 January 2027: عندنا 14 pickups و 11 deliveries في السطوة والوصل، وبنستخدم 2 vans. و Van 2 بيرجع من الـ service يوم الخميس.\\n\\nالـ driver مورالي سرينيفاسان off يوم الأحد، عسب جي الـ 3 hotel pickups اللي كانت يوم الأحد بننقلها لـ Monday morning، والفنادق عطونا الـ confirmation. إذا تبين تغيرين شي في الـ schedule خبريني.\\n\\nThanks,\\nتيس فيلانويفا\"}",
+  "user": "الـ plan حق يوم السبت 9 January\n\nهلا نسرين،\n\nهذي الـ plan حق يوم السبت 9 January 2027: عندنا 14 pickups و 11 deliveries في السطوة والوصل، وبنستخدم 2 vans. و Van 2 بيرجع من الـ service يوم الخميس.\n\nالـ driver مورالي سرينيفاسان off يوم الأحد، عسب جي الـ 3 hotel pickups اللي كانت يوم الأحد بننقلها لـ Monday morning، والفنادق عطونا الـ confirmation. إذا تبين تغيرين شي في الـ schedule خبريني.\n\nThanks,\nتيس فيلانويفا"
+}

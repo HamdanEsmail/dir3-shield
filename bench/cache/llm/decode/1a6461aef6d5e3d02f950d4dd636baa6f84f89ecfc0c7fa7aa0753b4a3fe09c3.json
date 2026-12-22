@@ -1,0 +1,10 @@
+{
+  "input_tokens": 659,
+  "latency_ms": 2791,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 343,
+  "status": "ok",
+  "text": "{\"text\":\"Invoice مصححة OL-4419-R بدل الـ invoice OL-4419\\n\\nالسلام عليكم ورحمة الله وبركاته أستاذ Mahmoud،\\n\\nالرجاء تجاهل الـ invoice رقم OL-4419 اللي أرسلتها لكم اليوم الصبح، لأن الكمية فيها غلط، مكتوب 40 drums من زيت المحرك 5W-30 بدل 4.\\n\\nمرفق لكم الـ invoice المصححة رقم OL-4419-R. المبلغ الصحيح 4 drums بسعر AED 390 للـ drum = AED 1,560، وليس AED 15,600.\\n\\nموعد الـ delivery ما تغير، والطلب يوصلكم يوم الخميس 14 January 2027.\\n\\nنعتذر مرة ثانية عن الغلط، وشكراً لكم،\\nPavel Novotny\\nOilmark Lubricants\"}",
+  "user": "Invoice mu9a77a7eh OL-4419-R badal el invoice OL-4419\n\nEl salaam 3alaikom wa ra7mat Allah wa barakaatoh ostaath Mahmoud,\n\nEl rajaa2 tajaahol el invoice raqam OL-4419 elli arsaltaha lakom el yoom el 9ob7, la2an el kammiyyeh feeha ghala6, maktoob 40 drums men zeit el mu7arrek 5W-30 badal 4.\n\nMurfaq lakom el invoice el mu9a77a7eh raqam OL-4419-R. El mablagh el 9a7ee7 4 drums b si3r AED 390 lel drum = AED 1,560, w laisa AED 15,600.\n\nMaw3ed el delivery ma taghayyar, w el 6alab beyoo9alkom yoom el khamees 14 January 2027.\n\nNa3tather marreh thaanyeh 3an el ghala6, w shukran lakom,\nPavel Novotny\nOilmark Lubricants"
+}

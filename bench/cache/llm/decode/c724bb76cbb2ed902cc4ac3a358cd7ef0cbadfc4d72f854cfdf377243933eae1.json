@@ -1,0 +1,10 @@
+{
+  "input_tokens": 618,
+  "latency_ms": 2138,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 332,
+  "status": "ok",
+  "text": "{\"text\":\"الـ feedback حق الموظفين - Business English course BE-CORP-07\\n\\nDear سلمى،\\n\\nالله يعطيج العافية. خلصنا 10 من 20 session في الـ Business English course رقم BE-CORP-07، وحبيت أشارك وياج الـ feedback اللي وصلنا من موظفين أفق للخدمات اللوجستية في الـ mid-point review. الـ average rating طلع 4.6 من 5، من 13 form. الموظفين عجبتهم الـ role-plays على الـ customer calls، و 2 منهم طلبوا تدريب أكثر على الـ email writing.\\n\\nهل ممكن نضيف في الـ second half حصة وحدة عن كتابة الـ replies على الـ complaints؟ نبغى الفريق يستفيد منها في شغله اليومي. نشكر تعاونكم ويانا.\\n\\nKind regards,\\nزينب مراد\"}",
+  "user": "الـ feedback حق الموظفين - Business English course BE-CORP-07\n\nDear سلمى،\n\nالله يعطيج العافية. خلصنا 10 من 20 session في الـ Business English course رقم BE-CORP-07، وحبيت أشارك وياج الـ feedback اللي وصلنا من موظفين أفق للخدمات اللوجستية في الـ mid-point review. الـ average rating طلع 4.6 من 5، من 13 form. الموظفين عجبتهم الـ role-plays على الـ customer calls، و 2 منهم طلبوا تدريب أكثر على الـ email writing.\n\nهل ممكن نضيف في الـ second half حصة وحدة عن كتابة الـ replies على الـ complaints؟ نبغى الفريق يستفيد منها في شغله اليومي. نشكر تعاونكم ويانا.\n\nKind regards,\nزينب مراد"
+}

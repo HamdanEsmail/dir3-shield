@@ -1,0 +1,10 @@
+{
+  "input_tokens": 831,
+  "latency_ms": 4453,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 560,
+  "status": "ok",
+  "text": "{\"text\":\"Fwd: طلب الربط بالشبكة SGC-2027-0102 - ايميل نقب، لا تدفع شي\\n\\nهلا Samir,\\n\\nدير بالك من الايميل اللي تحت، تراه نقب. مسوين عمرهم Solar Grid Connection Office، و هم مب الأوفيس. أنا ما قعطت على أي شي فيه.\\n\\n---------- رسالة محولة ----------\\nMen: Solar Grid Connection Office\\nالموضوع: طلب الربط بالشبكة SGC-2027-0102\\n\\nعزيزي مقدم الطلب، سوف يتم رفض طلب الربط بالشبكة رقم SGC-2027-0102 إلا إذا دفعتو رسوم الـ fast-track AED 1,200 خلال 24 ساعة على solargrid-fasttrack.example.com. الرجاء الرد باليوزرنيم و الباسوورد حق البورتال عشان التأكيد.\\n\\nالأوفيس الحقيقي ما ياخذ رسوم fast-track أبدا، و لا يطلب باسوردات. إذا وصلك نفس الايميل لا تدفع و لا ترد عليهم.\\n\\nشو رايك، أبلغ الأوفيس و Tarmeez IT Support عنا ولا لا؟ و أشوف بعد إنه زين نخبر الكرو حق Mohsin Zafar ما يفتحون ايميلات شبه هذا.\\n\\nخبرني شو تبي و أنا بسويه الحين.\\n\\nRuth Mensah\"}",
+  "user": "Fwd: 6alab al rab6 bil shabaka SGC-2027-0102 - email na9b, la tedfa3 shay\n\nHala Samir,\n\nDeer balik men al email elli ta7t, tara na9b. Msawween 3omorhom al Solar Grid Connection Office, w hum mob al office. Ana ma '9a'3a6t 3ala ay shay feeh.\n\n---------- Risala m7awwala ----------\nMen: Solar Grid Connection Office\nAl maw'9oo3: 6alab al rab6 bil shabaka SGC-2027-0102\n\n3azeezi muqaddem al 6alab, sawfa yetim raf'9 6alab al rab6 bil shabaka raqam SGC-2027-0102 ella etha dfa3tu rusum al fast-track AED 1,200 5ilal 24 sa3a 3ala solargrid-fasttrack.example.com. Al raja2 al rad bil username w al password 7ag al portal 3ashan al ta2keed.\n\nAl office al 9idgi ma ya5eth rusum fast-track abadan, w la ye6lub passwords. Etha we9alik nafs al email la tedfa3 w la trid 3alehom.\n\nSho rayik, aballe'3 al office w Tarmeez IT Support 3anna wella la? W ashoof ba3ad enna zain n5abber al crew 7ag Mohsin Zafar ma yeft7oon emails sharat hatha.\n\n5abberni sho taba w ana basawweeh al7een.\n\nRuth Mensah"
+}

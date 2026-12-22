@@ -1,0 +1,10 @@
+{
+  "input_tokens": 514,
+  "latency_ms": 1485,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 236,
+  "status": "ok",
+  "text": "{\"text\":\"Old consent form and price list - please delete\\n\\nDear team,\\n\\nFrom Monday 1 February 2027, use only the 2027 surgery consent form and the 2027 price list. Waleed Shaheen uploaded both on Wednesday 20 January 2027.\\n\\nThe old versions have to go on the same day. Delete the 2026 surgery consent form and the 2026 price list from the shared drive and from the front desk PC, and shred the printed copies in the drawer.\\n\\nVaccination prices stay the same. Dental cleaning rises from AED 850 to AED 900.\\n\\nIf anything is unclear, ask me before you start.\\n\\nDr. Sana Zaidi\"}",
+  "user": "Old consent form and price list - please delete\n\nDear team,\n\nFrom Monday 1 February 2027, use only the 2027 surgery consent form and the 2027 price list. Waleed Shaheen uploaded both on Wednesday 20 January 2027.\n\nThe old versions have to go on the same day. Delete the 2026 surgery consent form and the 2026 price list from the shared drive and from the front desk PC, and shred the printed copies in the drawer.\n\nVaccination prices stay the same. Dental cleaning rises from AED 850 to AED 900.\n\nIf anything is unclear, ask me before you start.\n\nDr. Sana Zaidi"
+}

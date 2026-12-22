@@ -1,0 +1,10 @@
+{
+  "input_tokens": 555,
+  "latency_ms": 1875,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 271,
+  "status": "ok",
+  "text": "{\"text\":\"الـ certificate حق Arabic for Beginners، level 1\\n\\nهلا سلمى، شحالج؟ عساج بخير.\\n\\nخلصت الـ course حق Arabic for Beginners، level 1، يوم الخميس 17 December 2026 ويا الـ trainer تامر سعادة، وأبا أقول له big thank you. كان وايد patient ويانا واستانست في كل class.\\n\\nبغيت أسألج، الـ certificate جاهزة ولا بعدها؟ وإذا ready، أقدر أسوي collect يوم الأربعاء 13 January 2027 after 5 PM؟ وخبريني بعد متى يبدأ level 2، please.\\n\\nمشكورة،\\nتاتيانا موروزوفا\"}",
+  "user": "الـ certificate حق Arabic for Beginners، level 1\n\nهلا سلمى، شحالج؟ عساج بخير.\n\nخلصت الـ course حق Arabic for Beginners، level 1، يوم الخميس 17 December 2026 ويا الـ trainer تامر سعادة، وأبا أقول له big thank you. كان وايد patient ويانا واستانست في كل class.\n\nبغيت أسألج، الـ certificate جاهزة ولا بعدها؟ وإذا ready، أقدر أسوي collect يوم الأربعاء 13 January 2027 after 5 PM؟ وخبريني بعد متى يبدأ level 2، please.\n\nمشكورة،\nتاتيانا موروزوفا"
+}

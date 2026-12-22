@@ -1,0 +1,10 @@
+{
+  "input_tokens": 596,
+  "latency_ms": 2078,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 311,
+  "status": "ok",
+  "text": "{\"text\":\"تم تقديم الـ VAT return حق مغسلة ثلج - October إلى December 2026\\n\\nDear نسرين،\\n\\nالله يعطيج العافية. قدمنا في رقم للمحاسبة الـ VAT return حق مغسلة ثلج عن الفترة من October إلى December 2026، وتم التقديم يوم الثلاثاء 12 January 2027. الـ output VAT كان AED 9,840 والـ input VAT كان AED 6,425، يعني المبلغ اللي لازم يندفع AED 3,415، وآخر موعد للدفع يوم الخميس 28 January 2027.\\n\\nالـ filing receipt مرفق ويا هالإيميل. وبطرش لج الـ payment reference في رسالة منفصلة أول ما يصدر من الـ tax portal.\\n\\nKind regards,\\nمنى وهبة\"}",
+  "user": "تم تقديم الـ VAT return حق مغسلة ثلج - October إلى December 2026\n\nDear نسرين،\n\nالله يعطيج العافية. قدمنا في رقم للمحاسبة الـ VAT return حق مغسلة ثلج عن الفترة من October إلى December 2026، وتم التقديم يوم الثلاثاء 12 January 2027. الـ output VAT كان AED 9,840 والـ input VAT كان AED 6,425، يعني المبلغ اللي لازم يندفع AED 3,415، وآخر موعد للدفع يوم الخميس 28 January 2027.\n\nالـ filing receipt مرفق ويا هالإيميل. وبطرش لج الـ payment reference في رسالة منفصلة أول ما يصدر من الـ tax portal.\n\nKind regards,\nمنى وهبة"
+}
