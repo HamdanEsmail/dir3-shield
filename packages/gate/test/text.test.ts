@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { cleanText, isBlank, toPlainDigits, withoutUnseen } from "../src/text.ts";
-import { CANCEL_TAG, FLAG_OF_ENGLAND, seeded, tags } from "./samples.ts";
+import { CANCEL_TAG, FLAG_OF_ENGLAND, processorTime, seeded, tags } from "./samples.ts";
 
 const clean = (text: string) => cleanText(text).text;
 const staysAsItIs = (text: string) => {
@@ -235,7 +235,7 @@ test("millions of characters without a space are read", () => {
   for (const [character, left] of [["ب", 5_000_000], ["\u0640", 1], ["\u200B", 0]] as const) {
     expect(clean("ل" + character.repeat(5_000_000)).length, JSON.stringify(character)).toBe(1 + left);
   }
-}, 60_000);
+});
 
 test("a long run of anything finishes", () => {
   const runs = [
@@ -243,8 +243,8 @@ test("a long run of anything finishes", () => {
     tags("s"), "\u{1F3F4}", FLAG_OF_ENGLAND, "\u{1F469}\u200D", "\u{1D400}",
   ];
   for (const run of runs) {
-    const started = performance.now();
+    const started = processorTime();
     cleanText("z" + run.repeat(Math.floor(300_000 / run.length)));
-    expect(performance.now() - started, JSON.stringify(run)).toBeLessThan(2000);
+    expect(processorTime() - started, JSON.stringify(run)).toBeLessThan(2000);
   }
-}, 30_000);
+});

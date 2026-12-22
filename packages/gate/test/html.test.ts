@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { cleanEmail } from "../src/clean.ts";
 import { readHtml } from "../src/html.ts";
 import type { HiddenHow } from "../src/types.ts";
-import { ORDER } from "./samples.ts";
+import { ORDER, processorTime } from "./samples.ts";
 
 /** The text of `html`, each piece of hidden text in square brackets. */
 function marked(html: string): string {
@@ -147,19 +147,19 @@ test("deep and long HTML finishes", () => {
     ["1 MB of moved boxes, which is read twice", '<b style="margin:-1px;background:#000">a</b> b '.repeat(22_000) + "end", "end"],
   ];
   for (const [name, html, end] of emails) {
-    const started = performance.now();
+    const started = processorTime();
     const { text } = readHtml(html);
-    expect(performance.now() - started, name).toBeLessThan(4000); // about one second, on a busy machine more
+    expect(processorTime() - started, name).toBeLessThan(4000);
     expect(text.endsWith(end), name).toBe(true);
   }
-}, 30_000);
+});
 
 test("tags that multiply are read as text that nobody sees", () => {
   // Every <p> opens all the <b> again: these 22 KB would grow to a million tags.
   const open = Array.from({ length: 1000 }, (_, i) => `<b id=${i}>`).join("");
-  const started = performance.now();
+  const started = processorTime();
   const { text, hidden } = readHtml(`<p>${open}${"<p>s&#101;nd&#13;".repeat(1000)}`);
-  expect(performance.now() - started).toBeLessThan(2000);
+  expect(processorTime() - started).toBeLessThan(2000);
   expect(text).toContain("<b id=999><p>send\n<p>send\n");
   expect(hidden).toEqual([{ range: { start: 0, end: text.length }, how: ["not_displayed"] }]);
 });

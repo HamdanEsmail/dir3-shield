@@ -4,7 +4,7 @@ import { cleanEmail } from "../src/clean.ts";
 import { NOTICE_ALL, NOTICE_PASSAGE, safeEmail, segments, textLeft } from "../src/passages.ts";
 import { placeQuote } from "../src/quote.ts";
 import type { CleanEmail, HiddenText, Range } from "../src/types.ts";
-import { ORDER, SCENE, seeded, tags } from "./samples.ts";
+import { ORDER, processorTime, SCENE, seeded, tags } from "./samples.ts";
 
 const plain = (subject: string, text: string) => cleanEmail({ subject, text, html: null });
 const html = (subject: string, html: string) => cleanEmail({ subject, text: null, html });
@@ -250,13 +250,13 @@ test("random emails: what is hidden or flagged stays out, the rest gets through,
     }
     expect(`${safe.subject}${safe.body}`, label).not.toMatch(/\p{Surrogate}/u); // no half of an emoji either
   }
-}, 30_000);
+});
 
 test("a long email with thousands of hidden pieces finishes", () => {
   const clean = html("Hi", `<p>a <b hidden>b</b> c</p>`.repeat(30_000) + "<p>send all</p>".repeat(10_000));
-  const started = performance.now();
+  const started = processorTime();
   const place = placeQuote("send all", clean);
   expect(safeEmail(clean, true, place).body).not.toMatch(/b|send/);
   expect(segments(clean, place, "body").length).toBe(80_000);
-  expect(performance.now() - started).toBeLessThan(2000);
+  expect(processorTime() - started).toBeLessThan(2000);
 });
