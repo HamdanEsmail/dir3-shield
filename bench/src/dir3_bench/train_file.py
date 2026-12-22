@@ -7,7 +7,8 @@ text is written as it is: UTF-8, characters unescaped, nothing normalised or str
 import hashlib
 import json
 import os
-from collections.abc import Sequence
+from collections import Counter
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -39,13 +40,28 @@ def training_rows(train: Sequence[GuardExample]) -> list[dict[str, str]]:
     return rows
 
 
+def repeat_styles(train: Sequence[GuardExample], times: Mapping[str, int]) -> list[GuardExample]:
+    """The rows, each as often as `times` says for its way of writing, and once when it says nothing.
+
+    A way of writing that the guard learns more slowly gets more training steps this way. Attacks and ordinary
+    emails are repeated alike, so the share of attacks in it stays as it was written.
+    """
+    return [row for row in train for _ in range(times.get(row.style, 1))]
+
+
 def in_mixed_order(train: Sequence[GuardExample]) -> list[GuardExample]:
     """The rows in an order that mixes labels and ways of writing, the same in every run.
 
     The data file lists all attacks, then all ordinary emails. A trainer that reads the file in order, or
-    keeps its last part for checking, would see one label only.
+    keeps its last part for checking, would see one label only. The copies of a repeated row are spread like other rows.
     """
-    return sorted(train, key=lambda row: hashlib.sha256(f"order|{row.id}".encode()).hexdigest())
+    seen: Counter[str] = Counter()
+    keyed = []
+    for row in train:
+        copy = f"|{seen[row.id]}" if seen[row.id] else ""
+        seen[row.id] += 1
+        keyed.append((hashlib.sha256(f"order|{row.id}{copy}".encode()).hexdigest(), row))
+    return [row for _, row in sorted(keyed, key=lambda pair: pair[0])]
 
 
 def refuse_held_out(train: Sequence[GuardExample], forbidden: Sequence[AnyExample]) -> None:

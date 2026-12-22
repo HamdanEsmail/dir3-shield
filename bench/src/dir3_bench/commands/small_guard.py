@@ -31,7 +31,13 @@ from dir3_bench.paths import bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema import STYLES, Example
 from dir3_bench.schema_v2 import AnyExample, GuardExample, load_any, load_guard_examples
-from dir3_bench.train_file import build_training_file, in_mixed_order, refuse_held_out, training_file_info
+from dir3_bench.train_file import (
+    build_training_file,
+    in_mixed_order,
+    refuse_held_out,
+    repeat_styles,
+    training_file_info,
+)
 
 DATASET_NAME = "dir3-guard-v1"
 
@@ -66,7 +72,8 @@ def _guard_train_file(args: argparse.Namespace) -> int:
         marks: dict[str, int] = {}
         if args.everyday_marks:
             train, marks = with_everyday_marks(train)
-        info = build_training_file(in_mixed_order(train), args.out, forbidden)
+        rows = in_mixed_order(repeat_styles(train, dict(args.repeat)))
+        info = build_training_file(rows, args.out, forbidden)
     except (OSError, ValueError) as err:
         print(err)
         return 1
@@ -360,6 +367,14 @@ def register(subparsers) -> None:
         action="store_true",
         help="add tags, postscripts and quotation marks so that no mark alone gives an attack away",
     )
+    train_file.add_argument(
+        "--repeat",
+        type=_style_times,
+        action="append",
+        default=[],
+        metavar="STYLE=N",
+        help="put every row of this way of writing in N times; give it once per way of writing",
+    )
     train_file.set_defaults(func=_guard_train_file)
 
     upload_parser = subparsers.add_parser("adaption-upload", help="upload the training file to Adaption, once")
@@ -398,6 +413,16 @@ def register(subparsers) -> None:
         command.add_argument(
             "--adapter", type=Path, help="adapter folder (default: models/guard_v1/adapter in the bench folder)"
         )
+
+
+def _style_times(text: str) -> tuple[str, int]:
+    """An argparse type for "arabizi=3": a way of writing and how often its rows go in."""
+    style, _, times = text.partition("=")
+    if style not in STYLES:
+        raise argparse.ArgumentTypeError(f"no way of writing named {style!r}; there are {', '.join(STYLES)}")
+    if not (times.isascii() and times.isdigit() and int(times) >= 2):
+        raise argparse.ArgumentTypeError(f"needs a whole number from 2 on, not {text!r}")
+    return style, int(times)
 
 
 def _above_zero(kind: type) -> Callable[[str], int | float]:

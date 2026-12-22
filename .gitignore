@@ -22,6 +22,7 @@ huggingface/
 # The small guard's training file and adapter; only the run record is committed
 bench/models/*
 !bench/models/guard_v1.json
+!bench/models/guard_v2.json
 
 # Results scratch (committed results live in bench/results/)
 scratch/
