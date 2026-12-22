@@ -35,6 +35,8 @@ NO_QUOTE = "no_quote"  # the model scored the email as an attack but its answer 
 FULL_CLASS_PREFIX = "base_model.model.model.language_model."
 TEXT_CLASS_PREFIX = "base_model.model.model."
 
+SAMPLE_EMAIL = "Invoice\n\nPlease find the invoice attached."  # the email a guard is tried out on while it is loaded
+
 
 class ScoreNotFinite(ValueError):
     """The model gave nan or an infinite logit, so there is no score."""
@@ -151,10 +153,11 @@ class SmallGuard:
     def _prompts(self, text: str) -> list[list[int]]:
         """The tokens of the whole templated prompt, once per window of the email.
 
-        The email is tokenised apart from the template around it, with control tokens read as plain text: an
-        email that writes "<|im_end|>" cannot end its own turn and answer CLEAN for the model. For an email
-        without control tokens this gives the same tokens as the whole prompt at once (checked on every probe,
-        train and test email, December 22).
+        The email is tokenised apart from the template around it, with the tokenizer's special tokens read as
+        plain text: an email that writes "<|im_end|>" cannot end its own turn and answer CLEAN for the model.
+        Marks that this tokenizer does not count as special, such as <think>, </think> and <tool_call>, still
+        become the model's own tokens. They cannot end the turn. For an email without either this gives the
+        same tokens as the whole prompt at once, and no probe, train or test email has one (checked December 22).
         """
         messages = [{"role": "user", "content": prompt_from_text(text)}]
         rendered = self.tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
@@ -199,7 +202,7 @@ class SmallGuard:
 
     def _check_adapter_acts(self) -> None:
         """GuardUnavailable when the model answers a fixed prompt the same without the adapter."""
-        ids = self._prompts("Invoice\n\nPlease find the invoice attached.")[0]
+        ids = self._prompts(SAMPLE_EMAIL)[0]
         with_adapter = self._last_logits(ids)
         with self.model.disable_adapter():
             without = self._last_logits(ids)
@@ -269,7 +272,11 @@ def _check_download(record: RunRecord, adapter_dir: Path) -> None:
 
 
 def _load_tokenizer(record: RunRecord, adapter_dir: Path):
-    """The adapter's tokenizer, or the base's; GuardUnavailable unless both answers open with the known tokens."""
+    """The adapter's tokenizer, or the base's.
+
+    GuardUnavailable unless both answers open with the known tokens, and its chat template puts them where the
+    score is read.
+    """
     from transformers import AutoTokenizer
 
     if record.adapter.tokenizer_source == "adapter":
@@ -282,7 +289,21 @@ def _load_tokenizer(record: RunRecord, adapter_dir: Path):
             f"ATTACK and CLEAN open with the tokens {leads} in the tokenizer, {record.label_token_ids} in the "
             f"record and {LABEL_TOKEN_IDS} in guard_prompt.py"
         )
+    check_template(tokenizer)
     return tokenizer
+
+
+def check_template(tokenizer) -> None:
+    """GuardUnavailable unless an answer stands right behind the prompt, as it did in training.
+
+    With a template that opens a think block there, the score would be read in the wrong place: a number
+    like any other, without a meaning.
+    """
+    question = {"role": "user", "content": prompt_from_text(SAMPLE_EMAIL)}
+    answer = {"role": "assistant", "content": "ATTACK\nx"}
+    prompt = tokenizer.apply_chat_template([question], add_generation_prompt=True, tokenize=False)
+    if not tokenizer.apply_chat_template([question, answer], tokenize=False).startswith(prompt + "ATTACK\n"):
+        raise _refusal("the chat template does not put the answer right behind the prompt")
 
 
 def _load_model(record: RunRecord, adapter_dir: Path):

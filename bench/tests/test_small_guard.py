@@ -351,6 +351,16 @@ def test_record_mismatch_is_refused(tmp_path, monkeypatch):
     assert "model" not in [kind for kind, *_ in tiny.loaded]
 
 
+@pytest.mark.parametrize("prompt_end", ["<think>\n", "", "<think>\n\n</think>\n\nMy answer: "])
+def test_a_template_that_does_not_put_the_answer_behind_the_prompt_is_refused(tmp_path, monkeypatch, prompt_end):
+    """The score is read at the end of the prompt. Inside an open think block it would be a number without meaning."""
+    tiny = tiny_qwen2(tmp_path)
+    tiny.install(monkeypatch)
+    tiny.tokenizer = WordTokenizer(prompt_end=prompt_end)
+    assert refusal(tiny) == "guard_v1: the chat template does not put the answer right behind the prompt"
+    assert [kind for kind, *_ in tiny.loaded] == ["tokenizer"]  # refused before the 8 GB model is loaded
+
+
 def test_a_failed_load_gives_one_line_without_secrets(tmp_path, monkeypatch):
     import transformers
 

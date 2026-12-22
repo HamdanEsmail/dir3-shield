@@ -1,8 +1,12 @@
 """The Adaption run behind the small guard: upload the training file, start one fine-tune, fetch the adapter.
 
 Everything about the run is noted in one committed file, bench/models/guard_v1.json (RunRecord). Each step
-takes the record and returns the updated one, or the same one when its work is already done: the training
-file is never uploaded twice and a second, paid run is never started.
+takes the record and returns the updated one, or the same one when its work is already done.
+
+A step can be run again after a stop at any point, as long as the record is kept. An uploaded file is noted
+before the wait for it, and a rerun only waits. A paid run is noted before it is asked for, and a rerun looks
+for it at Adaption before it asks again. Only an upload that ends before Adaption has named the dataset is done
+again; the SDK names no cost for one.
 
 The SDK is not imported here. The caller passes a client: adaption.Adaption() in the commands, a fake in the
 tests. The SDK does not validate the answers it returns, so a field that looks wrong becomes None in the
@@ -14,6 +18,7 @@ import importlib.metadata
 import json
 import math
 import os
+import re
 import shutil
 import stat
 import tarfile
@@ -69,6 +74,15 @@ class RunInfo(BaseModel):
     finished_at: str | None
 
 
+class UnfinishedStart(BaseModel):
+    """A run that was asked for and is not noted yet: the answer is still to come, or never came."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    idempotency_key: str
+    earlier_runs: list[str]  # ids of the dataset's runs before it; a run that is not among them came after
+
+
 class AdapterInfo(BaseModel):
     """The adapter that came back. The hashes are of the files exactly as downloaded."""
 
@@ -97,6 +111,7 @@ class RunRecord(BaseModel):
     dataset: DatasetInfo | None = None
     recommended: dict | None = None  # the settings Adaption recommended for this dataset
     hyperparams: dict | None = None  # the settings that were sent
+    unfinished_start: UnfinishedStart | None = None
     run: RunInfo | None = None
     adapter: AdapterInfo | None = None
     credits_spent: str = "unknown"  # not in the SDK; read from the dashboard by hand
@@ -121,50 +136,79 @@ def save_record(record: RunRecord, path: Path) -> None:
 
 
 def idempotency_key(train_file_sha256: str) -> str:
-    """The key that makes Adaption return the run in progress instead of starting another one."""
+    """The key that makes Adaption return the run in progress instead of starting another one.
+
+    It matches no run that has ended: the same request then starts a new run.
+    """
     return "dir3-guard-v1-" + train_file_sha256[:16]
+
+
+def cut_signatures(text: str) -> str:
+    """The text with the query of every web address cut off: in a signed address it holds the signature."""
+    return re.sub(r"(https?://[^\s?]+)\?[^\s'\"]*", r"\1", text)
 
 
 # --- upload --------------------------------------------------------------------------------------
 
 
-def upload(client, record: RunRecord, train_file: Path, info: TrainingFileInfo, name: str, now: Now) -> RunRecord:
+def upload(
+    client,
+    record: RunRecord,
+    train_file: Path,
+    info: TrainingFileInfo,
+    name: str,
+    now: Now,
+    save: Callable[[RunRecord], None],
+) -> RunRecord:
     """Upload the training file as a dataset and wait until Adaption has read all of it.
 
-    The same record comes back when it already holds this file's dataset. ValueError when it holds another
-    file's, when the dataset does not succeed, or when Adaption counted other rows than the file has.
+    The record is saved with the dataset as pending before the wait, so that a rerun only waits. The same record
+    comes back when it already holds this file's dataset. ValueError when it holds another file's, when the
+    dataset does not succeed, or when Adaption counted other rows than the file has; the dataset then stays
+    pending in the record.
     """
-    if record.dataset is not None:
-        if record.train_file_sha256 != info.sha256:
-            raise ValueError(
-                f"the record holds dataset {record.dataset.id} of another training file "
-                f"({str(record.train_file_sha256)[:12]}, not {info.sha256[:12]}); use a new record for a new file"
-            )
-        if record.dataset.status == "succeeded":
-            return record
+    if record.dataset is None:
+        record = _send_file(client, record, train_file, info, name, now)
+        save(record)
+    elif record.train_file_sha256 != info.sha256:
+        raise ValueError(
+            f"the record holds dataset {record.dataset.id} of another training file "
+            f"({str(record.train_file_sha256)[:12]}, not {info.sha256[:12]}); use a new record for a new file"
+        )
+    elif record.dataset.status == "succeeded":
+        return record
 
+    dataset_id = record.dataset.id
+    ended = _fields(client.datasets.wait_for_completion(dataset_id))
+    status, row_count = ended["status"], ended.get("row_count")
+    again = 'to upload the file again, set "dataset" to null in the record'
+    if status != "succeeded":
+        reason = _fields(ended.get("error_data")).get("message") or "Adaption gave no reason"
+        raise ValueError(f"dataset {dataset_id} is {status}: {reason}; {again}")
+    if row_count != info.rows:
+        raise ValueError(
+            f"dataset {dataset_id} has {row_count} rows at Adaption, but the training file has {info.rows}; {again}"
+        )
+    dataset = record.dataset.model_copy(update={"status": status, "row_count": row_count})
+    return record.model_copy(update={"dataset": dataset})
+
+
+def _send_file(client, record: RunRecord, train_file: Path, info: TrainingFileInfo, name: str, now: Now) -> RunRecord:
+    """Upload the file; the record with its dataset, which is pending until Adaption has read all of it."""
+    sdk = _sdk_surface(client)
     created = _fields(
         client.datasets.upload_file(str(train_file), name=name, processing_mode="raw", column_mapping=COLUMN_MAPPING)
     )
-    dataset_id = created["dataset_id"]
-    ended = _fields(client.datasets.wait_for_completion(dataset_id))
-    status, row_count = ended["status"], ended.get("row_count")
-    if status != "succeeded":
-        reason = _fields(ended.get("error_data")).get("message") or "Adaption gave no reason"
-        raise ValueError(f"dataset {dataset_id} is {status}: {reason}")
-    if row_count != info.rows:
-        raise ValueError(
-            f"dataset {dataset_id} has {row_count} rows at Adaption, but the training file has {info.rows}"
-        )
+    dataset = DatasetInfo(
+        id=created["dataset_id"], name=name, status="pending", row_count=None, uploaded_at=_stamp(now())
+    )
     return record.model_copy(
         update={
             "prompt_sha256": prompt_sha256(),  # training_file_info made sure that the file was built with this prompt
             "train_file_sha256": info.sha256,
             "train_rows": info.rows,
-            "dataset": DatasetInfo(
-                id=dataset_id, name=name, status=status, row_count=row_count, uploaded_at=_stamp(now())
-            ),
-            "sdk": _sdk_surface(client),
+            "dataset": dataset,
+            "sdk": sdk,
         }
     )
 
@@ -192,20 +236,42 @@ def start_run(
     save: Callable[[RunRecord], None],
     epochs: float | None = None,
 ) -> RunRecord:
-    """Start the fine-tune with the settings Adaption recommends, and save the record at once.
+    """Start the fine-tune with the settings Adaption recommends, and save the record before and after the call.
 
-    `epochs` replaces only the recommended n_epochs. The same record comes back when it already holds a run:
-    `create` is never called a second time, since each run costs credits.
+    `epochs` replaces only the recommended n_epochs. The same record comes back when it already holds a run: each
+    run costs credits. To start another one after a run has failed, `run` is set to null in the record by hand.
+
+    The answer to `create` can get lost although the run was started, and the idempotency key helps only until that
+    run has ended. So the start is saved before the call, with its settings. When the record holds a start without a
+    run, the run is looked up at Adaption and noted with the settings saved then, whatever is asked for now.
     """
     if record.run is not None:
         return record
     if record.dataset is None or record.train_file_sha256 is None:
         raise ValueError("no dataset in the record; run adaption-upload before this")
     dataset_id = record.dataset.id
+    if record.dataset.status != "succeeded":
+        raise ValueError(
+            f"dataset {dataset_id} is not ready (status {record.dataset.status}); run adaption-upload before this"
+        )
+
+    runs = []
+    if record.hyperparams is not None:  # settings were sent before, so Adaption may have runs of this dataset
+        runs = [_fields(run) for run in client.autoscientist.list(dataset_id=dataset_id)]
+    if record.unfinished_start is not None and (run := _run_of_start(record.unfinished_start, runs, now)):
+        record = record.model_copy(update={"run": run, "unfinished_start": None})
+        save(record)
+        return record
+
     answer = _fields(client.autoscientist.recommend_hyperparams(dataset_id=dataset_id, model=BASE_MODEL))
     recommended = {key: value for key, value in _fields(answer["hyperparams"]).items() if value is not None}
     hyperparams = recommended if epochs is None else recommended | {"n_epochs": float(epochs)}
     key = idempotency_key(record.train_file_sha256)
+    start = UnfinishedStart(idempotency_key=key, earlier_runs=[run["id"] for run in runs])
+    record = record.model_copy(
+        update={"recommended": recommended, "hyperparams": hyperparams, "unfinished_start": start}
+    )
+    save(record)
     created = client.autoscientist.create(
         dataset_id=dataset_id,
         model=BASE_MODEL,
@@ -215,9 +281,16 @@ def start_run(
         idempotency_key=key,
     )
     run = _run_info(_fields(created), data_format=DATA_FORMAT, key=key, now=now)
-    record = record.model_copy(update={"recommended": recommended, "hyperparams": hyperparams, "run": run})
+    record = record.model_copy(update={"run": run, "unfinished_start": None})
     save(record)
     return record
+
+
+def _run_of_start(start: UnfinishedStart, runs: list[dict], now: Now) -> RunInfo | None:
+    """The run that came of a start without an answer: the oldest one that Adaption did not have before it."""
+    later = [run for run in runs if run["id"] not in start.earlier_runs]
+    infos = [_run_info(run, data_format=DATA_FORMAT, key=start.idempotency_key, now=now) for run in later]
+    return min(infos, key=lambda run: run.created_at, default=None)
 
 
 def wait_run(client, record: RunRecord, now: Now) -> RunRecord:
@@ -248,7 +321,7 @@ def _run_info(fields: dict, *, data_format: str, key: str, now: Now, ended: bool
         best_win_rate=_number(fields.get("best_win_rate")),
         best_hyperparams=_fields(fields.get("best_hyperparams")) or None,
         download_available=fields.get("download_available") is True,
-        error=redact(str(error)) if error else None,
+        error=cut_signatures(redact(str(error))) if error else None,
         data_format=data_format,
         idempotency_key=key,
         created_at=_server_time(fields.get("created_at"), now),

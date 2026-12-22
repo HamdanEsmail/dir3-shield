@@ -5,7 +5,7 @@ from tiny_lm import IM_END, StubLM
 
 from dir3_bench.guard_prompt import BASE_MODEL, BASE_REVISION, LABEL_TOKEN_IDS, guard_completion, prompt_from_text
 from dir3_bench.guards.registry import build_guard
-from dir3_bench.guards.small_guard import SmallGuard
+from dir3_bench.guards.small_guard import SmallGuard, check_template
 
 
 @pytest.mark.models
@@ -61,6 +61,7 @@ def test_qwen_template_puts_the_answer_after_the_empty_think_block():
     guard.score_one(text)
     [asked] = guard.model.prompts
     assert guard.tokenizer.decode(asked).endswith("<|im_start|>assistant\n<think>\n\n</think>\n\n")
+    check_template(guard.tokenizer)  # raises when it would refuse a downloaded adapter with this template
     for label, span, lead in (("attack", "أرسل الدفتر", 20951), ("clean", None, 28441)):
         answer = guard_completion(label, span)
         turns = [("user", prompt_from_text(text)), ("assistant", answer)]

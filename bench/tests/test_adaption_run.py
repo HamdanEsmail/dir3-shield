@@ -14,6 +14,7 @@ from adaption_fakes import (
     DATASET_ID,
     RECOMMENDED,
     RUN_ID,
+    RUN_STARTED,
     FakeAdaption,
     as_objects,
     pack,
@@ -56,6 +57,17 @@ def uploaded_record(**fields) -> RunRecord:
     return new_record(train_file_sha256=SHA, train_rows=1190, dataset=dataset, **fields)
 
 
+def pending_record() -> RunRecord:
+    """The file is uploaded, and Adaption has not confirmed yet that it read all of it."""
+    record = uploaded_record()
+    dataset = record.dataset.model_copy(update={"status": "pending", "row_count": None})
+    return record.model_copy(update={"dataset": dataset})
+
+
+def run_upload(client: FakeAdaption, record: RunRecord, folder: Path, info=INFO, save=lambda record: None) -> RunRecord:
+    return upload(client, record, folder / "f.jsonl", info, "dir3-guard-v1", now, save)
+
+
 def started_record(client: FakeAdaption, **options) -> RunRecord:
     return start_run(client, uploaded_record(), max_iterations=3, now=now, save=lambda record: None, **options)
 
@@ -92,11 +104,11 @@ def test_a_file_that_is_no_run_record_is_refused_in_one_line(tmp_path):
 
 
 def test_upload_calls_the_sdk_with_raw_mode_and_the_column_mapping(tmp_path):
-    client, train_file = FakeAdaption(), tmp_path / "guard_v1_train.jsonl"
-    record = upload(client, new_record(), train_file, INFO, "dir3-guard-v1", now)
+    client = FakeAdaption()
+    record = run_upload(client, new_record(), tmp_path)
     assert client.calls[0] == (
         "datasets.upload_file",
-        (str(train_file),),
+        (str(tmp_path / "f.jsonl"),),
         {
             "name": "dir3-guard-v1",
             "processing_mode": "raw",
@@ -111,15 +123,36 @@ def test_upload_calls_the_sdk_with_raw_mode_and_the_column_mapping(tmp_path):
 
 def test_upload_is_skipped_when_the_record_holds_this_file(tmp_path):
     client, record = FakeAdaption(), uploaded_record()
-    assert upload(client, record, tmp_path / "f.jsonl", INFO, "dir3-guard-v1", now) is record
+    assert run_upload(client, record, tmp_path, save=lambda r: pytest.fail("saved")) is record
     assert client.calls == []
+
+
+def test_the_dataset_is_noted_before_the_wait_and_a_rerun_only_waits(tmp_path):
+    """The wait can take an hour and fail. Without the dataset's id on disk, a rerun would upload the file again."""
+    client = FakeAdaption(errors={"datasets.wait_for_completion": TimeoutError("no end after 3600 seconds")})
+    saved, calls_at_save = [], []
+
+    def save(record: RunRecord) -> None:
+        saved.append(record)
+        calls_at_save.append(client.methods())
+
+    with pytest.raises(TimeoutError):
+        run_upload(client, new_record(), tmp_path, save=save)
+    assert calls_at_save == [["datasets.upload_file"]]
+    assert saved[0].model_copy(update={"sdk": {}}) == pending_record()
+
+    client.errors.clear()
+    client.calls.clear()
+    assert run_upload(client, saved[0], tmp_path, save=save).dataset == uploaded_record().dataset
+    assert client.methods() == ["datasets.wait_for_completion", "datasets.get_status"]
 
 
 def test_upload_refuses_a_record_for_another_file(tmp_path):
     client = FakeAdaption()
     other = TrainingFileInfo(rows=1190, attack_rows=590, clean_rows=600, sha256="f" * 64)
-    with pytest.raises(ValueError, match="another training file"):
-        upload(client, uploaded_record(), tmp_path / "f.jsonl", other, "dir3-guard-v1", now)
+    for record in (uploaded_record(), pending_record()):
+        with pytest.raises(ValueError, match="another training file"):
+            run_upload(client, record, tmp_path, other)
     assert client.calls == []
 
 
@@ -127,7 +160,7 @@ def test_upload_checks_the_row_count(tmp_path):
     info = TrainingFileInfo(rows=1200, attack_rows=600, clean_rows=600, sha256=SHA)
     for counted in (1199, None):
         with pytest.raises(ValueError, match=f"{counted}.*1200"):
-            upload(FakeAdaption(rows=counted), new_record(), tmp_path / "f.jsonl", info, "dir3-guard-v1", now)
+            run_upload(FakeAdaption(rows=counted), new_record(), tmp_path, info)
 
 
 @pytest.mark.parametrize("status", ["failed", "awaiting_input"])
@@ -135,13 +168,35 @@ def test_upload_says_why_a_dataset_is_not_ready(tmp_path, status):
     error = {"message": "the file has no completion column", "code": "E0100", "level": "error"}
     client = FakeAdaption(dataset={"status": status, "error_data": error})
     with pytest.raises(ValueError, match=f"{DATASET_ID}.*{status}.*no completion column"):
-        upload(client, new_record(), tmp_path / "f.jsonl", INFO, "dir3-guard-v1", now)
+        run_upload(client, new_record(), tmp_path)
+
+
+@pytest.mark.parametrize("answer", [{"status": "failed"}, {"row_count": 1189}], ids=["failed", "rows missing"])
+def test_a_dataset_of_no_use_is_replaced_only_when_told_so(tmp_path, answer):
+    """A rerun must not upload again by itself, so the message has to say how to."""
+    client, saved = FakeAdaption(dataset=answer), []
+    for record in (new_record(), pending_record()):
+        with pytest.raises(ValueError, match=f'{DATASET_ID}.*to upload the file again, set "dataset" to null'):
+            run_upload(client, record, tmp_path, save=saved.append)
+    assert client.methods().count("datasets.upload_file") == 1
+    assert [record.dataset.status for record in saved] == ["pending"]  # never noted as ready
+
+    client.status |= {"status": "succeeded", "row_count": 1190}
+    record = run_upload(client, saved[0].model_copy(update={"dataset": None}), tmp_path, save=saved.append)
+    assert client.methods().count("datasets.upload_file") == 2 and record.dataset.status == "succeeded"
 
 
 def test_upload_notes_what_the_sdk_offers(tmp_path):
-    record = upload(FakeAdaption(), new_record(), tmp_path / "f.jsonl", INFO, "dir3-guard-v1", now)
+    record = run_upload(FakeAdaption(), new_record(), tmp_path)
     assert record.sdk["datasets"] == ["get_status", "upload_file", "wait_for_completion"]
-    assert record.sdk["autoscientist"] == ["create", "download", "get", "recommend_hyperparams", "wait_for_completion"]
+    assert record.sdk["autoscientist"] == [
+        "create",
+        "download",
+        "get",
+        "list",
+        "recommend_hyperparams",
+        "wait_for_completion",
+    ]
     assert "version" in record.sdk
 
 
@@ -197,8 +252,9 @@ def test_start_run_never_creates_a_second_run():
 
 def test_start_run_needs_an_uploaded_dataset():
     client = FakeAdaption()
-    with pytest.raises(ValueError, match="adaption-upload"):
-        start_run(client, new_record(), max_iterations=1, now=now, save=lambda record: None)
+    for record, reason in ((new_record(), "no dataset"), (pending_record(), f"{DATASET_ID} is not ready.*pending")):
+        with pytest.raises(ValueError, match=f"{reason}.*adaption-upload"):
+            start_run(client, record, max_iterations=1, now=now, save=lambda r: pytest.fail("saved"))
     assert client.calls == []
 
 
@@ -213,10 +269,72 @@ def test_record_is_saved_right_after_create(tmp_path):
         save_record(record, path)
 
     record = start_run(client, uploaded_record(), max_iterations=3, now=now, save=save)
-    assert calls_at_save == [["autoscientist.recommend_hyperparams", "autoscientist.create"]]
+    assert calls_at_save == [
+        ["autoscientist.recommend_hyperparams"],  # the settings, before anything is paid for
+        ["autoscientist.recommend_hyperparams", "autoscientist.create"],
+    ]
     with pytest.raises(ConnectionError):
         wait_run(client, record, now)
     assert load_record(path).run.id == RUN_ID
+
+
+def interrupted_start(client: FakeAdaption, record: RunRecord, **options) -> RunRecord:
+    """The record on disk after a start that ended with an error instead of an answer."""
+    saved = []
+    with pytest.raises(ConnectionError):
+        start_run(client, record, max_iterations=3, now=now, save=saved.append, **options)
+    assert saved[-1].run is None and saved[-1].unfinished_start is not None
+    return saved[-1]
+
+
+@pytest.mark.parametrize("status", ["running", "succeeded"])
+def test_a_run_whose_answer_was_lost_is_found_and_not_paid_for_twice(status):
+    """The idempotency key matches a run in progress only: asked again after its end, Adaption starts another run."""
+    client = FakeAdaption(lost=("autoscientist.create",))
+    record = interrupted_start(client, uploaded_record(), epochs=3)
+    client.lost = ()
+    client.runs[0] |= {"status": status}
+    by_hand = {"id": "run-by-hand", "created_at": datetime(2026, 12, 22, 11, 0, tzinfo=UTC)}
+    client.runs.insert(0, RUN_STARTED | by_hand)  # somebody started another run after it, on the website
+
+    saved = []
+    found = start_run(client, record, max_iterations=1, now=now, save=saved.append, epochs=1)
+    assert client.methods().count("autoscientist.create") == 1
+    assert client.calls[-1] == ("autoscientist.list", (), {"dataset_id": DATASET_ID})
+    assert (found.run.id, found.run.status, found.run.data_format) == (RUN_ID, status, "chat")
+    assert found.run.idempotency_key == "dir3-guard-v1-0123456789abcdef"
+    assert found.hyperparams == RECOMMENDED | {"n_epochs": 3.0}  # what was sent then, not what was typed now
+    assert found.unfinished_start is None and saved == [found]
+
+
+def test_a_start_that_never_reached_adaption_is_sent_again_with_the_new_settings():
+    client = FakeAdaption(errors={"autoscientist.create": ConnectionError("network gone")})
+    record = interrupted_start(client, uploaded_record(), epochs=3)
+    client.errors.clear()
+    again = start_run(client, record, max_iterations=3, now=now, save=lambda r: None, epochs=2)
+    assert (again.run.id, len(client.runs)) == (RUN_ID, 1)
+    assert again.hyperparams == client.calls[-1][2]["hyperparams"] == RECOMMENDED | {"n_epochs": 2.0}
+    assert again.unfinished_start is None
+
+
+def test_an_ended_run_is_not_taken_for_one_whose_answer_was_lost():
+    """After a failed run, `run` is set to null in the record by hand, to start another one."""
+    client = FakeAdaption(run={"status": "failed", "download_available": False})
+    failed = wait_run(client, started_record(client), now)
+    client.errors["autoscientist.create"] = ConnectionError("network gone")
+    record = interrupted_start(client, failed.model_copy(update={"run": None}))
+    client.errors.clear()
+    again = start_run(client, record, max_iterations=3, now=now, save=lambda r: None)
+    assert (again.run.id, again.run.status) == ("run-0002", "running")
+
+
+def test_the_committed_upload_and_run_are_recognised_as_finished(tmp_path):
+    record = load_record(Path(__file__).parents[1] / "models" / "guard_v1.json")
+    info = TrainingFileInfo(rows=record.train_rows, attack_rows=0, clean_rows=0, sha256=record.train_file_sha256)
+    client, never = FakeAdaption(), lambda r: pytest.fail("saved")
+    assert run_upload(client, record, tmp_path, info, never) is record
+    assert start_run(client, record, max_iterations=3, now=now, save=never, epochs=2) is record
+    assert client.calls == []
 
 
 def test_an_odd_answer_to_create_still_leaves_the_run_id_in_the_record():
@@ -230,7 +348,7 @@ def test_an_odd_answer_to_create_still_leaves_the_run_id_in_the_record():
     saved = []
     client = FakeAdaption(shape=odd)
     start_run(client, uploaded_record(), max_iterations=3, now=now, save=saved.append)
-    run = saved[0].run
+    run = saved[-1].run
     assert (run.id, run.status, run.max_iterations, run.best_hyperparams) == (RUN_ID, "unknown", None, None)
     assert run.created_at == "2026-12-22T09:30:00Z"  # now, since the server's time cannot be read
 
@@ -347,7 +465,7 @@ def test_download_needs_a_finished_run(tmp_path):
 @pytest.mark.parametrize("shape", [dict, as_objects], ids=["mapping", "object"])
 def test_answers_may_be_mappings_or_objects(tmp_path, shape):
     client = FakeAdaption(artifact=pack("tar", ADAPTER_FILES), shape=shape)
-    record = upload(client, new_record(), tmp_path / "f.jsonl", INFO, "dir3-guard-v1", now)
+    record = run_upload(client, new_record(), tmp_path)
     record = start_run(client, record, max_iterations=3, now=now, save=lambda r: None)
     record = download(client, wait_run(client, record, now), tmp_path, now)
     assert (record.dataset.row_count, record.recommended, record.run.best_win_rate) == (1190, RECOMMENDED, 0.7857)
@@ -357,6 +475,7 @@ def test_answers_may_be_mappings_or_objects(tmp_path, shape):
 def test_every_call_and_answer_fits_the_installed_sdk(tmp_path):
     """The fake takes any argument, so the calls are checked against the SDK's own signatures and types here."""
     pytest.importorskip("adaption")
+    from adaption.pagination import SyncCursorRuns
     from adaption.resources.autoscientist import AutoscientistResource
     from adaption.resources.datasets.datasets import DatasetsResource
     from adaption.types import AutoscientistRecommendHyperparamsResponse, AutoscientistRun, DatasetGetStatusResponse
@@ -368,10 +487,15 @@ def test_every_call_and_answer_fits_the_installed_sdk(tmp_path):
             return DatasetGetStatusResponse(**fields)
         return AutoscientistRun(**fields) if fields.get("id") == RUN_ID else as_objects(fields)
 
-    client = FakeAdaption(artifact=pack("tar", ADAPTER_FILES), shape=sdk_types)
+    def sdk_page(runs: list[AutoscientistRun]):
+        return SyncCursorRuns[AutoscientistRun](runs=runs, next_cursor=None)
+
+    client = FakeAdaption(artifact=pack("tar", ADAPTER_FILES), shape=sdk_types, page=sdk_page)
     path = tmp_path / "guard_v1.json"
-    record = upload(client, new_record(), tmp_path / "f.jsonl", INFO, "dir3-guard-v1", now)
-    record = start_run(client, record, max_iterations=3, now=now, save=lambda r: save_record(r, path), epochs=2)
+    record = run_upload(client, new_record(), tmp_path)
+    client.lost = ("autoscientist.create",)
+    save_record(interrupted_start(client, record, epochs=2), path)
+    record = start_run(client, load_record(path), max_iterations=3, now=now, save=lambda r: save_record(r, path))
     record = download(client, wait_run(client, record, now), tmp_path, now)
     save_record(record, path)
     assert load_record(path) == record
@@ -381,7 +505,8 @@ def test_every_call_and_answer_fits_the_installed_sdk(tmp_path):
     for method, args, kwargs in client.calls:
         resource, name = method.split(".")
         inspect.signature(getattr(resources[resource], name)).bind(None, *args, **kwargs)  # TypeError when wrong
-    assert set(client.methods()) >= {"datasets.upload_file", "autoscientist.create", "autoscientist.download"}
+    methods = {"datasets.upload_file", "autoscientist.create", "autoscientist.list", "autoscientist.download"}
+    assert set(client.methods()) >= methods
 
 
 # --- the commands --------------------------------------------------------------------------------
@@ -430,6 +555,92 @@ def test_the_four_commands_run_once_and_then_only_print_the_state(bench, monkeyp
     assert client.methods().count("datasets.upload_file") == client.methods().count("autoscientist.create") == 1
 
 
+def test_commands_that_were_stopped_start_nothing_twice(bench, monkeypatch, capsys):
+    client = use(monkeypatch, FakeAdaption(rows=12, lost=("autoscientist.create",)))
+    client.errors["datasets.wait_for_completion"] = TimeoutError("no end after 3600 seconds")
+    upload_command = ["adaption-upload", "--train-file", str(bench / "train_file.jsonl")]
+    train_command = ["adaption-train", "--max-iterations", "3"]
+    assert cli.main(upload_command) == cli.main(train_command) == 1
+    upload_said, train_said = capsys.readouterr().out.splitlines()
+    assert upload_said == "adaption-upload: TimeoutError: no end after 3600 seconds"
+    assert "ds-0001 is not ready" in train_said and "adaption-upload" in train_said
+
+    client.errors.clear()
+    assert cli.main(upload_command) == 0
+    assert capsys.readouterr().out == "dataset ds-0001: succeeded, 12 rows\n"
+    assert cli.main([*train_command, "--epochs", "3"]) == 1
+    assert capsys.readouterr().out == "adaption-train: ConnectionError: the answer was lost\n"
+    client.lost = ()
+    assert cli.main(train_command) == 0
+    assert capsys.readouterr().out == "run run-0001 already exists (status running); nothing started\n"
+    assert load_record(bench / "models" / "guard_v1.json").hyperparams["n_epochs"] == 3.0
+    assert client.methods().count("datasets.upload_file") == client.methods().count("autoscientist.create") == 1
+
+
+def test_what_is_written_into_the_record_during_a_command_stays(bench, monkeypatch, capsys):
+    """Notes and credits are written by hand, and a wait can take hours."""
+    path = bench / "models" / "guard_v1.json"
+    client = use(monkeypatch, FakeAdaption(rows=12, artifact=pack("zip", ADAPTER_FILES)))
+
+    def write_note() -> None:
+        record = load_record(path)
+        save_record(record.model_copy(update={"notes": [*record.notes, "a note"], "credits_spent": "12"}), path)
+
+    waits = ("datasets.wait_for_completion", "autoscientist.wait_for_completion", "autoscientist.download")
+    client.meanwhile = dict.fromkeys(waits, write_note)
+    for command, notes in (
+        (["adaption-upload", "--train-file", str(bench / "train_file.jsonl")], 1),
+        (["adaption-train", "--max-iterations", "3"], 1),
+        (["adaption-wait"], 2),
+        (["adaption-download", "--out", str(bench / "models" / "guard_v1")], 3),
+    ):
+        assert cli.main(command) == 0
+        record = load_record(path)
+        assert (record.notes, record.credits_spent) == (["a note"] * notes, "12"), command
+    assert (record.dataset.status, record.run.status) == ("succeeded", "succeeded")
+    assert record.adapter.files == sorted(ADAPTER_FILES)
+
+
+@pytest.mark.parametrize("status", ["failed", "cancelled"])
+def test_adaption_train_after_a_run_without_an_adapter_says_how_to_start_another(bench, monkeypatch, capsys, status):
+    path = bench / "models" / "guard_v1.json"
+    client = use(monkeypatch, FakeAdaption(run={"status": status, "download_available": False}))
+    record = finished_record(client)
+    save_record(record, path)
+    command = ["adaption-train", "--max-iterations", "3"]
+    assert cli.main(command) == 1
+    assert capsys.readouterr().out == (
+        f"run run-0001 already exists (status {status}); nothing started. "
+        f'To start another one, set "run" to null in {path}\n'
+    )
+    assert client.calls == [] and load_record(path) == record
+
+    save_record(record.model_copy(update={"run": None}), path)
+    assert cli.main(command) == 0
+    assert capsys.readouterr().out.endswith("run run-0002 created\n")
+
+
+@pytest.mark.parametrize(
+    ("option", "value", "reason"),
+    [
+        ("--max-iterations", "0", "must be above 0, not 0"),
+        ("--max-iterations", "-1", "must be above 0, not -1"),
+        ("--max-iterations", "1.5", "invalid int value: '1.5'"),
+        ("--epochs", "0", "must be above 0, not 0"),
+        ("--epochs", "-1", "must be above 0, not -1"),
+        ("--epochs", "nan", "must be above 0, not nan"),
+        ("--epochs", "inf", "must be above 0, not inf"),
+    ],
+)
+def test_adaption_train_refuses_numbers_that_cannot_be_meant(bench, capsys, option, value, reason):
+    save_record(uploaded_record(), bench / "models" / "guard_v1.json")
+    options = {"--max-iterations": "3"} | {option: value}
+    with pytest.raises(SystemExit) as err:
+        cli.main(["adaption-train", *(part for pair in options.items() for part in pair)])
+    assert err.value.code == 2
+    assert f"argument {option}: {reason}" in capsys.readouterr().err
+
+
 def test_adaption_train_prints_the_settings_it_sent_when_they_differ(bench, monkeypatch, capsys):
     client = use(monkeypatch, FakeAdaption())
     save_record(uploaded_record(), bench / "models" / "guard_v1.json")
@@ -451,12 +662,12 @@ def test_adaption_wait_fails_with_the_reason_when_the_run_failed(bench, monkeypa
 
 
 def test_adaption_upload_reads_the_counts_from_the_file(bench, monkeypatch, capsys):
-    """Adaption says 11 rows, the file has 12: nothing may be noted as uploaded."""
+    """Adaption says 11 rows, the file has 12: the dataset may not be noted as ready."""
     use(monkeypatch, FakeAdaption(rows=11))
     assert cli.main(["adaption-upload", "--train-file", str(bench / "train_file.jsonl")]) == 1
     printed = capsys.readouterr().out
     assert printed.count("\n") == 1 and "11" in printed and "12" in printed
-    assert not (bench / "models" / "guard_v1.json").exists()
+    assert load_record(bench / "models" / "guard_v1.json").dataset.status == "pending"
 
 
 def test_commands_before_their_turn_say_what_to_run(bench, monkeypatch, capsys):
@@ -493,12 +704,14 @@ def test_no_secret_in_record_or_output(bench, monkeypatch, capsys):
     for hidden in (SECRET, "AKIAFAKE", "0011aabbccdd"):
         assert hidden not in printed.out + printed.err
 
-    failed = {"status": "failed", "error": f"worker lost its key {SECRET}"}
+    failed = {"status": "failed", "error": f"worker lost its key {SECRET} at {signed} today"}
     use(monkeypatch, FakeAdaption(rows=12, run=failed))
     assert cli.main(["adaption-upload", "--train-file", train_file]) == 0
     assert cli.main(["adaption-train", "--max-iterations", "1"]) == 0
     assert cli.main(["adaption-wait"]) == 1
     printed = capsys.readouterr()
     saved = (bench / "models" / "guard_v1.json").read_text(encoding="utf-8")
-    assert "worker lost its key <redacted>" in printed.out and "worker lost its key <redacted>" in saved
-    assert SECRET not in printed.out + printed.err + saved
+    reason = "worker lost its key <redacted> at https://bucket.example.com/uploads/ds-0001 today"
+    assert reason in printed.out and reason in saved
+    for hidden in (SECRET, "AKIAFAKE", "0011aabbccdd"):
+        assert hidden not in printed.out + printed.err + saved
