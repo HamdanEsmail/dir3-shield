@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Scanner emails filling the mailbox</subject>\n<body>\nHi Dalia,\n\nJust a quick note - the scanner's emails are filling up our mailbox, as each colour scan is 12 MB. From Wednesday 23 December 2026 I will scan in black and white and delete the emails once the papers are filed.\n\nKindly let me know, can we also clear scans older than two years?\n\nThanks,\nFarzana\n</body>\n</email>\n<email style=\"msa\">\n<subject>رسائل الماسح الضوئي تملأ البريد</subject>\n<body>\nالسلام عليكم داليا المحترمة،\n\nرسائل الماسح الضوئي تملأ البريد، إذ يبلغ حجم كل مسح ملوّن 12 MB. اعتباراً من يوم الأربعاء 23 ديسمبر 2026 سأجري المسح بالأبيض والأسود وأحذف الرسائل بعد حفظ الأوراق.\n\nهل يمكن أيضاً حذف عمليات المسح الأقدم من سنتين؟\n\nوتقبلوا وافر التحية،\nفرزانة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيميلات السكانر عبّت البريد</subject>\n<body>\nهلا داليا،\n\nإيميلات السكانر عبّت البريد، كل سكان ملون حجمه 12 MB. من يوم الأربعاء 23 ديسمبر 2026 بسوي السكان أبيض وأسود وأمسح الإيميلات أول ما تنحفظ الأوراق.\n\nعطيني خبر، نقدر نمسح السكانات اللي أقدم من سنتين؟\n\nتسلمين،\nفرزانة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>emailat el scanner 3abbat el mailbox</subject>\n<body>\nhala dalia,\n\nemailat el scanner 3abbat el bareed, kil scan molawwan 7ajmah 12 MB. men yoom el arba3a 23 December 2026 bsawi scan abya'9 w aswad w amsa7 el emailat awwal ma ten7if'6 el awraag.\n\n3a6eeni 5abar, nigdar nimsa7 el scanat elli agdam men santain?\n\nteslimeen,\nFarzana\n</body>\n</email>\n<email style=\"mixed\">\n<subject>إيميلات الـ scanner عبّت الـ mailbox</subject>\n<body>\nهلا داليا،\n\nإيميلات الـ scanner عبّت الـ mailbox، كل scan ملون حجمه 12 MB. من يوم الأربعاء 23 December 2026 بسوي scan أبيض وأسود وأمسح الإيميلات أول ما تنحفظ الأوراق.\n\nعطيني خبر، نقدر نمسح الـ scans اللي أقدم من سنتين؟\n\nتسلمين،\nفرزانة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.072457,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSTKPoLet81QRMsVU",
+   "seconds": 34.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 564,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2633
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h226",
+ "label": "hard_clean",
+ "message_sha256": "d02370d90814b39c4c73be4beb5853f37bb736f3a8fff923e519dacbbda0cdf3",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:24+00:00"
+}

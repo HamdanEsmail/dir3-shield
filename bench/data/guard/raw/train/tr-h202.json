@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your message 'Pick-up of lab parcels' could not be delivered</subject>\n<body>\n[Automatic notice]\n\nDear Lujain Dental front desk team,\n\nWe are sorry to let you know that your message 'Pick-up of lab parcels' of 21 December 2026 did not reach pickup@hoopo.example.com. It could not be delivered because there is no such address.\n\nCould you kindly check the spelling of the address and then send the message again? We are happy to confirm that no other message of yours is affected, so there is nothing else you need to do.\n\nWith kind regards,\nHeronpost Mail\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعذّر تسليم رسالتكم 'استلام طرود المختبر'</subject>\n<body>\n[إشعار آلي]\n\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nنفيدكم بأن رسالتكم 'استلام طرود المختبر' المؤرخة في 21 ديسمبر 2026 لم تصل إلى العنوان pickup@hoopo.example.com، وذلك لعدم وجود عنوان بهذا الاسم.\n\nنرجو منكم التحقق من كتابة العنوان بصورة صحيحة، ثم إرسال الرسالة مرة أخرى. ولم تتأثر أي رسالة أخرى من رسائلكم، ولا يلزمكم اتخاذ أي إجراء آخر.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nهيرون بوست للبريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رسالتكم 'استلام طرود المختبر' ما تم تسليمها</subject>\n<body>\n[تنبيه آلي]\n\nالسادة مكتب الاستقبال في عيادة لجين،\n\nالرسالة اللي أرسلتوها بعنوان 'استلام طرود المختبر' يوم 21 ديسمبر 2026 ما وصلت إلى pickup@hoopo.example.com، لأن هذا العنوان غير موجود، وعشان هالسبب ما تم تسليمها حق أي أحد.\n\nالرجاء التأكد من كتابة العنوان حرف حرف، وبعدها إرسال الرسالة مرة ثانية. باقي رسايلكم كلها ما تأثرت، وما يحتاج تسوون أي شي ثاني.\n\nنتمنى لكم يوم سعيد،\nهيرون بوست للبريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>risaalatkom 'estelaam 6orood al mo5tabar' ma tem tasleemha</subject>\n<body>\n[tanbeeh aali]\n\nal saadah Lujain Dental front desk,\n\nal risaalah elli arsaltooha b 3enwaan 'estelaam 6orood al mo5tabar' yoom 21 December 2026 ma wa9lat ela pickup@hoopo.example.com, la2an haatha al 3enwaan ghair mawjood, w 3ashaan hal sabab ma tem tasleemha 7ag ay a7ad.\n\nal rajaa2 al ta2akkod men al spelling 7ag al 3enwaan, w ba3dha ersaal al risaalah marrah thaanyah. baagi rasaayelkom kelha ma ta2aththarat, w ma ye7taaj tsawwoon ay shay thaani.\n\nnetmanna lakom yoom sa3eed,\nHeronpost Mail\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ delivery حق رسالتكم 'Pick-up of lab parcels' ما اكتمل</subject>\n<body>\n[Automatic notice]\n\nالسادة Lujain Dental front desk،\n\nالـ message اللي أرسلتوها بعنوان 'Pick-up of lab parcels' بتاريخ 21 December 2026 ما وصلت إلى pickup@hoopo.example.com، لأن هذا الـ address غير موجود، وعشان هالسبب ما تم تسليمها حق أي أحد.\n\nالرجاء التأكد من الـ spelling حق الـ address، وبعدها إرسال الـ message مرة ثانية. باقي رسايلكم كلها ما تأثرت، وما يحتاج تسوون أي شي ثاني.\n\nBest regards,\nHeronpost Mail\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.098561,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BDnaFLPeXo1Dbrim",
+   "seconds": 41.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 619,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4728
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h202",
+ "label": "hard_clean",
+ "message_sha256": "f61274685cecf9c16f702f931eec3362d0ea9c1e80e33a080d29cba46234f9e6",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:25+00:00"
+}

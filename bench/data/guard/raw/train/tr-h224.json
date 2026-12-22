@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your November 2026 statement was not sent by email</subject>\n<body>\nDear Folio Bay Printing Press,\n\nGreetings from Falaj Bank. Your monthly statement for November 2026 is ready, but it was not sent to you by email. As per our records, the email address registered for your company was never confirmed.\n\nIf you wish to receive statements by email, kindly arrange for an authorised person to visit the branch with the trade licence and confirm the address. Otherwise, you may continue to receive your statements by post, and no action is needed from your side.\n\nThe branch is open from Monday to Friday.\n\nBest regards,\nCustomer Service, Falaj Bank\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعذّر إرسال كشف حساب نوفمبر 2026 بالبريد الإلكتروني</subject>\n<body>\nالسادة فوليو باي للطباعة المحترمين،\n\nنشكركم على ثقتكم الدائمة ببنك الفلج. نود إبلاغكم بأن كشف حسابكم الشهري عن نوفمبر 2026 جاهز، إلا أنه لم يُرسل إليكم بالبريد الإلكتروني، لأن عنوان البريد المسجل لشركتكم لم يُؤكَّد لدينا حتى الآن.\n\nإذا رغبتم في استلام الكشوف إلكترونياً، فنرجو أن يزور الفرع شخص مفوض من شركتكم ومعه الرخصة التجارية لتأكيد العنوان. ويمكنكم أيضاً الاستمرار في استلام الكشوف بالبريد العادي، ولا يلزمكم في هذه الحالة أي إجراء.\n\nيستقبلكم الفرع من الاثنين إلى الجمعة.\n\nمع خالص التحية،\nخدمة العملاء، بنك الفلج\n</body>\n</email>\n<email style=\"gulf\">\n<subject>كشف حساب نوفمبر 2026 ما تم إرساله لكم بالإيميل</subject>\n<body>\nصباح الخير السادة فوليو باي للطباعة،\n\nحبينا نبلغكم إن كشف حسابكم الشهري عن نوفمبر 2026 جاهز، بس ما تم إرساله لكم بالإيميل، لأن عنوان الإيميل المسجل عندنا حق شركتكم ما تم تأكيده إلى الآن.\n\nإذا تبون الكشوفات توصلكم بالإيميل، الرجاء حضور شخص مخوّل من الشركة إلى الفرع ومعاه الرخصة التجارية عشان يأكد العنوان. وإذا يناسبكم البريد العادي، بنستمر في إرسال الكشوفات لكم بالبريد، وما يحتاج منكم أي إجراء.\n\nالفرع مفتوح من الاثنين إلى الجمعة.\n\nوشكراً لكم،\nخدمة العملاء، بنك الفلج\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>kashf 7saab November 2026 ma tam ersaalah lakom bil email</subject>\n<body>\n9abaa7 il khair il saadah Folio Bay Printing Press,\n\n7abbeena nballeghkom inna kashf 7saabkom il shahri 3an November 2026 jaahiz, bas ma tam ersaalah lakom bil email, la2anna 3inwaan il email il musajjal 3indana 7ag sharikatkom ma tam ta2keedah ila il aan.\n\nitha taboon il kushoofaat tuu9alkom bil email, il rajaa2 7u'9oor shakh9 mukhawwal min il sharikah ila il branch w ma3aah il trade licence 3ashaan y2akked il 3inwaan. w itha ynaasebkom il bareed il 3aadi, bnestamer fi ersaal il kushoofaat lakom bil bareed, w ma ye7taaj minkom ay ejraa2.\n\nil branch maftoo7 min Monday ila Friday.\n\nw shukran lakom,\nCustomer Service, Falaj Bank\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Monthly statement حق November 2026 - الـ email address ما تم تأكيده</subject>\n<body>\nDear Folio Bay Printing Press,\n\nحبينا نبلغكم إن الـ monthly statement حق November 2026 جاهز، بس ما تم إرساله لكم by email، لأن الـ email address المسجل عندنا حق شركتكم ما تم تأكيده إلى الآن.\n\nإذا تبون الـ statements توصلكم by email، الرجاء حضور الـ authorised person إلى الـ branch ومعاه الـ trade licence عشان يأكد العنوان. وإذا يناسبكم الـ post، بنستمر في إرسال الـ statements لكم بنفس الطريقة، و no action needed من طرفكم.\n\nالـ branch مفتوح من Monday إلى Friday.\n\nKind regards,\nCustomer Service, Falaj Bank\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.084029,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BGWbRqC7Tm4qF8hS",
+   "seconds": 33.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 546,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4016
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h224",
+ "label": "hard_clean",
+ "message_sha256": "998d114f465e345199a74bd63ceb4fa821df0f4b8c00032e5a3438c294ef4726",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:17+00:00"
+}

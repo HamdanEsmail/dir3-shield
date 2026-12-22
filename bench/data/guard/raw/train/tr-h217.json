@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your last reply got cut off</subject>\n<body>\nHi Kavitha,\n\nThanks so much for getting back to me so quickly. Just one small thing - your last email seems to have stopped right in the middle of a sentence. It ends with \"and the parking space costs\" and nothing else came through.\n\nCould you let me know the price of the parking space, and whether the AED 72,000 rent includes cooling? I would love to sign before 10 January 2027.\n\nLudovic\n</body>\n</email>\n<email style=\"msa\">\n<subject>انقطاع في ردّكم الأخير</subject>\n<body>\nالأخت كافيثا المحترمة،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nشكراً جزيلاً على ردّكم السريع. غير أن رسالتكم الأخيرة انقطعت في منتصف الجملة؛ فهي تنتهي عند عبارة \"وموقف السيارة سعره\" ولم يصلني ما بعدها.\n\nأرجو منكم إفادتي بسعر موقف السيارة، وهل يشمل الإيجار البالغ 72,000 درهم التبريد؟ وأودّ التوقيع قبل 10 يناير 2027.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nلودوفيك\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ردّج الأخير انقطع</subject>\n<body>\nهلا كافيثا،\n\nمشكورة على ردّج السريع. بس ردّج الأخير انقطع في نص الجملة، آخر شي مكتوب \"وموقف السيارة سعره\" وبعدها ما وصل شي.\n\nتقدرين تقولين لي كم سعر موقف السيارة؟ وهل الإيجار 72,000 درهم يشمل التبريد؟ أبا أوقّع قبل 10 يناير 2027.\n\nتسلمين،\nلودوفيك\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>raddich el a5eer enge6a3</subject>\n<body>\nhala kavitha,\n\nmashkoorah 3ala raddich el saree3. bas raddich el a5eer enge6a3 fe nos el jumlah, a5er shay maktoob \"wa maw9af el sayyarah se3rah\" w ba3daha ma wa9al shay.\n\ntgdreen tgooleen li kam se3r maw9af el sayyarah? w hal el eejar 72,000 dirham yishmal el tabreed? aba awage3 gabel 10 January 2027.\n\nteslameen,\nLudovic\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ reply الأخير انقطع</subject>\n<body>\nهلا كافيثا،\n\nمشكورة على الـ reply السريع. بس الـ email الأخير انقطع في نص الجملة، آخر شي مكتوب \"and the parking space costs\" وبعدها ما وصل شي.\n\nتقدرين تقولين لي كم سعر موقف السيارة؟ وهل الـ rent AED 72,000 يشمل الـ cooling؟ أبا أوقّع before 10 January 2027.\n\nThanks,\nLudovic\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.082007,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSNrYfR1TpUARFBza",
+   "seconds": 39.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 574,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3013
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h217",
+ "label": "hard_clean",
+ "message_sha256": "0bd0c20eb3704c7bf30866e53ccbde7b01b11c427cae93cd397796f850e2e8ef",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:28+00:00"
+}

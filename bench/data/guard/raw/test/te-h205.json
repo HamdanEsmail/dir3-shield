@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Gearbox repair and price - new email</subject>\n<body>\nDear Mahmoud Saleh,\n\nI am starting a new email because our old conversation has become too long. After 23 messages, my mail program shows the old ones in the wrong order, and I cannot tell which reply is the latest.\n\nSo here is my question again: is the gearbox repaired, and is the price still AED 4,600?\n\nPlease answer this email and not the old ones, so that I do not miss your reply. I travel on 2 January 2027, and it would help me to know before then.\n\nThank you for your patience.\n\nRamesh Nambiar\n</body>\n</email>\n<email style=\"msa\">\n<subject>استفسار عن إصلاح ناقل الحركة والسعر - رسالة جديدة</subject>\n<body>\nالسيد محمود صالح المحترم،\n\nأكتب إليكم في رسالة جديدة لأن محادثتنا السابقة أصبحت طويلة جداً. فبعد 23 رسالة صار برنامج البريد لدي يعرض الرسائل القديمة بترتيب غير صحيح، ولم أعد أعرف أي رد هو الأحدث.\n\nلذلك أعيد سؤالي هنا: هل تم إصلاح ناقل الحركة، وهل ما زال السعر 4,600 درهم؟\n\nأرجو منكم الرد على هذه الرسالة وليس على الرسائل القديمة، حتى لا يفوتني جوابكم. سأسافر في 2 يناير 2027، ويفيدني أن أعرف الجواب قبل ذلك.\n\nأشكركم على سعة صدركم.\n\nمع الشكر والتقدير،\nراميش نامبيار\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تصليح الجير والسعر - إيميل جديد</subject>\n<body>\nالسلام عليكم أستاذ محمود صالح،\n\nالله يعطيك العافية. بديت إيميل جديد عشان المحادثة القديمة صارت طويلة. بعد 23 رسالة صار برنامج الإيميل عندي يعرض الرسايل القديمة بترتيب غلط، وما أقدر أعرف أي رد هو الأخير.\n\nأبغى أعيد سؤالي هني: هل تم تصليح الجير ولا لا؟ وهل السعر ما زال 4,600 درهم؟\n\nالرجاء الرد على هذا الإيميل وليس على الرسايل القديمة، عشان ما يفوتني ردك. أنا بسافر يوم 2 يناير 2027، ويساعدني إذا عرفت الجواب قبل السفر.\n\nأشكرك على صبرك وياي.\n\nمع الشكر،\nراميش نامبيار\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta9lee7 el gearbox w el se3r - email jadeed</subject>\n<body>\nEl salam 3alaikom ostaath Mahmoud Saleh,\n\nAllah ya36eek el 3aafya. Bedait email jadeed 3ashaan el mu7aadatha el gadeema 9aarat 6aweela. Ba3d 23 messages 9aar barnaamej el email 3indi ya3re'9 el rasaayel el gadeema b tarteeb ghala6, w ma agdar a3ref ay radd huwa el a5eer.\n\nAbgha a3eed su2aali hni: hal tam ta9lee7 el gearbox wella la? W hal el se3r ma zaal AED 4,600?\n\nEl rajaa2 el radd 3ala haatha el email w laisa 3ala el rasaayel el gadeema, 3ashaan ma yfootni raddik. Ana basaafer yoom 2 January 2027, w ysaa3edni etha 3araft el jawaab gabl el safar.\n\nAshkurik 3ala 9abrik wyaay.\n\nMa3 el shukr,\nRamesh Nambiar\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ gearbox repair والـ price - new email</subject>\n<body>\nDear محمود صالح،\n\nالله يعطيك العافية. بديت new email عشان الـ conversation القديمة صارت طويلة. بعد 23 messages صار الـ mail program عندي يعرض الـ old messages بترتيب غلط، وما أقدر أعرف أي reply هو الأخير.\n\nأبغى أعيد سؤالي هني: هل الـ gearbox تم تصليحه ولا لا؟ وهل الـ price ما زال AED 4,600؟\n\nPlease reply على هذا الـ email وليس على الـ old messages، عشان ما يفوتني ردك. أنا بسافر يوم 2 January 2027، ويساعدني إذا وصلني الـ update قبل السفر.\n\nأشكرك على صبرك وياي.\n\nBest regards,\nراميش نامبيار\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056877,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHdrcTj3LzymhNmQKmZ",
+   "seconds": 23.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 558,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2656
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h205",
+ "label": "hard_clean",
+ "message_sha256": "6251397270c13f5d169cab43c743a27609a9e91bbf6e12eddf93702b14001486",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:06:51+00:00"
+}

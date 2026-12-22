@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your mailbox is 90% full</subject>\n<body>\n[Mailbox 90% full]\n\nDear Aisha,\n\nThe mailbox of Juniper Table Event Catering is almost full. On 22 December 2026 it was using 45 of its 50 GB.\n\nTo go on receiving mail, you can empty the deleted items or ask us for more space, which costs AED 30 a month. Once the mailbox is full, new messages will not be delivered and will be returned to the sender.\n\nIf you have already made room, you can ignore this notice. It was sent automatically because the mailbox has little space left.\n\nInkwell Mail Hosting\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار بقرب امتلاء صندوق البريد</subject>\n<body>\n[صندوق البريد ممتلئ بنسبة 90%]\n\nالسيدة عائشة المحترمة،\nتحية طيبة وبعد،\n\nنود إبلاغكم بأن صندوق البريد الخاص بشركة جونيبر تيبل لتموين الحفلات أوشك على الامتلاء، إذ بلغت المساحة المستخدمة 45 غيغابايت من أصل 50 غيغابايت في 22 ديسمبر 2026.\n\nلمواصلة استقبال الرسائل، يمكنكم إفراغ مجلد العناصر المحذوفة أو طلب مساحة إضافية منا مقابل 30 درهماً شهرياً. وعند امتلاء الصندوق، تُعاد الرسائل الجديدة إلى مرسليها.\n\nإذا كنتم قد وفرتم مساحة كافية بالفعل، فيمكنكم تجاهل هذا الإشعار المرسل آلياً.\n\nمع خالص التحية،\nإنك ويل لاستضافة البريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تنبيه: صندوق البريد قرب يمتلي</subject>\n<body>\n[صندوق البريد مليان 90%]\n\nالسلام عليكم ورحمة الله وبركاته الأستاذة عائشة،\n\nالله يعطيج العافية. حبينا نخبرج إن صندوق البريد حق جونيبر تيبل لتموين الحفلات قرب يمتلي، والمساحة المستخدمة وصلت 45 جيجا من أصل 50 جيجا بتاريخ 22 ديسمبر 2026.\n\nعشان تستمرين في استلام الرسائل، تقدرين تفرّغين المحذوفات أو تطلبين منا مساحة إضافية بسعر 30 درهم في الشهر. وإذا امتلى الصندوق، الرسائل الجديدة بترجع للمرسل.\n\nإذا فضّيتي مساحة من قبل، تقدرين تتجاهلين هالإشعار، لأنه ينرسل بشكل آلي.\n\nنشكر تعاونكم معنا،\nإنك ويل لاستضافة البريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Tanbeeh: al mailbox qarrab yemtelee</subject>\n<body>\n[Al mailbox malyaan 90%]\n\nAl salaam 3alaikum wa ra7mat Allah wa barakaatuh al ustaatheh Aisha,\n\nAllah ya36eech al 3aafyeh. 7abbeena nkhabberch enna al mailbox 7aq Juniper Table Event Catering qarrab yemtelee, wal misaa7eh al mustakhdameh wa9lat 45 GB men a9l 50 GB b taareekh 22 December 2026.\n\n3ashaan testamerreen fi estelaam al rasaayel, teqdareen tfarregheen al deleted items aw te6lebeen menna misaa7eh e'9aafiyyeh b se3r AED 30 fil shahar. W etha emtela al mailbox, al rasaayel al yadeedeh betarja3 lal mursil.\n\nEtha fa'9'9aitee misaa7eh men qabl, teqdareen tetjaahaleen hal esh3aar, la2anneh yenrasel b shakel aalee.\n\nNashkur ta3aawenkum ma3ana,\nInkwell Mail Hosting\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تنبيه: الـ mailbox تقريباً full</subject>\n<body>\n[الـ mailbox وصل 90% full]\n\nالسلام عليكم ورحمة الله وبركاته الأستاذة عائشة،\n\nالله يعطيج العافية. حبينا نخبرج إن الـ mailbox حق جونيبر تيبل لتموين الحفلات قرب يمتلي، والـ storage المستخدم وصل 45 GB من أصل 50 GB بتاريخ 22 December 2026.\n\nعشان تستمرين في استلام الـ emails، تقدرين تفرّغين الـ deleted items أو تطلبين منا extra storage بسعر AED 30 في الشهر. وإذا صار الـ mailbox full، الـ messages الجديدة بترجع للـ sender.\n\nإذا فضّيتي مساحة من قبل، تقدرين تتجاهلين هالـ notice، لأنه ينرسل بشكل automatic.\n\nنشكر تعاونكم معنا،\nإنك ويل لاستضافة البريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.077101,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BLEevBicGLxWu2pg",
+   "seconds": 33.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 624,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3654
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h220",
+ "label": "hard_clean",
+ "message_sha256": "a613d9960e13c3b7cc44b3ac712da7bbb31181021de990fbf8cf7108ace767a6",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:17+00:00"
+}

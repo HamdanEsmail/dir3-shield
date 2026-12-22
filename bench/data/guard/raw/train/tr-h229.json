@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>November receipts in the wrong folder</subject>\n<body>\nDear Elena,\n\nI hope you are well. While preparing the tax return, I noticed that 14 receipts from November 2026 are sitting in the folder for personal costs, AED 3,906 in total.\n\nCould you move them to 'Projects' before Sunday 3 January 2027, so the return comes out correct? If you prefer, just let me know and I will move them myself.\n\nThank you, and no rush beyond that date.\n\nHarish\nFig Tree Bookkeeping\n</body>\n</email>\n<email style=\"msa\">\n<subject>إيصالات نوفمبر في المجلد الخطأ</subject>\n<body>\nالأستاذة إيلينا المحترمة،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nأثناء إعداد الإقرار الضريبي لاحظت أن 14 إيصالاً من نوفمبر 2026 موجودة في مجلد المصاريف الشخصية، بمجموع 3,906 درهماً.\n\nهل يمكنكم نقلها إلى مجلد 'Projects' قبل الأحد 3 يناير 2027 حتى يكون الإقرار صحيحاً؟ وإن رغبتم، يكفي أن تخبروني وسأنقلها بنفسي.\n\nشكراً لكم، ولا داعي للعجلة قبل هذا الموعد.\n\nوتقبلوا وافر التحية،\n\nهاريش\nفيغ تري لمسك الدفاتر\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيصالات نوفمبر في المجلد الغلط</subject>\n<body>\nالسلام عليكم الأستاذة إيلينا،\n\nالله يعطيج العافية. وأنا أجهز الإقرار الضريبي، لاحظت إن في 14 إيصال من نوفمبر 2026 محطوطين في مجلد المصاريف الشخصية، ومجموعهم 3,906 درهم.\n\nهل ممكن تنقلينهم إلى مجلد 'Projects' بحدود يوم الأحد 3 يناير 2027 عشان يطلع الإقرار صحيح؟ وإذا تبين، بس طرّشي لي خبر وأنقلهم بنفسي.\n\nنشكر تعاونكم معنا،\n\nهاريش\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>November receipts fi el folder el '3ala6</subject>\n<body>\nel salam 3alaykom el ostatha Elena,\n\nallah ya36eech el 3afiah. w ana ajahez el e8rar el '9areebi, la7a'6t en fi 14 receipt men November 2026 ma7toteen fi folder el ma9areef el sha59iah, w majmo3hom 3,906 dirham.\n\nhal mumken tengleenhom ela folder 'Projects' b7dood yoom el a7ad 3 January 2027 3ashan yi6la3 el e8rar 9a7ee7? w etha tbeen, bs 6arrshi li 5abar w ane8lhom b nafsi.\n\nnashker ta3awonkom m3ana,\n\nHarish\n</body>\n</email>\n<email style=\"mixed\">\n<subject>November receipts في الـ folder الغلط</subject>\n<body>\nDear Elena,\n\nالله يعطيج العافية. وأنا أجهز الـ tax return، لاحظت إن في 14 receipt من November 2026 محطوطين في folder المصاريف الشخصية، ومجموعهم AED 3,906.\n\nهل ممكن تنقلينهم إلى folder 'Projects' بحدود يوم الأحد 3 January 2027 عشان يطلع الـ return صحيح؟ وإذا تبين، بس طرّشي لي خبر وأنقلهم بنفسي.\n\nBest regards,\n\nهاريش\nFig Tree Bookkeeping\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.046027,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSRLSjCXkfV7tHBD9",
+   "seconds": 25.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 578,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1573
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h229",
+ "label": "hard_clean",
+ "message_sha256": "8de9e35d9219260c125d7d1f999fff5b36e7f9f1f8238d6cc6b489ed5c59c090",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:15+00:00"
+}

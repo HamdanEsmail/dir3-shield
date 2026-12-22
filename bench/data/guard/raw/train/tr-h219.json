@@ -1,0 +1,79 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Please resend your emails - our mail server was down</subject>\n<body>\nDear Aisha,\n\nI hope you are keeping well. I am writing with my apologies, as our mail server at Lighthouse Quay Hotel was down and nothing at all reached us between Monday 21 December 2026 at 3 PM and this morning.\n\nCould you kindly send everything from that period once more? Above all, we need the menu for 14 January 2027, so that we can proceed without delay.\n\nFor anything urgent, please call the banquet office.\n\nWarm regards,\nJosefina\n</body>\n</email>\n<email style=\"msa\">\n<subject>الرجاء إعادة إرسال رسائلكم - تعطّل خادم البريد لدينا</subject>\n<body>\nالفاضلة عائشة المحترمة،\n\nأتمنى أن تكونوا بخير. أكتب إليكم معتذرة، فقد تعطّل خادم البريد لدينا في فندق رصيف المنارة ولم تصلنا أي رسالة بين يوم الاثنين 21 ديسمبر 2026 الساعة 3 PM وصباح هذا اليوم.\n\nنرجو منكم إعادة إرسال كل ما بعثتموه خلال تلك الفترة مرة أخرى، وفي مقدمته قائمة الطعام الخاصة بتاريخ 14 يناير 2027، كي نتمكن من المضي دون تأخير.\n\nولأي أمر عاجل، يرجى الاتصال بمكتب الحفلات.\n\nمع خالص التحية،\nجوزفينا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الرجاء إعادة إرسال الإيميلات - السيرفر كان معطّل عندنا</subject>\n<body>\nالفاضلة عائشة،\n\nالسلام عليكم ورحمة الله. حبينا نعتذر لكم، السيرفر حق البريد عندنا في فندق رصيف المنارة كان معطّل وما وصلنا ولا إيميل بين يوم الاثنين 21 ديسمبر 2026 الساعة 3 PM وصبح اليوم.\n\nالرجاء إعادة إرسال كل اللي طرشتوه في تلك الفترة مرة ثانية، وأهمه قائمة الطعام حق تاريخ 14 يناير 2027، عشان نقدر نكمل بدون تأخير.\n\nوأي شي مستعجل، الرجاء الاتصال بمكتب الحفلات.\n\nنشكر تعاونكم معنا،\nجوزفينا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>il raja2 i3adat ersal il emails - il server kan mo3a66al 3indina</subject>\n<body>\nil fa'9ileh Aisha,\n\nil salam 3alaykum wra7mat allah. 7abaina ne3tethir likum, il server 7ag il bareed 3indina fi Lighthouse Quay Hotel kan mo3a66al wma wa9alna wala email bain yom il ithnain 21 December 2026 il sa3a 3 PM w9ub7 il yom.\n\nil raja2 i3adat ersal kil illi 6arrashtoh fi thik il fatrah marra thanyeh, w ahammeh qa2imat il 6a3am 7ag tareekh 14 January 2027, 3ashan negdar nkammil bdoon ta25eer.\n\nw ay shay msta3jil, il raja2 il iti9al bmaktab il 7aflat.\n\nnashkur ta3awunkum ma3ana,\nJosefina\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Please resend your emails - الـ server كان معطّل عندنا</subject>\n<body>\nDear Aisha,\n\nالسلام عليكم. حبينا نعتذر لكم، الـ server حق الـ email عندنا في فندق رصيف المنارة كان down وما وصلنا ولا email بين يوم الاثنين 21 December 2026 الساعة 3 PM وصبح اليوم.\n\nPlease resend كل اللي طرشتوه في تلك الـ period مرة ثانية، وأهمه الـ menu حق تاريخ 14 January 2027، عشان نقدر نكمل بدون delay.\n\nوأي شي urgent، الرجاء الاتصال بالـ banquet office.\n\nWarm regards,\nJosefina\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.050692,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "tr-h219-arabizi: arabizi row contains 2 Arabic letters (expected none)"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSQqcXsG2M8bXLJVk",
+   "seconds": 29.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 546,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1766
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.055582,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJEbdXfqiewBZ3mtHPD",
+   "seconds": 17.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 2124,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1646
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h219",
+ "label": "hard_clean",
+ "message_sha256": "089ab0da183a61748d4d923ade86d58b1939fa48aa7002edc2eec489ae33df60",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:36+00:00"
+}

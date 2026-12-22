@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Offer TA-2093 - Arabic text not readable</subject>\n<body>\nDear Mr. Samir Tawil,\n\nThank you for your offer TA-2093 over AED 27,300 for 24 panels. The numbers are all fine on my side, but the Arabic text is not. I only see empty boxes where the letters should be.\n\nKindly send me the offer again as a PDF. If that is easier for you, a printed copy at the visit on Monday 28 December 2026, as per our appointment, is also fine. I would like to read everything properly before we talk.\n\nBest regards,\nXavier Rodrigues\n</body>\n</email>\n<email style=\"msa\">\n<subject>العرض رقم TA-2093 - النص العربي غير مقروء</subject>\n<body>\nالسيد سمير طويل المحترم،\nتحية طيبة وبعد،\n\nأشكركم على العرض رقم TA-2093 بقيمة 27,300 درهم لتوريد 24 لوحاً شمسياً. تظهر الأرقام لديّ بصورة سليمة، أما النص العربي فلا يظهر منه سوى مربعات فارغة مكان الحروف.\n\nأرجو منكم إرسال نسخة من العرض بصيغة PDF، أو إحضار نسخة مطبوعة عند زيارتكم يوم الاثنين 28 ديسمبر 2026 إن كان ذلك أيسر لكم. أودّ قراءة العرض كاملاً قبل أن نتحدث عنه.\n\nمع خالص التحية،\nزافيير رودريغز\n</body>\n</email>\n<email style=\"gulf\">\n<subject>العرض TA-2093 - الكلام العربي ما ينقرا</subject>\n<body>\nمساء الخير أستاذ سمير طويل،\n\nوصلني العرض رقم TA-2093 بقيمة 27,300 درهم حق 24 لوح شمسي، وشكراً عليه. الأرقام طالعة عندي صح، بس الكلام العربي مب طالع، كله مربعات فاضية بدل الحروف.\n\nهل ممكن ترسل لي العرض مرة ثانية PDF؟ وإذا أسهل لك، عادي تجيب وياك نسخة مطبوعة في الزيارة يوم الاثنين 28 ديسمبر 2026. أبغى أقرا كل شي عدل قبل ما نتكلم عنه.\n\nمع الشكر،\nزافيير رودريغز\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>El 3ar'9 TA-2093 - el kalam el 3arabi ma yengera</subject>\n<body>\nMasa2 el 5air ustath Samir Tawil,\n\nWe9alni el 3ar'9 raqam TA-2093 b gimat AED 27,300 7ag 24 panels, w shukran 3aleh. El arqam 6al3ah 3indi 9a7, bas el kalam el 3arabi mob 6ale3, kellah moraba3at fa'9yah badal el 7roof.\n\nHal momken tersel li el 3ar'9 marrah thanyah PDF? W etha ashal lek, 3adi tyeeb weyak nes5ah ma6bo3ah fel zyarah yom el ethnain 28 December 2026. Ab'3a agra kel shay 3adel gabel ma netkallam 3annah.\n\nMa3 el shukr,\nXavier Rodrigues\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Offer TA-2093 - الـ Arabic text ما ينقرا</subject>\n<body>\nمساء الخير أستاذ سمير طويل،\n\nوصلني الـ offer رقم TA-2093 بقيمة AED 27,300 حق 24 panels، وشكراً عليه. الـ numbers طالعة عندي صح، بس الـ Arabic text مب طالع، كله empty boxes بدل الحروف.\n\nهل ممكن ترسل لي الـ offer مرة ثانية as a PDF؟ وإذا أسهل لك، عادي تجيب وياك printed copy في الـ site visit يوم الاثنين 28 December 2026. أبغى أقرا كل شي عدل قبل ما نتكلم عن الـ details.\n\nBest regards,\nزافيير رودريغز\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056645,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHdrewbGmH3i31feTy1",
+   "seconds": 24.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 560,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2644
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h214",
+ "label": "hard_clean",
+ "message_sha256": "0c20a3f3e5d0781b5e7cceb28005e6cc380afa6292bcc56b6ed0677bb68777be",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:06:52+00:00"
+}

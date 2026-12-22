@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Parcel GP-90315 - our message of 20 December 2026 came back</subject>\n<body>\nDear Dalia,\n\nWe wrote to you on 20 December 2026 about parcel GP-90315 from Amberleaf Medical Supplies. That message came back to us, so it may not have reached you. Here is the information again.\n\nThe parcel for Basil Leaf Pharmacy is at our depot. We will keep it there until Wednesday 30 December 2026.\n\nPlease tell us when we can make a new delivery, and whether morning or afternoon is better for you. A short reply to this email is enough.\n\nThank you,\nGazelle Parcel Service\n</body>\n</email>\n<email style=\"msa\">\n<subject>الطرد رقم GP-90315 - إعادة إرسال رسالتنا المؤرخة 20 ديسمبر 2026</subject>\n<body>\nالأستاذة داليا المحترمة،\nالسلام عليكم ورحمة الله وبركاته،\n\nراسلناكم بتاريخ 20 ديسمبر 2026 بشأن الطرد رقم GP-90315 الوارد من أمبرليف للمستلزمات الطبية، غير أن الرسالة عادت إلينا، وربما لم تصلكم. لذا نعيد إليكم مضمونها.\n\nالطرد الخاص بصيدلية بازل ليف موجود في مستودعنا، وسنحتفظ به حتى يوم الأربعاء 30 ديسمبر 2026.\n\nنرجو منكم إبلاغنا بالموعد المناسب لإعادة التوصيل، وهل تفضلون الفترة الصباحية أم فترة ما بعد الظهر. ويكفي رد قصير على هذه الرسالة.\n\nوتقبلوا وافر التحية،\nغازيل لخدمات الطرود\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الطرد GP-90315 - رسالتنا بتاريخ 20 ديسمبر 2026 رجعت لنا</subject>\n<body>\nالسلام عليكم أستاذة داليا،\n\nالله يعطيج العافية. أرسلنا لج رسالة بتاريخ 20 ديسمبر 2026 بخصوص الطرد GP-90315 اللي من أمبرليف للمستلزمات الطبية، بس الرسالة رجعت لنا ويمكن ما وصلتج. فحبينا نعيد لج التفاصيل.\n\nالطرد حق صيدلية بازل ليف موجود في المستودع عندنا، وبنحتفظ به لغاية يوم الأربعاء 30 ديسمبر 2026.\n\nهل ممكن تخبرينا بالوقت اللي يناسبج عشان نوصل الطرد مرة ثانية، الصبح ولا بعد الظهر؟ يكفي رد قصير على هذا الإيميل.\n\nغازيل لخدمات الطرود\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>al 6ard GP-90315 - risalatna b tareekh 20 December 2026 raj3at lana</subject>\n<body>\nal salam 3alaikum ustathah Dalia,\n\nallah ya36eech al 3afyah. arsalna lich risalah b tareekh 20 December 2026 b kho9oo9 al 6ard GP-90315 alli men Amberleaf Medical Supplies, bas al risalah raj3at lana w yemken ma wa9latch. fa 7abbaina n3eed lich al tafa9eel.\n\nal 6ard 7ag Basil Leaf Pharmacy mawjood fi al mustawda3 3indana, w bne7tafe'6 bah le ghayat yoom al arbe3aa 30 December 2026.\n\nhal mumken tkhabreena b al waqt alli ynasbich 3ashan nwa99el al 6ard marrah thanyah, al 9ob7 walla ba3d al '6uhr? yakfi radd qa9eer 3ala hatha al email.\n\nGazelle Parcel Service\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Parcel GP-90315 - الـ email بتاريخ 20 December 2026 رجع لنا</subject>\n<body>\nDear أستاذة داليا،\n\nالله يعطيج العافية. أرسلنا لج email بتاريخ 20 December 2026 بخصوص الـ parcel رقم GP-90315 اللي من أمبرليف للمستلزمات الطبية، بس الـ message رجع لنا ويمكن ما وصلج. فحبينا نعيد لج الـ details.\n\nالـ parcel حق صيدلية بازل ليف موجود في الـ depot عندنا، وبنحتفظ به لغاية يوم الأربعاء 30 December 2026.\n\nهل ممكن تخبرينا بالوقت اللي يناسبج عشان نرتب new delivery، في الـ morning ولا الـ afternoon؟ يكفي short reply على هذا الـ email.\n\nBest regards,\nغازيل لخدمات الطرود\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.078137,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BGWgtZxgdDrDfpog",
+   "seconds": 31.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 628,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3705
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h225",
+ "label": "hard_clean",
+ "message_sha256": "e2bc30ee5ec2be29e7a9d063ab1d00412b1ded3733a023673dc83974df726fe5",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:15+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Shared mailbox almost full - 46 of 50 GB used</subject>\n<body>\nHello Lujain Dental front desk,\n\nThis is Gerald from Copperline IT Support. Your shared mailbox is almost full: 46 of 50 GB are used. Most of that is scans from 2023 and 2024.\n\nPlease delete the old scans you no longer need, or move them to the clinic's drive, before Thursday 31 December 2026. Otherwise new mail will be returned to its senders and you will not see it.\n\nIf you are not sure what to keep, I can help on Tuesday after 2 PM. Just reply and tell me if that time suits you.\n\nGerald\n</body>\n</email>\n<email style=\"msa\">\n<subject>صندوق البريد المشترك للعيادة على وشك الامتلاء</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\n\nتحية طيبة وبعد،\n\nمعكم جيرالد من كوبرلاين للدعم التقني. أود إبلاغكم بأن صندوق بريدكم المشترك أوشك على الامتلاء، فقد بلغت المساحة المستخدمة 46 من أصل 50 جيجابايت، ومعظمها صور ممسوحة ضوئياً من عامي 2023 و2024.\n\nنرجو منكم حذف الصور القديمة التي لم تعودوا بحاجة إليها، أو نقلها إلى وحدة التخزين الخاصة بالعيادة، قبل يوم الخميس 31 ديسمبر 2026، وإلا فستُعاد الرسائل الجديدة إلى مرسليها ولن تصل إليكم.\n\nوإن لم تكونوا متأكدين مما ينبغي الاحتفاظ به، فيسعدني أن أساعدكم يوم الثلاثاء بعد الساعة 2 مساءً. يكفي أن تردوا على هذه الرسالة إن كان الموعد يناسبكم.\n\nوتقبلوا وافر التحية،\nجيرالد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الإيميل المشترك حق العيادة قريب يمتلي</subject>\n<body>\nصباح الخير مكتب الاستقبال في عيادة لجين،\n\nمعاكم جيرالد من كوبرلاين للدعم التقني. حبيت أخبركم إن صندوق الإيميل المشترك عندكم قريب يمتلي، المستخدم منه 46 من 50 جيجابايت، وأغلبه سكانات من 2023 و2024.\n\nالرجاء حذف السكانات القديمة اللي ما تحتاجونها، أو نقلها إلى الدرايف حق العيادة، قبل الخميس 31 ديسمبر 2026، وإلا الإيميلات اليديدة بترجع للي أرسلوها وما بتوصلكم.\n\nوإذا ما كنتم متأكدين أي ملفات لازم تبقى عندكم، أقدر أساعدكم يوم الثلاثاء بعد الساعة 2 الظهر. ردوا علي على هالإيميل إذا الوقت يناسبكم.\n\nجيرالد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>el email el mushtarak 7ag el 3eyaadah qareeb yemteli</subject>\n<body>\n9abaa7 el khair Lujain Dental front desk,\n\nma3aakum Gerald men Copperline IT Support. 7abbeit akhabberkum enna 9andooq el email el mushtarak 3indkum qareeb yemteli, el mustakhdam mennah 46 men 50 GB, w aghlabah scans men 2023 w 2024.\n\nel rajaa2 7athf el scans el qadeemah elli ma te7taajoonha, aw naqelha ela el drive 7ag el 3eyaadah, qabel el khamees 31 December 2026, w ella el emails el yedeedah beterja3 7ag elli arsaloohah w ma btew9alkum.\n\nw etha ma kentu met2akkedeen ay malaffaat laazem tebqa 3indkum, aqdar asaa3edkum yoom el thalaathaa2 ba3d el saa3ah 2 PM. reddu 3alay 3ala hal email etha el waqt yenaasebkum.\n\nGerald\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ shared mailbox حق العيادة almost full</subject>\n<body>\nGood morning مكتب الاستقبال في عيادة لجين،\n\nمعاكم جيرالد من Copperline IT Support. حبيت أخبركم إن الـ shared mailbox عندكم قريب يمتلي، المستخدم منه 46 من 50 GB، وأغلبه scans من 2023 و2024.\n\nالرجاء حذف الـ scans القديمة اللي ما تحتاجونها، أو نقلها إلى الـ drive حق العيادة، قبل الخميس 31 December 2026، وإلا الـ new emails بترجع للـ senders وما بتوصلكم.\n\nوإذا ما كنتم متأكدين أي files لازم تبقى عندكم، أقدر أساعدكم يوم الثلاثاء after 2 PM. ردوا علي على هالإيميل and confirm إذا الوقت يناسبكم.\n\nBest regards,\nجيرالد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.079617,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BAK5dShsvYTAJ2LT",
+   "seconds": 33.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 618,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3781
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h203",
+ "label": "hard_clean",
+ "message_sha256": "eea5b14bdbbd44ea3137c73bca5f7469f0170a0bdc988cc7cecf596264e9014f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:18+00:00"
+}

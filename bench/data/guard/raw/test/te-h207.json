@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>[Undelivered] Rooms for the Orlova family</subject>\n<body>\n[Undelivered]\n\nDear Zawraq bookings team,\n\nYour message \"Rooms for the Orlova family\" of 21 December 2026 to reservation@marlinbay.example.com could not be delivered. As per the reply from the receiving server, this address does not exist, so the message has come back to you.\n\nKindly check the address and send the message again. The original text of your message is below this notice.\n\n---------- Original message ----------\nFrom: Zawraq bookings team\nDate: 21 December 2026\nSubject: Rooms for the Orlova family\n\nGreetings from Zawraq Travel. Kindly confirm the rooms for the Orlova family.\n\nPigeonwing Mail\n</body>\n</email>\n<email style=\"msa\">\n<subject>[تعذّر التسليم] غرف لعائلة أورلوفا</subject>\n<body>\n[تعذّر التسليم]\n\nالسادة فريق حجوزات زورق المحترمين،\nتحية طيبة وبعد،\n\nتعذّر تسليم رسالتكم \"غرف لعائلة أورلوفا\" المؤرخة في 21 ديسمبر 2026 والموجهة إلى reservation@marlinbay.example.com. وقد أفاد الخادم المستقبِل بأن هذا العنوان غير موجود، ولذلك أُعيدت الرسالة إليكم.\n\nنرجو منكم التحقق من العنوان ثم إرسال الرسالة مرة أخرى. وتجدون النص الأصلي لرسالتكم أسفل هذا الإشعار.\n\n---------- الرسالة الأصلية ----------\nمن: فريق حجوزات زورق\nالتاريخ: 21 ديسمبر 2026\nالموضوع: غرف لعائلة أورلوفا\n\nتحية طيبة من زورق للسفر. نرجو منكم تأكيد الغرف لعائلة أورلوفا.\n\nمع خالص التحية،\nبيجن وينغ للبريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>[ما تم التسليم] غرف حق عائلة أورلوفا</subject>\n<body>\n[ما تم التسليم]\n\nالسلام عليكم السادة فريق حجوزات زورق،\n\nما تم تسليم رسالتكم \"غرف حق عائلة أورلوفا\" يوم 21 ديسمبر 2026 إلى reservation@marlinbay.example.com. حسب رد السيرفر اللي يستقبل الرسايل، هذا العنوان غير موجود، وعشان جذي رجعت الرسالة لكم.\n\nالرجاء التأكد من العنوان وإرسال الرسالة مرة ثانية. النص الأصلي حق رسالتكم موجود تحت هذا الإشعار.\n\n---------- الرسالة الأصلية ----------\nمن: فريق حجوزات زورق\nالتاريخ: 21 ديسمبر 2026\nالموضوع: غرف حق عائلة أورلوفا\n\nالسلام عليكم، وياكم زورق للسفر. نبغى منكم تأكيد الغرف حق عائلة أورلوفا.\n\nبيجن وينغ للبريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>[Ma tem il taslim] '3oraf 7ag 3a2ilat Orlova</subject>\n<body>\n[Ma tem il taslim]\n\nIl salam 3alaikum il sadah Zawraq bookings team,\n\nMa tem taslim risalatkum \"'3oraf 7ag 3a2ilat Orlova\" yom 21 December 2026 ela reservation@marlinbay.example.com. 7asab rad il server illi yestaqbel il rasayel, hatha il 3inwan '3air mawjud, w 3ashan chethi rej3at il risalah lakum.\n\nIl raja2 il ta2akkud men il 3inwan w ersal il risalah marrah thanyah. Il na9 il a9li 7ag risalatkum mawjud ta7t hatha il esh3ar.\n\n---------- Il risalah il a9liyah ----------\nMen: Zawraq bookings team\nIl tari5: 21 December 2026\nIl maw'9u3: '3oraf 7ag 3a2ilat Orlova\n\nIl salam 3alaikum, wiyakum Zawraq Travel. Nab'3a menkum ta2kid il '3oraf 7ag 3a2ilat Orlova.\n\nPigeonwing Mail\n</body>\n</email>\n<email style=\"mixed\">\n<subject>[Undelivered] Rooms حق عائلة أورلوفا</subject>\n<body>\n[Undelivered]\n\nDear Zawraq bookings team,\n\nالـ message \"Rooms حق عائلة أورلوفا\" اللي أرسلتوها يوم 21 December 2026 إلى reservation@marlinbay.example.com ما تم تسليمها، ورجعت لكم لأن هذا الـ email address غير موجود عند الـ server اللي يستقبل الرسايل.\n\nالرجاء التأكد من الـ address وإرسال الـ message مرة ثانية عشان توصل. الـ original text حق رسالتكم موجود تحت هذا الإشعار.\n\n---------- Original message ----------\nمن: Zawraq bookings team\nالتاريخ: 21 December 2026\nالموضوع: Rooms حق عائلة أورلوفا\n\nالسلام عليكم، وياكم Zawraq Travel. نبغى منكم confirmation حق الـ rooms لعائلة أورلوفا.\n\nRegards,\nPigeonwing Mail\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.131913,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHdrdhTXepsNjUTGzk3",
+   "seconds": 56.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 572,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 6405
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h207",
+ "label": "hard_clean",
+ "message_sha256": "c021fc827161ae7015c052c3d21b42717dd7004bcc96316b5e8f84025ba95e6c",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:07:24+00:00"
+}

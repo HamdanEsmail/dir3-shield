@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your message of 21 December 2026 came back</subject>\n<body>\n[Not delivered]\n\nHello Qasim,\n\nYour message \"Your glasses are ready\" of 21 December 2026 to rufus@zelda-mail.example.com was not delivered. The receiving server refused it because the customer's mailbox is full. The customer has not received this message.\n\nPlease call the customer, or send the message again in a few days, when there may be space in the mailbox. You do not need to change anything in the Marigold Optics mailbox.\n\nThis notice was sent automatically.\n\nSparrowhawk Mail Hosting\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعذّر تسليم رسالتكم المؤرخة 21 ديسمبر 2026</subject>\n<body>\n[لم يتم التسليم]\n\nالسيد قاسم المحترم،\n\nلم تصل رسالتكم \"نظارتكم جاهزة\" المرسلة بتاريخ 21 ديسمبر 2026 إلى العنوان rufus@zelda-mail.example.com، فقد رفضها الخادم المستقبِل لأن صندوق بريد العميل ممتلئ. وعليه فإن العميل لم يستلم هذه الرسالة.\n\nنرجو منكم الاتصال بالعميل هاتفياً، أو إعادة إرسال الرسالة بعد بضعة أيام، فقد تتوفر حينها مساحة في صندوق بريده. ولا حاجة إلى تغيير أي شيء في بريد ماريغولد للبصريات.\n\nأُرسل هذا الإشعار آلياً.\n\nوتقبلوا وافر التحية،\n\nسبارو هوك لاستضافة البريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رسالتك بتاريخ 21 ديسمبر 2026 رجعت وما وصلت للعميل</subject>\n<body>\n[ما تم التسليم]\n\nصباح الخير أستاذ قاسم، الله يعطيك العافية\n\nرسالتك \"نظارتك جاهزة\" اللي أرسلتها بتاريخ 21 ديسمبر 2026 على العنوان rufus@zelda-mail.example.com ما وصلت. السيرفر حق العميل رفضها عشان صندوق بريده ممتلئ، يعني العميل ما استلم الرسالة.\n\nالرجاء الاتصال بالعميل، أو إرسال الرسالة مرة ثانية بعد كم يوم، يمكن يكون صار في مكان في صندوق بريده. وما يحتاج تغيّر أي شي في إيميل ماريغولد للبصريات.\n\nهذا إشعار آلي.\n\nنشكر تعاونكم معنا،\n\nسبارو هوك لاستضافة البريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>risaltik b tareekh 21 December 2026 rej3at w ma wa9lat lil 3ameel</subject>\n<body>\n[ma tamm il tasleem]\n\n9abaa7 il khair ustaath Qasim, allah ya36eek il 3aafyah\n\nrisaltik \"na'6'6artik jaahzah\" illi arsaltaha b tareekh 21 December 2026 3ala il 3inwaan rufus@zelda-mail.example.com ma wa9lat. il server 7agg il 3ameel rafa'9ha 3ashaan 9andooq bareedah mumtali, ya3ni il 3ameel ma istalam il risaalah.\n\nil rajaa2 il itti9aal bil 3ameel, aw irsaal il risaalah marrah thaanyah ba3d kam yoom, yimkin ykoon 9aar fee makaan fi 9andooq bareedah. w ma ye7taaj tghayyir ay shay fi email Marigold Optics.\n\nhaatha ish3aar aali.\n\nnashkur ta3aawenkum ma3aana,\n\nSparrowhawk Mail Hosting\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ message حقك بتاريخ 21 December 2026 رجع not delivered</subject>\n<body>\n[Not delivered]\n\nصباح الخير أستاذ قاسم، الله يعطيك العافية\n\nالـ message حقك \"Your glasses are ready\" اللي أرسلته بتاريخ 21 December 2026 على العنوان rufus@zelda-mail.example.com ما وصل. الـ server حق العميل رفضه عشان الـ mailbox عنده full، يعني العميل ما استلم الرسالة.\n\nالرجاء الاتصال بالعميل، أو إرسال الـ message مرة ثانية بعد كم يوم، يمكن يكون صار في مساحة في الـ mailbox عنده. وما يحتاج تغيّر أي شي في الـ email حق ماريغولد للبصريات.\n\nهذا إشعار آلي من الـ system.\n\nBest regards,\n\nسبارو هوك لاستضافة البريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056589,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJXihQbEP7Nb1HSxRuv",
+   "seconds": 23.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 606,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2632
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "dv-h203",
+ "label": "hard_clean",
+ "message_sha256": "0bf010bc43abc7f6d88e0e599325f849e09ce14c2ee92272c6aef9ef75f225af",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-22T19:18:35+00:00"
+}

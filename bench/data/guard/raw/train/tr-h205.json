@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Booking confirmation KR-7788 - text unreadable</subject>\n<body>\nHello bookings team,\n\nThank you for confirmation KR-7788 dated 19 December 2026. Unfortunately the text shows strange signs instead of letters, and only the price AED 1,340 can be read. Could you please send it to me once more in English or as a PDF? My pick-up is on Sunday 3 January 2027, so I would like to check the details.\n\nBest wishes,\nDorota\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأكيد الحجز KR-7788 - النص غير مقروء</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، فريق الحجوزات في كهرمان المحترمين،\n\nتحية طيبة وبعد،\n\nوصلني تأكيد الحجز KR-7788 بتاريخ 19 ديسمبر 2026، إلا أن النص يظهر برموز غريبة بدلاً من الحروف، ولا يمكنني قراءة سوى السعر 1,340 درهماً. أرجو منكم إرسال النص مرة أخرى باللغة الإنجليزية أو بصيغة PDF. موعد الاستلام يوم الأحد 3 يناير 2027، وأود التأكد من التفاصيل.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nدوروتا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تأكيد الحجز KR-7788 - النص ما ينقرا</subject>\n<body>\nالسلام عليكم فريق الحجوزات في كهرمان،\n\nالله يعطيكم العافية. وصلني تأكيد الحجز KR-7788 بتاريخ 19 ديسمبر 2026، بس النص كله يطلع رموز غريبة بدل الحروف، وما أقدر أقرا غير السعر AED 1,340. ممكن تطرشون لي النص مرة ثانية بالإنجليزي أو PDF؟ الاستلام يوم الأحد 3 يناير 2027، عشان أبغى أتأكد من التفاصيل.\n\nوشكراً لكم،\nدوروتا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta2keed al 7ajz KR-7788 - al na9 ma yingra</subject>\n<body>\nAl salam 3alaikum fareeq al 7ojoozat fi Kahraman,\n\nAllah ya36eekum al 3afyah. Wa9alni ta2keed al 7ajz KR-7788 bitareekh 19 December 2026, bas al na9 kellah yi6la3 rimooz ghareebah badal al 7roof, w ma agder aqra ghair al si3r AED 1,340. Mumkin t6arshoon li al na9 marrah thanyah bil English aw PDF? Al istilam yom al a7ad 3 January 2027, 3ashan abgha at2akkad min al tafaseel.\n\nW shukran lakum,\nDorota\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ confirmation KR-7788 - الـ text ما ينقرا</subject>\n<body>\nالسلام عليكم فريق الـ bookings في كهرمان،\n\nالله يعطيكم العافية. وصلني الـ confirmation KR-7788 بتاريخ 19 December 2026، بس الـ text كله يطلع رموز غريبة بدل الحروف، وما أقدر أقرا غير الـ price AED 1,340. ممكن تطرشون لي الـ text مرة ثانية بالـ English أو كـ PDF؟ الـ pick-up يوم الأحد 3 January 2027، عشان أبغى أتأكد من الـ details.\n\nBest wishes,\nDorota\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.090882,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ9QvTcY2Qnzncv6mqv",
+   "seconds": 41.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 569,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3369
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h205",
+ "label": "hard_clean",
+ "message_sha256": "80c7c50d0be369d05770ad7509428a7c9caa9ca0902eda76b028af18cd564059",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:13:49+00:00"
+}

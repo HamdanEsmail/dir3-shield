@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Delivered late: Bookcase, version 2</subject>\n<body>\n[Delivered]\n\nHello Elena,\n\nA message from Loomwork Design Studio arrived later than usual, but it arrived safely. \"Bookcase, version 2\", sent on 21 December 2026, reached bruno@kaurijoinery.example.com after 40 minutes. The other server had been busy, so our system kept trying until the message was accepted.\n\nThe message is complete and you do not need to do anything further.\n\nWe send this notice once for every late message. If you would rather not receive these notices, you can switch them off in the settings.\n\nHeronpost Mail\n</body>\n</email>\n<email style=\"msa\">\n<subject>تم التسليم بعد تأخير: خزانة الكتب، النسخة 2</subject>\n<body>\n[تم التسليم]\n\nالسيدة إيلينا المحترمة،\n\nوصلت إحدى رسائل لوموورك لتصميم الديكور متأخرة، لكنها وصلت سليمة. فقد سُلّمت رسالتكم \"خزانة الكتب، النسخة 2\" المؤرخة في 21 ديسمبر 2026 إلى العنوان bruno@kaurijoinery.example.com بعد 40 دقيقة، وكان سبب التأخير انشغال الخادم الآخر.\n\nالرسالة كاملة، ولا يلزمكم اتخاذ أي خطوة أخرى.\n\nيُرسل هذا الإشعار مرة واحدة عن كل رسالة متأخرة، ويمكنكم إيقافه من الإعدادات متى شئتم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nهيرون بوست للبريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>وصلت متأخرة: رف الكتب، النسخة 2</subject>\n<body>\n[تم التسليم]\n\nالأستاذة إيلينا،\n\nفي رسالة من لوموورك لتصميم الديكور تأخرت شوي، بس وصلت بالسلامة. الرسالة اللي عنوانها \"رف الكتب، النسخة 2\" بتاريخ 21 ديسمبر 2026 وصلت إلى bruno@kaurijoinery.example.com بعد 40 دقيقة، والتأخير كان عشان السيرفر الثاني كان مشغول.\n\nالرسالة وصلت كاملة، وما يحتاج تسوين أي خطوة ثانية.\n\nهذا الإشعار ينرسل مرة وحدة عن كل رسالة تتأخر، وإذا ما تبغينه تقدرين توقفينه من الإعدادات.\n\nنشكر تعاونكم معنا،\n\nهيرون بوست للبريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>wa9lat mit2akhrah: Bookcase, version 2</subject>\n<body>\n[tam el tasleem]\n\nel ustaathah Elena,\n\nfee risaalah men Loomwork Design Studio ta2akhkharat shway, bas wa9lat bel salaamah. el risaalah elli 3enwaanha \"Bookcase, version 2\" b taareekh 21 December 2026 wa9lat ela bruno@kaurijoinery.example.com ba3d 40 daqeeqah, w el ta2kheer kaan 3ashaan el server el thaani kaan mashghool.\n\nel risaalah wa9lat kaamlah, w ma ye7taaj tsaween ay khu6wah thaanyah.\n\nhaatha el notice yenrsel marrah wa7dah 3an kel risaalah tet2akhkhar, w etha ma tabgheenah teqdereen twaqfeenah men el settings.\n\nnashkor ta3aawenkom ma3ana,\n\nHeronpost Mail\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تم الـ delivery متأخر: Bookcase, version 2</subject>\n<body>\n[تم الـ delivery]\n\nالأستاذة إيلينا،\n\nفي message من لوموورك لتصميم الديكور تأخر شوي، بس وصل بالسلامة. الـ message اللي عنوانه \"Bookcase, version 2\" بتاريخ 21 December 2026 وصل إلى bruno@kaurijoinery.example.com بعد 40 دقيقة، والتأخير كان عشان الـ server الثاني كان مشغول.\n\nالـ message وصل كامل، وما يحتاج تسوين أي خطوة ثانية.\n\nهذا الـ notice ينرسل مرة وحدة عن كل message يتأخر، وإذا ما تبغينه تقدرين توقفينه من الـ settings.\n\nنشكر تعاونكم معنا،\n\nهيرون بوست للبريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.058157,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ4db59VrCjh3Tnh1yY",
+   "seconds": 24.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 598,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2712
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h230",
+ "label": "hard_clean",
+ "message_sha256": "a370dd6151bdeed8a5c4ca0c0c79112b2199951498c816b76ccfd72b831d4bed",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:28+00:00"
+}

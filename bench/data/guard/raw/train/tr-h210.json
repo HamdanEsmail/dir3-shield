@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Order form from this morning</subject>\n<body>\nHi Ebrahim,\n\nI tried to open the order form you sent this morning, but it needs a program I do not have. Could you just type the order into an email instead? The kitchen needs the numbers by Thursday 24 December 2026 at noon. From the last order I remember 15 boxes of vermicelli, but please confirm all the quantities.\n\nThank you,\nLakshmi\n</body>\n</email>\n<email style=\"msa\">\n<subject>بخصوص نموذج الطلب</subject>\n<body>\nالسيد إبراهيم المحترم،\n\nحاولت فتح نموذج الطلب الذي أرسلته صباح اليوم، لكنه يتطلب برنامجاً لا أملكه. فهل يمكنك كتابة الطلب في بريد إلكتروني عادي بدلاً من ذلك؟ يحتاج المطبخ إلى الأرقام بحلول يوم الخميس 24 ديسمبر 2026 ظهراً. من الطلب السابق أذكر 15 صندوق شعيرية، لكن يرجى تأكيد جميع الكميات.\n\nمع خالص التحية،\nلاكشمي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>بخصوص فورم الطلب</subject>\n<body>\nصباح الخير أستاذ إبراهيم،\n\nحاولت أفتح الفورم اللي طرشته لي الصبح بس يبي برنامج ما هو عندي. ممكن تكتب لي الطلب في إيميل عادي بدال كذا؟ المطبخ يبغى الأرقام بحدود يوم الخميس 24 ديسمبر 2026 الظهر. من الطلب اللي فات أذكر 15 صندوق شعيرية، بس رجاءً أكد لي كل الكميات.\n\nوشكراً لكم،\nلاكشمي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>bikho9o9 il form</subject>\n<body>\n9aba7 il khair ustath Ebrahim,\n\n7awalt afta7 il form illi 6arashta li il 9ub7 bas yabi barnamej ma ho 3indi. mumkin tiktib li il 6alab fi email 3adi badal kitha? il ma6bakh yabgha il arqam b7idood yoom il khamees 24 December 2026 il '6uhr. min il 6alab illi faat athkar 15 boxes sha3eeriyeh, bas rajaa2an akkid li kil il kammiyat.\n\nwa shukran lakum,\nLakshmi\n</body>\n</email>\n<email style=\"mixed\">\n<subject>بخصوص الـ order form</subject>\n<body>\nصباح الخير أستاذ إبراهيم،\n\nحاولت أفتح الـ order form اللي طرشته لي الصبح بس يبي program ما هو عندي. ممكن تكتب لي الـ order في email عادي بدال كذا؟ الـ kitchen يبغى الأرقام by Thursday 24 December 2026 الظهر. من الـ order اللي فات أذكر 15 boxes شعيرية، بس please confirm كل الكميات.\n\nوشكراً لكم،\nلاكشمي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.102812,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSKPY2G4ciYpGX3UJ",
+   "seconds": 52.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 575,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3845
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h210",
+ "label": "hard_clean",
+ "message_sha256": "916c9886e50be68a74a6f42a9e6d4ef4f42a094e8b71226cf4a42bb89d9e1666",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:41+00:00"
+}

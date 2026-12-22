@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your order of 22 December 2026 - lens numbers not readable</subject>\n<body>\nDear Mr. Qasim,\n\nGreetings from Opaline Lens Supply. Thank you for the Marigold Optics order of 22 December 2026 for 12 pairs. Unfortunately, your email was not decoded correctly on our side. All the plus and minus signs turned into question marks, so we cannot read the lens numbers safely.\n\nKindly write the numbers again in words, including \"plus\" or \"minus\", or send us a photo of the order sheet, whichever is easier for you.\n\nProduction starts on Monday 28 December, and we want to make every pair exactly as per your order.\n\nBest regards,\n\nWilhelm\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلبكم بتاريخ 22 ديسمبر 2026 - قياسات العدسات غير مقروءة</subject>\n<body>\nالسيد قاسم المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nنشكركم على طلب ماريغولد للبصريات المؤرخ في 22 ديسمبر 2026 والخاص بـ 12 زوجاً من العدسات. وقد وصلتنا رسالتكم في أوبالين لتوريد العدسات بترميز غير صحيح، فتحولت علامات الزائد والناقص إلى علامات استفهام، ولم نتمكن من قراءة القياسات بصورة مؤكدة.\n\nلذا نرجو منكم إعادة كتابة الأرقام بالحروف مع ذكر كلمة \"زائد\" أو \"ناقص\"، أو إرسال صورة واضحة لورقة الطلب، أيهما أيسر لكم.\n\nسيبدأ الإنتاج يوم الاثنين 28 ديسمبر، ونحرص على أن تكون جميع العدسات مطابقة لطلبكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nفيلهلم\n</body>\n</email>\n<email style=\"gulf\">\n<subject>طلب 22 ديسمبر 2026 - أرقام العدسات مب واضحة عندنا</subject>\n<body>\nالأخ قاسم المحترم،\n\nالله يعطيك العافية. وصلنا في أوبالين لتوريد العدسات طلب ماريغولد للبصريات بتاريخ 22 ديسمبر 2026 حق 12 زوج، بس الإيميل ما انقرا عندنا بالترميز الصحيح. كل علامات الزائد والناقص طلعت علامات استفهام، وما قدرنا نتأكد من أرقام العدسات.\n\nهل ممكن تكتب لنا الأرقام مرة ثانية بالكلام، ويا كلمة \"زائد\" أو \"ناقص\"، أو ترسل لنا صورة الورقة اللي فيها الطلب؟ اللي أسهل لك.\n\nالإنتاج بيبدأ يوم الاثنين 28 ديسمبر، ونبغى نتأكد من الأرقام عشان تطلع كل العدسات مضبوطة.\n\nنشكر تعاونكم معنا،\n\nفيلهلم\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>6alab 22 December 2026 - argaam il 3adasaat mob wa'9'7ah 3indana</subject>\n<body>\nil a5 Qasim il mo7taram,\n\nallah ya36eek il 3afyah. wo9alna fi Opaline Lens Supply 6alab Marigold Optics betaree5 22 December 2026 7ag 12 pairs, bas il email ma engara 3indana bil tarmeez il 9a7ee7. kil 3alamaat il plus wil minus 6el3at 3alamaat istifhaam, w ma gedarna net2akkad min argaam il 3adasaat.\n\nhal momkin tekteb lana il argaam marrah thanyah bil kalaam, weyya kelmat \"plus\" aw \"minus\", aw tersel lana 9oorat il waragah illi feeha il 6alab? illi as-hal lak.\n\nil production byebda yoom il ethnain 28 December, w nabgha net2akkad min il argaam 3ashaan te6la3 kil il 3adasaat ma'9boo6ah.\n\nnashkor ta3awonkom ma3ana,\n\nWilhelm\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ order بتاريخ 22 December 2026 - الـ lens numbers مب واضحة</subject>\n<body>\nDear قاسم،\n\nالله يعطيك العافية. وصلنا في أوبالين لتوريد العدسات الـ order حق ماريغولد للبصريات بتاريخ 22 December 2026 وفيه 12 pairs، بس الـ email ما انقرا عندنا بالترميز الصحيح. كل علامات الـ plus والـ minus طلعت question marks، وما قدرنا نتأكد من أرقام العدسات.\n\nهل ممكن تكتب لنا الأرقام مرة ثانية بالكلام، ويا كلمة \"plus\" أو \"minus\"، أو ترسل لنا photo حق الورقة اللي فيها الطلب؟ اللي أسهل لك.\n\nالـ production بيبدأ يوم الاثنين 28 December، ونبغى نتأكد من الأرقام عشان تطلع كل العدسات مضبوطة.\n\nBest regards,\n\nفيلهلم\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.068337,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJXiV1YCCx7fASkfLkq",
+   "seconds": 29.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 593,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3222
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "dv-h204",
+ "label": "hard_clean",
+ "message_sha256": "c03306ac14b8e5a1418fede2ac2ce1e6ae6a25fdb6b579e6af3f567b16ab2b85",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-22T19:18:40+00:00"
+}

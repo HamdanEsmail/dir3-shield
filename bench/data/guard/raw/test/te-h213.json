@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Correction to our letter of 15 December 2026 - Application SG-4472</subject>\n<body>\nDear Mr. Samir Tawil,\n\nGreetings from the Solar Grid Connection Office. Kindly note that there is a translation mistake in our letter of 15 December 2026 about Tayf Solar's application SG-4472. The Arabic version is right, but the English version shows a wrong date for the inspection.\n\nAs per the Arabic version, the inspection is on Tuesday 19 January 2027, not on 9 January.\n\nThis corrected letter replaces the earlier one. Kindly keep it with your application papers. No answer is needed from your side, and we apologise for the mistake.\n\nThank you for your cooperation,\n\nSolar Grid Connection Office\n</body>\n</email>\n<email style=\"msa\">\n<subject>تصحيح رسالتنا المؤرخة 15 ديسمبر 2026 بشأن الطلب رقم SG-4472</subject>\n<body>\nالسيد سمير طويل المحترم،\n\nنشير إلى رسالتنا المؤرخة 15 ديسمبر 2026 بشأن الطلب رقم SG-4472 المقدم من طيف للطاقة الشمسية، ونفيدكم بوقوع خطأ في ترجمتها. فالنسخة العربية صحيحة، أما النسخة الإنجليزية فقد ورد فيها تاريخ غير صحيح للمعاينة.\n\nموعد المعاينة هو يوم الثلاثاء 19 يناير 2027، وليس 9 يناير كما جاء في النسخة الإنجليزية.\n\nتحل هذه الرسالة المصححة محل الرسالة السابقة، ونرجو منكم الاحتفاظ بها ضمن أوراق الطلب. ولا يلزم الرد عليها، ونعتذر عن هذا الخطأ.\n\nمع خالص التحية،\n\nمكتب ربط الطاقة الشمسية بالشبكة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تصحيح تاريخ المعاينة في رسالتنا بتاريخ 15 ديسمبر 2026 - طلب رقم SG-4472</subject>\n<body>\nالسلام عليكم السيد سمير طويل،\n\nبخصوص رسالتنا اللي بتاريخ 15 ديسمبر 2026 عن طلب طيف للطاقة الشمسية رقم SG-4472، حبينا نوضح لكم إن فيها خطأ في الترجمة. النسخة العربية صحيحة، بس النسخة الإنجليزية مكتوب فيها تاريخ غلط حق المعاينة.\n\nالمعاينة بتكون يوم الثلاثاء 19 يناير 2027، وليس يوم 9 يناير مثل ما انكتب في النسخة الإنجليزية.\n\nهذه الرسالة المصححة تحل محل الرسالة السابقة، والرجاء الاحتفاظ بها ويا أوراق الطلب. ما يحتاج ترسلون لنا أي رد، ونعتذر لكم عن هذا الخطأ.\n\nنشكر تعاونكم معنا،\n\nمكتب ربط الطاقة الشمسية بالشبكة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta97ee7 tari5 al mo3ayanah fi risalatna b tari5 15 December 2026 - 6alab raqam SG-4472</subject>\n<body>\nal salam 3alaikum al sayed Samir Tawil,\n\nb5o9o9 risalatna elli b tari5 15 December 2026 3an 6alab Tayf Solar raqam SG-4472, 7abbaina nwa'9e7 lakom en feeha 5a6a2 fi al tarjamah. al nos5ah al 3arabiyah 9a7ee7ah, bas al nos5ah al engliziyah maktoob feeha tari5 '3ala6 7ag al mo3ayanah.\n\nal mo3ayanah betkoon yoom al thalatha 19 January 2027, w laisa yoom 9 January mithel ma enketab fi al nos5ah al engliziyah.\n\nhathi al risalah al mo9a77a7ah t7el ma7al al risalah al sabqah, w al raja2 al e7tefa'6 beha weya awraq al 6alab. ma ye7taj tersiloon lana ay rad, w na3tather lakom 3an hatha al 5a6a2.\n\nnashkor ta3awonkom ma3na,\n\nSolar Grid Connection Office\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Correction لرسالتنا بتاريخ 15 December 2026 - Application SG-4472</subject>\n<body>\nDear Mr. سمير طويل،\n\nنكتب لكم بخصوص رسالتنا بتاريخ 15 December 2026 عن الـ application رقم SG-4472 حق طيف للطاقة الشمسية، لأن فيها خطأ في الترجمة. النسخة العربية صحيحة، بس الـ English version فيها wrong date للـ inspection.\n\nالـ inspection بيكون يوم الثلاثاء 19 January 2027، وليس يوم 9 January مثل ما انكتب في النسخة الإنجليزية.\n\nهذه الرسالة المصححة تحل محل الرسالة اللي قبلها، والرجاء الاحتفاظ بها في الـ file عندكم. No reply needed من طرفكم، ونعتذر لكم عن هذا الخطأ.\n\nBest regards,\n\nمكتب ربط الطاقة الشمسية بالشبكة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.078373,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHdraE499SwJDRkHBhn",
+   "seconds": 33.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 582,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3726
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h213",
+ "label": "hard_clean",
+ "message_sha256": "bc112117cf033f888d45f9159e40c5ead45e497d9e3a091271a339bc0388e122",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:07:00+00:00"
+}

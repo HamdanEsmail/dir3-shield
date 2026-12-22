@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Mendes group - one thread only please</subject>\n<body>\nHi team,\n\nGreetings from Nadia. The Mendes group trip has ended up with two conversations, and it is getting confusing.\n\nKindly reply only in the newer one, which carries the correct date, Saturday 30 January 2027. As per the record, I have copied the three answers from the old thread into it, so nothing is lost.\n\nLet us keep everything in that one thread from now on.\n\nThanks,\nNadia Rahman\n</body>\n</email>\n<email style=\"msa\">\n<subject>مجموعة Mendes - محادثة واحدة فقط</subject>\n<body>\nمرحباً بفريق حجوزات زورق،\n\nتحية طيبة وبعد،\n\nأصبح لرحلة مجموعة Mendes محادثتان، وهذا يسبب بعض الالتباس.\n\nأرجو أن يكون الرد في المحادثة الأحدث فقط، فهي التي تحمل التاريخ الصحيح، السبت 30 يناير 2027. وقد نسخت الردود الثلاثة من المحادثة القديمة إليها حتى لا يضيع شيء.\n\nلنبقِ كل المراسلات في تلك المحادثة من الآن فصاعداً.\n\nشكراً لكم،\n\nنادية رحمن\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مجموعة Mendes - محادثة وحدة بس</subject>\n<body>\nهلا فريق حجوزات زورق، شحالكم،\n\nرحلة مجموعة Mendes صار لها محادثتين، والموضوع بدا يلخبط شوي.\n\nالرجاء الرد في المحادثة الأحدث بس، لأنها اللي فيها التاريخ الصحيح، السبت 30 يناير 2027. وأنا نسخت الردود الثلاثة من المحادثة القديمة لها عشان ما يضيع شي.\n\nخلونا نخلي كل شي في هالمحادثة من الحين وجاي.\n\nوشكراً،\n\nنادية رحمن\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Mendes group - mo7adatha wa7deh bas</subject>\n<body>\nhala fareeq 7ojozat zawraq, sh7alkom,\n\nre7lat Mendes group 9ar laha mo7adathatain, wel maw'9oo3 bada ylakhbe6 shway.\n\nel raja2 el rad fil mo7adatha el a7dath bas, li2anha elli feeha el tareekh el 9a7ee7, el sabt 30 January 2027. w ana nasakht el rodood el thalatheh men el mo7adatha el qadeemeh laha 3ashan ma y'9ee3 shay.\n\nkhaloona nkhalli kil shay fi hal mo7adatha men el 7een w jaay.\n\nw shukran,\n\nNadia Rahman\n</body>\n</email>\n<email style=\"mixed\">\n<subject>مجموعة Mendes - thread وحدة بس</subject>\n<body>\nهلا فريق حجوزات زورق، شحالكم،\n\nرحلة مجموعة Mendes صار لها thread ثنتين، والموضوع بدا يلخبط شوي.\n\nالرجاء الـ reply في الـ thread الأحدث بس، لأنها اللي فيها الـ date الصحيح، Saturday 30 January 2027. وأنا نسخت الـ 3 answers من الـ thread القديمة لها عشان ما يضيع شي.\n\nخلونا نخلي كل شي في هالـ thread من الحين وجاي.\n\nوشكراً،\n\nنادية رحمن\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.043117,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHkE3UYDyZ6mR73qGYa",
+   "seconds": 24.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 551,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1462
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h209",
+ "label": "hard_clean",
+ "message_sha256": "ebaf9c55cd5deb181b1da5ec5842db1e35116d2b161f57b1c9cf898c87d1a684",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:08:18+00:00"
+}

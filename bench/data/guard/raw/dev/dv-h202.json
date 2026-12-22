@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Registration form opens as a blank page</subject>\n<body>\nGreetings from Nawal. I hope you are well.\n\nI am trying to register my daughter for the beginners' course starting Sunday 10 January 2027 (AED 960), but the registration form opens as an empty page on my phone.\n\nKindly send me a picture of it, or let me know if I can fill in a paper form at the front desk.\n\nThank you,\nNawal\n</body>\n</email>\n<email style=\"msa\">\n<subject>نموذج التسجيل يفتح كصفحة فارغة</subject>\n<body>\nالسيدة نائلة المحترمة،\n\nتحية طيبة وبعد،\n\nأحاول تسجيل ابنتي في دورة المبتدئين التي تبدأ يوم الأحد 10 يناير 2027 بقيمة 960 درهماً، لكن نموذج التسجيل يفتح كصفحة فارغة على هاتفي.\n\nأرجو إرسال صورة منه لي، أو إفادتي بإمكانية تعبئة نموذج ورقي في مكتب الاستقبال.\n\nمع الشكر والتقدير،\nنوال\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نموذج التسجيل يفتح صفحة فاضية</subject>\n<body>\nالسلام عليكم نائلة،\n\nأبغى أسجل بنتي في دورة المبتدئين اللي تبدأ يوم الأحد 10 يناير 2027 بـ 960 درهم، بس نموذج التسجيل يفتح لي صفحة فاضية على التلفون.\n\nممكن تطرشين لي صورة منه، أو تخبريني إذا أقدر أعبي نموذج ورقي في مكتب الاستقبال؟\n\nتسلمين،\nنوال\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>namothaj el tasjeel yefta7 9af7ah fa'9yah</subject>\n<body>\nel salam 3alaikom Naila,\n\nabgha asajjel binti fi dawrat el mobtadi2een elli tebda2 yom el a7ad 10 January 2027 b 960 dirham, bas namothaj el tasjeel yefta7 li 9af7ah fa'9yah 3ala el telephone.\n\nmumkin t6arsheen li 9oorah minnah, aw tkhabreenni etha agdar a3abbi namothaj waraqi fi maktab el isteqbal?\n\nteslameen,\nNawal\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نموذج الـ registration يفتح صفحة فاضية</subject>\n<body>\nالسلام عليكم نائلة،\n\nأبغى أسجل بنتي في الـ beginners course اللي تبدأ يوم الأحد 10 January 2027 بـ AED 960، بس الـ registration form يفتح لي صفحة فاضية على الـ phone.\n\nممكن تطرشين لي picture منه، أو تخبريني إذا أقدر أعبي paper form في الـ front desk؟\n\nتسلمين،\nنوال\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.071032,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJZsSKprKt2aCypWT9d",
+   "seconds": 32.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 524,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2584
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "dv-h202",
+ "label": "hard_clean",
+ "message_sha256": "4293bf62fa8cbce4d01aa49b3a961256b907f4f7d6b0c9db02b3e8d93305aba6",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-22T19:19:13+00:00"
+}

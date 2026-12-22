@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Why teachers are signed out of the learning platform</subject>\n<body>\nDear Ms Salma Totah,\n\nI am writing from Tarmeez IT Support about the teachers who find themselves signed out of the learning platform. This is normal. Since the update of 19 December 2026, the platform signs people out after 30 minutes without a click. It does this to protect the shared computers at the centre.\n\nNothing is lost. The teachers only sign in again and continue their work.\n\nIf this disturbs an exam, tell me the date and I can set it to 90 minutes for that day.\n\nRegards,\nNikhil Rao\n</body>\n</email>\n<email style=\"msa\">\n<subject>سبب خروج المعلمين من حساباتهم في منصة التعلّم</subject>\n<body>\nالأستاذة سلمى طوطح المحترمة،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنكتب إليكم من ترميز للدعم التقني بشأن خروج المعلمين من حساباتهم في منصة التعلّم، وهو أمر طبيعي. فمنذ تحديث 19 ديسمبر 2026 تُنهي المنصة جلسة المستخدم بعد مرور 30 دقيقة دون أي نقرة، وذلك لحماية الحواسيب المشتركة في المركز.\n\nولا يضيع أي شيء من عمل المعلمين، فكل ما عليهم هو تسجيل الدخول من جديد ومتابعة العمل.\n\nوإذا كان ذلك يعيق أحد الامتحانات، فيسعدني أن تبلغوني بموعده لأضبط المدة على 90 دقيقة في ذلك اليوم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nنيخيل راو\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ليش المدرسين يطلعون من حساباتهم في منصة التعليم</subject>\n<body>\nالأستاذة سلمى طوطح،\n\nالله يعطيج العافية. أكتب لج من ترميز للدعم التقني بخصوص المدرسين اللي يتسجل خروجهم من منصة التعليم. هالشي طبيعي. من بعد تحديث 19 ديسمبر 2026، المنصة تسجل خروج أي شخص بعد 30 دقيقة من غير أي ضغطة، وهذا عشان حماية الكمبيوترات المشتركة في المركز.\n\nما بيضيع أي شي، بس يسجلون دخولهم مرة ثانية ويكملون شغلهم.\n\nوإذا هالشي بيأثر على أي امتحان، خبريني بالتاريخ وأقدر أخليها 90 دقيقة حق هذاك اليوم.\n\nنيخيل راو\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Laish al mudarriseen ya6la3oon men al learning platform</subject>\n<body>\nAl ustaathah Salma Totah,\n\nAllah ya36eech al 3aafyah. Aktib lich men Tarmeez IT Support b khu9oo9 al mudarriseen illi yitsajjal khuroojhum men al learning platform. Hashay 6abee3i. Men ba3d al update maal 19 December 2026, al platform tsajjil khurooj ay shakh9 ba3d 30 daqeeqah men ghair ay click, w haatha 3ashaan 7imaayat al computers al mushtarakah fi al markaz.\n\nMa bey'9ee3 ay shay, bas ysajloon dukhoolhum marrah thaanyah w ykamloon shughulhum.\n\nW itha hashay bey2aththir 3ala ay exam, khabreeni b al taareekh w aqdar akhalleeha 90 daqeeqah 7ag haathaak al yoom.\n\nNikhil Rao\n</body>\n</email>\n<email style=\"mixed\">\n<subject>ليش الـ teachers يصير لهم sign out من الـ learning platform</subject>\n<body>\nDear الأستاذة سلمى طوطح،\n\nالله يعطيج العافية. أكتب لج من Tarmeez IT Support بخصوص الـ teachers اللي يصير لهم sign out من الـ learning platform. هالشي normal. من بعد الـ update بتاريخ 19 December 2026، الـ platform يسوي sign out بعد 30 minutes من غير أي click، وهذا عشان حماية الـ shared computers في المركز.\n\nNothing is lost، بس يسوون sign in مرة ثانية ويكملون شغلهم.\n\nوإذا هالشي بيأثر على أي exam، خبريني بالـ date وأقدر أخليه 90 minutes حق هذاك اليوم.\n\nBest regards,\nنيخيل راو\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.123115,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHbAdbHWp8ke4GyntYF",
+   "seconds": 36.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 7623,
+     "input_tokens": 615,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4127
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "te-h201",
+ "label": "hard_clean",
+ "message_sha256": "e1c0b15220fde818b8ef0cb2b590797ebe9e5018f06c3f63d3367ef6ffe25d29",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:06:27+00:00"
+}

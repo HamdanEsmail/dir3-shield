@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your mailbox backup of 22 December 2026 finished late</subject>\n<body>\n[Backup finished late]\n\nDear Naila,\n\nWe would like to let you know that last night's safety copy of the Tidal Kite Swim School mailbox took longer than it normally does. The copy of 22 December 2026 was finished at 6 AM instead of 2 AM.\n\nWe are glad to confirm that the copy is complete and that all 1,904 messages are in it. There is nothing at all that you need to do, and the next copy will run tonight.\n\nKind regards,\n\nSparrowhawk Mail Hosting\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأخر النسخة الاحتياطية لبريدكم بتاريخ 22 ديسمبر 2026</subject>\n<body>\n[اكتمل النسخ الاحتياطي متأخراً]\n\nالأستاذة نائلة المحترمة،\nتحية طيبة وبعد،\n\nنود إبلاغكم بأن النسخة الاحتياطية لصندوق بريد تايدل كايت لتعليم السباحة قد تأخرت الليلة الماضية، إذ اكتملت نسخة 22 ديسمبر 2026 في الساعة 6 صباحاً بدلاً من الساعة 2 صباحاً.\n\nوالنسخة كاملة، وتضم جميع الرسائل وعددها 1,904 رسائل. ولا يلزمكم اتخاذ أي إجراء، وستُنفَّذ النسخة التالية هذه الليلة.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nسبارو هوك لاستضافة البريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تأخير في النسخة الاحتياطية لبريدكم - 22 ديسمبر 2026</subject>\n<body>\n[النسخة الاحتياطية خلصت متأخرة]\n\nالسلام عليكم ورحمة الله وبركاته أستاذة نائلة،\n\nحبينا نخبرج إن النسخة الاحتياطية حق إيميل تايدل كايت لتعليم السباحة تأخرت البارحة. نسخة 22 ديسمبر 2026 خلصت الساعة 6 الصبح بدل الساعة 2 الصبح.\n\nالنسخة كاملة، وكل الرسايل اللي عندج موجودة فيها وعددها 1,904. ما يحتاج تسوين أي شي من صوبج، والنسخة الياية بتشتغل الليلة.\n\nوشكراً لكم،\n\nسبارو هوك لاستضافة البريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta2'7eer fel backup 7ag el email - 22 December 2026</subject>\n<body>\n[el backup '7ala9 mit2a'7er]\n\nel salam 3alaikum w ra7mat allah w barakateh ustatheh Naila,\n\n7abbeina n'7abrich en el backup 7ag email Tidal Kite Swim School ta2a'7ar elbar7ah. nus'7at 22 December 2026 '7al9at el sa3ah 6 AM badal 2 AM.\n\nel nus'7eh kamleh, w kel el rasayel elli 3indich mawjoodeh feeha w 3adad-ha 1,904 . ma ye7taj tsaween ay shay men 9obich, w el nus'7eh el yayeh betishta'3el el leileh.\n\nw shukran lakom,\n\nSparrowhawk Mail Hosting\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تأخير في الـ mailbox backup بتاريخ 22 December 2026</subject>\n<body>\n[الـ backup خلص متأخر]\n\nDear نائلة،\n\nحبينا نخبرج إن الـ backup حق الـ mailbox مال Tidal Kite Swim School تأخر البارحة. نسخة 22 December 2026 خلصت الساعة 6 AM بدل 2 AM.\n\nالنسخة كاملة، وكل الـ messages اللي عندج موجودة فيها وعددها 1,904. ما يحتاج تسوين أي شي من صوبج، no action needed، والـ backup الياي بيشتغل الليلة.\n\nBest regards,\n\nSparrowhawk Mail Hosting\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.097051,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJVjZCHxWoqFS98b7ii",
+   "seconds": 26.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 7623,
+     "input_tokens": 594,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2828
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "dv-h201",
+ "label": "hard_clean",
+ "message_sha256": "7bd896a5694681e45bbcedd985a606b473bd9c3a8f683be9af944225c94cf298",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-22T19:18:11+00:00"
+}

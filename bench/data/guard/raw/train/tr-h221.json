@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Kitchen tablet still showing old event times</subject>\n<body>\nHi Aisha,\n\nI hope your day is going well. The kitchen tablet is not syncing again and it still gives us the old event times. The lunch of 24 December 2026 is there at 1 PM, although it was moved to 12 PM. I have already restarted it twice, but nothing changed.\n\nCould you please print the plan of the week for us on paper by this evening? Then everybody in the kitchen can work with the right times.\n\nThank you so much,\nCarlos\n</body>\n</email>\n<email style=\"msa\">\n<subject>مواعيد قديمة على الجهاز اللوحي في المطبخ</subject>\n<body>\nمرحباً عائشة،\n\nالجهاز اللوحي في المطبخ لا يتزامن مع الجدول، وما زال يعرض المواعيد القديمة. فغداء يوم 24 ديسمبر 2026 يظهر عليه في الساعة 1 ظهراً، مع أن موعده نُقل إلى الساعة 12 ظهراً. أعدت تشغيل الجهاز مرتين ولم يتغير شيء.\n\nهل يمكنكِ أن تطبعي لنا خطة الأسبوع على الورق قبل مساء اليوم؟ نحتاج إليها في المطبخ كي نعمل وفق المواعيد الصحيحة.\n\nشاكرين لكِ حسن تعاونكِ،\nكارلوس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تابلت المطبخ بعده على الأوقات القديمة</subject>\n<body>\nعائشة،\n\nالتابلت اللي في المطبخ مب راضي يتحدّث، وبعده يطلّع لنا أوقات الحفلات القديمة. غدا يوم 24 ديسمبر 2026 مكتوب فيه الساعة 1 الظهر، مع إنه تغيّر وصار الساعة 12 الظهر. سويت له ريستارت مرتين وما استفدنا شي.\n\nاطبعي لي خطة الأسبوع على ورق، وأباها اليوم المسا بالكثير، عسب الشباب في المطبخ يشتغلون على الأوقات الصح.\n\nيزاج الله خير،\nكارلوس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Tablet al ma6ba5 ba3dah 3ala al awgat al gadeemeh</subject>\n<body>\nAisha,\n\nAl tablet elli fi al ma6ba5 mob ra'9i yet7addath, w ba3dah y6alle3 lna awgat al 7aflat al gadeemeh. '3ada yom 24 December 2026 maktoob feeh al sa3eh 1 PM, ma3 ennah t'3ayyar w 9ar al sa3eh 12 PM. Sawwait lah restart marratain w ma stafadna shay.\n\nE6ba3i li 5e66at al esboo3 3ala warag, w abaha al yom al mesa bel katheer, 3asab al shabab fi al ma6ba5 yeshte'3loon 3ala al awgat al 9a7.\n\nYzach Allah 5air,\nCarlos\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ tablet مال المطبخ بعده على الـ old times</subject>\n<body>\nHi عائشة،\n\nالـ tablet مال المطبخ مب راضي يسوي sync، وبعده يطلّع لنا الـ event times القديمة. الـ lunch مال يوم 24 December 2026 مكتوب فيه 1 PM، مع إنه تغيّر وصار 12 PM. سويت له restart مرتين ونفس الشي.\n\nممكن تطبعين لي الـ weekly plan على ورق by this evening؟ أباه عسب الشباب في المطبخ يشتغلون على الأوقات الصح.\n\nThanks a lot,\nكارلوس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052233,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BGGRUUSvqW5gLaNj",
+   "seconds": 22.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 527,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2430
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h221",
+ "label": "hard_clean",
+ "message_sha256": "cbe7dcaaab72092946b2c71b92702ba31d73f0fab306c9c83af003063c4a91f3",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:06+00:00"
+}

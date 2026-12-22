@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>December invoice not received - new accounts address</subject>\n<body>\nHi Ebrahim,\n\nGreetings from Falafel Junction. Hope all is well with you. The December invoice, about AED 2,350 as per my count, has not reached us yet. I think it went to our old accounts address, which was closed last week.\n\nThe new address is accounts@falafeljunction.example.com. Kindly send the invoice there once more, and I will pay it on Sunday 27 December 2026.\n\nThanks a lot, and sorry for the trouble.\n\nAnas\n</body>\n</email>\n<email style=\"msa\">\n<subject>فاتورة ديسمبر لم تصلنا - عنوان الحسابات الجديد</subject>\n<body>\nالأخ إبراهيم المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nأرجو أن تكونوا بخير. لم تصلنا في فلافل جنكشن فاتورة شهر ديسمبر حتى الآن، وقيمتها نحو 2,350 درهماً. وأظن أنها أُرسلت إلى عنوان الحسابات القديم الذي أُغلق الأسبوع الماضي.\n\nعنواننا الجديد هو accounts@falafeljunction.example.com، فأرجو منكم إرسال الفاتورة إليه مرة أخرى، وسأسددها يوم الأحد 27 ديسمبر 2026.\n\nشاكرين لكم حسن تعاونكم،\n\nأنس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إنفويس ديسمبر ما وصلنا - إيميل الحسابات الجديد</subject>\n<body>\nالسلام عليكم إبراهيم،\n\nشحالك، عساك بخير؟ إنفويس ديسمبر حق فلافل جنكشن ما وصلنا لين الحين، وهو بحدود 2,350 درهم. أظن راح على إيميل الحسابات القديم، وهذا سكرناه الأسبوع اللي طاف.\n\nالإيميل الجديد هو accounts@falafeljunction.example.com. طرّش لي الإنفويس عليه مرة ثانية، وبدفعه يوم الأحد 27 ديسمبر 2026.\n\nالسموحة على الإزعاج، وما قصرت.\n\nأنس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Invoice December ma wa9alna - email el accounts el yedeed</subject>\n<body>\nEl salam 3alaikum Ebrahim,\n\nSh7alak, 3asak b5air? El invoice 7ag December 7ag Falafel Junction ma wa9alna len el7een, w hu b7dood AED 2,350 . A'6en ra7 3ala email el accounts el gadeem, w hatha sakkarnah el esboo3 elli 6af.\n\nEl email el yedeed hu accounts@falafeljunction.example.com. 6arresh li el invoice 3aleh marrah thanyah, w badfa3ah yom el a7ad 27 December 2026.\n\nEl smoo7ah 3ala el ez3aj, w ma ga9art.\n\nAnas\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ invoice حق December ما وصلنا - إيميل الـ accounts الجديد</subject>\n<body>\nالسلام عليكم إبراهيم،\n\nشحالك، عساك بخير؟ الـ invoice حق شهر December ما وصلنا في فلافل جنكشن لين الحين، وهو بحدود AED 2,350. أظن راح على إيميل الـ accounts القديم، وهذا سكرناه الأسبوع اللي طاف.\n\nالإيميل الجديد هو accounts@falafeljunction.example.com. طرّش لي الـ invoice عليه مرة ثانية، وبسوي الـ payment يوم الأحد 27 December 2026.\n\nالسموحة على الإزعاج، وما قصرت.\n\nأنس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.047041,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BH1KTpNHZxi6yvoU",
+   "seconds": 19.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 609,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2154
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h212",
+ "label": "hard_clean",
+ "message_sha256": "01bb6eca133e220c10fcbdcfb47c5be142258b33eff130bf9ec791bc0fd0b624",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:03+00:00"
+}

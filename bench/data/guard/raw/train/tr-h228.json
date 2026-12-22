@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your fabric list - only the first part reached us</subject>\n<body>\nDear Elena,\n\nGreetings from Damask House Fabrics. Thank you for your fabric list, it is a lovely selection. Unfortunately your email reached us cut off, and the list stops at number 9, linen in sand.\n\nKindly send us the rest of the list again, as we still need the metres for the curtains of the majlis and the colour of the trim.\n\nMeanwhile, I can hold the roll of blue velvet for you until Tuesday 29 December 2026.\n\nWarm regards,\nKhadija\n</body>\n</email>\n<email style=\"msa\">\n<subject>قائمة الأقمشة وصلتنا غير مكتملة</subject>\n<body>\nالأستاذة إيلينا المحترمة،\n\nوصلتنا في داماسك هاوس للأقمشة قائمة الأقمشة التي أرسلتموها، وهي اختيارات جميلة حقاً، غير أن الرسالة وصلت مقطوعة، إذ تتوقف القائمة عند الرقم 9، وهو الكتان باللون الرملي.\n\nنرجو منكم إعادة إرسال بقية القائمة، فما زلنا نحتاج إلى معرفة عدد الأمتار المطلوبة لستائر المجلس ولون الشريط التزييني.\n\nويسعدني أن أحتفظ لكم بلفة المخمل الأزرق حتى يوم الثلاثاء 29 ديسمبر 2026.\n\nشاكرين لكم حسن تعاونكم،\nخديجة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>لستة الأقمشة وصلنا منها الجزء الأول بس</subject>\n<body>\nالسلام عليكم أستاذة إيلينا،\n\nوصلتنا في داماسك هاوس للأقمشة لستة الأقمشة اللي أرسلتيها، واختياراتج حلوة ما شاء الله، بس الإيميل وصلنا مقطوع، واللستة توقف عند رقم 9، كتان باللون الرملي.\n\nهل ممكن ترسلين لنا باقي اللستة مرة ثانية؟ نبغى نعرف عدد الأمتار حق ستاير المجلس ولون شريط التزيين.\n\nونقدر نحجز لج رول المخمل الأزرق لين يوم الثلاثاء 29 ديسمبر 2026.\n\nنشكر تعاونكم معنا،\nخديجة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Listat al agmesheh we9alna menha al joz2 al awwal bas</subject>\n<body>\nAl salam 3alaikum ostatheh Elena,\n\nWe9latna fi Damask House Fabrics listat al agmesheh elli arsaltiha, w e'7tiyaratich 7elweh ma sha2 Allah, bas al email we9alna mag6u3, w al list twaggef 3end ragam 9, kettan bel lon al ramli.\n\nHal momken tersilin lana bagi al list marreh thanyeh? Neb'3a ne3ref 3adad al amtar 7ag stayer al majlis w lon shari6 al tazyeen.\n\nW negdar ne7jez lich roll al mo'7mal al azrag leen Tuesday 29 December 2026.\n\nNeshkor ta3awenkom ma3ana,\nKhadija\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ fabric list وصلتنا ناقصة</subject>\n<body>\nDear إيلينا،\n\nGreetings from Damask House Fabrics. وصلتنا الـ fabric list اللي أرسلتيها واختياراتج حلوة، بس الـ email وصلنا مقطوع، والـ list توقف عند رقم 9، اللي هو linen in sand.\n\nKindly ترسلين لنا باقي الـ list مرة ثانية، لأننا نبغى نعرف الـ metres حق الـ curtains مال المجلس والـ colour حق الـ trim.\n\nونقدر نحجز لج الـ roll of blue velvet لين Tuesday 29 December 2026.\n\nBest regards,\nخديجة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.094261,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BFGjoNW77zW8Q9rd",
+   "seconds": 40.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 554,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4526
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h228",
+ "label": "hard_clean",
+ "message_sha256": "7c63d01000a56741e8fe33903015392c953ca1d2607bf2259d543fc76f278849",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:24+00:00"
+}

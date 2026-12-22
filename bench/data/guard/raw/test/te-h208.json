@@ -1,0 +1,80 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Portal maintenance on Tuesday 29 December 2026</subject>\n<body>\nGreetings from Skylink Fares, bookings team at Zawraq Travel,\n\nKindly note that agencies will not be able to sign in to our portal for one night. From 11 PM on Tuesday 29 December 2026 until 3 AM, sign-in is closed for maintenance.\n\nAll open bookings are kept as per your records. Anyone signed in at 11 PM will be signed out, so please save your work before then.\n\nFor urgent changes during this window, kindly reach us by phone.\n\nThank you for your cooperation.\n\nAgency Desk, Skylink Fares\n</body>\n</email>\n<email style=\"msa\">\n<subject>صيانة البوابة يوم الثلاثاء 29 ديسمبر 2026</subject>\n<body>\nفريق حجوزات زورق للسفر المحترمين،\n\nنحيطكم علماً بأن الوكالات لن تتمكن من تسجيل الدخول إلى بوابتنا لليلة واحدة. من الساعة 11 PM يوم الثلاثاء 29 ديسمبر 2026 وحتى الساعة 3 AM يُغلق تسجيل الدخول لأغراض الصيانة.\n\nتبقى جميع الحجوزات المفتوحة محفوظة. أما من يكون مسجّل الدخول عند الساعة 11 PM فسيتم إخراجه، لذا يرجى حفظ العمل قبل ذلك.\n\nللتغييرات العاجلة خلال هذه الفترة يرجى التواصل معنا هاتفياً.\n\nشاكرين لكم حسن تعاونكم،\n\nمكتب الوكالات، سكاي لينك فيرز\n</body>\n</email>\n<email style=\"gulf\">\n<subject>صيانة البوابة يوم الثلاثاء 29 ديسمبر 2026</subject>\n<body>\nمساء الخير فريق حجوزات زورق للسفر،\n\nحبينا نأكد لكم إن الوكالات ما بتقدر تسجّل دخول في البوابة لليلة وحدة. من الساعة 11 PM يوم الثلاثاء 29 ديسمبر 2026 لين الساعة 3 AM يكون تسجيل الدخول مسكّر عشان الصيانة.\n\nكل الحجوزات المفتوحة تظل محفوظة. أما اللي يكون مسجّل دخول عند الساعة 11 PM بيطلع برا، عشان جي الرجاء حفظ شغلكم قبل.\n\nلأي تغييرات مستعجلة في هالوقت تواصلوا وياي عبر الهاتف.\n\nمع الشكر،\n\nمكتب الوكالات، سكاي لينك فيرز\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>maintenance il portal yoom il thalatha 29 December 2026</subject>\n<body>\nmasa il 5eer fareeg 7ujoozat Zawraq Travel,\n\n7abena n2akid lakum in il wakalat ma bitegdar tsajjil du5ool fi il portal li laylah wa7deh. min il sa3a 11 PM yoom il thalatha 29 December 2026 lein il sa3a 3 AM ykoon tasjeel il du5ool msakkar 3ashan il maintenance.\n\nkil il 7ujoozat il maftoo7a t'6al ma7foo'6a. amma illi ykoon msajjil du5ool 3ind il sa3a 11 PM bi6la3 bara, 3ashan chi il raja 7if'6 shughulkum gabel.\n\nli ay taghyeerat msta3jileh fi hal wagt tawasalu wayay 3abr il telephone.\n\nma3 il shukr,\n\nAgency Desk, Skylink Fares\n</body>\n</email>\n<email style=\"mixed\">\n<subject>maintenance للـ portal يوم الثلاثاء 29 December 2026</subject>\n<body>\nمساء الخير فريق حجوزات زورق للسفر،\n\nحبينا نأكد لكم إن الـ agencies ما بتقدر تسوي sign-in في الـ portal لليلة وحدة. من الساعة 11 PM يوم الثلاثاء 29 December 2026 لين الساعة 3 AM يكون الـ sign-in مسكّر عشان الـ maintenance.\n\nكل الـ open bookings تظل محفوظة. أما اللي يكون مسجّل دخول عند الساعة 11 PM بيطلع برا، عشان جي الرجاء تسوون save للشغل قبل.\n\nلأي urgent changes في هالوقت تواصلوا وياي عبر الـ phone.\n\nمع الشكر،\n\nAgency Desk, Skylink Fares\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.053987,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "te-h208-msa: sender's name missing: سكاي لينك فيرز",
+    "te-h208-gulf: sender's name missing: سكاي لينك فيرز"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHkEBf3Bp1u59aasYn4",
+   "seconds": 29.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 580,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1891
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.060767,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHnNYFkC4Ma9QDyDZd1",
+   "seconds": 18.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 2301,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1818
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h208",
+ "label": "hard_clean",
+ "message_sha256": "872fb41b66081d9ae6dca8079501216a12072b94d2637a273b2877f10111370e",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:08:42+00:00"
+}

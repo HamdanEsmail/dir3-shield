@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Delivery delayed: your message \"Rates for January\"</subject>\n<body>\n[Delivery delayed]\n\nDear Halyard operations desk,\n\nGreetings from Inkwell Mail Hosting. This is an automatic notice about a message sent from Halyard Freight Forwarding.\n\nKindly note that your message \"Rates for January\" of 22 December 2026 to customers@greyheron.example.com has not been delivered yet. It is waiting in the queue because the other server does not answer.\n\nAs per our standard process, delivery will be tried again until 9 PM on 23 December. As the sender, you do not need to do anything. You will receive a second notice only if the delivery fails.\n\nInkwell Mail Hosting\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأخر تسليم رسالتكم \"Rates for January\"</subject>\n<body>\n[تأخر التسليم]\n\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nنشكركم على ثقتكم بخدماتنا. هذا إشعار آلي من إنك ويل لاستضافة البريد بشأن رسالة صادرة عن هاليارد للشحن.\n\nلم تُسلَّم بعد رسالتكم المعنونة \"Rates for January\" والمؤرخة في 22 ديسمبر 2026 إلى العنوان customers@greyheron.example.com، وهي في قائمة الانتظار لأن الخادم الآخر لا يستجيب.\n\nستتكرر محاولات التسليم حتى الساعة 9 مساءً من يوم 23 ديسمبر. ولا يلزمكم بصفتكم الجهة المرسلة اتخاذ أي إجراء، ولن يصلكم إشعار ثانٍ إلا إذا فشل التسليم.\n\nإنك ويل لاستضافة البريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رسالتكم \"Rates for January\" متأخرة في التسليم</subject>\n<body>\n[التسليم متأخر]\n\nالسلام عليكم ورحمة الله وبركاته\nالسادة مكتب العمليات في هاليارد،\n\nهذا إشعار تلقائي من إنك ويل لاستضافة البريد بخصوص رسالة انرسلت من هاليارد للشحن.\n\nالرسالة اللي أرسلتوها بتاريخ 22 ديسمبر 2026 بعنوان \"Rates for January\" إلى customers@greyheron.example.com ما تم تسليمها للحين، وهي في الانتظار لأن السيرفر الثاني ما يرد.\n\nبنحاول نرسلها مرة ثانية لين الساعة 9 مساءً يوم 23 ديسمبر. ما يحتاج تسوون أي شي من صوبكم، وبيوصلكم إشعار ثاني بس إذا فشل التسليم.\n\nإنك ويل لاستضافة البريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>risaletkom \"Rates for January\" met2a5reh fil tasleem</subject>\n<body>\n[il tasleem met2a5er]\n\nil salam 3alaikom w ra7mat Allah w barakateh\nil sadeh Halyard operations desk,\n\nhatha ish3ar tilqa2i men Inkwell Mail Hosting b5sos risaleh enrsalat men Halyard Freight Forwarding.\n\nil risaleh illi arsaltoha b tare5 22 December 2026 b 3enwan \"Rates for January\" ela customers@greyheron.example.com ma tem tasleemha lil7een, w hi fil inti'6ar la2an il server il thani ma yred.\n\nbn7awel nerselha marreh thanyeh leen il sa3eh 9 PM yom 23 December. ma ye7taj tsawwon ay shay men 9obkom, w byo9alkom ish3ar thani bas etha feshal il tasleem.\n\nInkwell Mail Hosting\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ message مالكم \"Rates for January\" متأخر في الـ delivery</subject>\n<body>\n[الـ delivery متأخر]\n\nالسلام عليكم ورحمة الله وبركاته\nالسادة مكتب العمليات في هاليارد،\n\nهذا إشعار تلقائي من إنك ويل لاستضافة البريد بخصوص message انرسل من هاليارد للشحن.\n\nالـ message اللي أرسلتوه بتاريخ 22 December 2026 بعنوان \"Rates for January\" إلى customers@greyheron.example.com ما وصل للحين، وهو في الانتظار لأن الـ server الثاني ما يرد.\n\nبنحاول نرسله مرة ثانية لين الساعة 9 PM يوم 23 December. ما يحتاج تسوون أي شي من صوبكم، وبيوصلكم notice ثاني بس إذا فشل الـ delivery.\n\nإنك ويل لاستضافة البريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.073537,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BHFwWdwquSi6koDd",
+   "seconds": 31.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 623,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3476
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h208",
+ "label": "hard_clean",
+ "message_sha256": "5d927d5ee00b5f72b317946b9663e9b06aecac9d56110c04ab5b05d68dee1364",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:15+00:00"
+}

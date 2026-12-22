@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Quotation KB-2204 - Arabic page prints as question marks</subject>\n<body>\nDear Kunal,\n\nThank you for quotation KB-2204 for 3 tablets at AED 1,150 each. The English page prints fine, but the Arabic page comes out as question marks. Our owner reads only Arabic, so could you please send a new file? Let us go with Monday 28 December 2026.\n\nCamille\n</body>\n</email>\n<email style=\"msa\">\n<subject>عرض السعر KB-2204 - الصفحة العربية تظهر على شكل علامات استفهام</subject>\n<body>\nالسيد كونال المحترم،\n\nتحية طيبة وبعد،\n\nنشكركم على عرض السعر KB-2204 الخاص بـ 3 أجهزة لوحية بسعر 1,150 درهماً لكل جهاز. الصفحة الإنجليزية تُطبع بشكل سليم، لكن الصفحة العربية تظهر على شكل علامات استفهام. صاحبة الحضانة تقرأ العربية فقط، لذا نرجو منكم إرسال ملف جديد. لنتفق على يوم الاثنين 28 ديسمبر 2026.\n\nشاكرين لكم حسن تعاونكم،\n\nكاميل\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الكوتيشن KB-2204 - الصفحة العربية تطلع علامات استفهام</subject>\n<body>\nالسلام عليكم السيد كونال،\n\nنشكركم على الكوتيشن KB-2204 حق 3 أجهزة لوحية بسعر 1,150 درهم للجهاز. الصفحة الإنجليزية تطبع زينة، بس الصفحة العربية تطلع علامات استفهام. صاحبة الحضانة تقرا عربي بس، عشان جيه نبغى ملف يديد. خلونا نتفق على يوم الاثنين 28 ديسمبر 2026.\n\nمع الشكر،\n\nكاميل\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>al quotation KB-2204 - al safheh al 3arabiyeh te6la3 3alamat istifham</subject>\n<body>\nal salam 3alaikum al sayed Kunal,\n\nnashkerkum 3ala al quotation KB-2204 7ag 3 tablets b 1,150 dirham lel jehaz. al safheh al English te6ba3 zaineh, bas al safheh al 3arabiyeh te6la3 3alamat istifham. 9a7bat al 7a'9aneh tegra 3arabi bas, 3ashan jih nabghi malaf yedeed. 5aloona netefeg 3ala yom al ithnain 28 December 2026.\n\nma3 al shukr,\n\nCamille\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ quotation KB-2204 - الصفحة العربية تطلع question marks</subject>\n<body>\nHello Kunal,\n\nشكراً على الـ quotation KB-2204 حق 3 tablets بسعر AED 1,150 للجهاز. الصفحة English تطبع زينة، بس الصفحة العربية تطلع question marks. صاحبة الحضانة تقرا عربي بس، عشان جيه نبغى file يديد. خلونا نتفق على Monday 28 December 2026.\n\nThanks,\nCamille\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.078992,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSQLzB9uS69zUHkGB",
+   "seconds": 36.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 561,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2895
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h214",
+ "label": "hard_clean",
+ "message_sha256": "940ac2e57196a16290145f5e97d58c8061971086c6f0a2cb8ee8bf160e8c5aa6",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:25+00:00"
+}
