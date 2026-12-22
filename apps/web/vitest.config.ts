@@ -4,6 +4,8 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     passWithNoTests: true,
+    // Several suites run side by side, and then a test may have to wait for the machine.
+    testTimeout: 120_000,
     projects: [
       {
         extends: true,

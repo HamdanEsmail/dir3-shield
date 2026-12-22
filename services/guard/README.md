@@ -68,11 +68,15 @@ docker run --rm -p 127.0.0.1:7860:7860 -v dir3-models:/models -e GUARD_TOKEN dir
 
 ## Store the scores of the scripted emails
 
-The gate plays its scenes without the model. The scores it needs are made once:
+The gate plays its scenes without the model. The scores it needs are made ahead:
 
 ```sh
 uv run dir3-guard-scores --texts ../../scenes/guard-texts.json --out ../../scenes/recordings/scores.json
+node ../../scenes/tools/texts.ts
 ```
+
+The guard also reads what is left of an email when the words that it quoted are cut out. When it quotes other words
+than before, the second command says so, and both run once more.
 
 ## Run it another way
 

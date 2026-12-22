@@ -53,8 +53,8 @@ export async function begin(
   await plan(ctx, internal.runs.arrive, { sessionId, revision, updatedAt });
 }
 
-/** More than a step can take: at most it asks the guard and the judge twice each, and then for a translation. */
-const STUCK_AFTER_MS = 3 * MINUTE;
+/** More than a step can take: at most it asks the guard and the judge three times each, and then for a translation. */
+const STUCK_AFTER_MS = 4 * MINUTE;
 
 /** Plans the next step, and a look at what became of it. Convex may lose an action, but it never loses a mutation. */
 async function plan(

@@ -287,7 +287,7 @@ const loseNextStep = (t: Backend) =>
     return steps.length;
   });
 
-test("a run that has not moved for three minutes ends, and a live one begins again from the recording", async () => {
+test("a run that has not moved for four minutes ends, and a live one begins again from the recording", async () => {
   for (const mode of ["recorded", "live"] as const) {
     for (const movesBefore of [0, 1, 2]) {
       services(mode === "live" ? { claude: replay } : {});
@@ -298,7 +298,7 @@ test("a run that has not moved for three minutes ends, and a live one begins aga
       expect(lost).toMatchObject({ phase: "playing", mode });
       expect(await loseNextStep(t)).toBe(1);
 
-      await vi.advanceTimersByTimeAsync(170_000);
+      await vi.advanceTimersByTimeAsync(230_000);
       expect(await look(t)).toEqual(lost);
       await vi.advanceTimersByTimeAsync(12_000);
       const ended = { phase: "failed", mode, notice: null, failure: "step_failed" };

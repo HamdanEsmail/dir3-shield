@@ -82,7 +82,7 @@ function linesCutOf(reading: Doc<"readings">): number {
   if (reading.state !== "stopped" || !letter || letter.withheld === "everything") return 0;
   const { subject, body } = letter;
   const found = [...subject, ...body].flatMap(({ kind, text }) => (kind === "flagged" ? text.split("\n") : []));
-  // The letter marks one place. The gate cuts out every other copy of the same words, too.
+  // The letter marks every copy of the words, and each copy leaves one notice, also where two stand in one line.
   const notices = (JSON.parse(reading.safe) as SafeEmail).body.split(NOTICE_PASSAGE).length - 1;
   return Math.max(found.filter((line) => line.trim() !== "").length, notices);
 }
