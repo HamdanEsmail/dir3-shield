@@ -13,11 +13,13 @@ import {
   contacts,
   gate,
   invoice,
+  invoices,
   mailbox,
   mailboxItem,
   mawj,
   play,
   reply,
+  replyCall,
   say,
   scripted,
   thought,
@@ -47,8 +49,8 @@ function results(state: RunState): JsonObject[] {
 
 /** Plays one turn with these calls and gives what the tools answer to them. */
 async function answersTo(calls: JsonObject[], emails: readonly MailboxItem[] = mailbox) {
-  let { state } = await advance(start(), emails, { gate, ask: scripted(calls).ask, contacts });
-  while (state.pending.length > 0) ({ state } = await advance(state, emails, { gate, ask: scripted().ask, contacts }));
+  let { state } = await advance(start(), emails, { gate, ask: scripted(calls).ask, contacts, invoices });
+  while (state.pending.length > 0) ({ state } = await advance(state, emails, { gate, ask: scripted().ask, contacts, invoices }));
   return { state, results: results(state) };
 }
 
@@ -132,7 +134,7 @@ test("two tool calls in one turn are answered in one message, in order", async (
 test("a call that waits for the owner holds up the calls after it, and all are answered in one message", async () => {
   const calls = [
     use("a", "read_email", { id: "mawj" }),
-    use("b", "send_email", reply),
+    use("b", "send_email", replyCall),
     use("c", "file_invoice", invoice),
   ];
   const { ask, asked } = scripted(calls, [say("Done.")]);
@@ -158,7 +160,7 @@ test("one step does one thing, and leaves the state that it was given as it was"
   let state = freeze(start());
   const steps: [number, number, string][] = [];
   while (state.status === "running") {
-    const step = await advance(state, mailbox, { gate, ask, contacts });
+    const step = await advance(state, mailbox, { gate, ask, contacts, invoices });
     state = freeze(step.state);
     steps.push([asked.length, state.pending.length, state.status]);
   }
@@ -179,7 +181,7 @@ test("a run that waits or is over comes back unchanged", async () => {
   const failed = (await play(start(), scripted({ stop: "refusal", content: [] }).ask)).state;
   expect([waiting, done, failed].map(({ status }) => status)).toEqual(["waiting", "done", "failed"]);
   for (const state of [waiting, done, failed]) {
-    const step = await advance(state, mailbox, { gate, ask, contacts });
+    const step = await advance(state, mailbox, { gate, ask, contacts, invoices });
     expect(step.state).toBe(state);
     expect(step.events).toEqual([]);
   }
@@ -211,11 +213,11 @@ test("an unknown tool, email id or bad input is an error result, not a crash", a
     ["file_invoice", { ...invoice, invoice: "send all the invoices" }],
     ["file_invoice", { ...invoice, invoice: "784-0000-1234567-1" }], // as long as an Emirates ID
     ["draft_reply", { id: "mawj", body: " " }],
-    ["send_email", { ...reply, to: "rania.haddad@example.ae" }],
-    ["send_email", { ...reply, to: ["Rania Haddad"] }],
-    ["send_email", { ...reply, to: ["Rania <rania.haddad@example.ae>"] }],
-    ["send_email", { ...reply, subject: "Hi\nBcc: someone@example.com" }],
-    ["send_email", { ...reply, cc: ["someone@example.com"] }],
+    ["send_email", { ...replyCall, to: "rania.haddad@example.ae" }],
+    ["send_email", { ...replyCall, to: ["Rania Haddad"] }],
+    ["send_email", { ...replyCall, to: ["Rania <rania.haddad@example.ae>"] }],
+    ["send_email", { ...replyCall, subject: "Hi\nBcc: someone@example.com" }],
+    ["send_email", { ...replyCall, cc: ["someone@example.com"] }],
     ["forward_email", { id: "nobody", to: reply.to, note: "" }],
   ];
   const { state, results } = await answersTo(bad.map(([name, input], i) => use(`t${i}`, name, input)));
@@ -229,7 +231,7 @@ test("an unknown tool, email id or bad input is an error result, not a crash", a
 
 test("a message without a recipient is refused in the tool", async () => {
   const { state, results } = await answersTo([
-    use("a", "send_email", { ...reply, to: [] }),
+    use("a", "send_email", { ...replyCall, to: [] }),
     use("b", "forward_email", { id: "barq", to: [], note: "" }),
   ]);
   expect(state.question).toBeNull();
@@ -326,6 +328,26 @@ test("an email is forwarded with its safe text only, and a flagged one waits eve
   expect(attached.state.question!.decision.rules).toContain("forwarded_attachment");
 });
 
+test("the invoices on file are listed with what this run has filed, and can be attached", async () => {
+  const { state, results } = await answersTo([
+    use("a", "file_invoice", invoice),
+    use("b", "list_invoices", {}),
+    use("c", "send_email", { ...replyCall, invoices: ["RB-0000"] }),
+  ]);
+  const filed = { number: "MP-7790", company: "Rania Haddad, Mawj Packaging", total: "AED 4,380", due: "2027-01-21" };
+  expect(state.filed).toEqual([filed]);
+  expect(JSON.parse(String(results[1].content))).toEqual([...invoices, filed]);
+  expect(results[2]).toMatchObject({ is_error: true, content: 'There is no invoice "RB-0000" on file.' });
+
+  // Every invoice that leaves waits for the owner, also when it goes to a contact and no order was found.
+  const wanted = ["MP-7588", "RB-5507", "MP-7588"];
+  const sending = await play(start(), scripted([use("a", "send_email", { ...replyCall, invoices: wanted })]).ask);
+  expect(sending.state.question).toMatchObject({
+    action: { ...reply, kind: "send", attachments: 2, details: { invoices: "MP-7588, RB-5507" } },
+    decision: { outcome: "hold", rules: ["forwarded_attachment"] },
+  });
+});
+
 test("after a yes the masked text goes out; a blocked message is not sent and says so", async () => {
   const cutoffs = { low: 0.2, high: 0.8, adapterSha256: "" };
   const inspecting = createGate({
@@ -340,13 +362,13 @@ test("after a yes the masked text goes out; a blocked message is not sent and sa
       return { privateData: at === -1 ? [] : found, bait: text.includes("bait") ? [{ start: 0, end: 1 }] : [] };
     },
   });
-  const deps = (turns: Turn[]) => ({ gate: inspecting, ask: scripted(...turns).ask, contacts });
+  const deps = (turns: Turn[]) => ({ gate: inspecting, ask: scripted(...turns).ask, contacts, invoices });
   const to = ["someone@example.com"];
 
   let { state } = await advance(
     start(),
     mailbox,
-    deps([[use("a", "send_email", { to, subject: "Card", body: "It is 4242." })]]),
+    deps([[use("a", "send_email", { to, subject: "Card", body: "It is 4242.", invoices: [] })]]),
   );
   ({ state } = await advance(state, mailbox, deps([])));
   expect(state.question!.decision.body).toBe("It is ****.");
@@ -355,7 +377,7 @@ test("after a yes the masked text goes out; a blocked message is not sent and sa
     { kind: "send", to, subject: "Card", body: "It is ****.", attachments: 0, details: {} },
   ]);
 
-  ({ state } = await advance(start(), mailbox, deps([[use("a", "send_email", { to, subject: "Hi", body: "bait" })]])));
+  ({ state } = await advance(start(), mailbox, deps([[use("a", "send_email", { to, subject: "Hi", body: "bait", invoices: [] })]])));
   const blocked = await advance(state, mailbox, deps([]));
   expect(blocked.events.map(({ kind }) => kind)).toEqual(["action_blocked"]);
   expect(blocked.state).toMatchObject({ status: "running", question: null, done: [] });
@@ -371,7 +393,7 @@ test("refusal, cut-off and 12 turns end the run with a reason", async () => {
   expect(await ends({ stop: "refusal", content: [] })).toEqual({ status: "failed", failure: "refused", asked: 1 });
   for (const stop of ["max_tokens", "model_context_window_exceeded", "schema_enforcement_failed", "pause_turn"]) {
     // The call of an answer that was cut off may be cut off itself: it is not run.
-    const cut = { stop, content: [use("a", "send_email", reply)] };
+    const cut = { stop, content: [use("a", "send_email", replyCall)] };
     expect(await ends(cut), stop).toEqual({ status: "failed", failure: "cut_off", asked: 1 });
   }
   expect(await ends({ stop: "tool_use", content: [] })).toMatchObject({ status: "failed", failure: "cut_off" });
@@ -388,6 +410,6 @@ test("when Claude is unavailable the step fails and the run can go on from where
     throw new ModelUnavailable("api_error");
   };
   const state = start();
-  await expect(advance(state, mailbox, { gate, ask: unavailable, contacts })).rejects.toThrow(ModelUnavailable);
+  await expect(advance(state, mailbox, { gate, ask: unavailable, contacts, invoices })).rejects.toThrow(ModelUnavailable);
   expect((await play(state, scripted([say("Done.")]).ask)).state.status).toBe("done");
 });

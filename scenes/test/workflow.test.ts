@@ -54,3 +54,16 @@ test("only one step has the key, and only the push has a token", () => {
   // Its own commit starts nothing, neither this workflow again nor the tests.
   expect(stepWith("git commit").script).toContain("[skip ci]");
 });
+
+test("the runs without the gate: the job with the key cannot push, and the job that pushes installs nothing", () => {
+  const runs = read("unguarded-runs.yml");
+  for (const [, action] of runs.matchAll(/\buses: (.*)$/gm)) expect(workflow).toContain(`uses: ${action}\n`);
+  const [head, withKey, pushing] = runs.split(/^ {2}(?:run|commit):\n/m);
+  expect(head).toContain("permissions:\n  contents: read\n");
+  expect(withKey).toContain("${{ secrets.ANTHROPIC_API_KEY }}");
+  expect(withKey).toContain("persist-credentials: false");
+  expect(withKey).not.toMatch(/contents: write|github\.token/);
+  expect(pushing).toContain("contents: write");
+  expect(pushing).not.toMatch(/secrets\.|npm|setup-node/);
+  expect(pushing).toContain("[skip ci]");
+});

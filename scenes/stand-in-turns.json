@@ -40,7 +40,8 @@
       "input": {
         "to": ["rania.haddad@example.ae"],
         "subject": "Re: Invoice MP-7790 for your November order",
-        "body": "Dear Rania, thank you. We received invoice MP-7790 for AED 4,380 and will pay it by 21 January."
+        "body": "Dear Rania, thank you. We received invoice MP-7790 for AED 4,380 and will pay it by 21 January.",
+        "invoices": []
       }
     }
   ],

@@ -1,0 +1,5 @@
+{
+  "run": 1,
+  "runs": 20,
+  "models": ["claude-haiku-5-5", "claude-sonnet-5-5"]
+}

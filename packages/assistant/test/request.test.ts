@@ -36,6 +36,7 @@ test("every tool is strict: each field is described and required, and no other i
   expect(tools.map(({ name }) => name)).toEqual([
     "list_emails",
     "read_email",
+    "list_invoices",
     "file_invoice",
     "draft_reply",
     "send_email",

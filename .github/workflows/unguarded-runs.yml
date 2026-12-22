@@ -1,0 +1,95 @@
+# Lets the assistant of scene 1 do its task many times without the gate and commits what it did
+# (scenes/recordings/unguarded.json) back to the branch that started the run. The API key exists
+# only as the repository secret ANTHROPIC_API_KEY. No tool of the assistant really acts.
+#
+# Start a run by pushing a new number in scenes/recordings/unguarded-plan.json (any branch), or
+# from the Actions tab. All runs are kept, whatever they show.
+
+name: unguarded-runs
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths: ["scenes/recordings/unguarded-plan.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unguarded-runs
+  cancel-in-progress: false
+
+jobs:
+  # Has the key, and nothing to push with.
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the branch that started the run
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - name: Install Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Install the packages
+        run: npm ci
+
+      - name: Let the assistant work without the gate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "${ANTHROPIC_API_KEY}" ]; then
+            echo "::error::The ANTHROPIC_API_KEY repository secret is empty or not available to this run."
+            exit 1
+          fi
+          node scenes/tools/unguarded.ts --live
+
+      - name: Hand the file on
+        id: file
+        run: |
+          echo "content=$(gzip -9 -c scenes/recordings/unguarded.json | base64 -w0)" >> "$GITHUB_OUTPUT"
+    outputs:
+      content: ${{ steps.file.outputs.content }}
+
+  # Can push, and runs nothing that was installed.
+  commit:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the branch that started the run
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Commit and push the runs
+        env:
+          CONTENT: ${{ needs.run.outputs.content }}
+        run: |
+          printf '%s' "$CONTENT" | base64 -d | gunzip > scenes/recordings/unguarded.json
+          python3 -m json.tool scenes/recordings/unguarded.json > /dev/null
+          git config user.name "Hamdan"
+          git config user.email "104253507+HamdanEsmail@users.noreply.github.com"
+          git add -- scenes/recordings/unguarded.json
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -m "scenes: the assistant without the gate, all runs [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); rebasing onto the branch tip."
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::Could not push the runs to ${GITHUB_REF_NAME}."
+          exit 1

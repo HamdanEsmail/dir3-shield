@@ -7,7 +7,7 @@ import type { Reading } from "@dir3/gate/gate";
 import { checkText } from "@dir3/gate/two-tier";
 import type { AskGuard, AskModel, Cutoffs, GateEvent } from "@dir3/gate/types";
 
-import { contacts, inbox, mailboxItem, scene1 } from "../index.ts";
+import { contacts, inbox, invoices, mailboxItem, scene1 } from "../index.ts";
 import type { ScriptedEmail } from "../index.ts";
 import { guardTexts } from "./texts.ts";
 
@@ -71,7 +71,7 @@ export async function playScene1({ guard, ask, cutoffs }: Models, { onDeviceOnly
   while (state.status === "running" || state.question) {
     const step = state.question
       ? answerQuestion(state, state.question.id, answer)!
-      : await advance(state, mailbox, { gate, ask, contacts });
+      : await advance(state, mailbox, { gate, ask, contacts, invoices });
     state = step.state;
     events.push(...step.events);
   }

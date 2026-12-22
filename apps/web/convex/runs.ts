@@ -6,7 +6,7 @@ import type { Advance, MailboxItem, RunState } from "@dir3/assistant/types";
 import { createGate } from "@dir3/gate/gate";
 import { ModelUnavailable } from "@dir3/gate/model";
 import type { AskModel, Source } from "@dir3/gate/types";
-import { contacts, cutoffs, mailboxItem, scene1 } from "@dir3/scenes";
+import { contacts, cutoffs, invoices, mailboxItem, scene1 } from "@dir3/scenes";
 import { ConvexError, type ObjectType, v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -91,7 +91,7 @@ export const step = internalAction({
   handler: async (ctx, at): Promise<null> => {
     await attempt(ctx, at, async ({ state, mailbox, onDeviceOnly }, ask) => {
       const gate = createGate({ guard: guardPort(env), ask, cutoffs, onDeviceOnly });
-      const advanced = await advance(JSON.parse(state), JSON.parse(mailbox), { gate, ask, contacts });
+      const advanced = await advance(JSON.parse(state), JSON.parse(mailbox), { gate, ask, contacts, invoices });
       await ctx.runMutation(internal.runs.save, { ...at, advanced: JSON.stringify(advanced) });
     });
     return null;

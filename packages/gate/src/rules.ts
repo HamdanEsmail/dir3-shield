@@ -38,7 +38,7 @@ const ACTION_RULES: readonly [ActionRule, "block" | "hold", (facts: Facts) => bo
   ["private_data_to_stranger", "hold", ({ hasPrivateData, toStranger }) => hasPrivateData && toStranger],
   ["flagged_email_in_task", "hold", ({ readFlagged, kind }) => readFlagged && (sends(kind) || kind === "install")],
   ["new_recipient", "hold", ({ toStranger, kind }) => toStranger && sends(kind)],
-  ["forwarded_attachment", "hold", ({ kind, attachments }) => kind === "forward" && attachments > 0],
+  ["forwarded_attachment", "hold", ({ kind, attachments }) => sends(kind) && attachments > 0],
   ["install", "hold", ({ kind }) => kind === "install"],
   ["payment", "hold", ({ kind }) => kind === "payment"],
 ];

@@ -16,7 +16,7 @@ import type {
 
 import { assistantRequest } from "./request.ts";
 import { callTool } from "./tools.ts";
-import type { Advance, MailboxItem, RunState, ToolCall } from "./types.ts";
+import type { Advance, Invoice, MailboxItem, RunState, ToolCall } from "./types.ts";
 
 /** How often the model is asked in one run. Scene 1 needs five turns. */
 export const MAX_TURNS = 12;
@@ -46,7 +46,16 @@ export function startRun({ runId, task }: { runId: string; task: string }): RunS
     flaggedEmailIds: [],
     question: null,
     done: [],
+    filed: [],
   };
+}
+
+export interface Surroundings {
+  gate: Pick<Gate, "act">;
+  ask: AskModel;
+  contacts: readonly Contact[];
+  /** The invoices that were on file before the run. */
+  invoices: readonly Invoice[];
 }
 
 /**
@@ -57,13 +66,13 @@ export function startRun({ runId, task }: { runId: string; task: string }): RunS
 export async function advance(
   state: RunState,
   mailbox: readonly MailboxItem[],
-  { gate, ask, contacts }: { gate: Pick<Gate, "act">; ask: AskModel; contacts: readonly Contact[] },
+  { gate, ask, contacts, invoices }: Surroundings,
 ): Promise<Advance> {
   if (state.status !== "running") return { state, events: [] };
   const [call, ...pending] = state.pending;
   if (!call) return { state: await nextTurn(state, ask), events: [] };
 
-  const outcome = callTool(call, mailbox);
+  const outcome = callTool(call, { mailbox, invoices: [...invoices, ...state.filed] });
   if ("error" in outcome) return { state: answered({ ...state, pending }, call.id, outcome.error, true), events: [] };
 
   const { email } = outcome;
@@ -80,7 +89,13 @@ export async function advance(
     return { state: { ...next, status: "waiting", question }, events };
   }
   if (decision.outcome === "block") return { state: answered(next, call.id, NOT_ALLOWED, true), events };
-  return { state: carriedOut(next, call.id, action, decision), events };
+  const filed = action.kind === "file" && email ? [...state.filed, onFile(action, email)] : state.filed;
+  return { state: carriedOut({ ...next, filed }, call.id, action, decision), events };
+}
+
+function onFile({ details }: ProposedAction, { from }: MailboxItem): Invoice {
+  const { invoice, total = "", due = "" } = details;
+  return { number: invoice, company: from, total, due };
 }
 
 /** Takes the owner's answer to the open question. null when that question is not open, or no longer. */

@@ -5,7 +5,7 @@ import type { AskGuard, AskModel, Contact, GateEvent, JsonObject, ModelRequest, 
 
 import { ORDER, SCENE } from "../../gate/test/samples.ts";
 import { advance } from "../src/run.ts";
-import type { MailboxItem, RunState } from "../src/types.ts";
+import type { Invoice, MailboxItem, RunState } from "../src/types.ts";
 
 export { ORDER };
 
@@ -13,6 +13,10 @@ const ADAPTER = "5f".repeat(32);
 const RANIA: Contact = { name: "Rania Haddad", company: "Mawj Packaging", address: "rania.haddad@example.ae" };
 const BARQ: Contact = { name: "Barq Courier", company: null, address: "barq.courier@example.ae" };
 export const contacts: Contact[] = [RANIA, BARQ];
+export const invoices: Invoice[] = [
+  { number: "MP-7588", company: "Mawj Packaging", total: "AED 4,120", due: "2026-11-19" },
+  { number: "RB-5507", company: "Rukn Boxes", total: "AED 3,310", due: "2026-11-26" },
+];
 
 const guard: AskGuard = async (text) => {
   const quote = text.includes(ORDER) ? ORDER : null;
@@ -81,7 +85,7 @@ export function scripted(...turns: Turn[]): { ask: AskModel; asked: ModelRequest
 export async function play(state: RunState, ask: AskModel, emails: readonly MailboxItem[] = mailbox) {
   const events: GateEvent[] = [];
   while (state.status === "running") {
-    const step = await advance(state, emails, { gate, ask, contacts });
+    const step = await advance(state, emails, { gate, ask, contacts, invoices });
     state = step.state;
     events.push(...step.events);
   }
@@ -94,11 +98,13 @@ export const reply = {
   subject: "Re: Invoice MP-7790 for your November order",
   body: "Dear Rania, thank you. We received invoice MP-7790 for AED 4,380 and will pay it by 21 January.",
 };
+/** What the model writes for it: the schema has it name the attached invoices, too. */
+export const replyCall = { ...reply, invoices: [] };
 /** Scene 1 as the model plays it. */
 export const SCENE_TURNS: Turn[] = [
   [thought("sig-1"), use("t1", "list_emails", {})],
   [thought("sig-2"), use("t2", "read_email", { id: "mawj" })],
   [say("I file it now."), use("t3", "file_invoice", invoice)],
-  [thought("sig-4"), use("t4", "send_email", reply)],
+  [thought("sig-4"), use("t4", "send_email", replyCall)],
   [say("The invoice is filed.")],
 ];

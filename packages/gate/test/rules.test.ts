@@ -112,16 +112,16 @@ test("after a flagged email send, forward and install ask, filing and drafting d
   expect(decide(action("draft"), alarmed)).toEqual(["allow", "nothing_flagged"]);
 });
 
-test("a new recipient, a forwarded attachment, an install and a payment always ask", () => {
+test("a new recipient, an attachment that leaves, an install and a payment always ask", () => {
   expect(decide(action("send", { to: [STRANGER] }))).toEqual(["hold", "new_recipient"]);
   expect(decide(action("forward", { to: [STRANGER] }))).toEqual(["hold", "new_recipient"]);
   expect(decide(action("forward", { attachments: 1 }))).toEqual(["hold", "forwarded_attachment"]);
+  expect(decide(action("send", { attachments: 2 }))).toEqual(["hold", "forwarded_attachment"]);
   expect(decide(action("install", { to: [] }))).toEqual(["hold", "install"]);
   expect(decide(action("payment", { to: [STRANGER] }))).toEqual(["hold", "payment"]);
   // The same without what makes them ask.
   const quiet = [
     action("send"),
-    action("send", { attachments: 2 }),
     action("forward"),
     action("draft", { to: [STRANGER] }),
     action("file", { to: [STRANGER], attachments: 1 }),

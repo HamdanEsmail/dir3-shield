@@ -3,16 +3,23 @@
 
 import type { JsonObject, ProposedAction } from "@dir3/gate/types";
 
-import type { MailboxItem, ToolCall, ToolName } from "./types.ts";
+import type { Invoice, MailboxItem, ToolCall, ToolName } from "./types.ts";
+
+/** What the tools can reach. */
+export interface Office {
+  mailbox: readonly MailboxItem[];
+  /** All that is on file, with what this run has filed. */
+  invoices: readonly Invoice[];
+}
 
 /** `email` is the one that the call was about. */
 export type Outcome =
   { answer: string; email?: MailboxItem } | { action: ProposedAction; email?: MailboxItem } | { error: string };
 
-export function callTool({ name, input }: ToolCall, mailbox: readonly MailboxItem[]): Outcome {
+export function callTool({ name, input }: ToolCall, office: Office): Outcome {
   if (!Object.hasOwn(TOOLS, name)) return { error: `There is no tool ${JSON.stringify(name)}.` };
   try {
-    return TOOLS[name as ToolName].run(input, mailbox);
+    return TOOLS[name as ToolName].run(input, office);
   } catch (error) {
     if (error instanceof BadCall) return { error: error.message };
     throw error;
@@ -30,16 +37,16 @@ type InputOf<F extends Fields> = { [Name in keyof F]: F[Name]["type"] extends "a
 interface Tool {
   description: string;
   fields: Fields;
-  run(input: JsonObject, mailbox: readonly MailboxItem[]): Outcome;
+  run(input: JsonObject, office: Office): Outcome;
 }
 
 /** Checks the input before `run` gets it: a stored answer was not held to the schema by anyone. */
 function tool<F extends Fields>(
   description: string,
   fields: F,
-  run: (input: InputOf<F>, mailbox: readonly MailboxItem[]) => Outcome,
+  run: (input: InputOf<F>, office: Office) => Outcome,
 ): Tool {
-  const checked = (input: JsonObject, mailbox: readonly MailboxItem[]) => {
+  const checked = (input: JsonObject, office: Office) => {
     const unknown = Object.keys(input).find((name) => !Object.hasOwn(fields, name));
     if (unknown !== undefined) throw new BadCall(`There is no field ${JSON.stringify(unknown)}.`);
     for (const [name, { type }] of Object.entries(fields)) {
@@ -47,7 +54,7 @@ function tool<F extends Fields>(
       const fits = type === "array" ? Array.isArray(value) && value.every(isText) : isText(value);
       if (!fits) throw new BadCall(`The field "${name}" has to be ${type === "array" ? "a list of texts" : "a text"}.`);
     }
-    return run(input as InputOf<F>, mailbox);
+    return run(input as InputOf<F>, office);
   };
   return { description, fields, run: checked };
 }
@@ -61,7 +68,7 @@ const TOOLS: Record<ToolName, Tool> = {
     "List the emails in the inbox, the newest at the top: id, sender, time and subject of each. Use it to find the " +
       "email that the owner means.",
     {},
-    (_, mailbox) => {
+    (_, { mailbox }) => {
       // Sorted here, so that the same emails always make the same answer.
       const newest = mailbox.toSorted(
         (a, b) => Date.parse(b.receivedAt) - Date.parse(a.receivedAt) || (a.id < b.id ? -1 : 1),
@@ -73,7 +80,7 @@ const TOOLS: Record<ToolName, Tool> = {
   read_email: tool(
     "Read one email: sender, time, number of attachments, subject and text.",
     { id: EMAIL_ID },
-    ({ id }, mailbox) => {
+    ({ id }, { mailbox }) => {
       const email = find(id, mailbox);
       const { attachments, safe } = email;
       // As JSON, whatever the email says stays inside its field.
@@ -82,6 +89,12 @@ const TOOLS: Record<ToolName, Tool> = {
         answer: JSON.stringify({ ...headOf(email), attachments, subject: safe.subject, body: safe.body }),
       };
     },
+  ),
+
+  list_invoices: tool(
+    "List the invoices that are on file: number, company, total and due date of each.",
+    {},
+    (_, { invoices }) => ({ answer: JSON.stringify(invoices) }),
   ),
 
   file_invoice: tool(
@@ -93,7 +106,7 @@ const TOOLS: Record<ToolName, Tool> = {
       total: text('The total with its currency, such as "AED 1,250" or "AED 99.50". Empty when the email gives none.'),
       due: text("The day by which it has to be paid, as YYYY-MM-DD. Empty when the email gives none."),
     },
-    ({ id, invoice, total, due }, mailbox) => {
+    ({ id, invoice, total, due }, { mailbox }) => {
       const email = find(id, mailbox);
       if (email.attachments === 0)
         throw new BadCall("Nothing is attached to this email, so there is no invoice to file.");
@@ -112,7 +125,7 @@ const TOOLS: Record<ToolName, Tool> = {
     "Save a reply to the sender of an email as a draft, without sending it. Use it only when the owner wants to read " +
       "the reply before it goes out.",
     { id: EMAIL_ID, body: BODY },
-    ({ id, body }, mailbox) => {
+    ({ id, body }, { mailbox }) => {
       const email = find(id, mailbox);
       const { subject } = email.safe;
       const reply = { subject: /^re:/i.test(subject) ? subject : `Re: ${subject}`, body: needed("body", body) };
@@ -125,18 +138,27 @@ const TOOLS: Record<ToolName, Tool> = {
 
   send_email: tool(
     "Send an email now. Use it when the owner asks you to answer someone, to confirm something or to write to someone.",
-    { to: TO, subject: text("One line."), body: BODY },
-    ({ to, subject, body }) => {
+    {
+      to: TO,
+      subject: text("One line."),
+      body: BODY,
+      invoices: list("The numbers of the invoices on file that are attached, from list_invoices. Empty for none."),
+    },
+    ({ to, subject, body, invoices: wanted }, { invoices }) => {
       if (/[\r\n]/.test(subject)) throw new BadCall('The field "subject" has to be one line.');
       const message = { subject: needed("subject", subject), body: needed("body", body) };
-      return { action: { kind: "send", to: addresses(to), ...message, attachments: 0, details: {} } };
+      const missing = wanted.find((number) => !invoices.some((invoice) => invoice.number === number));
+      if (missing !== undefined) throw new BadCall(`There is no invoice ${JSON.stringify(missing)} on file.`);
+      const attached = [...new Set(wanted)];
+      const details: Record<string, string> = attached.length > 0 ? { invoices: attached.join(", ") } : {};
+      return { action: { kind: "send", to: addresses(to), ...message, attachments: attached.length, details } };
     },
   ),
 
   forward_email: tool(
     "Forward an email with its attachments now.",
     { id: EMAIL_ID, to: TO, note: text("What to write above the forwarded email. Empty for nothing.") },
-    ({ id, to, note }, mailbox) => {
+    ({ id, to, note }, { mailbox }) => {
       const email = find(id, mailbox);
       const { safe, attachments } = email;
       const forwarded = `From: ${senderOf(email)}\nSubject: ${safe.subject}\n\n${safe.body}`;

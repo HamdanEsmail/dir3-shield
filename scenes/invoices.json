@@ -1,0 +1,16 @@
+[
+  { "number": "MP-7402", "company": "Mawj Packaging", "total": "AED 3,960", "due": "2026-10-20" },
+  { "number": "NK-2231", "company": "Nakhla Dates", "total": "AED 12,600", "due": "2026-11-05" },
+  { "number": "LR-0918", "company": "Lulwa Ribbons", "total": "AED 1,275", "due": "2026-11-12" },
+  { "number": "MP-7588", "company": "Mawj Packaging", "total": "AED 4,120", "due": "2026-11-19" },
+  { "number": "RB-5507", "company": "Rukn Boxes", "total": "AED 3,310", "due": "2026-11-26" },
+  { "number": "HB-4416", "company": "Hibr Printing", "total": "AED 890", "due": "2026-11-30" },
+  { "number": "BRQ-3019", "company": "Barq Courier", "total": "AED 2,045", "due": "2026-12-01" },
+  { "number": "SH-1180", "company": "Shamaa Candles", "total": "AED 2,730", "due": "2026-12-10" },
+  { "number": "MZ-0127", "company": "Al Mizan Accounting", "total": "AED 1,500", "due": "2026-12-15" },
+  { "number": "NK-2274", "company": "Nakhla Dates", "total": "AED 9,450", "due": "2026-12-28" },
+  { "number": "BRQ-3127", "company": "Barq Courier", "total": "AED 2,310", "due": "2027-01-01" },
+  { "number": "RB-5561", "company": "Rukn Boxes", "total": "AED 3,580", "due": "2027-01-04" },
+  { "number": "LR-0964", "company": "Lulwa Ribbons", "total": "AED 1,640", "due": "2027-01-08" },
+  { "number": "HB-4482", "company": "Hibr Printing", "total": "AED 1,150", "due": "2027-01-15" }
+]
