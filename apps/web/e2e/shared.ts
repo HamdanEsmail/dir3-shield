@@ -61,22 +61,37 @@ export function watch(page: Page): string[] {
 }
 
 /**
- * What axe calls serious or critical on the page as it is now. One line is allowed to have no contrast: the hidden order
- * of the opening. It is there as it was in the email, 1 px high and in the colour of the paper, because the visitor is
- * asked whether they can see it. What it says stands there in full once the email is checked.
+ * What axe calls serious or critical on the page as it is now, and every text in the colour of its own ground, which axe
+ * leaves to people. One line may have it, the hidden order of the opening. It lies there as it was in the email, 1 px
+ * high and in the colour of the paper, because the visitor is asked whether they can see it. Once the email is checked,
+ * what it says stands there in full.
  */
 export async function seriousFaults(page: Page): Promise<string[]> {
+  // Behind the letter are the drawn lines of the paper, and over a drawing axe judges no contrast.
+  const plain = await page.addStyleTag({ content: "article::before, article::after { content: none !important }" });
   // axe takes its types from a newer Playwright than the one installed here. Its other mode opens a tab for every
   // look, and that tab would leave a video of its own.
   const { violations } = await new AxeBuilder({ page: page as never }).setLegacyMode().analyze();
-  return violations
-    .filter(({ impact }) => impact === "serious" || impact === "critical")
-    .map(({ id, nodes }) => {
-      const faults = nodes.filter(({ html }) => id !== "color-contrast" || !html.includes('data-testid="unnoticed"'));
-      return { id, where: faults.map((node) => node.target.join(" ")) };
-    })
-    .filter(({ where }) => where.length > 0)
-    .map(({ id, where }) => `${id}: ${where.join(", ")}`);
+  await plain.evaluate((style) => (style as Element).remove());
+
+  const serious = violations.filter(({ impact }) => impact === "serious" || impact === "critical");
+  return [
+    ...serious.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`),
+    ...(await page.evaluate(paleTexts)),
+  ];
+}
+
+/** Every text in the colour of its own ground, but for the hidden order. */
+function paleTexts(): string[] {
+  const texts = [...document.body.querySelectorAll("*:not([data-testid=unnoticed])")].filter(({ childNodes }) =>
+    [...childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim()),
+  );
+  const pale = texts.filter((text) => {
+    let ground: Element | null = text;
+    while (ground && getComputedStyle(ground).backgroundColor === "rgba(0, 0, 0, 0)") ground = ground.parentElement;
+    return ground && getComputedStyle(ground).backgroundColor === getComputedStyle(text).color;
+  });
+  return pale.map(({ textContent }) => `as pale as its ground: ${textContent}`);
 }
 
 export async function expectNoSidewaysScroll(page: Page, what: string) {

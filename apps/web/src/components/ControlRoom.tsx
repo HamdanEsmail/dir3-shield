@@ -3,6 +3,7 @@
 import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { look } from "@/design/look";
 import { isCalm } from "@/live/calm";
+import { useCame } from "@/live/useCame";
 import { type Locale, stringsFor } from "@/strings";
 import type { Stage } from "@/view/show";
 import type { SceneNumber } from "@/view/types";
@@ -58,14 +59,14 @@ export function ControlRoom({
   useSlide(desk, record);
 
   // On small screens the question comes up from the lower edge. It does not cover what the visitor has just read.
-  const isAsking = live && question !== null;
+  const cameToAsk = useCame(question !== null, question === null && at !== "unread");
   useEffect(() => {
-    if (!isAsking) return;
+    if (!cameToAsk) return;
     if (getComputedStyle(desk.current!).position !== "sticky") return bringIntoView(desk.current!);
     const find = document.querySelector("[data-find]");
     const { top = 0, bottom = 0 } = find?.getBoundingClientRect() ?? {};
     if (find && bottom > 0 && top < innerHeight) bringIntoView(find, { covered: desk.current!.offsetHeight });
-  }, [isAsking]);
+  }, [cameToAsk]);
 
   return (
     <div className={styles.room}>
@@ -85,6 +86,7 @@ export function ControlRoom({
                   scene={{ at, live, consequence: stringsFor(locale).opening.consequence, onCheck: () => onPlay(1) }}
                   // A saved translation is missing only when the switch was on as Dir3 read the email.
                   deviceOnly={stage.mode === "recorded"}
+                  standIn={stage.standIn}
                 />
               </div>
               <div className={styles.activity}>

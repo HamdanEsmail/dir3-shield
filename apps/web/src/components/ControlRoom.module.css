@@ -115,12 +115,8 @@
   }
 
   .inbox {
-    order: 4;
-    padding-top: 12px;
-  }
-
-  .record {
     order: 5;
+    padding-top: 12px;
   }
 
   .desk:has([data-dock]) {

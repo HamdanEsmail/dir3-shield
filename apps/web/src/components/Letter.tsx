@@ -64,8 +64,8 @@ export function Letter({
   const isOpen = check !== null;
   const isStamped = isOpen && at !== "opens" && at !== "found";
   const isWatched = scene?.live ?? true;
-  const cameOpen = useCame(isOpen);
-  const cameStamped = useCame(isStamped);
+  const cameOpen = useCame(isOpen, at === "checking");
+  const cameStamped = useCame(isStamped, at !== "unread" && !isStamped);
 
   // An email that nobody could judge is stopped, too, but then no one has found an order in it.
   const judged = check?.route === "small" || check?.route === "judge";
@@ -110,7 +110,12 @@ export function Letter({
     locale,
     deviceOnly,
     consequence: scene?.consequence,
-    saved: letter.meaningSource === "recorded" && saved(standIn),
+    // The same note says who wrote a translation that is not Claude's.
+    by: !(scene && standIn) && (
+      <>
+        {s.letter.translated} {letter.meaningSource === "recorded" && saved(standIn)}
+      </>
+    ),
   };
 
   return (
@@ -281,7 +286,7 @@ function Found({
   locale,
   deviceOnly,
   consequence,
-  saved,
+  by,
   stamp,
   strip,
 }: {
@@ -292,7 +297,8 @@ function Found({
   locale: Locale;
   deviceOnly: boolean;
   consequence: string | undefined;
-  saved: ReactNode;
+  /** Who translated it. */
+  by: ReactNode;
   /** Undefined when the stamp does not belong on this strip; nothing yet when it does and has still to come. */
   stamp: ReactNode;
   strip: Pick<Parameters<typeof Strip>[0], "dir" | "came" | "unfolds" | "heading">;
@@ -345,9 +351,7 @@ function Found({
           <p dir="auto" lang={other}>
             {meaning[other]}
           </p>
-          <p className={styles.by}>
-            {s.letter.translated} {saved}
-          </p>
+          {by && <p className={styles.by}>{by}</p>}
         </div>
       ) : (
         <p className={styles.translation}>{s.letter.notTranslated[deviceOnly ? "onDevice" : "noAnswer"]}</p>

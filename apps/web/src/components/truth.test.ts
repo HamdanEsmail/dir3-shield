@@ -25,8 +25,8 @@ const letter = (change: Partial<LetterView>, locale: Locale, more: More<Paramete
   renderToStaticMarkup(createElement(Letter, { letter: { ...stopped, ...change }, locale, ...more }));
 
 /** The letter as a part of the scene, at one moment of it. */
-const inScene = (at: Moment, change: Partial<LetterView>, locale: Locale) =>
-  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {} } });
+const inScene = (at: Moment, change: Partial<LetterView>, locale: Locale, more: More<Parameters<typeof Letter>[0]> = {}) =>
+  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {} }, ...more });
 
 const desk = (stage: Stage, locale: Locale, more: More<Parameters<typeof Desk>[0]> = {}) =>
   renderToStaticMarkup(createElement(Desk, { stage, locale, onAnswer() {}, onPlay() {}, ...more }));
@@ -166,6 +166,12 @@ test.each(locales)("in the scene one note speaks for the letter, too, and it has
   const { recorded, standIn } = stringsFor(locale);
   const html = inScene("settled", {}, locale);
   expect(tags(html, recorded) + tags(html, standIn)).toBe(0);
+});
+
+test.each(locales)("in the scene nobody calls a translation Claude's that was written by hand: %s", (locale) => {
+  const { translated } = stringsFor(locale).letter;
+  expect(inScene("settled", {}, locale)).toContain(translated);
+  expect(inScene("settled", {}, locale, { standIn: true })).not.toContain(translated);
 });
 
 test.each(locales)("the inbox says that its marks come from saved scores, and says nothing while there are none: %s", (locale) => {
