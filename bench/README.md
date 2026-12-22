@@ -5,7 +5,7 @@ counted here from committed files, and none of the commands in the next section 
 
 ```sh
 cd bench
-uv sync --group models    # torch, transformers and matplotlib; on Linux several gigabytes, because torch brings CUDA
+uv sync --all-groups    # with torch and transformers; on Linux several gigabytes, because torch brings CUDA
 uv run pytest -q
 ```
 

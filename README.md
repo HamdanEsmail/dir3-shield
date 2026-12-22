@@ -134,7 +134,7 @@ The scenes then play from recorded answers. "Try it" needs the guard or a key fo
 | `npm run typecheck`, `npm test` | the gate, the assistant, the scenes and the site |
 | `npm run e2e` | the whole site in a real browser, in both languages (Linux, about 5 minutes; `npx playwright install chromium` before) |
 | `cd services/guard && uv run python -m pytest` | the guard's service |
-| `cd bench && uv run --group models pytest` | the emails, the counting and this page's results |
+| `cd bench && uv run --all-groups pytest` | the emails, the counting and this page's results |
 
 | Folder | What is in it |
 |---|---|

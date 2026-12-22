@@ -46,7 +46,7 @@ jobs:
       - name: Install the packages
         run: |
           for_cards=$(grep -oE '^name = "(torch|triton|cuda-[a-z0-9-]+|nvidia-[a-z0-9-]+)"' uv.lock | cut -d'"' -f2)
-          uv sync --frozen --group models $(printf -- '--no-install-package %s ' $for_cards)
+          uv sync --frozen --all-groups $(printf -- '--no-install-package %s ' $for_cards)
           uv pip install --torch-backend cpu "torch==$(grep -A1 '^name = "torch"$' uv.lock | grep -oE '[0-9]+(\.[0-9]+)+')"
 
       - name: Tests
