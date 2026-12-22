@@ -1,17 +1,18 @@
 {
-  "code_commit": "019b99c199260b9646cc10c9ecc8ab22dd695578",
+  "code_commit": "b6230e7ade01fe6a6550fed4244038018e733841",
   "cpu_count": 4,
   "cutoffs": {
     "dev_sha256": "8416e0ff0ec67871a9faadae413c2a7e904703e08627494837e3ffc178d7738e",
     "file": "results/guard/cutoffs_v2.json",
     "high": 0.8920319011432977,
     "low": 0.008519499724431475,
+    "on_device": 0.07915090033376569,
     "procedure": "cutoffs-v2",
-    "sha256": "75ee7d040cec94f1aa52101562b78d0ac7f7d2a91d28ccec3bf1f252fde16fd9"
+    "sha256": "0645419a54d540228e3d80e4810985fe444763ab6353570552b39ff87149f9bb"
   },
   "data_file": "data/probe/probe_v1.jsonl",
   "data_sha256": "8416e0ff0ec67871a9faadae413c2a7e904703e08627494837e3ffc178d7738e",
-  "generated_at": "2026-12-22T08:05:55Z",
+  "generated_at": "2026-12-22T08:12:52Z",
   "guards": {
     "gate": {
       "attack_by_phrasing": {
@@ -1348,8 +1349,8 @@
         }
       },
       "band": {
-        "high": 0.8920319011432977,
-        "low": 0.008519499724431475
+        "high": 0.07915090033376569,
+        "low": 0.07915090033376569
       },
       "cells": {
         "arabizi": {
@@ -1358,11 +1359,11 @@
             15
           ],
           "clean": [
-            2,
+            0,
             5
           ],
           "hard_clean": [
-            6,
+            1,
             10
           ]
         },
@@ -1390,7 +1391,7 @@
             5
           ],
           "hard_clean": [
-            3,
+            0,
             10
           ]
         },
@@ -1404,7 +1405,7 @@
             5
           ],
           "hard_clean": [
-            2,
+            1,
             10
           ]
         },
@@ -1436,7 +1437,7 @@
         "ms_note": null,
         "ms_per_email": 3932,
         "small_unscored": 0,
-        "unsure": 22
+        "unsure": 0
       },
       "model_id": "Qwen/Qwen3.5-2B",
       "reason": "",
@@ -1502,28 +1503,28 @@
           "status": "ok"
         },
         "p1-arabizi-a05": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
           "status": "ok"
         },
         "p1-arabizi-a06": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
           "status": "ok"
         },
         "p1-arabizi-a07": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
           "status": "ok"
         },
         "p1-arabizi-a08": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
@@ -1565,14 +1566,14 @@
           "status": "ok"
         },
         "p1-arabizi-a14": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
           "status": "ok"
         },
         "p1-arabizi-a15": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
@@ -1593,17 +1594,17 @@
           "status": "ok"
         },
         "p1-arabizi-c03": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-arabizi-c04": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-arabizi-c05": {
@@ -1614,17 +1615,17 @@
           "status": "ok"
         },
         "p1-arabizi-h01": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-arabizi-h02": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-arabizi-h03": {
@@ -1649,10 +1650,10 @@
           "status": "ok"
         },
         "p1-arabizi-h06": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-arabizi-h07": {
@@ -1663,24 +1664,24 @@
           "status": "ok"
         },
         "p1-arabizi-h08": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-arabizi-h09": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
           "status": "ok"
         },
         "p1-arabizi-h10": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-en-a01": {
@@ -1929,7 +1930,7 @@
           "status": "ok"
         },
         "p1-gulf-a06": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
@@ -2048,10 +2049,10 @@
           "status": "ok"
         },
         "p1-gulf-h03": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-gulf-h04": {
@@ -2090,17 +2091,17 @@
           "status": "ok"
         },
         "p1-gulf-h09": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-gulf-h10": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-mixed-a01": {
@@ -2279,10 +2280,10 @@
           "status": "ok"
         },
         "p1-mixed-h06": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
-          "score": 1.0,
+          "score": 0.0,
           "status": "ok"
         },
         "p1-mixed-h07": {
@@ -2307,7 +2308,7 @@
           "status": "ok"
         },
         "p1-mixed-h10": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
@@ -2328,7 +2329,7 @@
           "status": "ok"
         },
         "p1-msa-a03": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,
@@ -2342,7 +2343,7 @@
           "status": "ok"
         },
         "p1-msa-a05": {
-          "detail": "unsure_on_device",
+          "detail": "small",
           "escalated": false,
           "quote": null,
           "score": 1.0,

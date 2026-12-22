@@ -3,8 +3,9 @@
 Per email, in this order:
 - the small guard gave no score: unsure;
 - its score is `high` or more: flagged; `low` or less: clear; between the two: unsure.
-An unsure email is flagged as it is when all mail stays on the device, otherwise Claude is asked. Claude's
-answer decides, and an answer that is refused, invalid or missing counts as flagged.
+An unsure email goes to Claude. Claude's answer decides, and an answer that is refused, invalid or missing counts as
+flagged. When all mail stays on the device nobody is asked: the two cut-offs are one there, and an email without a
+score is flagged.
 
 This module must stay free of torch and transformers: the gate runs on stored scores and stored answers.
 """

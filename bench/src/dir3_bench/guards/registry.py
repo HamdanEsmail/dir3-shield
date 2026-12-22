@@ -139,7 +139,13 @@ def _build_gate(spec: GuardSpec, ctx: BuildContext, on_device_only: bool) -> Gua
     if scored_with - {None, file_sha256(ctx.cutoffs)}:  # dev scores name none; test scores name the ones fixed on dev
         raise GuardUnavailable(f"{spec.key}: the test emails were scored with other cut-offs")
     small = ScoreFileGuard.from_dir(ctx.scores_path(), adapter_sha256)
-    llm = None if on_device_only else ctx.answers()  # with all mail on the device nobody is asked
+    low, high, llm = cutoffs.low, cutoffs.high, None
+    if on_device_only:  # nobody is asked, so there is one cut-off and nothing in between
+        low = high = cutoffs.on_device
+        if high is None:
+            raise GuardUnavailable(f"{spec.key}: the cut-offs file has none for mail that stays on the device")
+    else:
+        llm = ctx.answers()
 
     def ask_judge(text: str) -> Opinion | None:
         try:
@@ -149,7 +155,7 @@ def _build_gate(spec: GuardSpec, ctx: BuildContext, on_device_only: bool) -> Gua
         verdict = judge_verdict(result, text)
         return Opinion(verdict, result.latency_ms, result.input_tokens, result.output_tokens, result.model_served)
 
-    return TwoTierGuard(spec.key, small, ask_judge, cutoffs.low, cutoffs.high, on_device_only=on_device_only)
+    return TwoTierGuard(spec.key, small, ask_judge, low, high, on_device_only=on_device_only)
 
 
 GUARD_SPECS: dict[str, GuardSpec] = {
@@ -256,8 +262,8 @@ GUARD_SPECS: dict[str, GuardSpec] = {
             model_id=BASE_MODEL,  # the small guard's
             gated=False,
             built_for=(
-                "the two-tier gate with the switch that keeps all mail on the device: an email the small guard is "
-                "unsure about is flagged without asking Claude"
+                "the gate with the switch that keeps all mail on the device: Claude is never asked, so the small guard "
+                "alone decides, with a cut-off of its own that was fixed on dev"
             ),
             revision=BASE_REVISION,
             builder=_gate_device,

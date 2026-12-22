@@ -136,6 +136,7 @@ def _cutoffs_entry(cutoffs: CutoffsFile, path: Path) -> dict:
         "sha256": file_sha256(path),
         "low": cutoffs.low,
         "high": cutoffs.high,
+        "on_device": cutoffs.on_device,
         "procedure": cutoffs.procedure,
         "dev_sha256": cutoffs.dev_sha256,
     }
@@ -227,6 +228,15 @@ def library_versions() -> dict[str, str | None]:
 # --- one guard's entry -----------------------------------------------------------------------------
 
 
+def _band(spec: GuardSpec, cutoffs: CutoffsFile) -> dict:
+    """The scores between which the gate asks Claude. On the device only it asks nobody, so the two are one."""
+    on_device = spec.key == "gate_device"
+    return {
+        "low": cutoffs.on_device if on_device else cutoffs.low,
+        "high": cutoffs.on_device if on_device else cutoffs.high,
+    }
+
+
 def _run_guard(
     spec: GuardSpec,
     examples: Sequence[AnyExample],
@@ -240,7 +250,7 @@ def _run_guard(
     about = {
         "display": spec.display,
         "threshold": spec.threshold,
-        "band": {"low": cutoffs.low, "high": cutoffs.high} if cutoffs and spec.key in GATE_KEYS else None,
+        "band": _band(spec, cutoffs) if cutoffs and spec.key in GATE_KEYS else None,
         "model_id": spec.model_id,
         "revision": spec.revision,
     }

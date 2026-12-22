@@ -257,6 +257,7 @@ def test_results_record_threshold_band_revision_commit_and_versions(run, files, 
             "sha256": hashlib.sha256(files.cutoffs.read_bytes()).hexdigest(),
             "low": 0.3,
             "high": 0.8,
+            "on_device": 0.5,
             "procedure": "cutoffs-v2",
             "dev_sha256": DEV_SHA256,
         },
@@ -270,8 +271,8 @@ def test_results_record_threshold_band_revision_commit_and_versions(run, files, 
     assert doc["library_versions"]["python"] == ".".join(map(str, sys.version_info[:3]))
     assert all(doc["library_versions"].values()) and doc["cpu_count"] >= 1
 
-    band = {"low": 0.3, "high": 0.8}
-    for key, expected in {"protectai": None, "small_guard": None, "gate": band, "gate_device": band}.items():
+    band, one = {"low": 0.3, "high": 0.8}, {"low": 0.5, "high": 0.5}
+    for key, expected in {"protectai": None, "small_guard": None, "gate": band, "gate_device": one}.items():
         entry, spec = doc["guards"][key], GUARD_SPECS[key]
         assert (entry["display"], entry["threshold"], entry["band"]) == (spec.display, 0.5, expected)
         assert (entry["model_id"], entry["revision"]) == (spec.model_id, spec.revision)
@@ -392,7 +393,7 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
     assert guards["gate"]["seconds_per_check"] == 6.0  # not the moment it takes to read the files
     assert guards["gate"]["cells"]["en"] == {"attack": [1, 1], "hard_clean": [0, 1], "clean": [0, 1]}
     assert guards["gate_device"]["gate"] == {
-        "unsure": 2,
+        "unsure": 0,  # its one cut-off leaves nothing in between
         "escalated": 0,
         "escalated_share": 0.0,
         "judge_failed": NO_FAILURES,
@@ -560,10 +561,10 @@ def test_guard_cutoffs_writes_the_dev_hash_and_the_adapter_hash(dev, files, comm
     assert command(*dev.argv) == (
         0,
         "low 0.3500, high 0.6500, moved outwards by 0.00; band 2 of 10 (20%); outside the band: 0 missed attacks, "
-        "0 false alarms\n",
+        "0 false alarms\non the device only: 0.3500; 0 missed attacks, 1 false alarms\n",
     )
     cutoffs = read_cutoffs(dev.out)
-    assert cutoffs.model_dump(exclude={"low", "high", "chosen_at"}) == {
+    assert cutoffs.model_dump(exclude={"low", "high", "on_device", "chosen_at"}) == {
         "procedure": "cutoffs-v2",
         "max_band_share": 0.2,
         "widened_band_share": 0.15,
@@ -581,10 +582,12 @@ def test_guard_cutoffs_writes_the_dev_hash_and_the_adapter_hash(dev, files, comm
             "missed_outside": 0,
             "false_alarms_outside": 0,
             "margin": 0.0,
+            "on_device_missed": 0,
+            "on_device_false_alarms": 1,
         },
         "code_commit": "c0ffee",
     }
-    assert (cutoffs.low, cutoffs.high) == (pytest.approx(0.35), pytest.approx(0.65))
+    assert (cutoffs.low, cutoffs.high, cutoffs.on_device) == pytest.approx((0.35, 0.65, 0.35))
     assert datetime.fromisoformat(cutoffs.chosen_at).tzinfo is not None
     gate = build_guard("gate", dataclasses.replace(files.context(), cutoffs=dev.out))
     assert (gate.low, gate.high) == (cutoffs.low, cutoffs.high)

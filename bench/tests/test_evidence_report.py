@@ -75,7 +75,7 @@ def test_evidence_states_the_emails_and_the_set_ups(doc):
         assert count in measured
     rows = table_rows(measured)
     assert [name for name in rows if name in DISPLAYS] == DISPLAYS
-    assert "0.5 or more" in rows[SMALL][-1] and "0.8000 or more" in rows[GATE][-1] and "0.3000" in rows[DEVICE][-1]
+    assert "0.5 or more" in rows[SMALL][-1] and "0.8000 or more" in rows[GATE][-1] and "0.4000 or more" in rows[DEVICE][-1]
     assert "`claude-sonnet-5-5`" in rows["Claude judge"][0]
 
 

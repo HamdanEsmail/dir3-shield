@@ -36,7 +36,7 @@ from dir3_bench.schema_v2 import AnyExample, GuardExample
 ALL_KEYS = ("protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "small_guard", "gate", "gate_device")
 TEST_FILE, DEV_FILE = "data/guard/test_v1.jsonl", "data/probe/probe_v1.jsonl"
 NOW = datetime(2026, 12, 23, 5, 0, 0, tzinfo=UTC)
-LOW, HIGH = 0.3, 0.8  # the gate's cut-offs
+LOW, HIGH, ON_DEVICE = 0.3, 0.8, 0.4  # the gate's cut-offs
 
 
 def _ids(letter: str, numbers: Iterable[int], *styles: str) -> list[str]:
@@ -191,7 +191,7 @@ def _evaluated(
         monkeypatch.setattr(registry, "_build_classifier", _public_guards(rows))
         files = GateFiles(Path(folder))
         files.write_record()
-        files.write_cutoffs(LOW, HIGH)
+        files.write_cutoffs(LOW, HIGH, on_device=ON_DEVICE)
         for row in rows:
             _add_score(files, row, scores, split)
             _add_answer(files, row, answers, latency_ms)

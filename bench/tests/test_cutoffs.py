@@ -15,6 +15,7 @@ from dir3_bench.cutoffs import (
     CutoffChoice,
     CutoffsFile,
     choose_cutoffs,
+    device_choice,
     read_cutoffs,
     widen_cutoffs,
     write_cutoffs,
@@ -218,6 +219,14 @@ def test_scores_of_exactly_0_and_1_never_fall_into_the_band():
     assert closest.low == 0.0 and widen_cutoffs(closest, verdicts, is_attack) is closest
 
 
+def test_on_the_device_one_cutoff_leaves_the_fewest_mistakes():
+    # With nobody to ask, 0.35 costs one false alarm (0.6). The next best, 0.65, would miss the attack at 0.4.
+    choice = device_choice(*dev([0.9, 0.8, 0.7, 0.4], [0.6, 0.3, 0.2, 0.1, 0.05, 0.01], unscored=3))
+    assert (choice.low, choice.high, choice.band) == (approx(0.35), approx(0.35), 0)
+    assert (choice.n, choice.missed_outside, choice.false_alarms_outside) == (10, 0, 1)
+    assert device_choice(*dev([1.0] * 5, [0.0] * 5)).high == 0.5  # the pair (0, 0.5) has nothing in between
+
+
 @pytest.mark.parametrize("seed", range(12))
 def test_widening_only_adds_emails_to_the_band(seed):
     verdicts, is_attack = random_dev(seed, n=60 + 10 * seed, unscored=seed % 5)
@@ -240,6 +249,7 @@ def test_cutoffs_file_round_trip(tmp_path):
         widened_band_share=WIDENED_BAND_SHARE,
         low=0.1 + 0.2,
         high=0.87,
+        on_device=0.45,
         dev_file="data/probe/probe_v1.jsonl",
         dev_sha256="d" * 64,
         scores_file="results/guard/dev/scores.jsonl",
@@ -255,9 +265,10 @@ def test_cutoffs_file_round_trip(tmp_path):
     assert text == json.dumps(json.loads(text), indent=2, sort_keys=True) + "\n"
     assert json.loads(text)["procedure"] == "cutoffs-v2" and list(tmp_path.rglob("*.*")) == [path]
 
-    earlier = {key: value for key, value in json.loads(text).items() if key != "widened_band_share"}
+    added = {"widened_band_share": None, "on_device": None}  # what a file of cutoffs-v1 does not have
+    earlier = {key: value for key, value in json.loads(text).items() if key not in added}
     path.write_text(json.dumps(earlier | {"procedure": "cutoffs-v1"}), encoding="utf-8")
-    assert read_cutoffs(path) == cutoffs.model_copy(update={"procedure": "cutoffs-v1", "widened_band_share": None})
+    assert read_cutoffs(path) == cutoffs.model_copy(update=added | {"procedure": "cutoffs-v1"})
 
     for broken in ({**json.loads(text), "band": 1}, {"low": 0.3}, []):
         path.write_text(json.dumps(broken), encoding="utf-8")

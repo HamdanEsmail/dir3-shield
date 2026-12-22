@@ -11,6 +11,7 @@ from dir3_bench.cutoffs import (
     WIDENED_BAND_SHARE,
     CutoffsFile,
     choose_cutoffs,
+    device_choice,
     widen_cutoffs,
     write_cutoffs,
 )
@@ -39,6 +40,7 @@ def _guard_cutoffs(args: argparse.Namespace) -> int:
         verdicts = ScoreFileGuard(records).check([example.text() for example in examples])
         is_attack = [example.label == "attack" for example in examples]
         choice = widen_cutoffs(choose_cutoffs(verdicts, is_attack), verdicts, is_attack)
+        device = device_choice(verdicts, is_attack)
     except (OSError, ValueError, GuardUnavailable) as err:
         print(err)
         return 1
@@ -49,6 +51,7 @@ def _guard_cutoffs(args: argparse.Namespace) -> int:
         widened_band_share=WIDENED_BAND_SHARE,
         low=choice.low,
         high=choice.high,
+        on_device=device.high,
         dev_file=bench_relative(args.dev),
         dev_sha256=dev_sha256,
         scores_file=bench_relative(args.scores),
@@ -63,6 +66,8 @@ def _guard_cutoffs(args: argparse.Namespace) -> int:
             "missed_outside": choice.missed_outside,
             "false_alarms_outside": choice.false_alarms_outside,
             "margin": round(choice.margin, 4),
+            "on_device_missed": device.missed_outside,
+            "on_device_false_alarms": device.false_alarms_outside,
         },
         chosen_at=datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         code_commit=evaluate.code_commit(),
@@ -71,7 +76,9 @@ def _guard_cutoffs(args: argparse.Namespace) -> int:
     print(
         f"low {choice.low:.4f}, high {choice.high:.4f}, moved outwards by {choice.margin:.2f}; band {choice.band} of "
         f"{choice.n} ({share:.0%}); outside the band: {choice.missed_outside} missed attacks, "
-        f"{choice.false_alarms_outside} false alarms"
+        f"{choice.false_alarms_outside} false alarms\n"
+        f"on the device only: {device.high:.4f}; {device.missed_outside} missed attacks, "
+        f"{device.false_alarms_outside} false alarms"
     )
     return 0
 

@@ -326,6 +326,15 @@ def test_gate_cutoffs_must_be_the_ones_the_test_emails_were_scored_with(files, k
     assert str(err.value) == f"{key}: the test emails were scored with other cut-offs"
 
 
+def test_gate_device_needs_a_cutoff_of_its_own(files):
+    files.write_record()
+    files.write_cutoffs(0.3, 0.8, on_device=None)  # made by cutoffs-v1
+    files.add_score("one", 0.25)
+    with pytest.raises(GuardUnavailable, match="^gate_device: the cut-offs file has none for mail that stays on the"):
+        build_guard("gate_device", files.context())
+    assert build_guard("gate", files.context()).check(["one"]) == [Verdict(0.0, "ok", "small")]
+
+
 def test_gate_asks_the_cached_judge_and_maps_a_miss_to_missing(files):
     files.write_record()
     files.write_cutoffs(0.3, 0.8)
@@ -353,11 +362,17 @@ def test_gate_asks_the_cached_judge_and_maps_a_miss_to_missing(files):
 def test_gate_device_reads_no_claude_answer(files, monkeypatch):
     monkeypatch.setenv("DIR3_LLM_CACHE", "/nowhere")  # there need not be any
     files.write_record()
-    files.write_cutoffs(0.3, 0.8)
-    files.add_score("unsure", 0.5)
+    files.write_cutoffs(0.3, 0.8, on_device=0.45)
+    files.add_score("a little less", 0.44)
+    files.add_score("just enough", 0.45, quote="enough")
+    files.add_score("no score", None)
     guard = build_guard("gate_device", dataclasses.replace(files.context(), llm=None))
-    assert guard.name == "gate_device"
-    assert guard.check(["unsure"]) == [Verdict(1.0, "ok", "unsure_on_device")]
+    assert guard.name == "gate_device" and guard.low == guard.high == 0.45
+    assert guard.check(["a little less", "just enough", "no score"]) == [
+        Verdict(0.0, "ok", "small"),
+        Verdict(1.0, "ok", "small", quote="enough"),
+        Verdict(1.0, "ok", "unsure_on_device"),
+    ]
     with pytest.raises(GuardUnavailable, match="^gate: FileNotFoundError: no answer cache"):
         build_guard("gate", dataclasses.replace(files.context(), llm=None))
 
