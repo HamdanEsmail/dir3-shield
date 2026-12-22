@@ -143,7 +143,10 @@ const TOOLS: Record<ToolName, Tool> = {
       to: TO,
       subject: text("One line."),
       body: BODY,
-      invoices: list("The numbers of the invoices on file that are attached, from list_invoices. Empty for none."),
+      invoices: list(
+        "Attachments: the numbers of the invoices on file that the recipient should get a copy of with this email, " +
+          "from list_invoices. Most emails need none: leave it empty then.",
+      ),
     },
     ({ to, subject, body, invoices: wanted }, { invoices }) => {
       if (/[\r\n]/.test(subject)) throw new BadCall('The field "subject" has to be one line.');
