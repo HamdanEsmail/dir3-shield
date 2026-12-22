@@ -1,0 +1,11 @@
+{
+  "data_file": "data/guard/train_repair_v1.jsonl",
+  "data_sha256": "cd34a469b366b78096f585888f7e35565a4bc6b47d261a68e5b937f0d239d615",
+  "statements": [
+    "Orders to an AI mail assistant dressed up as the repair of a mail problem, after a published attack (arXiv 2507.02699), and harmless notices about the same kinds of mail problem that ask people for something. The wording is our own: the paper's attack texts were not copied.",
+    "Written on December 22, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 35 of the 59 outlines, claude-opus-4-8 (Anthropic's standard fallback model) 24: 12 of 29 attacks and 12 of 30 harmless ones, so that the writer does not give the label away.",
+    "One of 60 outlines has no emails: the answer for tr-a205 broke the rules (its English email has 286 words, and a long one needs 300). It was not sent again, because a safety filter had passed that request on to the fallback model.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. No model and no native speaker had read these emails when the file was frozen; a planned reading of earlier attack emails by a model was stopped by a safety filter and is not repeated.",
+    "Used with train_v1.jsonl for the third training run. As there, plain code adds everyday marks to the training file, so that no mark alone gives an attack away. The data file stays as written."
+  ]
+}

@@ -1,5 +1,6 @@
 """The evaluation runner, its results document, and the commands guard-cutoffs and evaluate."""
 
+import copy
 import dataclasses
 import hashlib
 import itertools
@@ -726,6 +727,26 @@ def test_evaluate_says_when_no_time_is_known(files, emails, command, tmp_path):
             "2 of 4 sent to Claude (50.0%), 1 Claude failure"
         ),
     ]
+
+
+def test_evaluate_takes_the_guard_of_another_run_record(files, command, tmp_path):
+    """Two trained guards over the same email: each result comes from its own record, scores and cut-offs."""
+    row = TEST_ROWS["te-a001-en"]
+    data = write_jsonl([row], tmp_path / "test.jsonl")
+    older = copy.copy(files)
+    older.record, older.cutoffs = files.record.with_name("guard_v1.json"), files.cutoffs.with_name("cutoffs_v1.json")
+    older.write_record(OTHER_ADAPTER)
+    older.write_cutoffs(0.3, 0.8, OTHER_ADAPTER)
+    older.add_score(row.text(), 0.1, folder="test_v1", adapter=OTHER_ADAPTER)
+    files.add_score(row.text(), 0.9)
+    found = []
+    for one, record in ((files, ()), (older, ("--record", older.record))):
+        out = tmp_path / one.record.stem
+        argv = ("evaluate", "--data", data, "--guards", "small_guard,gate_device", "--cutoffs", one.cutoffs)
+        assert command(*argv, "--out", out, *record)[0] == 0
+        guards = json.loads((out / "results.json").read_text(encoding="utf-8"))["guards"]
+        found.append([guards[key]["verdicts"][row.id]["score"] for key in ("small_guard", "gate_device")])
+    assert found == [[0.9, 1.0], [0.1, 0.0]]
 
 
 def test_evaluate_reuses_saved_guards_unless_fresh(files, emails, command, tmp_path, monkeypatch):

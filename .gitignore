@@ -30,6 +30,7 @@ huggingface/
 bench/models/*
 !bench/models/guard_v1.json
 !bench/models/guard_v2.json
+!bench/models/guard_v3.json
 
 # Results scratch (committed results live in bench/results/)
 scratch/

@@ -18,7 +18,7 @@ from dir3_bench.cutoffs import (
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.registry import GATE_KEYS, GUARD_SPECS, BuildContext
 from dir3_bench.guards.score_file import ScoreFileGuard, adapter_score_files, read_score_file
-from dir3_bench.paths import bench_dir, bench_relative
+from dir3_bench.paths import GUARD_RUN, bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema_v2 import load_any
 
@@ -98,7 +98,7 @@ def _evaluate(args: argparse.Namespace) -> int:
             load_any(args.data),
             keys,
             args.out,
-            ctx=BuildContext(cutoffs=args.cutoffs),
+            ctx=BuildContext(cutoffs=args.cutoffs, record=args.record),
             data_file=bench_relative(args.data),
             data_sha256=file_sha256(args.data),
             fresh=args.fresh,
@@ -166,5 +166,6 @@ def register(subparsers) -> None:
     )
     run.add_argument("--out", type=Path, required=True, help="folder for results.json and one file per guard")
     run.add_argument("--cutoffs", type=Path, help="the cut-offs guard-cutoffs wrote; the gates need them")
+    run.add_argument("--record", type=Path, help=f"the small guard's run record (default: models/{GUARD_RUN}.json)")
     run.add_argument("--fresh", action="store_true", help="run every guard again instead of using saved results")
     run.set_defaults(func=_evaluate)

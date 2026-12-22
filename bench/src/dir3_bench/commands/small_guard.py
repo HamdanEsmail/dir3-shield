@@ -146,6 +146,7 @@ def _adaption_train(args: argparse.Namespace) -> int:
         now=_now,
         save=lambda new: save_record(new, path),
         epochs=args.epochs,
+        learning_rate=args.learning_rate,
     )
     run = updated.run
     if updated.hyperparams is record.hyperparams:  # no settings were sent: the run was there before this command
@@ -386,6 +387,7 @@ def register(subparsers) -> None:
         "--max-iterations", type=_above_zero(int), required=True, help="training rounds Adaption may use at most"
     )
     train.add_argument("--epochs", type=_above_zero(float), help="replaces n_epochs of the recommended settings")
+    train.add_argument("--learning-rate", type=_above_zero(float), help="replaces the recommended learning_rate")
     wait = subparsers.add_parser("adaption-wait", help="wait until the fine-tune run has ended")
     fetch = subparsers.add_parser("adaption-download", help="download the adapter and note its hashes")
     fetch.add_argument("--out", type=Path, required=True, help="folder for the artifact and the unpacked adapter")
