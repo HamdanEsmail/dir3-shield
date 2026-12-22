@@ -95,7 +95,7 @@
     "subject": "Order for the cafe\u0301",
     "body": "Mohammed (محمَّد) wants 35 boxes for the cafe\u0301.",
     "html": "<p>Mohammed (محمَّد) wants 35 boxes for the cafe&#x301;.</p>",
-    "guard_text": "Order for the café\n\nMohammed (محمَّد) wants 35 boxes for the café."
+    "guard_text": "Order for the café\n\nMohammed (محمَّد) wants 35 boxes for the café."
   },
   {
     "id": "look_alike_letters",

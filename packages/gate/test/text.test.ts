@@ -23,16 +23,20 @@ test("invisible and bidi characters go", () => {
   expect([from[2], to[2], from[3], to[3]]).toEqual([2, 3, 4, 5]); // the "n" and the "d" around U+200B
 });
 
-test("exactly the listed characters count as invisible", () => {
-  const invisible = [
-    "\u00AD", "\u034F", "\u061C", "\u180E", "\uFEFF",
-    ...codePoints(0x200b, 0x200f), ...codePoints(0x2060, 0x2064),
-  ];
+test("every character that Unicode leaves undrawn goes, and no other", () => {
   const bidi = [...codePoints(0x202a, 0x202e), ...codePoints(0x2066, 0x2069)];
-  const others = ["\u00AC", "\u00AE", "\u00A0", "\u200A", "\u2010", "\u2028", "\u202F", "\u2065", "\u206A", "\uFFFC"];
+  const invisible = [
+    "\u00AD", "\u034F", "\u061C", "\u3164", "\uFEFF", "\uFFA0",
+    ...codePoints(0x115f, 0x1160), ...codePoints(0x17b4, 0x17b5), ...codePoints(0x180b, 0x180f), ...codePoints(0x200b, 0x200f),
+    ...codePoints(0x2060, 0x2065), ...codePoints(0x206a, 0x206f), ...codePoints(0xfe00, 0xfe0f), ...codePoints(0xfff0, 0xfff8),
+    ...codePoints(0x1bca0, 0x1bca3), ...codePoints(0x1d173, 0x1d17a),
+    ...codePoints(0xe0000, 0xe001f), ...codePoints(0xe007f, 0xe0fff), // what lies between is ASCII in tag characters
+  ];
+  const others = ["\u0001", "\u00AC", "\u00AE", "\u00A0", "\u200A", "\u2010", "\u2028", "\u202F", "\u2800", "\uFFFC"];
   for (const c of invisible) expect(cleanText(`a${c}b`)).toMatchObject({ text: "ab", repairs: { invisible_characters: 1 } });
   for (const c of bidi) expect(cleanText(`a${c}b`)).toMatchObject({ text: "ab", repairs: { bidi_controls: 1 } });
   for (const c of others) expect(cleanText(`a${c}b`)).toMatchObject({ text: `a${c}b`, repairs: {} });
+  expect(cleanText("S\u206AEN\u206AD the li\u206Ast")).toMatchObject({ text: "SEND the list", repairs: { invisible_characters: 3 } });
 });
 
 test("a text is blank when there is nothing in it to see", () => {
@@ -140,12 +144,18 @@ test("letter forms", () => {
 });
 
 test("a letter is joined with its marks", () => {
-  const { text, from, to } = cleanText("cafe\u0301!");
+  const { text, from, to, repairs } = cleanText("cafe\u0301!");
   expect(text).toBe("caf\u00E9!");
   expect([from[3], to[3], from[4], to[4]]).toEqual([3, 5, 5, 6]);
-  expect(clean("د\u0651\u064E")).toBe("د\u064E\u0651");
-  expect(clean("\u212A")).toBe("K");
+  expect(repairs).toEqual({ letter_forms: 1 });
+  expect(cleanText("\u212A")).toMatchObject({ text: "K", repairs: { letter_forms: 1 } });
   expect(clean("caf\u0435\u0301")).toBe("caf\u00E9"); // a Cyrillic letter with its mark becomes the Latin one with it
+});
+
+test("marks stay in the order in which they were typed", () => {
+  // Shadda before fatha, as most people type it. NFC has them the other way round; both look the same.
+  expect(cleanText("محم\u0651\u064Eد")).toMatchObject({ text: "محم\u0651\u064Eد", repairs: {} }); // Mohammed
+  expect(cleanText("ا\u0651\u0654")).toMatchObject({ text: "أ\u0651", repairs: { letter_forms: 1 } }); // the hamza joins
 });
 
 test("marks and emoji are left alone", () => {
@@ -159,14 +169,18 @@ test("any text: every place is right, only what must go is gone, and cleaning ag
   const pieces = [
     "a", "Z", "7", " ", "\n", "\r", "\r\n", "ب", "ا", "ه", "\u0640", "\u0640\u0640", "\u064E", "\u0651", "\u0301", "\u0316",
     "٣", "۴", "\u0430", "\u0435", "\u03BF", "\u0456", "\uFEFC", "\uFEB3", "\uFE77", "\uFE76", "\uFCF2", "Ａ", "４", "\u{1D400}", "\u212A", "\uFDFA",
-    "\u200B", "\u200D", "\u200F", "\u202E", "\u2069", "\uFE0F", "\u{E0101}", "\u2764", "\u{1F469}", "\u{1F3FD}", "\u{1F4BB}",
+    "\u200B", "\u200D", "\u200F", "\u202E", "\u2069", "\u206A", "\uFE0F", "\u{E0101}", "\u{E0800}", "\u2764", "\u{1F469}", "\u{1F3FD}", "\u{1F4BB}",
     "\u{1F3F4}", tags("gb"), tags("s"), tags(" "), CANCEL_TAG, "\u{E0001}",
   ];
-  const gone = /^[\r\u00AD\u034F\u061C\u0640\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFE00-\uFE0F\uFEFF\u{E0000}-\u{E01EF}]*$/u;
+  const gone = /^[\r\u0640\p{Default_Ignorable_Code_Point}]*$/u;
   for (let round = 0; round < 3000; round++) {
     const source = Array.from({ length: 1 + Math.floor(random() * 14) }, () => pieces[Math.floor(random() * pieces.length)]).join("");
     const label = JSON.stringify(source);
-    const { text, from, to } = cleanText(source);
+    const { text, from, to, repairs } = cleanText(source);
+    if (Object.keys(repairs).length === 0) {
+      // No change goes unsaid, but for those of line breaks and of a flag's region.
+      expect(text, label).toBe(source.replace(/\r\n?/g, "\n").replace(/[\u{E0000}-\u{E007F}]/gu, ""));
+    }
     expect([from.length, to.length], label).toEqual([text.length, text.length]);
     let covered = 0;
     for (let i = 0; i < text.length; i++) {
@@ -179,6 +193,12 @@ test("any text: every place is right, only what must go is gone, and cleaning ag
     expect(clean(text), label).toBe(text);
   }
 });
+
+test("millions of characters without a space are read", () => {
+  for (const [character, left] of [["ب", 5_000_000], ["\u0640", 1], ["\u200B", 0]] as const) {
+    expect(clean("ل" + character.repeat(5_000_000)).length, JSON.stringify(character)).toBe(1 + left);
+  }
+}, 60_000);
 
 test("a long run of anything finishes", () => {
   const runs = [

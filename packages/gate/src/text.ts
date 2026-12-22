@@ -42,7 +42,7 @@ export function cleanText(text: string): CleanText {
     return toPlainDigits(found);
   });
   traced = withoutLookAlikes(traced, count);
-  traced = withJoinedMarks(traced);
+  traced = withJoinedMarks(traced, count);
   return { ...traced, hidden, repairs };
 }
 
@@ -106,8 +106,13 @@ function rewrite(traced: Traced, pattern: RegExp, replace: (found: string, at: n
   return { text: pieces.join(""), from, to };
 }
 
+/**
+ * What Unicode leaves undrawn, in runs of one kind: selectors, direction controls, all the rest. The first 128 tag
+ * characters have rules of their own below. No run in this file is without an upper bound: the search for one of
+ * millions of characters would overflow the stack.
+ */
 const INVISIBLE =
-  /[\u00AD\u034F\u061C\u180E\u200B-\u200F\u2060-\u2064\uFEFF]+|[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]+|[\u202A-\u202E\u2066-\u2069]+/gu;
+  /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]{1,9999}|[\u202A-\u202E\u2066-\u2069]{1,9999}|(?:(?![\uFE00-\uFE0F\u{E0100}-\u{E01EF}\u202A-\u202E\u2066-\u2069\u{E0000}-\u{E007F}])\p{Default_Ignorable_Code_Point}){1,9999}/gu;
 const BIDI_CONTROL = /[\u202A-\u202E\u2066-\u2069]/;
 const AFTER_EMOJI = /[\p{Extended_Pictographic}\p{Emoji_Modifier}]\uFE0F?$/u;
 const EMOJI_NEXT = /^\p{Extended_Pictographic}/u;
@@ -178,7 +183,7 @@ function withPlainForms(traced: Traced, count: Count): Traced {
   });
 }
 
-const STRETCH = /\u0640[\u0640\p{M}]*/gu;
+const STRETCH = /\u0640[\u0640\p{M}]{0,9999}/gu;
 const MARK = /\p{M}/u;
 const ARABIC_LETTER = /(?=\p{Script=Arabic})\p{L}/u;
 
@@ -208,7 +213,7 @@ const LATIN_LETTERS = "aeopcyxijs" + "ABEKMHOPCTX" + "ABEZHIKMNOPTYXo";
 const LOOK_ALIKE = new RegExp(`[${LOOK_ALIKES}]`, "g");
 const LATIN_LETTER = /\p{Script=Latin}/u;
 /** Digits belong to a word: Arabizi writes 7, 3 and 9 as letters. */
-const WORD = /[\p{L}\p{M}\p{N}]+/gu;
+const WORD = /[\p{L}\p{M}\p{N}]{1,9999}/gu;
 
 function withoutLookAlikes(traced: Traced, count: Count): Traced {
   return rewrite(traced, WORD, (word) => {
@@ -226,6 +231,12 @@ function withoutLookAlikes(traced: Traced, count: Count): Traced {
  */
 const LETTER_WITH_MARKS = /\p{L}\p{M}{1,30}|(?![\0-\u06FF])\p{L}/gu;
 
-function withJoinedMarks(traced: Traced): Traced {
-  return rewrite(traced, LETTER_WITH_MARKS, (found) => found.normalize("NFC"));
+/** Marks that join with no letter stay as they were typed: in another order they look the same. */
+function withJoinedMarks(traced: Traced, count: Count): Traced {
+  return rewrite(traced, LETTER_WITH_MARKS, (found) => {
+    const joined = found.normalize("NFC");
+    if (joined.length === found.length && joined[0] === found[0]) return found;
+    count("letter_forms", 1);
+    return joined;
+  });
 }
