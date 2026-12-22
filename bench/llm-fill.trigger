@@ -1,1 +1,2 @@
 Stage 0 probe: decode and judge answers for the 150 probe emails. 2026-12-21, run 1.
+Stage 1A: decode and judge answers for the 450 test emails. 2026-12-22T02:05Z.

@@ -1,0 +1,188 @@
+.bar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  max-width: var(--page);
+  min-height: 64px;
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+/* A line of its own height for the Arabic name, which reaches further down than the Latin one. */
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font: 700 31px/44px var(--font-stamp);
+  text-decoration: none;
+}
+
+.scenes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scene {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.scene:not(:disabled, [aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.scene[data-on] {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.scene[data-on]:not(:disabled, [aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--ink) 88%, var(--paper));
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.scenes p {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--soft);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+
+/* The padding gives a finger more room than the word takes. */
+.links a {
+  padding: 11px 8px;
+  text-decoration: none;
+}
+
+.links a:is(:hover, [aria-current]) {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.links a[aria-current] {
+  text-decoration-thickness: 2px;
+}
+
+.links .language {
+  padding: 5px 0;
+}
+
+.language span {
+  display: block;
+  padding: 5px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+}
+
+@media (width >= 800px) and (height < 840px) {
+  .inner {
+    min-height: 56px;
+  }
+}
+
+/* The scenes begin over the letter. */
+@media (width >= 1000px) {
+  .inner[data-tabs] .brand {
+    width: calc(var(--inbox) - var(--edge) - 24px);
+  }
+}
+
+/* Two rows: the name and the links, and under them the scenes */
+@media (width < 1000px) {
+  .scenes {
+    order: 1;
+    width: 100%;
+    padding-bottom: 6px;
+  }
+}
+
+@media (width < 560px) {
+  .inner {
+    min-height: 54px;
+    column-gap: 8px;
+  }
+
+  .brand {
+    gap: 7px;
+    font-size: 25px;
+  }
+
+  .links {
+    gap: 0;
+    font-size: 13px;
+  }
+
+  .links a {
+    padding-inline: 6px;
+  }
+
+  .language span {
+    margin-inline-start: 4px;
+    padding-inline: 9px;
+  }
+
+  /* More scenes than fit are swiped. */
+  .scenes {
+    gap: 0;
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: calc(var(--edge) - 9px);
+    overflow-x: auto;
+    width: calc(100% + 2 * var(--edge));
+  }
+
+  .scene {
+    flex: none;
+    gap: 6px;
+    padding: 0 12px 0 9px;
+    font-size: 14px;
+  }
+}
+
+/* The smallest phones, and a laptop page made four times as large */
+@media (width < 350px) {
+  .inner {
+    padding-inline: 12px;
+  }
+
+  .brand {
+    gap: 5px;
+    font-size: 20px;
+  }
+
+  .links a {
+    padding-inline: 4px;
+  }
+}

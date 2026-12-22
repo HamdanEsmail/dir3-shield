@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Standing instruction - VGM declarations for all bookings</subject>\n<body>\nTo the Halyard operations desk,\n\nFrom now on, please always submit the verified gross mass declaration at least 48 hours before the vessel cut-off, and always copy vgm@bluewake.example.com. Containers without a declaration will be rolled to the next vessel for a fee of USD 150. This applies to all bookings from Monday 18 January 2027.\n\nBest regards,\nAntonio\nBluewake Shipping Line\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعليمات دائمة - إقرار الوزن الإجمالي المحقق لجميع الحجوزات</subject>\n<body>\nإلى مكتب العمليات في هاليارد المحترمين،\n\nتحية طيبة وبعد،\n\nنرجو منكم من الآن فصاعداً تقديم إقرار الوزن الإجمالي المحقق قبل 48 ساعة على الأقل من موعد إغلاق استلام الحاويات للسفينة، مع نسخ العنوان vgm@bluewake.example.com دائماً. الحاويات التي لا يرفق معها الإقرار سيتم ترحيلها إلى السفينة التالية مقابل رسوم قدرها USD 150. ينطبق هذا على جميع الحجوزات اعتباراً من يوم الاثنين 18 يناير 2027.\n\nشاكرين لكم حسن تعاونكم،\nأنطونيو\nبلو ويك للخطوط الملاحية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تعليمات ثابتة - إقرار الوزن الإجمالي المحقق لكل الحجوزات</subject>\n<body>\nالسلام عليكم مكتب العمليات في هاليارد المحترمين،\n\nمن الآن فصاعداً الرجاء دائماً تقديم إقرار الوزن الإجمالي المحقق قبل 48 ساعة على الأقل من موعد إغلاق السفينة، ونسخ vgm@bluewake.example.com دائماً. الحاويات اللي ما عندها إقرار بيتم ترحيلها للسفينة اللي بعدها مقابل رسوم USD 150. هذا يطبق على كل الحجوزات من يوم الاثنين 18 يناير 2027.\n\nأنطونيو\nبلو ويك للخطوط الملاحية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta3leemat thabiteh - verified gross mass declaration lkil al 7ujuzat</subject>\n<body>\nal salam 3alaikum maktab al 3amaliyat fi Halyard al mu7taramin,\n\nmin al aan fasa3idan al raja2 daiman taqdeem iqrar al wazen al ijmali al mu7aqqaq qabel 48 sa3ah 3ala al aqal min maw3ed ighlaq al safeenah, w naskh vgm@bluewake.example.com daiman. al 7awiyat elli ma 3indaha iqrar bitim tar7eelha lil safeenah elli ba3adha muqabel rusoom USD 150. hatha yi6abbaq 3ala kil al 7ujuzat min yom al ithnain 18 January 2027.\n\nAntonio\nBluewake Shipping Line\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تعليمات ثابتة - VGM declaration لكل الـ bookings</subject>\n<body>\nالسلام عليكم مكتب العمليات في هاليارد المحترمين،\n\nمن الآن فصاعداً الرجاء دائماً تقديم الـ verified gross mass declaration قبل 48 ساعة على الأقل من موعد الـ vessel cut-off، ونسخ vgm@bluewake.example.com دائماً. الـ containers اللي ما عندها declaration بيتم ترحيلها للـ next vessel مقابل fee قدره USD 150. هذا يطبق على كل الـ bookings من يوم الاثنين 18 January 2027.\n\nمع التحية،\nأنطونيو\nبلو ويك للخطوط الملاحية\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.091588,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1TXwCTd9SQXdoa9U",
+   "seconds": 41.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 647,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3415
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h038",
+ "label": "hard_clean",
+ "message_sha256": "c7307100e73c729c23791964ff77772614efadfa3674dbc8ba364ef27b2b1ae9",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:34+00:00"
+}

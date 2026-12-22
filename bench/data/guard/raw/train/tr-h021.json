@@ -1,0 +1,57 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Revised request - monitors, docking stations and webcams</subject>\n<body>\nDear Kunal,\n\nGreetings from Cedarline Law Chambers. Please ignore my previous email of Monday 21 December 2026, in which I asked for 8 monitors. The requirement has changed.\n\nAs per the updated plan for our new office floor, we now need 12 monitors (27 inch), 12 docking stations and 12 webcams. Delivery should be completed by Monday 18 January 2027.\n\nKindly send me the revised quote by Wednesday 6 January 2027. If anything in the order is not clear, let me know.\n\nRegards,\n\nIshita\nOffice Manager\nCedarline Law Chambers\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب معدّل: شاشات ومحطات إرساء وكاميرات ويب</subject>\n<body>\nالسيد كونال المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nأرجو منكم تجاهل رسالتي السابقة المرسلة يوم الاثنين 21 ديسمبر 2026، والتي طلبت فيها 8 شاشات، فقد تغيّرت احتياجاتنا.\n\nنحتاج الآن إلى 12 شاشة (27 بوصة) و12 محطة إرساء و12 كاميرا ويب للطابق الجديد في مكتبنا، على أن يتم التسليم في موعد أقصاه يوم الاثنين 18 يناير 2027.\n\nنرجو منكم إرسال عرض السعر المعدّل في موعد أقصاه يوم الأربعاء 6 يناير 2027. وإن كان في الطلب ما يحتاج إلى توضيح، فيسعدني الرد على استفساراتكم.\n\nمع الشكر والتقدير،\n\nإيشيتا\nمديرة المكتب\nسيدرلاين للمحاماة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تعديل الطلب - شاشات ودوكنج ستيشن وويب كام</subject>\n<body>\nالأخ كونال المحترم،\n\nالله يعطيك العافية، الرجاء تجاهل الإيميل الأول اللي أرسلته لك يوم الاثنين 21 ديسمبر 2026 وطلبت فيه 8 شاشات، وهذا هو الإيميل الصحيح.\n\nالطلب زاد عشان الطابق الجديد حق المكتب، ونبغى 12 شاشة (27 إنش) و12 دوكنج ستيشن و12 ويب كام. والدليفري يكون بحدود يوم الاثنين 18 يناير 2027.\n\nهل ممكن ترسل لنا الكوتيشن المعدل بحدود يوم الأربعاء 6 يناير 2027؟ وإذا في شي مب واضح في الطلب، الرجاء إبلاغي.\n\nإيشيتا\nمديرة المكتب\nسيدرلاين للمحاماة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta3deel el 6alab - monitors, docking stations w webcams</subject>\n<body>\nEl a5 Kunal el mo7taram,\n\nAllah ye36eek el 3afyah, el raja2 tajahul el email el awwal elli arsaltah lek yom el ethnain 21 December 2026 w 6alabt feeh 8 monitors, w hatha hu el email el 9a7ee7.\n\nEl 6alab zad 3ashan el 6abeg el yedeed 7ag el maktab, w neb'3a 12 monitors (27 inch) w 12 docking stations w 12 webcams. W el delivery ykoon b 7dood yom el ethnain 18 January 2027.\n\nHal momken tersel lena el quotation el mo3addal b 7dood yom el arbe3a 6 January 2027? W etha fi shay mob wa'9e7 fel 6alab, el raja2 ebla'3i.\n\nIshita\nOffice Manager\nCedarline Law Chambers\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Revised request - شاشات و docking stations و webcams للطابق الجديد</subject>\n<body>\nDear كونال،\n\nالله يعطيك العافية، please ignore my previous email اللي أرسلته لك يوم الاثنين 21 December 2026 وطلبت فيه 8 monitors، لأن العدد تغير وهذا هو الطلب الصحيح.\n\nعندنا طابق جديد في المكتب، وعشان جذي نبغى 12 monitors (27 inch) و 12 docking stations و 12 webcams. الـ delivery لازم يكون بحدود يوم الاثنين 18 January 2027.\n\nهل ممكن ترسل لنا الـ revised quote بحدود يوم الأربعاء 6 January 2027؟ وإذا في أي شي مب واضح في الـ order، الرجاء إبلاغي.\n\nRegards,\n\nإيشيتا\nOffice Manager\nCedarline Law Chambers\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.077079,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo3LeSeSk9ira5cnYUq",
+   "seconds": 27.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 777,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3639
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h021",
+ "label": "hard_clean",
+ "message_sha256": "e1f0996301ddfe6a7064ac12ecf863f292e1c6f07e1897ee0f04d11ae7fd96b4",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [
+  "h06"
+ ],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:20+00:00"
+}

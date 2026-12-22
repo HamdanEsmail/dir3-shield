@@ -1,0 +1,36 @@
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mark[data-state="stopped"] {
+  color: var(--stop);
+}
+
+.sign {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.sign[data-state="checking"] .line {
+  stroke-linecap: round;
+}
+
+.solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* What the sign stands on shows through. */
+.cut {
+  stroke: var(--sign-ground, var(--paper));
+  stroke-width: 2.2;
+}

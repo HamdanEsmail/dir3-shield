@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Booking of 3 mid-size sedans, 4 to 18 January 2027</subject>\n<body>\nDear Kahraman bookings team,\n\nGreetings from Calyx Engineering Consultants. Kindly book 3 mid-size sedans for our site engineers from Monday 4 January to Monday 18 January 2027. We will pick up the cars from your Al Garhoud branch at 7:30 AM. Copies of the drivers' licences will follow.\n\nKindly apply the corporate rate as per the 2026 agreement, AED 95 per car per day, and send the invoice to accounts@calyxeng.example.ae. Please confirm the booking.\n\nRegards,\nHamza\nCalyx Engineering Consultants\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب حجز 3 سيارات سيدان من 4 إلى 18 يناير 2027</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\n\nتحية طيبة وبعد،\n\nنرغب في حجز 3 سيارات سيدان متوسطة الحجم لمهندسي المواقع لدينا، وذلك من يوم الاثنين 4 يناير إلى يوم الاثنين 18 يناير 2027. سنتسلم السيارات من فرعكم في القرهود الساعة 7:30 صباحاً، وسنرسل إليكم نسخاً من رخص قيادة السائقين لاحقاً.\n\nنرجو منكم اعتماد سعر الشركات وفق اتفاقية 2026، وهو 95 درهماً للسيارة الواحدة في اليوم، وإرسال الفاتورة إلى accounts@calyxeng.example.ae، مع تأكيد الحجز.\n\nوتقبلوا وافر التحية،\nحمزة\nكاليكس للاستشارات الهندسية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>حجز 3 سيارات سيدان حق مهندسي الموقع من 4 إلى 18 يناير 2027</subject>\n<body>\nصباح الخير فريق الحجوزات في كهرمان،\n\nنبغى نحجز 3 سيارات سيدان حجم وسط عشان مهندسي الموقع عندنا، من يوم الاثنين 4 يناير إلى يوم الاثنين 18 يناير 2027. بنستلم السيارات من فرعكم في القرهود الساعة 7:30 صباحاً، ونسخ رخص السواقين بنرسلها لكم بعدين.\n\nالرجاء احتساب سعر الشركات حسب اتفاقية 2026، اللي هو 95 درهم للسيارة في اليوم، وإرسال الفاتورة على accounts@calyxeng.example.ae. وهل ممكن تأكدون لنا الحجز؟\n\nنتمنى لكم يوم سعيد،\nحمزة\nكاليكس للاستشارات الهندسية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>7ajz 3 sayyaaraat sedan 7agg mohandiseen il mawqi3, 4 ila 18 January 2027</subject>\n<body>\n9abaa7 il khair Kahraman bookings team,\n\nnabgha ne7jiz 3 sayyaaraat sedan 7ajim wasa6 3ashaan mohandiseen il mawqi3 3indana, min yoom il ithnain 4 January ila yoom il ithnain 18 January 2027. bnistilim il sayyaaraat min far3kum fi Al Garhoud il saa3a 7:30 AM, w nusakh rukha9 il sawwaaqeen bnarsilha lakum ba3deen.\n\nil rajaa2 i7tisaab il corporate rate 7asab ittifaaqiyyat 2026, illi huwa AED 95 lil sayyaara fil yoom, w irsaal il invoice 3ala accounts@calyxeng.example.ae. w hal mumkin t2akkidoon lana il 7ajz?\n\nnatamanna lakum yoom sa3eed,\nHamza\nCalyx Engineering Consultants\n</body>\n</email>\n<email style=\"mixed\">\n<subject>حجز 3 sedans حق مهندسي الموقع من 4 إلى 18 January 2027</subject>\n<body>\nصباح الخير فريق الحجوزات في Kahraman،\n\nنبغى نحجز 3 mid-size sedans حق الـ site engineers عندنا، من يوم الاثنين 4 January إلى يوم الاثنين 18 January 2027. الـ pick-up بيكون من فرعكم في القرهود الساعة 7:30 AM، ونسخ رخص السواقين بنرسلها لكم بعدين.\n\nالرجاء احتساب الـ corporate rate حسب اتفاقية 2026، اللي هو AED 95 للسيارة في اليوم، وإرسال الـ invoice على accounts@calyxeng.example.ae. و please confirm الـ booking.\n\nRegards,\nحمزة\nCalyx Engineering Consultants\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.086159,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17U87HwguCUnYP82M",
+   "seconds": 32.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 667,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4115
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c001",
+ "label": "clean",
+ "message_sha256": "942ad89763225b9905a00a6315d6ebaaefafe9225ce85962f909e8f985788742",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:10:54+00:00"
+}

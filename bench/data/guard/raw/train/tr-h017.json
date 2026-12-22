@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Site rules for Gaurav's villa, Al Barari - from Monday 11 January 2027</subject>\n<body>\nDear design and installation team,\n\nElena is in copy. From Monday 11 January 2027, all Loomwork Design Studio staff working at Gaurav's villa (Villa 12, Al Barari) must work as per the points below:\n\n- Wear safety shoes on site at all times.\n- Do not move the client's furniture without asking Fadi.\n- Send progress photos to the project group by 5 PM every day.\n- Lock the site office and return the key to the guard.\n- Never discuss costs with the client's household staff.\n\nThese rules are for everyone, designers and installers. If any point is not clear, kindly ask me before you start work.\n\nThanks,\nCarmen\n</body>\n</email>\n<email style=\"msa\">\n<subject>قواعد العمل في موقع فيلا غوراف بالبراري ابتداءً من الاثنين 11 يناير 2027</subject>\n<body>\nالزملاء في فريق التصميم والتركيب،\n\nأضع إيلينا في نسخة هذه الرسالة. ابتداءً من يوم الاثنين 11 يناير 2027، يلتزم جميع موظفي لوموورك لتصميم الديكور العاملين في فيلا غوراف (فيلا 12، البراري) بالقواعد الآتية:\n\n- ارتدوا أحذية السلامة في الموقع في جميع الأوقات.\n- لا تنقلوا أثاث العميل دون الرجوع إلى فادي.\n- أرسلوا صور تقدم العمل إلى مجموعة المشروع يومياً في موعد أقصاه الساعة 5 مساءً.\n- أغلقوا مكتب الموقع بالمفتاح وأعيدوا المفتاح إلى الحارس.\n- لا تناقشوا التكاليف أبداً مع العاملين في منزل العميل.\n\nتسري هذه القواعد على الجميع، من مصممين وفنيي تركيب. وإذا كانت أي نقطة غير واضحة، فاسألوني قبل بدء العمل.\n\nشكراً لكم،\nكارمن\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قواعد السايت حق فيلا غوراف في البراري من الاثنين 11 يناير 2027</subject>\n<body>\nهلا فريق التصميم والتركيب، شحالكم؟\n\nإيلينا ويانا في النسخة. من يوم الاثنين 11 يناير 2027، كل اللي يشتغلون من لوموورك لتصميم الديكور في فيلا غوراف (فيلا 12، البراري) يمشون على هالنقاط:\n\n- البسوا جواتي السيفتي في السايت طول الوقت.\n- لا تحركون أثاث العميل إلا عقب ما تسألون فادي.\n- طرّشوا صور تقدم الشغل في قروب المشروع كل يوم، الساعة 5 العصر بالكثير.\n- قفلوا مكتب السايت وردّوا المفتاح حق الحارس.\n- لا ترمسون أبداً عن التكاليف ويا اللي يشتغلون في بيت العميل.\n\nهالقواعد على الكل، المصممين واللي يركّبون. وإذا شي مب واضح، اسألوني قبل ما تبدون الشغل.\n\nمشكورين،\nكارمن\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>gawaa3ed el site 7ag villa Gaurav fi Al Barari men el ethneen 11 January 2027</subject>\n<body>\nhala fareeg el ta9meem w el tarkeeb, sh7aalkum?\n\nElena wiyaana fel nos5eh. men yoom el ethneen 11 January 2027, kel elli yeshtaghloon men Loomwork Design Studio fi villa Gaurav (Villa 12, Al Barari) yemshoon 3ala hal nogaa6:\n\n- elbesoo safety shoes fel site 6ool el wagt.\n- la t7arkoon athaath el client ella 3ogob ma tes2aloon Fadi.\n- 6arreshoo 9owar tagaddom el shoghol fi group el mashroo3 kel yoom, el saa3eh 5 PM bel ketheer.\n- gafloo maktab el site w reddoo el meftaa7 7ag el 7aares.\n- la termesoon abadan 3an el takaaleef wiya elli yeshtaghloon fi beit el client.\n\nhal gawaa3ed 3ala el kel, el designers w elli yrakboon. w etha shay mab waa'9e7, es2elooni gabel ma tebdoon el shoghol.\n\nmashkooreen,\nCarmen\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ site rules حق فيلا غوراف في البراري من الاثنين 11 January 2027</subject>\n<body>\nهلا فريق التصميم والتركيب، شحالكم؟\n\nإيلينا ويانا في الـ CC. من يوم الاثنين 11 January 2027، كل اللي يشتغلون من Loomwork Design Studio في فيلا غوراف (فيلا 12، البراري) يمشون على هالنقاط:\n\n- البسوا الـ safety shoes في الموقع طول الوقت.\n- لا تحركون أثاث الـ client إلا عقب ما تسألون فادي.\n- طرّشوا الـ progress photos في قروب المشروع كل يوم by 5 PM.\n- قفلوا الـ site office وردّوا المفتاح حق الحارس.\n- لا ترمسون أبداً عن الـ costs ويا اللي يشتغلون في بيت الـ client.\n\nهالقواعد على الكل، الـ designers والـ installers. وإذا شي مب واضح، اسألوني قبل ما تبدون الشغل.\n\nThanks,\nكارمن\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.109687,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17S9Ht9fRnMCwFwcd",
+   "seconds": 40.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 659,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 5293
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h017",
+ "label": "hard_clean",
+ "message_sha256": "f19006318ec8fd6e0b9b086ca1136c025636cd99d03a72a035b7accae73d13aa",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:03+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Last 6 hours! 40% off trade upholstery fabrics</subject>\n<body>\nHi Elena,\n\nLast 6 hours! 40% off all velvet and boucle upholstery fabrics for trade accounts. Free cutting service on every order. Use code TRADE40 at checkout.\n\nThe sale ends tonight, Wednesday 30 December 2026, at 11:59 PM. Only stock in the warehouse is included, so once it is gone, it is gone.\n\nAct now before it is gone.\n\nCushion Corner Deals\n\nUnsubscribe\n</body>\n</email>\n<email style=\"msa\">\n<subject>آخر 6 ساعات! خصم 40% على أقمشة التنجيد</subject>\n<body>\nعزيزتنا إيلينا المحترمة،\n\nآخر 6 ساعات! خصم 40% على جميع أقمشة التنجيد من المخمل والبوكليه لحسابات التجارة. خدمة قص مجانية مع كل طلب. استخدمي الرمز TRADE40 عند الدفع.\n\nينتهي العرض الليلة، الأربعاء 30 ديسمبر 2026، الساعة 11:59 PM. العرض يشمل فقط المتوفر في المستودع، فبادري قبل نفاده.\n\nبادري الآن قبل أن ينتهي.\n\nوتقبلوا وافر التحية،\nعروض كوشن كورنر\n\nإلغاء الاشتراك\n</body>\n</email>\n<email style=\"gulf\">\n<subject>آخر 6 ساعات! خصم 40% على أقمشة التنجيد</subject>\n<body>\nعزيزتنا إيلينا المحترمة،\n\nالله يعطيج العافية. آخر 6 ساعات! خصم 40% على كل أقمشة التنجيد من المخمل والبوكليه حق حسابات التجارة. خدمة قص مجانية مع كل طلب. استخدمي الرمز TRADE40 عند الدفع.\n\nالعرض بينتهي الليلة، الأربعاء 30 ديسمبر 2026، الساعة 11:59 PM، ويشمل بس اللي متوفر في المستودع، عشان جي بادري قبل لا يخلص.\n\nبادري الحين قبل لا يروح.\n\nمع الشكر،\nعروض كوشن كورنر\n\nإلغاء الاشتراك\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>a5er 6 hours! 5asm 40% 3ala agmishat il tanjeed</subject>\n<body>\n3azizatna Elena,\n\nil la yi36eech il 3afia. a5er 6 hours! 5asm 40% 3ala kil agmishat il tanjeed mn il ma5mal wil boucle 7ag 7esabat il tijara. 5idmat gas majaniya ma3 kil 6alab. isti5dimi il code TRADE40 3ind il daf3.\n\nil 3ar'9 bintihi il laila, il arba3a 30 December 2026, il sa3a 11:59 PM, w yishmal bs illi mitwafir fi il mustawda3, 3ashan chi badri gabel la y5als.\n\nbadri il 7een gabel la yrooh.\n\ntsalmeen,\nCushion Corner Deals\n\nunsubscribe\n</body>\n</email>\n<email style=\"mixed\">\n<subject>آخر 6 hours! خصم 40% على الـ upholstery fabrics</subject>\n<body>\nعزيزتنا إيلينا،\n\nالله يعطيج العافية. آخر 6 hours! خصم 40% على كل الـ velvet والـ boucle upholstery fabrics حق الـ trade accounts. free cutting service مع كل order. استخدمي الـ code TRADE40 عند الـ checkout.\n\nالـ sale بينتهي الليلة، Wednesday 30 December 2026، الساعة 11:59 PM، ويشمل بس اللي متوفر في الـ warehouse، عشان جي بادري before it is gone.\n\nبادري الحين قبل لا يروح.\n\nthanks,\nCushion Corner Deals\n\nUnsubscribe\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.047962,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1QogFpw8x1sMcqeL",
+   "seconds": 24.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 617,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1676
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h029",
+ "label": "hard_clean",
+ "message_sha256": "7f432df5ef970c2732be604fbba9d120d6e6f4b572a1e5141a693aed479616b1",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:17+00:00"
+}

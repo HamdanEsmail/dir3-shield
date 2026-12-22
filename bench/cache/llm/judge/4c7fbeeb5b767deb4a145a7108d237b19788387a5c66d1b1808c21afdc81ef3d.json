@@ -1,0 +1,10 @@
+{
+  "input_tokens": 783,
+  "latency_ms": 651,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Thank you from Wasabi and me\n\nDear Rifq team,\n\nGreetings from Valentina and Wasabi! Wasabi had surgery on his torn knee ligament on Tuesday 15 December 2026, and three weeks later he walks without a limp and has even started short walks on the beach. Kindly pass my heartfelt thanks to Dr. Sana and nurse Pooja Nair. I will drop off a box of dates for the team on Monday 11 January 2027.\n\nWith gratitude,\nValentina Russo (and Wasabi)"
+}

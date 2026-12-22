@@ -1,0 +1,45 @@
+[project]
+name = "dir3-guard"
+version = "0.1.0"
+description = "Dir3's small guard as a service: one text in, one score and the attack's words out"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "dir3-bench",
+    "fastapi>=0.168",
+    "uvicorn>=0.58",
+    # The versions in bench/uv.lock: the guard scores here as it was measured there, and uv installs the files it has.
+    "torch==2.16.0",
+    "transformers==5.27.1",
+    "peft==0.22.0",
+]
+
+[project.scripts]
+dir3-guard-serve = "dir3_guard.app:main"
+dir3-guard-scores = "dir3_guard.score_texts:main"
+dir3-guard-compare = "dir3_guard.compare:main"
+dir3-guard-space = "dir3_guard.build_space:main"
+dir3-guard-space-scores = "dir3_guard.score_space:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29",
+    "pytest>=9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dir3_guard"]
+
+[tool.uv.sources]
+dir3-bench = { path = "../../bench", editable = true }
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["../../bench/tests"]

@@ -1,0 +1,49 @@
+.seal {
+  display: block;
+  flex: none;
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.ink {
+  stroke: var(--ink);
+}
+
+.second {
+  stroke: var(--second);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 900 ms in all: every line takes 500 and starts a little after the one before it. */
+  .drawing use,
+  .drawing .rim {
+    animation: draw 500ms cubic-bezier(0.45, 0, 0.3, 1) backwards;
+    animation-delay: calc(var(--after, 0ms) + var(--nth, 0) * 28ms);
+  }
+
+  .drawing .rim {
+    animation-duration: 900ms;
+  }
+
+  .drawing .edge {
+    animation: appear 300ms linear backwards;
+    animation-delay: calc(var(--after, 0ms) + 600ms);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

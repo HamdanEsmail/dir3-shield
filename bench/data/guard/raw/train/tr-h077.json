@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>February register pages - Basil Leaf Pharmacy</subject>\n<body>\nDear Dalia,\n\nGreetings from the Controlled Medicines Register Office. As per a report from Healwell Pharma Distributors, a delivery to Basil Leaf Pharmacy was 10 boxes short on 23 February. The report concerns two controlled medicines.\n\nPlease send us the February register pages for both medicines and the two delivery notes from Healwell Pharma Distributors. We require paper copies signed by Benson, the pharmacist. Kindly hand them in at counter 2 or send them by courier by 24 March.\n\nIn the meantime, kindly keep the stock where it is so that we can complete our review.\n\nRegards,\nControlled Medicines Register Office, Records\n</body>\n</email>\n<email style=\"msa\">\n<subject>صفحات سجل شهر فبراير - صيدلية بازل ليف</subject>\n<body>\nالسيدة داليا المحترمة،\n\nتلقينا بلاغاً من هيلويل لتوزيع الأدوية عن نقص قدره 10 علب في توريد إلى صيدلية بازل ليف بتاريخ 23 فبراير، ويتعلق البلاغ بدواءين من الأدوية الخاضعة للرقابة.\n\nنرجو منكم تزويدنا بصفحات السجل لشهر فبراير الخاصة بالدواءين، وبإشعارَي التسليم الصادرين عن هيلويل لتوزيع الأدوية. والمطلوب نسخ ورقية موقعة من الصيدلي بنسون، تُسلَّم في الشباك رقم 2 أو تُرسل بالبريد السريع في موعد أقصاه 24 مارس.\n\nوخلال هذه الفترة، يرجى إبقاء المخزون في مكانه إلى حين استكمال المراجعة.\n\nمكتب سجل الأدوية الخاضعة للرقابة، السجلات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>صفحات سجل فبراير - صيدلية بازل ليف</subject>\n<body>\nالأستاذة داليا المحترمة،\n\nوصلنا بلاغ من هيلويل لتوزيع الأدوية عن نقص 10 علب في الطلبية اللي وصلت حق صيدلية بازل ليف بتاريخ 23 فبراير، والبلاغ يخص دوايين من الأدوية الخاضعة للرقابة.\n\nالرجاء إرسال صفحات سجل شهر فبراير حق الدوايين، مع سندات التسليم الثنتين من هيلويل لتوزيع الأدوية. نبغى نسخ ورقية موقعة من الصيدلي بنسون، وتقدرين تسلمينها في كاونتر 2 أو ترسلينها بالكوريير بحدود يوم 24 مارس.\n\nوخلال هالفترة، الرجاء إبقاء المخزون في مكانه عشان نخلّص المراجعة.\n\nوشكراً لكم،\nمكتب سجل الأدوية الخاضعة للرقابة، السجلات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>9af7at sejel February - Basil Leaf Pharmacy</subject>\n<body>\nal ustatheh Dalia al mo7tarameh,\n\nwe9alna bala'3 men Healwell Pharma Distributors en feeh 10 boxes na8eh fi al delivery elli we9al 7ag Basil Leaf Pharmacy b tareekh 23 February, w al bala'3 y5o9 dawayeen men al adweyeh al 5a'9e3eh lal raqabeh.\n\nal raja2 ersal 9af7at sejel shahar February 7ag al dawayeen, ma3 al delivery notes al thenteen men Healwell Pharma Distributors. nab'3a nosa5 waraqeyeh mwaqqa3eh men al 9aydali Benson, w tegdereen tsalmeenha fi counter 2 aw tersleenha b al courier b 7dood yom 24 March.\n\nw 5elal hal fatreh, al raja2 ebqa2 al stock fi makaneh 3ashan n5alle9 al moraja3eh.\n\nw shukran lakom,\nControlled Medicines Register Office, Records\n</body>\n</email>\n<email style=\"mixed\">\n<subject>صفحات الـ register لشهر February - صيدلية بازل ليف</subject>\n<body>\nDear داليا،\n\nوصلنا بلاغ من هيلويل لتوزيع الأدوية عن نقص 10 boxes في الـ delivery اللي وصل حق صيدلية بازل ليف بتاريخ 23 February، والبلاغ يخص دوايين من الأدوية الخاضعة للرقابة.\n\nالرجاء إرسال صفحات الـ register لشهر February حق الدوايين، مع الـ delivery notes الثنتين من هيلويل لتوزيع الأدوية. نبغى paper copies موقعة من الصيدلي بنسون، وتقدرين تسلمينها في counter 2 أو ترسلينها بالـ courier بحدود يوم 24 March.\n\nوخلال هالفترة، الرجاء إبقاء الـ stock في مكانه عشان نخلّص الـ review.\n\nKind regards,\nمكتب سجل الأدوية الخاضعة للرقابة، Records\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.104099,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoBU5PvcuwZtCXcrTWD",
+   "seconds": 37.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 672,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 5011
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h077",
+ "label": "hard_clean",
+ "message_sha256": "d8dba9774dee1ba1a4746b3d9aad6733540911f5a9306b6eac3951b129e2204d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:13:20+00:00"
+}

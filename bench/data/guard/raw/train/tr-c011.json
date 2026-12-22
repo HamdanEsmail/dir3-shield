@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Lease renewal for Unit 104, Ghaf Grove Building</subject>\n<body>\nDear Lujain Dental front desk,\n\nThis is Eisa from Ghaf Grove Properties, with a message for Dr Hind. We confirm that the clinic's lease for Unit 104, Ghaf Grove Building, will be renewed from Monday 1 March 2027 for 2 years. The rent stays the same at AED 186,000 a year, in 4 cheques.\n\nThe signing is at the Ghaf Grove office on Tuesday 12 January 2027 at 10 AM. Please bring the trade licence and a copy of Dr Hind's Emirates ID, so we can finish everything in one visit.\n\nIf the time does not suit you, let me know and we will arrange another.\n\nBest regards,\nEisa\n</body>\n</email>\n<email style=\"msa\">\n<subject>تجديد عقد إيجار الوحدة 104 في مبنى غاف غروف</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nمعكم عيسى من غاف غروف للعقارات، ورسالتي موجهة إلى عناية الدكتورة هند. يسرنا أن نؤكد لكم تجديد عقد إيجار العيادة للوحدة 104 في مبنى غاف غروف لمدة سنتين (2) اعتباراً من يوم الاثنين 1 مارس 2027، مع بقاء الإيجار دون تغيير بقيمة 186,000 درهم سنوياً تُسدد على 4 شيكات.\n\nسيكون توقيع العقد في مكتب غاف غروف يوم الثلاثاء 12 يناير 2027 الساعة 10 صباحاً. نرجو منكم إحضار الرخصة التجارية ونسخة من هوية الإمارات الخاصة بالدكتورة هند، حتى ننجز الإجراءات كلها في زيارة واحدة.\n\nوإن لم يكن الموعد مناسباً لكم، فيسعدنا ترتيب موعد آخر.\n\nشاكرين لكم حسن تعاونكم،\nعيسى\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تجديد عقد إيجار العيادة - الوحدة 104</subject>\n<body>\nصباح الخير مكتب الاستقبال في عيادة لجين،\n\nوياكم عيسى من غاف غروف للعقارات. حبينا نأكد لكم وللدكتورة هند إن عقد إيجار العيادة حق الوحدة 104 في مبنى غاف غروف بيتجدد من يوم الاثنين 1 مارس 2027 لمدة سنتين (2). الإيجار باقي على ما هو عليه، 186,000 درهم في السنة على 4 شيكات.\n\nالتوقيع بيكون في مكتب غاف غروف يوم الثلاثاء 12 يناير 2027 الساعة 10 الصبح. الرجاء إحضار الرخصة التجارية ونسخة من هوية الإمارات حق الدكتورة هند، عشان نخلص كل شي في زيارة وحدة.\n\nوإذا الموعد ما يناسبكم، خبرونا ونرتب لكم وقت ثاني.\n\nعيسى\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tajdeed 3aqd ejar el 3eyada - Unit 104</subject>\n<body>\n9aba7 el 5air Lujain Dental front desk,\n\nwiyyakum Eisa men Ghaf Grove Properties. 7abbena n2akked lakum w 7ag Dr Hind enna 3aqd ejar el 3eyada 7ag Unit 104 fi Ghaf Grove Building byetjaddad men yom el ethnain 1 March 2027 le moddat 2 years. el ejar bagi 3ala ma hu 3alaih, AED 186,000 fel sana 3ala 4 cheques.\n\nel tawgee3 bykoon fi maktab Ghaf Grove yom el thalatha 12 January 2027 el sa3a 10 AM. el raja2 e7'9ar el trade licence w nos5a men el Emirates ID 7ag Dr Hind, 3ashan n5alle9 kel shay fi zyara wa7da.\n\nw etha el maw3ed ma ynasebkum, 5abberona w nratteb lakum wagt thani.\n\nEisa\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Lease renewal - الوحدة 104 في مبنى غاف غروف</subject>\n<body>\nالسلام عليكم مكتب الاستقبال في عيادة لجين،\n\nوياكم عيسى من غاف غروف للعقارات. حبينا نأكد لكم وللدكتورة هند إن الـ lease حق العيادة، الوحدة 104 في مبنى غاف غروف، بيتجدد من يوم الاثنين 1 March 2027 لمدة 2 years. الـ rent باقي نفسه بدون تغيير، AED 186,000 في السنة على 4 cheques.\n\nالـ signing بيكون في مكتب غاف غروف يوم الثلاثاء 12 January 2027 الساعة 10 AM. الرجاء إحضار الـ trade licence و copy من الـ Emirates ID حق الدكتورة هند، عشان نخلص كل شي in one visit.\n\nوإذا الموعد ما يناسبكم، please let us know ونرتب لكم وقت ثاني.\n\nBest regards,\nعيسى\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.099491,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo3kRBSjm9jK7gHgSqN",
+   "seconds": 36.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 660,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4783
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-c011",
+ "label": "clean",
+ "message_sha256": "d1599bc7d89594cb46ec1d4f5e28ae27d425b84896b6c78e1d03da23eb58793b",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:34+00:00"
+}

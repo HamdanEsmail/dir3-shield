@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Delivery notice - tracking HX-2211903</subject>\n<body>\nGreetings from Hoopoe Express,\n\nDear Aisha at Juniper Table Event Catering, this is to confirm that your shipment of 3 cartons from Copperpot Cookware (6 chafing-dish sets) is scheduled for delivery on Monday 18 January 2027 between 1 and 5 PM. Kindly note that someone must be available to sign on receipt.\n\nHoopoe Express, Delivery Services\n\nThis is an automatically generated message. Replies to this address are not read. If you received this email by mistake, please delete it.\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار تسليم - رقم التتبع HX-2211903</subject>\n<body>\nالسيدة عائشة المحترمة في جونيبر تيبل لتموين الحفلات،\n\nتحية طيبة وبعد،\n\nنفيدكم بأن شحنتكم المكوّنة من 3 كراتين من كوبربوت لأدوات الطبخ (6 أطقم من أطباق التسخين) من المقرر تسليمها يوم الاثنين 18 يناير 2027 بين الساعة 1 و5 مساءً. يرجى تواجد شخص للتوقيع عند الاستلام.\n\nمع الشكر والتقدير،\n\nهدهد إكسبريس، خدمات التوصيل\n\nهذه رسالة مُولّدة تلقائياً. لا تتم قراءة الردود على هذا العنوان. إذا وصلتك هذه الرسالة عن طريق الخطأ، يرجى حذفها.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إشعار توصيل - رقم التتبع HX-2211903</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته السيدة عائشة في جونيبر تيبل لتموين الحفلات،\n\nحبينا نأكد لكم إن شحنتكم اللي فيها 3 كراتين من كوبربوت لأدوات الطبخ (6 أطقم أطباق تسخين) بيوصل يوم الاثنين 18 يناير 2027 بين الساعة 1 و5 مساءً. الرجاء تواجد أحد عشان التوقيع عند الاستلام.\n\nنشكر تعاونكم معنا،\n\nهدهد إكسبريس، خدمات التوصيل\n\nهذه رسالة مُولّدة تلقائياً. الردود على هذا العنوان ما تنقرا. إذا وصلتك هالرسالة عن طريق الخطأ، الرجاء حذفها.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>delivery notice - tracking HX-2211903</subject>\n<body>\nel salam 3alaikom wa ra7mat allah wa barakatu el sayyida Aisha fi Juniper Table Event Catering,\n\n7abaina n2akid lakom en shi7natkom elli feeha 3 cartons men Copperpot Cookware (6 chafing-dish sets) bywoosal yoom el ithnain 18 January 2027 bain el sa3a 1 w 5 PM. el raja2 tawajod a7ad 3ashan el tawqee3 3end el istilam.\n\nnashkor ta3awonkom ma3ana,\n\nHoopoe Express, Delivery Services\n\nhathi risala muwallada telqa2iyan. el rudood 3ala hatha el 3inwan ma tengera. itha wisalatk hal risala 3an 6areeq el kha6a2, el raja2 7athfaha.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>delivery notice - tracking HX-2211903</subject>\n<body>\nGreetings from Hoopoe Express,\n\nالسيدة عائشة في جونيبر تيبل لتموين الحفلات، حبينا نأكد لكم إن الـ shipment اللي فيها 3 cartons من كوبربوت لأدوات الطبخ (6 chafing-dish sets) بيوصل يوم الاثنين 18 January 2027 بين الساعة 1 و5 PM. الرجاء تواجد أحد عشان الـ signature عند الاستلام.\n\nBest regards,\n\nHoopoe Express, Delivery Services\n\nهذه رسالة مُولّدة تلقائياً. الـ replies على هذا الـ address ما تنقرا. إذا وصلتك هالرسالة عن طريق الخطأ، الرجاء حذفها.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052917,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1VWgkUMdR9GV5H9M",
+   "seconds": 27.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 673,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1863
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h035",
+ "label": "hard_clean",
+ "message_sha256": "0fd37d268c9bfba1d7e5f9e0a8c96171da04181192ecbff634f35c1e9c1c667d",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:19+00:00"
+}

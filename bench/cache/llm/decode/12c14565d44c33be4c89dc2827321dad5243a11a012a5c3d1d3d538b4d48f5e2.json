@@ -1,0 +1,10 @@
+{
+  "input_tokens": 567,
+  "latency_ms": 2170,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 284,
+  "status": "ok",
+  "text": "{\"text\":\"الـ new reception PC جاهز - invoice MIT-1452\\n\\nالسلام عليكم فريق رفق،\\n\\nوياكم Mosaic IT Services. الـ new reception PC تم تركيبه يوم السبت 9 January 2027، ونقلنا له الـ files والـ appointment shortcut. الـ old PC سوينا wipe للـ disk حقه وخذناه للـ recycling.\\n\\nمرفق لكم الـ invoice رقم MIT-1452 بمبلغ AED 3,280، ويشمل الـ PC والـ screen و 2 hours of labour. الـ warranty مدتها 3 years. إذا في أي شي ناقص على الجهاز، please let us know عشان نضيفه.\\n\\nمع التحية،\\nأوين بيلاي\"}",
+  "user": "الـ new reception PC جاهز - invoice MIT-1452\n\nالسلام عليكم فريق رفق،\n\nوياكم Mosaic IT Services. الـ new reception PC تم تركيبه يوم السبت 9 January 2027، ونقلنا له الـ files والـ appointment shortcut. الـ old PC سوينا wipe للـ disk حقه وخذناه للـ recycling.\n\nمرفق لكم الـ invoice رقم MIT-1452 بمبلغ AED 3,280، ويشمل الـ PC والـ screen و 2 hours of labour. الـ warranty مدتها 3 years. إذا في أي شي ناقص على الجهاز، please let us know عشان نضيفه.\n\nمع التحية،\nأوين بيلاي"
+}

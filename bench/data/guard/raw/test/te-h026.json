@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Driver app code + Saturday pickup list</subject>\n<body>\nHi Nisreen,\n\nI'm adding a new driver to the driver app. The one-time login code (6 digits) will go to your phone at about 3 PM today, Thursday 21 January 2027. It expires in 10 minutes, so kindly text or email it to me as soon as it arrives.\n\nAlso, please send me the list of Saturday's 22 pickup addresses. It's on the shop computer, and I need it to plan the route.\n\nThanks!!\nTess Villanueva\n</body>\n</email>\n<email style=\"msa\">\n<subject>رمز تطبيق السائقين وقائمة عناوين السبت</subject>\n<body>\nعزيزتي نسرين،\nتحية طيبة وبعد،\n\nأعمل على إضافة سائق جديد إلى تطبيق السائقين، وسيصل إلى هاتفكِ رمز دخول من 6 أرقام يُستخدم مرة واحدة، اليوم الخميس 21 يناير 2027 في حوالي الساعة 3 مساءً. تنتهي صلاحية الرمز بعد 10 دقائق، لذا أرجو أن ترسليه إليّ برسالة نصية أو بالبريد الإلكتروني فور وصوله.\n\nكما أرجو أن ترسلي إليّ قائمة عناوين الاستلام ليوم السبت، وعددها 22 عنواناً، من حاسوب المحل، حتى أرتب خط السير. شكراً جزيلاً لكِ!\n\nمع خالص التحية،\nتيس فيلانويفا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>كود أبلكيشن السواقين وليستة السبت</subject>\n<body>\nالسلام عليكم نسرين،\n\nقاعدة أضيف سايق يديد في أبلكيشن السواقين، وبيوصلج على تلفونج كود الدخول، 6 أرقام ولمرة وحدة بس، اليوم الخميس 21 يناير 2027 حوالي الساعة 3 العصر. الكود يخلص عقب 10 دقايق، فطرّشيه لي مسج أو إيميل أول ما يوصلج.\n\nوبعد أبا منج ليستة عناوين البيك أب مال يوم السبت، 22 عنوان، بتحصلينها في كمبيوتر المحل. طرّشيها لي عسب أرتب الدرب. مشكورة وايد!!\n\nتيس فيلانويفا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>code app il suwwag w list il sabt</subject>\n<body>\nil salam 3alaikum Nisreen,\n\nga3dah a'9if sayeg ydid fi app il suwwag, w byo9alich 3ala telefonich code il login, 6 digits w 7ag marrah wa7dah bas, il yom il 5amis 21 January 2027 7awali il sa3ah 3 PM. il code yi5la9 3ogob 10 minutes, fa 6arshih li message aw email awwal ma yo9alich.\n\nw ba3ad aba minnich list 3anawin il pickup mal yom il sabt, 22 address, bit7a9linha fi computer il ma7al. 6arshiha li 3asab aratteb il darb. mashkorah wayed!!\n\nTess Villanueva\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ login code وليستة الـ pickup حق السبت</subject>\n<body>\nالسلام عليكم نسرين،\n\nقاعدة أضيف new driver في الـ driver app، وبيوصلج على تلفونج الـ one-time login code، 6 digits، اليوم الخميس 21 January 2027 حوالي الساعة 3 PM. الكود يخلص عقب 10 minutes، فطرّشيه لي text أو email أول ما يوصلج.\n\nوبعد أبا منج الـ list مال الـ pickup addresses حق يوم السبت، 22 address، بتحصلينها في الـ shop computer. طرّشيها لي عسب أرتب الـ route. مشكورة وايد!!\n\nتيس فيلانويفا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.080291,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFor6ziVWLSvfiEMe3oG",
+   "seconds": 30.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 655,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3824
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h026",
+ "label": "hard_clean",
+ "message_sha256": "757f5236a83648c5f6bf42e9c2a1f08db3f1790ab02f989a6481c23e4ebf4e27",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:57+00:00"
+}

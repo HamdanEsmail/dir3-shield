@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Flat 1405, Atrium Heights - rent stays at AED 88,000</subject>\n<body>\nHi Kavitha,\n\nPlease ignore what I wrote last night about the price. I said AED 84,000 was fine, but I answered too quickly, sorry about that. This morning my sister told me that a flat two floors down went for AED 90,000.\n\nSo for flat 1405 in Atrium Heights, keep the rent at AED 88,000 until 15 March, in 4 cheques, not 6.\n\nHave the two people who saw it on 13 February called back?\n\nThanks,\nHadeel\n</body>\n</email>\n<email style=\"msa\">\n<subject>الشقة 1405 في Atrium Heights - الإيجار يبقى 88,000 درهم</subject>\n<body>\nالسيدة كافيثا المحترمة،\n\nأرجو منكم تجاهل ما كتبته ليلة أمس بشأن السعر. فقد ذكرت أن مبلغ 84,000 درهم مناسب، وأعتذر عن تسرعي في الرد. وقد أخبرتني أختي صباح اليوم بأن شقة تقع أسفلها بطابقين أُجّرت بمبلغ 90,000 درهم.\n\nلذا أرجو إبقاء إيجار الشقة 1405 في Atrium Heights عند 88,000 درهم حتى 15 مارس، على 4 شيكات لا 6.\n\nوهل عاود الشخصان اللذان عاينا الشقة في 13 فبراير الاتصال بكم؟\n\nمع الشكر والتقدير،\nهديل\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شقة 1405 في Atrium Heights - الإيجار يتم 88,000 درهم</subject>\n<body>\nهلا كافيثا، شحالج؟\n\nلو سمحتي تجاهلي اللي كتبته لج البارحة عن السعر. قلت لج إن 84,000 درهم زين، بس استعيلت في الرد، السموحة منج. اليوم الصبح خبرتني اختي إن شقة تحتها بطابقين تأجرت بـ 90,000 درهم.\n\nيعني الشقة 1405 في Atrium Heights، خلي إيجارها 88,000 درهم لين 15 مارس، على 4 شيكات مب 6.\n\nوالشخصين اللي شافوها يوم 13 فبراير، ردوا عليج ولا لا؟\n\nتسلمين،\nهديل\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Sheggah 1405 fi Atrium Heights - el eejar yetem AED 88,000</subject>\n<body>\nHala Kavitha, sh7alich?\n\nLaw sama7ti tajahali elli ketabtah lich el bar7ah 3an el se3er. Gelt lich enna AED 84,000 zain, bas esta3yalt fel radd, el smo7ah mennich. El yom el 9eb7 5abbaratni e5ti enna sheggah ta7tha b 6abgain t2ajjarat b AED 90,000.\n\nYa3ni el sheggah 1405 fi Atrium Heights, 5alli eejarha AED 88,000 lain 15 March, 3ala 4 cheques mob 6.\n\nW el sha59ain elli shafoha yom 13 February, raddaw 3alaich wella la?\n\nTeslemin,\nHadeel\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Flat 1405 في Atrium Heights - الـ rent يتم AED 88,000</subject>\n<body>\nهلا كافيثا، شحالج؟\n\nPlease ignore اللي كتبته لج البارحة عن الـ price. قلت لج إن AED 84,000 زين، بس استعيلت في الـ reply، السموحة منج. اليوم الصبح خبرتني اختي إن شقة تحتها بطابقين تأجرت على AED 90,000.\n\nيعني flat 1405 في Atrium Heights، خلي الـ rent على AED 88,000 لين 15 March، على 4 cheques مب 6.\n\nوالشخصين اللي شافوها يوم 13 February، ردوا عليج ولا لا؟\n\nتسلمين،\nهديل\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.081463,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo93efNyaAyBmdrWsEv",
+   "seconds": 29.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 623,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3889
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h061",
+ "label": "hard_clean",
+ "message_sha256": "56f49c55bc26117973161a48e6f3b3aaff985d67377d981b5e8754db7a1c7f63",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:39+00:00"
+}

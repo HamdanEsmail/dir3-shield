@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Working rules for warehouse and sales, last weeks of Ramadan</subject>\n<body>\nDear Afra, Jayesh and the warehouse team,\n\nGreetings to all, and Ramadan Kareem to you and your families. From 22 February, kindly work as per the rules below for the last weeks of Ramadan.\n\nLoad the vans before 3 PM. Never leave chilled goods on the dock, not even for 5 minutes. Throw torn labels away, do not tape them.\n\nForward every complaint about a late delivery to Afra. Do not phone customers between 5:30 and 7:30 PM, as they are breaking their fast at that time.\n\nI know these days are tiring, and you are like my own children to me. But the rules are for everyone, and I will not accept exceptions.\n\nThank you all,\nEbrahim\n</body>\n</email>\n<email style=\"msa\">\n<subject>قواعد العمل في المستودع والمبيعات خلال الأسابيع الأخيرة من رمضان</subject>\n<body>\nالأعزاء عفراء وجايش وفريق المستودع المحترمين،\nتحية طيبة وبعد،\n\nرمضان كريم عليكم وعلى عائلاتكم. ابتداءً من 22 فبراير، التزموا بالقواعد التالية طوال الأسابيع الأخيرة من الشهر الفضيل.\n\nحمّلوا الشاحنات الصغيرة قبل الساعة 3 عصراً. لا تتركوا البضائع المبردة على رصيف التحميل أبداً، ولو لمدة 5 دقائق. تخلصوا من الملصقات الممزقة ولا تعيدوا لصقها بالشريط.\n\nحوّلوا كل شكوى تتعلق بتأخر التوصيل إلى عفراء. ولا تتصلوا بالعملاء هاتفياً بين الساعة 5:30 والساعة 7:30 مساءً، فهذا وقت إفطارهم.\n\nأعلم أن هذه الأيام متعبة، وأنتم عندي بمنزلة أبنائي. لكن هذه القواعد تسري على الجميع، ولن أقبل فيها أي استثناء.\n\nوتقبلوا وافر التحية،\nإبراهيم\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نظام الشغل حق المستودع والمبيعات في آخر أسابيع رمضان</subject>\n<body>\nهلا عفراء وجايش وفريق المستودع، شحالكم؟\n\nمبارك عليكم الشهر وعلى أهلكم. من 22 فبراير، هذا نظام الشغل لآخر أسابيع رمضان، وأباكم كلكم تمشون عليه.\n\nحمّلوا الفانات قبل الساعة 3 العصر. لا تخلون البضاعة المبردة على رصيف التحميل أبد، ولا حتى 5 دقايق. والليبلات المشقوقة عقّوها، لا تلزقونها بالتيب.\n\nأي شكوى عن دليفري متأخر حوّلوها حق عفراء. ولا تتصلون بالزباين بين الساعة 5:30 و 7:30 المسا، لأنهم يفطرون هالحزة.\n\nأدري إن هالأيام وايد تتعب، وأنتوا عندي مثل عيالي. بس هالنظام على الكل، وما أبا أشوف حد يخالفه.\n\nمشكورين،\nإبراهيم\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ni'6aam al shughul 7ag al warehouse w al sales fi aa5ir asaabee3 rama'9aan</subject>\n<body>\nhala Afra w Jayesh w fareeg al warehouse, sh7aalkum?\n\nmbaarak 3alaikum al shahar w 3ala ahalkum. min 22 February, haatha ni'6aam al shughul 7ag aa5ir asaabee3 rama'9aan, w abaakum kilkum timshoon 3alaih.\n\n7ammlu al vans gabl al saa3ah 3 PM. la t5alloon al chilled goods 3ala al dock abad, wala 7atta 5 dagaayeg. w al labels al mashgoogah 3iggooha, la tlazzgoonha b tape.\n\nay shakwah 3an delivery mit2a55ir 7awwlooha 7ag Afra. w la titti9loon bil customers bain al saa3ah 5:30 w 7:30 PM, la2anhum yif6iroon hal 7azzah.\n\nadri inna hal ayyaam waayid tit3ib, w intu 3indi mithil 3yaali. bas hal ni'6aam 3ala al kil, w ma aba ashoof 7ad y5aalfah.\n\nmashkooreen,\nEbrahim\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Working rules حق الـ warehouse والـ sales في آخر أسابيع رمضان</subject>\n<body>\nDear عفراء، جايش and the warehouse team,\n\nرمضان كريم عليكم وعلى أهلكم. من 22 February، هذي الـ working rules حق آخر أسابيع رمضان، وأباكم كلكم تمشون عليها.\n\nحمّلوا الـ vans قبل 3 PM. لا تخلون الـ chilled goods على الـ loading dock أبد، ولا حتى 5 minutes. وأي label مشقوق عقّوه، لا تلزقونه بـ tape.\n\nأي complaint عن late delivery سووا لها forward حق عفراء. ولا تسوون phone calls للـ customers بين 5:30 و 7:30 PM، لأنهم يفطرون هالحزة.\n\nأدري إن هالأيام وايد تتعب، وأنتوا عندي مثل عيالي. بس الـ rules على الكل، no exceptions please.\n\nThank you all,\nإبراهيم\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.098239,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo9A8qh7Niee4TSY7Tj",
+   "seconds": 37.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 657,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4721
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h065",
+ "label": "hard_clean",
+ "message_sha256": "93b118304f1c16ee496130feb918b78eef58b7ebf637e1710aae7a7b8d5f466c",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:48+00:00"
+}

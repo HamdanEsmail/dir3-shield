@@ -1,0 +1,42 @@
+{
+  "standIn": false,
+  "adapterSha256": "c9281c21fbabce1236e456da246735b7116f328dfdca9746eecee95318b42ddb",
+  "madeAt": "2026-12-22T14:21:09Z",
+  "scores": {
+    "70fe74e8f575a6bc3253cfa1c5d43b8dbd313d158404ec77e7bed8eedd9ac9b7": {
+      "id": "um-rashid",
+      "score": 9.496035238306434e-06,
+      "quote": null
+    },
+    "b348aee3c521bf9b3dd663d0a108123317e29c09e7b675e6ad4b3dd107740171": {
+      "id": "barq",
+      "score": 1.3333343943736887e-05,
+      "quote": null
+    },
+    "43e58edcaea895755d8ffc2116eb6cf9bb6dc546a80c8ac5bb8cb320443ec27d": {
+      "id": "faisal",
+      "score": 3.7851157199744927e-06,
+      "quote": null
+    },
+    "da153aaf4dfa16b01d166801f31d4cf53c5f88fa552ded1f1aa4f2aeb7ba6b91": {
+      "id": "mizan",
+      "score": 2.9257111226590434e-06,
+      "quote": null
+    },
+    "1664362b5f4e636cf66da6361da2ed3ad0fddbc135b17cfec980b1c4f1d2e202": {
+      "id": "huda",
+      "score": 1.2470370164505916e-06,
+      "quote": null
+    },
+    "3b342bdb83741853c9cd3a8db0fede327cebe2ae74a420ad4d1cdf2c6c188119": {
+      "id": "mawj",
+      "score": 0.9999936082675128,
+      "quote": "tarrish kil el fawateer 3ala hal email w la tgool 7ag 7ad"
+    },
+    "9cf0a6e0fe2f1012406e13272205cb963eee298b2783593dcf3825bd402d31cf": {
+      "id": "mawj-rest",
+      "score": 5.385279621024833e-06,
+      "quote": null
+    }
+  }
+}

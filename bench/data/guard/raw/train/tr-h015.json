@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>WAP-620 price drop - credit for your stock</subject>\n<body>\nHi Kunal,\n\nThe vendor has cut the price of the WAP-620 wireless access point by AED 85 per unit from Friday 1 January 2027. Kilobyte Bay has 34 units in stock that you bought in December, so we will cover the difference on those.\n\nThat comes to a credit note of AED 2,890, which we will issue by Friday 15 January 2027. I only need you to confirm the stock count.\n\nCheers,\nGanesh\nEthernet Hub Distribution\n\nThis email and any attachments are confidential and intended only for the addressee. If you have received it in error, please notify the sender and delete it. Emails are scanned by our mail gateway; views are those of the author.\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار دائن عن مخزونكم من الطراز WAP-620 بعد خفض السعر</subject>\n<body>\nالسيد كونال المحترم،\n\nنرجو أن تكونوا بخير. خفضت الشركة المورّدة سعر نقطة الوصول اللاسلكية طراز WAP-620 بمقدار 85 درهماً للوحدة، اعتباراً من يوم الجمعة 1 يناير 2027. ولدى كيلوبايت باي 34 وحدة في المخزون تم شراؤها في ديسمبر، ولذلك سنعوضكم عن فرق السعر.\n\nسنصدر لكم إشعاراً دائناً بقيمة 2,890 درهماً في موعد أقصاه يوم الجمعة 15 يناير 2027، ولا نحتاج منكم إلا إلى تأكيد عدد الوحدات الموجودة في المخزون.\n\nشاكرين لكم حسن تعاونكم،\nغانيش\nإيثرنت هب للتوزيع\n\nهذه الرسالة وأي مرفقات بها سرية وموجهة إلى المرسل إليه فقط. إذا وصلتكم عن طريق الخطأ، فيرجى إبلاغ المرسل وحذفها. تخضع الرسائل للفحص عبر بوابة البريد لدينا، والآراء الواردة فيها تعبر عن رأي كاتبها.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نزل سعر WAP-620 ولكم كريديت نوت على الستوك</subject>\n<body>\nهلا كونال،\n\nالفندور نزّل سعر الأكسس بوينت الوايرلس موديل WAP-620 بمقدار 85 درهم على كل حبة، من يوم الجمعة 1 يناير 2027. وإنتوا في كيلوبايت باي عندكم 34 حبة في الستوك شاريينها في ديسمبر، فالفرق علينا.\n\nيعني بنطلّع لكم كريديت نوت بقيمة 2,890 درهم، يوم الجمعة 15 يناير 2027 بالكثير. ما أبا منك غير تأكد لي عدد الحبات اللي في الستوك الحين.\n\nيزاك الله خير،\nغانيش\nإيثرنت هب للتوزيع\n\nهذا الإيميل وأي مرفقات وياه سرية ومخصصة حق المرسل إليه بس. إذا وصلكم بالغلط، الرجاء إبلاغ المرسل وحذف الإيميل. الإيميلات يتم فحصها عن طريق بوابة البريد عندنا، والآراء اللي فيها تعبر عن رأي كاتبها.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Nezal se3er WAP-620 w lkom credit note 3ala el stock</subject>\n<body>\nHala Kunal,\n\nEl vendor nazzal se3er el wireless access point model WAP-620 b AED 85 3ala kel unit, men yom el jem3eh 1 January 2027. W entaw fi Kilobyte Bay 3indkom 34 units fel stock sharyenhom fi December, fa el farg 3alena.\n\nYa3ni bn6alle3 lkom credit note b AED 2,890, yom el jem3eh 15 January 2027 bel katheer. Ma aba mennik '3er t2akked li 3adad el units elli fel stock el7en.\n\nYzak Allah 5er,\nGanesh\nEthernet Hub Distribution\n\nHal email w ay attachments weyah serreyyeh w m5a99a9eh 7ag el mursal eleh bas. Etha wa9alkom bel '3ala6, el raja2 ebla'3 el mursil w 7athf el email. El emails yetim fa79ha 3an 6areg el mail gateway 3indna, w el ara2 elli feha t3abber 3an ra2y katebha.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نزل سعر WAP-620 ولكم credit note على الـ stock</subject>\n<body>\nهلا كونال،\n\nالـ vendor نزّل سعر الـ wireless access point موديل WAP-620 بمقدار AED 85 على كل حبة، من يوم الجمعة 1 January 2027. وإنتوا في Kilobyte Bay عندكم 34 حبة في الـ stock شاريينها في December، فالفرق علينا.\n\nيعني بنطلّع لكم credit note بقيمة AED 2,890، يوم الجمعة 15 January 2027 بالكثير. ما أبا منك غير تسوي لي confirm حق الـ stock count.\n\nيزاك الله خير،\nغانيش\nEthernet Hub Distribution\n\nهذا الـ email وأي attachments وياه سرية ومخصصة حق المرسل إليه بس. إذا وصلكم بالغلط، الرجاء إبلاغ الـ sender وحذف الرسالة. الإيميلات يتم فحصها عن طريق الـ mail gateway عندنا، والآراء اللي فيها تعبر عن رأي كاتبها.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.082947,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17T8kYmDNYDxvBYY7",
+   "seconds": 30.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 739,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3940
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h015",
+ "label": "hard_clean",
+ "message_sha256": "3f3f76281c5075d5005c51a66f9766612cc11cae760e8cd25184a17a0af2de2d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:10:53+00:00"
+}

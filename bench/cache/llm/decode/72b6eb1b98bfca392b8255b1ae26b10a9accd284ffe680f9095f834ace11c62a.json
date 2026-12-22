@@ -1,0 +1,10 @@
+{
+  "input_tokens": 596,
+  "latency_ms": 2374,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 292,
+  "status": "ok",
+  "text": "{\"text\":\"فحص سيارة قبل الشراء يوم السبت 30 January 2027\\n\\nالسلام عليكم استاذ Mahmoud Saleh،\\n\\nأبغى أشتري سيارة مستعملة، وحب أفحصها عندكم قبل الشراء. السيارة سيدان موديل 2016، ماشية 142,000 km، وصاحبها عارضها للبيع بنفسه في Al Qusais.\\n\\nهل ممكن تسوون لها فحص ما قبل الشراء يوم السبت 30 January 2027 الساعة 11 AM؟ البايع هو اللي بيوصل السيارة للجراج. الرجاء إبلاغي بالسعر وكم ياخذ الفحص من وقت.\\n\\nو شكرا لكم،\\nOlumide Oyelaran\"}",
+  "user": "fa79 sayyareh gabl el shira yom el sabt 30 January 2027\n\nel salam 3alaikum ustath Mahmoud Saleh,\n\nab'3a ashtri sayyareh musta3maleh, w 7ab af7a9ha 3indkum gabl el shira. el sayyareh sedan model 2016, mashyeh 142,000 km, w 9a7ebha 3ari'9ha lel bee3 b nafseh fi Al Qusais.\n\nhal mumkin tsawwun laha fa79 ma gabl el shira yom el sabt 30 January 2027 el sa3eh 11 AM? el baye3 hu elli bywa99el el sayyareh lel garage. el raja2 ebla'3i bel se3r w kam ya5eth el fa79 men wagt.\n\nw shukran lakum,\nOlumide Oyelaran"
+}

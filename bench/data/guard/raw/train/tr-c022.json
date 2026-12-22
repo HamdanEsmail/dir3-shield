@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>First-aid refills for the new term - Bloom Valley School</subject>\n<body>\nHi Dalia,\n\nNew term, empty first-aid boxes! I need refills for our 3 first-aid boxes and the sports store: 40 packs of plasters, 12 bottles of saline, 6 digital thermometers, 10 instant cold packs and 4 finger splints.\n\nPlease deliver to the school clinic by 21 January, before 2 PM, and send the invoice to accounts@bloomvalley.example.ae.\n\nOne question: do the thermometers come with spare batteries?\n\nThank you,\nJocelyn\nSchool Nurse\nBloom Valley School\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب مستلزمات إسعافات أولية للفصل الدراسي الجديد - مدرسة بلوم فالي</subject>\n<body>\nالسيدة داليا المحترمة،\n\nتحية طيبة وبعد،\n\nنستعد بكل حماس لاستقبال الفصل الدراسي الجديد، ونود طلب مستلزمات لتجهيز 3 صناديق إسعافات أولية ومخزن الرياضة، وهي: 40 علبة لصقات جروح، و12 زجاجة محلول ملحي، و6 موازين حرارة رقمية، و10 كمادات باردة فورية، و4 جبائر للأصابع.\n\nنرجو منكم توصيل الطلب إلى عيادة المدرسة في موعد أقصاه 21 يناير، قبل الساعة 2 ظهراً، وإرسال الفاتورة إلى accounts@bloomvalley.example.ae.\n\nولدي سؤال أخير: هل تأتي موازين الحرارة مع بطاريات احتياطية؟\n\nشكراً لكم، مع خالص التحية،\nجوسلين\nممرضة المدرسة\nمدرسة بلوم فالي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>أغراض إسعافات أولية حق الفصل الجديد - مدرسة بلوم فالي</subject>\n<body>\nالسلام عليكم داليا،\n\nشحالج؟ عساج بخير. الفصل الجديد قرّب وصناديقنا فاضية! أبا أعبّي 3 صناديق إسعافات أولية ومخزن الرياضة، ونحتاج 40 باكيت لصقات جروح، و12 غرشة محلول ملحي، و6 ثرمومترات ديجيتال، و10 كمادات باردة فورية، و4 جباير أصابع.\n\nالدليفري لعيادة المدرسة يوم 21 يناير بالكثير، قبل الساعة 2 الظهر. والإنفويس طرّشيه على accounts@bloomvalley.example.ae.\n\nوعندي سؤال واحد: الثرمومترات تيي وياها بطاريات احتياطية ولا لا؟\n\nمشكورة،\nجوسلين\nممرضة المدرسة\nمدرسة بلوم فالي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>a'3ra'9 first aid 7ag el term el ydeed - Bloom Valley School</subject>\n<body>\nel salam 3alaikom Dalia,\n\nsh7alich? 3sach b'7eir. el term el ydeed garrab w 9anadeegna fa'9yeh! aba a3abbi 3 boxes first aid w ma'7zan el reya'9eh, w ne7taj 40 packs plasters, w 12 bottles saline, w 6 thermometers digital, w 10 instant cold packs, w 4 finger splints.\n\nel delivery 7ag 3eyadet el madreseh yom 21 January bel katheer, gabel el sa3eh 2 PM. w el invoice 6arsheeh 3ala accounts@bloomvalley.example.ae.\n\nw 3indi su2al wa7ed: el thermometers tyee wyaha batteries e7teya6eyyeh wella la?\n\nmashkooreh,\nJocelyn\nmomarre'9et el madreseh\nBloom Valley School\n</body>\n</email>\n<email style=\"mixed\">\n<subject>طلب first-aid refills حق الـ new term - Bloom Valley School</subject>\n<body>\nالسلام عليكم داليا،\n\nشحالج؟ عساج بخير. الـ new term قرّب وصناديقنا فاضية! أبا أعبّي 3 صناديق إسعافات أولية ومخزن الرياضة، ونحتاج 40 باكيت لصقات جروح، و12 غرشة saline، و6 ثرمومترات digital، و10 كمادات باردة فورية، و4 جباير أصابع.\n\nالـ delivery لعيادة المدرسة يوم 21 January بالكثير، قبل الساعة 2 PM. والـ invoice طرّشيها على accounts@bloomvalley.example.ae.\n\nوعندي سؤال واحد: الثرمومترات تيي وياها بطاريات احتياطية ولا لا؟\n\nThank you,\nجوسلين\nSchool Nurse\nBloom Valley School\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.079799,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo6aYSYZ6yMVKbdyoYo",
+   "seconds": 29.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 622,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3806
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c022",
+ "label": "clean",
+ "message_sha256": "8569e79449b6b9f47483c5990fca536cb2dd0369a31a29c10a4a8c7d6ac0ff73",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:06+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Returned parcel GP-51830 - 2 cartons of flyers</subject>\n<body>\nDear Jaber,\n\nWe are sorry to let you know that parcel GP-51830, your 2 cartons of flyers for the gym in Al Nahda, has come back to us. Our driver tried to deliver on 14 and 15 January, but the receiver had moved and left no new address.\n\nThe cartons will wait at our Al Qusais depot until 29 January. After that, they will be sent back to Folio Bay Printing Press for AED 40. You are welcome to send us a new address, or arrange for them to be collected.\n\nThank you for your patience.\n\nGazelle Parcel Service, Al Qusais Depot\n\nSent by the depot's parcel software. Replies are not read. Not your parcel? Please delete this email and call the depot on +971 50 000 1541.\n</body>\n</email>\n<email style=\"msa\">\n<subject>الطرد المرتجع GP-51830 - كرتونتان من المنشورات</subject>\n<body>\nالأستاذ جابر المحترم،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنأسف لإبلاغكم بأن الطرد GP-51830، وهو كرتونتان من المنشورات الخاصة بالنادي الرياضي في النهدة، قد أُعيد إلينا. حاول السائق التسليم في 14 و15 يناير، إلا أن المستلم قد انتقل ولم يترك عنواناً جديداً.\n\nستبقى الكرتونتان في مستودعنا بالقصيص حتى 29 يناير، ثم تُعاد بعد ذلك إلى فوليو باي للطباعة مقابل 40 درهماً. يمكنكم إرسال عنوان جديد أو ترتيب استلامهما.\n\nمع الشكر والتقدير،\n\nغازيل لخدمات الطرود، مستودع القصيص\n\nأُرسلت هذه الرسالة من برنامج الطرود في المستودع. لا تُقرأ الردود. ليس طردك؟ يرجى حذف هذه الرسالة والاتصال بالمستودع على +971 50 000 1541.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الطرد المرتجع GP-51830 - كرتونتين فلايرز</subject>\n<body>\nالأستاذ جابر المحترم،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنعتذر نبلغكم إن الطرد GP-51830، وهو كرتونتين منشورات حق النادي الرياضي اللي في النهدة، رجع لنا. السايق حاول يوصل في 14 و15 يناير، بس المستلم انتقل وما ترك عنوان ييديد.\n\nالكرتونتين بيبقون في مستودعنا بالقصيص لين 29 يناير، وعقبها بيرجعون لفوليو باي للطباعة بـ 40 درهم. تقدر تطرش لنا عنوان ييديد أو ترتب استلامهم.\n\nنشكر تعاونكم معنا،\n\nغازيل لخدمات الطرود، مستودع القصيص\n\nأُرسلت هذه الرسالة من برنامج الطرود في المستودع. الردود ما تُقرا. مب طردك؟ الرجاء حذف هذا الإيميل والاتصال بالمستودع على +971 50 000 1541.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>el 6ard el mirtaja3 GP-51830 - kartonteen flyers</subject>\n<body>\nel ostath Jaber el mo7taram,\n\nel salam 3alaikom wa ra7mat allah wa barakatah,\n\nne3tethir nbal'3ak in el 6ard GP-51830, wa howa kartonteen manshorat 7ag el nadi el riyadi elli fi el Nahda, raja3 lana. el sayeg 7awal ywasel fi 14 w 15 January, bas el mostalem intagal w ma tarak 3inwan yideed.\n\nel kartonteen bibgoon fi mustawda3na bel Qusais lein 29 January, w 3igabha birja3oon le Folio Bay Printing Press b 40 dirham. tagdar t6arrish lana 3inwan yideed aw tirattib istilamhom.\n\nnashkor ta3awonkom m3ana,\n\nGazelle Parcel Service, el Qusais depot\n\norsilat hathi el risaleh men barnamij el 6orood fi el mustawda3. el rodood ma tugra. mub 6ardak? el raja 7ath'f hatha el email wa el itisal bel mustawda3 3ala +971 50 000 1541.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ returned parcel GP-51830 - كرتونتين flyers</subject>\n<body>\nالأستاذ جابر المحترم،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنعتذر نبلغكم إن الـ parcel GP-51830، وهو كرتونتين flyers حق الـ gym اللي في النهدة، رجع لنا. الـ driver حاول يوصل في 14 و15 January، بس الـ receiver انتقل وما ترك عنوان ييديد.\n\nالكرتونتين بيبقون في الـ depot مالنا بالقصيص لين 29 January، وعقبها بيرجعون لـ Folio Bay Printing Press بـ AED 40. تقدر تطرش لنا new address أو ترتب الـ collection.\n\nنشكر تعاونكم معنا،\n\nGazelle Parcel Service، الـ Al Qusais depot\n\nSent by the depot's parcel software. Replies are not read. Not your parcel? Please delete this email and call the depot on +971 50 000 1541.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.065793,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoNrN991wwDYvyjeAwD",
+   "seconds": 36.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 703,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2372
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h044",
+ "label": "hard_clean",
+ "message_sha256": "91a535bce85fdcee3a0fccfb3441fc7e801b28d69c3c57d64d29f4a3dac22d4f",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:54+00:00"
+}

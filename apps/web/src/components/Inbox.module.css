@@ -1,0 +1,84 @@
+.inbox h2 {
+  margin: 0 var(--edge) 14px;
+  font-size: calc(22px - var(--heading-less));
+  line-height: 30px;
+}
+
+.inbox li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 88px;
+  padding: 13px var(--edge);
+  border-top: 1px solid color-mix(in srgb, var(--soft) 18%, var(--desk));
+}
+
+.inbox li:first-child,
+.inbox li[aria-current] + li {
+  border-top-color: transparent;
+}
+
+.inbox li[aria-current] {
+  background: var(--paper);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.from {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.top time {
+  flex: none;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.subject {
+  font: 400 19px/23px var(--font-letter);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.meaning {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--soft);
+}
+
+/* Names and subjects keep their own direction but start at the same edge as the rest of the list. */
+.inbox li :is(.from, .subject, .meaning) {
+  text-align: left;
+}
+
+:global([dir="rtl"]) .inbox li :is(.from, .subject, .meaning) {
+  text-align: right;
+}
+
+.inbox li > :last-child {
+  margin-top: 3px;
+}
+
+/* Where the marks come from. The place is there before the server has said it. */
+.source {
+  min-height: 58px;
+  padding: 10px var(--edge);
+  border-top: 1px solid color-mix(in srgb, var(--soft) 18%, var(--desk));
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+/* The switch */
+
+.device {
+  padding: 14px var(--edge) 24px;
+  border-top: 1px solid color-mix(in srgb, var(--soft) 18%, var(--desk));
+}

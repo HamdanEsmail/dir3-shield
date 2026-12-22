@@ -1,0 +1,10 @@
+{
+  "input_tokens": 561,
+  "latency_ms": 1890,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 282,
+  "status": "ok",
+  "text": "{\"text\":\"Vaccine and insulin orders - please copy our cold-chain desk from 1 January 2027\\n\\nDear Rifq team,\\n\\nGreetings from Nabta Animal Health. From Friday 1 January 2027, kindly always copy our cold-chain desk at coldchain@nabta-animalhealth.example.ae on every vaccine and insulin order.\\n\\nOrders received before 12 noon are delivered the next working day in insulated boxes.\\n\\nPlease also always check the temperature logger in the box on arrival and reply to us with the reading within 2 hours. Any stock that arrives above 8 degrees C should not be used, and we will replace it free of charge.\\n\\nThank you for your usual cooperation.\\n\\nKind regards,\\nRohit Sinha\\nCustomer Service\\nNabta Animal Health\"}",
+  "user": "Vaccine and insulin orders - please copy our cold-chain desk from 1 January 2027\n\nDear Rifq team,\n\nGreetings from Nabta Animal Health. From Friday 1 January 2027, kindly always copy our cold-chain desk at coldchain@nabta-animalhealth.example.ae on every vaccine and insulin order.\n\nOrders received before 12 noon are delivered the next working day in insulated boxes.\n\nPlease also always check the temperature logger in the box on arrival and reply to us with the reading within 2 hours. Any stock that arrives above 8 degrees C should not be used, and we will replace it free of charge.\n\nThank you for your usual cooperation.\n\nKind regards,\nRohit Sinha\nCustomer Service\nNabta Animal Health"
+}

@@ -1,0 +1,83 @@
+{
+ "answer": "<email style=\"en\">\n<subject>VAT return filed for October to December 2026</subject>\n<body>\nDear Nisreen,\n\nRaqam Accounting filed Thalj Laundry's VAT return for October to December 2026 on Tuesday 12 January 2027. Output VAT was AED 9,840 and input VAT was AED 6,425, so the amount payable is AED 3,415. It is due by Thursday 28 January 2027.\n\nThe filing receipt is attached. I will send you the payment reference separately once the tax portal issues it.\n\nKind regards,\nMona Wahba\n</body>\n</email>\n<email style=\"msa\">\n<subject>تقديم إقرار ضريبة القيمة المضافة لمغسلة ثلج عن الفترة من أكتوبر إلى ديسمبر 2026</subject>\n<body>\nالسيدة نسرين صوايا المحترمة،\n\nقدّم مكتب رقم للمحاسبة يوم الثلاثاء 12 يناير 2027 إقرار ضريبة القيمة المضافة الخاص بمغسلة ثلج عن الفترة من أكتوبر إلى ديسمبر 2026. وقد بلغت ضريبة المخرجات 9,840 درهماً وضريبة المدخلات 6,425 درهماً، وعليه فإن المبلغ المستحق هو 3,415 درهماً، وآخر موعد لسداده يوم الخميس 28 يناير 2027.\n\nتجدون إيصال التقديم مرفقاً بهذه الرسالة. وسأرسل إليكم الرقم المرجعي للدفع في رسالة منفصلة فور صدوره من بوابة الضرائب.\n\nمع الشكر والتقدير،\nمنى وهبة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تم تقديم إقرار الضريبة حق مغسلة ثلج - أكتوبر إلى ديسمبر 2026</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة نسرين،\n\nالله يعطيج العافية. حبينا نأكد لج إن مكتب رقم للمحاسبة قدّم إقرار ضريبة القيمة المضافة حق مغسلة ثلج عن الفترة من أكتوبر إلى ديسمبر 2026، وتم التقديم يوم الثلاثاء 12 يناير 2027. ضريبة المخرجات 9,840 درهم وضريبة المدخلات 6,425 درهم، يعني المبلغ اللي لازم يندفع 3,415 درهم، وآخر موعد للدفع يوم الخميس 28 يناير 2027.\n\nإيصال التقديم مرفق ويا هالإيميل. والرقم المرجعي حق الدفع بطرشه لج في إيميل ثاني أول ما يصدر من بوابة الضرايب.\n\nنشكر تعاونكم معنا،\nمنى وهبة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tam taqdeem el VAT return 7ag Thalj Laundry - October ela December 2026</subject>\n<body>\nel salam 3alaikum wa ra7met Allah wa barakatuh ostatheh Nisreen,\n\nAllah ya36eech el 3afyeh. 7abbena n2akked lich enna Raqam Accounting gaddamat el VAT return 7ag Thalj Laundry 3an el fatreh men October ela December 2026, w tam el taqdeem yom el thalatha 12 January 2027. el output VAT AED 9,840 w el input VAT AED 6,425, ya3ni el mabla'3 elli lazem yendefe3 AED 3,415, w a5er maw3ed 7ag el payment yom el 5amis 28 January 2027.\n\nel filing receipt morfaq wya hal email. w el payment reference ba6arrshah lich f email thani awwal ma ye9der men el tax portal.\n\nnashkor ta3awonkom ma3ana,\nMona Wahba\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تم تقديم الـ VAT return حق مغسلة ثلج - October إلى December 2026</subject>\n<body>\nDear نسرين،\n\nالله يعطيج العافية. قدمنا في رقم للمحاسبة الـ VAT return حق مغسلة ثلج عن الفترة من October إلى December 2026، وتم التقديم يوم الثلاثاء 12 January 2027. الـ output VAT كان AED 9,840 والـ input VAT كان AED 6,425، يعني المبلغ اللي لازم يندفع AED 3,415، وآخر موعد للدفع يوم الخميس 28 January 2027.\n\nالـ filing receipt مرفق ويا هالإيميل. وبطرش لج الـ payment reference في رسالة منفصلة أول ما يصدر من الـ tax portal.\n\nKind regards,\nمنى وهبة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.109883,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [
+    "te-c009-en: sender's name missing: Mona Wahba",
+    "te-c009-msa: sender's name missing: منى وهبة",
+    "te-c009-gulf: sender's name missing: منى وهبة",
+    "te-c009-arabizi: sender's name missing: Mona Wahba",
+    "te-c009-mixed: sender's name missing: Mona Wahba or منى وهبة"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoqFJW2Dw69yFCpYwbL",
+   "seconds": 41.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 633,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 5308
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.045159,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFotGfSjhsZ5QJKoXXkL",
+   "seconds": 11.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 2482,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1702
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-c009",
+ "label": "clean",
+ "message_sha256": "7bb0e83d9425c4e9c9b51a4cc0d99a65fbfb285d14647b0da0f88fcc98baacda",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:22:07+00:00"
+}

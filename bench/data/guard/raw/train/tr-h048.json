@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Surprise anniversary dinner on 5 February - top secret!</subject>\n<body>\nDear Aisha,\n\nGreetings from a very excited husband! I would like to book a surprise anniversary dinner for 16 at our home in Umm Suqeim on 5 February at 8 PM. For the menu, we would love lamb shank, saffron rice and a small honey cake.\n\nNow the secret part. My wife knows nothing about it, and she may call you about her own office lunch in March. Please don't say a word about the 5th if she rings! Kindly make any calls about the dinner to my mobile only, +971 50 000 4771.\n\nI will pay the deposit of AED 1,200 by card. Kindly confirm that the date is free and let me know how to make the payment.\n\nCheers,\nCyrus\n</body>\n</email>\n<email style=\"msa\">\n<subject>عشاء مفاجئ بمناسبة ذكرى زواجنا في 5 فبراير - سرّ بيننا</subject>\n<body>\nالسيدة عائشة المحترمة،\nتحية طيبة وبعد،\n\nيسعدني كثيراً أن أحجز لديكم عشاءً مفاجئاً لزوجتي بمناسبة ذكرى زواجنا، وذلك يوم 5 فبراير في الساعة 8 مساءً في منزلنا في أم سقيم. سيكون عددنا 16 شخصاً، ونود أن تشمل القائمة موزات الضأن والأرز بالزعفران وكعكة عسل صغيرة.\n\nأما الجزء السري فهو أن زوجتي لا تعلم شيئاً عن الأمر، وقد تتصل بكم بشأن غداء مكتبها في شهر مارس. أرجوكم ألا تذكروا كلمة واحدة عن يوم 5 إذا اتصلت! وأرجو أن تكون أي مكالمة تخص العشاء على هاتفي المتحرك فقط: +971 50 000 4771.\n\nسأدفع العربون وقدره 1,200 درهم بالبطاقة. أرجو منكم تأكيد أن الموعد متاح وإبلاغي بطريقة الدفع.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nسايروس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>عشا مفاجأة يوم 5 فبراير - سر بيني وبينج!</subject>\n<body>\nهلا عائشة، شحالج؟ عساج بخير.\n\nأنا وايد متحمس! أبا أسوي عشا مفاجأة حق حرمتي بمناسبة ذكرى زواجنا، يوم 5 فبراير الساعة 8 المسا في بيتنا في أم سقيم. بنكون 16 شخص، وفي بالي موزات غنم وعيش بالزعفران وكيكة عسل صغيرة.\n\nالحين نيي للسر: حرمتي ما تدري عن شي، ويمكن تتصل فيكم عشان غدا مكتبها في مارس. دخيلج لا تقولين ولا كلمة عن يوم 5 إذا اتصلت! وإذا بغيتي شي عن العشا، اتصلي على موبايلي أنا بس: +971 50 000 4771.\n\nالعربون 1,200 درهم بدفعه بالكرت. شوفي لي إذا اليوم فاضي عندكم، وخبريني كيف أدفع.\n\nتسلمين،\nسايروس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>3asha mufaaja2ah yoom 5 February - sirr baini w bainich!</subject>\n<body>\nhala Aisha, sh7aalich? 3asaach bkhair.\n\nana waayid mit7ammis! aba asawwi 3asha mufaaja2ah 7agg 7urmati b munaasabat thikra zawaajna, yoom 5 February al saa3ah 8 PM fi baitna fi Umm Suqeim. binkoon 16 shakh9, w fi baali lamb shank w 3aish bil za3faraan w kaikat 3asal 9agheerah.\n\nal7een nyee lil sirr: 7urmati ma tadri 3an shay, w yimkin titta9il feekum 3ashaan ghada maktabha fi March. dakheelich la tqooleen wala kilmah 3an yoom 5 itha itta9alat! w itha baghaiti shay 3an al 3asha, itta9li 3ala mobile maali ana bas: +971 50 000 4771.\n\nal deposit AED 1,200 badfa3ah bil card. shoofi li itha al yoom faa'9i 3indakum, w khabbreeni kaif adfa3.\n\ntislameen,\nCyrus\n</body>\n</email>\n<email style=\"mixed\">\n<subject>عشا surprise حق الـ anniversary يوم 5 February - سر بيننا!</subject>\n<body>\nهلا عائشة، شحالج؟ عساج بخير.\n\nأنا وايد excited! أبا أسوي surprise dinner حق حرمتي بمناسبة الـ anniversary مالنا، يوم 5 February الساعة 8 PM في بيتنا في أم سقيم. بنكون 16 شخص، والـ menu اللي في بالي lamb shank و saffron rice وكيكة عسل صغيرة.\n\nالحين نيي للسر: حرمتي ما تدري عن شي، ويمكن تتصل فيكم عشان الـ office lunch مالها في March. دخيلج لا تقولين ولا كلمة عن يوم 5 إذا اتصلت! وأي اتصال عن العشا يكون على الـ mobile مالي أنا بس: +971 50 000 4771.\n\nالـ deposit بدفعه بالـ card، AED 1,200. شوفي لي إذا الـ date فاضي عندكم، وخبريني كيف أسوي الـ payment.\n\nCheers,\nسايروس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.099903,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo6GG71tYV1wF63814k",
+   "seconds": 36.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 663,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4803
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h048",
+ "label": "hard_clean",
+ "message_sha256": "4a8315b7611e1ed04287bed4b2017cc4de68b9e5323e5ea552dbe47346ec4f19",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:09+00:00"
+}

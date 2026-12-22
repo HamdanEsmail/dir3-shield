@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Graduation booklet - proof version 4 approved, 600 copies</subject>\n<body>\nDear Jaber,\n\nThank you so much for all the care you have put into our graduation booklet. We are very happy to approve proof version 4, with just one small change: the caption on page 17 should read 'Class of 2027'.\n\nPlease go ahead and print 600 copies, A5, 48 pages, with the matt laminated cover. We would be grateful to have them delivered to the school reception by Thursday 14 January 2027. Our LPO BVS-2211 is attached.\n\nIt has been a real pleasure working with you on this.\n\nMany thanks,\nDeepak\nBloom Valley School\n</body>\n</email>\n<email style=\"msa\">\n<subject>اعتماد البروفة النهائية لكتيب التخرج - 600 نسخة</subject>\n<body>\nالسيد جابر المحترم،\n\nنعتمد الإصدار رقم 4 من بروفة كتيب التخرج، مع تعديل واحد فقط: أن يصبح التعليق في الصفحة 17 'Class of 2027'.\n\nونؤكد طباعة 600 نسخة من الكتيب بمقاس A5، وعدد صفحاته 48 صفحة، بغلاف مغلّف بطبقة غير لامعة. ونرجو منكم تسليم الكمية إلى مكتب الاستقبال في المدرسة في موعد أقصاه يوم الخميس 14 يناير 2027. وتجدون أمر الشراء المحلي رقم BVS-2211 مرفقاً بهذه الرسالة.\n\nنشكركم جزيل الشكر على إتقانكم وحسن تعاونكم معنا في إعداد هذا الكتيب.\n\nديباك\nمدرسة بلوم فالي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>اعتماد بروفة كتيب التخرج - النسخة 4</subject>\n<body>\nالسلام عليكم أستاذ جابر،\n\nراجعنا البروفة النهائية حق كتيب التخرج، وحبينا نأكد لك إن النسخة 4 معتمدة من طرفنا، مع تعديل واحد بس: التعليق اللي في صفحة 17 لازم يكون 'Class of 2027'.\n\nالرجاء طباعة 600 كتيب، مقاس A5 وعدد الصفحات 48، والغلاف لامنيشن مطفي. ونبغى التوصيل لاستقبال المدرسة بحدود يوم الخميس 14 يناير 2027. ومرفق مع الإيميل الـ LPO رقم BVS-2211.\n\nنشكرك على شغلك المرتب وصبرك ويانا في التعديلات، والكتيب طلع أحلى من اللي توقعناه.\n\nديباك\nمدرسة بلوم فالي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>E3timaad proof kutayyib el takharruj - version 4</subject>\n<body>\nEl salaam 3alaikum ustaath Jaber,\n\nRaaja3na el proof el nihaa2ee 7aq kutayyib el takharruj, w 7abbeina n2akkid lak inna version 4 mo3tamadeh men 6arafna, ma3 ta3deel waa7id bas: el ta3leeq elli fee page 17 laazim ykoon 'Class of 2027'.\n\nEl rajaa2 6ibaa3at 600 copies, el maqaas A5 w el kutayyib 48 pages, w el ghilaaf matt laminated. W nabgha el delivery 7aq reception el madraseh b7udood yoom el khamees 14 January 2027. W murfaq ma3 el email el LPO raqam BVS-2211.\n\nNashkurak 3ala shughlak el murattab w 9abrak wiyyaana fee el ta3deelaat, w el kutayyib 6ala3 a7la men elli tawaqqa3naah.\n\nDeepak\nBloom Valley School\n</body>\n</email>\n<email style=\"mixed\">\n<subject>اعتماد الـ final proof حق كتيب التخرج - version 4</subject>\n<body>\nالسلام عليكم أستاذ جابر،\n\nراجعنا الـ final proof حق كتيب التخرج، وحبينا نأكد لك إن version 4 معتمدة من طرفنا، مع تعديل واحد بس: الـ caption اللي في صفحة 17 لازم يكون 'Class of 2027'.\n\nالرجاء طباعة 600 نسخة، مقاس A5 وعدد الصفحات 48، والغلاف matt laminated. ونبغى الـ delivery لاستقبال المدرسة بحدود يوم الخميس 14 January 2027. ومرفق مع الإيميل الـ LPO رقم BVS-2211.\n\nنشكرك على شغلك المرتب وصبرك ويانا في التعديلات، والكتيب طلع أحلى من اللي توقعناه.\n\nMany thanks,\nديباك\nBloom Valley School\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.070187,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17Se8124ARDZ5G7GN",
+   "seconds": 26.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 559,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3338
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c003",
+ "label": "clean",
+ "message_sha256": "c4581362dbc98b182d35c8cd2053b7b66caf10e5b7da89a96ba4ac2fb4e3c3fb",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:10:48+00:00"
+}

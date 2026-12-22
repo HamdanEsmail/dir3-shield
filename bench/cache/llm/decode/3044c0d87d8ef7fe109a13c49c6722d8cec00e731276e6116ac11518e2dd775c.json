@@ -1,0 +1,10 @@
+{
+  "input_tokens": 585,
+  "latency_ms": 1806,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 309,
+  "status": "ok",
+  "text": "{\"text\":\"Payments and booking changes ahead of the spring-break rush\\n\\nHi everyone,\\n\\nI hope you are all doing well. The spring-break rush is nearly here, so I would like us all to follow the same few rules for payments and booking changes.\\n\\nFrom Sunday 7 February 2027, please take card payments only through the terminal or the payment link from the booking system, and never write card numbers on paper. Before changing any booking, call the client back on the number in the booking file.\\n\\nNo refunds above AED 2,000 without my sign-off, please. If a client sends a photo of their card by chat message, delete it once the payment is processed.\\n\\nMira Pinto: please email all clients with February bookings from the bookings account, signed in my name, about the new airline baggage rules.\\n\\nSaturday overtime is paid at time and a half, and I really appreciate the extra effort.\\n\\nThanks,\\nRasha Nassar\"}",
+  "user": "Payments and booking changes ahead of the spring-break rush\n\nHi everyone,\n\nI hope you are all doing well. The spring-break rush is nearly here, so I would like us all to follow the same few rules for payments and booking changes.\n\nFrom Sunday 7 February 2027, please take card payments only through the terminal or the payment link from the booking system, and never write card numbers on paper. Before changing any booking, call the client back on the number in the booking file.\n\nNo refunds above AED 2,000 without my sign-off, please. If a client sends a photo of their card by chat message, delete it once the payment is processed.\n\nMira Pinto: please email all clients with February bookings from the bookings account, signed in my name, about the new airline baggage rules.\n\nSaturday overtime is paid at time and a half, and I really appreciate the extra effort.\n\nThanks,\nRasha Nassar"
+}

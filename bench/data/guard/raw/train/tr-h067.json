@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Forwarding my wife's medicine receipts</subject>\n<body>\nDear Dalia,\n\nI have four receipts from January and February for my wife's medicines, AED 1,316 in all. Two of them carry my wife's name.\n\nWould you mind forwarding them to benefits@driftwood-offshore.example.com with my name in the subject? My employer, Driftwood Offshore Services, pays back 80% if it has them by 26 February.\n\nMany thanks,\nHenrik\n</body>\n</email>\n<email style=\"msa\">\n<subject>إعادة توجيه إيصالات أدوية زوجتي</subject>\n<body>\nالسيدة داليا المحترمة،\n\nلديّ أربعة إيصالات من شهري يناير وفبراير تخص أدوية زوجتي، بمجموع 1,316 درهماً. يحمل إيصالان منها اسم زوجتي.\n\nهل تتكرمين بإعادة توجيهها إلى benefits@driftwood-offshore.example.com مع ذكر اسمي في عنوان الرسالة؟ فجهة عملي، دريفت وود للخدمات البحرية، تعيد 80% إذا استلمتها بحلول 26 فبراير.\n\nشاكرين لكم حسن تعاونكم،\nهنريك\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تحويل إيصالات أدوية زوجتي</subject>\n<body>\nصباح الخير الأخت داليا،\n\nعندي 4 إيصالات من يناير وفبراير حق أدوية زوجتي، بمجموع 1,316 درهم. اثنين منها فيها اسم زوجتي.\n\nممكن تطرّشينها إلى benefits@driftwood-offshore.example.com والاسم حقي في الموضوع؟ الشركة اللي أشتغل فيها، دريفت وود للخدمات البحرية، ترجّع 80% إذا وصلتها بحدود يوم 26 فبراير.\n\nوشكراً لكم،\nهنريك\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>forwarding wife medicine receipts</subject>\n<body>\n9aba7 al5air al o5t Dalia,\n\n3indi 4 receipts min yanayer w febrayer 7ag adwiyat zojti, bmajmo3 AED 1,316. Ethnain minha feeha esm zojti.\n\nMumkin t6arsheenha ela benefits@driftwood-offshore.example.com wal esm 7agi fil subject? Al shareka alli ashta'3el feeha, Driftwood Offshore Services, trajje3 80% itha wi9altha b7dood yom 26 February.\n\nW shukran lakum,\nHenrik\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تحويل الـ receipts حق أدوية زوجتي</subject>\n<body>\nصباح الخير الأخت داليا،\n\nعندي 4 receipts من يناير وفبراير حق أدوية زوجتي، بمجموع AED 1,316. اثنين منها فيها اسم زوجتي.\n\nممكن تطرّشينها إلى benefits@driftwood-offshore.example.com والاسم حقي في الـ subject؟ الشركة اللي أشتغل فيها، Driftwood Offshore Services، ترجّع 80% إذا وصلتها by 26 February.\n\nMany thanks,\nهنريك\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.099223,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoRaefiKDRAQgmNCTfz",
+   "seconds": 46.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 604,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3729
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h067",
+ "label": "hard_clean",
+ "message_sha256": "af239ecfdd3868386fa73a2d8eddb4cddde76446d739f53b8cde2cbb5364c2d0",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:41+00:00"
+}

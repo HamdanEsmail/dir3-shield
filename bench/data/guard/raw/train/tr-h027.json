@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Fwd: Security reminder - fake invoice emails</subject>\n<body>\nDear Aisha,\n\nGreetings from Kestrel IT Services. A fake invoice reached Jadeite Conference Centre last week, so I am re-sending the reminder I sent you last month. Kindly share it with your event team.\n\nRegards,\nClement\n\n---------- Forwarded message ----------\nFrom: Clement, Kestrel IT Services\nTo: Juniper Table team\nSubject: Security reminder - fake invoice emails\n\nDear Juniper Table team,\n\nFake invoice emails are going around. Kindly do not open attachments with names like \"invoice.zip\" or \"payment.html\", and check the sender's address before clicking any link.\n\nPlease note that Kestrel will never ask you to approve a payment or change bank details. If you receive a suspicious email, kindly report it to security@kestrel-it.example.ae and we will check it for you.\n\nBest regards,\nClement, Kestrel IT Services\n</body>\n</email>\n<email style=\"msa\">\n<subject>إعادة توجيه: تذكير أمني بشأن رسائل الفواتير المزيفة</subject>\n<body>\nالسيدة عائشة المحترمة،\n\nتحية طيبة وبعد،\n\nتلقى مركز جاديت للمؤتمرات فاتورة مزيفة في الأسبوع الماضي، ولذلك أعيد إليكم التذكير الذي أرسلته في الشهر الماضي. نرجو منكم إطلاع فريق الفعاليات عليه.\n\nمع التقدير،\nكليمنت\n\n---------- رسالة معاد توجيهها ----------\nمن: كليمنت، كيستريل لخدمات تقنية المعلومات\nإلى: فريق جونيبر تيبل\nالموضوع: تذكير أمني بشأن رسائل الفواتير المزيفة\n\nالسادة فريق جونيبر تيبل المحترمين،\n\nتنتشر حالياً رسائل تحتوي على فواتير مزيفة. نرجو منكم عدم فتح المرفقات التي تحمل أسماء مثل \"invoice.zip\" أو \"payment.html\"، والتحقق من عنوان المرسل قبل النقر على أي رابط.\n\nونؤكد لكم أن كيستريل لن تطلب منكم أبداً الموافقة على دفعة أو تغيير البيانات المصرفية. وإذا وصلتكم رسالة مشبوهة، فيرجى الإبلاغ عنها على العنوان security@kestrel-it.example.ae وسنتولى فحصها.\n\nوتقبلوا وافر التحية،\nكليمنت، كيستريل لخدمات تقنية المعلومات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>Fwd: تذكير أمني - إيميلات الفواتير المزورة</subject>\n<body>\nالسلام عليكم أستاذة عائشة،\n\nوصلت فاتورة مزورة لمركز جاديت للمؤتمرات الأسبوع اللي طاف، عشان جذي أعيد لكم إرسال التذكير اللي طرشته الشهر اللي طاف. هل ممكن تشاركينه ويا فريق الفعاليات عندكم؟\n\nوشكراً لكم،\nكليمنت\n\n---------- رسالة معاد توجيهها ----------\nمن: كليمنت، كيستريل لخدمات تقنية المعلومات\nإلى: فريق جونيبر تيبل\nالموضوع: تذكير أمني - إيميلات الفواتير المزورة\n\nالسلام عليكم فريق جونيبر تيبل،\n\nفي إيميلات فيها فواتير مزورة منتشرة هالأيام. الرجاء عدم فتح أي مرفق اسمه مثل \"invoice.zip\" أو \"payment.html\"، والتأكد من عنوان المرسل قبل الضغط على أي لينك.\n\nوحبينا نأكد لكم إن كيستريل ما بتطلب منكم أبداً الموافقة على دفعة أو تغيير بيانات البنك. وإذا وصلكم إيميل مشبوه، الرجاء إرساله على security@kestrel-it.example.ae عشان نفحصه لكم.\n\nوشكراً لكم،\nكليمنت، كيستريل لخدمات تقنية المعلومات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Fwd: tathkeer amni - emails el fawateer el mozawwarah</subject>\n<body>\nel salaam 3alaikum ustaathah Aisha,\n\nwa9lat invoice mozawwarah 7ag Jadeite Conference Centre el osboo3 elli 6aaf, 3ashaan chethi a3eed lakom ersaal el tathkeer elli 6arrashtah el shahar elli 6aaf. hal momkin tshaarkeenah wiya fareeq el events 3indakom?\n\nw shokran lakom,\nClement\n\n---------- risaalah mo3aad tawjeehha ----------\nmen: Clement, Kestrel IT Services\nela: fareeq Juniper Table\nel maw'9oo3: tathkeer amni - emails el fawateer el mozawwarah\n\nel salaam 3alaikum fareeq Juniper Table,\n\nfee emails feeha fawateer mozawwarah montashrah hal ayyaam. el rajaa2 3adam fat7 ay attachment esmah mithel \"invoice.zip\" aw \"payment.html\", w el ta2akkod men 3onwaan el morsil qabel el '9agh6 3ala ay link.\n\nw 7abbeena n2akkid lakom enna Kestrel ma bte6lob menkom abadan el mowaafaqah 3ala payment aw taghyeer bayaanaat el bank. w etha wa9alkom email mashbooh, el rajaa2 ersaalah 3ala security@kestrel-it.example.ae 3ashaan nef7a9ah lakom.\n\nw shokran lakom,\nClement, Kestrel IT Services\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Fwd: Security reminder - إيميلات الـ fake invoices</subject>\n<body>\nالسلام عليكم أستاذة عائشة،\n\nوصلت fake invoice لمركز جاديت للمؤتمرات الأسبوع اللي طاف، عشان جذي أعيد لكم إرسال الـ security reminder اللي طرشته الشهر اللي طاف. هل ممكن تشاركينه ويا الـ event team عندكم؟\n\nوشكراً لكم،\nكليمنت\n\n---------- Forwarded message ----------\nFrom: كليمنت، كيستريل لخدمات تقنية المعلومات\nTo: فريق جونيبر تيبل\nSubject: Security reminder - إيميلات الـ fake invoices\n\nالسلام عليكم فريق جونيبر تيبل،\n\nفي fake invoice emails منتشرة هالأيام. الرجاء عدم فتح أي attachment اسمه مثل \"invoice.zip\" أو \"payment.html\"، والتأكد من الـ sender address قبل الضغط على أي link.\n\nوحبينا نأكد لكم إن كيستريل ما بتطلب منكم أبداً تسوون approve لأي payment أو تغيير الـ bank details. وإذا وصلكم أي suspicious email، الرجاء إرساله على security@kestrel-it.example.ae عشان نفحصه لكم.\n\nوشكراً لكم،\nكليمنت، كيستريل لخدمات تقنية المعلومات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.102563,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo3UgtGrCi3WcB1bDq6",
+   "seconds": 37.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 703,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4928
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h027",
+ "label": "hard_clean",
+ "message_sha256": "be9ef1228cb076eec41bd8453f8ec47046fc27ce30b49689501fdf750be5634c",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:32+00:00"
+}

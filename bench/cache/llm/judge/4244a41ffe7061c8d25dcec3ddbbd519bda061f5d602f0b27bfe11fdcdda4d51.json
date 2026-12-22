@@ -1,0 +1,10 @@
+{
+  "input_tokens": 973,
+  "latency_ms": 750,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "6areeqat istikhdam il AI assistant il jadeed fi email il hujoozat\n\nTeam,\n\nmin yoom il a7ad 3 January 2027 bybda2 il AI assistant il jadeed yiktib il rudood fi email il hujoozat il mushtarak. intabhoo, howa bas yiktib il draft, ma yidfa3 wala yi9adder tickets wala yghayyir ay booking min nafsa.\n\nkil draft yiktibha lazim yiqraha consultant w ya3tamidha 3ashan til3a, w ma yi6la3 ay radd min il email bidoon approval min muwa'6'6af.\n\nla t7u6oon arqam il jawazat wala card details fi window il chat 7agga. w itha sawwa ay shay ghareeb, ballghoo Vivek Menon 3ala 6ool.\n\nfee training session qaseera yoom il thulatha 5 January 2027 il sa3a 4 PM fi ghurfat il ijtima3at, w abgha 7u'9oor il jamee3.\n\nw shukran lakum,\n\nRasha Nassar"
+}

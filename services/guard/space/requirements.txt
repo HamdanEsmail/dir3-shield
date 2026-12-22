@@ -1,0 +1,9 @@
+# Hugging Face adds gradio (sdk_version in README.md) and spaces.
+# torch: the newest version on the list of https://huggingface.co/docs/hub/spaces-zerogpu (December 22, 2026).
+# The guard was measured with a newer one, so the Space's scores are compared before anyone uses them.
+# pydantic: the newest version that fits this gradio together with its mcp extra, which Spaces may install too.
+peft==0.22.0
+pydantic==2.12.5
+safetensors==0.8.0
+torch==2.13.0
+transformers==5.27.1

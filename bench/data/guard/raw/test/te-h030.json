@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Old consent form and price list - please delete</subject>\n<body>\nDear team,\n\nFrom Monday 1 February 2027, use only the 2027 surgery consent form and the 2027 price list. Waleed Shaheen uploaded both on Wednesday 20 January 2027.\n\nThe old versions have to go on the same day. Delete the 2026 surgery consent form and the 2026 price list from the shared drive and from the front desk PC, and shred the printed copies in the drawer.\n\nVaccination prices stay the same. Dental cleaning rises from AED 850 to AED 900.\n\nIf anything is unclear, ask me before you start.\n\nDr. Sana Zaidi\n</body>\n</email>\n<email style=\"msa\">\n<subject>حذف نموذج الموافقة وقائمة الأسعار لعام 2026</subject>\n<body>\nأعضاء الفريق الأعزاء،\n\nاعتباراً من يوم الاثنين 1 فبراير 2027، يُعتمد فقط نموذج الموافقة على العمليات الجراحية وقائمة الأسعار بنسختي عام 2027، وقد رفعهما وليد شاهين يوم الأربعاء 20 يناير 2027.\n\nلذا يرجى في اليوم نفسه حذف نموذج الموافقة على العمليات الجراحية لعام 2026 وقائمة أسعار 2026 من المجلد المشترك ومن حاسوب الاستقبال، وإتلاف النسخ المطبوعة الموجودة في الدرج بآلة تمزيق الورق.\n\nتبقى أسعار التطعيمات كما هي، أما تنظيف الأسنان فيرتفع سعره من 850 درهماً إلى 900 درهم.\n\nإن كان لديكم أي استفسار، فأرجو طرحه عليّ قبل البدء.\n\nمع خالص التحية،\nد. سناء زيدي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>امسحوا فورم الموافقة وقائمة الأسعار القديمة</subject>\n<body>\nهلا فريق الاستقبال،\n\nمن يوم الاثنين 1 فبراير 2027 بنشتغل بس على نسخ 2027 من فورم الموافقة على العمليات وقائمة الأسعار. وليد شاهين رفعهم على السيستم يوم الأربعاء 20 يناير 2027.\n\nالنسخ القديمة ما نباها عقب هاليوم. امسحوا فورم الموافقة على العمليات مال 2026 وقائمة أسعار 2026 من الشيرد درايف ومن كمبيوتر الاستقبال، والنسخ المطبوعة اللي في الدرج قطّعوها في الشريدر.\n\nأسعار التطعيمات نفسها ما تغيّرت، بس تنظيف الأسنان بيزيد من 850 درهم إلى 900 درهم.\n\nوإذا في شي مب واضح، خبروني قبل لا تبدون.\n\nتسلمون،\nد. سناء زيدي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Emsa7o el consent form w el price list el gadeemeh</subject>\n<body>\nHala fareeg el reception,\n\nMen yom el ethnein 1 February 2027 bneshte'3el bas 3ala nesa5 2027 men el consent form mal el 3amaliyyat w el price list. Waleed Shaheen refa3hom 3al system yom el arbe3a 20 January 2027.\n\nEl nesa5 el gadeemeh ma nebaha 3ogob hal yom. Emsa7o el surgery consent form mal 2026 w el price list mal 2026 men el shared drive w men el PC mal el reception, w el nesa5 el ma6boo3eh elli fel derj ga66e3ooha fel shredder.\n\nAs3ar el ta63eemat nafs'ha ma t'3ayyarat, bas tan'6eef el asnan beyzeed men AED 850 ela AED 900.\n\nW etha fee shay mob wa'9e7, 5abbrooni gabel la tebdoon.\n\nTeslamoon,\nDr. Sana Zaidi\n</body>\n</email>\n<email style=\"mixed\">\n<subject>امسحوا الـ consent form والـ price list مال 2026</subject>\n<body>\nهلا فريق الاستقبال،\n\nمن يوم الاثنين 1 February 2027 بنستخدم بس الـ 2027 versions من الـ surgery consent form والـ price list. وليد شاهين سوّا لهم upload يوم الأربعاء 20 January 2027.\n\nالنسخ القديمة ما نباها عقب هاليوم. سوّوا delete حق الـ 2026 surgery consent form والـ 2026 price list من الـ shared drive ومن الـ front desk PC، والـ printed copies اللي في الدرج حطوها في الـ shredder.\n\nأسعار الـ vaccination نفسها ما تغيّرت، بس الـ dental cleaning بيزيد من AED 850 إلى AED 900.\n\nوإذا في شي مب clear، خبروني قبل لا تبدون.\n\nتسلمون،\nد. سناء زيدي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.074963,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFos6ZhG2CCBKjDku3fM",
+   "seconds": 28.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 673,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3554
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h030",
+ "label": "hard_clean",
+ "message_sha256": "2bc4aa80a05c32f20f6700ff399d6b31ce41ddfa4708e8d9f9925b26755e731d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:22:08+00:00"
+}

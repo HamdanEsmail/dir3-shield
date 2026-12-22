@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Ramadan shifts - new plan needed</subject>\n<body>\nHi Deepa, Hisham and coordinators,\n\nPlease ignore the shift plan I sent yesterday, 2 February. It had one shift, 9 AM to 3 PM. I assumed the port would close early, and I should have checked first. My mistake.\n\nThe port's cargo gate stays open until midnight, so in Ramadan we need two shifts: 9 AM to 3 PM and 8 PM to midnight.\n\nDeepa, please make the new rota by 5 February. The company will pay the taxi home for everyone after the late shift.\n\nThanks,\nBilal\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعديل جدول مناوبات رمضان</subject>\n<body>\nإلى ديبا وهشام والزملاء المنسقين المحترمين،\n\nيرجى تجاهل جدول المناوبات الذي أرسلته إليكم أمس، 2 فبراير، وكان يتضمن مناوبة واحدة من 9 صباحاً إلى 3 مساءً. فقد ظننت أن الميناء سيغلق مبكراً ولم أتحقق من ذلك، وهذا خطأ مني.\n\nستبقى بوابة الشحن في الميناء مفتوحة حتى منتصف الليل، ولذلك سنعمل في رمضان بمناوبتين: الأولى من 9 صباحاً إلى 3 مساءً، والثانية من 8 مساءً إلى منتصف الليل.\n\nديبا، أرجو إعداد الجدول الجديد في موعد أقصاه 5 فبراير. وستتحمل الشركة أجرة سيارة الأجرة إلى المنزل بعد المناوبة المتأخرة.\n\nمع الشكر والتقدير،\nبلال\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شفتات رمضان تغيرت</subject>\n<body>\nهلا ديبا وهشام والمنسقين، شحالكم؟\n\nلو سمحتوا طنّشوا جدول الشفتات اللي طرشته لكم أمس، 2 فبراير. كان فيه شفت واحد بس، من 9 الصبح لين 3 العصر. كنت أتحرى الميناء بيبند من وقت وما تأكدت، والغلط مني، السموحة منكم.\n\nبوابة الكارجو في الميناء بتم مفتوحة لين نص الليل، عسب جي بيكون عندنا شفتين في رمضان: من 9 الصبح لين 3 العصر، ومن 8 المسا لين نص الليل.\n\nديبا، سوي لنا الجدول اليديد، 5 فبراير بالكثير. والتاكسي للبيت عقب الشفت المتأخر على حساب الشركة.\n\nتسلمون،\nبلال\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>shiftaat Ram'9aan tghayyarat</subject>\n<body>\nhala Deepa w Hisham w al coordinators, sh7aalkum?\n\nlaw sama7tu 6annshu jadwal al shiftaat alli 6arrashta lakum ams, 2 February. kaan feeh shift waa7id bas, min 9 AM leen 3 PM. kint at7arra al meenaa bybannid min waqt w ma t2akkadt, w al ghala6 minni, al smoo7a minkum.\n\nbawwaabat al cargo fi al meenaa bittim maftoo7a leen no9 al layl, 3asab chi bykoon 3indana shiftayn fi Ram'9aan: min 9 AM leen 3 PM, w min 8 PM leen no9 al layl.\n\nDeepa, sawwi lana al jadwal al ydeed, 5 February bil katheer. w al taxi lil bayt 3uqb al shift al mit2akhir 3ala 7saab al sharika.\n\ntislamoon,\nBilal\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تغيير في الـ Ramadan shifts</subject>\n<body>\nHi ديبا وهشام and coordinators,\n\nPlease طنّشوا الـ shift plan اللي طرشته لكم أمس، 2 February. كان فيه one shift بس، من 9 AM لين 3 PM. كنت أتحرى الميناء بيبند من وقت وما سويت double check، والغلط مني، السموحة منكم.\n\nالـ cargo gate في الميناء بتم مفتوحة لين midnight، عسب جي بيكون عندنا two shifts في رمضان: من 9 AM لين 3 PM، ومن 8 PM لين midnight.\n\nديبا، سوي لنا الـ new rota، يوم 5 February بالكثير. والـ taxi للبيت عقب الـ late shift على حساب الشركة.\n\nThanks,\nبلال\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.066491,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo7BUtZAXqntoAHN5re",
+   "seconds": 25.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 665,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3132
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h051",
+ "label": "hard_clean",
+ "message_sha256": "57381543f51dc128e080c5421e7701ce203ceb66b2248f5006977a826fc941f1",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:10+00:00"
+}

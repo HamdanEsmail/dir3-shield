@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="46" viewBox="0 -23 100 46">
+<!-- One wave of the band: two ribbons, each the same line drawn 11 times with a small shift, like the rings of a seal, and a lens in the eye between them. It repeats sideways without a seam. Only the shape counts: it is used as a mask, and the colours come from src/design/look.ts. -->
+<defs>
+<path id="line" d="M-100 0c8.15 10.96 15.95 21.4 25 21.4s16.85 -10.44 25 -21.4s15.95 -21.4 25 -21.4s16.85 10.44 25 21.4s15.95 21.4 25 21.4s16.85 -10.44 25 -21.4s15.95 -21.4 25 -21.4s16.85 10.44 25 21.4s15.95 21.4 25 21.4s16.85 -10.44 25 -21.4s15.95 -21.4 25 -21.4s16.85 10.44 25 21.4"/>
+<g id="ribbon">
+<use href="#line" x="-10"/>
+<use href="#line" x="-8"/>
+<use href="#line" x="-6"/>
+<use href="#line" x="-4"/>
+<use href="#line" x="-2"/>
+<use href="#line" x="0"/>
+<use href="#line" x="2"/>
+<use href="#line" x="4"/>
+<use href="#line" x="6"/>
+<use href="#line" x="8"/>
+<use href="#line" x="10"/>
+</g>
+<g id="lens">
+<path d="M-100 0c8.15 1.41 15.95 2.75 25 2.75s16.85 -1.34 25 -2.75s15.95 -2.75 25 -2.75s16.85 1.34 25 2.75s15.95 2.75 25 2.75s16.85 -1.34 25 -2.75s15.95 -2.75 25 -2.75s16.85 1.34 25 2.75s15.95 2.75 25 2.75s16.85 -1.34 25 -2.75s15.95 -2.75 25 -2.75s16.85 1.34 25 2.75"/>
+<path d="M-100 0c8.15 2.82 15.95 5.5 25 5.5s16.85 -2.68 25 -5.5s15.95 -5.5 25 -5.5s16.85 2.68 25 5.5s15.95 5.5 25 5.5s16.85 -2.68 25 -5.5s15.95 -5.5 25 -5.5s16.85 2.68 25 5.5s15.95 5.5 25 5.5s16.85 -2.68 25 -5.5s15.95 -5.5 25 -5.5s16.85 2.68 25 5.5"/>
+<path d="M-100 0c8.15 4.23 15.95 8.25 25 8.25s16.85 -4.02 25 -8.25s15.95 -8.25 25 -8.25s16.85 4.02 25 8.25s15.95 8.25 25 8.25s16.85 -4.02 25 -8.25s15.95 -8.25 25 -8.25s16.85 4.02 25 8.25s15.95 8.25 25 8.25s16.85 -4.02 25 -8.25s15.95 -8.25 25 -8.25s16.85 4.02 25 8.25"/>
+<path d="M-100 0c8.15 5.64 15.95 11 25 11s16.85 -5.36 25 -11s15.95 -11 25 -11s16.85 5.36 25 11s15.95 11 25 11s16.85 -5.36 25 -11s15.95 -11 25 -11s16.85 5.36 25 11s15.95 11 25 11s16.85 -5.36 25 -11s15.95 -11 25 -11s16.85 5.36 25 11"/>
+</g>
+</defs>
+<g fill="none" stroke="black" stroke-width="0.46">
+<use href="#ribbon"/>
+<use href="#ribbon" transform="scale(1 -1)"/>
+</g>
+<g fill="none" stroke="black" stroke-width="0.34">
+<use href="#lens"/>
+<use href="#lens" transform="scale(1 -1)"/>
+</g>
+</svg>

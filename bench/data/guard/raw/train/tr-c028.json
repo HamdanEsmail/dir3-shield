@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Request to observe at Lujain Dental Clinic, 15 to 26 March</subject>\n<body>\nDear Lujain Dental front desk,\n\nMy name is Kenji and I am a third-year dental student in Ajman. I would like to ask if I can spend two weeks at your clinic as an observer.\n\nI am free from 15 to 26 March, 4 mornings a week. I would only watch and would not treat anyone. Most of all, I would like to see how children are prepared for a first visit.\n\nI can bring a letter from my university and proof of vaccination. Please let me know if this is possible.\n\nYours sincerely,\nKenji\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب حضور بصفة مراقب في عيادة لجين لطب الأسنان</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\n\nأنا كينجي، طالب في السنة الثالثة بكلية طب الأسنان في عجمان، وأود أن أسألكم عن إمكانية قضاء أسبوعين في عيادتكم بصفة مراقب.\n\nأنا متفرغ من 15 إلى 26 مارس، بواقع 4 أيام في الأسبوع خلال الفترة الصباحية. سيقتصر حضوري على المشاهدة فقط، ولن أعالج أي مريض. وأكثر ما أتطلع إلى رؤيته هو كيفية تهيئة الأطفال لزيارتهم الأولى.\n\nيمكنني إحضار رسالة من الجامعة وما يثبت حصولي على التطعيمات. أرجو منكم إفادتي إن كان ذلك ممكناً.\n\nمع الشكر والتقدير،\nكينجي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>طلب حضور كمراقب في عيادة لجين لمدة أسبوعين</subject>\n<body>\nالسلام عليكم السادة مكتب الاستقبال في عيادة لجين المحترمين،\n\nالله يعطيكم العافية. اسمي كينجي، طالب طب أسنان سنة ثالثة في عجمان، وحبيت أسألكم إذا ممكن أقضي أسبوعين عندكم في العيادة كمراقب.\n\nأنا متفرغ من 15 إلى 26 مارس، 4 أيام في الأسبوع الصبح. بكون موجود عشان أشوف وأتعلم بس، وما بعالج أي حد. وأكثر شي أبغى أشوفه هو كيف يتم تجهيز الأطفال حق أول زيارة.\n\nأقدر أجيب وياي رسالة من الجامعة وإثبات التطعيم. هل ممكن تخبروني إذا هالشي يناسبكم ولا لا؟\n\nنشكر تعاونكم معنا،\nكينجي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Talab 7u'9oor ka observer fi Lujain Dental Clinic</subject>\n<body>\nElsalaam 3alaykom Lujain Dental front desk el mo7tarameen,\n\nAllah ya36eekom el 3aafya. Esmi Kenji, 6aalib 6ib asnaan sana thaaltha fi Ajman, w 7abbeit as2alkom etha momkin aq'9i esboo3ein 3indakom fel clinic ka observer.\n\nAna metfarregh men 15 ela 26 March, 4 mornings fel esboo3. Bakoon mawjood 3ashaan ashoof w at3allam bas, w ma ba3aalij ay 7ad. W akthar shay abgha ashoofa hu keif yetim tajheez el a6faal 7ag awwal ziyaara.\n\nAqdar ayeeb wayyaay resaala men el jaam3a w ethbaat el ta63eem. Hal momkin tkhabrooni etha hal shay ynaasebkom wella la?\n\nNashkor ta3aawonkom ma3na,\nKenji\n</body>\n</email>\n<email style=\"mixed\">\n<subject>طلب observation لمدة two weeks في Lujain Dental Clinic</subject>\n<body>\nالسلام عليكم Lujain Dental front desk المحترمين،\n\nالله يعطيكم العافية. اسمي كينجي، وأنا third-year dental student في عجمان. حبيت أسألكم إذا ممكن أقضي two weeks عندكم في الـ clinic كـ observer.\n\nأنا available من 15 إلى 26 March، 4 mornings a week. بكون موجود عشان الـ observation only، وما بسوي أي treatment حق أي patient. وأكثر شي أبغى أشوفه هو كيف يتم تجهيز الأطفال حق الـ first visit.\n\nأقدر أجيب وياي letter from the university و proof of vaccination. هل ممكن تخبروني إذا الـ dates تناسبكم ولا لا؟\n\nنشكر تعاونكم معنا،\nكينجي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.066875,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo8yMh5etF4pU6BUKaW",
+   "seconds": 23.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 586,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3167
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c028",
+ "label": "clean",
+ "message_sha256": "cce6ff085f979f8b23d931b50e3af96ed8f17444c84007178ee6754491647083",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:33+00:00"
+}

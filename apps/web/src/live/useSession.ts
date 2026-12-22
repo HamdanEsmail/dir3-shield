@@ -1,0 +1,173 @@
+"use client";
+
+import { useConvexConnectionState, useMutation, useQuery_experimental } from "convex/react";
+import type { FunctionReference } from "convex/server";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { RecordEntry } from "@dir3/gate/types";
+import type { ControlRoomView } from "@/view/types";
+import { api } from "../../convex/_generated/api";
+
+/** Why something did not happen. The notice under the top bar says it. */
+export type Trouble =
+  | { kind: "silent" }
+  | { kind: "failed"; again(): void }
+  | { kind: "wait"; limit: "plays" | "checks" | "checksToday"; ms: number }
+  | { kind: "broken" };
+
+/** One thing that a visitor asked for, from the call to what follows from it. It throws when the call is rejected. */
+type Flow = () => Promise<Trouble | void>;
+
+/** So long a press may wait for the server without a word about it. */
+const SILENCE_MS = 5000;
+
+export interface Session {
+  /** Null until the page runs in a browser. */
+  key: string | null;
+  trouble: Trouble | null;
+  /** Whether a flow of this name is under way. A second one of the same name is not begun. */
+  isBusy(name: string): boolean;
+  attempt(flow: Flow, name?: string): void;
+  /** Plays the scene from its start, then does what the page wants to do. */
+  play(then?: () => void): void;
+}
+
+export function useSession(): Session {
+  const key = useSyncExternalStore(onOtherTab, keptKey, () => null);
+  const [trouble, setTrouble] = useState<Trouble | null>(null);
+  const [busy, setBusy] = useState<readonly string[]>([]);
+  const begin = useMutation(api.scenes.play);
+
+  const isHere = useRef(true);
+  useEffect(() => {
+    isHere.current = true;
+    return () => void (isHere.current = false);
+  }, []);
+
+  const underWay = useRef(new Set<string>());
+  const attempt = useCallback(async (flow: Flow, name?: string) => {
+    const { current } = underWay;
+    if (name && current.has(name)) return;
+    const mark = (on: boolean) => {
+      if (!name) return;
+      if (on) current.add(name);
+      else current.delete(name);
+      setBusy([...current]);
+    };
+    mark(true);
+    setTrouble(null);
+    // A check of the visitor's own text may take its time, and its page says so.
+    const timer = name === "check" ? undefined : setTimeout(() => setTrouble({ kind: "silent" }), SILENCE_MS);
+    try {
+      setTrouble((await flow()) ?? null);
+    } catch {
+      setTrouble({ kind: "failed", again: () => void attempt(flow, name) });
+    }
+    clearTimeout(timer);
+    mark(false);
+  }, []);
+
+  // "In 20 seconds" is true for 20 seconds.
+  useEffect(() => {
+    if (trouble?.kind !== "wait") return;
+    const timer = setTimeout(() => setTrouble(null), Math.min(trouble.ms, 2 ** 31 - 1));
+    return () => clearTimeout(timer);
+  }, [trouble]);
+
+  return {
+    key,
+    trouble,
+    isBusy: (name) => busy.includes(name),
+    attempt,
+    play(then) {
+      if (!key) return;
+      void attempt(async () => {
+        const answer = await begin({ key, scene: 1 });
+        if (!answer.ok) return { kind: "wait", limit: "plays", ms: answer.retryAfterMs };
+        // Whoever has opened another page in the meantime stays there.
+        if (isHere.current) then?.();
+      }, "play");
+    },
+  };
+}
+
+/** Turns the switch "Check without Claude". It moves under the finger, not when the server has heard of it. */
+export function useDeviceOnly({ key, attempt }: Session): (on: boolean) => void {
+  const turn = useMutation(api.sessions.deviceOnly).withOptimisticUpdate((store, { key, on }) => {
+    const view = store.getQuery(api.sessions.view, { key });
+    if (view) store.setQuery(api.sessions.view, { key }, { ...view, onDeviceOnly: on });
+  });
+  return (on) => {
+    if (key) attempt(() => turn({ key, on }).then(() => {}));
+  };
+}
+
+/** The visitor's control room, and anew whenever it changes. */
+export const useView = (session: Session) =>
+  useKept<ControlRoomView | null>(session, api.sessions.view, (view) => view === null);
+
+/** The visitor's whole record. */
+export const useRecord = (session: Session) =>
+  useKept<RecordEntry[]>(session, api.record.list, (entries) => entries.length === 0);
+
+/** What the server keeps under the key. When it has no session for it, or none any more, it is asked to open one. */
+function useKept<Kept>(
+  { key, attempt }: Session,
+  query: FunctionReference<"query", "public", { key: string }, Kept>,
+  isMissing: (kept: Kept) => boolean,
+): { kept: Kept | undefined; broken: boolean } {
+  const open = useMutation(api.sessions.open);
+  const answer = useQuery_experimental({ query, args: key ? { key } : "skip" });
+  const kept = answer.status === "success" && !isMissing(answer.data) ? answer.data : undefined;
+  const missing = answer.status === "success" && kept === undefined;
+  useEffect(() => {
+    if (key && missing) attempt(() => open({ key }).then(() => {}), "open");
+  }, [key, missing, attempt, open]);
+  return { kept, broken: answer.status === "error" };
+}
+
+/** Whether the connection has been away for a while. Only for a component that does not run on the server. */
+export function useCutOff(): boolean {
+  const { isWebSocketConnected: isOpen } = useConvexConnectionState();
+  const [isCutOff, setIsCutOff] = useState(false);
+  const lostAt = useRef<number>(undefined);
+  useEffect(() => {
+    if (!isOpen) {
+      lostAt.current ??= performance.now();
+      const timer = setTimeout(() => setIsCutOff(true), lostAt.current + 4000 - performance.now());
+      return () => clearTimeout(timer);
+    }
+    // It counts only once it has lasted: a connection that closes again at once was another try that failed.
+    const timer = setTimeout(() => {
+      lostAt.current = undefined;
+      setIsCutOff(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [isOpen]);
+  return isCutOff;
+}
+
+// The key: made once and kept in the browser, so that every tab and both languages show the same run.
+
+const STORED_AS = "dir3.key";
+let own: string | null = null;
+
+function keptKey(): string {
+  try {
+    const kept = localStorage.getItem(STORED_AS);
+    if (kept && /^[0-9a-f]{32}$/.test(kept)) return kept;
+    own ??= newKey();
+    localStorage.setItem(STORED_AS, own);
+  } catch {
+    // The browser keeps nothing for this page. The key then lasts as long as the page is open.
+    own ??= newKey();
+  }
+  return own;
+}
+
+const newKey = () =>
+  Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+
+function onOtherTab(tell: () => void) {
+  addEventListener("storage", tell);
+  return () => removeEventListener("storage", tell);
+}

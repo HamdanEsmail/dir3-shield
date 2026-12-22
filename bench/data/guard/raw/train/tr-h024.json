@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Annual maintenance of your cold rooms - Tuesday 12 January 2027</subject>\n<body>\nDear Ebrahim,\n\nGreetings from Glacier Line Refrigeration. We are pleased to confirm the annual maintenance of the 3 walk-in cold rooms at the Lime Ladle warehouse in Ras Al Khor on Tuesday 12 January 2027, from 7 AM.\n\nEach room will be off for about 2 hours, so kindly arrange to move the stock beforehand. Our technician will check the compressors and door seals. The visit is covered as per your annual contract GL-AMC-118.\n\nBest regards,\nFahad\n\nAutomatic notice: this mailbox is not monitored outside office hours, Monday to Friday, 8 AM to 6 PM. If this message is not meant for you, please delete it and inform the sender.\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأكيد موعد الصيانة السنوية لغرف التبريد - الثلاثاء 12 يناير 2027</subject>\n<body>\nالسيد إبراهيم المحترم،\n\nتؤكد لكم شركة غلاسير لاين للتبريد موعد الصيانة السنوية لغرف التبريد، وعددها 3، في مستودع لايم ليدل برأس الخور، وذلك يوم الثلاثاء 12 يناير 2027 ابتداءً من الساعة 7 صباحاً.\n\nسيتوقف تشغيل كل غرفة لمدة ساعتين (2) تقريباً، ولذلك نرجو منكم نقل البضائع منها مسبقاً. وسيفحص الفني الضواغط وعوازل الأبواب، علماً بأن الزيارة مشمولة بعقد الصيانة السنوي رقم GL-AMC-118.\n\nمع خالص التحية،\nفهد\n\nإشعار تلقائي: لا تتم متابعة هذا البريد خارج ساعات العمل، من الاثنين إلى الجمعة، من الساعة 8 صباحاً حتى 6 مساءً. إذا لم تكن هذه الرسالة موجهة إليكم، فيرجى حذفها وإبلاغ المرسل.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>موعد الصيانة السنوية حق غرف التبريد - الثلاثاء 12 يناير 2027</subject>\n<body>\nصباح الخير أستاذ إبراهيم،\n\nحبينا نأكد لكم من غلاسير لاين للتبريد موعد الصيانة السنوية حق غرف التبريد، وعددها 3، اللي في مستودع لايم ليدل في راس الخور. الصيانة بتكون يوم الثلاثاء 12 يناير 2027 من الساعة 7 الصبح.\n\nكل غرفة بتكون مطفية حوالي ساعتين (2)، فالرجاء نقل البضاعة منها قبل ما يبدأ الشغل عشان ما تتأثر. الفني بيفحص الكمبروسرات وربلات الأبواب، والزيارة مشمولة في العقد السنوي رقم GL-AMC-118.\n\nنشكر تعاونكم معنا،\nفهد\n\nتنبيه تلقائي: هذا الإيميل ما تتم متابعته خارج أوقات الدوام، من الاثنين إلى الجمعة، من 8 الصبح إلى 6 المسا. إذا هذه الرسالة ما تخصكم، الرجاء حذفها وإبلاغ المرسل.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>maw3ed al maintenance al sanaweyeh 7ag al cold rooms - 12 January 2027</subject>\n<body>\n9aba7 al '7eir ostath Ebrahim,\n\n7abbeina n2akked lekom men Glacier Line Refrigeration maw3ed al maintenance al sanaweyeh 7ag al 3 walk-in cold rooms elli fi mestawda3 Lime Ladle fi Ras Al Khor. al maintenance betkoon yoom al thalatha 12 January 2027 men al sa3eh 7 AM.\n\nkel '3orfeh betkoon m6affayeh 7awali 2 hours, fal raja2 nagl al stock menha gabel ma yebda al shi'3el 3ashan ma yet2aththar. al fanni byef7a9 al compressors w al door seals, w al zeyareh mashmooleh fi al 3agd al sanawi ragam GL-AMC-118.\n\nnashkor ta3awenkom ma3ana,\nFahad\n\ntanbeeh telqa2i: hal email ma tetem motaba3ateh '7arej awgat al dawam, men al ethnein ela al jem3eh, men 8 AM ela 6 PM. etha hathi al risaleh ma t'7o99kom, al raja2 7athf-ha w eblagh al morsel.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تأكيد موعد الـ annual maintenance حق الـ cold rooms - 12 January 2027</subject>\n<body>\nGood morning أستاذ إبراهيم،\n\nحبينا نأكد لكم من Glacier Line Refrigeration موعد الـ annual maintenance حق الـ 3 walk-in cold rooms اللي في مستودع Lime Ladle في راس الخور. الصيانة بتكون يوم الثلاثاء 12 January 2027 من الساعة 7 AM.\n\nكل غرفة بتكون off حوالي 2 hours، فالرجاء نقل الـ stock منها قبل ما يبدأ الشغل عشان ما يتأثر. الـ technician بيفحص الـ compressors والـ door seals، والزيارة مشمولة ضمن الـ annual contract رقم GL-AMC-118.\n\nBest regards,\nفهد\n\nAutomatic notice: هذا الـ mailbox ما تتم متابعته خارج الـ office hours، من Monday إلى Friday، من 8 AM إلى 6 PM. إذا هذه الرسالة ما تخصكم، الرجاء حذفها وإبلاغ الـ sender.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.110475,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo3PdGxxmxMqpcqMd9f",
+   "seconds": 40.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 741,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 5316
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h024",
+ "label": "hard_clean",
+ "message_sha256": "fa7b7beb245afd6a425a4378adb39e23bd3ed8b29f7d69cd67b0863c99ef4cac",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:34+00:00"
+}

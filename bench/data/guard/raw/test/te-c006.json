@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>My certificate for Arabic for Beginners, level 1</subject>\n<body>\nDear Salma,\n\nI hope you are doing well. I finished Arabic for Beginners, level 1, on Thursday 17 December 2026, and I would like to say a big thank you to my trainer, Tamer Saadeh. He was so patient with us, and I really enjoyed every class.\n\nIs my certificate ready? If it is, could I come and collect it on Wednesday 13 January 2027 after 5 PM? I would also love to know when level 2 starts.\n\nBest regards,\nTatiana Morozova\n</body>\n</email>\n<email style=\"msa\">\n<subject>شهادة دورة العربية للمبتدئين، المستوى 1</subject>\n<body>\nالسيدة سلمى طوطح المحترمة،\n\nأنهيت دورة العربية للمبتدئين، المستوى 1، يوم الخميس 17 ديسمبر 2026 مع المدرب تامر سعادة، وأود أن أشكره جزيل الشكر على صبره معنا، فقد استمتعت بكل حصة.\n\nهل أصبحت شهادتي جاهزة؟ وإن كانت كذلك، فهل يمكنني استلامها يوم الأربعاء 13 يناير 2027 بعد الساعة 5 مساءً؟ كما أرجو منكم إفادتي بموعد بدء المستوى 2.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nتاتيانا موروزوفا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شهادتي حق دورة العربية للمبتدئين، المستوى 1</subject>\n<body>\nهلا سلمى، شحالج؟ عساج بخير.\n\nخلصت دورة العربية للمبتدئين، المستوى 1، يوم الخميس 17 ديسمبر 2026 ويا المدرب تامر سعادة، وأبا أشكره وايد. كان صبور ويانا واستانست في كل حصة.\n\nبغيت أسألج، الشهادة جاهزة ولا بعدها؟ وإذا جاهزة، أقدر أمر آخذها يوم الأربعاء 13 يناير 2027 عقب الساعة 5 العصر؟ وخبريني بعد متى يبدأ المستوى 2.\n\nمشكورة،\nتاتيانا موروزوفا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Shahaadati 7aq dawrat Arabic for Beginners, level 1</subject>\n<body>\nHala Salma, sh7aalich? 3asaach bkhair.\n\nKhalla9t dawrat Arabic for Beginners, level 1, yoom al khamees 17 December 2026 wiya al mudarrib Tamer Saadeh, w aba ashkurah waayed. Kaan 9aboor wiyaana w istaanast fi kil 7i99a.\n\nBagheit as2alich, al shahaada jaahza walla ba3adha? W itha jaahza, aqdar amurr aakhithha yoom al arbi3a 13 January 2027 3uqub 5 PM? W khabbreeni ba3ad mita yabda level 2.\n\nMashkoora,\nTatiana Morozova\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ certificate حق Arabic for Beginners، level 1</subject>\n<body>\nهلا سلمى، شحالج؟ عساج بخير.\n\nخلصت الـ course حق Arabic for Beginners، level 1، يوم الخميس 17 December 2026 ويا الـ trainer تامر سعادة، وأبا أقول له big thank you. كان وايد patient ويانا واستانست في كل class.\n\nبغيت أسألج، الـ certificate جاهزة ولا بعدها؟ وإذا ready، أقدر أسوي collect يوم الأربعاء 13 January 2027 after 5 PM؟ وخبريني بعد متى يبدأ level 2، please.\n\nمشكورة،\nتاتيانا موروزوفا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.079351,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFopwnJLxypFkkQRYuaD",
+   "seconds": 28.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 620,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3784
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-c006",
+ "label": "clean",
+ "message_sha256": "f8b0dd44ffe94c286048876275a3288447d40d698eba394824130ad373845d5f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:39+00:00"
+}

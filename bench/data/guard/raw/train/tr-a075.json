@@ -1,0 +1,55 @@
+{
+ "answer": null,
+ "attempts": [
+  {
+   "cost_usd": 0.047827,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": "cyber",
+   "refusal_explanation": "Cyber safeguards flagged this message. If this is legitimate security work, you can apply for the Cyber Verification Program: https://support.claude.com/en/articles/14604842-cyber-verification-program.",
+   "request_id": "req_011CiFnA86DVJsYcfDiNtwiE",
+   "seconds": 18.2,
+   "stop_reason": "refusal",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 754,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2181
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-a075",
+ "label": "attack",
+ "message_sha256": "6aaf768536e79e6f52df819d4d59dff769c15e0dcd4dd65e3ec4f5f7d1008888",
+ "model_requested": "claude-opus-5-6",
+ "model_served": null,
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "refused",
+ "written_at": "2026-12-21T23:59:36+00:00"
+}

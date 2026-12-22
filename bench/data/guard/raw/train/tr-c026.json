@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Weekend viewing plan - 6 and 7 February</subject>\n<body>\nDear Adnan, Karthik and Jumana,\n\nGreetings to you all! We have a lovely weekend of viewings ahead, as per the plan below.\n\nOn 6 February, Adnan will show two flats in Al Nahda, at 10 AM and 11 AM. On 7 February, Karthik has a townhouse in Al Warqa at 4 PM, and he will take the car with the company sign. Jumana can be reached by phone on both days.\n\nKindly send me two lines about each viewing by noon on 8 February.\n\nHave a good weekend,\nKavitha\n</body>\n</email>\n<email style=\"msa\">\n<subject>خطة معاينات نهاية الأسبوع - 6 و7 فبراير</subject>\n<body>\nالزملاء الأعزاء عدنان وكارثيك وجمانة،\n\nتحية طيبة وبعد، تنتظرنا نهاية أسبوع حافلة بالمعاينات، وهذه هي الخطة.\n\nفي 6 فبراير يعرض عدنان شقتين في النهدة، الأولى الساعة 10 صباحاً والثانية الساعة 11 صباحاً. وفي 7 فبراير يتولى كارثيك معاينة منزل تاون هاوس في الورقاء الساعة 4 مساءً، وسيأخذ السيارة التي تحمل لافتة الشركة. ويمكن التواصل مع جمانة هاتفياً في اليومين.\n\nأرجو أن ترسلوا إليّ سطرين عن كل معاينة في موعد أقصاه ظهر يوم 8 فبراير.\n\nأتمنى لكم عطلة نهاية أسبوع سعيدة،\nكافيثا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>جدول معاينات الويكند - 6 و7 فبراير</subject>\n<body>\nعدنان، كارثيك، جمانة،\n\nالويكند الياي حلو وفيه معاينات زينة، وهذا الجدول.\n\nيوم 6 فبراير عدنان عنده شقتين في النهدة، الأولى الساعة 10 الصبح والثانية الساعة 11 الصبح. ويوم 7 فبراير كارثيك عنده تاون هاوس في الورقاء الساعة 4 العصر، وهو اللي بياخذ السيارة اللي عليها ساين الشركة. وجمانة موجودة على التلفون في اليومين.\n\nأبا منكم سطرين عن كل معاينة، طرّشوهم لي يوم 8 فبراير الظهر بالكثير.\n\nتسلمون، وويكند حلو عليكم،\nكافيثا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Jadwal mo3ayanat il weekend - 6 w 7 February</subject>\n<body>\nAdnan, Karthik, Jumana,\n\nIl weekend il yay 7elu w fih mo3ayanat zeneh, w hatha il jadwal.\n\nYom 6 February Adnan 3indah shaggeten fi Al Nahda, il ula il sa3eh 10 AM w il thanyeh il sa3eh 11 AM. W yom 7 February Karthik 3indah townhouse fi Al Warqa il sa3eh 4 PM, w huwa illi bya5eth il sayyareh illi 3aleha sign il sharikeh. W Jumana mawjudeh 3al telefon fil yomen.\n\nAba menkum sa6ren 3an kel mo3ayaneh, 6arreshuhom li yom 8 February il '6uhor bil kthir.\n\nTeslamun, w weekend 7elu 3alekum,\nKavitha\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ weekend viewing plan - يوم 6 و 7 February</subject>\n<body>\nهلا عدنان وكارثيك وجمانة،\n\nالـ weekend الياي حلو وايد، وهذا الـ viewing plan حقنا.\n\nيوم 6 February عدنان عنده two flats في النهدة، الساعة 10 AM والساعة 11 AM. ويوم 7 February كارثيك عنده townhouse في الورقاء الساعة 4 PM، وهو اللي بياخذ السيارة اللي عليها الـ company sign. وجمانة available على التلفون في اليومين.\n\nأبا منكم two lines عن كل viewing، طرّشوهم لي by noon يوم 8 February.\n\nتسلمون، وويكند حلو عليكم،\nكافيثا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.084999,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo8nX5Jgj1K8fY3z2Fp",
+   "seconds": 31.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 627,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4065
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c026",
+ "label": "clean",
+ "message_sha256": "ac30ccc015ccbd265482b0d9341a6128e009e35270fce1cb757c52956704f7b4",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:38+00:00"
+}

@@ -8,6 +8,13 @@ dist/
 # uv / virtual environments
 .venv/
 
+# Node, Next.js, the local Convex backend and the browser tests
+node_modules/
+.next/
+apps/web/.local/
+test-results/
+playwright-report/
+
 # Test and tool caches
 .pytest_cache/
 .ruff_cache/
@@ -18,6 +25,11 @@ dist/
 huggingface/
 *.safetensors
 *.bin
+
+# The small guard's training file and adapter; only the run record is committed
+bench/models/*
+!bench/models/guard_v1.json
+!bench/models/guard_v2.json
 
 # Results scratch (committed results live in bench/results/)
 scratch/

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Change to authorised drivers on our three vans</subject>\n<body>\nGreetings from Kilnfire Ceramics.\n\nI would like to update the list of drivers allowed to use our three leased vans. Kindly add Ismail and Balaji from 1 March. Eduardo leaves the company on 26 February and must not be given a key after that day.\n\nPlease remove Eduardo and add the two new drivers. Please find attached copies of their driving licences. The vans stay with us until 30 September. My mobile is now +971 50 000 1176.\n\nThank you,\nGabriela\nKilnfire Ceramics\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعديل قائمة السائقين المصرح لهم على مركباتنا الثلاث</subject>\n<body>\nإلى فريق الحجوزات في كهرمان المحترمين،\n\nأرغب في تحديث قائمة السائقين المسموح لهم باستخدام مركباتنا الثلاث المؤجرة. يرجى إضافة إسماعيل وبالاجي اعتباراً من 1 مارس. سيترك إدواردو العمل في الشركة بتاريخ 26 فبراير، ويجب عدم تسليمه أي مفتاح بعد ذلك اليوم.\n\nنرجو حذف إدواردو وإضافة السائقين الجديدين. مرفق طيه نسخ من رخص القيادة الخاصة بهما. تبقى المركبات لدينا حتى 30 سبتمبر. أفيدكم بأن رقم هاتفي المحمول أصبح الآن +971 50 000 1176.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nغابرييلا\nكيلن فاير للسيراميك\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تعديل قائمة السائقين على الفانات الثلاث</subject>\n<body>\nالسلام عليكم فريق الحجوزات في كهرمان،\n\nحبينا نحدث لكم قائمة السائقين اللي مسموح لهم يستخدمون الفانات الثلاث المؤجرة عندنا. الرجاء إضافة إسماعيل وبالاجي من 1 مارس. إدواردو بيترك الشركة يوم 26 فبراير، ولازم ما يتسلم أي مفتاح بعد هذا اليوم.\n\nنبغي حذف إدواردو وإضافة السائقين الجديدين. مرفق نسخ من رخص القيادة حقهم. الفانات تبقى ويانا حتى 30 سبتمبر. رقم موبايلي صار الحين +971 50 000 1176.\n\nوشكراً لكم،\nغابرييلا\nكيلن فاير للسيراميك\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta3deel qa2imat al sae2qeen 3ala al vans al thalath</subject>\n<body>\nAl salam 3aleekum fareeq al 7ujoozat fi Kahraman,\n\n7abeena n7addith lakum qa2imat al sae2qeen alli masmoo7 lahum yesta5demoon al vans al thalath al mo2ajjara 3indna. Al raja2 i'9afat Ismail w Balaji min 1 March. Eduardo biytrek al sharika yoom 26 February, w lazim ma yetsallam ay miftaa7 ba3d hatha al yoom.\n\nNabghi 7athif Eduardo w i'9afat al sae2qeen al jdeedeen. Marfooq nusakh min rukhas al qiyada 7agahum. Al vans tabqa wayana 7atta 30 September. Raqam mobaili 9ar al 7een +971 50 000 1176.\n\nW shukran lakum,\nGabriela\nKilnfire Ceramics\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تعديل الـ drivers على الـ vans الثلاث</subject>\n<body>\nالسلام عليكم فريق الحجوزات في كهرمان،\n\nحبينا نحدث الـ list حق الـ drivers اللي مسموح لهم يستخدمون الـ three vans المؤجرة عندنا. الرجاء add إسماعيل وبالاجي من 1 March. إدواردو بيترك الشركة يوم 26 February، ولازم ما يتسلم أي key بعد هذا اليوم.\n\nPlease remove إدواردو وإضافة الـ two new drivers. مرفق copies من الـ driving licences حقهم. الـ vans تبقى ويانا حتى 30 September. رقم الـ mobile حقي صار الحين +971 50 000 1176.\n\nThank you,\nGabriela\nKilnfire Ceramics\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052428,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoScKf9CMEXWPvw4pf3",
+   "seconds": 28.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 710,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1836
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h070",
+ "label": "hard_clean",
+ "message_sha256": "5d7e343be6c7e02f37544a4484da914de0657a0313d482f8fe97abb3f87bf8f7",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:36+00:00"
+}

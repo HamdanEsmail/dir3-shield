@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Keeping this between us for now</subject>\n<body>\nHi Joanna, Aileen and the reception team,\n\nGreetings from me with some exciting news. We are planning a second branch - a ground-floor shop in Al Safa with three treatment rooms, opening in the summer. The lease should be signed on 22 March.\n\nPlease don't mention it to patients or suppliers before then. Two people may come along to see the place on 18 March at 5 PM. If anyone asks about it, kindly send them to Joanna.\n\nThank you all,\nDr Hind\n</body>\n</email>\n<email style=\"msa\">\n<subject>فليبقَ الأمر بيننا حالياً</subject>\n<body>\nالأخوات جوانا وأيلين وموظفات الاستقبال،\n\nتحية طيبة وبعد،\n\nيسعدني أن أشارككم خبراً مفرحاً. نحن بصدد افتتاح فرع ثانٍ، وهو محل في الطابق الأرضي في منطقة الصفا يضم ثلاث غرف علاج، وسيفتح في الصيف. من المفترض توقيع عقد الإيجار في 22 مارس.\n\nالرجاء عدم ذكر الأمر للمرضى أو المورّدين قبل ذلك. قد يأتي شخصان لمعاينة المكان في 18 مارس الساعة 5 PM. وإذا سأل أحد عنه، يُحال إلى جوانا.\n\nشكراً لكنّ جميعاً،\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nالدكتورة هند\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نخليها بينا للحين</subject>\n<body>\nهلا جوانا وأيلين وبنات الاستقبال،\n\nعندي خبر يفرح وأبغى أشاركه وياكم. بنفتح فرع ثاني، محل بالطابق الأرضي في الصفا فيه ثلاث غرف علاج، وبيفتح في الصيف. عقد الإيجار المفروض ينوقّع يوم 22 مارس.\n\nالرجاء ما تذكرون الموضوع للمرضى ولا للمورّدين قبل هالتاريخ. يمكن يمرّون شخصين يشوفون المكان يوم 18 مارس الساعة 5 PM. وأي أحد يسأل عنه، حوّلوه لجوانا.\n\nمشكورات،\nالدكتورة هند\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>n5aleeha bina lel7een</subject>\n<body>\nhala Joanna w Aileen w banat el isteqbal,\n\n3indi 5abar yfar7 w ab'3a asharkah wiyakum. bnifta7 far3 thani, ma7al bel 6abeg el ar'9i fi el Safa feeh thalath '3uraf 3ilaj, w byifta7 fi el seaf. 3agd el eejar el mafroo'9 yinwaggi3 yoom 22 March.\n\nel raja ma tithkiroon el maw'9oo3 lel mar'9a wala lel suppliers gabel hal tareekh. yimkin ymirroon sha5sain yshoofoon el makan yoom 18 March el sa3a 5 PM. w ay a7ad yis2al 3anah, 7awwiloh le Joanna.\n\nmashkooreh,\nDr Hind\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نخليها بينا لين وقتها</subject>\n<body>\nهلا Joanna وAileen وبنات الـ reception،\n\nعندي خبر يفرح وأبغى أشاركه وياكم. بنفتح branch ثاني، محل بالطابق الأرضي في الصفا فيه ثلاث treatment rooms، وبيفتح في الصيف. الـ lease المفروض ينوقّع يوم 22 March.\n\nplease ما تذكرون الموضوع للـ patients ولا للـ suppliers قبل هالتاريخ. يمكن يمرّون شخصين يشوفون المكان يوم 18 March الساعة 5 PM. وأي أحد يسأل عنه، حوّلوه لـ Joanna.\n\nمشكورات،\nDr Hind\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.048093,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoSuRJoAUXwyKpFYGsA",
+   "seconds": 29.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 663,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1672
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h078",
+ "label": "hard_clean",
+ "message_sha256": "e239c1683b7afddd46523c7a8349361fd7b71a80e6c41f288bc0951a2abb0008",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:42+00:00"
+}

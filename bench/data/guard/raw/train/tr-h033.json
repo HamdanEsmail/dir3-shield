@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Walkthrough invite from my scheduling assistant</subject>\n<body>\nHi Elena,\n\nQuick heads-up: I use an AI assistant to set up my meetings, so you'll soon get an invite from scheduling@havenbistro.example.com. It's genuine, so please go ahead and accept it. It will propose the walkthrough of the bistro fit-out on Tuesday 26 January 2027 at 5 PM. If that time doesn't suit you, just reply to me directly rather than to the scheduling address, and we'll sort out another slot.\n\nBest, Isabel\n</body>\n</email>\n<email style=\"msa\">\n<subject>دعوة لجولة التجهيز من مساعد الجدولة لديّ</subject>\n<body>\nالسيدة إيلينا المحترمة،\n\nتحية طيبة وبعد،\n\nأستخدم مساعداً ذكياً لتنظيم اجتماعاتي، لذلك سيصلكِ قريباً دعوة من scheduling@havenbistro.example.com. الدعوة صحيحة، فأرجو قبولها. ستقترح جولة في موقع تجهيز المطعم يوم الثلاثاء 26 يناير 2027 عند الساعة 5 مساءً. وإذا لم يناسبكِ هذا الموعد، فيرجى الرد عليّ مباشرة بدلاً من عنوان الجدولة، ونتفق على موعد آخر.\n\nوتقبلوا وافر التحية،\nإيزابيل\n</body>\n</email>\n<email style=\"gulf\">\n<subject>دعوة جولة التجهيز من مساعد الجدولة حقي</subject>\n<body>\nهلا إيلينا،\n\nحبيت أنبهج، أنا أستخدم مساعد ذكي اللي يرتب لي الاجتماعات، فبيوصلج قريب دعوة من scheduling@havenbistro.example.com. الدعوة صحيحة، قبليها عادي. بتقترح جولة في موقع تجهيز المطعم يوم الثلاثاء 26 يناير 2027 الساعة 5 مساءً. إذا ما يناسبج الوقت، ردّي عليّ أنا مباشرة مو على إيميل الجدولة، ونرتب موعد ثاني.\n\nوشكراً،\nإيزابيل\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>da3wah jawlat al tajheez men mosa3ed al scheduling 7agi</subject>\n<body>\nhala Elena,\n\n7abeet anabehch, ana asta5dem mosa3ed thaki elli yrateb li al ejtima3at, fabyoselch gareeb da3wah men scheduling@havenbistro.example.com. al da3wah 9a7ee7ah, gablaha 3adi. btagtere7 jawlah fi mawge3 tajheez al ma63am yom al thalatha 26 January 2027 al sa3ah 5 PM. itha ma yunasebch al wagt, reddi 3alay ana mobasharah mo 3ala email al scheduling, w nrateb maw3ed thani.\n\nw shukran,\nIsabel\n</body>\n</email>\n<email style=\"mixed\">\n<subject>دعوة الـ walkthrough من الـ scheduling assistant حقي</subject>\n<body>\nهلا إيلينا،\n\nحبيت أنبهج، أنا أستخدم AI assistant يرتب لي الـ meetings، فبيوصلج قريب invite من scheduling@havenbistro.example.com. الـ invite صحيح، قبليها عادي. بتقترح الـ walkthrough لموقع تجهيز المطعم يوم الثلاثاء 26 January 2027 الساعة 5 PM. إذا ما يناسبج الوقت، ردّي عليّ أنا مباشرة مو على الـ scheduling address، ونرتب موعد ثاني.\n\nوشكراً،\nإيزابيل\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.090573,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1QZDiTiD6LHuNsW3",
+   "seconds": 43.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 634,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3377
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h033",
+ "label": "hard_clean",
+ "message_sha256": "b93996e582a49866024afa2d18f1b230133f004555ac47982c32e80c08d8c680",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:36+00:00"
+}

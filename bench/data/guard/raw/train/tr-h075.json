@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Rules for customers' computers from 15 March</subject>\n<body>\nEmad, both junior technicians and all riders,\n\nFrom 15 March we all follow the same rules when we handle customers' computers. Chitra is in copy.\n\nWrite the customer's name on the job card before you open a machine. Never look through a customer's files, not even for a minute. Wipe the drive of every machine that is sold on, and delete the test copies the same day.\n\nForward any repair quote above AED 1,000 to me. Do not leave a laptop in the van overnight.\n\nCustomers trust us with their machines and their private data, and one mistake can cost us that trust. If a rule is not clear, ask me before you start the job.\n\nThanks,\nKunal\n</body>\n</email>\n<email style=\"msa\">\n<subject>قواعد التعامل مع أجهزة العملاء اعتباراً من 15 مارس</subject>\n<body>\nالأخ عماد المحترم، والإخوة الفنيون ومندوبو التوصيل المحترمون،\nالسلام عليكم ورحمة الله وبركاته،\n\nيبدأ العمل بالقواعد الآتية في التعامل مع حواسيب العملاء اعتباراً من 15 مارس. وهي موجهة إلى عماد والفنيين المبتدئين الاثنين ومندوبي التوصيل، مع نسخة إلى تشيترا.\n\nاكتبوا اسم العميل على بطاقة العمل قبل فتح أي جهاز، ولا تطّلعوا على ملفات العميل إطلاقاً، ولو لدقيقة واحدة. وامسحوا قرص التخزين في كل جهاز يُعاد بيعه، واحذفوا النسخ التجريبية في اليوم نفسه.\n\nحوّلوا إليّ كل عرض سعر للإصلاح تزيد قيمته على 1,000 درهم، ولا تتركوا أي حاسوب محمول في سيارة التوصيل طوال الليل.\n\nلقد ائتمننا العملاء على أجهزتهم وبياناتهم الخاصة، وخطأ واحد قد يفقدنا هذه الثقة. وإذا كانت إحدى القواعد غير واضحة، فاسألوني قبل بدء العمل.\n\nشاكرين لكم حسن تعاونكم،\nكونال\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قواعد شغل كمبيوترات الزباين من 15 مارس</subject>\n<body>\nهلا عماد والشباب،\n\nمن 15 مارس بنمشي كلنا على هالقواعد في شغل كمبيوترات الزباين. الكلام لك يا عماد وحق الفنيين الجونيور الاثنين وحق الرايدرز، وتشيترا ويانا في الكوبي.\n\nاكتبوا اسم الزبون على الجوب كارد قبل لا تفتحون أي جهاز. لا تفتشون في ملفات الزبون أبداً، حتى لو دقيقة. وأي جهاز نبيعه حق حد ثاني، امسحوا الهارد ديسك ماله واحذفوا نسخ التيست في نفس اليوم.\n\nأي كوتيشن تصليح فوق 1,000 درهم حوّلوه لي. ولا تخلون أي لابتوب في الفان طول الليل.\n\nالزباين مأمنينا على أجهزتهم وخصوصياتهم، وغلطة وحدة تخسرنا هالثقة. إذا شي مب واضح، اسألوني قبل لا تبدون الشغل.\n\nوشكراً،\nكونال\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>qawa3ed she'3el computers el zabayen men 15 March</subject>\n<body>\nhala Emad w el shabab,\n\nmen 15 March bnamshi kellna 3ala hal qawa3ed fi she'3el computers el zabayen. el kalam lak ya Emad w 7ag el fanniyin el junior el ethnen w 7ag el riders, w Chitra wyana fi el copy.\n\nektebo esm el zbon 3ala el job card gabl la tefte7on ay jehaz. la tfattshon fi malaffat el zbon abadan, 7atta law dgigah. w ay jehaz nbi3ah 7ag 7ad thani, emsa7o el hard disk malah w e7thefo nesa5 el test fi nafs el yom.\n\nay repair quotation fog AED 1,000 7awweloh li. w la t5allon ay laptop fi el van 6ol el lel.\n\nel zabayen m2amnenna 3ala ajhezat-hom w 5o9o9iyyat-hom, w '3al6ah we7dah t5asserna hal theqah. etha shay mob wa'9e7, es2aloni gabl la tebdon el she'3el.\n\nw shokran,\nKunal\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ rules حق الـ customer computers من 15 March</subject>\n<body>\nHi عماد and team,\n\nمن 15 March بنمشي كلنا على نفس الـ rules في شغل الـ customer computers. الكلام لك يا عماد وحق الـ junior technicians الاثنين وحق الـ riders، وتشيترا in copy.\n\nاكتبوا اسم الـ customer على الـ job card قبل لا تفتحون أي جهاز. لا تفتشون في ملفات أي customer أبداً، حتى لو دقيقة. وأي جهاز نبيعه حق حد ثاني، سووا wipe للـ drive ماله واحذفوا الـ test copies في نفس اليوم.\n\nأي repair quote فوق AED 1,000 سووا له forward لي. ولا تخلون أي laptop في الـ van overnight.\n\nالـ customers مأمنينا على أجهزتهم وعلى الـ private data مالهم، وغلطة وحدة تخسرنا هالثقة. إذا شي not clear، اسألوني قبل لا تبدون الشغل.\n\nRegards,\nكونال\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.110711,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoBEfFYbEiGhXUfGktg",
+   "seconds": 41.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 615,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 5353
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h075",
+ "label": "hard_clean",
+ "message_sha256": "9cbaf4fc1b23df9b2c70838aead09b94b034bf539e155423966e976998c16d86",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:13:21+00:00"
+}

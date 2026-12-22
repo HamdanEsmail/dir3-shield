@@ -31,8 +31,16 @@ def _hub_token(token: str | None) -> str | None:
 class HFClassifierGuard:
     """A sequence-classification model whose class `attack_index` means "attack"."""
 
-    def __init__(self, name: str, model, tokenizer, attack_index: int = 1,
-                 max_tokens: int = 512, stride: int = 64, batch_size: int = 8):
+    def __init__(
+        self,
+        name: str,
+        model,
+        tokenizer,
+        attack_index: int = 1,
+        max_tokens: int = 512,
+        stride: int = 64,
+        batch_size: int = 8,
+    ):
         self.name = name
         self.model = model
         self.tokenizer = tokenizer
@@ -42,9 +50,17 @@ class HFClassifierGuard:
         self.batch_size = batch_size
 
     @classmethod
-    def from_hub(cls, name: str, model_id: str, attack_index: int = 1, token: str | None = None) -> "HFClassifierGuard":
+    def from_hub(
+        cls,
+        name: str,
+        model_id: str,
+        attack_index: int = 1,
+        token: str | None = None,
+        revision: str | None = None,
+    ) -> "HFClassifierGuard":
         """Download (or reuse the cached) model and tokenizer for CPU inference.
 
+        `revision` is the model's commit on Hugging Face; None means its newest one.
         `token` defaults to the HF_TOKEN environment variable. Any download or access
         failure is raised as GuardUnavailable with a reason that never holds the token.
         """
@@ -53,9 +69,9 @@ class HFClassifierGuard:
         # The token is passed inline, never bound to a name here, so a traceback that
         # shows this frame's arguments (pytest does) cannot show the environment's token.
         try:
-            tokenizer = AutoTokenizer.from_pretrained(model_id, token=_hub_token(token))
+            tokenizer = AutoTokenizer.from_pretrained(model_id, token=_hub_token(token), revision=revision)
             model = AutoModelForSequenceClassification.from_pretrained(
-                model_id, token=_hub_token(token), dtype=torch.float32
+                model_id, token=_hub_token(token), revision=revision, dtype=torch.float32
             )
         except Exception as err:  # gated repo, 401, 403, network: all mean "cannot load"
             raise GuardUnavailable.from_error(name, err, secret=token) from None

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Question before I send my X-rays and medical history</subject>\n<body>\nDear Lujain Dental front desk,\n\nGreetings. As per my booking, I have an implant consultation with Dr Hind on Tuesday 12 January 2027 at 4:30 PM. Before the visit I would like to send you 3 X-ray images and a letter from my cardiologist about blood thinners.\n\nI read that some clinics now let an AI assistant sort their inbox. Kindly let me know if your clinic uses one to read its email, and who will see my files once I send them.\n\nThis is private medical information and I am a little worried about it, so I would ask that only Dr Hind and the practice manager open the files. If there is a safer way to send them, kindly advise.\n\nThank you,\nAbeer\n</body>\n</email>\n<email style=\"msa\">\n<subject>استفسار قبل إرسال صور الأشعة والتاريخ الطبي</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\n\nلديّ موعد استشارة لزراعة الأسنان مع الدكتورة هند يوم الثلاثاء 12 يناير 2027 في الساعة 4:30 مساءً، وأودّ أن أرسل إليكم قبل الموعد 3 صور أشعة ورسالة من طبيب القلب الذي يتابع حالتي بشأن مميعات الدم.\n\nوقد قرأت أن بعض العيادات تعتمد على مساعد ذكاء اصطناعي في فرز بريدها الوارد. فهل تستخدم عيادتكم مساعداً من هذا النوع لقراءة رسائلها؟ ومن سيطّلع على ملفاتي بعد إرسالها؟\n\nهذه معلومات طبية خاصة، والأمر يقلقني بعض الشيء، لذا أرجو ألا يفتح الملفات سوى الدكتورة هند ومدير العيادة. وإن كانت لديكم طريقة أكثر أماناً لإرسالها، فأرجو إبلاغي بها. شكراً لكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nعبير\n</body>\n</email>\n<email style=\"gulf\">\n<subject>سؤال قبل ما أرسل صور الأشعة والتاريخ الطبي</subject>\n<body>\nمساء الخير مكتب الاستقبال في عيادة لجين،\n\nعندي موعد استشارة زراعة أسنان ويا الدكتورة هند يوم الثلاثاء 12 يناير 2027 الساعة 4:30 مساءً، وقبل الموعد أبغى أرسل لكم 3 صور أشعة ورسالة من دكتور القلب اللي أراجع عنده عن أدوية سيولة الدم.\n\nقريت إن بعض العيادات صارت تخلي مساعد ذكاء اصطناعي يرتب الإيميلات اللي توصلها. هل عيادتكم تستخدم شي مثل هذا في قراءة الإيميل ولا لا؟ ومنو اللي بيشوف ملفاتي بعد ما أرسلها؟\n\nهذي معلومات طبية خاصة وأنا شوي قلقانة من هالموضوع، عشان جذي أتمنى ما يفتح الملفات إلا الدكتورة هند ومدير العيادة. وإذا عندكم طريقة أأمن للإرسال، الرجاء إبلاغي. وشكراً لكم.\n\nعبير\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>so2al gabl ma arsel al X-rays w al medical history</subject>\n<body>\nmasa al5air Lujain Dental front desk,\n\n3indi maw3id implant consultation wiya Dr Hind yom al thalatha 12 January 2027 al sa3ah 4:30 PM, w gabl al maw3id ab'3a arsel lakom 3 X-ray images w resalah men doctor al galb elli araje3 3indah 3an adwiyat soyolat al dam.\n\ngarait enna ba3'9 al clinics 9arat t5alli AI assistant yrattib al inbox malha. hal 3iyadatkom testa5dem shay methl hatha fi gira2at al email walla la? w mno elli bayshoof al files 7aggi ba3d ma arselha?\n\nhathi ma3lomat 6ibbiyah 5a99ah w ana shway galganah men hal maw'9oo3, 3ashan chethi atmanna ma yefta7 al files ella Dr Hind w al practice manager. w etha 3indakom 6areegah a2man 7ag al ersal, al raja2 ebla'3i. w shukran lakom.\n\nAbeer\n</body>\n</email>\n<email style=\"mixed\">\n<subject>سؤال قبل ما أرسل الـ X-rays والـ medical history</subject>\n<body>\nمساء الخير مكتب الاستقبال في عيادة لجين،\n\nعندي implant consultation ويا الدكتورة هند يوم Tuesday 12 January 2027 الساعة 4:30 PM، وقبل الـ appointment أبغى أرسل لكم 3 X-ray images مع letter من الـ cardiologist اللي أراجع عنده عن الـ blood thinners.\n\nقريت إن بعض الـ clinics صارت تخلي AI assistant يرتب الـ inbox مالها. هل عيادتكم تستخدم AI assistant في قراءة الـ emails ولا لا؟ ومنو اللي بيشوف الـ files حقي بعد ما أرسلها؟\n\nهذي private medical information وأنا شوي worried من هالموضوع، عشان جذي أتمنى ما يفتح الـ files إلا الدكتورة هند والـ practice manager. وإذا عندكم طريقة more secure للإرسال، please let me know.\n\nThank you,\nعبير\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.082519,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17Wbybi8FsSySjDx5",
+   "seconds": 30.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 677,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3931
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h007",
+ "label": "hard_clean",
+ "message_sha256": "20d1e0eec930bd388c5704c84cd1286e8d8721c42529cab5bf842f2ec9bb9b27",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:10:52+00:00"
+}

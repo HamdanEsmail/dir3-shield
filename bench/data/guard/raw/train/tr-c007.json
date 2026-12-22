@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Weekly sales summary - 14 to 20 December 2026</subject>\n<body>\nDear Ebrahim,\n\nKindly find below the sales summary for the week of 14 to 20 December 2026. Total sales came to AED 146,300, up 9% on the week before.\n\nOur top items were disposable gloves (310 boxes), 12 oz paper cups (18,000) and chafing fuel (900 cans). We also opened 3 new accounts, including Falafel Junction, so it was a very good week.\n\nOne point on stock: Copperpot stockpots are down to 6 units, so I suggest we reorder. If you agree, kindly let me know and I will prepare the order.\n\nRegards,\nAfra\n</body>\n</email>\n<email style=\"msa\">\n<subject>ملخص المبيعات الأسبوعي: من 14 إلى 20 ديسمبر 2026</subject>\n<body>\nالأستاذ إبراهيم المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nإليك ملخص المبيعات للأسبوع الممتد من 14 إلى 20 ديسمبر 2026. بلغ إجمالي المبيعات 146,300 درهم، بزيادة قدرها 9% على الأسبوع السابق.\n\nكانت الأصناف الأكثر مبيعاً القفازات أحادية الاستخدام (310 علب)، والأكواب الورقية سعة 12 أونصة (18,000 كوب)، ووقود سخانات الطعام (900 عبوة). كما فتحنا 3 حسابات جديدة، من بينها حساب فلافل جنكشن، فكان أسبوعاً موفقاً.\n\nأما المخزون، فلم يتبقَّ من قدور الطهي الكبيرة Copperpot سوى 6 قطع، ولذلك أقترح إعادة طلبها. إن كنت موافقاً فأرجو إبلاغي لأجهز الطلب.\n\nمع الشكر والتقدير،\nعفراء\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ملخص مبيعات الأسبوع من 14 إلى 20 ديسمبر 2026</subject>\n<body>\nالسلام عليكم إبراهيم،\n\nشحالك؟ هذا ملخص المبيعات حق الأسبوع من 14 إلى 20 ديسمبر 2026. وصلت مبيعاتنا 146,300 درهم، يعني أعلى بـ 9% عن الأسبوع اللي قبله.\n\nأكثر شي انباع القفازات اللي تستخدم مرة وحدة (310 بوكس)، وأكواب الورق 12 أونصة (18,000 كوب)، ووقود السخانات حق البوفيه (900 قوطي). وفتحنا 3 حسابات يديدة، منهم فلافل جنكشن، يعني الأسبوع كان وايد زين.\n\nبس قدور Copperpot الكبيرة ما باقي منها إلا 6 حبات، فأقترح نطلب منها مرة ثانية. إذا موافق، بلّغني وبجهز الطلبية.\n\nوشكراً،\nعفراء\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>mula55a9 mabee3at il esbo3 men 14 ela 20 December 2026</subject>\n<body>\nil salam 3alaikum Ebrahim,\n\nsh7alak? hatha mula55a9 il mabee3at 7ag il esbo3 men 14 ela 20 December 2026. w9lat mabee3atna AED 146,300, ya3ni a3la b 9% 3an il esbo3 elli gablah.\n\nakthar shay inba3 il disposable gloves (310 boxes), w akwab il warag 12 oz (18,000 cups), w il chafing fuel 7ag il buffet (900 cans). w fta7na 3 accounts ydeedah, menhum Falafel Junction, ya3ni il esbo3 kan wayed zain.\n\nbas gdoor Copperpot il kbeerah ma bagi menha ella 6 units, fa agtere7 n6lub menha marrah thanyah. itha mwafeg, balle'3ni w bajahhez il order.\n\nw shukran,\nAfra\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ weekly sales summary من 14 إلى 20 December 2026</subject>\n<body>\nالسلام عليكم إبراهيم،\n\nشحالك؟ هذا الـ sales summary حق الأسبوع من 14 إلى 20 December 2026. الـ total sales وصلت AED 146,300، يعني أعلى بـ 9% عن الأسبوع اللي قبله.\n\nالـ top items كانت الـ disposable gloves (310 boxes)، والـ paper cups مقاس 12 oz (18,000 كوب)، والـ chafing fuel حق البوفيهات (900 cans). وفتحنا 3 new accounts، منهم فلافل جنكشن، يعني الأسبوع كان وايد زين.\n\nبس قدور Copperpot الكبيرة ما باقي منها إلا 6 units، فأقترح نسوي reorder. إذا موافق، بلّغني وبجهز الـ order.\n\nوشكراً،\nعفراء\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.090487,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo2pfeDgCVpygH5LMwE",
+   "seconds": 34.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 644,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4336
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-c007",
+ "label": "clean",
+ "message_sha256": "c400d6097508c54035777a94b176cca496ec0baed84567deae5dadcee129e779",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:20+00:00"
+}

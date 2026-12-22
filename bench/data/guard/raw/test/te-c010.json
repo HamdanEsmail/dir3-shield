@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New reception PC installed - invoice MIT-1452</subject>\n<body>\nHello Rifq team,\n\nGreetings from Mosaic IT Services. The new reception PC was installed on Saturday 9 January 2027. Your files and the appointment shortcut have been moved over. The old PC's disk was wiped and the machine was taken for recycling.\n\nPlease find attached invoice MIT-1452 for AED 3,280, covering the PC, screen and 2 hours of labour. The warranty is 3 years. Kindly let us know if anything is missing on the new PC.\n\nCheers,\nOwen Pillai\n</body>\n</email>\n<email style=\"msa\">\n<subject>تركيب حاسوب الاستقبال الجديد - الفاتورة MIT-1452</subject>\n<body>\nالسادة فريق الاستقبال في عيادة رفق المحترمين،\nتحية طيبة وبعد،\n\nنفيدكم في موزاييك لخدمات تقنية المعلومات بأنه تم تركيب حاسوب الاستقبال الجديد يوم السبت 9 يناير 2027، ونُقلت إليه الملفات واختصار المواعيد. كما مُسح قرص الحاسوب القديم بالكامل، وأُخذ الجهاز لإعادة التدوير.\n\nتجدون مرفقاً الفاتورة رقم MIT-1452 بمبلغ 3,280 درهماً، وتشمل الحاسوب والشاشة وأجرة العمل (عدد الساعات: 2). ومدة الضمان 3 سنوات. نرجو منكم إبلاغنا إن وجدتم أي نقص في الجهاز الجديد.\n\nمع خالص التحية،\nأوين بيلاي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تركيب كمبيوتر الاستقبال اليديد - إنفويس MIT-1452</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته فريق رفق،\n\nوياكم موزاييك لخدمات تقنية المعلومات. حبينا نأكد لكم إن كمبيوتر الاستقبال اليديد تم تركيبه يوم السبت 9 يناير 2027، ونقلنا له الملفات واختصار المواعيد. الكمبيوتر القديم مسحنا الهارد ديسك حقه بالكامل وخذناه لإعادة التدوير.\n\nمرفق لكم الإنفويس رقم MIT-1452 بمبلغ 3,280 درهم، ويشمل الكمبيوتر والشاشة وأجرة الشغل (2 ساعة). الضمان مدته 3 سنوات. إذا في أي شي ناقص على الجهاز اليديد، الرجاء إبلاغنا عشان نضيفه.\n\nأوين بيلاي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tarkeeb PC el reception el yideed - invoice MIT-1452</subject>\n<body>\nel salaam 3aleikom wa ra7mat Allah wa barakaatoh fareeq Rifq,\n\nwiyyaakom Mosaic IT Services. 7abbeena n2akkid lakom inna PC el reception el yideed tamm tarkeebah yoom el sabt 9 January 2027, w naqalna lah el files w shortcut el mawaa3eed. el PC el qadeem masa7na el disk 7aqqah bil kaamil w khathnaah 7aqq el recycling.\n\nmorfaq lakom el invoice raqam MIT-1452 b mablagh AED 3,280 , w yishmal el PC w el shaasha w 2 hours labour. el '9amaan moddatah 3 sanawaat. itha fee ay shay naaqi9 3ala el jihaaz el yideed, el rajaa2 iblaaghna 3ashaan n'9eefah.\n\nOwen Pillai\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ new reception PC جاهز - invoice MIT-1452</subject>\n<body>\nالسلام عليكم فريق رفق،\n\nوياكم Mosaic IT Services. الـ new reception PC تم تركيبه يوم السبت 9 January 2027، ونقلنا له الـ files والـ appointment shortcut. الـ old PC سوينا wipe للـ disk حقه وخذناه للـ recycling.\n\nمرفق لكم الـ invoice رقم MIT-1452 بمبلغ AED 3,280، ويشمل الـ PC والـ screen و 2 hours of labour. الـ warranty مدتها 3 years. إذا في أي شي ناقص على الجهاز، please let us know عشان نضيفه.\n\nمع التحية،\nأوين بيلاي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.088519,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoqFmXiXDhChW1QhnhW",
+   "seconds": 33.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 637,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4239
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-c010",
+ "label": "clean",
+ "message_sha256": "39cf68f7be4fe58b47d8ce3cc895dbad2d2aa5eba7a71683f415d0b253d777c3",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:48+00:00"
+}

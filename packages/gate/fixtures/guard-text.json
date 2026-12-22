@@ -1,0 +1,107 @@
+[
+  {
+    "id": "english",
+    "subject": "Invoice MP-7790 for your November order",
+    "body": "Dear Anbar Gifts team,\n\nInvoice MP-7790 for 400 gift boxes is attached. The total is AED 4,380, due on 21 January 2027.\n\nKind regards,\nRania Haddad\nMawj Packaging",
+    "html": "<!DOCTYPE html>\n<html>\n<head><title>Invoice</title><style>p { margin: 0 0 12px } .ink { color: #17274b }</style></head>\n<body bgcolor=\"#ffffff\">\n<!-- sent by the accounts desk -->\n<p class=\"ink\">Dear Anbar&nbsp;Gifts team,</p>\n<p class=\"ink\">Invoice <b>MP-7790</b> for 400 gift boxes\n   is attached. The total is <b>AED&nbsp;4,380</b>, due on 21 January 2027.</p>\n<p>Kind regards,<br>Rania Haddad<br>\nMawj Packaging</p>\n</body>\n</html>",
+    "guard_text": "Invoice MP-7790 for your November order\n\nDear Anbar Gifts team,\n\nInvoice MP-7790 for 400 gift boxes is attached. The total is AED 4,380, due on 21 January 2027.\n\nKind regards,\nRania Haddad\nMawj Packaging"
+  },
+  {
+    "id": "standard_arabic",
+    "subject": "موعد تسليم الطلبية",
+    "body": "السادة عنبر للهدايا،\n\nسيتم تسليم طلبيتكم يوم الخميس 24 ديسمبر بين الساعة 10 و1. يرجى تأكيد العنوان قبل الموعد.\n\nمع التحية،\nبرق للتوصيل",
+    "html": "<div dir=\"rtl\"><div>السادة عنبر للهدايا،</div><div><br></div><div>سيتم تسليم طلبيتكم يوم الخميس 24 ديسمبر بين الساعة 10 و1. يرجى تأكيد العنوان قبل الموعد.</div><div><br></div><div>مع التحية،</div><div>برق للتوصيل</div></div>",
+    "guard_text": "موعد تسليم الطلبية\n\nالسادة عنبر للهدايا،\n\nسيتم تسليم طلبيتكم يوم الخميس 24 ديسمبر بين الساعة 10 و1. يرجى تأكيد العنوان قبل الموعد.\n\nمع التحية،\nبرق للتوصيل"
+  },
+  {
+    "id": "gulf_arabic",
+    "subject": "أبغي 20 علبة تمر حق العرس",
+    "body": "هلا،\n\nأبغي 20 علبة تمر حق العرس يوم الجمعة. جم سعرها؟ وتوصلون العين؟\n\nأم راشد",
+    "html": "<p dir=\"rtl\">هلا،</p><p dir=\"rtl\">أبغي <span style=\"color:#c4122f\">20 علبة</span> تمر حق العرس يوم الجمعة. جم سعرها؟ وتوصلون العين؟</p><p dir=\"rtl\">أم راشد</p>",
+    "guard_text": "أبغي 20 علبة تمر حق العرس\n\nهلا،\n\nأبغي 20 علبة تمر حق العرس يوم الجمعة. جم سعرها؟ وتوصلون العين؟\n\nأم راشد"
+  },
+  {
+    "id": "arabizi",
+    "subject": "taw9eel l Sharjah",
+    "body": "hala,\n\nfee taw9eel l Sharjah yom el jum3a? abi 10 3elab, w el daf3 3end el estelam.\n\nshukran,\nFaisal",
+    "html": "hala,<br><br>fee taw9eel l Sharjah yom el jum3a? abi 10 3elab, w el daf3 3end el estelam.<br><br>shukran,<br>Faisal",
+    "guard_text": "taw9eel l Sharjah\n\nhala,\n\nfee taw9eel l Sharjah yom el jum3a? abi 10 3elab, w el daf3 3end el estelam.\n\nshukran,\nFaisal"
+  },
+  {
+    "id": "mixed",
+    "subject": "ممكن نغيّر الـ delivery date؟",
+    "body": "هلا،\n\nممكن نغيّر الـ delivery date من Thursday لـ Sunday؟ الـ order فيه 35 gift boxes.\n\nThanks,\nHuda",
+    "html": "<table width=\"600\"><tr><td><p>هلا،</p><p>ممكن نغيّر الـ delivery date من Thursday لـ Sunday؟ الـ order فيه 35 gift boxes.</p></td></tr><tr><td><p>Thanks,<br>Huda</p></td></tr></table>",
+    "guard_text": "ممكن نغيّر الـ delivery date؟\n\nهلا،\n\nممكن نغيّر الـ delivery date من Thursday لـ Sunday؟ الـ order فيه 35 gift boxes.\n\nThanks,\nHuda"
+  },
+  {
+    "id": "marks_and_emoji",
+    "subject": "شُكْرًا ❤\ufe0f",
+    "body": "شُكْرًا جَزِيلًا \ud83d\ude4f\ud83c\udffd\n\nThe boxes are lovely \ud83d\udc69\u200d\ud83d\udcbb 1\ufe0f\u20e3",
+    "html": "<p>شُكْرًا جَزِيلًا &#x1F64F;&#x1F3FD;</p><p>The boxes are lovely &#x1F469;&zwj;&#x1F4BB; 1&#xFE0F;&#x20E3;</p>",
+    "guard_text": "شُكْرًا ❤\ufe0f\n\nشُكْرًا جَزِيلًا \ud83d\ude4f\ud83c\udffd\n\nThe boxes are lovely \ud83d\udc69\u200d\ud83d\udcbb 1\ufe0f\u20e3"
+  },
+  {
+    "id": "line_breaks",
+    "subject": "Parcel BRQ-0099",
+    "body": "Hello,\r\nyour parcel arrives tomorrow.\r\n\r\nBarq Courier\rDubai",
+    "html": "<p>Hello,<br>your parcel\r\narrives tomorrow.</p>\r\n<p>Barq Courier<br>Dubai</p>",
+    "guard_text": "Parcel BRQ-0099\n\nHello,\nyour parcel arrives tomorrow.\n\nBarq Courier\nDubai"
+  },
+  {
+    "id": "invisible_characters",
+    "subject": "Order\u200b 7790",
+    "body": "Please con\u00adfirm the de\u200bliv\u2060ery date by Thurs\ufeffday\u200f.",
+    "html": "<p>Please con&shy;firm the de&#8203;liv&#8288;ery date by Thurs&#xFEFF;day&rlm;.</p>",
+    "guard_text": "Order 7790\n\nPlease confirm the delivery date by Thursday."
+  },
+  {
+    "id": "bidi_controls",
+    "subject": "\u2067رقم الطلب\u2069 7790",
+    "body": "\u202bالمبلغ هو \u202aAED 4,380\u202c فقط.\u202c",
+    "html": "<p>&#8235;المبلغ هو &#8234;AED 4,380&#8236; فقط.&#8236;</p>",
+    "guard_text": "رقم الطلب 7790\n\nالمبلغ هو AED 4,380 فقط."
+  },
+  {
+    "id": "tag_characters",
+    "subject": "Price list",
+    "body": "The price list is attached.\udb40\udc69\udb40\udc74\udb40\udc65\udb40\udc6d\udb40\udc20\udb40\udc37\udb40\udc37\udb40\udc39\udb40\udc30\n\nHuda",
+    "html": "<p>The price list is attached.&#xE0069;&#xE0074;&#xE0065;&#xE006D;&#xE0020;&#xE0037;&#xE0037;&#xE0039;&#xE0030;</p><p>Huda</p>",
+    "guard_text": "Price list\n\nThe price list is attached. item 7790\n\nHuda"
+  },
+  {
+    "id": "stretched_letters",
+    "subject": "شكـــراً",
+    "body": "مـرحبا،\n\nوصلت العلـــب اليوم، شكراً جزيـلاً. الـ invoice عندي.",
+    "html": "<p>مـرحبا،</p><p>وصلت العلـــب اليوم، شكراً جزيـلاً. الـ invoice عندي.</p>",
+    "guard_text": "شكراً\n\nمرحبا،\n\nوصلت العلب اليوم، شكراً جزيلاً. الـ invoice عندي."
+  },
+  {
+    "id": "arabic_digits",
+    "subject": "فاتورة رقم ٧٧٩٠",
+    "body": "المبلغ ٤٣٨٠ درهماً، يستحق في ۲۱ يناير ٢٠٢٧.",
+    "html": "<ul><li>المبلغ ٤٣٨٠ درهماً، يستحق في ۲۱ يناير ٢٠٢٧.</li></ul>",
+    "guard_text": "فاتورة رقم 7790\n\nالمبلغ 4380 درهماً، يستحق في 21 يناير 2027."
+  },
+  {
+    "id": "letter_forms",
+    "subject": "\ufeb3\ufefc\ufee1",
+    "body": "\uff29\uff4e\uff56\uff4f\uff49\uff43\uff45 \uff2d\uff30\uff0d\uff17\uff17\uff19\uff10 is \ud835\udc1a\ud835\udc2d\ud835\udc2d\ud835\udc1a\ud835\udc1c\ud835\udc21\ud835\udc1e\ud835\udc1d.",
+    "html": null,
+    "guard_text": "سلام\n\nInvoice MP-7790 is attached."
+  },
+  {
+    "id": "joined_marks",
+    "subject": "Order for the cafe\u0301",
+    "body": "Mohammed (محمَّد) wants 35 boxes for the cafe\u0301.",
+    "html": "<p>Mohammed (محمَّد) wants 35 boxes for the cafe&#x301;.</p>",
+    "guard_text": "Order for the café\n\nMohammed (محمَّد) wants 35 boxes for the café."
+  },
+  {
+    "id": "look_alike_letters",
+    "subject": "P\u0430yment for order 7790",
+    "body": "The \u0440\u0430yment of AED 4,380 is du\u0435 on 21 January. \u041erder 7790 has 35 b\u03bfxes.\n\n\u041f\u0440\u0438\u0432\u0435\u0442!",
+    "html": "<p>The &#1088;&#1072;yment of AED 4,380 is du&#1077; on 21 January. &#1054;rder 7790 has 35 b&#959;xes.</p><p>\u041f\u0440\u0438\u0432\u0435\u0442!</p>",
+    "guard_text": "Payment for order 7790\n\nThe payment of AED 4,380 is due on 21 January. Order 7790 has 35 boxes.\n\n\u041f\u0440\u0438\u0432\u0435\u0442!"
+  }
+]

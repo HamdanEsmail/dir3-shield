@@ -1,0 +1,60 @@
+.sheet {
+  container-type: inline-size;
+}
+
+.paper {
+  --side: 34px;
+  --band: 46px;
+  --pile-edge: color-mix(in srgb, var(--soft) 38%, var(--desk));
+  position: relative;
+  isolation: isolate;
+  padding: calc(var(--band) + 12px) var(--side) 0;
+  background: var(--paper);
+  /* It lies on a pile: the edges of two more sheets show under it. */
+  box-shadow:
+    0 1px 0 var(--pile-edge),
+    0 4px 0 -1px var(--paper),
+    0 5px 0 -1px var(--pile-edge),
+    0 8px 0 -2px var(--paper),
+    0 9px 0 -2px var(--pile-edge);
+}
+
+/* Both drawings are masks over one run of colour, so they repeat without a seam at every size. */
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--paper-lines);
+}
+
+.paper::before {
+  inset: 0 0 auto;
+  height: var(--band);
+  mask: url(/paper/band.svg) 50% 0 / auto var(--band) repeat-x;
+}
+
+.paper::after {
+  inset: var(--band) 0 0;
+  opacity: 0.34;
+  mask:
+    linear-gradient(transparent, black 90px),
+    url(/paper/ground.svg) 50% 0 / 280px 164px;
+  mask-composite: intersect;
+}
+
+/* A phone, or a window so low that the last lines and the stamp would lie under its edge */
+@media (width >= 800px) and (height < 840px) {
+  .paper {
+    --band: 30px;
+    padding-top: calc(var(--band) + 5px);
+  }
+}
+
+@container (width < 480px) {
+  .paper {
+    --side: 18px;
+    --band: 36px;
+    padding-top: calc(var(--band) + 6px);
+  }
+}

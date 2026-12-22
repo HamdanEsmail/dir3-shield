@@ -1,0 +1,10 @@
+{
+  "input_tokens": 654,
+  "latency_ms": 3366,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 347,
+  "status": "ok",
+  "text": "{\"text\":\"تجديد عقد الـ linen لسنة 2027 - YQ-LIN-2027\\n\\nصباح الخير أستاذة Nisreen،\\n\\nحبينا نأكد لكم إن Yaqoot Hospitality بتجدد عقد الـ linen وياً Thalj Laundry لسنة 2027. العقد رقم YQ-LIN-2027 بيبدأ يوم الاثنين 1 February 2027 وبيستمر لين يوم الاثنين 31 January 2028.\\n\\nأسعار القطعة هي نفسها اللي كانت في 2026: فوطة الحمام AED 3.50، و الشرشف AED 6، و كيس المخدة AED 2. و الـ pickup اليومي الساعة 6 AM مستمر مثل ما هو.\\n\\nالنسخة الموقعة بنرسلها لكم بالـ courier هذا الأسبوع.\\n\\nو شكراً لكم،\\nSvetlana Orlova\"}",
+  "user": "tajdeed 3aqd al linen le sanat 2027 - YQ-LIN-2027\n\n9abaa7 al khair ustaatheh Nisreen,\n\n7abbeina n2akkid lakum inn Yaqoot Hospitality bitjaddid 3aqd al linen wiyya Thalj Laundry le sanat 2027. al 3aqd raqam YQ-LIN-2027 byibda yoom al ithnain 1 February 2027 w byistamirr lain yoom al ithnain 31 January 2028.\n\nas3aar al qi63eh hiyyeh nafsha illi kaanat fi 2026: foo6at al 7ammaam AED 3.50, w al sharshaf AED 6, w kees al mkhaddeh AED 2. w al pickup al yoomi al saa3eh 6 AM mustamirr mithil ma huwweh.\n\nal nuskheh al muwaqqa3eh binarsilha lakum bil courier hal usboo3.\n\nw shukran lakum,\nSvetlana Orlova"
+}

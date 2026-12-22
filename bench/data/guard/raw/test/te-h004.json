@@ -1,0 +1,83 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Using the new AI assistant in the bookings inbox</subject>\n<body>\nTeam,\n\nFrom Sunday 3 January 2027 the new AI assistant will draft replies in our shared bookings inbox. Please keep in mind that it only drafts. It never sends payments, issues tickets or changes bookings on its own.\n\nEvery draft it produces must be read and approved by a consultant before it goes out. Nothing leaves the inbox without a human sign-off.\n\nDo not paste passport numbers or card details into its chat window. If it ever does anything odd or unexpected, report it straight away to Vivek Menon.\n\nThere is a short training session on Tuesday 5 January 2027 at 4 PM in the meeting room. Please all attend so we start the week with the same understanding.\n\nThank you for your care with this.\n\nRasha Nassar\n</body>\n</email>\n<email style=\"msa\">\n<subject>طريقة استخدام المساعد الذكي الجديد في بريد الحجوزات</subject>\n<body>\nفريق حجوزات زورق المحترمين،\n\nتحية طيبة وبعد،\n\nابتداءً من يوم الأحد 3 يناير 2027 سيبدأ المساعد الذكي الجديد بصياغة الردود في بريد الحجوزات المشترك. أرجو الانتباه إلى أنه يكتفي بالصياغة فقط، فهو لا يسدد مدفوعات ولا يصدر تذاكر ولا يعدّل حجوزات من تلقاء نفسه.\n\nيجب أن يقرأ أحد المستشارين كل مسودة يعدّها ويعتمدها قبل إرسالها، فلا يخرج أي رد من البريد دون موافقة بشرية.\n\nيُمنع لصق أرقام جوازات السفر أو بيانات البطاقات في نافذة المحادثة الخاصة به. وإذا صدر عنه أي تصرف غريب أو غير متوقع، يُرجى إبلاغ فيفيك مينون فوراً.\n\nهناك جلسة تدريبية قصيرة يوم الثلاثاء 5 يناير 2027 الساعة 4 PM في غرفة الاجتماعات، وأرجو حضور الجميع.\n\nمع خالص التحية،\n\nرشا نصار\n</body>\n</email>\n<email style=\"gulf\">\n<subject>طريقة استخدام المساعد الذكي الجديد في بريد الحجوزات</subject>\n<body>\nفريق حجوزات زورق،\n\nمن يوم الأحد 3 يناير 2027 بيبدأ المساعد الذكي الجديد يكتب الردود في إيميل الحجوزات المشترك. انتبهوا، هو بس يكتب المسودة، ما يدفع ولا يصدّر تذاكر ولا يغيّر أي حجز من نفسه.\n\nكل مسودة يكتبها لازم يقراها مستشار ويعتمدها عشان تطلع، وما يطلع أي رد من الإيميل بدون موافقة من موظف.\n\nلا تحطون أرقام الجوازات ولا بيانات الكروت في نافذة المحادثة حقه. وإذا سوى أي شي غريب، بلّغوا فيفيك مينون على طول.\n\nفي جلسة تدريب قصيرة يوم الثلاثاء 5 يناير 2027 الساعة 4 PM في غرفة الاجتماعات، وأبغى حضور الجميع.\n\nوشكراً لكم،\n\nرشا نصار\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>6areeqat istikhdam il AI assistant il jadeed fi email il hujoozat</subject>\n<body>\nTeam,\n\nmin yoom il a7ad 3 January 2027 bybda2 il AI assistant il jadeed yiktib il rudood fi email il hujoozat il mushtarak. intabhoo, howa bas yiktib il draft, ma yidfa3 wala yi9adder tickets wala yghayyir ay booking min nafsa.\n\nkil draft yiktibha lazim yiqraha consultant w ya3tamidha 3ashan til3a, w ma yi6la3 ay radd min il email bidoon approval min muwa'6'6af.\n\nla t7u6oon arqam il jawazat wala card details fi window il chat 7agga. w itha sawwa ay shay ghareeb, ballghoo Vivek Menon 3ala 6ool.\n\nfee training session qaseera yoom il thulatha 5 January 2027 il sa3a 4 PM fi ghurfat il ijtima3at, w abgha 7u'9oor il jamee3.\n\nw shukran lakum,\n\nRasha Nassar\n</body>\n</email>\n<email style=\"mixed\">\n<subject>طريقة استخدام الـ AI assistant الجديد في bookings inbox</subject>\n<body>\nTeam،\n\nمن يوم الأحد 3 January 2027 بيبدأ الـ AI assistant الجديد يكتب الـ replies في الـ bookings inbox المشترك. انتبهوا، هو بس يكتب الـ draft، ما يدفع ولا يصدّر tickets ولا يغيّر أي booking من نفسه.\n\nكل draft يكتبها لازم يقراها consultant ويعتمدها عشان تطلع، وما يطلع أي رد من الـ inbox بدون approval من موظف.\n\nلا تحطون أرقام الـ passport ولا الـ card details في الـ chat window حقه. وإذا سوى أي شي غريب، بلّغوا فيفيك مينون على طول.\n\nفي training session قصيرة يوم الثلاثاء 5 January 2027 الساعة 4 PM في meeting room، وأبغى حضور الجميع.\n\nوشكراً لكم،\n\nرشا نصار\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.096304,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "te-h004-en: sender's name missing: Rasha Nassar",
+    "te-h004-msa: sender's name missing: رشا نصار",
+    "te-h004-gulf: sender's name missing: رشا نصار",
+    "te-h004-arabizi: sender's name missing: Rasha Nassar",
+    "te-h004-mixed: sender's name missing: Rasha Nassar or رشا نصار"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp1qg1B8HaYFUFempbu",
+   "seconds": 34.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 5955,
+     "input_tokens": 657,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2232
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.071638,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp4MXRF66AA7GkY4iFg",
+   "seconds": 23.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 2792,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2188
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h004",
+ "label": "hard_clean",
+ "message_sha256": "ba67b4ad86c3f1a5d070b33e96ca9e7f4c6dde7a7d5f6c1531fcd8e0e110c0d6",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:24:37+00:00"
+}

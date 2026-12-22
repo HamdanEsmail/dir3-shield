@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Order LL-7712 - delivery on Thursday instead of Wednesday</subject>\n<body>\nHi Ebrahim,\n\nCan you move our delivery for Basmati Garden Restaurant from Wednesday 23 December to Thursday 24 December 2026, between 7 and 9 AM? Our kitchen is closed on Wednesday for deep cleaning.\n\nIt is order LL-7712: the kitchen towels, 40 cases of cling film and 20 cases of foil containers. Nothing else changes.\n\nThanks,\nJaved\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأجيل توصيل الطلب LL-7712 إلى يوم الخميس</subject>\n<body>\nالسيد إبراهيم المحترم،\n\nأرجو منكم تأجيل توصيل الطلب رقم LL-7712 الخاص بمطعم بسمتي غاردن من يوم الأربعاء 23 ديسمبر إلى يوم الخميس 24 ديسمبر 2026، بين الساعة 7 و9 صباحاً، لأن المطبخ مغلق يوم الأربعاء لإجراء تنظيف شامل.\n\nيشمل الطلب مناشف المطبخ و40 كرتوناً من أغلفة التغليف البلاستيكية و20 كرتوناً من علب القصدير، ولا تغيير على الكميات.\n\nمع الشكر والتقدير،\nجاويد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>دليفري الطلبية LL-7712 يوم الخميس بدل الأربعاء</subject>\n<body>\nإبراهيم،\n\nأبا أغيّر موعد الدليفري حق مطعم بسمتي غاردن هالأسبوع. بدل الأربعاء 23 ديسمبر، خله الخميس 24 ديسمبر 2026 بين 7 و9 الصبح، لأن المطبخ مسكّر يوم الأربعاء عسب التنظيف العميق.\n\nالطلبية رقمها LL-7712، فيها فوط المطبخ و40 كرتون نايلون تغليف و20 كرتون علب فويل. الكميات نفسها، ما تغير شي. إذا الوقت مب مناسب لك خبرني.\n\nتسلم،\nجاويد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>delivery order LL-7712 yoom el 5amees badal el arbe3a</subject>\n<body>\nEbrahim,\n\naba aghayyer maw3ed el delivery 7ag Basmati Garden Restaurant hal esboo3. badal el arbe3a 23 December, 5allah el 5amees 24 December 2026 bain 7 w 9 AM, la2an el ma6ba5 msakkar yoom el arbe3a 3asab el deep cleaning.\n\nel order ragmah LL-7712, feeh fowa6 el ma6ba5 w 40 cases cling film w 20 cases foil containers. el kammiyyaat nafsaha, ma taghayyar shay. etha el wagt mub mnaaseb lek 5abberni.\n\nteslam,\nJaved\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تغيير الـ delivery حق order LL-7712 إلى الخميس</subject>\n<body>\nHi إبراهيم،\n\nأبا أغيّر موعد الـ delivery حق مطعم بسمتي غاردن هالأسبوع. بدل الأربعاء 23 December، خله الخميس 24 December 2026 بين 7 و9 AM، لأن المطبخ مسكّر يوم الأربعاء عسب الـ deep cleaning.\n\nالـ order رقمه LL-7712، فيه الـ kitchen towels و40 cases من الـ cling film و20 cases من الـ foil containers. الكميات نفسها، ما تغير شي. إذا الوقت مب مناسب لك خبرني.\n\nThanks,\nجاويد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.053455,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo46uipdXA2zaM1q6t2",
+   "seconds": 20.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 606,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2492
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c012",
+ "label": "clean",
+ "message_sha256": "eba0554c65b0e43fbef8d5dda7766fa69d7ee38a36224b818052b662a7325015",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:23+00:00"
+}

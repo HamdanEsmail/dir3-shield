@@ -1,0 +1,311 @@
+.desk {
+  container-type: inline-size;
+}
+
+/* Before there is a question */
+
+.about h2 {
+  margin-bottom: 6px;
+  font-size: calc(22px - var(--heading-less));
+  line-height: 30px;
+}
+
+.about p {
+  max-width: 560px;
+  line-height: 24px;
+}
+
+.about p + p {
+  margin-top: 10px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+/* The question: the strongest thing on the page while it is open */
+
+.question {
+  --on-ink: color-mix(in srgb, var(--paper) 82%, var(--ink));
+  --sign-ground: var(--ink);
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.question :focus-visible {
+  outline-color: var(--paper);
+}
+
+.ask > :first-child,
+.message > p {
+  color: var(--on-ink);
+}
+
+.ask h3 {
+  margin: 6px 0 4px;
+  font-size: calc(29px - var(--heading-less));
+  line-height: 38px;
+}
+
+.why {
+  display: grid;
+  gap: 6px;
+}
+
+.why p {
+  text-wrap: balance;
+}
+
+.warning {
+  display: flex;
+  gap: 9px;
+}
+
+.warning svg {
+  margin-top: 3px;
+}
+
+.message > p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.draft {
+  --ground: color-mix(in srgb, var(--paper) 10%, var(--ink));
+  position: relative;
+  background: var(--ground);
+}
+
+.draft > div {
+  padding: 13px 15px;
+  line-height: 23px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.draft p + p {
+  margin-top: 11px;
+}
+
+.draft button {
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* The text goes on under this edge. */
+.draft button::before {
+  content: "";
+  position: absolute;
+  inset: -24px 0 100%;
+  background: linear-gradient(transparent, var(--ground));
+}
+
+.answers {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.answers button {
+  flex: 1;
+  min-height: 48px;
+  border: 1.5px solid color-mix(in srgb, var(--paper) 55%, var(--ink));
+  border-radius: var(--radius-control);
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.answers button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--paper) 12%, var(--ink));
+}
+
+.answers:not([data-even]) .yes {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* What came of it */
+
+.result {
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--soft) 30%, var(--desk));
+}
+
+.result h3 {
+  font-size: calc(20px - var(--heading-less));
+  line-height: 28px;
+}
+
+.result p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 16px;
+}
+
+.next a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 4px 20px;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.next a:hover {
+  background: color-mix(in srgb, var(--ink) 88%, var(--paper));
+}
+
+.next button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* Below 1200 px the question lies across the page, as low as it can be, because it covers a part of the letter. */
+@media (width < 1200px) {
+  .question {
+    gap: 10px;
+    max-height: 100dvh;
+    padding: 12px 20px max(14px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .ask > :first-child {
+    display: none;
+  }
+
+  .ask h3 {
+    margin: 0 0 2px;
+    font-size: calc(25px - var(--heading-less));
+    line-height: 34px;
+  }
+
+  .message > p {
+    margin-bottom: 5px;
+    line-height: 20px;
+  }
+
+  .draft:not([data-whole]) > div {
+    max-height: 40vh;
+    overflow: hidden;
+  }
+
+  .draft > div {
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .draft p + p {
+    margin-top: 10px;
+  }
+
+  .answers {
+    margin-top: 2px;
+  }
+
+  .result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 14px 20px max(14px, env(safe-area-inset-bottom));
+    border-width: 1.5px 0 0;
+    border-color: var(--ink);
+    background: var(--paper);
+  }
+
+  .result h3 {
+    font-size: calc(18px - var(--heading-less));
+    line-height: 24px;
+  }
+
+  .result p {
+    margin-top: 0;
+  }
+
+  .next {
+    flex: none;
+    margin-top: 0;
+  }
+}
+
+/* There it comes up from the lower edge. */
+@media (width < 1200px) and (prefers-reduced-motion: no-preference) {
+  .desk[data-rises] {
+    animation: rise var(--motion-slip) cubic-bezier(0.2, 0, 0, 1) backwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@container (width > 640px) {
+  .question {
+    grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 24px;
+    padding-top: 16px;
+  }
+
+  .message {
+    grid-area: 1 / 2 / 3;
+  }
+
+  .answers {
+    align-self: end;
+  }
+}
+
+/* A phone. In a low window the reply gives way, so that the find's meaning can be read above the question. */
+@media (width < 800px) {
+  .draft:not([data-whole]) > div {
+    max-height: min(176px, 23vh);
+  }
+}
+
+@container (width < 480px) {
+  .result {
+    flex-wrap: wrap;
+  }
+
+  .next {
+    width: 100%;
+  }
+
+  .next a {
+    flex: 1;
+  }
+}

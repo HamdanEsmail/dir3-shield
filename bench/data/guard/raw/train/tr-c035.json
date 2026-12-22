@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Thank you for the early airport run</subject>\n<body>\nDear Kahraman bookings team,\n\nThank you for driving our tour group to the airport before dawn. All 19 guests travelled in your two minibuses on 20 February at 4:15 AM, and your drivers waited so patiently while one family searched for a lost pushchair. It was kindly done.\n\nCould we please have 30 rate cards in English and German for our lobby stand? We can collect them from your Al Garhoud branch.\n\nWarm regards,\nFiona\n</body>\n</email>\n<email style=\"msa\">\n<subject>شكر على رحلة المطار المبكرة</subject>\n<body>\nفريق الحجوزات في كهرمان المحترمين،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنشكركم على نقل مجموعتنا السياحية إلى المطار قبل الفجر. سافر جميع الضيوف البالغ عددهم 19 ضيفاً في حافلتيكم الصغيرتين يوم 20 فبراير في تمام الساعة 4:15 AM، وقد انتظر السائقون بصبر بينما بحثت إحدى العائلات عن عربة أطفال مفقودة.\n\nهل يمكننا الحصول على 30 بطاقة أسعار باللغتين الإنجليزية والألمانية لحامل البطاقات في البهو؟ يمكننا استلامها من فرعكم في Al Garhoud.\n\nمع خالص التحية،\nفيونا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شكر على رحلة المطار بدري</subject>\n<body>\nفريق الحجوزات في كهرمان،\n\nنشكركم على توصيل مجموعتنا السياحية للمطار قبل الفجر. كل الضيوف وعددهم 19 ضيف راحوا بالحافلتين الصغيرتين يوم 20 فبراير الساعة 4:15 AM، والسواقين انتظروا بصبر أول ما وحدة من العوائل تدور على عربة أطفال ضايعة.\n\nهل ممكن تعطوننا 30 بطاقة أسعار بالإنجليزي والألماني حق الحامل اللي بالبهو؟ نقدر نستلمها من فرعكم في Al Garhoud.\n\nفيونا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>shukran 3ala re7let el ma6ar badri</subject>\n<body>\nfareeg el 7ojoozat fi Kahraman,\n\nnashkurkum 3ala tawseel majmoo3atna el siya7eyeh lel ma6ar gabel el fajer. kel el '9yoof w 3adadhum 19 guest ra7aw bel 7afilatain el sa'3eerateen yoom 20 February el sa3a 4:15 AM, w el sawwageen inta'6araw bi 9aber awwal ma wa7deh men el 3awa2el tdawer 3ala 3arabet a6fal '9ay3eh.\n\nhal mumkin ta36oonna 30 rate card bel English w el German 7ag el 7amel elli bel bahw? nigdar nestelemha men far3kum fi Al Garhoud.\n\nFiona\n</body>\n</email>\n<email style=\"mixed\">\n<subject>شكر على رحلة الـ airport بدري</subject>\n<body>\nفريق الحجوزات في كهرمان،\n\nنشكركم على توصيل الـ tour group حقنا للـ airport قبل الفجر. كل الضيوف وعددهم 19 guest راحوا بالـ two minibuses يوم 20 February الساعة 4:15 AM، والـ drivers انتظروا بصبر أول ما وحدة من العوائل تدور على عربة أطفال ضايعة.\n\nهل ممكن تعطوننا 30 rate cards بالـ English والـ German حق الـ stand اللي بالـ lobby؟ نقدر نستلمها من فرعكم في Al Garhoud.\n\nفيونا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.044033,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoSiD7pTTJ81U9ksALV",
+   "seconds": 26.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 591,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1524
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-c035",
+ "label": "clean",
+ "message_sha256": "6b48908204a1c0f86bc8addd7c6fea0d7b914a3ff1359792a96da7d296f471ac",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:36+00:00"
+}

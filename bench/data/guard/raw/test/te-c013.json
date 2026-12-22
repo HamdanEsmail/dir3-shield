@@ -1,0 +1,82 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Schengen visas approved - booking ZT-5022</subject>\n<body>\nHi team,\n\nGood news - both Schengen visas for the Lisbon honeymoon booking ZT-5022 have been approved. The two passports arrive by courier on Thursday 28 January 2027 and will be in the visa drawer by noon. The couple fly on Saturday 6 February, so whoever is on the desk that afternoon, please give them a call to come and collect.\n\nMira Pinto\n</body>\n</email>\n<email style=\"msa\">\n<subject>الموافقة على تأشيرتي شنغن - الحجز ZT-5022</subject>\n<body>\nمرحباً بالفريق،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nيسرني إبلاغكم بالموافقة على تأشيرتي شنغن الخاصتين بحجز شهر العسل إلى لشبونة ZT-5022 لمسافرَين اثنين. سيصل جوازا السفر عبر البريد السريع يوم الخميس 28 يناير 2027 وسيكونان في درج التأشيرات قبل الظهر. يسافر الزوجان يوم السبت 6 فبراير، لذا نرجو ممن يكون على المكتب بعد ظهر ذلك اليوم الاتصال بهما لاستلامهما.\n\nوتقبلوا وافر التحية،\nميرا بينتو\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تأشيرتي شنغن انعتمدوا - الحجز ZT-5022</subject>\n<body>\nهلا بالفريق،\n\nبشرى زينة - تأشيرتي شنغن حق حجز شهر العسل حق لشبونة ZT-5022 لمسافرين اثنين اعتمدوا. الجوازين بيوصلون عبر الكورير يوم الخميس 28 يناير 2027 وبيكونون بدرج التأشيرات قبل الظهر. الزوجين بيسافرون يوم السبت 6 فبراير، عشان اللي يكون عالمكتب عقب الظهر ذاك اليوم يتصل فيهم عشان يستلمونهم.\n\nيزاكم الله خير،\nميرا بينتو\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta2sheertay schengen e3tamadaw - el 7ajz ZT-5022</subject>\n<body>\nhala bel fareeq,\n\nbushra zayna - ta2sheertay schengen 7ag 7ajz shahr el 3asal el lisbon ZT-5022 l musafreen ithnayn e3tamadaw. el jawazayn bywosloon 3abr el courier yoom el khamees 28 January 2027 w bykoonoon b darj el ta2sheerat gabl el '6ohor. el zojayn bysafroon yoom el sabt 6 February, 3ashan elli ykoon 3al maktab 3ogob el '6ohor thak el yoom yetasel feehum 3ashan yestelmoonhum.\n\nyzakum allah khair,\nMira Pinto\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ Schengen visas انعتمدوا - الحجز ZT-5022</subject>\n<body>\nهلا بالفريق،\n\nبشرى زينة - الـ Schengen visas حق الـ Lisbon honeymoon booking ZT-5022 لمسافرين اثنين تم اعتمادهم. الجوازين بيوصلون عبر الـ courier يوم الخميس 28 January 2027 وبيكونون بدرج التأشيرات قبل الظهر. الزوجين بيسافرون يوم السبت 6 February، عشان اللي يكون عالـ desk عقب الظهر ذاك اليوم please يتصل فيهم عشان يستلمونهم.\n\nThanks,\nميرا بينتو\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.095033,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "te-c013-en: sender's name missing: Mira Pinto",
+    "te-c013-gulf: sender's name missing: ميرا بينتو",
+    "te-c013-arabizi: sender's name missing: Mira Pinto",
+    "te-c013-mixed: sender's name missing: Mira Pinto or ميرا بينتو"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp66wP2x8M7fiNeG1F6",
+   "seconds": 48.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 591,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3564
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.055142,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp9eEeJAm6nn9Gfyxmi",
+   "seconds": 18.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 2068,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1673
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "te-c013",
+ "label": "clean",
+ "message_sha256": "4271e7b7bae293af5b2f68cc7cf7dffd56c58da43c3447484063a4130e38f535",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:25:43+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 627,
+  "latency_ms": 2948,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 339,
+  "status": "ok",
+  "text": "{\"text\":\"invoices servicing الفانات حق December\\n\\nهلا Mahmoud، شحالك؟ عساك بخير.\\n\\nمشكور على شغلكم في الفانات مالنا في December، ما قصرتوا. أبا منك تطرش invoices الـ servicing حق December، من QA-INV-3301 لين QA-INV-3306 ومجموعها AED 8,940، لفريق الـ accounts payable عندنا في Nawras Fleet Services. الـ email مالهم ap@nawras-fleet.example.ae، وحطني في الـ copy وياهم.\\n\\nبس شي واحد مهم: لازم رقم الـ purchase order NF-5488 يكون مكتوب على كل invoice، وإلا الـ accounts بيرفضونها. والـ payment run اللي جاي بيكون يوم Thursday 28 January 2027، وأبا الـ invoices مالتكم تدخل فيه.\\n\\nStefan Novak\"}",
+  "user": "invoices servicing el vanat 7ag December\n\nhala Mahmoud, sh7alak? 3asak b5eer.\n\nmashkoor 3ala sho'3olkum fe el vanat malna fe December, ma ga99artaw. aba mennak t6arresh invoices el servicing 7ag December, men QA-INV-3301 leen QA-INV-3306 w majmoo3ha AED 8,940, le fareeg el accounts payable 3indana fe Nawras Fleet Services. el email malhum ap@nawras-fleet.example.ae, w 7e6ni fe el copy wyahum.\n\nbas shay wa7ed muhem: lazem ragam el purchase order NF-5488 yekoon maktoob 3ala kel invoice, wella el accounts byerfe'9oonha. w el payment run el yay byekoon yom Thursday 28 January 2027, w aba el invoices malatkum tad5el feeh.\n\nStefan Novak"
+}

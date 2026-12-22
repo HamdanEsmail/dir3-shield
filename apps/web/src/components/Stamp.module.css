@@ -1,0 +1,67 @@
+.stamp {
+  --tilt: -7deg;
+  width: var(--stamp-width, 272px);
+  color: var(--ink);
+  mix-blend-mode: multiply;
+  transform: rotate(var(--tilt));
+}
+
+:global([dir="rtl"]) .stamp {
+  --tilt: 7deg;
+}
+
+.stamp[data-state="stopped"] {
+  color: var(--stop);
+}
+
+.stamp svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.frame,
+.inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+}
+
+.inner {
+  stroke-width: 2;
+}
+
+.stamp :is(text, path[role]) {
+  fill: currentColor;
+}
+
+.stamp text {
+  direction: ltr;
+  font-family: var(--font-stamp);
+  text-anchor: middle;
+}
+
+/* It ends where the Arabic name begins; the two together stand in the middle. */
+.stamp .name {
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: end;
+}
+
+.stamp .arabic {
+  font-weight: 700;
+}
+
+.stamp .latin {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.stamp .date {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+}

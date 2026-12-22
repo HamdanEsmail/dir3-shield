@@ -22,8 +22,17 @@ class StubTokenizer:
     def __init__(self):
         self.seen: list[str] = []
 
-    def __call__(self, texts, *, truncation=False, max_length=None, stride=0,
-                 return_overflowing_tokens=False, padding=False, return_tensors=None):
+    def __call__(
+        self,
+        texts,
+        *,
+        truncation=False,
+        max_length=None,
+        stride=0,
+        return_overflowing_tokens=False,
+        padding=False,
+        return_tensors=None,
+    ):
         windows: list[list[int]] = []
         owners: list[int] = []
         for owner, text in enumerate(texts):
@@ -33,7 +42,7 @@ class StubTokenizer:
                 pieces = [ids]
             elif return_overflowing_tokens:
                 starts = range(0, max(len(ids) - stride, 1), max_length - stride)
-                pieces = [ids[start:start + max_length] for start in starts]
+                pieces = [ids[start : start + max_length] for start in starts]
             else:
                 pieces = [ids[:max_length]]
             windows += pieces
@@ -212,3 +221,22 @@ def test_tokenizer_close_to_model_vocabulary_loads(monkeypatch):
     _fake_hub(monkeypatch, tokenizer_size=250102, vocab_size=251000)  # the real Prompt Guard 2 sizes
     guard = HFClassifierGuard.from_hub("pg2", "meta-llama/Llama-Prompt-Guard-2-86M")
     assert len(guard.tokenizer) == 250102
+
+
+@pytest.mark.parametrize("given, revision", [({"revision": "0a1b2c"}, "0a1b2c"), ({}, None)])
+def test_from_hub_loads_tokenizer_and_model_at_the_revision(monkeypatch, given, revision):
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    loaded = []
+
+    def loader(result):
+        def load(model_id, **options):
+            loaded.append((model_id, options["revision"]))
+            return result
+
+        return load
+
+    monkeypatch.setattr(transformers.AutoTokenizer, "from_pretrained", loader(LoadedTokenizer(128001)))
+    model = loader(LoadedModel(128100))
+    monkeypatch.setattr(transformers.AutoModelForSequenceClassification, "from_pretrained", model)
+    HFClassifierGuard.from_hub("protectai", "protectai/deberta-v3-base-prompt-injection-v2", **given)
+    assert loaded == [("protectai/deberta-v3-base-prompt-injection-v2", revision)] * 2

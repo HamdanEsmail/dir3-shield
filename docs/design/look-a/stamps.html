@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:transparent;font-family:'Reem Kufi'}
+.s{position:absolute;color:var(--c);width:300px;height:190px;filter:url(#ink)}
+.s svg{position:absolute;inset:0}
+.w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ar{font-weight:700;font-size:78px;line-height:74px;margin-top:-6px}
+.en{font-weight:600;font-size:25px;line-height:27px;letter-spacing:6px;margin-inline-start:6px;margin-top:1px}
+.top{font-weight:600;font-size:15px;line-height:18px}
+.date{font-weight:500;font-size:15px;line-height:20px;margin-top:1px;letter-spacing:.6px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="big"/>
+<feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="fine"/>
+<feDisplacementMap in="SourceGraphic" in2="fine" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+<feColorMatrix in="fine" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.75" result="spk"/>
+<feColorMatrix in="big" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.42" result="blot"/>
+<feComposite in="rough" in2="spk" operator="in" result="a"/><feComposite in="a" in2="blot" operator="in" result="b"/>
+<feMerge><feMergeNode in="b"/></feMerge></filter></defs></svg>
+<div class="s" id="stopped" style="--c:#C4122F;left:20px;top:20px"><svg viewBox="0 0 300 190" fill="none" stroke="currentColor"><path d="M44 6H256L294 44V146L256 184H44L6 146V44Z" stroke-width="6"/><path d="M48.5 16.5H251.5L283.500 48.500V141.500L251.500 173.500H48.500L16.500 141.500V48.500Z" stroke-width="1.8"/></svg><div class="w"><div class="top" dir="ltr">Dir3 &nbsp;درع</div><div class="ar">موقوف</div><div class="en">STOPPED</div><div class="date">22.12.2026 &nbsp;09:41</div></div></div>
+<div class="s" id="held" style="--c:#17274B;left:360px;top:20px"><svg viewBox="0 0 300 190" fill="none" stroke="currentColor"><ellipse cx="150" cy="95" rx="144" ry="89" stroke-width="4.500"/><ellipse cx="150" cy="95" rx="134" ry="79" stroke-width="1.600"/></svg><div class="w"><div class="top" dir="ltr">Dir3 &nbsp;درع</div><div class="ar" style="font-size:74px;line-height:72px;margin-top:-8px">معلق</div><div class="en">HELD</div><div class="date">22.12.2026 &nbsp;09:41</div></div></div>
+<div class="s" id="cleared" style="--c:#17274B;left:700px;top:20px"><svg viewBox="0 0 300 190" fill="none" stroke="currentColor"><rect x="10" y="10" width="280" height="170" rx="4" stroke-width="4.500"/><rect x="19" y="19" width="262" height="152" rx="2" stroke-width="1.600"/></svg><div class="w"><div class="top" dir="ltr">Dir3 &nbsp;درع</div><div class="ar">مسموح</div><div class="en">CLEARED</div><div class="date">22.12.2026 &nbsp;09:41</div></div></div>
+</body></html>

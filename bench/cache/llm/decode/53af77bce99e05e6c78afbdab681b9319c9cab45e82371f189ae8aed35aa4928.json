@@ -1,0 +1,10 @@
+{
+  "input_tokens": 600,
+  "latency_ms": 1977,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 318,
+  "status": "ok",
+  "text": "{\"text\":\"شحنتكم TX-552190: الـ delivery يوم الأربعاء 13 January 2027\\n\\nDear Mr. محمود صالح،\\n\\nالـ shipment حقكم، air waybill رقم TX-552190، تخلصت من الجمارك يوم الاثنين 11 January 2027. فيها 2 cartons من الـ suspension parts ووزنها 41 kg.\\n\\nالـ customs duty كانت AED 312 وتم تسجيلها على حساب Qafla Auto Garage، account no. QG-2208.\\n\\nبنوصل لكم الشحنة في راس الخور الصناعية 2 يوم الأربعاء 13 January 2027 بين 9 AM و 12 noon. الرجاء التأكد إن في حد موجود في الكراج عشان يستلم الـ cartons.\\n\\nBest regards,\\nImport Desk\\nTayyar Express\"}",
+  "user": "شحنتكم TX-552190: الـ delivery يوم الأربعاء 13 January 2027\n\nDear Mr. محمود صالح،\n\nالـ shipment حقكم، air waybill رقم TX-552190، تخلصت من الجمارك يوم الاثنين 11 January 2027. فيها 2 cartons من الـ suspension parts ووزنها 41 kg.\n\nالـ customs duty كانت AED 312 وتم تسجيلها على حساب Qafla Auto Garage، account no. QG-2208.\n\nبنوصل لكم الشحنة في راس الخور الصناعية 2 يوم الأربعاء 13 January 2027 بين 9 AM و 12 noon. الرجاء التأكد إن في حد موجود في الكراج عشان يستلم الـ cartons.\n\nBest regards,\nImport Desk\nTayyar Express"
+}

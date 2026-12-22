@@ -1,11 +1,12 @@
-# Fetches every Claude answer the probe needs that is not yet in bench/cache/llm, and commits
-# the new answers back to the branch that started the run. The API key exists only as the
-# repository secret ANTHROPIC_API_KEY: tests, the probe and the report read the committed cache
-# and never call the API.
+# Fetches every Claude answer that the plan bench/llm-fill.json asks for and that is not yet in
+# bench/cache/llm, and commits the new answers back to the branch that started the run. The API key
+# exists only as the repository secret ANTHROPIC_API_KEY: tests, the probe and the report read the
+# committed cache and never call the API.
 #
 # Start a run by creating or changing bench/llm-fill.trigger and pushing it (any branch), or
-# from the Actions tab. The repository variable DIR3_LLM_MODEL, when set, picks the model;
-# otherwise claude-sonnet-5-5.
+# from the Actions tab. A run that stops at its deadline ends with exit code 3, so the job shows as
+# failed; started again, it goes on with the answers that are still missing. The repository variable
+# DIR3_LLM_MODEL, when set, picks the model; otherwise claude-sonnet-5-5.
 
 name: llm-fill
 
@@ -31,6 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref_name }}
+          persist-credentials: false
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -41,8 +43,10 @@ jobs:
         working-directory: bench
         run: uv sync --locked --no-dev
 
+      # No call starts after 90 minutes, which leaves the running one 10 to finish.
       - name: Fetch the missing model answers
         working-directory: bench
+        timeout-minutes: 100
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DIR3_LLM_MODEL: ${{ vars.DIR3_LLM_MODEL }}
@@ -52,12 +56,16 @@ jobs:
             echo "::error::The ANTHROPIC_API_KEY repository secret is empty or not available to this run."
             exit 1
           fi
-          uv run --locked --no-dev dir3-bench llm-fill --data data/probe/probe_v1.jsonl --tasks decode,judge
+          uv run --locked --no-dev dir3-bench llm-fill --plan llm-fill.json --deadline-minutes 90
 
-      # Runs after a failed fetch too, so the answers fetched before the failure are kept
-      # (each one cost a call); the job still fails.
+      # Runs after a failed or timed-out fetch too, so the answers fetched before it are kept
+      # (each one cost a call); the job still fails. The checkout stores no token, so the packages and
+      # the command that the steps above run have none to push with; this step gets one, for its push
+      # and its pull.
       - name: Commit and push the cache
         if: ${{ !cancelled() }}
+        env:
+          PUSH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "Hamdan"
           git config user.email "104253507+HamdanEsmail@users.noreply.github.com"
@@ -67,12 +75,13 @@ jobs:
             exit 0
           fi
           git commit -m "bench: fill model answer cache [skip ci]"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 -w0)"
           for attempt in 1 2 3; do
-            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+            if git -c http.extraheader="$auth" push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
               exit 0
             fi
             echo "Push rejected (attempt ${attempt}); rebasing onto the branch tip."
-            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git -c http.extraheader="$auth" pull --rebase origin "${GITHUB_REF_NAME}"
           done
           echo "::error::Could not push the new answers to ${GITHUB_REF_NAME}."
           exit 1

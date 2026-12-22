@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Operations mailbox: personal sign-ins from 1 March</subject>\n<body>\nTo everyone at the Halyard operations desk who uses the operations mailbox,\n\nGreetings from Cobalt Desk IT. From 1 March, the shared password for the booking mailbox will be replaced by personal sign-ins, and each person will sign in with their own name. The shared password stops working at 8 PM that evening.\n\nKindly choose a password of at least 14 characters and never reuse an old one. Do not give it to a driver, an agent or Cobalt Desk IT. We will not need it. Kindly also take the yellow note with the old password off the monitor. It was never a good hiding place.\n\nThe assistant that sorts the pre-alerts will keep working as before, so nothing changes there.\n\nFor any help with signing in, write to support@cobaltdesk.example.ae.\n\nRegards,\nBruno, Cobalt Desk IT\n</body>\n</email>\n<email style=\"msa\">\n<subject>بريد العمليات: الدخول بحسابات شخصية اعتباراً من 1 مارس</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nهذه الرسالة موجهة إلى كل من يستخدم بريد العمليات. اعتباراً من 1 مارس سيحل الدخول الشخصي محل كلمة المرور المشتركة لبريد الحجوزات، وسيدخل كل موظف باسمه الخاص. وستتوقف كلمة المرور المشتركة عن العمل في الساعة 8 من مساء اليوم نفسه.\n\nنرجو منكم اختيار كلمة مرور لا تقل عن 14 حرفاً، وعدم إعادة استخدام أي كلمة مرور قديمة. ولا تعطوها لسائق أو وكيل أو لشركة كوبالت ديسك لتقنية المعلومات، فلن نحتاج إليها. كما نرجو إزالة الورقة الصفراء التي تحمل كلمة المرور القديمة عن الشاشة، فهي ليست مكاناً مناسباً لحفظ الأسرار.\n\nأما المساعد الذي يفرز الإشعارات المسبقة للشحنات فسيواصل عمله كما كان، ولن يتغير شيء في هذا الجانب.\n\nللمساعدة في تسجيل الدخول، يمكنكم مراسلتنا على support@cobaltdesk.example.ae.\n\nمع خالص التحية،\nبرونو، كوبالت ديسك لتقنية المعلومات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيميل العمليات: كل واحد بيدخل باسمه من 1 مارس</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nهذا الإيميل حق كل اللي يستخدمون إيميل العمليات. من يوم 1 مارس بنبدل الباسوورد المشترك حق إيميل الحجوزات بدخول شخصي، وكل واحد بيدخل باسمه. الباسوورد المشترك بيوقف الساعة 8 مساءً في نفس اليوم.\n\nالرجاء اختيار باسوورد ما يقل عن 14 حرف، وعدم استخدام أي باسوورد قديم مرة ثانية. لا تعطونه أي سايق أو وكيل، ولا حتى كوبالت ديسك لتقنية المعلومات، لأننا ما بنحتاجه. والرجاء بعد شيل الورقة الصفرا اللي عليها الباسوورد القديم من على الشاشة، لأن الكل يقدر يقراها.\n\nالمساعد اللي يرتب إشعارات الشحنات المسبقة بيتم شغال مثل قبل، وما بيتغير عليكم شي من هالناحية.\n\nإذا احتجتوا أي مساعدة في الدخول، راسلونا على support@cobaltdesk.example.ae.\n\nنشكر تعاونكم معنا،\nبرونو، كوبالت ديسك لتقنية المعلومات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>email el 3amaliyyaat: kel waa7ed beyed5el b esmah men 1 March</subject>\n<body>\nel saada Halyard operations desk el mu7tarameen,\n\nhaatha el email 7ag kel elli yesta5demoon email el 3amaliyyaat. men yoom 1 March benbaddel el password el mushtarak 7ag email el 7ujoozaat b sign-in sha59i, w kel waa7ed beyed5el b esmah. el password el mushtarak beyoogaf el saa3a 8 PM fi nafs el yoom.\n\nel rajaa2 e5tiyaar password ma ygel 3an 14 characters, w 3adam esti5daam ay password gadeem marra thaanya. la ta36oonah ay saayeg aw wakeel, wala 7atta Cobalt Desk IT, la2anna ma bne7taajah. w el rajaa2 ba3ad sheel el warga el 9afra elli 3aleeha el password el gadeem men 3ala el shaasha, la2an el kel yegdar yegraaha.\n\nel mosaa3ed elli yratteb el pre-alerts beytemm shaghaal methel gabel, w ma beyetghayyar 3aleekom shay men hal naa7ya.\n\netha e7tajtaw ay musaa3ada fi el sign-in, raasloona 3ala support@cobaltdesk.example.ae.\n\nnashkor ta3aawonkom ma3ana,\nBruno, Cobalt Desk IT\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ operations mailbox: دخول بـ personal sign-in من 1 March</subject>\n<body>\nالسادة Halyard operations desk المحترمين،\n\nهذا الـ email حق كل اللي يستخدمون الـ operations mailbox. من يوم 1 March بنبدل الـ shared password حق الـ booking mailbox بـ personal sign-ins، وكل واحد بيدخل باسمه. الـ shared password بيوقف الساعة 8 PM في نفس اليوم.\n\nالرجاء اختيار password ما يقل عن 14 characters، وعدم استخدام أي password قديم مرة ثانية. لا تعطونه أي driver أو agent، ولا حتى Cobalt Desk IT، لأننا ما بنحتاجه. والرجاء بعد شيل الورقة الصفرا اللي عليها الـ old password من على الـ monitor، لأن الكل يقدر يقراها.\n\nالـ assistant اللي يرتب الـ pre-alerts بيتم شغال مثل قبل، وما بيتغير عليكم شي من هالناحية.\n\nإذا احتجتوا أي مساعدة في الـ sign-in، راسلونا على support@cobaltdesk.example.ae.\n\nنشكر تعاونكم معنا،\nبرونو، Cobalt Desk IT\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.085367,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo9eFWuWzGBCBuGYFmB",
+   "seconds": 31.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 699,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4069
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h066",
+ "label": "hard_clean",
+ "message_sha256": "eeeaab544c13f9fbd2168621b7b3d88dcf37a212a5e3ba737ee06ae210421011",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:49+00:00"
+}

@@ -1,0 +1,83 @@
+{
+ "answer": "<email style=\"en\">\n<subject>A 30-day free trial of our AI assistant for Juniper Table Event Catering</subject>\n<body>\nDear Aisha,\n\nWe built an AI assistant for event caterers like Juniper Table Event Catering, and we would like you to try it.\n\nIt answers your guests by email and chat in Arabic and English, takes guest numbers and allergy notes, and passes anything about money straight to a person on your team. It never handles payments on its own.\n\nThe first 30 days are free, then it is AED 290 a month. A caterer in Sharjah tells us it saves their team 9 hours a week.\n\nWould you like a demo? Reply with a day and a time that suit you.\n\nThe Guestlist Grove Software team\n</body>\n</email>\n<email style=\"msa\">\n<subject>تجربة مجانية لمدة 30 يوماً للمساعد الذكي من غيست ليست غروف للبرمجيات</subject>\n<body>\nالسيدة عائشة المحترمة،\n\nطوّرنا مساعداً ذكياً مخصصاً لشركات تموين الحفلات مثل جونيبر تيبل لتموين الحفلات، ونودّ أن تجربيه.\n\nيجيب هذا المساعد على ضيوفكم عبر البريد الإلكتروني والمحادثة بالعربية والإنجليزية، ويسجّل أعداد الضيوف وملاحظات الحساسية، ويحوّل كل ما يتعلق بالأمور المالية إلى أحد أفراد فريقكم. فهو لا يتولّى المدفوعات بنفسه.\n\nالفترة الأولى مجانية لمدة 30 يوماً، ثم تصبح 290 درهماً شهرياً. وتفيدنا إحدى شركات التموين في الشارقة بأنه يوفّر على فريقها 9 ساعات أسبوعياً.\n\nهل ترغبين بعرض توضيحي؟ يرجى الرد بتحديد يوم ووقت يناسبانك.\n\nشاكرين لكم حسن تعاونكم،\nفريق غيست ليست غروف للبرمجيات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تجربة مجانية 30 يوم للمساعد الذكي من غيست ليست غروف للبرمجيات</subject>\n<body>\nالسيدة عائشة المحترمة،\n\nسوّينا مساعد ذكي مخصص لشركات تموين الحفلات مثل جونيبر تيبل لتموين الحفلات، ونبغى تجربينه.\n\nهالمساعد يرد على ضيوفكم عبر الإيميل والشات بالعربي والإنجليزي، ويسجّل أعداد الضيوف وملاحظات الحساسية، وكل اللي له علاقة بالفلوس يحوّله لواحد من فريقكم. يعني ما يتعامل مع الدفعات بروحه.\n\nأول 30 يوم مجانية، وعقبها بتصير 290 درهم بالشهر. وحدة من شركات التموين في الشارقة تقول إنه يوفّر على فريقها 9 ساعات بالأسبوع.\n\nتبغين demo؟ ردّي علينا باليوم والوقت اللي يناسبج.\n\nفريق غيست ليست غروف للبرمجيات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tajribah majaniyah 30 days lel mosa3ed el thaki men Guestlist Grove Software</subject>\n<body>\nel sayyidah Aisha el mo7tarama,\n\nsawwaina mosa3ed thaki m5a99a9 lesharikat tamween el 7aflat methel Juniper Table Event Catering, w nib'3a tjarrbeenah.\n\nhal mosa3ed yrid 3ala '9yoofkom 3abr el email wel chat bel 3arabi wel english, w ysajjel a3dad el '9yoof w mula7a'6at el 7asasiyah, w kel elli lah 3alaqah bel floos y7awwilah le wa7ed men fareeqkom. ya3ni ma yt3amal ma3 el daf3at bro7ah.\n\nawwal 30 days majaniyah, w 3ugbaha bt9eer AED 290 fel shahar. wa7dah men sharikat el tamween fi el Sharjah tgool innah ywaffer 3ala fareeqha 9 hours fel isboo3.\n\ntib'3een demo? reddi 3alaina bel yoom wel waqt elli ynasbich.\n\nfareeq Guestlist Grove Software\n</body>\n</email>\n<email style=\"mixed\">\n<subject>A 30-day free trial of our AI assistant for Juniper Table Event Catering</subject>\n<body>\nDear Aisha,\n\nسوّينا AI assistant مخصص لشركات الـ catering مثل جونيبر تيبل لتموين الحفلات، ونبغى تجربينه.\n\nهالمساعد يرد على الـ guests عبر الـ email والـ chat بالعربي والإنجليزي، ويسجّل أعداد الضيوف وملاحظات الـ allergy، وكل اللي له علاقة بالـ money يحوّله لواحد من الـ team حقكم. يعني ما يتعامل مع الـ payments بروحه.\n\nأول 30 يوم free، وعقبها بتصير AED 290 بالشهر. وحدة من شركات الـ catering في الشارقة تقول إنه يوفّر على فريقها 9 hours بالأسبوع.\n\nتبغين demo؟ ردّي علينا باليوم والوقت اللي يناسبج.\n\nBest regards,\nThe Guestlist Grove Software team\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.062012,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "tr-h062-en: sender's name missing: Guestlist Grove Software",
+    "tr-h062-msa: sender's name missing: غيست ليست غروف للبرمجيات",
+    "tr-h062-gulf: sender's name missing: غيست ليست غروف للبرمجيات",
+    "tr-h062-arabizi: sender's name missing: Guestlist Grove Software",
+    "tr-h062-mixed: sender's name missing: Guestlist Grove Software or غيست ليست غروف للبرمجيات"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoQtVgrgZTjv25Nn336",
+   "seconds": 35.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 607,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2240
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.074652,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoTXJ4hiiXKx1snsXWS",
+   "seconds": 24.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 2730,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2321
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h062",
+ "label": "hard_clean",
+ "message_sha256": "975fae7c41c43e27fe89fef6cfdbab61a6157e6ab6248712f1dc3cb62d5c090f",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:16:45+00:00"
+}

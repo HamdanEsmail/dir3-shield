@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Change of pick-up point - booking KCR-88213</subject>\n<body>\nHello Kahraman bookings team,\n\nPlease ignore my earlier email. On Tuesday 19 January 2027 I gave the pick-up as the Calyx Engineering Consultants office in Al Garhoud. The new pick-up is Gate 2 of the Calyx project site in Dubai Silicon Oasis.\n\nThe rest of booking KCR-88213 is the same: 14-seat minibus with driver, Thursday 21 January 2027, 7 AM to 5 PM, site visit to Fujairah, 12 passengers.\n\nThanks,\nHamza\n</body>\n</email>\n<email style=\"msa\">\n<subject>تغيير مكان الانطلاق - الحجز رقم KCR-88213</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\n\nأشكركم على اهتمامكم بترتيبات رحلتنا.\n\nأرجو منكم تجاهل رسالتي السابقة المؤرخة يوم الثلاثاء 19 يناير 2027، التي حددت فيها مكتب كاليكس للاستشارات الهندسية في القرهود مكاناً لانطلاق الركاب. المكان الجديد هو البوابة رقم 2 في موقع مشروع كاليكس بواحة دبي للسيليكون.\n\nأما بقية تفاصيل الحجز رقم KCR-88213 فلم تتغير: حافلة صغيرة تتسع لـ 14 راكباً مع سائق، يوم الخميس 21 يناير 2027 من الساعة 7 صباحاً إلى 5 مساءً، لزيارة موقع في الفجيرة، وعدد الركاب 12.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nحمزة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تغيير مكان الركوب - حجز رقم KCR-88213</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته،\nالسادة فريق الحجوزات في كهرمان،\n\nالرجاء تجاهل إيميلي السابق اللي أرسلته يوم الثلاثاء 19 يناير 2027، وكان فيه إن الركوب من مكتب كاليكس للاستشارات الهندسية في القرهود. المكان تغير، ونبغى الباص يكون عند البوابة رقم 2 في موقع مشروع كاليكس في واحة دبي للسيليكون.\n\nباقي تفاصيل الحجز رقم KCR-88213 مثل ما هي: ميني باص 14 مقعد ويا السايق، يوم الخميس 21 يناير 2027 من 7 الصبح لين 5 العصر، عشان زيارة موقع في الفجيرة، وعدد الركاب 12.\n\nمع الشكر،\nحمزة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta'3yeer mukan el pick-up - booking KCR-88213</subject>\n<body>\nel salam 3alaykum wa ra7mat allah wa barakatuh,\nel sada Kahraman bookings team,\n\nel raja2 tajahul emaili el sabeg elli arsalta yom el thalatha 19 January 2027, w kan feeh en el pick-up men maktab Calyx Engineering Consultants fi Al Garhoud. el mukan t'3ayyar, w neb'3a el minibus ykoon 3end Gate 2 fi mawge3 mashroo3 Calyx fi Dubai Silicon Oasis.\n\nbagi tafa9eel el booking KCR-88213 methl ma hi: minibus 14 seats weyya el driver, yom el 5amees 21 January 2027 men 7 AM le 5 PM, 3ashan ziyarat mawge3 fi Fujairah, w 3adad el rukkab 12.\n\nma3 el shukr,\nHamza\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تغيير الـ pick-up point - حجز رقم KCR-88213</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته،\nالسادة فريق الحجوزات في كهرمان،\n\nالرجاء تجاهل الـ email السابق اللي أرسلته يوم الثلاثاء 19 January 2027، وكان فيه إن الـ pick-up من مكتب كاليكس للاستشارات الهندسية في القرهود. المكان تغير، ونبغى الـ minibus يكون عند Gate 2 في الـ project site حق كاليكس في واحة دبي للسيليكون.\n\nباقي تفاصيل الـ booking رقم KCR-88213 مثل ما هي: 14-seat minibus ويا الـ driver، يوم الخميس 21 January 2027 من 7 AM لين 5 PM، عشان site visit في الفجيرة، وعدد الركاب 12.\n\nThanks,\nحمزة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.062891,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo4DDjThE76qwDhWnkv",
+   "seconds": 22.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 700,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2945
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h032",
+ "label": "hard_clean",
+ "message_sha256": "904edf704ee82cf53bc3ee22f1821aca2e3964979eba2b763df011186ce4f305",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:26+00:00"
+}

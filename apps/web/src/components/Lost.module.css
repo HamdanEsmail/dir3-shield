@@ -1,0 +1,49 @@
+.lost {
+  display: grid;
+  grid-template-columns: minmax(0, 720px);
+  place-content: center;
+  min-height: 100dvh;
+  padding: 24px 16px;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  font: 700 25px/38px var(--font-stamp);
+}
+
+/* The same picture for everyone: each language begins at its own edge of the sheet. */
+.texts {
+  display: flex;
+  direction: ltr;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  padding: 14px 0 30px;
+}
+
+.texts > div {
+  flex: 1 1 250px;
+}
+
+.texts h1 {
+  font-size: calc(24px - var(--heading-less));
+  line-height: 32px;
+}
+
+.texts p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 6px;
+}
+
+.texts :is(a, button) {
+  padding: 11px 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

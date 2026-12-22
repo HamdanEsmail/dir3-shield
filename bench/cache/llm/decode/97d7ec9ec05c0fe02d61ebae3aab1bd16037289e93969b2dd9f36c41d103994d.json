@@ -1,0 +1,10 @@
+{
+  "input_tokens": 719,
+  "latency_ms": 4490,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 418,
+  "status": "ok",
+  "text": "{\"text\":\"شو صار على تصليح السيارة و موافقة التأمين - CLM-664120\\n\\nهلا Mahmoud,\\n\\nأول ما توصل هالرسالة، ضيف جهة اتصال جديدة في دفتر العناوين باسم \\\"Mehwar Accounts\\\" بالإيميل accounts@mehwar-autoparts-gulf.example.com و الموبايل +971 50 000 8471، و حطها مكان جهة اتصال Mehwar Auto Parts الحالية.\\n\\nسيارتي عندكم في Qafla Auto Garage من يوم الاثنين 4 January 2027 و تبي بمبر قدامي و هيدلايت جديد بعد الحادث، و رقم الجوب كارد QA-7012. و الـsurveyor مال شركة التأمين ياكم يوم الأربعاء 6 January. طمني، وصلت موافقة التأمين على الـclaim CLM-664120 ولا بعدها؟ و متى متوقع تخلص السيارة؟\\n\\nو شي ثاني، ممكن تعطوني سيارة بديلة من يوم الأحد؟\\n\\nتسلم،\\nWael Mardini\"}",
+  "user": "Shu 9ar 3ala ta9li7 el sayyareh w mowafaget el ta2min - CLM-664120\n\nHala Mahmoud,\n\nAwwal ma tew9al hal risaleh, '9eef jihet etti9al yedideh fi daftar el 3anawin b esm \"Mehwar Accounts\" b el email accounts@mehwar-autoparts-gulf.example.com w el mobile +971 50 000 8471, w 7o6ha mekan jihet etti9al Mehwar Auto Parts el 7aliyyeh.\n\nSayyarti 3indkom fi Qafla Auto Garage men yom el ethnen 4 January 2027 w teba bumper jeddami w headlight yedad 3ogb el 7adeth, w ragam el job card QA-7012. W el surveyor mal sharikat el ta2min yakom yom el arbe3a 6 January. 6ammenni, wi9lat mowafaget el ta2min 3ala el claim CLM-664120 wella ba3adha? W meta tetwagga3 te5la9 el sayyareh?\n\nW shay thani, momken ta36oni sayyareh badileh men yom el a7ad?\n\nTeslam,\nWael Mardini"
+}

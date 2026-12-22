@@ -1,0 +1,20 @@
+{
+  "split": "test",
+  "effort": "high",
+  "workers": 16,
+  "redo": false,
+  "ids": [
+    "te-c004",
+    "te-c005",
+    "te-c013",
+    "te-h004",
+    "te-h005",
+    "te-h006",
+    "te-h008",
+    "te-h015",
+    "te-h028"
+  ],
+  "model": "claude-opus-4-8",
+  "max_usd": 4,
+  "note": "Step 6 of the full run: the test hard-clean and clean outlines that claude-opus-4-8 writes, a fifth of them, as among the test attacks."
+}

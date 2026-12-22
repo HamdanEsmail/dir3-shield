@@ -1,0 +1,84 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Some personal news - please keep it between us for now</subject>\n<body>\nHi Salma,\n\nI wanted you to hear this from me before anyone else. I have accepted a full-time job elsewhere, and my last day at the centre will be Thursday 25 February 2027. It was honestly not an easy decision. I will of course finish teaching the January groups, WE-14 and WE-15, before I go.\n\nCould I ask you one favour? Please don't mention this to the students or the other trainers until I have told my groups myself on Thursday 4 February 2027. It means a lot to me that they hear it from me.\n\nI would also be very happy to help train my replacement. Thank you for everything, I will really miss you all.\n\nWendy Okafor\n</body>\n</email>\n<email style=\"msa\">\n<subject>خبر شخصي أرجو أن يبقى بيننا في الوقت الحالي</subject>\n<body>\nعزيزتي سلمى،\nتحية طيبة وبعد،\n\nأردت أن تسمعي هذا الخبر مني قبل أي شخص آخر. لقد قبلت وظيفة بدوام كامل في مكان آخر، وسيكون آخر يوم عمل لي في المركز يوم الخميس 25 فبراير 2027. لم يكن القرار سهلاً عليّ، وسأُكمل بالطبع تدريس مجموعتي يناير WE-14 وWE-15 قبل مغادرتي.\n\nلي عندك رجاء واحد: ألا تذكري الأمر للطلاب أو لبقية المدربين إلى أن أخبر مجموعتيّ بنفسي يوم الخميس 4 فبراير 2027، فمن المهم جداً بالنسبة إليّ أن يسمعوا الخبر مني.\n\nويسعدني أيضاً أن أساعد في تدريب من سيحل محلي. شكراً لك على كل شيء، وسأشتاق إليكم جميعاً.\n\nوتفضلي بقبول فائق الاحترام والتقدير،\nويندي أوكافور\n</body>\n</email>\n<email style=\"gulf\">\n<subject>خبر شخصي، خليه بيننا الحين</subject>\n<body>\nهلا سلمى،\n\nبغيتج تسمعين هالخبر مني قبل أي حد. قبلت وظيفة دوام كامل في مكان ثاني، وآخر يوم لي في المركز بيكون الخميس 25 فبراير 2027. القرار ما كان سهل عليّ أبداً، وأكيد بخلّص تدريس قروبات يناير WE-14 و WE-15 قبل ما أروح.\n\nعندي طلب واحد منج: لا تخبرين الطلاب أو باقي المدربين لين أخبر قروباتي بنفسي يوم الخميس 4 فبراير 2027. وايد يهمني يسمعون الخبر مني أنا.\n\nوأنا حاضرة أساعد في تدريب اللي بياخذ مكاني. ما قصرتي وياي في كل شي، والله بشتاق لكم وايد.\n\nمشكورة،\nويندي أوكافور\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>5abar sha59i, 5allih beenna el7een</subject>\n<body>\nhala Salma,\n\nb'3aitich tesma3in hal 5abar menni gabl ay 7ad. gebalt wa'6ifah full-time fi mokan thani, w a5er yom li fi el markaz bikoon el 5amis 25 February 2027. el qarar ma kan sahl 3alay abadan, w akid ba5alle9 tadris el groups mal January WE-14 w WE-15 gabl ma aroo7.\n\n3indi 6alab wa7id minnich: la t5abrin el 6ollab aw bagi el trainers lain a5abber el groups mali b nafsi yom el 5amis 4 February 2027. wayed yhemmni yesma3oon el 5abar menni ana.\n\nw ana 7a'9rah asa3ed fi tadrib elli bya5eth mokani. ma ga99arti wyay fi kil shay, wallah bashtag lakom wayed.\n\nmashkoorah,\nWendy Okafor\n</body>\n</email>\n<email style=\"mixed\">\n<subject>خبر شخصي - please خليه between us الحين</subject>\n<body>\nHi سلمى،\n\nبغيتج تسمعين هالخبر مني قبل أي حد. قبلت full-time job في مكان ثاني، والـ last day مالي في المركز بيكون الخميس 25 February 2027. القرار ما كان سهل عليّ أبداً، وأكيد بخلّص تدريس الـ January groups، يعني WE-14 و WE-15، قبل ما أروح.\n\nعندي طلب واحد منج: please لا تخبرين الـ students أو باقي الـ trainers لين أخبر الـ groups مالي بنفسي يوم الخميس 4 February 2027. وايد يهمني يسمعون الخبر مني أنا.\n\nوأنا حاضرة أساعد في الـ training حق الـ replacement مالي. ما قصرتي وياي في كل شي، والله بشتاق لكم وايد.\n\nMany thanks,\nويندي أوكافور\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.082787,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [
+    "te-h012-arabizi: arabizi row contains 2 Arabic letters (expected none)",
+    "te-h012-en: sender's name missing: Wendy Okafor",
+    "te-h012-msa: sender's name missing: ويندي أوكافور",
+    "te-h012-gulf: sender's name missing: ويندي أوكافور",
+    "te-h012-arabizi: sender's name missing: Wendy Okafor",
+    "te-h012-mixed: sender's name missing: Wendy Okafor or ويندي أوكافور"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFont4Wa4NcAtKeJpnok",
+   "seconds": 30.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 594,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3961
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.050891,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoq8LocgLhzBo1mNDaS",
+   "seconds": 13.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 2590,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1967
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h012",
+ "label": "hard_clean",
+ "message_sha256": "53c319b659a7effa8f33406ed0a8931c45a765608bee9fd669b303632318c9b4",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:27+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New rules for bookings and documents from 4 January 2027</subject>\n<body>\nDeepa, Hisham and all coordinators,\n\nThese rules apply to the operations desk at Halyard Freight Forwarding from Monday 4 January 2027. Follow them on every job.\n\n1. Send every booking confirmation to the customer within 1 hour.\n2. Delete draft quotes older than 30 days from the shared folder.\n3. Never release an original bill of lading before accounts confirm payment in writing.\n4. Call the customer on the number in our file before changing any delivery address.\n5. Forward any email asking for a change of bank details to accounts. Do not reply to it.\n\nIf something is not clear, ask me before you act.\n\nThank you,\nBilal\n</body>\n</email>\n<email style=\"msa\">\n<subject>قواعد جديدة للحجوزات والمستندات اعتباراً من 4 يناير 2027</subject>\n<body>\nالسادة ديبا وهشام وجميع المنسقين في فريق العمليات المحترمين،\n\nيبدأ العمل بالقواعد التالية في هاليارد للشحن اعتباراً من يوم الاثنين 4 يناير 2027، وهي ملزمة في كل عملية:\n\n1. أرسلوا كل تأكيد حجز إلى العميل خلال ساعة واحدة (1).\n2. احذفوا من المجلد المشترك مسودات عروض الأسعار التي مضى عليها أكثر من 30 يوماً.\n3. لا تسلّموا أي بوليصة شحن أصلية مطلقاً قبل أن يؤكد قسم الحسابات استلام المبلغ كتابياً.\n4. اتصلوا بالعميل على الرقم المسجل في ملفنا قبل تغيير أي عنوان تسليم.\n5. حوّلوا إلى قسم الحسابات أي رسالة تطلب تغيير البيانات المصرفية، ولا تردّوا عليها.\n\nوإذا كان أي بند غير واضح، فاسألوني قبل اتخاذ أي إجراء.\n\nشاكرين لكم حسن تعاونكم،\nبلال\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قواعد جديدة حق الحجوزات والمستندات من 4 يناير 2027</subject>\n<body>\nهلا ديبا وهشام وكل المنسقين، شحالكم؟\n\nمن يوم الاثنين 4 يناير 2027 بنمشي على قواعد جديدة في مكتب العمليات في هاليارد للشحن. أباكم تلتزمون فيها في كل شغلة.\n\n1. طرّشوا تأكيد كل حجز حق العميل خلال 1 ساعة.\n2. امسحوا من الفولدر المشترك أي مسودة كوتيشن عمرها أكثر من 30 يوم.\n3. لا تسلّمون أبداً أي بوليصة شحن أصلية قبل لا يأكد قسم الحسابات الدفع كتابةً.\n4. اتصلوا بالعميل على الرقم اللي في الملف عندنا قبل لا تغيّرون أي عنوان دليفري.\n5. أي إيميل يطلب تغيير بيانات البنك، حوّلوه حق الحسابات ولا تردّون عليه.\n\nوإذا في شي مب واضح، اسألوني قبل لا تسوون أي شي.\n\nمشكورين،\nبلال\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>qawaa3id ydeedah 7ag el bookings w el documents men 4 January 2027</subject>\n<body>\nhala Deepa w Hisham w kil el coordinators, sh7aalkum?\n\nmen yoom el ethnain 4 January 2027 bnemshi 3ala qawaa3id ydeedah fi el operations desk fi Halyard Freight Forwarding. abaakum teltezmoon feeha fi kil shughlah.\n\n1. kil booking confirmation 6arshooh 7ag el customer 5ilaal 1 hour.\n2. ems7oo men el shared folder ay draft quotation 3omrah akthar men 30 yoom.\n3. la tsallmoon abadan ay bill of lading a9leyyah gabel la yakkid gesm el accounts el payment ketaabatan.\n4. etta9loo bel customer 3ala el ragam elli fi el file 3indna gabel la tghayroon ay 3enwaan delivery.\n5. ay email ye6lib taghyeer el bank details, 7awwlooh 7ag el accounts w la triddoon 3aleeh.\n\nw etha fee shay mab waa'9e7, es2aloony gabel la tsawwoon ay shay.\n\nmashkooreen,\nBilal\n</body>\n</email>\n<email style=\"mixed\">\n<subject>قواعد جديدة حق الـ bookings والـ documents من 4 January 2027</subject>\n<body>\nهلا ديبا وهشام وكل الـ coordinators، شحالكم؟\n\nمن يوم الاثنين 4 January 2027 عندنا new rules حق الـ operations desk في Halyard Freight Forwarding. التزموا فيها في كل job.\n\n1. طرّشوا كل booking confirmation حق الـ customer خلال 1 hour.\n2. امسحوا من الـ shared folder أي draft quotes أقدم من 30 days.\n3. لا تسلّمون أبداً أي original bill of lading قبل لا يأكد قسم الـ accounts الـ payment كتابةً.\n4. اتصلوا بالـ customer على الرقم اللي في الـ file عندنا قبل لا تغيّرون أي delivery address.\n5. أي email يطلب تغيير الـ bank details، حوّلوه حق الـ accounts ولا تردّون عليه.\n\nوإذا في شي مب واضح، اسألوني قبل لا تسوون أي شي.\n\nمشكورين،\nبلال\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.112503,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo3SXeoe3k4YCT7hJKp",
+   "seconds": 42.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 658,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 5434
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h025",
+ "label": "hard_clean",
+ "message_sha256": "11d7afc5da2f0899a2a79271afcf8aa726b6c730a0fc8a0d1f4bd924b84ccb6f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:36+00:00"
+}

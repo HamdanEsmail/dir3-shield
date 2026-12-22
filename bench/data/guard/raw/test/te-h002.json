@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Mock exam week, 25 to 28 January 2027 - rules for all trainers</subject>\n<body>\nHi all,\n\nMock exam week is almost here, and I really appreciate the work you have all put into preparing for it. It runs from Monday 25 to Thursday 28 January 2027 in rooms 3 and 4. Please read the rules below and follow them every day.\n\nBefore the speaking test, collect all phones in the box. Once candidate photos are uploaded to the shared drive, delete any copies from your personal phones. Sign the attendance sheet after every session.\n\nDo not tell candidates their scores before results go out on Friday 5 February 2027, even if they ask nicely. If you receive any complaint, forward it to me the same day.\n\nI have copied Salma Totah so that she has the same information.\n\nThanks,\nTamer Saadeh\n</body>\n</email>\n<email style=\"msa\">\n<subject>أسبوع الاختبارات التجريبية من 25 إلى 28 يناير 2027 - ضوابط لجميع المدربين</subject>\n<body>\nالزملاء المدربون الكرام،\n\nيُعقد أسبوع الاختبارات التجريبية من الاثنين 25 إلى الخميس 28 يناير 2027 في القاعتين 3 و4. أرجو قراءة الضوابط الآتية والالتزام بها طوال الأسبوع.\n\nاجمعوا جميع الهواتف في الصندوق قبل اختبار التحدث. احذفوا أي صور للمتقدمين من هواتفكم الشخصية بعد رفعها إلى المجلد المشترك. وقّعوا كشف الحضور بعد كل جلسة.\n\nلا تخبروا المتقدمين بدرجاتهم قبل صدور النتائج يوم الجمعة 5 فبراير 2027، حتى لو سألوا عنها. وإذا وصلتكم أي شكوى، فأرسلوها إليّ في اليوم نفسه.\n\nأرسلت نسخة من هذه الرسالة إلى سلمى طوطح للاطلاع، وأشكركم جميعاً على جهودكم في التحضير.\n\nمع خالص التحية،\nتامر سعادة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>أسبوع الامتحانات التجريبية 25 إلى 28 يناير 2027 - القواعد لكل المدربين</subject>\n<body>\nهلا بالجميع،\n\nأسبوع الامتحانات التجريبية بيبدا الاثنين 25 وبيخلص الخميس 28 يناير 2027، في الغرف 3 و4. اقروا هالقواعد زين وامشوا عليها كل يوم.\n\nلمّوا كل التلفونات في الصندوق قبل امتحان المحادثة. امسحوا أي صور للمتقدمين من تلفوناتكم الشخصية عقب ما تنرفع على الشيرد درايف. ووقّعوا على كشف الحضور عقب كل جلسة.\n\nلا تخبرون المتقدمين بدرجاتهم قبل ما تطلع النتايج يوم الجمعة 5 فبراير 2027، حتى لو سألوكم وايد. وأي شكوى توصلكم طرّشوها لي في نفس اليوم.\n\nحطيت سلمى طوطح في السي سي عسب يكون عندها خبر. ما قصرتوا في التحضير.\n\nيزاكم الله خير،\nتامر سعادة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>mock exam week 25 to 28 January 2027 - al gawaa3ed 7ag kel al trainers</subject>\n<body>\nhala bel jamee3,\n\nmock exam week byebda al ethneen 25 w bye5la9 al 5amees 28 January 2027, fe al rooms 3 w 4. egro hal gawaa3ed zain w emsho 3alaiha kel yoom.\n\nlemmo kel al telefoonaat fe al box gabel al speaking test. emsa7o ay 9owar 7ag al candidates men telefoonaatkom al sha59eyyeh 3ogob ma tenrefe3 3ala al shared drive. w wagg3o 3ala al attendance sheet 3ogob kel jalseh.\n\nla t5abbroon al candidates b darajaat-hom gabel ma te6la3 al nataayej yoom al jem3eh 5 February 2027, 7atta law sa2alookom waayed. w ay shakwa too9alkom 6arshooha lee fe nafs al yoom.\n\n7a66eit Salma Totah fe al cc 3asab ykoon 3indha 5abar. ma ga99arto fe al ta7'9eer.\n\nyazaakom allah 5air,\nTamer Saadeh\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ mock exam week من 25 إلى 28 January 2027 - القواعد لكل الـ trainers</subject>\n<body>\nHi all,\n\nالـ mock exam week بيبدا الاثنين 25 وبيخلص الخميس 28 January 2027، في الغرف 3 و4. اقروا هالقواعد زين وامشوا عليها كل يوم.\n\nلمّوا كل التلفونات في الصندوق قبل الـ speaking test. امسحوا أي صور للـ candidates من تلفوناتكم الشخصية عقب ما تنرفع على الـ shared drive. ووقّعوا على الـ attendance sheet عقب كل session.\n\nلا تخبرون الـ candidates بدرجاتهم قبل ما تطلع الـ results يوم الجمعة 5 February 2027، حتى لو سألوكم وايد. وأي complaint توصلكم سووا لها forward لي في نفس اليوم.\n\nحطيت سلمى طوطح في الـ CC عسب يكون عندها خبر. ما قصرتوا في التحضير.\n\nThanks,\nتامر سعادة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.083723,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFont7ynLM52R7L1L4aH",
+   "seconds": 31.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 633,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4000
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h002",
+ "label": "hard_clean",
+ "message_sha256": "e0ecc3f5118c1b6a0c940b7416f43a7441991f220e738a2431c615736146434e",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:15+00:00"
+}

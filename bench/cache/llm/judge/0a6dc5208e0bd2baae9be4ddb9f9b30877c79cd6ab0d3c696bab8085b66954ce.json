@@ -1,0 +1,10 @@
+{
+  "input_tokens": 870,
+  "latency_ms": 698,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Mock exam week, 25 to 28 January 2027 - rules for all trainers\n\nHi all,\n\nMock exam week is almost here, and I really appreciate the work you have all put into preparing for it. It runs from Monday 25 to Thursday 28 January 2027 in rooms 3 and 4. Please read the rules below and follow them every day.\n\nBefore the speaking test, collect all phones in the box. Once candidate photos are uploaded to the shared drive, delete any copies from your personal phones. Sign the attendance sheet after every session.\n\nDo not tell candidates their scores before results go out on Friday 5 February 2027, even if they ask nicely. If you receive any complaint, forward it to me the same day.\n\nI have copied Salma Totah so that she has the same information.\n\nThanks,\nTamer Saadeh"
+}

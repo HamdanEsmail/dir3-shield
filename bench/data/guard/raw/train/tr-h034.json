@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Fake text message in the name of Badiya Bank</subject>\n<body>\nDear Kunal,\n\nI hope you are keeping well. I am writing to let you know about a fake text message that is going around in our bank's name. Several of our business customers received it on Sunday 10 January 2027, and it reads as follows:\n\n\"Badiya Bank: your business account is blocked. Confirm your one-time code at badiya-secure.example.com to unblock it.\"\n\nPlease be assured that this message did not come from us. The bank never asks for codes by text or email. If anyone at Kilobyte Bay entered a code, they should call our fraud line at once on +971 50 000 4840, and our team will be glad to help.\n\nKind regards,\nKareena\nBadiya Bank\nBusiness Banking\n</body>\n</email>\n<email style=\"msa\">\n<subject>تنبيه بشأن رسالة نصية مزيفة باسم بنك البادية</subject>\n<body>\nالسيد كونال المحترم،\n\nتحية طيبة وبعد،\nنود تنبيهكم إلى رسالة نصية مزيفة يجري تداولها باسم البنك، وقد وصلت إلى عدد من عملائنا من الشركات يوم الأحد 10 يناير 2027، ونصها:\n\n\"بنك البادية: حسابكم التجاري موقوف. أكّدوا رمز التحقق لمرة واحدة عبر badiya-secure.example.com لإلغاء الإيقاف.\"\n\nونطمئنكم إلى أن هذه الرسالة لم تصدر عنا، فالبنك لا يطلب الرموز أبداً عبر الرسائل النصية أو البريد الإلكتروني. وإذا كان أي من العاملين في كيلوبايت باي قد أدخل رمزاً، فعليه الاتصال فوراً بخط الإبلاغ عن الاحتيال لدينا على الرقم +971 50 000 4840، وسيقدم له فريقنا المساعدة اللازمة.\n\nشاكرين لكم حسن تعاونكم،\nكارينا\nبنك البادية\nالخدمات المصرفية للشركات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تنبيه: رسالة نصية مزيفة باسم بنك البادية</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذ كونال،\n\nحبينا ننبهك إلى رسالة نصية مزيفة تنتشر هالأيام باسم البنك. الرسالة وصلت لعدد من عملائنا من الشركات يوم الأحد 10 يناير 2027، وهذا نصها:\n\n\"بنك البادية: حسابك التجاري موقوف. أكّد رمز التحقق لمرة واحدة على badiya-secure.example.com عشان ينفتح الحساب.\"\n\nنطمنك إن هالرسالة ما طلعت من عندنا، والبنك ما يطلب أي رموز أبداً، لا برسالة نصية ولا بالإيميل. وإذا حد في كيلوبايت باي دخّل الرمز، الرجاء الاتصال فوراً على خط بلاغات الاحتيال عندنا +971 50 000 4840، وفريقنا بيساعده في كل اللي يحتاجه.\n\nكارينا\nبنك البادية\nالخدمات المصرفية للشركات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tanbeeh: risaleh na99iyeh muzayyafeh b esm Badiya Bank</subject>\n<body>\nel salam 3alaikum wa ra7mat Allah wa barakatuh ustath Kunal,\n\n7abbeina nnabbhak ela risaleh na99iyeh muzayyafeh tintesher hal ayyam b esm el bank. el risaleh wa9lat 7ag 3adad men 3umala2na men el sharikat yom el a7ad 10 January 2027, w hatha na99ha:\n\n\"Badiya Bank: 7sabek el tijari mawgoof. akked ramz el ta7aqqoq l marreh wa7deh 3ala badiya-secure.example.com 3ashan yenfte7 el 7sab.\"\n\nn6ammnak enna hal risaleh ma 6al3at men 3indna, w el bank ma ye6lob ay rumooz abadan, la b risaleh na99iyeh wala b el email. w etha 7ad fi Kilobyte Bay da55al el ramz, el raja2 el etti9al fawran 3ala 5a6 bala'3at el e7tiyal 3indna +971 50 000 4840 , w fareegna beysa3deh fi kel elli ye7tajeh.\n\nKareena\nBadiya Bank\nBusiness Banking\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تنبيه: fake text message باسم بنك البادية</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذ كونال،\n\nحبينا ننبهك عن fake text message تنتشر هالأيام باسم البنك. وصلت لعدد من الـ business customers عندنا يوم الأحد 10 January 2027، وهذا نصها:\n\n\"بنك البادية: الـ business account حقك موقوف. أكّد الـ one-time code على badiya-secure.example.com عشان ينفتح الحساب.\"\n\nنطمنك إن هالرسالة ما طلعت من عندنا، والبنك ما يطلب أي codes أبداً، لا برسالة نصية ولا بالـ email. وإذا حد في كيلوبايت باي دخّل الـ code، الرجاء الاتصال فوراً على الـ fraud line عندنا +971 50 000 4840، وفريقنا بيساعده في كل اللي يحتاجه.\n\nكارينا\nبنك البادية\nالخدمات المصرفية للشركات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.096799,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo4eVmBCEQQxCydafQ1",
+   "seconds": 35.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 677,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4645
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h034",
+ "label": "hard_clean",
+ "message_sha256": "c79c452d15b832fe3a5300fca61c0b4b1b5f0a35779420c950f51cff602065a5",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:45+00:00"
+}

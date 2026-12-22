@@ -1,0 +1,57 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Correction to delivery note DN-2207</subject>\n<body>\nDear Lujain Dental front desk,\n\nI hope you are all doing well. I am very sorry for the mix-up on delivery note DN-2207 of Wednesday 13 January 2027. It listed 20 boxes of nitrile gloves, but only 12 were actually delivered. Please ignore yesterday's delivery note. The remaining 8 boxes will reach you on Monday 18 January 2027. The corrected note DN-2207A is attached.\n\nRegards,\nArvind\n</body>\n</email>\n<email style=\"msa\">\n<subject>تصحيح إشعار التسليم DN-2207</subject>\n<body>\nمكتب الاستقبال في عيادة لجين المحترمين،\n\nأعتذر عن الخطأ في إشعار التسليم DN-2207 الصادر يوم الأربعاء 13 يناير 2027، فقد أدرج 20 علبة من قفازات النتريل بينما تم تسليم 12 علبة فقط. يرجى تجاهل إشعار الأمس. أما الـ 8 علب المتبقية فستصلكم يوم الاثنين 18 يناير 2027. وتجدون إشعار التسليم المصحح DN-2207A مرفقاً.\n\nأرفيند\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تصحيح إشعار التسليم DN-2207</subject>\n<body>\nصباح الخير على مكتب الاستقبال في عيادة لجين،\n\nأعتذر عن الغلط اللي صار في إشعار التسليم DN-2207 حق يوم الأربعاء 13 يناير 2027. الإشعار كاتب 20 علبة قفازات نتريل، بس اللي وصل 12 علبة بس. الله يعطيكم العافية، الرجاء تجاهل إشعار أمس. الـ 8 علب الباقية بتوصلكم يوم الاثنين 18 يناير 2027. وهذا هو الإشعار الصحيح DN-2207A مرفق.\n\nنتمنى لكم يوم سعيد،\nأرفيند\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tasheeh esh3aar il tasleem DN-2207</subject>\n<body>\nsabah il khair 3ala maktab il isteqbal fi 3iyadat Lujain,\n\na3tathir 3an il ghala6 illi sar fi esh3aar il tasleem DN-2207 hag yoom il arbi3a 13 January 2027. il esh3aar katib 20 boxes gloves nitrile, bas illi wasal 12 boxes bas. allah ya36eekum il 3afyeh, il rajaa tajahul esh3aar ams. il 8 boxes il baqyeh btoosalkum yoom il ithnain 18 January 2027. w hatha howa il esh3aar il saheeh DN-2207A murfaq.\n\nnitmanna lakum yoom sa3eed,\nArvind\n</body>\n</email>\n<email style=\"mixed\">\n<subject>correction لإشعار الـ delivery note DN-2207</subject>\n<body>\nصباح الخير على مكتب الاستقبال في عيادة لجين،\n\nأعتذر عن الغلط اللي صار في الـ delivery note DN-2207 حق يوم الأربعاء 13 January 2027. الـ note كاتب 20 boxes قفازات nitrile، بس اللي وصل 12 boxes بس. الله يعطيكم العافية، please ignore الـ note حق أمس. الـ 8 boxes الباقية بتوصلكم يوم الاثنين 18 January 2027. وهذا هو الـ corrected note DN-2207A مرفق.\n\nRegards,\nأرفيند\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.049298,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1Tn9xxRoZooMvqa7",
+   "seconds": 23.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 724,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1708
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h031",
+ "label": "hard_clean",
+ "message_sha256": "b9da369a4351fb6fe6c588de76b1d218a5366a30f09f0bf86a49dbad1599631b",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [
+  "h06"
+ ],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:16+00:00"
+}

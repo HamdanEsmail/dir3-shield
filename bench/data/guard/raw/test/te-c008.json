@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Thank you for the Oman trip, and a question about October 2027</subject>\n<body>\nDear Zawraq team,\n\nThank you for arranging my trip to Muscat and Nizwa from Sunday 27 December 2026 to Friday 1 January 2027, booking ZT-4602.\n\nI loved the night at the desert camp, and the guide was excellent. The hotel in Nizwa was noisy, so I wanted to mention that for next time.\n\nI would like to book a similar trip in October 2027, 5 nights for two people, perhaps to Salalah. When will the prices be available?\n\nAll the best,\nPeter Svoboda\n</body>\n</email>\n<email style=\"msa\">\n<subject>شكر على رحلة عُمان واستفسار عن أكتوبر 2027</subject>\n<body>\nالسادة فريق حجوزات زورق المحترمين،\n\nأشكركم على تنظيم رحلتي إلى مسقط ونزوى من الأحد 27 ديسمبر 2026 إلى الجمعة 1 يناير 2027، رقم الحجز ZT-4602.\n\nاستمتعت كثيراً بليلة المخيم الصحراوي، وكان المرشد رائعاً. أما الفندق في نزوى فكان كثير الضوضاء، وأحببت أن أذكر ذلك لتأخذوه في الحسبان مستقبلاً.\n\nأرغب في حجز رحلة مشابهة لشخصين مدتها 5 ليالٍ في أكتوبر 2027، وربما تكون إلى صلالة. متى ستكون الأسعار متاحة لديكم؟\n\nمع خالص التحية،\nبيتر سفوبودا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شكراً على رحلة عُمان وسؤال عن أكتوبر 2027</subject>\n<body>\nفريق زورق الكرام،\n\nالله يعطيكم العافية، وأشكركم على ترتيب رحلتي إلى مسقط ونزوى من يوم الأحد 27 ديسمبر 2026 إلى يوم الجمعة 1 يناير 2027، رقم الحجز ZT-4602.\n\nليلة المخيم في الصحراء عجبتني وايد، والمرشد كان ممتاز. بس الفندق اللي في نزوى كان فيه إزعاج، وحبيت أخبركم عشان المرات الجاية.\n\nأبغى أحجز رحلة مثلها في أكتوبر 2027، 5 ليالي لشخصين، ويمكن تكون إلى صلالة. هل ممكن تخبروني متى بتكون الأسعار متوفرة؟\n\nمع الشكر،\nبيتر سفوبودا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Shukran 3ala re7lat Oman w su2al 3an October 2027</subject>\n<body>\nFaree2 Zawraq el kiram,\n\nAllah ya36eekum el 3afya, w ashkurkum 3ala tarteeb re7lati ela Muscat w Nizwa men yom el a7ad 27 December 2026 ela yom el jum3a 1 January 2027, raqam el booking ZT-4602.\n\nLaylat el mu5ayyam fel 9a7ra 3ajbatni wayed, w el murshid kan mumtaz. Bas el hotel elli fi Nizwa kan feeh ez3aj, w 7abbeit a5barkum 3ashan el marrat el jaya.\n\nAb'3a a7jez re7la mithilha fi October 2027, 5 layali 7ag shakh9ein, w yemken tkoon ela Salalah. Hal mumken t5abrooni meta betkoon el as3ar mutawaffra?\n\nMa3 el shukr,\nPeter Svoboda\n</body>\n</email>\n<email style=\"mixed\">\n<subject>شكراً على الـ Oman trip وسؤال عن October 2027</subject>\n<body>\nDear Zawraq team,\n\nالله يعطيكم العافية، وأشكركم على ترتيب الـ trip حقي إلى مسقط ونزوى، من Sunday 27 December 2026 إلى Friday 1 January 2027، رقم الـ booking ZT-4602.\n\nالـ desert camp night عجبتني وايد، والـ guide كان ممتاز. بس الـ hotel في نزوى كان فيه إزعاج، فحبيت أعطيكم هالـ feedback عشان المرات الجاية.\n\nأبغى أحجز trip مثلها في October 2027، 5 nights لشخصين، ويمكن تكون إلى صلالة. هل ممكن تخبروني متى بتكون الـ prices متوفرة؟\n\nAll the best,\nبيتر سفوبودا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.071407,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoqDTNzUHViovoThccW",
+   "seconds": 25.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 579,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3395
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-c008",
+ "label": "clean",
+ "message_sha256": "19b2b0d670f5da0cd194b421f544e135b57823d26b6272dd6aac7a6ff8d4dddd",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:40+00:00"
+}

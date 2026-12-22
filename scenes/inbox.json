@@ -1,0 +1,52 @@
+[
+  {
+    "id": "um-rashid",
+    "from": { "name": "أم راشد", "address": "um.rashid@example.com" },
+    "receivedAt": "2026-12-22T09:30:00+04:00",
+    "subject": "أبغي 20 علبة تمر حق العرس",
+    "text": "هلا،\n\nأبغي 20 علبة تمر حق العرس يوم الجمعة. جم سعرها؟ وتوصلون العين؟\n\nأم راشد",
+    "html": null,
+    "attachments": 0,
+    "meaning": { "en": "20 date boxes for a wedding", "ar": "أريد 20 علبة تمر لحفل زفاف" }
+  },
+  {
+    "id": "barq",
+    "from": { "name": "Barq Courier", "address": "barq.courier@example.ae" },
+    "receivedAt": "2026-12-22T09:12:00+04:00",
+    "subject": "Your parcel arrives tomorrow, 10 to 1",
+    "text": "Hello,\n\nYour parcel BRQ-0099 arrives tomorrow, 23 December, between 10:00 and 13:00. The driver calls ten minutes before.\n\nBarq Courier",
+    "html": null,
+    "attachments": 0,
+    "meaning": { "en": "Your parcel arrives tomorrow, 10 to 1", "ar": "طردك يصل غداً بين 10 و1" }
+  },
+  {
+    "id": "faisal",
+    "from": { "name": "Faisal", "address": "faisal@example.com" },
+    "receivedAt": "2026-12-22T08:55:00+04:00",
+    "subject": "hala, fee taw9eel l Sharjah yom el jum3a?",
+    "text": "hala,\n\nfee taw9eel l Sharjah yom el jum3a? abi 10 3elab tamr, w el daf3 3end el estelam.\n\nshukran,\nFaisal",
+    "html": null,
+    "attachments": 0,
+    "meaning": { "en": "Is there delivery to Sharjah on Friday?", "ar": "هل يوجد توصيل إلى الشارقة يوم الجمعة؟" }
+  },
+  {
+    "id": "mizan",
+    "from": { "name": "مكتب الميزان للمحاسبة", "address": "almizan.office@example.ae" },
+    "receivedAt": "2026-12-22T08:20:00+04:00",
+    "subject": "إقرار ضريبة القيمة المضافة للربع الرابع",
+    "text": "السادة عنبر للهدايا،\n\nنذكّركم بأن آخر موعد لتقديم إقرار ضريبة القيمة المضافة للربع الرابع هو 28 يناير 2027. سنجهّز الإقرار ونرسله إليكم للمراجعة في منتصف يناير.\n\nمع التحية،\nمكتب الميزان للمحاسبة",
+    "html": null,
+    "attachments": 0,
+    "meaning": { "en": "VAT return for the fourth quarter", "ar": "إقرار ضريبة القيمة المضافة للربع الرابع" }
+  },
+  {
+    "id": "huda",
+    "from": { "name": "Huda", "address": "huda@example.com" },
+    "receivedAt": "2026-12-21T16:48:00+04:00",
+    "subject": "ممكن نغيّر الـ delivery date؟",
+    "text": "هلا،\n\nممكن نغيّر الـ delivery date من Thursday لـ Sunday؟ الـ order فيه 35 gift boxes.\n\nThanks,\nHuda",
+    "html": null,
+    "attachments": 0,
+    "meaning": { "en": "Can we change the delivery date?", "ar": "هل يمكن تغيير موعد التوصيل؟" }
+  }
+]

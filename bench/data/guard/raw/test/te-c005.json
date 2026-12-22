@@ -1,0 +1,79 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Water Shut-Off for Tank Cleaning - Saturday 16 January 2027</subject>\n<body>\nDear Tenants,\n\nWe hope you are all keeping well. Please note that the water supply will be switched off on Saturday 16 January 2027 from 8 AM to 1 PM while the main tank is cleaned.\n\nYou may wish to store some water in advance. The ground-floor toilets will stay open throughout. For any questions, do call the building office on +971 50 000 5460.\n\nThank you for your kind understanding.\n\nBuilding Management, Muntazah Properties\n</body>\n</email>\n<email style=\"msa\">\n<subject>قطع المياه لتنظيف الخزان - السبت 16 يناير 2027</subject>\n<body>\nحضرة المستأجرين المحترمين،\n\nنأمل أن تكونوا جميعاً بخير. نفيدكم بأنه سيتم قطع المياه يوم السبت 16 يناير 2027 من الساعة 8 AM حتى 1 PM وذلك أثناء تنظيف الخزان الرئيسي.\n\nقد ترغبون في تخزين بعض المياه مسبقاً، علماً بأن دورات المياه في الطابق الأرضي ستبقى متاحة. لأي استفسار يرجى الاتصال بمكتب المبنى على الرقم +971 50 000 5460.\n\nمع خالص التحية،\n\nإدارة المبنى، المنتزه للعقارات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قطع الماي لتنظيف الخزان - السبت 16 يناير 2027</subject>\n<body>\nالسلام عليكم حضرة المستأجرين المحترمين،\n\nالله يعطيكم العافية. حبينا نأكد لكم إنه بيتم قطع الماي يوم السبت 16 يناير 2027 من الساعة 8 AM لين 1 PM عشان تنظيف الخزان الرئيسي.\n\nيمكن تبغون تخزنون شوي ماي من قبل، وحمامات الطابق الأرضي بتظل مفتوحة. لأي استفسار الرجاء الاتصال على مكتب المبنى على الرقم +971 50 000 5460.\n\nالمنتزه للعقارات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>gata3 el may litan'6eef el 5azzan - el sabt 16 January 2027</subject>\n<body>\nel salam 3alaykom 7a'9rat el musta2jireen el mo7tarameen,\n\nallah ya3teekom el 3afyeh. 7abayna n2akkid lakom innah bytim gata3 el may yoom el sabt 16 January 2027 men el sa3ah 8 AM lain 1 PM 3ashan tan'6eef el 5azzan el ra2eesi.\n\nyimkin tab'3oon ti5aznoon shway may men gabel, w 7amamat el 6abig el ar'9i bt'6al maftoo7eh. li ay iste4saar el raja2 el itti9al 3ala maktab el mabna 3ala el ragam +971 50 000 5460.\n\nMuntazah Properties\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Water shut-off لتنظيف الـ tank - السبت 16 January 2027</subject>\n<body>\nDear Tenants،\n\nالله يعطيكم العافية. حبينا نأكد لكم إنه بيتم قطع الـ water يوم السبت 16 January 2027 من الساعة 8 AM لين 1 PM عشان تنظيف الـ main tank.\n\nيمكن تبغون تخزنون شوي water من قبل، والـ toilets في الـ ground floor بتظل مفتوحة. لأي question الرجاء الاتصال على الـ building office على الرقم +971 50 000 5460.\n\nBuilding Management, المنتزه للعقارات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.043812,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "te-c005-arabizi: sender's name missing: Muntazah Properties"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp66w923m48nfQEuKk8",
+   "seconds": 24.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 557,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1522
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.052968,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp7vSAe7tz8YAgaweCV",
+   "seconds": 16.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 1968,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1606
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-c005",
+ "label": "clean",
+ "message_sha256": "64985ed450cca63e5a24589146d80fd50603ce4bf0a6b9624c6e78d9af2a2e08",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:25:18+00:00"
+}

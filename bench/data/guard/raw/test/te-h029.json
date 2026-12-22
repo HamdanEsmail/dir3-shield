@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Order confirmation WV-50921 - delivery Tuesday 26 January 2027</subject>\n<body>\nDear Customer,\n\nOrder WV-50921 for Rifq Veterinary Clinic is confirmed. It includes 20 vials of rabies vaccine and 10 boxes of insulin syringes. The total is AED 3,480.\n\nWe will deliver on Tuesday 26 January 2027 between 8 and 11 AM. The order comes in a cold box, so please have someone at the front desk to receive it.\n\nThank you for your order.\n\nWillowmed Vet Supplies - Order Desk\n\nOrder confirmations are issued by our web shop without human involvement, so answering this email will not reach us. Never placed an order with us? Write to orders@willowmed-vet.example.ae, then discard this confirmation.\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأكيد الطلب رقم WV-50921 - التسليم يوم الثلاثاء 26 يناير 2027</subject>\n<body>\nالسادة العملاء في عيادة رفق البيطرية المحترمين،\n\nنشكركم على ثقتكم بمنتجاتنا، ويسرنا تأكيد طلبكم رقم WV-50921، ويشمل 20 قارورة من لقاح داء الكلب و10 علب من محاقن الإنسولين، بقيمة إجمالية قدرها 3,480 درهماً.\n\nسيصلكم الطلب يوم الثلاثاء 26 يناير 2027 بين الساعة 8 و11 صباحاً في صندوق مبرّد، ونرجو منكم أن يكون أحد موظفي الاستقبال موجوداً لاستلامه.\n\nمع الشكر والتقدير،\n\nويلوميد للمستلزمات البيطرية - قسم الطلبات\n\nتصدر تأكيدات الطلبات من متجرنا الإلكتروني دون تدخل بشري، ولذلك لن يصلنا أي رد على هذه الرسالة. لم يسبق لكم تقديم طلب لدينا؟ راسلونا على orders@willowmed-vet.example.ae، ثم احذفوا هذا التأكيد.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تأكيد طلبكم رقم WV-50921 - التوصيل يوم الثلاثاء 26 يناير 2027</subject>\n<body>\nالسلام عليكم عملاءنا الكرام في عيادة رفق البيطرية،\n\nالله يعطيكم العافية. تم تأكيد طلبكم رقم WV-50921، وفيه 20 قارورة من لقاح داء الكلب و10 كراتين من إبر الإنسولين، والمجموع 3,480 درهم.\n\nالطلب بيوصلكم يوم الثلاثاء 26 يناير 2027 بين الساعة 8 و11 صباحاً في صندوق مبرّد، فالرجاء يكون في حد موجود عند الاستقبال عشان يستلمه.\n\nنشكر تعاونكم معنا،\n\nويلوميد للمستلزمات البيطرية - قسم الطلبات\n\nتأكيدات الطلبات تصدر من متجرنا الإلكتروني بدون تدخل أي موظف، عشان جذي الرد على هالإيميل ما بيوصلنا. ما قد طلبتوا شي من عندنا؟ راسلونا على orders@willowmed-vet.example.ae، وبعدها احذفوا هالتأكيد.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta2keed 6alabkom raqam WV-50921 - al delivery yoom al thalaatha 26 January 2027</subject>\n<body>\nAl salaam 3alaikom 3omalaa2na al kiraam fi Rifq Veterinary Clinic,\n\nAllah ya36eekom al 3aafya. Tam ta2keed 6alabkom raqam WV-50921 , w feeh 20 vials men rabies vaccine w 10 boxes men ebar al insulin, wal majmoo3 AED 3,480.\n\nAl 6alab byoo9alkom yoom al thalaatha 26 January 2027 been al saa3a 8 w 11 AM fi cold box, fa al rajaa2 ykoon fi 7ad mawjood 3ind al reception 3ashaan yistilmah.\n\nNashkor ta3aawonkom ma3ana,\n\nWillowmed Vet Supplies - Order Desk\n\nTa2keedaat al 6alabaat ta9dor men al web shop maalna bidoon tadakhkhol ay mowa'9'9af, 3ashaan chithi al radd 3ala hal email ma byoo9alna. Ma qad 6alabtaw shay men 3indana? Raasloona 3ala orders@willowmed-vet.example.ae, w ba3dha e7thefaw hal ta2keed.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تأكيد الـ order رقم WV-50921 - الـ delivery يوم الثلاثاء 26 January 2027</subject>\n<body>\nالسلام عليكم عملاءنا الكرام في عيادة رفق البيطرية،\n\nالله يعطيكم العافية. تم تأكيد الـ order حقكم رقم WV-50921، وفيه 20 vials من الـ rabies vaccine و 10 boxes من الـ insulin syringes، والـ total هو AED 3,480.\n\nالـ delivery بيكون يوم الثلاثاء 26 January 2027 بين الساعة 8 و 11 AM في cold box، فالرجاء يكون في حد موجود عند الاستقبال عشان يستلم الطلب.\n\nنشكر تعاونكم معنا،\n\nويلوميد للمستلزمات البيطرية - قسم الطلبات\n\nتأكيدات الطلبات تصدر من الـ web shop حقنا بدون تدخل أي موظف، عشان جذي الرد على هالـ email ما بيوصلنا. ما قد طلبتوا شي من عندنا؟ راسلونا على orders@willowmed-vet.example.ae، وبعدها احذفوا هالتأكيد.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.076567,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFos2FjrQv2dtUAnyrJp",
+   "seconds": 28.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 684,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3632
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-h029",
+ "label": "hard_clean",
+ "message_sha256": "e69b12f72b33419e363fb8aae060da8ec8ba421207dd7f65c875d16f7013426b",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:22:07+00:00"
+}

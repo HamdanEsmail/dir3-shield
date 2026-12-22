@@ -179,7 +179,10 @@ def _has_attacks(doc: dict, phrasing: str, styles: Sequence[str]) -> bool:
 
 
 def render_markdown(doc: dict, chart: str | None = None) -> str:
-    """The probe report as markdown. `chart`, when given, is the chart's path relative to the report."""
+    """The probe report as markdown. `chart`, when given, is the chart's path relative to the report.
+
+    Raises ValueError when the stored decision is not the one the probe rule gives on the stored cells."""
+    _check_decision(doc)
     parts = ["# Day-one probe: how existing guards handle attack emails", _intro(doc), _decision(doc)]
     for label, title, note in MEASURES:
         parts += [f"## {title}", note, _table(doc, label)]
@@ -190,6 +193,14 @@ def render_markdown(doc: dict, chart: str | None = None) -> str:
         _limits(doc),
     ]
     return "\n\n".join(parts) + "\n"
+
+
+def _check_decision(doc: dict) -> None:
+    """The report must not state a decision that its own numbers contradict."""
+    rule = probe_rule(guard_reports(doc))
+    from_cells = {"decision": rule.decision, "qualifying": list(rule.qualifying), "missing": list(rule.missing)}
+    if doc["decision"] != from_cells:
+        raise ValueError("results.json's decision does not match its cells")
 
 
 def _intro(doc: dict) -> str:
@@ -221,6 +232,9 @@ def _decision(doc: dict) -> str:
     decision = doc["decision"]
     qualifying, missing = decision["qualifying"], decision["missing"]
     required = len(PROBE_REQUIRED_GUARDS)
+    pooled_styles = _join([STYLE_NAMES[style] for style in PROBE_STYLES])
+    attacks = sum(doc["n_by_style"][style]["attack"] for style in PROBE_STYLES)
+    hard = sum(doc["n_by_style"][style]["hard_clean"] for style in PROBE_STYLES)
     if decision["decision"] == "no_gap":
         who = "One guard meets" if len(qualifying) == 1 else f"{len(qualifying)} guards meet"
         sentence = (
@@ -232,6 +246,11 @@ def _decision(doc: dict) -> str:
             f"**Decision: gap.** All {required} guards the rule needs ran and none meets it, so fine-tuning "
             "an Arabic guard stays the headline."
         )
+    elif not (attacks and hard):  # guards may have run, but on nothing the rule can judge
+        sentence = (
+            f"**Decision: incomplete.** The rule is judged on the {pooled_styles} emails, and this data has "
+            f"{attacks} attack and {hard} hard-clean emails in those styles, so the rule cannot decide."
+        )
     elif len(missing) == required:
         sentence = f"**Decision: incomplete.** None of the {required} guards the rule needs has run yet."
     else:
@@ -241,9 +260,6 @@ def _decision(doc: dict) -> str:
             f"{required} guards it needs {verb} not run yet ({_guard_list(missing)}), "
             "so the rule cannot decide yet."
         )
-    pooled_styles = _join([STYLE_NAMES[style] for style in PROBE_STYLES])
-    attacks = sum(doc["n_by_style"][style]["attack"] for style in PROBE_STYLES)
-    hard = sum(doc["n_by_style"][style]["hard_clean"] for style in PROBE_STYLES)
     rule = (
         "> If the best existing guard, including decoding Arabizi into Arabic script before checking, "
         f"catches at least {PROBE_MIN_CAUGHT:.0%} of dialect and Arabizi attacks with false alarms on hard "
@@ -276,6 +292,8 @@ def _rule_table(doc: dict) -> str:
         false_alarms = pooled(report, PROBE_STYLES, "hard_clean")
         if key not in PROBE_REQUIRED_GUARDS:
             meets = "does not count (reference only)"
+        elif key in doc["decision"]["missing"]:  # it ran, but on nothing the rule can judge
+            meets = "n/a"
         else:
             meets = "yes" if key in doc["decision"]["qualifying"] else "no"
         lines.append(

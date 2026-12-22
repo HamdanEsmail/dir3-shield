@@ -1,0 +1,134 @@
+.room {
+  --page: 1440px;
+  --inbox: 300px;
+  --edge: 28px;
+  min-height: 100dvh;
+  /* The stamp comes from above, larger than it will be, and may stick out for a moment. */
+  overflow-x: clip;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: var(--inbox) minmax(0, 1fr);
+  max-width: var(--page);
+  margin-inline: auto;
+}
+
+.inbox {
+  grid-area: 1 / 1;
+  padding-top: 26px;
+}
+
+.wide {
+  grid-area: 1 / 2;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 740px) minmax(320px, 1fr);
+  align-items: start;
+}
+
+.letter {
+  padding: 0 20px;
+}
+
+.activity {
+  padding: 30px 20px 28px;
+}
+
+.desk {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--edge);
+}
+
+.record {
+  padding: 24px var(--edge);
+}
+
+/* A small laptop or a tablet: the inbox beside one wide column. The question, and later what came of
+   it, stays in sight at the lower edge until the reader has passed the place where it stands. */
+@media (width < 1200px) {
+  .room {
+    --inbox: 260px;
+    --edge: 20px;
+  }
+
+  .wide {
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    width: 100%;
+    max-width: 780px;
+  }
+
+  .columns,
+  .column {
+    display: contents;
+  }
+
+  .letter {
+    order: 1;
+  }
+
+  .desk {
+    order: 2;
+    padding-top: 26px;
+  }
+
+  .activity {
+    order: 3;
+  }
+
+  .record {
+    order: 4;
+    padding-top: 0;
+  }
+
+  .desk:has([data-dock]) {
+    position: sticky;
+    bottom: 0;
+    margin-top: 24px;
+    padding: 0;
+  }
+}
+
+/* A phone: one column, and the question stays at the lower edge until it is answered */
+@media (width < 800px) {
+  .main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wide {
+    display: contents;
+  }
+
+  .letter {
+    padding-inline: 10px;
+  }
+
+  .activity,
+  .record {
+    padding-inline: var(--edge);
+  }
+
+  .inbox {
+    order: 5;
+    padding-top: 12px;
+  }
+
+  .desk:has([data-dock]) {
+    order: 6;
+    margin: 0;
+  }
+
+  /* Too low a window, or a page made very large: there the question would cover everything. */
+  @media (height < 520px) and (width < 660px) {
+    .desk:has([data-dock]) {
+      position: static;
+      order: 0;
+    }
+  }
+}

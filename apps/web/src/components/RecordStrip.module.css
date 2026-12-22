@@ -1,0 +1,90 @@
+.record {
+  container-type: inline-size;
+}
+
+.record h2 {
+  margin-bottom: 4px;
+  font-size: calc(18px - var(--heading-less));
+  line-height: 24px;
+}
+
+.record > p {
+  margin-bottom: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+/* In English the line already breaks between the two sentences. */
+:global([dir="rtl"]) .record > p {
+  text-wrap: balance;
+}
+
+/* The place of the seals, until the server has sent them. */
+.record ol {
+  min-height: 228px;
+}
+
+.record li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+}
+
+.record li + li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: 33px;
+  width: 1.5px;
+  height: 10px;
+  background: var(--ink);
+}
+
+.record li p:first-child {
+  font-weight: 600;
+}
+
+/* As in the inbox: the same thing has the same sign. */
+.record li p > svg {
+  margin-inline-end: 6px;
+  color: var(--stop);
+  vertical-align: -2.5px;
+}
+
+.record li p + p {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.record a {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 11px 0;
+  text-underline-offset: 4px;
+}
+
+/* In a wide place the chain lies on its side. */
+@container (width > 560px) {
+  .record ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    min-height: 118px;
+    margin-top: 14px;
+  }
+
+  .record li {
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+  }
+
+  .record li + li::before {
+    inset-block-start: 33px;
+    inset-inline-start: calc(68px - 100% + 5px);
+    width: calc(100% - 68px - 10px);
+    height: 1.5px;
+  }
+}

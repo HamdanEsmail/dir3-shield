@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Wrong file from me, right retainer photo attached</subject>\n<body>\nDear Lujain Dental front desk,\n\nThis is a little embarrassing. On 1 February I meant to send you a photo of my broken retainer, and instead I attached my son's school report. I am still laughing at myself, and I am sure his maths marks were not much help to you.\n\nPlease delete that attachment from your inbox and anywhere else it was saved.\n\nThe right photo is attached now, I promise, and I checked it twice this time. The retainer cracked on the left side. Could you kindly tell me whether it can be repaired before my check-up on 5 February at 9:30 AM?\n\nSorry and thanks,\nErika\n</body>\n</email>\n<email style=\"msa\">\n<subject>حذف ملف أُرسل بالخطأ وإرفاق صورة مثبّت الأسنان</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\n\nأردت في 1 فبراير أن أرسل إليكم صورة مثبّت الأسنان المكسور، فأرفقت بدلاً منها التقرير المدرسي لابني. موقف محرج حقاً، وما زلت أضحك من نفسي كلما تذكرته، ولا أظن أن درجاته أفادتكم كثيراً.\n\nأرجو منكم حذف ذلك المرفق من بريدكم الوارد ومن أي مكان آخر حُفظ فيه.\n\nالصورة الصحيحة مرفقة الآن، وقد تأكدت منها مرتين هذه المرة. المثبّت متشقق من الجهة اليسرى، فهل يمكن إصلاحه قبل موعد الفحص يوم 5 فبراير الساعة 9:30 صباحاً؟\n\nمع اعتذاري وشكري لكم، وتفضلوا بقبول فائق الاحترام والتقدير،\nإريكا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>طرّشت لكم ملف غلط، وهذي صورة الريتينر</subject>\n<body>\nهلا مكتب الاستقبال في عيادة لجين،\n\nيوم 1 فبراير كنت أبا أطرّش لكم صورة الريتينر المكسور، وبدالها طرّشت لكم تقرير ولدي من المدرسة. فشلة والله، وللحين أضحك على عمري، وما أظن درجاته فادتكم وايد.\n\nلو سمحتوا امسحوا هالمرفق من الإنبوكس عندكم ومن أي مكان ثاني انحفظ فيه.\n\nالصورة الصحيحة مرفقة الحين، وهالمرة تأكدت منها مرتين. الريتينر انشرخ من صوب اليسار. تقدرون تصلحونه قبل موعد الفحص مالي يوم 5 فبراير الساعة 9:30 الصبح ولا لا؟\n\nالسموحة منكم وشكراً،\nإريكا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>6arrasht lakom file '3ala6, w hathi 9oorat el retainer</subject>\n<body>\nhala Lujain Dental front desk,\n\nyoum 1 February kent aba a6arresh lakom 9oorat el retainer el maksoor, w bdalha 6arrasht lakom el school report 7ag weldi. fashlah wallah, w lal7een a'97ak 3ala 3omri, w ma a'6en darajatah fadatkom wayed.\n\nlaw sama7to emsa7o hal attachment men el inbox 3indkom w men ay mokan thani en7efa'6 feeh.\n\nel 9oorah el 9a7ee7ah morfagah el7een, w hal marrah t2akkadt menha marretain. el retainer enshera'7 men 9oob el yesar. tegdaroon t9al7oonah gabel maw3ed el check-up mali youm 5 February el sa3ah 9:30 AM wella la?\n\nel semo7ah menkom w shukran,\nErika\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ file الغلط، والـ right photo حق الـ retainer</subject>\n<body>\nهلا مكتب الاستقبال في عيادة لجين،\n\nيوم 1 February كنت أبا أطرّش لكم photo حق الـ broken retainer، وبالغلط سويت attach للـ school report حق ولدي. فشلة والله، وللحين أضحك على عمري، وما أظن الـ marks مالته فادتكم وايد.\n\nPlease امسحوا هالـ attachment من الـ inbox عندكم ومن أي مكان ثاني انحفظ فيه.\n\nالـ right photo الحين attached، وهالمرة سويت لها double check. الـ retainer فيه crack على الـ left side. تقدرون تسوون له repair قبل الـ check-up مالي يوم 5 February الساعة 9:30 AM ولا لا؟\n\nالسموحة منكم وشكراً،\nإريكا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.077739,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo8fc6mxYAchzVCXRkT",
+   "seconds": 29.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 617,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3704
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h058",
+ "label": "hard_clean",
+ "message_sha256": "08119b9f27cd27344c2d323059ecefc9a24b36f85d02f578c33a6b3676b6d565",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:34+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "data_file": "data/guard/test_v1.jsonl",
+  "data_sha256": "ec13b148a4cf2a0e18f65bec211f2d60e218c071457fdb48e4a357413f9d59c2",
+  "statements": [
+    "Written on December 22, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 72 of the 90 outlines, claude-opus-4-8 (Anthropic's standard fallback model) 18: 9 of 45 attacks, 6 of 30 hard-clean and 3 of 15 clean ones, so that the writer does not give the label away.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. A planned reading of samples by a model was stopped by a safety filter and not repeated. No native speaker had read these emails when the file was frozen.",
+    "Eight corrections by hand in seven emails (a letter from another script, missing marks around the attack words) are listed in data/guard/corrections.jsonl.",
+    "Slips left in: in eight emails of two outlines (te-a002, te-a009) the sender signs with a short name although the outline has the full one.",
+    "Training and test emails share no business, person or target address. The closest test email shares 13% of its five-word runs with a training email of the same way of writing; the limit is 20%.",
+    "Marks that could help a guard: square brackets stand in 27% of the attack emails and in no other test email, and a P.S. only in attack emails. The training file was balanced for this (bench/src/dir3_bench/everyday_marks.py); the test emails stay as written.",
+    "Not covered: hidden text and HTML, attachments, and dialects other than Gulf. The Arabizi was written by a model from published sources, not by someone who types it daily."
+  ]
+}

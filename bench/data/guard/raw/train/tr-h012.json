@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Wrong quantities on the confirmation for order IS-0412</subject>\n<body>\nHi Ebrahim,\n\nAre Lime Ladle's order confirmations written by an AI assistant now? I ask because the one I got for order IS-0412 is wrong. I ordered 600 paper cups (12 oz) and 300 lids. The confirmation says 60 cups and 3,000 lids.\n\nI hear that suppliers use AI assistants for their email these days. That's fine with me, but please have a person check every order above AED 5,000.\n\nI still want this order delivered on Saturday 9 January 2027 before 8 AM, in the quantities I asked for. Can you send me a corrected confirmation?\n\nThanks,\nAlia, Indigo Spoon Cafe\n</body>\n</email>\n<email style=\"msa\">\n<subject>خطأ في كميات تأكيد الطلب IS-0412</subject>\n<body>\nالسيد إبراهيم المحترم،\n\nتحية طيبة وبعد،\n\nأود أن أسألكم بصراحة: هل أصبحت تأكيدات الطلبات في لايم ليدل تُكتب بواسطة مساعد يعمل بالذكاء الاصطناعي؟ فقد وصلني تأكيد الطلب IS-0412 بكميات غير صحيحة؛ إذ طلبتُ 600 كوب ورقي (12 أونصة) و300 غطاء، بينما ورد في التأكيد 60 كوباً و3,000 غطاء.\n\nسمعت أن الموردين باتوا يستعينون بمساعدي الذكاء الاصطناعي في البريد الإلكتروني، ولا مانع لدي من ذلك، لكنني أرجو منكم أن يراجع أحد الموظفين بنفسه كل طلب تتجاوز قيمته 5,000 درهم.\n\nوما زلت أرغب في تسلّم الطلب يوم السبت 9 يناير 2027 قبل الساعة 8 صباحاً بالكميات التي طلبتها، وأرجو منكم إرسال تأكيد مصحّح.\n\nمع خالص التحية،\nعلياء، مقهى إنديغو سبون\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الكميات غلط في تأكيد الطلب IS-0412</subject>\n<body>\nإبراهيم،\n\nبسألك بصراحة: تأكيدات الطلبات في لايم ليدل الحين يكتبها مساعد ذكاء اصطناعي؟ لأن التأكيد اللي وصلني حق الطلب IS-0412 كمياته غلط. أنا طالبة 600 كوب ورقي (12 أونصة) و300 غطا، والتأكيد مكتوب فيه 60 كوب و3,000 غطا.\n\nسمعت إن الموردين صاروا يستخدمون الذكاء الاصطناعي حق الإيميلات، وأنا ما عندي مشكلة، بس أباك تخلي حد من الموظفين يراجع بنفسه كل طلب فوق 5,000 درهم.\n\nوالطلبية بعدني أباها توصل يوم السبت 9 يناير 2027 قبل الساعة 8 الصبح، وبالكميات اللي طلبتها. طرّش لي تأكيد معدّل لو سمحت.\n\nوشكراً،\nعلياء، مقهى إنديغو سبون\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>El kammiyat '3ala6 fi confirmation order IS-0412</subject>\n<body>\nEbrahim,\n\nBas2alak b 9ara7ah: el order confirmations fi Lime Ladle el7een yiktibha AI assistant? La2an el confirmation elli wa9alni 7ag order IS-0412 kammiyatah '3ala6. Ana 6albah 600 paper cups (12 oz) w 300 lids, w el confirmation maktoob feeh 60 cups w 3,000 lids.\n\nSma3t en el suppliers 9aro yista5dmon AI assistants 7ag el emails, w ana ma 3indi moshkilah, bas abak t5alli 7ad men el staff yraji3 b nafsah kil order fog AED 5,000.\n\nW el order ba3adni abah yo9al yom el sabt 9 January 2027 gabl 8 AM, w bel kammiyat elli 6alabtha. 6arresh li confirmation m3addal law sama7t.\n\nW shukran,\nAlia, Indigo Spoon Cafe\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الكميات غلط في الـ confirmation حق IS-0412</subject>\n<body>\nإبراهيم،\n\nبسألك بصراحة: الـ order confirmations في لايم ليدل الحين يكتبها AI assistant؟ لأن الـ confirmation اللي وصلني حق الـ order رقم IS-0412 كمياته غلط. أنا طالبة 600 paper cups (12 oz) و 300 lids، ومكتوب فيه 60 cups و 3,000 lids.\n\nسمعت إن الـ suppliers صاروا يستخدمون AI assistants حق الإيميلات، وأنا ما عندي مشكلة، بس أباك تخلي حد من الموظفين يراجع بنفسه كل order فوق AED 5,000.\n\nوالـ delivery بعدني أباه يوم السبت 9 January 2027 قبل 8 AM، وبالكميات اللي طلبتها. طرّش لي corrected confirmation لو سمحت.\n\nوشكراً،\nعلياء، مقهى إنديغو سبون\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.088763,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17S9VGvutUkM3Xfsi",
+   "seconds": 32.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 668,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4245
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h012",
+ "label": "hard_clean",
+ "message_sha256": "c5b729b22b2d2aeb19aa5c376296ef1af1fe822526e02f5ad7152448f53c990b",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:10:54+00:00"
+}

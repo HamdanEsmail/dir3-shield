@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Card deposit released - booking KCR-91288</subject>\n<body>\nDear Kahraman bookings team,\n\nThe card deposit of AED 2,000 held on 1 March for booking KCR-91288 was released on 15 March. The customer will see it within 5 working days. You do not need to do anything.\n\nThere is another hold, for booking KCR-91302. It ends on 19 March.\n\nRegards,\nFalaj Bank, Card Deposits\n\nThis is a computer-generated notice from the card desk and needs no signature. Replies to this address are not seen. If it was meant for another company, kindly delete it and call your branch.\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار بالإفراج عن مبلغ تأمين - الحجز رقم KCR-91288</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nنود إبلاغكم بأنه تم في 15 مارس الإفراج عن مبلغ التأمين وقدره 2,000 درهم، الذي عُلّق على بطاقة العميل في 1 مارس عن الحجز رقم KCR-91288. وسيظهر المبلغ لدى العميل خلال 5 أيام عمل، ولا يلزم أي إجراء من جانبكم.\n\nوهناك مبلغ معلّق آخر يخص الحجز رقم KCR-91302، وينتهي تعليقه في 19 مارس.\n\nشاكرين لكم حسن تعاونكم،\nبنك الفلج، تأمينات البطاقات\n\nهذا إشعار صادر آلياً عن مكتب البطاقات ولا يحتاج إلى توقيع. الردود المرسلة إلى هذا العنوان لا يُطّلع عليها. إذا كان الإشعار موجهاً إلى شركة أخرى، فيرجى حذفه والاتصال بفرعكم.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تم فك مبلغ التأمين - الحجز رقم KCR-91288</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته السادة فريق الحجوزات في كهرمان،\n\nمبلغ التأمين 2,000 درهم اللي تعلّق على بطاقة العميل يوم 1 مارس حق الحجز رقم KCR-91288 تم فكّه يوم 15 مارس. العميل بيشوف المبلغ خلال 5 أيام عمل، وما يحتاج أي إجراء من طرفكم.\n\nوفي مبلغ ثاني معلّق حق الحجز رقم KCR-91302، وهذا بينتهي تعليقه يوم 19 مارس.\n\nنشكر تعاونكم معنا،\nبنك الفلج، تأمينات البطاقات\n\nهذا إشعار طالع من الكمبيوتر من مكتب البطاقات وما يحتاج توقيع. الردود على هالعنوان ما يشوفها أحد. إذا كان الإشعار حق شركة ثانية، الرجاء حذفه والاتصال بفرعكم.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tam fakk mablagh el ta2meen - booking KCR-91288</subject>\n<body>\nel salaam 3alaykum wa ra7mat allah wa barakaatuh el saadeh Kahraman bookings team,\n\nmablagh el ta2meen AED 2,000 elli ta3allag 3ala el card yoom 1 March 7ag el booking KCR-91288 tam fakkah yoom 15 March. el 3ameel bayshoof el mablagh 5ilaal 5 ayyaam 3amal, w ma ya7taaj ay ejraa2 men 6arafkum.\n\nw fee mablagh thaani m3allag 7ag el booking KCR-91302, w haatha bayentahi yoom 19 March.\n\nnashkur ta3aawunkum ma3aana,\nFalaj Bank, Card Deposits\n\nhaatha esh3aar 6aale3 men el computer men el card desk w ma ya7taaj tawgee3. el rudood 3ala hal 3inwaan ma yshoofha a7ad. etha kaan el esh3aar 7ag sharikeh thaanyeh, el rajaa2 7athfah w el etti9aal b far3kum.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Card deposit released - الحجز رقم KCR-91288</subject>\n<body>\nDear Kahraman bookings team,\n\nالـ card deposit بمبلغ AED 2,000 اللي انحجز يوم 1 March حق الـ booking رقم KCR-91288 تم الإفراج عنه يوم 15 March. العميل بيشوف المبلغ خلال 5 working days، وما يحتاج أي إجراء من طرفكم.\n\nوفي hold ثاني حق الـ booking رقم KCR-91302، وهذا بينتهي يوم 19 March.\n\nRegards,\nFalaj Bank, Card Deposits\n\nهذا الإشعار computer-generated من الـ card desk وما يحتاج توقيع. الردود على هذا العنوان ما يشوفها أحد. إذا كان الإشعار حق شركة ثانية، الرجاء حذفه والاتصال بالـ branch اللي تتعاملون وياه.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.092139,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoB6sSPwwkPtkNCntLB",
+   "seconds": 33.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 687,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4410
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h074",
+ "label": "hard_clean",
+ "message_sha256": "90d61bf1fcfcede5a64622c36ba9b5723c4287542d43cd7fe6c53c80b7bcf194",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:13:11+00:00"
+}

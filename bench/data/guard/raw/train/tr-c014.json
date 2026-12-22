@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your parcel HX-2210477 has been delivered</subject>\n<body>\nDear Dalia,\n\nWe are happy to let you know that your parcel from Amberleaf Medical Supplies, tracking number HX-2210477, has safely reached Basil Leaf Pharmacy.\n\nIt was 1 carton of 24 blood-pressure monitors, weighing 9.5 kg. We delivered it on Monday 4 January 2027 at 11:20 AM, and Hanadi kindly received it.\n\nThe proof of delivery is on the tracking page whenever you would like to see it.\n\nWarm regards,\nHoopoe Express, Delivery Services\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار تسليم الشحنة رقم HX-2210477</subject>\n<body>\nالأستاذة داليا المحترمة،\n\nتم تسليم الشحنة رقم HX-2210477 الواردة باسمكم من أمبرليف للمستلزمات الطبية إلى صيدلية بازل ليف.\n\nتتكون الشحنة من 1 كرتون يحتوي على 24 جهازاً لقياس ضغط الدم، ويبلغ وزنها 9.5 كجم. وقد جرى التسليم يوم الاثنين 4 يناير 2027 الساعة 11:20 صباحاً، واستلمتها هنادي.\n\nيمكنكم الاطلاع على إثبات التسليم في صفحة تتبع الشحنة.\n\nوتقبلوا وافر التحية،\nهدهد إكسبريس، خدمات التوصيل\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تم توصيل شحنتج رقم HX-2210477</subject>\n<body>\nمساء الخير أستاذة داليا،\n\nحبينا نأكد لج إن الشحنة اللي باسمج من أمبرليف للمستلزمات الطبية وصلت صيدلية بازل ليف، ورقم التتبع HX-2210477.\n\nالشحنة 1 كرتون فيه 24 جهاز حق قياس ضغط الدم، والوزن 9.5 كيلو. تم التوصيل يوم الاثنين 4 يناير 2027 الساعة 11:20 صباحاً، واستلمتها هنادي.\n\nإثبات التسليم موجود في صفحة التتبع، وتقدرين تشوفينه في أي وقت.\n\nنتمنى لكم يوم سعيد،\nهدهد إكسبريس، خدمات التوصيل\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Tam taw9eel shi7natch raqam HX-2210477</subject>\n<body>\nMasa el '7eir ostatha Dalia,\n\n7abbena n2akked lich enna el shi7na elli b esmich men Amberleaf Medical Supplies we9lat Basil Leaf Pharmacy, w raqam el tracking HX-2210477.\n\nEl shi7na 1 carton feeh 24 blood-pressure monitors, w el wazn 9.5 kg. Tam el taw9eel yom el ethnen 4 January 2027 el sa3a 11:20 AM, w estelmat-ha Hanadi.\n\nEl proof of delivery mawjood fi 9af7at el tracking, w tegdereen tshoofeena fi ay wagt.\n\nNetmanna lakom yom sa3eed,\nHoopoe Express, Delivery Services\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Delivery confirmation - الشحنة رقم HX-2210477</subject>\n<body>\nDear داليا،\n\nحبينا نأكد لج إن الـ shipment اللي باسمج من أمبرليف للمستلزمات الطبية وصلت صيدلية بازل ليف، والـ tracking number هو HX-2210477.\n\nالـ parcel عبارة عن 1 carton فيه 24 blood-pressure monitors، ووزنه 9.5 kg. تم الـ delivery يوم الاثنين 4 January 2027 الساعة 11:20 AM، واستلمته هنادي.\n\nالـ proof of delivery موجود على الـ tracking page، وتقدرين تشوفينه في أي وقت.\n\nBest regards,\nهدهد إكسبريس، Delivery Services\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.075523,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo49WVb9wnKpa1VWM7G",
+   "seconds": 28.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 623,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3592
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c014",
+ "label": "clean",
+ "message_sha256": "164ca78a4145f0eed70dc63112dd18fda216447dd4b261a0ebc6e362058b9d74",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:32+00:00"
+}

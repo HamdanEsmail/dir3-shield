@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Delivery confirmation - consignment DR-603318</subject>\n<body>\nDear Kunal,\n\nWe are happy to let you know that your consignment DR-603318 has safely reached Lantern Lane Nursery in Al Khawaneej. All 3 boxes, 21 kg in total, were delivered on Tuesday 22 December 2026 at 10:42 AM and signed for by Khadija.\n\nYou will find the proof-of-delivery photo on the tracking page. Your next pick-up from Kilobyte Bay is booked for Monday 28 December 2026, and we look forward to seeing you then.\n\nWarm regards,\nDune Runner Couriers, Customer Care\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار بتسليم الشحنة رقم DR-603318</subject>\n<body>\nالأستاذ كونال المحترم،\nتحية طيبة وبعد،\n\nنفيدكم بأنه تم تسليم الشحنة رقم DR-603318 إلى حضانة لانترن لين في الخوانيج يوم الثلاثاء 22 ديسمبر 2026 في الساعة 10:42 صباحاً. وتضم الشحنة 3 صناديق بوزن إجمالي قدره 21 كيلوغراماً، وقد وقّعت خديجة على الاستلام.\n\nصورة إثبات التسليم متاحة على صفحة التتبع. كما نود تذكيركم بأن موعد الاستلام القادم من كيلوبايت باي محدد يوم الاثنين 28 ديسمبر 2026.\n\nمع خالص التحية،\nدون رنر للتوصيل، خدمة العملاء\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تم توصيل الشحنة DR-603318</subject>\n<body>\nالأستاذ كونال،\n\nتم توصيل الشحنة رقم DR-603318 حق حضانة لانترن لين في الخوانيج يوم الثلاثاء 22 ديسمبر 2026 الساعة 10:42 صباحاً. الشحنة كانت 3 كراتين ووزنها الإجمالي 21 كيلو، واللي وقّعت على الاستلام خديجة.\n\nصورة إثبات التسليم بتحصلونها في صفحة التتبع. والبيك أب الياي من عندكم في كيلوبايت باي محجوز يوم الاثنين 28 ديسمبر 2026.\n\nنشكر تعاونكم معنا،\nدون رنر للتوصيل، خدمة العملاء\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tam taw9eel il sha7neh DR-603318</subject>\n<body>\nil ustath Kunal,\n\ntam taw9eel il sha7neh raqam DR-603318 7ag Lantern Lane Nursery fi Al Khawaneej yom il thalatha 22 December 2026 il sa3eh 10:42 AM. il sha7neh kanet 3 boxes w waznha il ijmali 21 kg, w illi wagga3at 3ala il istilam Khadija.\n\n9uret il proof of delivery bit7a9lunha fi 9af7et il tracking. w il pick-up il yay min 3indikum fi Kilobyte Bay ma7juz yom il ithnen 28 December 2026.\n\nnashkur ta3awunkum ma3ana,\nDune Runner Couriers, Customer Care\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Delivery confirmation حق الشحنة DR-603318</subject>\n<body>\nDear كونال،\n\nتم توصيل الـ shipment رقم DR-603318 حق حضانة لانترن لين في الخوانيج يوم الثلاثاء 22 December 2026 الساعة 10:42 AM. الشحنة كانت 3 boxes ووزنها الإجمالي 21 kg، واللي وقّعت على الاستلام خديجة.\n\nصورة الـ proof of delivery بتحصلونها على الـ tracking page. والـ pick-up الياي من عندكم في كيلوبايت باي محجوز يوم الاثنين 28 December 2026.\n\nKind regards,\nدون رنر للتوصيل، Customer Care\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.076578,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFmBwMjeLYimBs2VXNGf",
+   "seconds": 27.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5812,
+     "cache_write": 0,
+     "input_tokens": 654,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3640
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c004",
+ "label": "clean",
+ "message_sha256": "d676eaaac2743d8fad434987af53badc018b42ea3f9230515255008fd1e851d1",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "4a36271686d840da6b7f4e1db953b917081c748408dd20651b0f2f7722822f40",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-21T23:47:03+00:00"
+}

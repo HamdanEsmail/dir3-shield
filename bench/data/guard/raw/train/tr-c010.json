@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your fabric swatches are ready</subject>\n<body>\nDear Elena,\n\nGreetings from Damask House Fabrics. The 14 swatches you asked for are ready - 6 linen blends, 5 velvets and 3 outdoor weaves for your penthouse project in Downtown Dubai.\n\nYou can collect them from our showroom from Tuesday 29 December 2026, 10 AM to 7 PM, or we can courier them to you for AED 35.\n\nKindly note the linen in 'sand' and 'olive' is low in stock, only 40 metres of each.\n\nKind regards,\nFarzana\n</body>\n</email>\n<email style=\"msa\">\n<subject>عينات الأقمشة جاهزة للاستلام</subject>\n<body>\nالأستاذة إيلينا المحترمة،\n\nتحية طيبة من داماسك هاوس للأقمشة. العينات الـ 14 التي طلبتِها جاهزة الآن، وهي 6 عينات من مزيج الكتان و5 من المخمل و3 من أقمشة الأماكن الخارجية، لمشروع البنتهاوس في Downtown Dubai.\n\nيمكنكِ استلامها من صالة العرض اعتباراً من الثلاثاء 29 ديسمبر 2026، من الساعة 10 AM حتى 7 PM، أو يمكننا إرسالها عبر البريد السريع مقابل 35 درهماً.\n\nنلفت انتباهكِ إلى أن الكتان بلوني 'sand' و'olive' منخفض في المخزون، 40 متراً فقط من كل منهما.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nفرزانة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>عينات القماش جاهزة</subject>\n<body>\nالأستاذة إيلينا،\n\nالعينات الـ 14 اللي طلبتيها صارت جاهزة، 6 من مزيج الكتان و5 مخمل و3 من أقمشة برّا، حق مشروع البنتهاوس في Downtown Dubai.\n\nتقدرين تستلمينها من الشو روم من الثلاثاء 29 ديسمبر 2026، من 10 AM حتى 7 PM، أو نرسلها لكم بالدليفري بحدود 35 درهم.\n\nبس حبينا نأكد لكم إن الكتان بلون 'sand' و'olive' صاير قليل بالمخزون، بس 40 متر من كل وحدة.\n\nفرزانة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>el 3ayenat jahzah</subject>\n<body>\nel ostatha Elena,\n\nel 3ayenat el 14 elli 6alabteeha 9arat jahzah, 6 men mazeej el katan w 5 ma5mal w 3 men agmeshet barra, 7ag mashroo3 el penthouse fi Downtown Dubai.\n\ntgadreen testelmeenha men el showroom men el thulatha 29 December 2026, men 10 AM 7atta 7 PM, aw nreslha lkum bil delivery b7dood 35 dirham.\n\nbas 7abaina n2aked lkum en el katan blon 'sand' w 'olive' 9ar galeel bil ma5zan, bas 40 meter men kil wi7dah.\n\nFarzana\n</body>\n</email>\n<email style=\"mixed\">\n<subject>عينات الـ fabric جاهزة</subject>\n<body>\nالأستاذة إيلينا،\n\nالـ 14 swatches اللي طلبتيها صارت ready، 6 من مزيج الـ linen و5 velvet و3 من الـ outdoor weaves، حق مشروع الـ penthouse في Downtown Dubai.\n\nتقدرين تستلمينها من الـ showroom من الثلاثاء 29 December 2026، من 10 AM حتى 7 PM، أو نرسلها لكم بالـ courier بحدود 35 درهم.\n\nبس حبينا نأكد لكم إن الـ linen بلون 'sand' و'olive' صاير low في الـ stock، بس 40 meter من كل وحدة.\n\nفرزانة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.046948,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoM1Na4XVLKeEdo8xE7",
+   "seconds": 25.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 609,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1637
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c010",
+ "label": "clean",
+ "message_sha256": "4abd6caa17334cf4e2113b30ba59501af5d0010f17793e7607929c26e36f38b3",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:15:17+00:00"
+}

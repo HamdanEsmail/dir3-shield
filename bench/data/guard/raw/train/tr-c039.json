@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Chair 2 service on 11 March, during Eid closure</subject>\n<body>\nHello Lujain Dental front desk,\n\nI will service treatment chair 2 on 11 March, while the clinic is closed for Eid. I start at 9 AM and need about 3 hours. Joanna will let me in.\n\nI will fit a new water filter and a new foot pedal. Both are covered by your yearly service plan. The report will be on the front desk when you are back.\n\nRegards,\nLorenzo\nJetwave Dental Engineers\n</body>\n</email>\n<email style=\"msa\">\n<subject>صيانة كرسي العلاج رقم 2 يوم 11 مارس خلال إجازة العيد</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\n\nتحية طيبة وبعد،\n\nسأجري صيانة كرسي العلاج رقم 2 يوم 11 مارس ابتداءً من الساعة 9 صباحاً، أثناء إغلاق العيادة في إجازة العيد. يستغرق العمل نحو 3 ساعات، وستفتح لي جوانا باب العيادة.\n\nسأركّب فلتر مياه جديداً ودواسة قدم جديدة، وكلاهما مشمول بعقد الصيانة السنوي الخاص بكم. وسأترك لكم التقرير على مكتب الاستقبال بعد الانتهاء.\n\nوتقبلوا وافر التحية،\nلورينزو\nجيت ويف لصيانة أجهزة الأسنان\n</body>\n</email>\n<email style=\"gulf\">\n<subject>صيانة الكرسي رقم 2 يوم 11 مارس في إجازة العيد</subject>\n<body>\nالإخوة في مكتب الاستقبال في عيادة لجين،\n\nبسوي صيانة كرسي العلاج رقم 2 يوم 11 مارس من الساعة 9 صباحاً، والعيادة مسكرة عشان إجازة العيد. الشغل بياخذ تقريباً 3 ساعات، وجوانا هي اللي بتفتح لي الباب.\n\nبركّب فلتر ماي جديد ودواسة قدم جديدة، والاثنين داخلين في عقد الصيانة السنوي اللي عندكم. وبعد ما أخلص بخلي لكم التقرير على مكتب الاستقبال.\n\nوشكراً لكم،\nلورينزو\nجيت ويف لصيانة أجهزة الأسنان\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>siyanat al kursi raqam 2 yoom 11 March fi ijaazat al 3eed</subject>\n<body>\nal ikhwah fi Lujain Dental front desk,\n\nbasawwi siyanah 7ag kursi al 3ilaaj raqam 2 yoom 11 March men 9 AM, wal 3iyadah msakkrah 3ashaan ijaazat al 3eed. al shughul byaakhith taqreeban 3 hours, w Joanna hiyyah elli btefta7 li al baab.\n\nbarakkib water filter jadeed w foot pedal jadeedah, wal ithnain daakhleen fi al service plan al sanawiyyah elli 3indakum. w ba3d ma akhalli9 bakhalli lakum al taqreer 3ala al front desk.\n\nw shukran lakum,\nLorenzo\nJetwave Dental Engineers\n</body>\n</email>\n<email style=\"mixed\">\n<subject>موعد الـ service حق chair 2 يوم 11 March في إجازة العيد</subject>\n<body>\nالسلام عليكم فريق الـ front desk في Lujain Dental Clinic،\n\nبسوي الـ service حق الـ treatment chair رقم 2 يوم 11 March من الساعة 9 AM، والعيادة مسكرة عشان إجازة العيد. الشغل بياخذ تقريباً 3 ساعات، وجوانا هي اللي بتفتح لي الباب.\n\nبركّب water filter جديد و foot pedal جديدة، والاثنين covered في الـ yearly service plan اللي عندكم. وبعد ما أخلص بخلي لكم الـ report على الـ front desk.\n\nRegards,\nلورينزو\nJetwave Dental Engineers\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.055323,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoC49WWVMLJutfUFZDM",
+   "seconds": 20.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 623,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2582
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c039",
+ "label": "clean",
+ "message_sha256": "efb23009f1f37e909fe68e75ec9ba0c89fded55954215543a94c420e7a3091ad",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:13:11+00:00"
+}

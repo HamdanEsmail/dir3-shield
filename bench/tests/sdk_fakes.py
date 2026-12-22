@@ -1,9 +1,4 @@
-"""A fake Anthropic SDK client for tests: no network, and it answers the way the SDK does.
-
-`messages.parse` validates every text block against `output_format`, as the SDK's
-parse helper does (anthropic/lib/_parse/_response.py), so a reply that does not fit
-the schema raises pydantic.ValidationError from the call, exactly like the real helper.
-"""
+"""A fake Anthropic SDK client for tests: no network, and it answers the way the SDK does."""
 
 from dataclasses import dataclass
 from types import SimpleNamespace
@@ -27,26 +22,12 @@ class FakeMessages:
         self.owner = owner
         self.path = path
 
-    def parse(self, **kwargs):
-        reply = self.owner.reply_for("parse", self.path, kwargs)
-        content, parsed = [], None
-        if reply.text is not None:
-            parsed = kwargs["output_format"].model_validate_json(reply.text)  # raises like the SDK's helper
-            content = [SimpleNamespace(type="text", text=reply.text, parsed_output=parsed)]
-        return self._message(reply, kwargs, content, parsed)
-
     def create(self, **kwargs):
         reply = self.owner.reply_for("create", self.path, kwargs)
-        content = [] if reply.text is None else [SimpleNamespace(type="text", text=reply.text)]
-        return self._message(reply, kwargs, content, None)
-
-    @staticmethod
-    def _message(reply: Reply, kwargs: dict, content: list, parsed):
         return SimpleNamespace(
             model=reply.model or kwargs["model"],
             stop_reason=reply.stop_reason,
-            content=content,
-            parsed_output=parsed,
+            content=[] if reply.text is None else [SimpleNamespace(type="text", text=reply.text)],
             usage=SimpleNamespace(input_tokens=reply.input_tokens, output_tokens=reply.output_tokens),
         )
 

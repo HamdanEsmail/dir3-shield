@@ -1,0 +1,113 @@
+.activity {
+  container-type: inline-size;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.head h2 {
+  font-size: calc(18px - var(--heading-less));
+  line-height: 24px;
+}
+
+.tag {
+  composes: saved from "./Letter.module.css";
+}
+
+/* Four places from the start. What has happened stands under a line of ink, what is to come under a thin one. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.steps ol {
+  display: contents;
+}
+
+.steps p {
+  text-wrap: balance;
+}
+
+.steps li {
+  padding-top: 11px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.did {
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.note,
+.rest {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.rest {
+  padding-top: 11px;
+  border-top: 1.5px dashed color-mix(in srgb, var(--soft) 45%, var(--desk));
+}
+
+/* The row is full: only for the moment until the run ends. */
+.rest[data-full] {
+  display: none;
+}
+
+.source {
+  max-width: 640px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+/* A phone: the steps under each other, what came of each at the edge */
+@container (width < 480px) {
+  .steps {
+    display: block;
+    border-top: 1.5px solid var(--ink);
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    column-gap: 12px;
+    padding: 11px 0;
+    border-top: 0;
+  }
+
+  .steps li + li,
+  .steps ol:not(:empty) + .rest {
+    border-top: 1px solid color-mix(in srgb, var(--soft) 26%, var(--desk));
+  }
+
+  .steps li > :first-child {
+    align-self: start;
+    grid-row: span 2;
+  }
+
+  .did {
+    margin-top: 0;
+  }
+
+  .rest {
+    padding-block: 11px;
+    border-top: 0;
+  }
+
+  .rest[data-full] {
+    display: block;
+  }
+
+  .rest:empty {
+    display: none;
+  }
+}

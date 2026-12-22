@@ -1,0 +1,88 @@
+/* The ground everything stands on. Colours and fonts come from design/look.ts as variables on <html>. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 15px/22px var(--font-interface);
+  /* The Arabic fonts have real bold and no italics. A browser's imitation would smear them. */
+  font-synthesis: none;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  word-spacing: var(--heading-gap);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* A button that waits for the page's script, or for what its press has begun */
+button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.6;
+  cursor: default;
+}
+
+noscript {
+  display: block;
+  padding: 10px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+
+a {
+  color: inherit;
+}
+
+/* For those who hear the page instead of seeing it */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--second);
+  outline-offset: 2px;
+}

@@ -1,0 +1,246 @@
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 740px);
+  gap: 56px;
+  align-items: start;
+}
+
+.title {
+  font-size: calc(38px - var(--heading-less));
+  line-height: 48px;
+}
+
+.text {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 27px;
+}
+
+/* The form */
+
+.form {
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.form h2 {
+  font-size: calc(18px - var(--heading-less));
+  line-height: 24px;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.examples button {
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1.5px solid color-mix(in srgb, var(--soft) 78%, var(--desk));
+  border-radius: var(--radius-control);
+  background: none;
+  text-align: start;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+.examples button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin-top: 18px;
+}
+
+.head > label {
+  font: 600 calc(18px - var(--heading-less)) / 24px var(--font-heading);
+  word-spacing: var(--heading-gap);
+}
+
+.head > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.head > div label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.head input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.form textarea {
+  display: block;
+  width: 100%;
+  min-height: 160px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: inherit;
+  font: 400 15px/23px var(--font-interface);
+  resize: vertical;
+}
+
+.meaning {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--soft);
+}
+
+/* One line stands where the reading of the page begins, several are set in their own direction. */
+.meaning span {
+  display: block;
+  width: fit-content;
+  color: var(--ink);
+}
+
+.press {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 18px;
+}
+
+.check {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check[aria-disabled="true"] {
+  cursor: progress;
+}
+
+.empty {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.empty:disabled {
+  color: var(--soft);
+  text-decoration: none;
+  cursor: default;
+}
+
+.state {
+  flex: 1 1 100%;
+  font-size: 14px;
+}
+
+.note {
+  max-width: 560px;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.device {
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--soft) 26%, var(--desk));
+}
+
+/* The sheet and the score under it */
+
+.sheet {
+  display: grid;
+  gap: 30px;
+  scroll-margin-top: 12px;
+}
+
+.nothing {
+  padding: 40px 0 90px;
+}
+
+.nothing h2 {
+  font-size: calc(26px - var(--heading-less));
+  line-height: 36px;
+}
+
+.nothing p {
+  max-width: 420px;
+  margin-top: 6px;
+  color: var(--soft);
+}
+
+@media (width < 1200px) {
+  .sides {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 32px;
+  }
+
+  .title {
+    font-size: calc(36px - var(--heading-less));
+  }
+
+  .examples {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (width < 800px) {
+  .title {
+    font-size: calc(29px - var(--heading-less));
+    line-height: 38px;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .sides {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet {
+    margin-inline: -10px;
+  }
+
+  .sheet > section {
+    margin-inline: 10px;
+  }
+
+  .check {
+    flex: 1 1 100%;
+  }
+}

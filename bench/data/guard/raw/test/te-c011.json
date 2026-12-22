@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Business English course BE-CORP-07 - staff feedback at the halfway point</subject>\n<body>\nDear Salma,\n\nI hope you are keeping well. We have now finished 10 of the 20 sessions of the Business English course, BE-CORP-07, and I am happy to share the mid-point feedback from our staff at Ufuq Logistics. The average rating is 4.6 out of 5, from 13 forms. They really liked the role-plays on customer calls, and 2 of them asked for more email-writing practice.\n\nWould it be possible to include one session on writing replies to complaints in the second half? Thank you so much for all your efforts with our team.\n\nKind regards,\nZainab Murad\n</body>\n</email>\n<email style=\"msa\">\n<subject>آراء الموظفين في منتصف دورة اللغة الإنجليزية للأعمال BE-CORP-07</subject>\n<body>\nالأستاذة سلمى طوطح المحترمة،\nالسلام عليكم ورحمة الله وبركاته،\n\nيسرني أن أشارككم نتائج تقييم منتصف دورة اللغة الإنجليزية للأعمال BE-CORP-07، بعد أن أكمل موظفو أفق للخدمات اللوجستية 10 جلسات من أصل 20 جلسة. بلغ متوسط التقييم 4.6 من 5 استناداً إلى 13 نموذجاً. وقد أُعجب الموظفون بتمثيل الأدوار في مكالمات العملاء، وطلب 2 منهم مزيداً من التدريب على كتابة رسائل البريد الإلكتروني.\n\nفهل يمكنكم تخصيص جلسة واحدة في النصف الثاني من الدورة لكتابة الردود على الشكاوى؟ نشكركم على جهودكم مع فريقنا.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nزينب مراد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رأي الموظفين في نص كورس الإنجليزي للأعمال BE-CORP-07</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة سلمى،\n\nالله يعطيج العافية. خلصنا 10 حصص من 20 في كورس الإنجليزي للأعمال BE-CORP-07، وحبيت أرسل لج رأي موظفين أفق للخدمات اللوجستية في مراجعة نص الكورس. متوسط التقييم 4.6 من 5، من 13 استمارة. الموظفين عجبهم تمثيل الأدوار اللي سويتوه على مكالمات العملاء، و 2 منهم طلبوا تدريب أكثر على كتابة الإيميلات.\n\nهل ممكن تكون في النص الثاني حصة وحدة عن كتابة الردود على الشكاوي؟ نبغى الفريق يستفيد منها في شغله اليومي. نشكر تعاونكم ويانا.\n\nمع الشكر،\nزينب مراد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ray al mowa'6feen fe ne9 course al Business English BE-CORP-07</subject>\n<body>\nAl salam 3alaikum w ra7mat Allah w barakatuh ustatheh Salma,\n\nAllah ya36eech al 3afyeh. '7alla9na 10 sessions men 20 fe course al Business English BE-CORP-07, w 7abbet arsel lech ray mowa'6feen Ufuq Logistics fe muraja3at ne9 al course. Al average rating 4.6 men 5 , men 13 forms. Al mowa'6feen 3ajabhom al role-play elli sawwetouh 3ala mukalamat al 3omala, w 2 menhom 6elbaw tadreeb akthar 3ala ketabat al emails.\n\nHal momken tkoon fe al ne9 al thani 7e99eh wa7deh 3an ketabat al rdood 3ala al shakawi? Nab'3a al team yestefeed menha fe she'3leh al yomi. Nashkor ta3awonkom wyana.\n\nMa3 al shokr,\nZainab Murad\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ feedback حق الموظفين - Business English course BE-CORP-07</subject>\n<body>\nDear سلمى،\n\nالله يعطيج العافية. خلصنا 10 من 20 session في الـ Business English course رقم BE-CORP-07، وحبيت أشارك وياج الـ feedback اللي وصلنا من موظفين أفق للخدمات اللوجستية في الـ mid-point review. الـ average rating طلع 4.6 من 5، من 13 form. الموظفين عجبتهم الـ role-plays على الـ customer calls، و 2 منهم طلبوا تدريب أكثر على الـ email writing.\n\nهل ممكن نضيف في الـ second half حصة وحدة عن كتابة الـ replies على الـ complaints؟ نبغى الفريق يستفيد منها في شغله اليومي. نشكر تعاونكم ويانا.\n\nKind regards,\nزينب مراد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.081179,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFosMzteTBcEB1d5PVZ8",
+   "seconds": 31.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 617,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3876
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "te-c011",
+ "label": "clean",
+ "message_sha256": "711e912ae66f9ccf60b44489f58dab7dd53de12e76a50b66c2d0e3033447e3b1",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:22:15+00:00"
+}
