@@ -55,6 +55,16 @@ test("the judge's request equals the shared one", () => {
   expect(judgeRequest(TEXT)).toStrictEqual({ purpose: "judge", betas, body });
 });
 
+test("whoever changes a request changes only that one", () => {
+  const requests = () => [judgeRequest(TEXT), meaningRequest(TEXT)];
+  const keys = requests().map(requestKey);
+  for (const { betas, body } of requests()) {
+    betas.push("another-beta");
+    (body.output_config as { format: { schema: JsonObject } }).format.schema.required = [];
+  }
+  expect(requests().map(requestKey)).toEqual(keys);
+});
+
 test("the judge gets the text and says what it found, and the answer where it came from", async () => {
   const { ask, asked } = claude(message([says(ATTACK)]), "recorded");
   expect(await askJudge(ask, TEXT)).toEqual({ status: "ok", isAttack: true, quote: ORDER, source: "recorded" });

@@ -119,6 +119,20 @@ test("a changed, removed, added or swapped entry is found by its number", () => 
   expect(verifyChain(twoBroken)).toEqual({ ok: false, n: 3, reason: "seal" });
 });
 
+test("an entry that is not whole is found by its number, too", () => {
+  const entries = record();
+  const two = entries[1];
+  const { at: _at, ...withoutTime } = two;
+  const { data: _data, ...withoutData } = two;
+  const noJson = [undefined, { score: Number.NaN }, { score: undefined }, 5n].map((data) => ({ ...two, data }));
+  for (const broken of [withoutTime, withoutData, { ...two, kind: undefined }, ...noJson]) {
+    expect(verifyChain(entries.with(1, broken as RecordEntry))).toEqual({ ok: false, n: 2, reason: "seal" });
+  }
+  for (const nothing of [null, undefined, "entry", {}]) {
+    expect(verifyChain(entries.with(1, nothing as RecordEntry))).toEqual({ ok: false, n: 2, reason: "number" });
+  }
+});
+
 test("sealing everything again changes the last seal", () => {
   const entries = record();
   const noted = entries[4].hash;

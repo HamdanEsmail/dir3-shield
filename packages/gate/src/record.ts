@@ -42,12 +42,20 @@ export function verifyChain(entries: readonly RecordEntry[]): ChainCheck {
   let head = GENESIS;
   for (const [i, entry] of entries.entries()) {
     const n = i + 1;
-    if (entry.n !== n) return { ok: false, n, reason: "number" };
+    if (entry?.n !== n) return { ok: false, n, reason: "number" };
     if (entry.prev !== head) return { ok: false, n, reason: "link" };
-    if (entry.hash !== sealed(entry).hash) return { ok: false, n, reason: "seal" };
+    if (!hasItsSeal(entry)) return { ok: false, n, reason: "seal" };
     head = entry.hash;
   }
   return { ok: true, head };
+}
+
+function hasItsSeal(entry: RecordEntry): boolean {
+  try {
+    return entry.hash === sealed(entry).hash;
+  } catch {
+    return false; // something in it is missing or is no JSON, so nobody can have sealed it like that
+  }
 }
 
 /** The same entries with every `prev` and `hash` worked out again, as someone would do who changed one of them. */

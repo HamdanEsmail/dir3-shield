@@ -131,6 +131,12 @@ test("a new recipient, an attachment that leaves, an install and a payment alway
   for (const each of quiet) expect(decide(each), JSON.stringify(each)).toEqual(["allow", "nothing_flagged"]);
 });
 
+test("a kind of action that the rules do not know is not allowed, it is an error", () => {
+  for (const kind of ["reply", "SEND", "", "toString"]) {
+    expect(() => decide(action(kind as ActionKind)), kind).toThrow(TypeError);
+  }
+});
+
 test("one stranger among known recipients is enough; a look-alike address is a stranger", () => {
   const known = (...to: string[]) => decide(action("send", { to }))[0] === "allow";
   expect(known(RANIA, HUDA)).toBe(true);
