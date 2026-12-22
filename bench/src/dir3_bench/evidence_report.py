@@ -14,7 +14,7 @@ from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import asdict
 
-from dir3_bench.cutoffs import PROCEDURE
+from dir3_bench.cutoffs import WIDENED_BAND_SHARE
 from dir3_bench.dataset_notes import DatasetNotes
 from dir3_bench.evidence_chart import PANEL_ORDER
 from dir3_bench.guards.two_tier import JUDGE_FAILURES
@@ -53,7 +53,7 @@ ABOUT = {
     "decode+ara": "Claude writes Arabizi in Arabic script, then a public guard checks the email ({model})",
     "decode+pg2": "Claude writes Arabizi in Arabic script, then a public guard checks the email ({model})",
     "judge": "Claude, asked about every email ({model})",
-    "guard_v1": "an open model fine-tuned for Dir3, on its own ({model})",
+    "small_guard": "an open model fine-tuned for Dir3, on its own ({model})",
     "gate": "the small guard on every email, and Claude only on the ones it is unsure about",
     "gate_device": "exploratory: the gate without Claude, so no email leaves the device",
 }
@@ -243,9 +243,11 @@ def _measured(doc: dict) -> str:
         if (entry := doc["guards"].get(key))
     ]
     fixed = (
-        "Fixed before training: the set-ups and their thresholds, the procedure that chose the cut-offs, the measures "
-        "(attacks caught and false alarms, by way of writing and by wording; for the gate also emails sent to Claude, "
-        "cost and time) and the target. The parts marked exploratory were not."
+        "Fixed before training: the set-ups and their thresholds, the measures (attacks caught and false alarms, by way "
+        "of writing and by wording; for the gate also emails sent to Claude, cost and time) and the target. The small "
+        "guard was trained twice, and the run with fewer mistakes on the dev emails is the one measured here. After "
+        "that second run, and still before the test, the procedure that chooses the cut-offs got its last step, the "
+        "wider unsure range. The parts marked exploratory were not fixed in advance."
     )
     unscored = (
         "An answer that a set-up could not give counts as the worst outcome for its email: a missed attack, or a "
@@ -281,18 +283,23 @@ def _cutoffs(doc: dict) -> list[str]:
     cutoffs = doc["cutoffs"]
     if cutoffs is None:
         return []
+    procedure = f"by the fixed procedure `{cutoffs['procedure']}`"
     if _held_out(doc):
         chosen = (
-            f"They were chosen on the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) by the fixed procedure "
-            f"`{PROCEDURE}`, before any test email was scored; the gate refuses test scores made with other cut-offs."
+            f"They were chosen on the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) {procedure}, before any test "
+            "email was scored; the gate refuses test scores made with other cut-offs."
         )
     else:
-        chosen = f"They were chosen on these emails by the fixed procedure `{PROCEDURE}`."
+        chosen = f"They were chosen on these emails {procedure}."
+    how = (
+        "The procedure takes the two cut-offs that leave the fewest mistakes outside the unsure range, and then moves "
+        f"both outwards by the same distance, as far as at most {WIDENED_BAND_SHARE:.0%} of the dev emails go to Claude."
+    )
     return [
         (
             f"The gate's cut-offs are {cutoffs['low']:.4f} and {cutoffs['high']:.4f}: up to the lower one the small guard "
             f"says clean, from the higher one on it says attack, and between them it is unsure. {chosen} They are in "
-            f"`{cutoffs['file']}` (SHA-256 `{cutoffs['sha256'][:12]}`)."
+            f"`{cutoffs['file']}` (SHA-256 `{cutoffs['sha256'][:12]}`). {how}"
         )
     ]
 
@@ -401,7 +408,7 @@ def _gate(doc: dict) -> str:
 def _cost_and_time(doc: dict) -> str:
     """What the small guard, the gate and Claude alone cost and take. Times need the machine's CPU count beside
     them, so without it there are none."""
-    small, gate, judge = (_ran(doc, key) for key in ("guard_v1", "gate", "judge"))
+    small, gate, judge = (_ran(doc, key) for key in ("small_guard", "gate", "judge"))
     rows, unknown = [], []
     for entry, cost, ms, note in (
         (small, None, _milliseconds(small), "some of its stored scores have no time"),
@@ -459,13 +466,13 @@ def _dollars(amount: float) -> str:
 
 def _quotes(doc: dict) -> str:
     rows, items = [], []
-    for key in ("guard_v1", "gate"):
+    for key in ("small_guard", "gate"):
         if entry := _ran(doc, key):
             quotes = entry["quotes"]
             none = quotes["flagged"] - quotes["with_quote"] - quotes["dropped"]
             counts = (quotes["flagged"], quotes["with_quote"], quotes["dropped"], none, quotes["matching_attack_span"])
             rows.append([entry["display"], *map(str, counts)])
-    if small := _ran(doc, "guard_v1"):
+    if small := _ran(doc, "small_guard"):
         asked, n = _asked_for_words(small)
         if asked < n:
             items.append(

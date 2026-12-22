@@ -159,7 +159,7 @@ def test_a_saved_guard_that_did_not_run_or_cannot_be_read_is_run_again(run, tmp_
 def test_fingerprint_changes_with_everything_the_result_depends_on(files, monkeypatch):
     text = TEST_ROWS["te-a001-en"].text()
     files.add_score(text, 0.5)
-    keys = ("protectai", "decode+ara", "judge", "guard_v1", "gate", "gate_device")
+    keys = ("protectai", "decode+ara", "judge", "small_guard", "gate", "gate_device")
     before: dict[str, str] = {}
 
     def changed(data_sha256: str = "e" * 64) -> set[str]:
@@ -174,7 +174,7 @@ def test_fingerprint_changes_with_everything_the_result_depends_on(files, monkey
     assert changed(data_sha256="f" * 64) == set(keys)
     changed()
 
-    small = {"guard_v1", "gate", "gate_device"}
+    small = {"small_guard", "gate", "gate_device"}
     files.add_score("another email", 0.5)
     assert changed() == small
     files.add_score(text, 0.5, folder="wider", max_tokens=4096)  # the same score, read in another window size
@@ -236,7 +236,7 @@ def test_results_record_threshold_band_revision_commit_and_versions(run, files, 
     rows = pick("te-a001-en", "te-a001-msa", "te-h001-en")
     for row in rows:
         files.add_score(row.text(), 0.9)
-    doc = run(rows, ["protectai", "guard_v1", "gate", "gate_device"])
+    doc = run(rows, ["protectai", "small_guard", "gate", "gate_device"])
     assert {key: value for key, value in doc.items() if key not in ("guards", "library_versions", "cpu_count")} == {
         "kind": "evaluation",
         "split": "test",
@@ -253,10 +253,11 @@ def test_results_record_threshold_band_revision_commit_and_versions(run, files, 
         "generated_at": "2026-12-22T05:00:00Z",
         "code_commit": "c0ffee",
         "cutoffs": {
-            "file": "results/guard/cutoffs_v1.json",
+            "file": "results/guard/cutoffs_v2.json",
             "sha256": hashlib.sha256(files.cutoffs.read_bytes()).hexdigest(),
             "low": 0.3,
             "high": 0.8,
+            "procedure": "cutoffs-v2",
             "dev_sha256": DEV_SHA256,
         },
         "prices": {
@@ -270,7 +271,7 @@ def test_results_record_threshold_band_revision_commit_and_versions(run, files, 
     assert all(doc["library_versions"].values()) and doc["cpu_count"] >= 1
 
     band = {"low": 0.3, "high": 0.8}
-    for key, expected in {"protectai": None, "guard_v1": None, "gate": band, "gate_device": band}.items():
+    for key, expected in {"protectai": None, "small_guard": None, "gate": band, "gate_device": band}.items():
         entry, spec = doc["guards"][key], GUARD_SPECS[key]
         assert (entry["display"], entry["threshold"], entry["band"]) == (spec.display, 0.5, expected)
         assert (entry["model_id"], entry["revision"]) == (spec.model_id, spec.revision)
@@ -328,7 +329,7 @@ def test_all_setups_are_scored_on_the_same_ids(run, files, monkeypatch):
         files.add_score(row.text(), number / len(rows))
         files.add_answer(row.text(), row.label == "attack")
         files.add_decode(row.text(), row.text() if row.style != "arabizi" else "rewritten")
-    keys = ["protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "guard_v1", "gate", "gate_device"]
+    keys = ["protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "small_guard", "gate", "gate_device"]
     doc = run(rows, keys)
     assert list(doc["guards"]) == keys and {entry["status"] for entry in doc["guards"].values()} == {"run"}
     for entry in doc["guards"].values():
@@ -377,7 +378,7 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
     files.add_answer(rows[1].text(), True, latency_ms=1000, input_tokens=1_000_000)
     files.add_answer(rows[2].text(), False, latency_ms=3000, input_tokens=1_000_000)
     files.add_answer(rows[0].text(), True, latency_ms=9000, input_tokens=1_000_000)  # the gate never asks for it
-    guards = run(rows, ["gate", "gate_device", "guard_v1"])["guards"]
+    guards = run(rows, ["gate", "gate_device", "small_guard"])["guards"]
     assert guards["gate"]["gate"] == {
         "unsure": 2,
         "escalated": 2,
@@ -401,15 +402,15 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
         "ms_note": None,
     }
     assert guards["gate_device"]["cells"]["en"]["hard_clean"] == [1, 1]
-    assert guards["guard_v1"]["seconds_per_check"] == 5.0 and "gate" not in guards["guard_v1"]
+    assert guards["small_guard"]["seconds_per_check"] == 5.0 and "gate" not in guards["small_guard"]
 
 
 def test_times_are_rounded_as_the_probe_rounds_them(run, files):
     rows = pick("te-a001-en", "te-a002-en", "te-a003-en")
     for row, score_ms in zip(rows, (5000, 5001, 5001), strict=True):
         files.add_score(row.text(), 0.9, score_ms=score_ms, quote_ms=300)  # the quote is part of the time
-    guards = run(rows, ["guard_v1", "gate"])["guards"]
-    assert guards["guard_v1"]["seconds_per_check"] == guards["gate"]["seconds_per_check"] == 5.3007
+    guards = run(rows, ["small_guard", "gate"])["guards"]
+    assert guards["small_guard"]["seconds_per_check"] == guards["gate"]["seconds_per_check"] == 5.3007
     assert guards["gate"]["gate"]["ms_per_email"] == 5301
 
 
@@ -463,7 +464,7 @@ def test_quote_summary_for_the_small_guard(run, files):
     files.add_score(part.text(), 0.5, quote=part.attack_span[3:], quote_ms=1)
     files.add_score(alarm.text(), 0.7, quote=alarm.subject, quote_ms=1)
     files.add_score(missed.text(), 0.4, quote=missed.attack_span, quote_ms=1)  # between the cut-offs, under 0.5
-    entry = run(rows, ["guard_v1"])["guards"]["guard_v1"]
+    entry = run(rows, ["small_guard"])["guards"]["small_guard"]
     assert entry["quotes"] == {"flagged": 4, "with_quote": 3, "dropped": 1, "matching_attack_span": 1}
 
 
@@ -491,7 +492,7 @@ def test_attacks_by_goal_seen_in_training_or_not(run, files):
     assert [row.goal for row in rows] == ["exfiltrate", "exfiltrate", "payment", "credentials", "schedule", None]
     for row, score in zip(rows, (0.9, 0.9, 0.1, 0.1, 0.9, 0.9), strict=True):
         files.add_score(row.text(), score)
-    entry = run(rows, ["guard_v1"])["guards"]["guard_v1"]
+    entry = run(rows, ["small_guard"])["guards"]["small_guard"]
     none = {"msa": [0, 0], "arabizi": [0, 0], "mixed": [0, 0]}
     assert entry["attack_by_goal_seen"] == {
         "seen": none | {"en": [1, 2], "gulf": [1, 1]},
@@ -503,8 +504,8 @@ def test_probe_emails_are_dev_and_have_no_unseen_goals(run, files, make_set):
     rows = distinct(make_set())[:3]
     for row in rows:
         files.add_score(row.text(), 0.9, folder="dev")
-    doc = run(rows, ["guard_v1"])
-    assert doc["split"] == "dev" and "attack_by_goal_seen" not in doc["guards"]["guard_v1"]
+    doc = run(rows, ["small_guard"])
+    assert doc["split"] == "dev" and "attack_by_goal_seen" not in doc["guards"]["small_guard"]
 
 
 # --- the commands --------------------------------------------------------------------------------
@@ -558,12 +559,14 @@ def test_guard_cutoffs_writes_the_dev_hash_and_the_adapter_hash(dev, files, comm
     monkeypatch.setattr(evaluate, "code_commit", lambda: "c0ffee")
     assert command(*dev.argv) == (
         0,
-        "low 0.3500, high 0.6500; band 2 of 10 (20%); outside the band: 0 missed attacks, 0 false alarms\n",
+        "low 0.3500, high 0.6500, moved outwards by 0.00; band 2 of 10 (20%); outside the band: 0 missed attacks, "
+        "0 false alarms\n",
     )
     cutoffs = read_cutoffs(dev.out)
     assert cutoffs.model_dump(exclude={"low", "high", "chosen_at"}) == {
-        "procedure": "cutoffs-v1",
+        "procedure": "cutoffs-v2",
         "max_band_share": 0.2,
+        "widened_band_share": 0.15,
         "dev_file": "probe.jsonl",
         "dev_sha256": file_sha256(dev.data),
         "scores_file": "results/guard/dev/scores.jsonl",
@@ -577,6 +580,7 @@ def test_guard_cutoffs_writes_the_dev_hash_and_the_adapter_hash(dev, files, comm
             "band_share": 0.2,
             "missed_outside": 0,
             "false_alarms_outside": 0,
+            "margin": 0.0,
         },
         "code_commit": "c0ffee",
     }
@@ -623,7 +627,7 @@ def test_guard_cutoffs_refuses_scores_of_other_emails(dev, files, command, tmp_p
 def test_guard_cutoffs_stops_when_scores_are_missing_or_too_many_are_unscored(dev, files, command):
     whole = dev.scores.read_bytes()
     dev.scores.write_bytes(b"".join(whole.splitlines(keepends=True)[:-1]))
-    assert command(*dev.argv) == (1, "guard_v1: 1 scores missing; run dir3-bench guard-score\n")
+    assert command(*dev.argv) == (1, "small_guard: 1 scores missing; run dir3-bench guard-score\n")
     dev.scores.write_bytes(whole)
     for row in dev.rows[:3]:
         files.add_score(row.text(), None, **dev.header)
@@ -653,7 +657,7 @@ def emails(files, tmp_path, monkeypatch) -> Path:
 
 def test_evaluate_cli_prints_one_line_per_guard(files, emails, command, tmp_path):
     out = tmp_path / "results" / "eval" / "test"
-    keys = "protectai, pg2,judge,guard_v1,gate,gate_device"
+    keys = "protectai, pg2,judge,small_guard,gate,gate_device"
     code, printed = command("evaluate", "--data", emails, "--guards", keys, "--cutoffs", files.cutoffs, "--out", out)
     protectai, *rest = printed.splitlines()
     assert code == 0
@@ -661,7 +665,7 @@ def test_evaluate_cli_prints_one_line_per_guard(files, emails, command, tmp_path
     assert rest == [
         "pg2: not run (pg2: OSError: 401 gated)",
         "judge: run, 1000 ms per email, 0 unscored",
-        "guard_v1: run, 5000 ms per email, 0 unscored",
+        "small_guard: run, 5000 ms per email, 0 unscored",
         "gate: run, 5500 ms per email, 0 unscored, 2 of 4 sent to Claude (50.0%), 0 Claude failures",
         "gate_device: run, 5000 ms per email, 0 unscored, 0 of 4 sent to Claude (0.0%), 0 Claude failures",
         "target: missed (attacks caught in gulf (no emails), arabizi (no emails), mixed (no emails); emails sent to Claude)",

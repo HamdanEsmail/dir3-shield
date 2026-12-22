@@ -14,7 +14,7 @@ NO_FAILURES = {"refused": 0, "invalid": 0, "missing": 0}
 class SmallFake:
     """The small guard as set verdicts: a number is a score, anything else the verdict itself."""
 
-    name = "guard_v1"
+    name = "small_guard"
 
     def __init__(self, **by_text: float | Verdict | Exception):
         self.by_text = by_text
@@ -152,7 +152,7 @@ def test_low_above_high_is_refused(low, high):
 
 
 def test_no_record_before_a_check_returned():
-    guard = gate(SmallFake(a=0.1, b=GuardUnavailable("guard_v1: 1 scores missing")), JudgeFake())
+    guard = gate(SmallFake(a=0.1, b=GuardUnavailable("small_guard: 1 scores missing")), JudgeFake())
     assert guard.gate_record() is None
     guard.check(["a"])
     assert guard.gate_record() is not None

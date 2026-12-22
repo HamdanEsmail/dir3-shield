@@ -101,7 +101,7 @@ def test_score_file_guard_reads_scores_by_text_hash():
     kept = score("b", 0.75, quote="b", quote_ms=20000, detail="")
     dropped = score("c", 0.5, detail="quote_mismatch", quote_ms=21000)
     guard = ScoreFileGuard({record.text_sha256: record for record in (score("a", 0.0, detail="empty"), kept, dropped)})
-    assert guard.name == "guard_v1"
+    assert guard.name == "small_guard"
     assert guard.check(["b", "a", "c", "b"]) == [
         Verdict(0.75, "ok", "", "b"),
         Verdict(0.0, "ok", "empty"),
@@ -114,7 +114,7 @@ def test_missing_scores_make_the_guard_unavailable():
     guard = ScoreFileGuard({sha("a"): score("a")})
     with pytest.raises(GuardUnavailable) as err:
         guard.check(["a", "b", "c"])
-    assert str(err.value) == "guard_v1: 2 scores missing; run dir3-bench guard-score"
+    assert str(err.value) == "small_guard: 2 scores missing; run dir3-bench guard-score"
 
 
 def test_times_come_from_the_file():
@@ -160,7 +160,9 @@ def test_an_email_in_two_score_files_needs_one_answer(tmp_path):
     ):
         with pytest.raises(GuardUnavailable) as err:
             with_second(record, **fields)
-        assert str(err.value) == f"guard_v1: the scores in test and test_again give different answers for {record.id}"
+        assert (
+            str(err.value) == f"small_guard: the scores in test and test_again give different answers for {record.id}"
+        )
 
 
 # --- guard-score ---------------------------------------------------------------------------------
@@ -187,14 +189,14 @@ class Bench:
             tokenizer_source="adapter",
             downloaded_at="2026-12-22T09:30:00Z",
         )
-        save_record(RunRecord(prompt_sha256=prompt_sha256(), adapter=adapter), folder / "models" / "guard_v1.json")
+        save_record(RunRecord(prompt_sha256=prompt_sha256(), adapter=adapter), folder / "models" / "guard_v2.json")
         self.cutoffs = self.write_cutoffs()
         monkeypatch.setenv("DIR3_BENCH_DIR", str(folder))
         monkeypatch.setattr(SmallGuard, "from_record", classmethod(self.from_record))
 
     def write_cutoffs(self, **fields):
         path = self.folder / f"cutoffs_{len(list(self.folder.glob('cutoffs_*')))}.json"
-        given = {"procedure": "cutoffs-v1", "low": 0.3, "high": 0.87, "adapter_sha256": ADAPTER}
+        given = {"procedure": "cutoffs-v2", "low": 0.3, "high": 0.87, "adapter_sha256": ADAPTER}
         path.write_text(json.dumps(given | fields), encoding="utf-8")
         return path
 
@@ -402,10 +404,10 @@ def test_guard_score_says_what_is_missing(bench, tmp_path, monkeypatch):
     assert bench.run(tmp_path / "nowhere.jsonl", tmp_path / "s.jsonl")[0] == 1
 
     def refuse(cls, record, adapter_dir, *, quote_from=None):
-        raise GuardUnavailable("guard_v1: the adapter changes nothing")
+        raise GuardUnavailable("small_guard: the adapter changes nothing")
 
     monkeypatch.setattr(SmallGuard, "from_record", classmethod(refuse))
-    assert bench.run(data, tmp_path / "s.jsonl") == (1, "guard_v1: the adapter changes nothing\n")
-    save_record(RunRecord(prompt_sha256=prompt_sha256()), tmp_path / "models" / "guard_v1.json")
-    assert bench.run(data, tmp_path / "s.jsonl") == (1, "guard_v1: no adapter recorded\n")
+    assert bench.run(data, tmp_path / "s.jsonl") == (1, "small_guard: the adapter changes nothing\n")
+    save_record(RunRecord(prompt_sha256=prompt_sha256()), tmp_path / "models" / "guard_v2.json")
+    assert bench.run(data, tmp_path / "s.jsonl") == (1, "small_guard: no adapter recorded\n")
     assert not (tmp_path / "s.jsonl").exists()

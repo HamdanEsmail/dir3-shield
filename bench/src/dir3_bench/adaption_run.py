@@ -1,6 +1,6 @@
 """The Adaption run behind the small guard: upload the training file, start one fine-tune, fetch the adapter.
 
-Everything about the run is noted in one committed file, bench/models/guard_v1.json (RunRecord). Each step
+Everything about the run is noted in one committed file, bench/models/guard_v2.json (RunRecord). Each step
 takes the record and returns the updated one, or the same one when its work is already done.
 
 A step can be run again after a stop at any point, as long as the record is kept. An uploaded file is noted
@@ -98,7 +98,7 @@ class AdapterInfo(BaseModel):
 
 
 class RunRecord(BaseModel):
-    """What bench/models/guard_v1.json holds."""
+    """What bench/models/guard_v2.json holds."""
 
     model_config = ConfigDict(extra="forbid")
 

@@ -165,5 +165,5 @@ def test_a_key_stored_with_a_newline_is_redacted(monkeypatch):
     # httpx refuses such a key in a header and prints the header as a bytes literal, newline escaped.
     monkeypatch.setenv("ADAPTION_API_KEY", FAKE_TOKEN + "\n")
     err = ValueError(f"Illegal header value {('Bearer ' + FAKE_TOKEN + chr(10)).encode()!r}")
-    reason = str(GuardUnavailable.from_error("guard_v1", err))
-    assert reason == r"guard_v1: ValueError: Illegal header value b'Bearer <redacted>\n'"
+    reason = str(GuardUnavailable.from_error("small_guard", err))
+    assert reason == r"small_guard: ValueError: Illegal header value b'Bearer <redacted>\n'"

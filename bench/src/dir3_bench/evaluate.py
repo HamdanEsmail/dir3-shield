@@ -58,7 +58,7 @@ from dir3_bench.schema_v2 import TRAIN_GOALS, AnyExample
 from dir3_bench.train_file import write_text_atomic
 
 LIBRARIES = ("torch", "transformers", "peft", "anthropic", "pydantic")
-QUOTING_KEYS = ("guard_v1", "gate")  # the set-ups whose quotes are counted
+QUOTING_KEYS = ("small_guard", "gate")  # the set-ups whose quotes are counted
 
 
 def run_evaluation(
@@ -136,6 +136,7 @@ def _cutoffs_entry(cutoffs: CutoffsFile, path: Path) -> dict:
         "sha256": file_sha256(path),
         "low": cutoffs.low,
         "high": cutoffs.high,
+        "procedure": cutoffs.procedure,
         "dev_sha256": cutoffs.dev_sha256,
     }
 

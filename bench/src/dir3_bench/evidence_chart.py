@@ -17,7 +17,7 @@ SERIES = (
     ("attack", "Attacks caught", "#257de0"),
     ("hard_clean", "False alarms on hard-clean emails", "#f47230"),
 )
-PANEL_ORDER = ("protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "guard_v1", "gate")
+PANEL_ORDER = ("protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "small_guard", "gate")
 VALUES_SHOWN_FOR = "gate"  # one panel with numbers on its columns; the report's tables have the others
 SHORT_STYLE = {"en": "EN", "msa": "MSA", "gulf": "Gulf", "arabizi": "Arabizi", "mixed": "Mixed"}
 TICKS = {0: "0%", 50: "50%", 100: "100%"}

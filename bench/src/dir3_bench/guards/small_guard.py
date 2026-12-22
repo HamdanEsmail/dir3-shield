@@ -80,7 +80,7 @@ class SmallGuard:
     when they stand in the email byte for byte. None: no quotes. `device`: where the model is.
     """
 
-    name = "guard_v1"
+    name = "small_guard"
 
     def __init__(
         self,

@@ -29,7 +29,7 @@ class BuildContext:
 
     llm: CachedLLM | None = None  # None: default_llm(live=False), the stored answers only
     scores_dir: Path | None = None  # None: results/guard in the bench folder
-    record: Path | None = None  # None: models/guard_v1.json in the bench folder
+    record: Path | None = None  # None: models/guard_v2.json in the bench folder
     cutoffs: Path | None = None
 
     def answers(self) -> CachedLLM:
@@ -39,7 +39,7 @@ class BuildContext:
         return self.scores_dir or bench_dir() / "results" / "guard"
 
     def record_path(self) -> Path:
-        return self.record or bench_dir() / "models" / "guard_v1.json"
+        return self.record or bench_dir() / "models" / "guard_v2.json"
 
 
 @dataclass(frozen=True)
@@ -224,7 +224,7 @@ GUARD_SPECS: dict[str, GuardSpec] = {
             builder=_judge,
         ),
         GuardSpec(
-            key="guard_v1",
+            key="small_guard",
             display="Dir3 small guard (Qwen3.5-2B + LoRA)",
             model_id=BASE_MODEL,
             gated=False,
@@ -267,7 +267,7 @@ GUARD_SPECS: dict[str, GuardSpec] = {
 
 
 GATE_KEYS = ("gate", "gate_device")  # they need the cut-offs
-SMALL_GUARD_KEYS = ("guard_v1", *GATE_KEYS)  # they read the small guard's stored scores
+SMALL_GUARD_KEYS = ("small_guard", *GATE_KEYS)  # they read the small guard's stored scores
 
 
 def build_guard(key: str, ctx: BuildContext | None = None) -> Guard:
