@@ -45,7 +45,7 @@ export function TopBar({ locale, scene, onPlay }: { locale: Locale; scene: 1 | n
           <Link href={`/${locale}/evidence`}>{s.bar.evidence}</Link>
           <Link href={`/${locale}/record`}>{s.bar.record}</Link>
           <Link className={styles.language} href={`/${other}${here}`} hrefLang={other} lang={other}>
-            {s.bar.otherLanguage}
+            <span>{s.bar.otherLanguage}</span>
           </Link>
         </nav>
       </div>

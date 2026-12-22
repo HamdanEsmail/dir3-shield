@@ -10,6 +10,8 @@ export const look: {
   /** The lines of the security paper change colour along the sheet, as in a passport. */
   paperLines: { colour: string; at: string }[];
   font: Record<"heading" | "interface" | "letter", string>;
+  /** Added to the word space of headings: Reem Kufi's own is so narrow that words run together. */
+  headingGap: string;
   radius: Record<"tag" | "control" | "pill", string>;
   stamp: Record<StampState, { box: [300, 190]; path: string }>;
   /** Small signs beside a word, in a 20 by 20 box. They repeat the shapes of the stamps. */
@@ -38,6 +40,7 @@ export const look: {
     /** Everything an outsider wrote. */
     letter: "var(--font-markazi-text), serif",
   },
+  headingGap: "0.12em",
   radius: { tag: "2px", control: "4px", pill: "22px" },
   stamp: {
     cleared: {
@@ -58,7 +61,7 @@ export const look: {
 
 const dashed = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
-/** `--desk`, `--stop-tint`, `--font-letter`, `--radius-control`, `--paper-lines` and so on. */
+/** `--desk`, `--stop-tint`, `--font-letter`, `--heading-gap`, `--radius-control`, `--paper-lines` and so on. */
 export function cssVariables(l: typeof look): Record<`--${string}`, string> {
   const group = (prefix: string, values: Record<string, string>) =>
     Object.entries(values).map(([name, value]) => [`--${prefix}${dashed(name)}`, value]);
@@ -67,6 +70,7 @@ export function cssVariables(l: typeof look): Record<`--${string}`, string> {
   return Object.fromEntries([
     ...group("", l.colour),
     ...group("font-", l.font),
+    ["--heading-gap", l.headingGap],
     ...group("radius-", l.radius),
     ["--paper-lines", `linear-gradient(90deg, ${stops})`],
   ]);

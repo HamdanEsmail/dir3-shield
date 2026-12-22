@@ -41,7 +41,7 @@ test("every value of the look reaches the page as a variable", () => {
 
 const cssName = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
-test("look A has the values Hamdan was shown", () => {
+test("look A has the values of the reference pictures", () => {
   expect(look.colour).toEqual({
     desk: "#D8E1E2",
     paper: "#FCFDFD",

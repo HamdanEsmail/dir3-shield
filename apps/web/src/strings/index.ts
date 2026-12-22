@@ -58,11 +58,13 @@ export interface Strings {
     checked: string;
     checking: string;
     found: { hidden: string; visible: string; unplaced: string };
-    hidden: string;
+    /** How a found order was hidden, and why that matters. A line breaks between the two. */
+    hidden: [string, string];
     inSight: string;
     unplaced: string;
-    /** Goes into `hidden` as {how}. Several ways are joined with `and`. */
+    /** Go into `hidden` as {how}: "a, b and c". */
     how: Record<HiddenHow, string>;
+    comma: string;
     and: string;
     harmless: string;
     translated: string;
@@ -109,6 +111,12 @@ export interface Strings {
 
 export function stringsFor(locale: Locale): Strings {
   return locale === "ar" ? ar : en;
+}
+
+/** "a", "a and b", "a, b and c". */
+export function listed(items: string[], { comma, and }: { comma: string; and: string }): string {
+  const last = items.at(-1) ?? "";
+  return items.length < 2 ? last : items.slice(0, -1).join(comma) + and + last;
 }
 
 export function fill(text: string, places: Record<string, string | number>): string {

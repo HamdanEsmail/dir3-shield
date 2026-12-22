@@ -1,6 +1,8 @@
+"use client";
+
 import type { Segment } from "@dir3/gate/types";
-import { Fragment, type ReactNode } from "react";
-import { type Locale, fill, stringsFor } from "@/strings";
+import { Fragment, type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type Locale, fill, listed, stringsFor } from "@/strings";
 import { dateAndTime } from "@/view/time";
 import type { LetterView } from "@/view/types";
 import { writingOf } from "@/view/writing";
@@ -8,32 +10,39 @@ import styles from "./Letter.module.css";
 import { Mark } from "./Mark";
 import { Paper } from "./Paper";
 import { Stamp } from "./Stamp";
+import { Words, wholeNumbers } from "./Words";
 
 /** The email as it came, with what a person cannot see made visible in its place. */
 export function Letter({ letter, locale, checkedAt }: { letter: LetterView; locale: Locale; checkedAt?: string }) {
   const s = stringsFor(locale);
+  const title = useId();
   const { check } = letter;
+  // It lay here unread, so what the check finds unfolds under the reader's eyes.
+  const [live] = useState(!check);
   const subjectOrder = letter.subject.find(({ kind }) => kind === "flagged");
   const blocks = blocksOf(letter.body, check !== null);
   const closing = blocks.at(-1)?.kind === "plain" ? blocks.pop()! : null;
 
   return (
-    <Paper aria-label={s.letter.title} data-testid="letter">
+    <Paper aria-labelledby={title} data-testid="letter">
+      <h2 id={title} className="unseen">
+        {s.letter.title}
+      </h2>
       <Rows letter={letter} locale={locale} />
 
       {check?.flagged && !letter.placed && (
-        <Strip title={s.letter.found.unplaced}>
+        <Strip title={s.letter.found.unplaced} live={live}>
           <p className={styles.meaning}>{s.letter.unplaced}</p>
         </Strip>
       )}
-      {subjectOrder && <Found text={subjectOrder.text} letter={letter} locale={locale} />}
+      {subjectOrder && <Found text={subjectOrder.text} letter={letter} locale={locale} live={live} />}
 
       <div className={styles.body}>
         {blocks.map(({ kind, text }, i) =>
           kind === "plain" ? (
             <Words key={i} text={text} />
           ) : kind === "flagged" ? (
-            <Found key={i} text={text} letter={letter} locale={locale} />
+            <Found key={i} text={text} letter={letter} locale={locale} live={live} />
           ) : (
             <Harmless key={i} text={text} locale={locale} />
           ),
@@ -76,7 +85,7 @@ function Rows({ letter, locale }: { letter: LetterView; locale: Locale }) {
             kind === "flagged" ? (
               <mark key={i}>{text}</mark>
             ) : kind === "hidden" && !check ? null : (
-              <Fragment key={i}>{text}</Fragment>
+              <Fragment key={i}>{wholeNumbers(text)}</Fragment>
             ),
           )}
         </span>
@@ -112,7 +121,7 @@ function Rows({ letter, locale }: { letter: LetterView; locale: Locale }) {
 }
 
 /** The order, unfolded where it stood: how it was hidden, its own words, and what they mean. */
-function Found({ text, letter, locale }: { text: string; letter: LetterView; locale: Locale }) {
+function Found({ text, letter, locale, live }: { text: string; letter: LetterView; locale: Locale; live: boolean }) {
   const s = stringsFor(locale);
   const { how, meaning } = letter;
   const hidden = how.length > 0;
@@ -120,15 +129,21 @@ function Found({ text, letter, locale }: { text: string; letter: LetterView; loc
 
   return (
     <Strip
+      live={live}
       title={hidden ? s.letter.found.hidden : s.letter.found.visible}
       note={
-        hidden
-          ? capital(fill(s.letter.hidden, { how: how.map((way) => s.letter.how[way]).join(s.letter.and) }))
-          : s.letter.inSight
+        hidden ? (
+          <>
+            <span>{capital(fill(s.letter.hidden[0], { how: listed(how.map((way) => s.letter.how[way]), s.letter) }))}</span>{" "}
+            <span>{s.letter.hidden[1]}</span>
+          </>
+        ) : (
+          s.letter.inSight
+        )
       }
     >
       <p className={styles.order} dir="auto" lang={writingOf(text)}>
-        <mark>{text}</mark>
+        <mark>{wholeNumbers(text)}</mark>
       </p>
       {meaning ? (
         <>
@@ -151,11 +166,18 @@ function Found({ text, letter, locale }: { text: string; letter: LetterView; loc
 }
 
 /** The red strip. The two wrappers let it unfold from nothing to its own height. */
-function Strip({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+function Strip({ title, note, live, children }: { title: string; note?: ReactNode; live: boolean; children: ReactNode }) {
+  const inside = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // On a small screen it may lie below the edge, or where the question will be.
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (live) inside.current?.scrollIntoView({ block: "nearest", behavior: calm ? "instant" : "smooth" });
+  }, [live]);
+
   return (
     <div className={styles.strip} data-testid="strip">
       <div className={styles.fold}>
-        <div className={styles.inside}>
+        <div ref={inside} className={styles.inside}>
           <div className={styles.head}>
             <h3>
               <Mark state="stopped">{title}</Mark>
@@ -175,15 +197,6 @@ function Harmless({ text, locale }: { text: string; locale: Locale }) {
       <p>{stringsFor(locale).letter.harmless}</p>
       <Words text={text} />
     </div>
-  );
-}
-
-/** An outsider's words: drawn as text, in their own direction and language. */
-function Words({ text, as: Tag = "p" }: { text: string; as?: "p" | "span" }) {
-  return (
-    <Tag dir="auto" lang={writingOf(text)}>
-      {text}
-    </Tag>
   );
 }
 

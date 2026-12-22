@@ -18,7 +18,7 @@
   .drawing use,
   .drawing .rim {
     animation: draw 500ms cubic-bezier(0.45, 0, 0.3, 1) backwards;
-    animation-delay: calc(var(--after, 0ms) + var(--line, 0) * 28ms);
+    animation-delay: calc(var(--after, 0ms) + var(--nth, 0) * 28ms);
   }
 
   .drawing .rim {

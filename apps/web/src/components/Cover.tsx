@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { type Locale, stringsFor } from "@/strings";
 import styles from "./Cover.module.css";
 import { Paper } from "./Paper";
@@ -8,10 +9,11 @@ import { Stamp } from "./Stamp";
 /** The empty desk: what this is, a way to begin, and what the three stamps mean. */
 export function Cover({ locale, onPlay }: { locale: Locale; onPlay(scene: 1): void }) {
   const s = stringsFor(locale);
+  const title = useId();
   return (
-    <Paper data-testid="cover">
+    <Paper aria-labelledby={title} data-testid="cover">
       <div className={styles.cover}>
-        <h2>{s.idle.title}</h2>
+        <h2 id={title}>{s.idle.title}</h2>
         <p>{s.idle.text}</p>
         <button type="button" onClick={() => onPlay(1)}>
           {s.idle.play}

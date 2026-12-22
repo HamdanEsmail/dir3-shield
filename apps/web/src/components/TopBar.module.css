@@ -19,7 +19,7 @@
   gap: 10px;
   justify-self: start;
   margin-inline-start: var(--edge);
-  font: 700 31px/40px var(--font-heading);
+  font: 700 31px/44px var(--font-heading);
   text-decoration: none;
 }
 
@@ -39,6 +39,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -52,6 +53,10 @@
   font-weight: 600;
 }
 
+.scene[data-on]:not(:disabled):hover {
+  background: color-mix(in srgb, var(--ink) 88%, var(--paper));
+}
+
 .scene:disabled {
   color: var(--soft);
   cursor: default;
@@ -59,6 +64,7 @@
 
 .number {
   display: grid;
+  flex: none;
   place-items: center;
   width: 22px;
   height: 22px;
@@ -70,21 +76,117 @@
 
 .scenes p {
   font-size: 13px;
+  line-height: 18px;
   color: var(--soft);
+  text-wrap: balance;
 }
 
 .links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 12px;
 }
 
+/* The padding gives a finger more room than the word takes. */
 .links a {
+  padding: 11px 8px;
   text-decoration: none;
 }
 
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .links .language {
+  padding: 5px 0;
+}
+
+.language span {
+  display: block;
   padding: 5px 14px;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-control);
+}
+
+/* The note stands under the two scenes that it is about. */
+@media (width < 1200px) {
+  .inner {
+    min-height: 72px;
+  }
+
+  .scenes {
+    grid-template-columns: auto auto auto;
+    justify-content: start;
+  }
+
+  .scenes p {
+    grid-column: 2 / 4;
+    margin-block: -7px -9px;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+  }
+}
+
+/* Two rows: the name and the links, and under them the scenes */
+@media (width < 1000px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+    padding-block: 6px 17px;
+  }
+
+  .scenes {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-inline-start: calc(var(--edge) - 14px);
+  }
+}
+
+@media (width < 560px) {
+  .inner {
+    row-gap: 0;
+    padding-block: 2px 15px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 27px;
+  }
+
+  .links {
+    gap: 2px;
+    font-size: 14px;
+  }
+
+  .language span {
+    margin-inline-start: 6px;
+    padding-inline: 11px;
+  }
+
+  .scenes {
+    justify-content: space-between;
+    gap: 0;
+    margin-inline: -8px;
+    padding-inline-start: var(--edge);
+  }
+
+  .scene {
+    gap: 6px;
+    padding: 0 12px 0 9px;
+    font-size: 14px;
+  }
+
+  .scene:disabled {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+
+  .number {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    line-height: 18px;
+  }
 }

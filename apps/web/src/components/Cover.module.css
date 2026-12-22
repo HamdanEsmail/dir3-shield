@@ -3,8 +3,9 @@
 }
 
 .cover h2 {
-  max-width: 520px;
-  font: 600 38px/48px var(--font-heading);
+  max-width: 560px;
+  font-size: 38px;
+  line-height: 48px;
 }
 
 .cover > p {
@@ -29,15 +30,15 @@
 
 .cover h3 {
   margin-top: 40px;
-  font-size: 14px;
-  color: var(--soft);
+  font-size: 18px;
+  line-height: 24px;
 }
 
 .cover ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  margin-top: 14px;
+  margin-top: 18px;
 }
 
 .cover li > div {
@@ -48,4 +49,50 @@
   margin-top: 14px;
   font-size: 14px;
   text-align: center;
+}
+
+/* A phone: the stamps under each other, each with its meaning beside it */
+@container (width < 480px) {
+  .cover {
+    padding: 16px 0 28px;
+  }
+
+  .cover h2 {
+    font-size: 29px;
+    line-height: 38px;
+  }
+
+  .cover > p {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 25px;
+  }
+
+  .cover button {
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .cover h3 {
+    margin-top: 30px;
+  }
+
+  .cover ul {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .cover li {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    align-items: center;
+    gap: 22px;
+    padding-inline-start: 6px;
+  }
+
+  .cover li p {
+    margin: 0;
+    font-size: 16px;
+    text-align: start;
+  }
 }

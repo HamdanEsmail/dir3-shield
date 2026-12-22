@@ -7,6 +7,7 @@ import type { InboxItem } from "@/view/types";
 import { writingOf } from "@/view/writing";
 import styles from "./Inbox.module.css";
 import { Mark } from "./Mark";
+import { Words } from "./Words";
 
 export function Inbox({
   inbox,
@@ -36,9 +37,7 @@ export function Inbox({
               <bdi className={styles.from}>{mail.from}</bdi>
               <time dateTime={mail.receivedAt}>{mailTime(mail.receivedAt, newest, locale)}</time>
             </div>
-            <p className={styles.subject} dir="auto" lang={writingOf(mail.subject)}>
-              {mail.subject}
-            </p>
+            <Words className={styles.subject} text={mail.subject} />
             {meanings(mail, locale).map(({ lang, text }) => (
               <p key={lang} className={styles.meaning} dir="auto" lang={lang}>
                 {text}

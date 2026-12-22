@@ -32,7 +32,7 @@ export function Seal({ hash, size, drawing = false }: { hash: string; size: numb
           {turns
             .filter((_, j) => j % every === 0)
             .map((turn, j) => (
-              <use key={turn} href={`#${id}${k}`} transform={`rotate(${turn})`} style={{ "--line": j } as React.CSSProperties} />
+              <use key={turn} href={`#${id}${k}`} transform={`rotate(${turn})`} style={{ "--nth": j } as React.CSSProperties} />
             ))}
         </g>
       ))}

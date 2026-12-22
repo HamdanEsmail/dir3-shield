@@ -30,6 +30,19 @@ figure {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  word-spacing: var(--heading-gap);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 ul,
 ol {
   padding: 0;
@@ -43,6 +56,16 @@ button {
 
 a {
   color: inherit;
+}
+
+/* For those who hear the page instead of seeing it */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 :focus-visible {

@@ -1,9 +1,14 @@
+.sheet {
+  container-type: inline-size;
+}
+
 .paper {
   --side: 34px;
+  --band: 46px;
   --pile-edge: color-mix(in srgb, var(--soft) 38%, var(--desk));
   position: relative;
   isolation: isolate;
-  padding: 58px var(--side) 0;
+  padding: calc(var(--band) + 12px) var(--side) 0;
   background: var(--paper);
   /* It lies on a pile: the edges of two more sheets show under it. */
   box-shadow:
@@ -25,12 +30,12 @@
 
 .paper::before {
   inset: 0 0 auto;
-  height: 46px;
-  mask: url(/paper/band.svg) 50% 0 / 100px 46px repeat-x;
+  height: var(--band);
+  mask: url(/paper/band.svg) 50% 0 / auto var(--band) repeat-x;
 }
 
 .paper::after {
-  inset: 46px 0 0;
+  inset: var(--band) 0 0;
   opacity: 0.34;
   mask:
     linear-gradient(transparent, black 90px),
@@ -38,8 +43,10 @@
   mask-composite: intersect;
 }
 
-@media (width < 800px) {
+@container (width < 480px) {
   .paper {
-    --side: 20px;
+    --side: 18px;
+    --band: 36px;
+    padding-top: calc(var(--band) + 6px);
   }
 }

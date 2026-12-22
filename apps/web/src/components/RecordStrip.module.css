@@ -1,6 +1,11 @@
+.record {
+  container-type: inline-size;
+}
+
 .record h2 {
   margin-bottom: 4px;
-  font: 600 18px/24px var(--font-heading);
+  font-size: 18px;
+  line-height: 24px;
 }
 
 .record > p {
@@ -42,4 +47,26 @@
   margin-top: 6px;
   padding: 11px 0;
   text-underline-offset: 4px;
+}
+
+/* In a wide place the chain lies on its side. */
+@container (width > 560px) {
+  .record ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 14px;
+  }
+
+  .record li {
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+  }
+
+  .record li + li::before {
+    inset-block-start: 33px;
+    inset-inline-start: calc(68px - 100% + 5px);
+    width: calc(100% - 68px - 10px);
+    height: 1.5px;
+  }
 }

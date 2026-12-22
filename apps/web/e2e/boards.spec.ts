@@ -144,19 +144,17 @@ test.describe("boards", () => {
   test("one motion: the strip unfolds, the stamp comes down, the new seal draws itself", async ({ page }) => {
     await page.goto("/en/boards/stopped");
     const motions = await page.evaluate(() => {
-      const long = new Map<string, number>();
+      const spans = new Map<string, [start: number, end: number]>();
       for (const animation of document.getAnimations()) {
         const target = (animation.effect as KeyframeEffect).target!.closest("[data-testid]")!.getAttribute("data-testid")!;
         const { delay = 0, activeDuration } = animation.effect!.getComputedTiming();
-        const end = Number(delay) + Number(activeDuration);
-        long.set(target, Math.max(long.get(target) ?? 0, end));
+        const [start, end] = spans.get(target) ?? [Infinity, 0];
+        spans.set(target, [Math.min(start, Number(delay)), Math.max(end, Number(delay) + Number(activeDuration))]);
       }
-      return Object.fromEntries(long);
+      return Object.fromEntries(spans);
     });
-    expect(Object.keys(motions).sort()).toEqual(["record", "stamp", "strip"]);
-    expect(motions.strip).toBe(320);
-    expect(motions.stamp).toBe(320 + 180);
-    expect(motions.record).toBe(320 + 180 + 900);
+    // One after the other, in milliseconds. The seal waits until the stamp is down.
+    expect(motions).toEqual({ strip: [0, 320], stamp: [320, 320 + 180], record: [500, 500 + 900] });
   });
 });
 
@@ -166,7 +164,9 @@ function clippedTexts(): string[] {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement!;
-    if (!node.textContent!.trim() || parent.closest("script, style, [data-hidden]")) continue;
+    if (!node.textContent!.trim() || parent.closest("script, style")) continue;
+    // Names of parts for those who hear the page are cut off on purpose.
+    if (getComputedStyle(parent).clipPath === "inset(50%)") continue;
     const say = (why: string) => found.push(`${why}: ${node!.textContent!.trim().slice(0, 40)}`);
     if (parent.clientWidth && parent.scrollWidth > parent.clientWidth) say("wider than its box");
 

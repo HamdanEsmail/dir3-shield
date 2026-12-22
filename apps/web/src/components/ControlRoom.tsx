@@ -28,16 +28,16 @@ export function ControlRoom({
   onAnswer(questionId: string, answer: "yes" | "no"): void;
   onDeviceOnly(on: boolean): void;
 }) {
-  const { letter, seals, steps, question } = view;
+  const { letter, seals, steps } = view;
   const checked = steps.find(({ kind }) => kind === "email_stopped" || kind === "email_cleared");
 
   return (
     <div className={styles.room}>
       <TopBar locale={locale} scene={view.scene} onPlay={onPlay} />
       <main className={styles.main}>
-        <h1 className={styles.unseen}>{stringsFor(locale).page.room}</h1>
+        <h1 className="unseen">{stringsFor(locale).page.room}</h1>
         <div className={styles.wide}>
-          <div className={styles.desk} data-open={question ? "" : undefined}>
+          <div className={styles.desk}>
             <Desk view={view} locale={locale} onAnswer={onAnswer} onPlay={onPlay} />
           </div>
           <div className={styles.letter}>

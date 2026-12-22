@@ -28,12 +28,15 @@
 .rows dd > :first-child {
   min-width: 0;
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .rows .other {
   flex: none;
+  width: 84px;
   font: 400 13px/22px var(--font-interface);
   color: var(--soft);
+  text-align: end;
 }
 
 .rows .ours {
@@ -73,11 +76,25 @@
 
 .fold {
   min-height: 0;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .inside {
   padding: 14px var(--side) 15px;
+  scroll-margin-block: 20px;
+}
+
+/* Below 1200 px the question will cover the lower edge. */
+@media (width < 1200px) {
+  .inside {
+    scroll-margin-bottom: 170px;
+  }
+}
+
+@media (width < 800px) {
+  .inside {
+    scroll-margin-bottom: 290px;
+  }
 }
 
 .head {
@@ -89,12 +106,18 @@
 }
 
 .head h3 {
-  font-size: inherit;
+  font: inherit;
+  word-spacing: normal;
 }
 
 .head p {
   font-size: 13px;
+  line-height: 18px;
   color: var(--soft);
+}
+
+.head p span {
+  display: inline-block;
 }
 
 .strip mark,
@@ -118,6 +141,7 @@
   font-size: 17px;
   line-height: 26px;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 .otherMeaning {
@@ -167,17 +191,65 @@
 }
 
 .place {
-  margin-block: -14px 0;
+  margin-block: 14px 0;
   margin-inline: auto -8px;
 }
 
+/* Right under the find the stamp reaches over its edge: it closes that line. */
+.body:has(> .strip:last-child) + .end .place {
+  margin-top: -14px;
+}
+
+/* The place for the stamp, as tall as the stamp will be there. */
 .checking {
   display: grid;
   place-items: center;
   width: 272px;
-  height: 172px;
-  border: 1.5px dashed var(--soft);
+  height: 144px;
+  border: 1.5px dashed color-mix(in srgb, var(--soft) 70%, var(--paper));
   color: var(--soft);
+}
+
+/* A phone */
+@container (width < 480px) {
+  .rows > div {
+    gap: 12px;
+    padding: 3px 0 4px;
+  }
+
+  .rows dt {
+    width: 70px;
+  }
+
+  .rows dd {
+    line-height: 23px;
+  }
+
+  .rows .other {
+    display: none;
+  }
+
+  .body {
+    margin-top: 10px;
+  }
+
+  .body > p,
+  .end > p {
+    font-size: 20px;
+    line-height: 25px;
+  }
+
+  .strip {
+    margin-top: 11px;
+  }
+
+  .place {
+    margin-inline-end: 0;
+  }
+
+  .body:has(> .strip:last-child) + .end .place {
+    margin-top: -4px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

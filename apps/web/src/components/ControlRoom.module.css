@@ -46,17 +46,8 @@
   padding: 24px var(--edge);
 }
 
-/* The page's name, for those who hear the page instead of seeing it */
-.unseen {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* A small laptop or a tablet: the inbox beside one wide column */
+/* A small laptop or a tablet: the inbox beside one wide column. The question, and later what came of
+   it, stays in sight at the lower edge until the reader has passed the place where it stands. */
 @media (width < 1200px) {
   .room {
     --inbox: 260px;
@@ -75,17 +66,22 @@
     display: flex;
     grid-area: 1 / 2;
     flex-direction: column;
+    justify-self: center;
+    width: 100%;
     max-width: 780px;
   }
 
   .desk {
     order: 1;
+    padding-top: 24px;
   }
 
-  .desk[data-open] {
+  .desk:has([data-dock]) {
     position: sticky;
     bottom: 0;
     z-index: 1;
+    margin-top: 24px;
+    padding: 0;
   }
 
   .activity {
@@ -94,10 +90,11 @@
 
   .record {
     order: 3;
+    padding-top: 0;
   }
 }
 
-/* A phone: one column, and an open question stays at the lower edge */
+/* A phone: one column, and the question stays at the lower edge until it is answered */
 @media (width < 800px) {
   .main {
     display: flex;
@@ -108,12 +105,29 @@
     display: contents;
   }
 
-  .desk[data-open] {
+  .letter {
+    padding: 12px 10px 0;
+  }
+
+  .activity,
+  .record {
+    padding-inline: var(--edge);
+  }
+
+  /* An empty desk says nothing here that the rest of the page does not say. */
+  .desk {
+    display: none;
+  }
+
+  .desk:has([data-dock]) {
+    display: block;
     order: 5;
+    margin: 0;
   }
 
   .inbox {
     order: 3;
+    padding-top: 12px;
   }
 
   .record {

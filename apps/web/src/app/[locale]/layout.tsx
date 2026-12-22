@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Markazi_Text, Reem_Kufi } from "next/font/google";
 import { notFound } from "next/navigation";
 import { cssVariables, look } from "@/design/look";
@@ -15,10 +15,16 @@ const plexSansArabic = IBM_Plex_Sans_Arabic({
 });
 const markaziText = Markazi_Text({ subsets: ["arabic", "latin"], variable: "--font-markazi-text" });
 
+// The sign in the browser's tab: the shape of the Stopped stamp, in ink. Red stays with the stamps.
+const { frame, sign } = look.mark.stopped;
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="${look.colour.ink}" d="${frame}"/><path stroke="${look.colour.paper}" stroke-width="2.6" d="${sign}"/></svg>`;
+
+export const viewport: Viewport = { themeColor: look.colour.paper };
+
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const { title, description } = stringsFor(locale === "ar" ? "ar" : "en").page;
-  return { title, description };
+  return { title, description, icons: `data:image/svg+xml,${encodeURIComponent(icon)}` };
 }
 
 export function generateStaticParams() {

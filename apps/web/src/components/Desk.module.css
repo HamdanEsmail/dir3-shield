@@ -1,10 +1,19 @@
+.desk {
+  container-type: inline-size;
+}
+
 .desk h2 {
   margin-bottom: 14px;
-  font: 600 22px/30px var(--font-heading);
+  font-size: 22px;
+  line-height: 30px;
 }
+
+/* The question: the strongest thing on the page while it is open */
 
 .question {
   --on-ink: color-mix(in srgb, var(--paper) 82%, var(--ink));
+  display: grid;
+  gap: 14px;
   padding: 22px;
   background: var(--ink);
   color: var(--paper);
@@ -14,23 +23,23 @@
   outline-color: var(--paper);
 }
 
-.question > :first-child {
+.ask > :first-child,
+.ask p {
   color: var(--on-ink);
 }
 
-.question h3 {
+.ask h3 {
   margin: 6px 0 4px;
-  font: 600 29px/38px var(--font-heading);
+  font-size: 29px;
+  line-height: 38px;
 }
 
-.to {
+.ask p {
   font-size: 14px;
-  color: var(--on-ink);
   overflow-wrap: anywhere;
 }
 
 .draft {
-  margin: 14px 0;
   padding: 13px 15px;
   background: color-mix(in srgb, var(--paper) 10%, var(--ink));
   line-height: 23px;
@@ -39,7 +48,6 @@
 }
 
 .why {
-  margin-bottom: 18px;
   font-size: 14px;
   color: color-mix(in srgb, var(--paper) 90%, var(--ink));
 }
@@ -47,6 +55,7 @@
 .answers {
   display: flex;
   gap: 10px;
+  margin-top: 4px;
 }
 
 .answers button {
@@ -77,7 +86,8 @@
 }
 
 .quiet h3 {
-  font: 600 20px/28px var(--font-heading);
+  font-size: 20px;
+  line-height: 28px;
 }
 
 .quiet p {
@@ -95,4 +105,105 @@
   background: none;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Below 1200 px the question lies across the page, as low as it can be, because it covers a part of the letter. */
+@media (width < 1200px) {
+  .desk h2 {
+    margin-bottom: 9px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .desk[data-dock] h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .question {
+    gap: 8px;
+    padding: 11px 20px max(14px, env(safe-area-inset-bottom));
+  }
+
+  .ask {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 16px;
+  }
+
+  .ask h3 {
+    order: -1;
+    margin: 0;
+    font-size: 25px;
+    line-height: 34px;
+  }
+
+  .ask p {
+    flex: 1 0 100%;
+    line-height: 20px;
+  }
+
+  .draft {
+    max-height: 100px;
+    padding: 8px 12px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .why {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .answers {
+    margin-top: 2px;
+  }
+
+  .quiet {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px;
+  }
+
+  .quiet h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .quiet p {
+    margin-top: 0;
+  }
+
+  .quiet button {
+    flex: none;
+    margin-top: 0;
+  }
+
+  .desk[data-dock] .quiet {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    border-width: 1.5px 0 0;
+    border-color: var(--ink);
+    background: var(--paper);
+  }
+}
+
+@container (width > 620px) {
+  .question {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 24px;
+    padding-top: 16px;
+  }
+
+  .answers {
+    align-self: end;
+  }
 }
