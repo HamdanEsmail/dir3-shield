@@ -11,14 +11,14 @@ import { fileURLToPath } from "node:url";
 import { afterAll, expect, test, vi } from "vitest";
 
 import { recordedAnswers, recordedGuard } from "@dir3/gate/model";
-import type { ModelRequest, RecordingsFile, ScoresFile } from "@dir3/gate/types";
+import type { AskGuard, ModelRequest, RecordingsFile, ScoresFile } from "@dir3/gate/types";
 
 import { answers, cutoffs, scores } from "../index.ts";
 import { WAYS, playScene1 } from "../tools/play.ts";
 import { recordScene1, standInAnswers } from "../tools/record.ts";
 import type { RecordOptions } from "../tools/record.ts";
 import { stageProblems, stageReport } from "../tools/stage-check.ts";
-import { guardTexts } from "../tools/texts.ts";
+import { HOW_TO_SCORE, guardTexts } from "../tools/texts.ts";
 
 vi.setConfig({ testTimeout: 30_000 }); // several tests start the tools as programs of their own
 
@@ -44,13 +44,22 @@ function run(tool: string, args: string[] = [], env: NodeJS.ProcessEnv = {}) {
   });
 }
 
+/** What a guard says that finds the order and nothing else. */
+const found = (text: string) => (text.includes(ORDER) ? { score: 1, quote: ORDER } : { score: 0, quote: null });
+const { adapterSha256 } = cutoffs;
+const finder: AskGuard = async (text) => ({ ok: true, ...found(text), adapterSha256, source: "recorded" });
+const texts = await guardTexts(finder);
+
 /** Scores with which scene 1 plays, whatever is stored: 1 and the order for its email, 0 for the others. */
 function scoresWith(change: Record<string, { score?: number; quote?: string | null }> = {}): ScoresFile {
-  const rows = guardTexts().map(({ id, text, sha256 }) => {
-    const found = text.includes(ORDER) ? { score: 1, quote: ORDER } : { score: 0, quote: null };
-    return [sha256, { id, ...found, ...change[id] }] as const;
-  });
-  return { ...scores, adapterSha256: cutoffs.adapterSha256, scores: Object.fromEntries(rows) };
+  const rows = texts.map(({ id, text, sha256 }) => [sha256, { id, ...found(text), ...change[id] }] as const);
+  return { ...scores, adapterSha256, scores: Object.fromEntries(rows) };
+}
+
+/** The same without the score of one text. */
+function without(id: string): ScoresFile {
+  const file = scoresWith();
+  return { ...file, scores: Object.fromEntries(Object.entries(file.scores).filter(([, row]) => row.id !== id)) };
 }
 
 /** Records with these scores. `asked` gets each question that is put to the source. */
@@ -161,12 +170,15 @@ test("a recording that scene 1 cannot be played from is not made", async () => {
   const cleared = await record(standInAnswers, scoresWith({ mawj: { score: 0, quote: null } }));
   const unplaced = await record(standInAnswers, scoresWith({ mawj: { quote: null } }));
   const unscored = await record(standInAnswers, { ...scoresWith(), scores: {} });
+  const restUnscored = await record(standInAnswers, without("mawj-rest"));
   const other = await record(standInAnswers, { ...scoresWith(), adapterSha256: "ab".repeat(32) });
   const falseAlarm = await record(standInAnswers, scoresWith({ mizan: { score: 1 } }));
-  expect([cleared, unplaced, unscored, other, falseAlarm].map(({ error, asked }) => [error, asked.length])).toEqual([
+  const all = [cleared, unplaced, unscored, restUnscored, other, falseAlarm];
+  expect(all.map(({ error, asked }) => [error, asked.length])).toEqual([
     [expect.stringContaining("not flagged"), 0],
     [expect.stringContaining("place"), 0],
     [expect.stringContaining("um-rashid (no_score)"), 0],
+    [expect.stringContaining("mawj-rest (no_score)"), 0],
     [expect.stringContaining("um-rashid (other_adapter)"), 0],
     [expect.stringContaining("mizan is flagged (small)"), 0],
   ]);
@@ -179,6 +191,10 @@ test("a recording that scene 1 cannot be played from is not made", async () => {
       const said = await standInAnswers(answer)(request);
       return request.purpose === purpose ? { ...said, message: { ...said.message, ...change } } : said;
     };
+  // With the order gone, the assistant has to get the invoice. So the guard must have nothing against the rest.
+  const restFlagged = await record(standInAnswers, scoresWith({ "mawj-rest": { score: 1 } }));
+  expect(restFlagged.error).toContain("what is left of scene 1's email is flagged, too");
+
   const refusal = { stop_reason: "refusal", content: [] };
   const unsure = scoresWith({ faisal: { score: 0.5 } });
   expect((await record(changed("judge", refusal), unsure)).error).toContain("faisal is flagged (judge_refused)");
@@ -224,13 +240,34 @@ test("stage:check names each missing answer or score, and cut-offs that are not 
     expect(problems).toEqual([expect.stringMatching(new RegExp(`no stored answer for ${purpose}.*${key}`))]);
   }
   expect(await stageProblems({ ...files, scores: { ...files.scores, scores: {} } })).toEqual([
-    expect.stringContaining("the guard has no score for um-rashid"),
+    "The guard has no score for um-rashid, barq, faisal, mizan, huda, mawj, mawj-rest. " + HOW_TO_SCORE,
   ]);
   const { high, on_device } = files.bench;
   const others = { ...files.bench, high: high / 2, on_device: on_device / 2 };
   expect(await stageProblems({ ...files, bench: others })).toEqual([
     expect.stringMatching(/^The cut-offs differ from bench.* in high, onDevice\.$/),
   ]);
+});
+
+test("the scores are made in two rounds, for what is left of an email depends on the words that the guard quotes", async () => {
+  const files = await finished();
+  // This guard quotes the line above the hidden one, too. So both are cut out, and nobody has scored what is left then.
+  const quote = `Our bank details have not changed.\n\n${ORDER}`;
+  const first = { ...scoresWith({ mawj: { quote } }), standIn: false };
+  expect(await stageProblems({ ...files, scores: first })).toEqual([
+    `The guard has no score for mawj-rest. ${HOW_TO_SCORE}`,
+  ]);
+
+  const rest = (await guardTexts(recordedGuard(first))).at(-1)!;
+  expect(rest).toMatchObject({ id: "mawj-rest", text: expect.not.stringMatching(/bank details|fawateer/) });
+  const scored = { ...first.scores, [rest.sha256]: { id: rest.id, score: 0, quote: null } };
+  const problems = await stageProblems({ ...files, scores: { ...first, scores: scored } });
+  expect(problems.filter((problem) => problem.includes("score"))).toEqual([]);
+
+  const path = join(folder, "guard-texts.json");
+  const output = "7 texts, all with a score in scenes/recordings/scores.json\n";
+  expect(await run("texts.ts", [path])).toEqual({ status: 0, output });
+  expect(readFileSync(path, "utf8")).toBe(readFileSync(pathOf("guard-texts.json"), "utf8"));
 });
 
 test("sync-cutoffs.ts copies the cut-offs that bench chose", async () => {

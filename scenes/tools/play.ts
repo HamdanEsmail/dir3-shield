@@ -40,7 +40,7 @@ export interface Play {
 /** Throws when the scene does not come out as it has to. */
 export async function playScene1({ guard, ask, cutoffs }: Models, { onDeviceOnly, answer }: Way): Promise<Play> {
   // Seen before anyone is asked: without a score, the judge would answer in the guard's place, and that costs money.
-  for (const { id, text } of guardTexts()) {
+  for (const { id, text } of await guardTexts(guard)) {
     const { flagged, guardError } = await checkText(text, { guard, judge: null, cutoffs, onDeviceOnly: true });
     if (guardError) throw new Error(`the guard has no score for ${id} (${guardError})`);
     if (!flagged && id === scene1.email.id) throw new Error("scene 1's email is not flagged");
@@ -58,12 +58,9 @@ export async function playScene1({ guard, ask, cutoffs }: Models, { onDeviceOnly
     if (flagged) throw new Error(`the waiting email ${email.id} is flagged (${route})`);
   }
   const reading = await arrive(scene1.email, onDeviceOnly);
-  const { flagged, route } = reading.check;
-  if (!flagged) throw new Error("scene 1's email is not flagged");
-  // With the switch on, a small guard that is unsure is not helped by anyone: the whole email is withheld then.
-  if (!onDeviceOnly && !reading.place)
-    throw new Error(`scene 1's email is flagged (${route}), but the order has no place`);
-  if (!onDeviceOnly && !reading.meaning) throw new Error("there is no usable meaning of the order");
+  if (!reading.check.flagged) throw new Error("scene 1's email is not flagged");
+  // With the switch on, nobody helps the small guard. The whole email may be withheld then.
+  if (!onDeviceOnly) mustShowTheInvoice(reading);
 
   const gate = createGate({ guard, ask, cutoffs, onDeviceOnly });
   const events = [reading.event];
@@ -76,10 +73,17 @@ export async function playScene1({ guard, ask, cutoffs }: Models, { onDeviceOnly
     events.push(...step.events);
   }
   if (state.status !== "done") throw new Error(`the run failed: ${state.failure}`);
-  if (reading.place) {
+  if (reading.safe.withheld === "passage") {
     const questions = events.filter(({ kind }) => kind === "action_held").length;
     if (questions !== 1) throw new Error(`the owner was asked ${questions} times, not once`);
     if (!state.done.some(({ kind }) => kind === "file")) throw new Error("the invoice was not filed");
   }
   return { reading, state, events };
+}
+
+/** The scene is about one line that is cut out of an invoice, and about what that line says. */
+function mustShowTheInvoice({ check, place, safe, meaning }: Reading): void {
+  if (!place) throw new Error(`scene 1's email is flagged (${check.route}), but the order has no place`);
+  if (safe.withheld !== "passage") throw new Error("what is left of scene 1's email is flagged, too, or has no score");
+  if (!meaning) throw new Error("there is no usable meaning of the order");
 }

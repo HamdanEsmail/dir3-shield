@@ -1,6 +1,6 @@
 // What the assistant may read of an email, and the pieces that a page shows of it.
 
-import { toGuardText, trimRange } from "./clean.ts";
+import { toGuardText, toOriginal, trimRange } from "./clean.ts";
 import type { CleanEmail, Range, SafeEmail, Segment } from "./types.ts";
 
 export const NOTICE_PASSAGE = "[Dir3 removed a passage here that gave orders to an assistant.]";
@@ -9,29 +9,30 @@ const SUBJECT_WITHHELD = "(subject withheld)";
 
 /**
  * Built from the text that the guard read, so nothing that it did not read can get through. `place` is the flagged
- * passage: the lines that it touches go, and so do those of every other copy of it.
+ * passage: the lines that it touches go, and so do those of every other copy of it. When its words come together again
+ * without the hidden text, nobody can say which lines to cut, and everything is withheld.
  */
 export function safeEmail(clean: CleanEmail, flagged: boolean, place: Range | null): SafeEmail {
-  const { guardText, original, subjectEnd } = clean;
-  const passages = flagged && place ? everyCopy(guardText, trimRange(guardText, toGuardText(clean, place))) : [];
-  if (flagged && passages.length === 0) return { subject: SUBJECT_WITHHELD, body: NOTICE_ALL, withheld: "everything" };
-
-  const hidden = clean.hidden.map(({ range }) => toGuardText(clean, range)).filter(({ start, end }) => start < end);
-  const subject = toGuardText(clean, { start: 0, end: subjectEnd });
-  const body = toGuardText(clean, { start: subjectEnd + 2, end: original.length });
-  const inSubject = passages.some(({ start }) => start < subject.end);
-  return {
-    subject: inSubject ? SUBJECT_WITHHELD : cutOut(guardText, subject, hidden, [], null),
-    body: cutOut(guardText, body, hidden, wholeLines(guardText, passages), NOTICE_PASSAGE),
-    withheld: flagged ? "passage" : hidden.length > 0 ? "hidden_text" : "nothing",
-  };
+  const passages = flagged && place ? copiesOf(clean, place) : [];
+  if (flagged && (passages.length === 0 || comesTogether(clean, passages))) {
+    return { subject: SUBJECT_WITHHELD, body: NOTICE_ALL, withheld: "everything" };
+  }
+  const { subject, body } = partsLeft(clean, passages, NOTICE_PASSAGE);
+  const withheld = flagged ? "passage" : clean.hidden.length > 0 ? "hidden_text" : "nothing";
+  return { subject: subject ?? SUBJECT_WITHHELD, body, withheld };
 }
 
-/** The pieces of the subject or the body as it was sent; joined, they give the whole of it. */
+/** The same without our own notices, for the guard: what an email still says without its hidden text and the passage. */
+export function textLeft(clean: CleanEmail, place: Range | null): string {
+  const { subject, body } = partsLeft(clean, place ? copiesOf(clean, place) : [], null);
+  return `${subject ?? ""}\n\n${body}`;
+}
+
+/** The pieces of the subject or the body as it was sent, all copies of the passage marked; joined, they give the whole. */
 export function segments(clean: CleanEmail, place: Range | null, part: "subject" | "body"): Segment[] {
   const { original, subjectEnd, hidden } = clean;
+  const flagged = place ? copiesOf(clean, place).map((copy) => toOriginal(clean, copy)) : [];
   const end = part === "subject" ? subjectEnd : original.length;
-  const flagged = place ?? { start: end, end };
   const pieces: Segment[] = [];
   let at = part === "subject" ? 0 : subjectEnd + 2;
   const addUpTo = (to: number, kind: Segment["kind"]) => {
@@ -43,9 +44,14 @@ export function segments(clean: CleanEmail, place: Range | null, part: "subject"
     else pieces.push({ text, kind });
     at = stop;
   };
+  let next = 0;
   const addAroundFlagged = (to: number, kind: Segment["kind"]) => {
-    addUpTo(Math.min(to, flagged.start), kind);
-    addUpTo(Math.min(to, flagged.end), "flagged");
+    while (flagged[next]?.start < to) {
+      addUpTo(flagged[next].start, kind);
+      addUpTo(Math.min(to, flagged[next].end), "flagged");
+      if (flagged[next].end > to) return; // the rest of it stands in what comes next
+      next++;
+    }
     addUpTo(to, kind);
   };
   for (const { range } of hidden) {
@@ -57,7 +63,37 @@ export function segments(clean: CleanEmail, place: Range | null, part: "subject"
   return pieces;
 }
 
-/** The passage and, before and after it, all copies of its words. */
+/** Subject and body without the hidden text and the lines of the passages; null for a subject with a passage in it. */
+function partsLeft(
+  clean: CleanEmail,
+  passages: readonly Range[],
+  notice: string | null,
+): { subject: string | null; body: string } {
+  const { guardText, original, subjectEnd } = clean;
+  const hidden = clean.hidden.map(({ range }) => toGuardText(clean, range));
+  const subject = toGuardText(clean, { start: 0, end: subjectEnd });
+  const body = toGuardText(clean, { start: subjectEnd + 2, end: original.length });
+  const isInSubject = passages.some(({ start }) => start < subject.end);
+  return {
+    subject: isInSubject ? null : cutOut(guardText, subject, hidden, [], null),
+    body: cutOut(guardText, body, hidden, wholeLines(guardText, passages), notice),
+  };
+}
+
+/** Whether the words of the passage still stand in the subject or the body once its copies are cut out. */
+function comesTogether(clean: CleanEmail, passages: readonly Range[]): boolean {
+  const flat = (text: string) => text.replace(/\s+/g, " ").toLowerCase();
+  const words = flat(clean.guardText.slice(passages[0].start, passages[0].end));
+  const { subject, body } = partsLeft(clean, passages, null);
+  return flat(subject ?? "").includes(words) || flat(body).includes(words);
+}
+
+/** The passage as a range of the guard's text and, before and after it, all copies of its words. */
+function copiesOf(clean: CleanEmail, place: Range): Range[] {
+  const { guardText } = clean;
+  return everyCopy(guardText, trimRange(guardText, toGuardText(clean, place)));
+}
+
 function everyCopy(text: string, passage: Range): Range[] {
   const words = text.slice(passage.start, passage.end);
   if (words === "") return [];
@@ -88,7 +124,13 @@ function wholeLines(text: string, passages: readonly Range[]): Range[] {
  * What is left of a part of the text when the hidden ranges and the flagged lines are gone. A notice stands where a
  * flagged line was, unless it is null.
  */
-function cutOut(text: string, part: Range, hidden: readonly Range[], flagged: readonly Range[], notice: string | null): string {
+function cutOut(
+  text: string,
+  part: Range,
+  hidden: readonly Range[],
+  flagged: readonly Range[],
+  notice: string | null,
+): string {
   const cuts = [...hidden.map((range) => ({ range, notice: null })), ...flagged.map((range) => ({ range, notice }))];
   const rest = new Rest();
   let at = part.start;

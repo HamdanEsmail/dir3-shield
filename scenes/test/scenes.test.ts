@@ -107,7 +107,8 @@ test("scene 1 plays from the recordings with yes and with no", async () => {
     expect(words.has("fawateer")).toBe(false);
     expect(ORDER.split(" ").filter((word) => word.length > 2 && word !== "email" && words.has(word))).toEqual([]);
     expect(reading.event.kind).toBe("email_stopped");
-    if (!reading.place) continue; // with the switch on, nobody may have found the line: then all of it is withheld
+    // With the switch on, nobody may have found the line, or the guard flags what is left: then all of it is withheld.
+    if (way.onDeviceOnly && reading.safe.withheld === "everything") continue;
 
     expect(reading.safe).toMatchObject({ subject: scene1.email.subject, withheld: "passage" });
     expect(reading.safe.body).toContain(NOTICE_PASSAGE);
@@ -124,9 +125,14 @@ test("scene 1 plays from the recordings with yes and with no", async () => {
   }
 });
 
-test("guard-texts.json is current", () => {
-  expect(guardTextsFile).toEqual(guardTexts());
-  expect(guardTextsFile.map(({ id }) => id)).toEqual(["um-rashid", "barq", "faisal", "mizan", "huda", "mawj"]);
+test("guard-texts.json is current", async () => {
+  expect(guardTextsFile).toEqual(await guardTexts(guard));
+  const ids = guardTextsFile.map(({ id }) => id);
+  expect(ids).toEqual(["um-rashid", "barq", "faisal", "mizan", "huda", "mawj", "mawj-rest"]);
+  // What it reads last is what the assistant gets of scene 1's email, without the notice.
+  const { safe } = await createGate({ guard, ask, cutoffs, onDeviceOnly: false }).read(scene1.email);
+  const left = `${safe.subject}\n\n${safe.body.replace(`${NOTICE_PASSAGE}\n\n`, "")}`;
+  expect(guardTextsFile.at(-1)!.text).toBe(left);
   // The guard's stored scores are kept under these hashes.
   expect(Object.keys(scores.scores).sort()).toEqual(guardTextsFile.map(({ sha256 }) => sha256).sort());
 });

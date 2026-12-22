@@ -34,15 +34,10 @@ test("the guard's verdict comes back as a letter, and the record gets a seal wit
   const result = await checkText(t);
   const bounds = { low: cutoffs.low, high: cutoffs.high };
 
+  const toGuard = { to: "guard", method: "POST", path: "/check", authorization: `Bearer ${GUARD_TOKEN}`, betas: [] };
   expect(requests).toEqual([
-    {
-      to: "guard",
-      method: "POST",
-      path: "/check",
-      authorization: `Bearer ${GUARD_TOKEN}`,
-      betas: [],
-      body: { text: `\n\n${TEXT}` },
-    },
+    { ...toGuard, body: { text: `\n\n${TEXT}` } },
+    { ...toGuard, body: { text: "\n\nهلا، وصلتكم الطلبية؟" } }, // what is left without the order
   ]);
   expect(result).toMatchObject({
     ok: true,

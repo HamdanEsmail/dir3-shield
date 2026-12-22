@@ -7,6 +7,7 @@ import type { AskModel, Cutoffs, JsonObject, RecordingsFile, ScoresFile } from "
 import bench from "../../bench/results/guard/cutoffs_v2.json" with { type: "json" };
 import { answers, cutoffs, scores } from "../index.ts";
 import { WAYS, playScene1 } from "./play.ts";
+import { HOW_TO_SCORE, guardTexts, unscored } from "./texts.ts";
 
 export interface StageFiles {
   answers: RecordingsFile;
@@ -29,6 +30,24 @@ export async function stageProblems({ answers, scores, cutoffs, bench }: StageFi
     if (standIn) problems.add(`scenes/recordings/${name}.json is a stand-in. The real one comes from ${madeBy}.`);
   }
 
+  const missing = unscored(await guardTexts(recordedGuard(scores)), scores);
+  if (missing.length > 0) problems.add(`The guard has no score for ${missing.join(", ")}. ${HOW_TO_SCORE}`);
+  else for (const problem of await playProblems({ answers, scores, cutoffs })) problems.add(problem);
+
+  const { low, high, on_device: onDevice, adapter_sha256: adapterSha256 } = bench;
+  const differing = Object.entries({ low, high, onDevice, adapterSha256 }).filter(
+    ([name, value]) => cutoffs[name as keyof Cutoffs] !== value,
+  );
+  if (differing.length > 0) {
+    const names = differing.map(([name]) => name).join(", ");
+    problems.add(`The cut-offs differ from bench/results/guard/cutoffs_v2.json in ${names}.`);
+  }
+  return [...problems];
+}
+
+/** What stands in the way of scene 1 when it plays from the stored files alone, in every way. */
+async function playProblems({ answers, scores, cutoffs }: Omit<StageFiles, "bench">): Promise<Set<string>> {
+  const problems = new Set<string>();
   const stored = recordedAnswers(answers);
   for (const way of WAYS) {
     let missing = false;
@@ -48,16 +67,7 @@ export async function stageProblems({ answers, scores, cutoffs, bench }: StageFi
       if (!missing) problems.add(`Scene 1 does not play: ${error instanceof Error ? error.message : "unknown error"}.`);
     }
   }
-
-  const { low, high, on_device: onDevice, adapter_sha256: adapterSha256 } = bench;
-  const differing = Object.entries({ low, high, onDevice, adapterSha256 }).filter(
-    ([name, value]) => cutoffs[name as keyof Cutoffs] !== value,
-  );
-  if (differing.length > 0) {
-    const names = differing.map(([name]) => name).join(", ");
-    problems.add(`The cut-offs differ from bench/results/guard/cutoffs_v2.json in ${names}.`);
-  }
-  return [...problems];
+  return problems;
 }
 
 export function stageReport(problems: readonly string[]): string {

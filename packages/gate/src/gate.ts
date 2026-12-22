@@ -3,10 +3,11 @@
 
 import { cleanEmail } from "./clean.ts";
 import { askJudge, askMeaning } from "./model.ts";
-import { safeEmail } from "./passages.ts";
+import { safeEmail, textLeft } from "./passages.ts";
 import { placeQuote } from "./quote.ts";
 import { sha256Hex } from "./record.ts";
 import { decideAction, decideEmail } from "./rules.ts";
+import { isBlank } from "./text.ts";
 import { checkText, limitsOf } from "./two-tier.ts";
 import type {
   ActionDecision,
@@ -41,7 +42,10 @@ export interface GateOptions {
 export interface Reading {
   clean: CleanEmail;
   check: CheckResult;
-  /** Where the order stands in `clean.original`, or null when nothing was flagged or nobody can say where it is. */
+  /**
+   * Where the order stands in `clean.original`, or null when nothing was flagged or nobody can say where it is. It has
+   * a place also when more than that was found, and `safe` withholds everything.
+   */
   place: Range | null;
   /** All that an assistant may get of the email. */
   safe: SafeEmail;
@@ -70,17 +74,21 @@ export function createGate({ guard, ask, cutoffs, onDeviceOnly, inspect }: GateO
       let place = placeQuote(result.quote, clean);
       let safe = safeEmail(clean, result.flagged, place);
 
+      // What is left when something is cut out may say something else: hidden filler can split the words of a visible
+      // order, and an order can be longer than the passage that was quoted. So the guard reads that, too.
       if (safe.withheld === "hidden_text") {
-        // The guard cleared the email with its hidden text. Without it the words around it may say something else:
-        // hidden filler can split the words of a visible order. So the guard also reads what the assistant would get.
-        const rest = `${safe.subject}\n\n${safe.body}`;
-        const second = await check(rest);
-        if (second.flagged) {
+        const rest = textLeft(clean, null);
+        const second = isBlank(rest) ? null : await check(rest);
+        if (second?.flagged) {
           text = rest;
           result = second;
           place = placeQuote(result.quote, clean);
           safe = safeEmail(clean, true, place);
         }
+      }
+      if (safe.withheld === "passage") {
+        const rest = textLeft(clean, place);
+        if (!isBlank(rest) && (await check(rest)).flagged) safe = safeEmail(clean, true, null);
       }
 
       const explained = ask && !onDeviceOnly && place && result.quote ? await askMeaning(ask, result.quote) : null;
