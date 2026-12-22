@@ -125,23 +125,25 @@ function useKept<Kept>(
   return { kept, broken: answer.status === "error" };
 }
 
-/** Whether the server has not been heard for a while. Only for a component that does not run on the server. */
+/** Whether the connection has been away for a while. Only for a component that does not run on the server. */
 export function useCutOff(): boolean {
   const { isWebSocketConnected: isOpen } = useConvexConnectionState();
-  // A connection counts as good only when it has lasted: one that closes again at once is another try that failed.
-  const [isGood, setIsGood] = useState(true);
-  const [cutOff, setCutOff] = useState(false);
+  const [isCutOff, setIsCutOff] = useState(false);
+  const lostAt = useRef<number>(undefined);
   useEffect(() => {
-    if (!isOpen) return setIsGood(false);
-    const timer = setTimeout(() => setIsGood(true), 1500);
+    if (!isOpen) {
+      lostAt.current ??= performance.now();
+      const timer = setTimeout(() => setIsCutOff(true), lostAt.current + 4000 - performance.now());
+      return () => clearTimeout(timer);
+    }
+    // It counts only once it has lasted: a connection that closes again at once was another try that failed.
+    const timer = setTimeout(() => {
+      lostAt.current = undefined;
+      setIsCutOff(false);
+    }, 1500);
     return () => clearTimeout(timer);
   }, [isOpen]);
-  useEffect(() => {
-    if (isGood) return setCutOff(false);
-    const timer = setTimeout(() => setCutOff(true), 4000);
-    return () => clearTimeout(timer);
-  }, [isGood]);
-  return cutOff;
+  return isCutOff;
 }
 
 // The key: made once and kept in the browser, so that every tab and both languages show the same run.

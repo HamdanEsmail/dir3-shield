@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-/** The backend on this machine, when the build is made for it. The deployed one is on convex.cloud. */
-const { origin = "", hostname = "" } = URL.parse(process.env.NEXT_PUBLIC_CONVEX_URL ?? "") ?? {};
-const backend = hostname.endsWith(".convex.cloud") ? "" : ` ${origin} ${origin.replace("http", "ws")}`;
+/** The one server that the pages talk to. */
+const { origin } = URL.parse(process.env.NEXT_PUBLIC_CONVEX_URL ?? "") ?? {};
+const server = origin ? ` ${origin} ${origin.replace("http", "ws")}` : "";
 
 /**
  * What the pages may load and whom they may talk to. This is the second line: before it, no text of an email ever
@@ -14,19 +14,26 @@ const policy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  `connect-src 'self' https://*.convex.cloud wss://*.convex.cloud${origin && backend}`,
+  `connect-src 'self'${server}`,
   "frame-ancestors 'none'",
   "base-uri 'none'",
   "form-action 'none'",
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  // Without these two, `next dev` writes an AGENTS.md into this folder.
+  // Without this and `agentUpgrade`, `next dev` writes an AGENTS.md into this folder.
   agentRules: false,
-  experimental: { agentUpgrade: false },
+  experimental: {
+    agentUpgrade: false,
+    // The page for an address that leads nowhere is app/global-not-found.tsx.
+    globalNotFound: true,
+  },
 
   async redirects() {
-    return [{ source: "/", destination: "/en", permanent: false }];
+    return [
+      { source: "/", destination: "/en", permanent: false },
+      { source: "/:page(try|evidence|record)", destination: "/en/:page", permanent: false },
+    ];
   },
 
   async headers() {
