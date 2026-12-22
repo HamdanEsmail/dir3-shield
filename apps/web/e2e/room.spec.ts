@@ -5,6 +5,7 @@ import { type Page, expect as soon, test } from "@playwright/test";
 import { inbox as waiting, scene1 } from "@dir3/scenes";
 import { look } from "../src/design/look";
 import { type Strings, fill, stations, stringsFor } from "../src/strings";
+import { pages } from "../src/view/scenes";
 import { ports } from "./ports";
 import {
   checkButton,
@@ -133,6 +134,9 @@ test("on every phone the top bar keeps to two rows, with room to spare", async (
       });
       expect(spare, `${locale} ${width}`).toBeGreaterThan(10);
     }
+    // There is not room for every page on the smallest phones. The foot has them all.
+    const names = pages.map((name) => stringsFor(locale).bar[name]);
+    await expect(page.getByRole("contentinfo").getByRole("link")).toHaveText(names);
   }
 });
 

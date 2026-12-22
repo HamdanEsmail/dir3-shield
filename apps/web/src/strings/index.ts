@@ -52,6 +52,8 @@ export interface Strings {
     noScript: string;
     /** The last line of every page. */
     foot: string;
+    /** What the links in the foot are called for those who hear the page. */
+    more: string;
     /** What the picture shows that stands beside a shared link. */
     picture: string;
   };

@@ -10,6 +10,7 @@ export const en: Strings = {
     home: "To the start",
     noScript: "This page needs JavaScript. Without it, nothing here can be pressed.",
     foot: "A hackathon project from December 2026. The people, companies and emails in it are invented.",
+    more: "More pages",
     picture: "A letter with a hidden order in red, cut out and stamped by Dir3",
   },
   bar: {

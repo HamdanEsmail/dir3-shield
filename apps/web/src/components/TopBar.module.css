@@ -192,6 +192,13 @@
   }
 }
 
+/* The foot of every page has all links. */
+@media (width < 390px) {
+  .links [data-page="record"] {
+    display: none;
+  }
+}
+
 @media (width < 400px) {
   .inner {
     --edge: 16px;
@@ -200,21 +207,6 @@
   .brand {
     gap: 6px;
     font-size: 23px;
-  }
-}
-
-/* Many phones are 360 pixels wide. */
-@media (width < 375px) {
-  .inner {
-    --edge: 14px;
-  }
-
-  .links a {
-    padding-inline: 3px;
-  }
-
-  .brand {
-    font-size: 22px;
   }
 }
 

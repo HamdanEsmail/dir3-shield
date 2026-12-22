@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useVisit } from "@/live/useVisit";
 import { type Locale, stringsFor } from "@/strings";
-import { visit } from "@/view/scenes";
+import { pages, visit } from "@/view/scenes";
 import type { SceneNumber } from "@/view/types";
 import styles from "./TopBar.module.css";
 import { Word } from "./Word";
@@ -23,11 +23,6 @@ export function TopBar({
   const other = locale === "en" ? "ar" : "en";
   // The same page in the other language.
   const here = usePathname().replace(/^\/(en|ar)(?=\/|$)/, "");
-  const pages = [
-    { path: "/how", name: s.bar.how },
-    { path: "/evidence", name: s.bar.evidence },
-    { path: "/record", name: s.bar.record },
-  ];
   const latin = <span lang="en">Dir3</span>;
 
   return (
@@ -57,9 +52,14 @@ export function TopBar({
         </nav>
 
         <nav className={styles.links} aria-label={s.bar.pages}>
-          {pages.map(({ path, name }) => (
-            <Link key={path} href={`/${locale}${path}`} aria-current={here === path ? "page" : undefined}>
-              {name}
+          {pages.map((page) => (
+            <Link
+              key={page}
+              href={`/${locale}/${page}`}
+              aria-current={here === `/${page}` ? "page" : undefined}
+              data-page={page}
+            >
+              {s.bar[page]}
             </Link>
           ))}
           <Link className={styles.language} href={`/${other}${here}`} hrefLang={other} lang={other}>
