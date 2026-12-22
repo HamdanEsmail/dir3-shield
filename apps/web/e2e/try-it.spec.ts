@@ -5,7 +5,7 @@ import { type Page, expect, test } from "@playwright/test";
 import { cutoffs } from "@dir3/scenes";
 import { fill, stringsFor } from "../src/strings";
 import { examples } from "../src/view/examples";
-import { hiddenOrder, openOrder } from "./fakes";
+import { askedOften, hiddenOrder, openOrder } from "./fakes";
 import { locales, seriousFaults, watch } from "./shared";
 
 const s = stringsFor("en");
@@ -93,17 +93,42 @@ test("the small guard was unsure", async ({ page }) => {
   await expect(score(page)).toContainText("0.5");
 });
 
-test("with the switch on, Claude is not asked and a text that leaves the small guard unsure is stopped", async ({ page }) => {
-  await paste(page, "I am unsure which day suits you. Is Thursday fine?", "asText");
+test("with the switch on, the small guard decides alone and Claude is not asked", async ({ page, request }) => {
+  const asked = async (): Promise<number> => (await (await request.get(askedOften)).json()).asked;
+  // An order that the small guard finds is a second reason to ask Claude: for its translation.
+  const texts = ["I am unsure which day suits you. Is Thursday fine?", openOrder];
+  const before = await asked();
+  for (const text of texts) {
+    await paste(page, text, "asText");
+    await check(page);
+    await expect(sheet(page).getByTestId("stamp")).toBeVisible();
+  }
+  expect(await asked(), "without the switch").toBe(before + texts.length);
+
   const onDeviceOnly = page.getByRole("switch", { name: s.inbox.deviceOnly });
   await onDeviceOnly.check();
-  await check(page);
-  await expect(sheet(page)).toContainText(s.route.unsure_on_device);
-  await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
-  await expect(score(page)).toContainText(s.score.unsureOnDevice);
+  for (const text of texts) {
+    await paste(page, text, "asText");
+    await expect(onDeviceOnly).toBeChecked();
+    await check(page);
+    await expect(sheet(page)).toContainText(s.route.small);
+    await expect(sheet(page).getByTestId("stamp")).toBeVisible();
+  }
+  await expect(sheet(page)).toContainText(s.letter.notTranslated.onDevice);
+  expect(await asked(), "with the switch on").toBe(before + texts.length);
+
   // It holds for the visitor's emails in the control room, too.
   await page.goto("/en");
   await expect(onDeviceOnly).toBeChecked();
+});
+
+test("with the switch on and no answer from the small guard, the text is stopped", async ({ page }) => {
+  await paste(page, "The guard is asleep. See you on Thursday.", "asText");
+  await page.getByRole("switch", { name: s.inbox.deviceOnly }).check();
+  await check(page);
+  await expect(sheet(page)).toContainText(s.routeNoGuard.unsure_on_device);
+  await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
+  await expect(sheet(page)).toContainText(s.letter.found.unjudged);
 });
 
 test.describe("without a key", () => {
@@ -174,6 +199,6 @@ test("whoever checks too often is told when to go on", async ({ page }) => {
     await expect(page.getByRole("status")).not.toContainText(s.tryIt.checking);
   }
   await expect(told).toContainText(/\d+ seconds?/);
-  await expect(sheet(page)).toContainText(s.letter.unread);
+  await expect(sheet(page)).toContainText(s.state.unread);
   await expect(score(page)).toHaveCount(0);
 });

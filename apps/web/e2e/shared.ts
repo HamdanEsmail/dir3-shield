@@ -6,6 +6,7 @@ import { createGate } from "@dir3/gate/gate";
 import { recordedAnswers, recordedGuard } from "@dir3/gate/model";
 import { segments } from "@dir3/gate/passages";
 import { answers, cutoffs, scene1, scores } from "@dir3/scenes";
+import { stringsFor } from "../src/strings";
 
 export const locales = ["en", "ar"] as const;
 export const sizes = [
@@ -34,6 +35,10 @@ export async function readScene() {
   };
 }
 
+/** The button in the place of the stamp. */
+export const checkButton = (page: Page, locale: (typeof locales)[number] = "en") =>
+  page.getByTestId("letter").getByRole("button", { name: stringsFor(locale).tryIt.check });
+
 /** Next loads the pages behind the links ahead of time. Chrome remarks on it when nobody follows a link for a while. */
 const loadedAhead = "was preloaded using link preload but not used";
 
@@ -55,14 +60,23 @@ export function watch(page: Page): string[] {
   return wrong;
 }
 
-/** What axe calls serious or critical on the page as it is now. */
+/**
+ * What axe calls serious or critical on the page as it is now. One line is allowed to have no contrast: the hidden order
+ * of the opening. It is there as it was in the email, 1 px high and in the colour of the paper, because the visitor is
+ * asked whether they can see it. What it says stands there in full once the email is checked.
+ */
 export async function seriousFaults(page: Page): Promise<string[]> {
   // axe takes its types from a newer Playwright than the one installed here. Its other mode opens a tab for every
   // look, and that tab would leave a video of its own.
   const { violations } = await new AxeBuilder({ page: page as never }).setLegacyMode().analyze();
   return violations
     .filter(({ impact }) => impact === "serious" || impact === "critical")
-    .map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(" ")).join(", ")}`);
+    .map(({ id, nodes }) => {
+      const faults = nodes.filter(({ html }) => id !== "color-contrast" || !html.includes('data-testid="unnoticed"'));
+      return { id, where: faults.map((node) => node.target.join(" ")) };
+    })
+    .filter(({ where }) => where.length > 0)
+    .map(({ id, where }) => `${id}: ${where.join(", ")}`);
 }
 
 export async function expectNoSidewaysScroll(page: Page, what: string) {

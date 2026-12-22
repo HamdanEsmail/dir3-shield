@@ -55,7 +55,13 @@ export function Desk({
 
   return (
     // On small screens a question and its result stay at the lower edge (ControlRoom.module.css).
-    <section className={styles.desk} data-dock="" aria-labelledby={title} data-testid="desk">
+    <section
+      className={styles.desk}
+      data-dock=""
+      data-rises={stage.live || undefined}
+      aria-labelledby={title}
+      data-testid="desk"
+    >
       <h2 id={title} className="unseen">
         {s.desk.title}
       </h2>

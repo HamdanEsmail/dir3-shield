@@ -255,6 +255,19 @@
   }
 }
 
+/* There it comes up from the lower edge. */
+@media (width < 1200px) and (prefers-reduced-motion: no-preference) {
+  .desk[data-rises] {
+    animation: rise var(--motion-slip) cubic-bezier(0.2, 0, 0, 1) backwards;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
 @container (width > 640px) {
   .question {
     grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 6fr);

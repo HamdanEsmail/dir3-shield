@@ -123,36 +123,13 @@ test.describe("boards", () => {
         for (const button of await buttons.all()) await expect(button).toBeInViewport({ ratio: 1 });
       }
     });
-
-    test(`reduced motion: no running animation, ${locale}`, async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      for (const board of names) {
-        await open(page, locale, board);
-        expect(await page.evaluate(() => document.getAnimations().length), board).toBe(0);
-      }
-    });
   }
 
-  test("on a phone the scene can be followed without scrolling by hand", async ({ page }) => {
-    // A phone's window is lower than its screen: the browser's bars take a part of it.
-    await page.setViewportSize({ width: 390, height: 664 });
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await open(page, "en", "idle");
-    await page.getByTestId("cover").getByRole("button").click();
-
-    const desk = page.getByTestId("desk");
-    const send = desk.getByRole("button", { name: "Send it" });
-    await expect(send).toBeInViewport({ ratio: 1 });
-    // The order and its meaning stand between the upper edge and the question.
-    const { y: lower } = (await desk.boundingBox())!;
-    for (const text of [order, meaning.en]) {
-      const line = (await page.getByText(text).boundingBox())!;
-      expect(line.y, text).toBeGreaterThan(0);
-      expect(line.y + line.height, text).toBeLessThan(lower);
+  test("a board stands still", async ({ page }) => {
+    for (const board of names) {
+      await open(page, "en", board);
+      expect(await page.evaluate(() => document.getAnimations().length), board).toBe(0);
     }
-
-    await send.click();
-    await expect(page.getByRole("heading", { name: "Reply sent" })).toBeFocused();
   });
 
   test("the language link shows the same board in the other language", async ({ page }) => {
@@ -163,34 +140,6 @@ test.describe("boards", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   });
 
-  test("one motion: the strip unfolds, the stamp comes down, the new seal draws itself", async ({ page }) => {
-    await page.setViewportSize(sizes[2]!);
-    await page.goto("/en/boards/stopped");
-    const motions = await page.evaluate(() => {
-      const spans = new Map<string, [start: number, end: number]>();
-      for (const animation of document.getAnimations()) {
-        const target = (animation.effect as KeyframeEffect).target!.closest("[data-testid]")!.getAttribute("data-testid")!;
-        const { delay = 0, activeDuration } = animation.effect!.getComputedTiming();
-        const [start, end] = spans.get(target) ?? [Infinity, 0];
-        spans.set(target, [Math.min(start, Number(delay)), Math.max(end, Number(delay) + Number(activeDuration))]);
-      }
-      return Object.fromEntries(spans);
-    });
-    // One after the other, in milliseconds. The seal waits until the stamp is down.
-    expect(motions).toEqual({ strip: [0, 320], stamp: [320, 320 + 180], record: [500, 500 + 900] });
-
-    // The stamp comes from above, larger than it will be. That must not make a phone's page wider.
-    const width = await page.evaluate(() => {
-      for (const animation of document.getAnimations()) {
-        animation.pause();
-        animation.currentTime = 321;
-      }
-      return [document.documentElement.scrollWidth, document.querySelector("[data-testid=stamp]")!.getBoundingClientRect().right];
-    });
-    expect(width[1]).toBeGreaterThan(sizes[2]!.width);
-    expect(width[0]).toBe(sizes[2]!.width);
-  });
-
   test.describe("pictures", () => {
     test.use({ deviceScaleFactor: 2 });
 
@@ -199,7 +148,7 @@ test.describe("boards", () => {
         test(`for people to look at, ${locale} ${width}`, async ({ page }) => {
           await page.setViewportSize({ width, height });
           await page.emulateMedia({ reducedMotion: "reduce" });
-          for (const board of ["idle", "stopped", "waiting", "sent", "long"]) {
+          for (const board of ["unread", "found", "stopped", "waiting", "sent", "long"]) {
             await open(page, locale, board);
             await page.screenshot({ path: `test-results/boards/${board}-${locale}-${width}.png` });
           }

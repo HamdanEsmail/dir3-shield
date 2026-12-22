@@ -60,10 +60,11 @@ export function ControlRoom({
   // On small screens the question comes up from the lower edge. It does not cover what the visitor has just read.
   const isAsking = live && question !== null;
   useEffect(() => {
+    if (!isAsking) return;
+    if (getComputedStyle(desk.current!).position !== "sticky") return bringIntoView(desk.current!);
     const find = document.querySelector("[data-find]");
-    if (!isAsking || !find || getComputedStyle(desk.current!).position !== "sticky") return;
-    const { top, bottom } = find.getBoundingClientRect();
-    if (bottom > 0 && top < innerHeight) bringIntoView(find, { covered: desk.current!.offsetHeight });
+    const { top = 0, bottom = 0 } = find?.getBoundingClientRect() ?? {};
+    if (find && bottom > 0 && top < innerHeight) bringIntoView(find, { covered: desk.current!.offsetHeight });
   }, [isAsking]);
 
   return (

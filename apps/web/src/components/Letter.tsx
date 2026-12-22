@@ -406,7 +406,8 @@ function Strip({
       </div>
       {order && (
         <div className={styles.fold} data-fold>
-          {order}
+          {/* In a box of its own, which is as high from the start as the grown line will be. */}
+          <div>{order}</div>
         </div>
       )}
       <div className={styles.fold} data-fold>

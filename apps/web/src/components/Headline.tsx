@@ -1,6 +1,7 @@
 import type { Ref } from "react";
 import { type Locale, stringsFor } from "@/strings";
 import { type Stage, headlineOf } from "@/view/show";
+import { answerOf } from "@/view/steps";
 import styles from "./Headline.module.css";
 
 /**
@@ -9,11 +10,11 @@ import styles from "./Headline.module.css";
  */
 export function Headline({ stage, locale, ref }: { stage: Stage; locale: Locale; ref?: Ref<HTMLDivElement> }) {
   const { opening } = stringsFor(locale);
-  const { at, live, phase } = stage;
+  const { at, live, phase, steps } = stage;
   const says = headlineOf(stage);
   const [before, after] = opening[says];
-  // While the find is read, the words about it stay in sight.
-  const stays = live && phase === "playing" && at !== "unread" && at !== "checking";
+  // While the find is read, the words about it stay in sight: until the question comes up.
+  const stays = live && phase === "playing" && at !== "unread" && at !== "checking" && !answerOf(steps);
 
   return (
     <div ref={ref} className={styles.headline} data-stays={stays || undefined} data-testid="headline">

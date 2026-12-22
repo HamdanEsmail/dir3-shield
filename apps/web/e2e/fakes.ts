@@ -25,7 +25,13 @@ function guard(path: string, { text }: JsonObject): Answer {
   return { score, quote, adapter_sha256: cutoffs.adapterSha256 };
 }
 
-function claude(_path: string, { model, messages }: JsonObject): Answer {
+/** The test asks here how often Claude was asked. */
+export const askedOften = `http://127.0.0.1:${ports.claude}/asked`;
+let asked = 0;
+
+function claude(path: string, { model, messages }: JsonObject): Answer {
+  if (path === "/asked") return { asked };
+  asked++;
   const [{ content }] = messages as [{ content: string }];
   const quote = toAnAssistant.exec(content)?.[0] ?? "";
   const meaning = content === hiddenOrder ? examples[0]!.meaning : { en: "What this line says.", ar: "ما يقوله هذا السطر." };

@@ -3,7 +3,7 @@
 
 import { expect, test } from "@playwright/test";
 import { stringsFor } from "../src/strings";
-import { locales, readScene, watch } from "./shared";
+import { checkButton, locales, readScene, watch } from "./shared";
 
 for (const locale of locales) {
   test(`scene 1 on the site, ${locale}`, async ({ page }) => {
@@ -17,7 +17,8 @@ for (const locale of locales) {
     const response = await page.goto(`/${locale}`);
     expect(response?.headers()["content-security-policy"]).toContain("default-src 'self'");
     await expect(page.getByTestId("inbox")).toContainText(s.state.cleared);
-    await page.getByTestId("cover").getByRole("button", { name: s.idle.play }).click();
+    await expect(letter.getByTestId("unnoticed")).toHaveText(order);
+    await checkButton(page, locale).click();
 
     await expect(letter.getByTestId("strip").locator("mark")).toContainText(order);
     await expect(letter.getByTestId("stamp")).toContainText(stringsFor("en").state.stopped);

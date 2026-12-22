@@ -41,7 +41,8 @@ export function LiveRoom({
     const cameUp = questionId !== null && questionId !== before.current.questionId && before.current.at !== "unread";
     before.current = { at: stage.at, questionId };
     const typing = document.activeElement?.matches("textarea, input:not([type=checkbox], [type=radio])");
-    if (cameUp && !typing) document.getElementById("question")?.focus();
+    // The control room sees to it that the question is in sight.
+    if (cameUp && !typing) document.getElementById("question")?.focus({ preventScroll: true });
   }, [stage.at, questionId]);
 
   return (

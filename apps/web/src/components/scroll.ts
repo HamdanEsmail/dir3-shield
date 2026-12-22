@@ -1,7 +1,7 @@
 import { isCalm } from "@/live/calm";
 
-/** So much of the desk shows between a part and the edge of the window. */
-const GAP = 14;
+/** So much room is left between a part and the edge of the window. The stamp reaches over the edge of its strip. */
+const GAP = 32;
 
 /**
  * Scrolls no further than it takes to have a part of the page in sight; when it is taller than the window, its top
