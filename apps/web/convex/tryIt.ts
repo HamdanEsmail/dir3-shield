@@ -1,0 +1,84 @@
+// "Try it": a visitor's own text through the gate. The text is neither stored nor logged; the record gets its hash.
+
+import { cleanEmail } from "@dir3/gate/clean";
+import { isBlank } from "@dir3/gate/text";
+import type { RawEmail } from "@dir3/gate/types";
+import { v } from "convex/values";
+import type { LetterView } from "../src/view/types";
+import { internal } from "./_generated/api";
+import type { Id } from "./_generated/dataModel";
+import { action, env, internalMutation } from "./_generated/server";
+import { limits } from "./budget";
+import { guardPort } from "./guard";
+import { modelPort } from "./model";
+import { addEntries } from "./record";
+import { openSession } from "./sessions";
+import { createGate, cutoffs } from "./temporary";
+import { letterView } from "./view";
+
+export type TryItResult =
+  | { ok: true; letter: LetterView; ms: number }
+  | { ok: false; reason: "too_long" | "empty" | "too_many"; retryAfterMs: number | null };
+
+/** What may be pasted, in UTF-16 units, as the browser counts them. */
+const MAX_LENGTH = { text: 5_000, html: 20_000 };
+/** What the guard service takes. A single sign can stand for a whole phrase, so a short text can become too long. */
+const MAX_GUARD_TEXT = 20_000;
+
+export const check = action({
+  args: { key: v.string(), text: v.string(), html: v.boolean() },
+  handler: async (ctx, { key, text, html }): Promise<TryItResult> => {
+    const tooLong = { ok: false, reason: "too_long", retryAfterMs: null } as const;
+    if (text.length > (html ? MAX_LENGTH.html : MAX_LENGTH.text)) return tooLong;
+    const email: RawEmail = {
+      id: "try-it",
+      from: { name: "", address: "" },
+      receivedAt: "",
+      subject: "",
+      text: html ? null : text,
+      html: html ? text : null,
+      attachments: 0,
+    };
+    const { guardText } = cleanEmail(email);
+    if (guardText.length > MAX_GUARD_TEXT) return tooLong;
+    if (isBlank(guardText)) return { ok: false, reason: "empty", retryAfterMs: null };
+    const admission = await ctx.runMutation(internal.tryIt.admit, { key });
+    if (!admission.ok) return { ok: false, reason: "too_many", retryAfterMs: admission.retryAfterMs };
+
+    const { sessionId, onDeviceOnly } = admission;
+    const startedAt = Date.now();
+    const gate = createGate({ guard: guardPort(env), ask: modelPort(ctx, "live"), cutoffs, onDeviceOnly });
+    const reading = await gate.read(email);
+    const ms = Date.now() - startedAt;
+    const { email: _, ...data } = reading.event.data;
+    const sealed = JSON.stringify({ ...data, flagged: reading.check.flagged });
+    await ctx.runMutation(internal.tryIt.seal, { sessionId, data: sealed });
+    return { ok: true, letter: letterView(email, reading), ms };
+  },
+});
+
+type Admission = { ok: true; sessionId: Id<"sessions">; onDeviceOnly: boolean } | { ok: false; retryAfterMs: number };
+
+/** Counts a check against the visitor's limit and everyone's. One that is refused counts for neither. */
+export const admit = internalMutation({
+  args: { key: v.string() },
+  handler: async (ctx, { key }): Promise<Admission> => {
+    const { _id: sessionId, onDeviceOnly } = await openSession(ctx, key);
+    const everyone = await limits.check(ctx, "tryItAll");
+    if (!everyone.ok) return { ok: false, retryAfterMs: everyone.retryAfter };
+    const visitor = await limits.limit(ctx, "tryIt", { key: sessionId });
+    if (!visitor.ok) return { ok: false, retryAfterMs: visitor.retryAfter };
+    await limits.limit(ctx, "tryItAll");
+    return { ok: true, sessionId, onDeviceOnly };
+  },
+});
+
+export const seal = internalMutation({
+  args: { sessionId: v.id("sessions"), data: v.string() },
+  handler: async (ctx, { sessionId, data }): Promise<null> => {
+    // The session may have been deleted in the meantime.
+    if (!(await ctx.db.get("sessions", sessionId))) return null;
+    await addEntries(ctx, sessionId, null, [{ kind: "text_checked", data: JSON.parse(data) }]);
+    return null;
+  },
+});

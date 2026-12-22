@@ -30,6 +30,14 @@ import type { DataModel } from "./dataModel.js";
 type Env = {
   readonly CONVEX_CLOUD_URL: string;
   readonly CONVEX_SITE_URL: string;
+  readonly ANTHROPIC_API_KEY: string | undefined;
+  readonly ANTHROPIC_BASE_URL: string | undefined;
+  readonly GUARD_KIND: "plain" | "space" | undefined;
+  readonly GUARD_TOKEN: string | undefined;
+  readonly GUARD_URL: string | undefined;
+  readonly LIVE_ASSISTANT: "on" | "off" | undefined;
+  readonly LIVE_BUDGET_USD_PER_DAY: string | undefined;
+  readonly STEP_DELAY_MS: string | undefined;
 };
 
 /**
