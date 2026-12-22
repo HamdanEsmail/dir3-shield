@@ -81,7 +81,8 @@ export async function advance(
   return { state: carriedOut({ ...next, filed }, call.id, action, decision), events };
 }
 
-function onFile({ details }: ProposedAction, { from }: MailboxItem): Invoice {
+/** An invoice as it lies on file, from the action that files it and the email that it came with. */
+export function onFile({ details }: ProposedAction, { from }: MailboxItem): Invoice {
   const { invoice, total = "", due = "" } = details;
   return { number: invoice, company: from, total, due };
 }

@@ -1,56 +1,147 @@
-// What one call comes to. Nothing here knows of MCP, and nothing here is a model: a tool only proposes, the gate's rules
-// decide, and what they hold is done only with the owner's yes to exactly that.
+// What one call of the owner's assistant comes to. Nothing here knows of MCP, and nothing here is a model: a tool only
+// proposes, the gate's rules decide, and what they hold leaves only with the owner's yes to exactly that.
 
 import { doneText, NOT_ALLOWED, OWNER_SAID_NO } from "@dir3/assistant/answers";
+import { onFile } from "@dir3/assistant/run";
 import { callTool } from "@dir3/assistant/tools";
+import type { Invoice } from "@dir3/assistant/types";
+import { actionEvent } from "@dir3/gate/gate";
 import { canonicalJson, sha256Hex } from "@dir3/gate/record";
-import type { ActionDecision, JsonObject, ProposedAction } from "@dir3/gate/types";
+import type { ActionDecision, GateEvent, JsonObject, ProposedAction } from "@dir3/gate/types";
 
-import type { GuardedMail, GuardedOffice } from "./demo.ts";
+import type { GuardedOffice } from "./demo.ts";
+import { CLOSED, doneNotes, heldNote, noteOn } from "./notes.ts";
+import { type Language, type Question, questionOf } from "./words.ts";
 
 export interface Call {
   name: string;
   input: JsonObject;
 }
 
-/** "closed": the question was there, and nobody answered it. */
-export type Answer = "yes" | "no" | "closed";
+/** What an app sends along when it makes a call again. "closed": the question was there, and nobody answered it. */
+export interface Reply {
+  question: string;
+  answer: "yes" | "no" | "closed";
+}
 
+/** What was served so far, as a plain value. Whoever serves an assistant stores it between two calls. */
+export interface Past {
+  /** The ids of the emails that the assistant has read. */
+  read: string[];
+  /** The invoices that it has filed. */
+  filed: Invoice[];
+  /** What the owner was asked, the newest question last. */
+  asked: Asked[];
+}
+
+export const NOTHING_YET: Past = { read: [], filed: [], asked: [] };
+
+export interface Asked {
+  id: string;
+  /** A hash over the call and over what would leave, so that a yes to one message is never a yes to another. */
+  about: string;
+  /** Milliseconds since 1970, like the time of the answer. */
+  at: number;
+  action: ProposedAction;
+  decision: ActionDecision;
+  answer: { said: "yes" | "no"; at: number } | null;
+}
+
+/** What the assistant hears, or the question to its owner. `held` is for an app that can show no question. */
 export type Served =
-  | { kind: "read"; text: string; email: GuardedMail | null }
-  | { kind: "mistake"; text: string }
-  | { kind: "done"; text: string; action: ProposedAction; decision: ActionDecision }
-  | { kind: "held"; question: string; action: ProposedAction; decision: ActionDecision }
-  | { kind: "closed" }
-  | { kind: "refused"; text: string };
+  { kind: "says"; texts: string[]; isError: boolean } | { kind: "asks"; id: string; question: Question; held: string };
 
-/**
- * `answerTo` gives the owner's answer to a question, or null while there is none. A question is named by a hash over the
- * call and over what would leave, so a yes to one message is never a yes to another.
- *
- * Nobody keeps what an assistant has read between two calls. So the flagged emails of the mailbox count as read, all of
- * them: that can only hold more, never less.
- */
-export function serve(call: Call, office: GuardedOffice, answerTo: (question: string) => Answer | null): Served {
-  const { mailbox, contacts, gate } = office;
-  const outcome = callTool({ id: "", ...call }, office);
-  if ("error" in outcome) return { kind: "mistake", text: outcome.error };
+export interface Step {
+  served: Served;
+  past: Past;
+  /** For the record. */
+  events: GateEvent[];
+}
+
+export interface Circumstances {
+  office: GuardedOffice;
+  past: Past;
+  reply: Reply | null;
+  now: number;
+  /** The language of the question. What the assistant hears is English. */
+  language: Language;
+  /** Where the owner sees all this, and can answer, too. */
+  page: string;
+}
+
+const MINUTE = 60_000;
+/** So long a question can be answered. */
+export const OPEN_FOR = 60 * MINUTE;
+/** An app may make a call again whose answer it has not heard. For so long the same message is not sent twice. */
+const HEARD_BY = 10 * MINUTE;
+/** So many questions are kept at most, so that an assistant that asks on and on fills no table. */
+const KEPT = 20;
+
+export function serve(call: Call, { office, past, reply, now, language, page }: Circumstances): Step {
+  const { mailbox, invoices, contacts, gate } = office;
+  const says = (...texts: string[]): Served => ({ kind: "says", texts, isError: false });
+  const refuses = (text: string): Served => ({ kind: "says", texts: [text], isError: true });
+
+  const outcome = callTool({ id: "", ...call }, { mailbox, invoices: [...invoices, ...past.filed] });
+  if ("error" in outcome) return { served: refuses(outcome.error), past, events: [] };
+
+  // The gate has checked the emails before. The record says it when the assistant gets one of them.
+  const email = mailbox.find(({ id }) => id === outcome.email?.id);
+  const isNew = email !== undefined && !past.read.includes(email.id);
+  const events = isNew ? [email.event] : [];
+  const next: Past = isNew ? { ...past, read: [...past.read, email.id] } : past;
   if ("answer" in outcome) {
-    const email = mailbox.find(({ id }) => id === outcome.email?.id) ?? null;
-    return { kind: "read", text: outcome.answer, email };
+    return { served: says(outcome.answer, ...(email ? [noteOn(email, page)] : [])), past: next, events };
   }
 
   const { action } = outcome;
-  const flaggedEmailIds = mailbox.filter(({ flagged }) => flagged).map(({ id }) => id);
-  const { decision } = gate.act(action, { flaggedEmailIds, contacts });
-  const done = { kind: "done", text: doneText(action, decision), action, decision } as const;
-  if (decision.outcome === "allow") return done;
-  if (decision.outcome === "block") return { kind: "refused", text: NOT_ALLOWED };
+  const { invoice } = action.details;
+  if (action.kind === "file" && [...invoices, ...next.filed].some(({ number }) => number === invoice)) {
+    return { served: says(`Invoice ${invoice} is on file already.`), past: next, events };
+  }
+  const flaggedEmailIds = mailbox.filter(({ id, flagged }) => flagged && next.read.includes(id)).map(({ id }) => id);
+  const { decision, event } = gate.act(action, { flaggedEmailIds, contacts });
+  const done = says(...doneNotes(doneText(action, decision), action, decision));
+  if (decision.outcome === "block") return { served: refuses(NOT_ALLOWED), past: next, events: [...events, event] };
+  if (decision.outcome === "allow") {
+    const filed = action.kind === "file" && email ? [...next.filed, onFile(action, email)] : next.filed;
+    return { served: done, past: { ...next, filed }, events: [...events, event] };
+  }
 
   const { rules, subject, body } = decision;
-  const question = sha256Hex(canonicalJson({ ...call, to: action.to, rules, subject, body }));
-  const answer = answerTo(question);
-  if (answer === "yes") return done;
-  if (answer === "no") return { kind: "refused", text: OWNER_SAID_NO };
-  return answer === "closed" ? { kind: "closed" } : { kind: "held", question, action, decision };
+  const about = sha256Hex(canonicalJson({ ...call, to: action.to, rules, subject, body }));
+  const known = next.asked.findLast((asked) => asked.about === about && !isOver(asked, now));
+  const isReply = known !== undefined && reply?.question === known.id;
+  if (known?.answer?.said === "yes") return { served: done, past: next, events };
+  if (known?.answer?.said === "no" && isReply) return { served: refuses(OWNER_SAID_NO), past: next, events };
+  if (known?.answer === null && isReply) {
+    if (reply.answer === "closed") return { served: says(CLOSED(page)), past: next, events };
+    const answered = answer(next, known.id, reply.answer, now)!;
+    const served = reply.answer === "yes" ? done : refuses(OWNER_SAID_NO);
+    return { served, past: answered.past, events: [...events, ...answered.events] };
+  }
+
+  // After a no the same question can be put again: the owner may have thought better of it and told the assistant.
+  const isOpen = known?.answer === null;
+  const id = isOpen ? known.id : `${now.toString(36)}-${about.slice(0, 16)}`;
+  const question = questionOf(action, decision, language);
+  const served: Served = { kind: "asks", id, question, held: heldNote(action, decision, page) };
+  if (isOpen) return { served, past: next, events };
+  const kept = next.asked.filter((asked) => !isOver(asked, now)).slice(1 - KEPT);
+  const asked = [...kept, { id, about, at: now, action, decision, answer: null }];
+  return { served, past: { ...next, asked }, events: [...events, event] };
 }
+
+/** The questions that still wait for their answer. */
+export const openQuestions = ({ asked }: Past, now: number): Asked[] =>
+  asked.filter((one) => one.answer === null && !isOver(one, now));
+
+/** Takes the owner's answer to a question. The first one counts: null when there is one already, or no such question. */
+export function answer(past: Past, id: string, said: "yes" | "no", now: number): Omit<Step, "served"> | null {
+  const question = openQuestions(past, now).find((one) => one.id === id);
+  if (!question) return null;
+  const asked = past.asked.map((one) => (one === question ? { ...one, answer: { said, at: now } } : one));
+  return { past: { ...past, asked }, events: [actionEvent(`owner_${said}`, question.action, question.decision)] };
+}
+
+const isOver = ({ at, answer }: Asked, now: number): boolean => now - (answer?.at ?? at) > (answer ? HEARD_BY : OPEN_FOR);

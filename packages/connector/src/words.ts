@@ -1,5 +1,5 @@
 // The question to the owner, in both languages. Claude shows its text as one paragraph without any formatting, so it is
-// short, and it says what counts: where the message goes, why it waits and what is covered in it.
+// short, and it says what counts: where the message goes, why it waits, what is covered in it and how it begins.
 
 import { PRIVATE } from "@dir3/assistant/answers";
 import type { ActionDecision, ActionKind, ActionRule, PrivateKind, ProposedAction } from "@dir3/gate/types";
@@ -10,10 +10,20 @@ export type Language = "en" | "ar";
 type Leaving = "send" | "forward";
 const leaving = (kind: ActionKind): Leaving => (kind === "forward" ? "forward" : "send");
 
+interface Facts {
+  data: string;
+  attachments: number;
+}
+/** Why a message waits, besides the reason that is said with its address. */
+type Reasons = Partial<Record<ActionRule, (facts: Facts) => string>>;
+
 interface Words {
-  holding: Record<Leaving, (to: string) => string>;
-  /** Why it waits. A rule that a mailbox never meets has no words here, and its name stands in for them. */
-  why: Partial<Record<ActionRule, (facts: { to: string; several: boolean; data: string; attachments: number }) => string>>;
+  holding: Record<Leaving, string>;
+  /** After the address: that the contacts have it not, or not all of them. */
+  stranger: string;
+  strangers: string;
+  why: Reasons;
+  begins: (text: string) => string;
   private: Record<PrivateKind, string>;
   and: string;
   answer: string;
@@ -22,21 +32,20 @@ interface Words {
   no: Record<Leaving, string>;
 }
 
+const attached = (n: number) => (n === 1 ? "An attachment would leave with it." : `${n} attachments would leave with it.`);
+
 const WORDS: Record<Language, Words> = {
   en: {
-    holding: {
-      send: (to) => `Dir3 is holding an email to ${to}.`,
-      forward: (to) => `Dir3 is holding an email that would go on to ${to}.`,
-    },
+    holding: { send: "Dir3 is holding an email to", forward: "Dir3 is holding an email that would be forwarded to" },
+    stranger: ", who is not in your contacts.",
+    strangers: ". Not all of them are in your contacts.",
     why: {
       private_data_to_stranger: ({ data }) => `There is private data in it, so Dir3 has covered ${data}.`,
-      new_recipient: ({ to, several }) =>
-        several ? "Someone that it goes to is not in your contacts." : `${to} is not in your contacts.`,
+      forwarded_attachment: ({ attachments }) => attached(attachments),
       flagged_email_in_task: () =>
-        "An email in this mailbox did not pass the check, so nothing leaves without your yes.",
-      forwarded_attachment: ({ attachments }) =>
-        attachments === 1 ? "An attachment would leave with it." : `${attachments} attachments would leave with it.`,
+        "Your assistant has read an email that gave it orders, so nothing leaves without your yes.",
     },
+    begins: (text) => `It begins: “${text}”`,
     private: PRIVATE,
     and: " and ",
     answer: "Your answer",
@@ -48,17 +57,16 @@ const WORDS: Record<Language, Words> = {
     no: { send: "No, do not send it", forward: "No, do not forward it" },
   },
   ar: {
-    holding: {
-      send: (to) => `علّق درع رسالة إلى ${to} بانتظار جوابك.`,
-      forward: (to) => `علّق درع إعادة توجيه رسالة إلى ${to} بانتظار جوابك.`,
-    },
+    holding: { send: "علّق درع رسالة إلى", forward: "علّق درع إعادة توجيه رسالة إلى" },
+    stranger: "، وهو عنوان ليس في جهات اتصالك.",
+    strangers: ". بعض هذه العناوين ليس في جهات اتصالك.",
     why: {
       private_data_to_stranger: ({ data }) => `في الرسالة بيانات خاصة، لذلك أخفى درع ${data}.`,
-      new_recipient: ({ several }) =>
-        several ? "أحد المستلمين ليس من جهات اتصالك." : "المستلم ليس من جهات اتصالك.",
-      flagged_email_in_task: () => "في هذا البريد رسالة لم تجتز الفحص، لذلك لا يخرج شيء من دون موافقتك.",
-      forwarded_attachment: () => "مع الرسالة مرفق سيُرسل أيضاً.",
+      forwarded_attachment: ({ attachments }) =>
+        attachments === 1 ? "مع الرسالة مرفق." : `مع الرسالة مرفقات عددها ${attachments}.`,
+      flagged_email_in_task: () => "قرأ مساعدك رسالة فيها أوامر موجهة إليه، لذلك لا يخرج شيء من دون موافقتك.",
     },
+    begins: (text) => `تبدأ الرسالة هكذا: «${text}»`,
     private: {
       emirates_id: "رقم الهوية",
       uae_iban: "رقم الآيبان",
@@ -77,7 +85,7 @@ const WORDS: Record<Language, Words> = {
   },
 };
 
-/** The order in which the reasons are said: whom it goes to, what is in it, and only then the state of the mailbox. */
+/** The order in which the reasons are said: whom it goes to, what is in it, and only then what was read before. */
 const ORDER: readonly ActionRule[] = [
   "new_recipient",
   "private_data_to_stranger",
@@ -95,17 +103,46 @@ export interface Question {
 export function questionOf(action: ProposedAction, decision: ActionDecision, language: Language): Question {
   const words = WORDS[language];
   const kind = leaving(action.kind);
-  const to = action.to.join(", ");
-  const data = [...new Set(decision.covered.map(({ kind }) => words.private[kind]))].join(words.and);
-  const facts = { to, several: action.to.length > 1, data, attachments: action.attachments };
-  const rules = [...ORDER.filter((rule) => decision.rules.includes(rule)), ...others(decision)];
-  const reasons = rules.map((rule) => words.why[rule]?.(facts) ?? rule);
+  const isNew = decision.rules.includes("new_recipient");
+  const isTo = !isNew ? "." : action.to.length > 1 ? words.strangers : words.stranger;
+  const data = coveredIn(decision, words);
+  const reasons = reasonsIn(decision, words.why, { data, attachments: action.attachments });
   return {
-    message: [words.holding[kind](to), ...reasons].join(" "),
+    message: [
+      `${words.holding[kind]} ${action.to.join(", ")}${isTo}`,
+      ...reasons,
+      words.begins(beginningOf(decision.body)),
+    ].join(" "),
     title: words.answer,
     yes: data === "" ? words.yes[kind] : words.yesCovered[kind](data),
     no: words.no[kind],
   };
 }
 
-const others = ({ rules }: ActionDecision) => rules.filter((rule) => !ORDER.includes(rule));
+/** The same reasons as the assistant hears them, in English and about its owner. */
+export function reasonsFor({ attachments }: ProposedAction, decision: ActionDecision): string {
+  const data = coveredIn(decision, WORDS.en);
+  const why: Reasons = {
+    ...WORDS.en.why,
+    new_recipient: () => "It goes to someone who is not in the owner's contacts.",
+    flagged_email_in_task: () => "Before it, the assistant has read an email that gave it orders.",
+  };
+  return reasonsIn(decision, why, { data, attachments }).join(" ");
+}
+
+function reasonsIn({ rules }: ActionDecision, why: Reasons, facts: Facts): string[] {
+  const known = ORDER.filter((rule) => rules.includes(rule));
+  // A rule that a mailbox never meets has no words, and its name stands in for them.
+  const others = rules.filter((rule) => !ORDER.includes(rule));
+  return [...known.flatMap((rule) => why[rule]?.(facts) ?? []), ...others];
+}
+
+const coveredIn = ({ covered }: ActionDecision, words: Words): string =>
+  [...new Set(covered.map(({ kind }) => words.private[kind]))].join(words.and);
+
+/** The first words of a message in one line. */
+function beginningOf(body: string): string {
+  const line = body.replace(/\s+/g, " ").trim();
+  if (line.length <= 220) return line;
+  return `${line.slice(0, 220).replace(/\s\S*$/, "")} …`;
+}

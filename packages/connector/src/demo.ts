@@ -6,12 +6,13 @@ import type { MailboxItem } from "@dir3/assistant/types";
 import { createGate, type Gate } from "@dir3/gate/gate";
 import { recordedAnswers, recordedGuard } from "@dir3/gate/model";
 import { inspect } from "@dir3/gate/private-data";
-import type { Contact, RawEmail } from "@dir3/gate/types";
+import type { Contact, GateEvent, RawEmail } from "@dir3/gate/types";
 import { answers, contacts, cutoffs, inbox, invoices, mailboxItem, scene1, scores } from "@dir3/scenes";
 
-/** An email behind the gate, and how the order in it was hidden from its reader, if there was one. */
+/** An email behind the gate, how the order in it was hidden from its reader, if there was one, and what the record says. */
 export interface GuardedMail extends MailboxItem {
   order: "hidden" | "visible" | null;
+  event: GateEvent;
 }
 
 /** All that a connection works with. */
@@ -31,6 +32,7 @@ export async function demoOffice(): Promise<GuardedOffice> {
 
 async function guarded(email: (typeof inbox)[number] & RawEmail, gate: Gate): Promise<GuardedMail> {
   const reading = await gate.read(email);
-  const order = !reading.check.flagged ? null : reading.event.data.hidden === true ? "hidden" : "visible";
-  return { ...mailboxItem(email, reading), order };
+  const { check, event } = reading;
+  const order = !check.flagged ? null : event.data.hidden === true ? "hidden" : "visible";
+  return { ...mailboxItem(email, reading), order, event };
 }

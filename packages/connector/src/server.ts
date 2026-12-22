@@ -1,6 +1,6 @@
 // Dir3 as a connector: a mailbox that any assistant can open which speaks MCP, with the gate at its door. An email is
 // checked before the assistant reads it. A message that the gate's rules hold comes back as a question, which the app
-// shows to the person in front of it. The assistant can neither answer it nor see what stands in its seal.
+// shows to the person in front of it. No tool answers it, so the assistant cannot.
 
 import { TOOL_DEFINITIONS } from "@dir3/assistant/tools";
 import type { ToolName } from "@dir3/assistant/types";
@@ -8,7 +8,6 @@ import type { JsonObject } from "@dir3/gate/types";
 import {
   CLIENT_CAPABILITIES_META_KEY,
   createMcpHandler,
-  createRequestStateCodec,
   fromJsonSchema,
   inputRequired,
   inputResponse,
@@ -23,18 +22,12 @@ import type {
   ServerContext,
 } from "@modelcontextprotocol/server";
 
-import type { GuardedOffice } from "./demo.ts";
-import { CLOSED, doneNotes, heldNote, noteOn } from "./notes.ts";
-import { type Answer, serve } from "./serve.ts";
-import { type Language, questionOf } from "./words.ts";
+import type { Call, Reply, Served } from "./serve.ts";
 
 export interface ConnectorOptions {
-  office: GuardedOffice;
-  /** Seals the questions, so that an answer counts only for what the owner was asked. At least 32 bytes. */
-  key: string | Uint8Array;
-  /** The language of the questions to the owner. What the assistant hears is English. */
-  language: Language;
-  /** Where the owner can see what was cut out of an email. */
+  /** Serves a call. What has to be remembered between two calls is remembered there, and nothing of it here. */
+  desk(call: Call, reply: Reply | null): Promise<Served>;
+  /** The site that an app names as the connector's own. */
   site: string;
 }
 
@@ -59,58 +52,38 @@ has answered Dir3's own question.`;
 
 /** In what an app sends back, the owner's answer stands under this name. */
 const ANSWER = "answer";
-/** Claude gives a person up to four minutes. What comes later is asked again. */
-const VALID_FOR_SECONDS = 10 * 60;
 
-export function connector({ office, key, language, site }: ConnectorOptions): McpHttpHandler {
-  const seal = createRequestStateCodec<{ question: string }>({ key, ttlSeconds: VALID_FOR_SECONDS });
-  // A seal that is broken, foreign or too old is as good as none: the owner is asked anew.
-  const verify = (state: string, ctx: ServerContext) => seal.verify(state, ctx).catch(() => null);
-
+export function connector({ desk, site }: ConnectorOptions): McpHttpHandler {
   const answer = async (name: string, input: JsonObject, ctx: ServerContext) => {
-    const sealed = ctx.mcpReq.requestState<{ question: string } | null>();
-    const served = serve({ name, input }, office, (question) =>
-      sealed?.question === question ? answerIn(ctx.mcpReq.inputResponses) : null,
-    );
-    switch (served.kind) {
-      case "read":
-        return says(served.text, ...(served.email ? [noteOn(served.email, site)] : []));
-      case "mistake":
-        return { ...says(served.text), isError: true };
-      case "refused":
-        return says(served.text);
-      case "closed":
-        return says(CLOSED);
-      case "done":
-        return says(...doneNotes(served.text, served.action, served.decision));
-      case "held": {
-        const { question, action, decision } = served;
-        if (!canAsk(ctx)) return says(heldNote(action, decision));
-        const { message, title, yes, no } = questionOf(action, decision, language);
-        const choices = [
-          { const: "yes", title: yes },
-          { const: "no", title: no },
-        ];
-        return inputRequired({
-          inputRequests: {
-            [ANSWER]: inputRequired.elicit({
-              message,
-              requestedSchema: {
-                type: "object",
-                properties: { [ANSWER]: { type: "string", title, oneOf: choices } },
-                required: [ANSWER],
-              },
-            }),
+    // The id of the question comes back through the app. It opens nothing by itself: the desk knows what it has asked.
+    const question = ctx.mcpReq.requestState<unknown>();
+    const said = answerIn(ctx.mcpReq.inputResponses);
+    const served = await desk({ name, input }, typeof question === "string" && said ? { question, answer: said } : null);
+    if (served.kind === "says") return says(served.texts, served.isError);
+    if (!canAsk(ctx)) return says([served.held], false);
+    const { message, title, yes, no } = served.question;
+    const choices = [
+      { const: "yes", title: yes },
+      { const: "no", title: no },
+    ];
+    return inputRequired({
+      inputRequests: {
+        [ANSWER]: inputRequired.elicit({
+          message,
+          requestedSchema: {
+            type: "object",
+            properties: { [ANSWER]: { type: "string", title, oneOf: choices } },
+            required: [ANSWER],
           },
-          requestState: await seal.mint({ question }),
-        });
-      }
-    }
+        }),
+      },
+      requestState: served.id,
+    });
   };
 
   return createMcpHandler(() => {
     const about = { name: "dir3", title: "Dir3", version: "1.0.0", websiteUrl: site };
-    const server = new McpServer(about, { instructions: INSTRUCTIONS, requestState: { verify } });
+    const server = new McpServer(about, { instructions: INSTRUCTIONS });
     for (const { name, description, input_schema } of TOOL_DEFINITIONS) {
       const { title, readOnlyHint } = SHOWN[name as ToolName];
       const inputSchema = fromJsonSchema<JsonObject>(input_schema as JsonSchemaType);
@@ -125,10 +98,13 @@ export function connector({ office, key, language, site }: ConnectorOptions): Mc
   });
 }
 
-const says = (...texts: string[]): CallToolResult => ({ content: texts.map((text) => ({ type: "text", text })) });
+const says = (texts: string[], isError: boolean): CallToolResult => ({
+  content: texts.map((text) => ({ type: "text", text })),
+  ...(isError && { isError }),
+});
 
 /** The owner's answer in what the app has sent back. Only an accepted yes is one. */
-function answerIn(responses: Record<string, unknown> | undefined): Answer | null {
+function answerIn(responses: Record<string, unknown> | undefined): Reply["answer"] | null {
   const response = inputResponse(responses, ANSWER);
   if (response.kind !== "elicit") return null;
   if (response.action === "cancel") return "closed";
