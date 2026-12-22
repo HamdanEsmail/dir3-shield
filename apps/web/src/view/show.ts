@@ -226,6 +226,18 @@ export function headlineOf({ at, letter }: Pick<Stage, "at" | "letter">): "look"
   return !placed || withheld === "everything" ? "whole" : "cut";
 }
 
+/** An answer of the owner that this page has sent. */
+export interface Answered {
+  run: number | null;
+  questionId: string;
+  /** Whether the question was closed by then. */
+  late: boolean;
+}
+
+/** Whether what is said of an answer still belongs to what is up: its question, or its run while no other one is asked. */
+export const isAbout = ({ run, questionId }: Answered, stage: Pick<Stage, "run" | "question">): boolean =>
+  run === stage.run && (!stage.question || stage.question.id === questionId);
+
 /** A clock that stands still while nobody looks, so that nothing is over when a visitor comes back to the page. */
 export function stopwatch(time: () => number, isWatched: () => boolean) {
   let spent = 0;

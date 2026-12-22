@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDeviceOnly, useSession, useView } from "@/live/useSession";
 import { useShow } from "@/live/useShow";
 import type { Locale } from "@/strings";
+import { type Answered, isAbout } from "@/view/show";
 import type { Opening } from "@/view/types";
 import { api } from "../../convex/_generated/api";
 import { ControlRoom } from "./ControlRoom";
@@ -30,10 +31,8 @@ export function LiveRoom({
 
   const turnDeviceOnly = useDeviceOnly(session);
   const answer = useMutation(api.runs.answer);
-  // The question that this page has answered, and whether that was too late. The server's word may come before the page
-  // has taken the question away: until then it stays locked. What was said of it is not said of the next one.
-  const [answered, setAnswered] = useState<{ questionId: string; late: boolean } | null>(null);
-  if (answered && questionId && questionId !== answered.questionId) setAnswered(null);
+  const [sent, setSent] = useState<Answered | null>(null);
+  const answered = sent && isAbout(sent, stage) ? sent : null;
 
   // A question that comes up gets the focus: that is where the keyboard is needed, and a screen reader reads it out. One
   // that the page has brought with it does not: there the visitor begins at the top.
@@ -53,14 +52,15 @@ export function LiveRoom({
       locale={locale}
       guardStandIn={standIn.guard}
       notice={<Notice session={session} broken={broken} locale={locale} />}
-      busy={isBusy("answer") || (answered !== null && answered.questionId === questionId)}
-      late={answered !== null && answered.late}
+      // The server's word may come before the page has taken the question away. Until then it stays locked.
+      busy={isBusy("answer") || (answered !== null && questionId !== null)}
+      late={answered?.late}
       onPlay={() => play()}
       onAnswer={(questionId, said) => {
         if (!key) return;
         const send = async () => {
           const reply = await answer({ key, questionId, answer: said });
-          setAnswered({ questionId, late: reply === "late" });
+          setSent({ run: stage.run, questionId, late: reply === "late" });
         };
         attempt(send, "answer");
       }}

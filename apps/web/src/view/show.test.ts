@@ -8,6 +8,7 @@ import {
   begunAt,
   follow,
   headlineOf,
+  isAbout,
   nothingHeard,
   pace,
   stageOf,
@@ -305,6 +306,15 @@ test("the owner's answer shows at once, however quick they were, and so does the
   p.at(asksAt + 1_200);
   expect(p.hear({ view: { ...waiting(1), phase: "done", question: null, steps: boards.sent.steps, seals: boards.sent.seals } }).phase).toBe("done");
   expect(sent.n).toBe(149);
+});
+
+test("what is said of an answer is not said of another question, nor of another run", () => {
+  const { question } = boards.waiting;
+  const answered = { run: 1, questionId: question!.id, late: true };
+  expect(isAbout(answered, { run: 1, question })).toBe(true);
+  expect(isAbout(answered, { run: 1, question: null })).toBe(true);
+  expect(isAbout(answered, { run: 1, question: { ...question!, id: "another" } })).toBe(false);
+  expect(isAbout(answered, { run: 2, question: null })).toBe(false);
 });
 
 test("a question that was answered elsewhere before it came up here is never asked", () => {
