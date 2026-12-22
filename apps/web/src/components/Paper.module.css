@@ -1,0 +1,45 @@
+.paper {
+  --side: 34px;
+  --pile-edge: color-mix(in srgb, var(--soft) 38%, var(--desk));
+  position: relative;
+  isolation: isolate;
+  padding: 58px var(--side) 0;
+  background: var(--paper);
+  /* It lies on a pile: the edges of two more sheets show under it. */
+  box-shadow:
+    0 1px 0 var(--pile-edge),
+    0 4px 0 -1px var(--paper),
+    0 5px 0 -1px var(--pile-edge),
+    0 8px 0 -2px var(--paper),
+    0 9px 0 -2px var(--pile-edge);
+}
+
+/* Both drawings are masks over one run of colour, so they repeat without a seam at every size. */
+.paper::before,
+.paper::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--paper-lines);
+}
+
+.paper::before {
+  inset: 0 0 auto;
+  height: 46px;
+  mask: url(/paper/band.svg) 50% 0 / 100px 46px repeat-x;
+}
+
+.paper::after {
+  inset: 46px 0 0;
+  opacity: 0.34;
+  mask:
+    linear-gradient(transparent, black 90px),
+    url(/paper/ground.svg) 50% 0 / 280px 164px;
+  mask-composite: intersect;
+}
+
+@media (width < 800px) {
+  .paper {
+    --side: 20px;
+  }
+}

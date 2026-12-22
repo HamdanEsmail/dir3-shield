@@ -1,0 +1,28 @@
+export type Writing = "en" | "ar" | "ar-Latn";
+
+const arabic = /\p{Script=Arabic}/gu;
+const latin = /\p{Script=Latin}/gu;
+/** A digit that stands for an Arabic letter inside a word: 3ala, 7ag, taw9eel, jum3a. */
+const digitAsLetter = /^(?=.*[a-z]{2})(?:[A-Z]?[a-z']*[2356789][a-z']+|[a-z']+[2356789])$/;
+const ordinalOrUnit = /^(?:\d(?:st|nd|rd|th|am|pm|kg|km|cm|mm|ml|gb|mb|pcs|hrs?|min|days?)|mp\d|co\d)$/i;
+const arabizi = new Set("abghi abi akhbarak bukra el fawateer fee fi hal hala inta kel kil kil shlon shu tgool w wa wain yom".split(" "));
+const english = new Set("a and are for from have in is new no not of on our please the this to we with you your".split(" "));
+
+/**
+ * The language of a text as a tag for `lang`: "ar-Latn" is Arabic typed in Latin letters (Arabizi).
+ * It is a guess from letters and a few common words. The page uses it to have texts read aloud in the
+ * right language and to know which ones need their meaning beside them; no decision hangs on it.
+ */
+export function writingOf(text: string): Writing {
+  const arabicLetters = text.match(arabic)?.length ?? 0;
+  const latinLetters = text.match(latin)?.length ?? 0;
+  if (arabicLetters > (arabicLetters + latinLetters) / 4) return "ar";
+
+  let balance = 0;
+  for (const word of text.split(/[^\p{L}\d']+/u)) {
+    if (digitAsLetter.test(word) && !ordinalOrUnit.test(word)) balance += 2;
+    else if (arabizi.has(word.toLowerCase())) balance += 1;
+    else if (english.has(word.toLowerCase())) balance -= 1;
+  }
+  return balance > 1 ? "ar-Latn" : "en";
+}

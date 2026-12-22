@@ -1,0 +1,98 @@
+.desk h2 {
+  margin-bottom: 14px;
+  font: 600 22px/30px var(--font-heading);
+}
+
+.question {
+  --on-ink: color-mix(in srgb, var(--paper) 82%, var(--ink));
+  padding: 22px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.question :focus-visible {
+  outline-color: var(--paper);
+}
+
+.question > :first-child {
+  color: var(--on-ink);
+}
+
+.question h3 {
+  margin: 6px 0 4px;
+  font: 600 29px/38px var(--font-heading);
+}
+
+.to {
+  font-size: 14px;
+  color: var(--on-ink);
+  overflow-wrap: anywhere;
+}
+
+.draft {
+  margin: 14px 0;
+  padding: 13px 15px;
+  background: color-mix(in srgb, var(--paper) 10%, var(--ink));
+  line-height: 23px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.why {
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--paper) 90%, var(--ink));
+}
+
+.answers {
+  display: flex;
+  gap: 10px;
+}
+
+.answers button {
+  flex: 1;
+  min-height: 48px;
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yes {
+  border: 1.5px solid var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.no {
+  border: 1.5px solid color-mix(in srgb, var(--paper) 55%, var(--ink));
+  background: none;
+}
+
+/* No open question */
+
+.quiet {
+  padding: 22px;
+  border: 1px solid color-mix(in srgb, var(--soft) 30%, var(--desk));
+}
+
+.quiet h3 {
+  font: 600 20px/28px var(--font-heading);
+}
+
+.quiet p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.quiet button {
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,61 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 9px;
+}
+
+.head h2 {
+  font: 600 18px/24px var(--font-heading);
+}
+
+.head p {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border-top: 1.5px solid var(--ink);
+}
+
+.steps ol {
+  display: contents;
+}
+
+/* The padding does not count, so the texts of all steps are equally wide. */
+.steps li,
+.now {
+  box-sizing: content-box;
+  flex: 1 1 130px;
+  padding-block: 11px 4px;
+  padding-inline: 16px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--soft) 26%, var(--desk));
+}
+
+.steps li:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+.steps li:last-child:is(ol:only-child > *),
+.now {
+  padding-inline-end: 0;
+}
+
+.did {
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.note,
+.now {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}

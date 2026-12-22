@@ -1,0 +1,45 @@
+import { useId } from "react";
+import { type Locale, stringsFor } from "@/strings";
+import { stepOf } from "@/view/steps";
+import type { ControlRoomView } from "@/view/types";
+import styles from "./Activity.module.css";
+import { Mark } from "./Mark";
+
+/** What the assistant did in this run, step by step, and whether its answers are live. */
+export function Activity({ view, locale }: { view: ControlRoomView; locale: Locale }) {
+  const s = stringsFor(locale);
+  const title = useId();
+  const { phase, mode, standIn, notice, steps, letter } = view;
+
+  const source = standIn ? s.activity.standIn : mode === "recorded" ? s.activity.recorded : mode && s.activity.live;
+  const now = phase === "playing" && letter && !letter.check ? s.activity.checking : s.phase[phase];
+
+  return (
+    <section className={styles.activity} aria-labelledby={title} data-testid="activity">
+      <div className={styles.head}>
+        <h2 id={title}>{s.activity.title}</h2>
+        {source && (
+          <p>
+            {notice === "live_failed" && `${s.activity.liveFailed} `}
+            {source}
+          </p>
+        )}
+      </div>
+      <div className={styles.steps} aria-live="polite">
+        <ol data-testid="steps">
+          {steps.map((entry) => {
+            const { mark, state, did, note } = stepOf(entry, steps, locale);
+            return (
+              <li key={entry.n}>
+                <Mark state={mark}>{state}</Mark>
+                <p className={styles.did}>{did}</p>
+                <p className={styles.note}>{note}</p>
+              </li>
+            );
+          })}
+        </ol>
+        {(phase === "idle" || phase === "playing") && <p className={styles.now}>{now}</p>}
+      </div>
+    </section>
+  );
+}

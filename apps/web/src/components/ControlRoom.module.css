@@ -1,0 +1,122 @@
+.room {
+  --page: 1440px;
+  --inbox: 300px;
+  --edge: 28px;
+  min-height: 100dvh;
+}
+
+.main {
+  display: grid;
+  grid-template: auto auto auto 1fr / var(--inbox) minmax(0, 740px) minmax(320px, 1fr);
+  grid-template-areas:
+    "inbox letter   desk"
+    "inbox letter   record"
+    "inbox activity record"
+    "inbox .        record";
+  max-width: var(--page);
+  margin-inline: auto;
+}
+
+.wide {
+  display: contents;
+}
+
+.inbox {
+  grid-area: inbox;
+  padding-top: 26px;
+}
+
+.letter {
+  grid-area: letter;
+  padding: 26px 20px 0;
+}
+
+.activity {
+  grid-area: activity;
+  padding: 20px 20px 24px;
+}
+
+.desk {
+  grid-area: desk;
+  padding: 26px var(--edge) 0;
+}
+
+.record {
+  grid-area: record;
+  padding: 24px var(--edge);
+}
+
+/* The page's name, for those who hear the page instead of seeing it */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A small laptop or a tablet: the inbox beside one wide column */
+@media (width < 1200px) {
+  .room {
+    --inbox: 260px;
+    --edge: 20px;
+  }
+
+  .main {
+    grid-template: auto / var(--inbox) minmax(0, 1fr);
+  }
+
+  .inbox {
+    grid-area: 1 / 1;
+  }
+
+  .wide {
+    display: flex;
+    grid-area: 1 / 2;
+    flex-direction: column;
+    max-width: 780px;
+  }
+
+  .desk {
+    order: 1;
+  }
+
+  .desk[data-open] {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+
+  .activity {
+    order: 2;
+  }
+
+  .record {
+    order: 3;
+  }
+}
+
+/* A phone: one column, and an open question stays at the lower edge */
+@media (width < 800px) {
+  .main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wide {
+    display: contents;
+  }
+
+  .desk[data-open] {
+    order: 5;
+  }
+
+  .inbox {
+    order: 3;
+  }
+
+  .record {
+    order: 4;
+  }
+}

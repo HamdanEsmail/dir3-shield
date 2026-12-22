@@ -1,0 +1,35 @@
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mark[data-state="stopped"] {
+  color: var(--stop);
+}
+
+.mark svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.mark[data-state="checking"] .line {
+  stroke-linecap: round;
+}
+
+.solid {
+  fill: currentColor;
+  stroke: none;
+}
+
+.cut {
+  stroke: var(--paper);
+  stroke-width: 2.2;
+}

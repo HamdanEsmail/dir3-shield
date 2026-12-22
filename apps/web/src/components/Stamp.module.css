@@ -1,0 +1,62 @@
+.stamp {
+  --tilt: -7deg;
+  width: 272px;
+  color: var(--ink);
+  mix-blend-mode: multiply;
+  transform: rotate(var(--tilt));
+}
+
+:global([dir="rtl"]) .stamp {
+  --tilt: 7deg;
+}
+
+.stamp[data-state="stopped"] {
+  color: var(--stop);
+}
+
+.stamp svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.frame,
+.inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+}
+
+.inner {
+  stroke-width: 2;
+}
+
+.stamp text {
+  direction: ltr;
+  fill: currentColor;
+  font-family: var(--font-heading);
+  text-anchor: middle;
+}
+
+.stamp .name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stamp .arabic {
+  font-weight: 700;
+}
+
+.stamp .latin {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.stamp .date {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+}
