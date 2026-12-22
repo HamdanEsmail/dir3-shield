@@ -421,7 +421,7 @@
   .grid tr {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 6px 10px;
+    gap: 6px 8px;
     padding: 10px var(--in);
     border-top: 1px solid var(--line);
   }
@@ -434,8 +434,8 @@
 
   .grid thead th {
     padding: 0;
-    font-size: 13px;
-    line-height: 16px;
+    font-size: 12px;
+    line-height: 15px;
   }
 
   .grid thead td,
