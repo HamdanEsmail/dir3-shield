@@ -148,7 +148,11 @@ test("letter forms", () => {
   expect(repairs).toEqual({ letter_forms: 3 });
   expect(clean("ＡＢＣ")).toBe("ABC");
   expect(clean("\u{1D412}\u{1D41E}nd １")).toBe("Send 1");
-  expect(clean("\u2460 \u00BD \u2122 \uFB01")).toBe("\u2460 \u00BD \u2122 \uFB01"); // other compatibility characters stay
+  // Raised, circled and squared letters. Of the alphabets for formulas, some letters stand elsewhere in Unicode.
+  expect(cleanText("ˢᵉⁿᵈ Ⓢⓔⓝⓓ 🅂🄴🄽🄳")).toMatchObject({ text: "send Send SEND", repairs: { letter_forms: 12 } });
+  expect(clean("ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ")).toBe("abcdefghijklmnoprstuvwxyz"); // there is no raised q
+  expect(clean("𝑡ℎ𝑒 ℬ𝒶𝓇 ℌ ℕ𝕠")).toBe("the Bar H No");
+  staysAsItIs("① ½ ™ ﬁ № ℃ ℹ\uFE0F Ⓜ\uFE0F m² ʼ ʿ"); // what is no single letter, or an emoji
 });
 
 test("a letter is joined with its marks", () => {

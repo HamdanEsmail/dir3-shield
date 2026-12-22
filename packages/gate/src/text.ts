@@ -188,14 +188,21 @@ function withReadableTags(traced: Traced, count: Count, hidden: HiddenText[]): T
   });
 }
 
+/** Arabic letters as they look inside a word, full-width signs, and the alphabets for formulas. */
 const LETTER_FORM = /[\uFB50-\uFDFF\uFE70-\uFEFC\uFF01-\uFF5E\u{1D400}-\u{1D7FF}]/gu;
+/** Signs among which there are raised, lowered, circled and squared letters, and the rest of those alphabets. */
+const LETTER_SIGN =
+  /(?!\p{Extended_Pictographic})[\u02B0-\u02E4\u1D2C-\u1D6A\u1D9B-\u1DBF\u2071\u207F\u2090-\u209C\u2100-\u214F\u2160-\u217F\u24B6-\u24E9\u{1F130}-\u{1F149}]/gu;
 
 function withPlainForms(traced: Traced, count: Count): Traced {
-  return rewrite(traced, LETTER_FORM, (found) => {
+  const toPlain = (isWanted: RegExp) => (found: string) => {
     const plain = found.normalize("NFKC");
-    if (plain !== found) count("letter_forms", 1);
+    if (plain === found || !isWanted.test(plain)) return found;
+    count("letter_forms", 1);
     return plain;
-  });
+  };
+  // "½", "™" and the like stay: a sign becomes a letter only when it is one.
+  return rewrite(rewrite(traced, LETTER_FORM, toPlain(/./)), LETTER_SIGN, toPlain(/^[a-z]$/i));
 }
 
 const STRETCH = /\u0640[\u0640\p{M}]{0,9999}/gu;
