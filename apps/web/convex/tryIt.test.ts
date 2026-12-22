@@ -40,6 +40,7 @@ test("the guard's verdict comes back as a letter, and the record gets a seal wit
       method: "POST",
       path: "/check",
       authorization: `Bearer ${GUARD_TOKEN}`,
+      betas: [],
       body: { text: `\n\n${TEXT}` },
     },
   ]);

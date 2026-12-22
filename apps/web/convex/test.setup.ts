@@ -50,6 +50,8 @@ export interface Request {
   method: string;
   path: string;
   authorization: string | null;
+  /** Anthropic's beta features that the request asks for. */
+  betas: string[];
   body: JsonObject;
 }
 
@@ -71,11 +73,13 @@ export function services({ guard, claude }: { guard?: Service; claude?: Service 
     const { hostname, pathname } = new URL(url);
     const service = { "guard.test": guard, "claude.test": claude }[hostname];
     if (!service) throw new TypeError(`no service at ${hostname}`);
+    const headers = new Headers(init.headers);
     const request: Request = {
       to: hostname === "guard.test" ? "guard" : "claude",
       method: init.method ?? "GET",
       path: pathname,
-      authorization: new Headers(init.headers).get("authorization"),
+      authorization: headers.get("authorization"),
+      betas: headers.get("anthropic-beta")?.split(",") ?? [],
       body: typeof init.body === "string" ? JSON.parse(init.body) : {},
     };
     requests.push(request);

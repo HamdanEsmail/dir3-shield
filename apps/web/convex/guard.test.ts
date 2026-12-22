@@ -60,10 +60,10 @@ test("a Space answers in two calls", async () => {
   const requests = services({ guard: space(stream) });
   vi.stubEnv("GUARD_KIND", "space");
   expect(await guardPort(env)("نص")).toEqual(RESULT);
-  const authorization = `Bearer ${GUARD_TOKEN}`;
+  const headers = { authorization: `Bearer ${GUARD_TOKEN}`, betas: [] };
   expect(requests).toEqual([
-    { to: "guard", method: "POST", path: "/gradio_api/call/check", authorization, body: { data: ["نص"] } },
-    { to: "guard", method: "GET", path: "/gradio_api/call/check/e7", authorization, body: {} },
+    { to: "guard", method: "POST", path: "/gradio_api/call/check", ...headers, body: { data: ["نص"] } },
+    { to: "guard", method: "GET", path: "/gradio_api/call/check/e7", ...headers, body: {} },
   ]);
 });
 

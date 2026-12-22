@@ -32,11 +32,29 @@ async function playToQuestion(t: Backend) {
 const answer = (t: Backend, questionId: string, yesOrNo: "yes" | "no") =>
   t.mutation(api.runs.answer, { key: KEY, questionId, answer: yesOrNo });
 
-/** Claude over the network, saying what the recordings say. Every such call costs 180 millionths of a dollar. */
-const replay = async ({ body }: Request): Promise<Response> => {
-  const { message } = await recordedAnswers(answers)({ purpose: "assistant", betas: [], body });
+/** Claude over the network, saying what the recordings say. */
+const replay = async ({ betas, body }: Request): Promise<Response> => {
+  const { message } = await recordedAnswers(answers)({ purpose: "assistant", betas, body });
   return Response.json({ ...message, usage: { input_tokens: 1_500, output_tokens: 60 } });
 };
+
+/** What such a call costs, in millionths of a dollar. Only the judge is a Sonnet. */
+const costOf = ({ body }: Request): number => (body.model === "claude-sonnet-5-5" ? 3_600 : 180);
+
+/** A Claude that waits with its answer while `isSlow`, until `release` is called. */
+function slowClaude() {
+  const claude = { isSlow: false, release: () => {}, requests: [] as Request[] };
+  const wait = (request: Request) =>
+    new Promise<Response>((resolve) => {
+      claude.release = () => {
+        claude.isSlow = false;
+        resolve(replay(request));
+      };
+    });
+  claude.requests = services({ claude: (request) => (claude.isSlow ? wait(request) : replay(request)) });
+  return claude;
+}
+
 const fails = () => Response.json({ error: { type: "api_error", message: "x" } }, { status: 500 });
 
 const QUESTION_STEPS = ["email_stopped", "action_allowed", "action_held"];
@@ -119,13 +137,8 @@ test("a second or late answer changes nothing", async () => {
 });
 
 test("a step that finishes after a restart changes nothing", async () => {
-  let answerLate = () => {};
-  services({
-    claude: (request) =>
-      new Promise((resolve) => {
-        answerLate = () => resolve(replay(request));
-      }),
-  });
+  const claude = slowClaude();
+  claude.isSlow = true;
   const t = backend();
   await play(t);
   await vi.advanceTimersByTimeAsync(1_000); // the live run waits for Claude
@@ -138,7 +151,7 @@ test("a step that finishes after a restart changes nothing", async () => {
   const before = [await look(t), await record(t)];
   expect(before[0]).toMatchObject({ phase: "playing", mode: "recorded", steps: [{ kind: "email_stopped" }] });
 
-  answerLate();
+  claude.release();
   await vi.advanceTimersByTimeAsync(0);
   const { sessionId, revision } = old;
   const event = { kind: "owner_yes", data: {} };
@@ -169,7 +182,7 @@ test("a live run asks Claude and settles what it cost", async () => {
 
   expect(requests.length).toBeGreaterThan(2);
   const [spent] = await t.run((ctx) => ctx.db.query("spend").collect());
-  expect(spent.microUsd).toBe(requests.length * 180);
+  expect(spent.microUsd).toBe(requests.map(costOf).reduce((sum, cost) => sum + cost));
 });
 
 test("a live call that fails starts again from the recording", async () => {
@@ -300,27 +313,18 @@ test("a question that is open when the switch ends the run cannot be answered an
 });
 
 test("an answer of Claude that comes after the switch has ended the run changes nothing", async () => {
-  let isSlow = false;
-  let answerLate = () => {};
-  const requests = services({
-    claude: (request) => {
-      if (!isSlow) return replay(request);
-      return new Promise((resolve) => {
-        answerLate = () => resolve(replay(request));
-      });
-    },
-  });
+  const claude = slowClaude();
   const t = backend();
   await answer(t, await playToQuestion(t), "yes");
-  isSlow = true;
-  requests.length = 0;
+  claude.isSlow = true;
+  claude.requests.length = 0;
   await vi.advanceTimersByTimeAsync(1_000);
-  expect(requests).toHaveLength(1);
+  expect(claude.requests).toHaveLength(1);
 
   await t.mutation(api.sessions.deviceOnly, { key: KEY, on: true });
   const before = [await look(t), await record(t)];
   expect(before[0]).toMatchObject({ phase: "failed", failure: "device_only" });
-  answerLate();
+  claude.release();
   await finish(t);
   expect([await look(t), await record(t)]).toEqual(before);
 });
