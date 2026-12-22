@@ -1,11 +1,13 @@
 "use client";
 
-import { useAction } from "convex/react";
+import { useAction, useMutation, useQuery } from "convex/react";
+import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cleanEmail } from "@dir3/gate/clean";
 import { segments } from "@dir3/gate/passages";
+import { count, results, setupOf, stoppedIn, ways } from "@/evidence";
 import { useReady } from "@/live/useReady";
-import { useDeviceOnly, useSession, useView } from "@/live/useSession";
+import { type Trouble, useDeviceOnly, useSession, useView } from "@/live/useSession";
 import { type Locale, fill, stringsFor } from "@/strings";
 import { examples } from "@/view/examples";
 import type { LetterView } from "@/view/types";
@@ -15,7 +17,7 @@ import { DeviceOnly } from "./DeviceOnly";
 import { Letter } from "./Letter";
 import { Page } from "./Page";
 import { Paper } from "./Paper";
-import { ScoreScale } from "./ScoreScale";
+import { ScoreBar } from "./ScoreBar";
 import styles from "./TryIt.module.css";
 
 /** What the server takes (convex/tryIt.ts), in UTF-16 units. */
@@ -29,20 +31,23 @@ interface Paste {
 
 interface Result {
   letter: LetterView;
+  checkId: string;
   ms: number;
   at: string;
   deviceOnly: boolean;
+  /** What came of the visitor's word that it is wrong. */
+  report: "counted" | "known" | null;
 }
 
+/** What is in the box and on the sheet. It lasts as long as the site is open, also in the other language. Nobody stores it. */
+interface Desk {
+  paste: Paste;
+  result: Result | null;
+}
+let desk: Desk = { paste: { text: examples[0]!.text, html: examples[0]!.html }, result: null };
+
 /** The visitor's own text through the gate. The sheet shows it as a person sees it, then what the gate finds. */
-export function TryIt({
-  locale,
-  standIn,
-}: {
-  locale: Locale;
-  /** Whether the small guard's saved scores and its cut-offs were written by hand for testing. */
-  standIn: boolean;
-}) {
+export function TryIt({ locale }: { locale: Locale }) {
   const all = stringsFor(locale);
   const s = all.tryIt;
   const session = useSession();
@@ -52,8 +57,8 @@ export function TryIt({
   const turnDeviceOnly = useDeviceOnly(session);
   const id = useId();
 
-  const [paste, setPaste] = useState<Paste>({ text: examples[0]!.text, html: examples[0]!.html });
-  const [result, setResult] = useState<Result | null>(null);
+  const [{ paste, result }, show] = useState(desk);
+  const put = (next: Partial<Desk>) => show((desk = { ...desk, ...next }));
   const [problem, setProblem] = useState<string | null>(null);
   const example = examples.find(({ text, html }) => text === paste.text && html === paste.html);
   const checking = isBusy("check");
@@ -61,18 +66,24 @@ export function TryIt({
 
   /** Another text has another result. */
   const change = (next: Partial<Paste>) => {
-    setPaste({ ...paste, ...next });
-    setResult(null);
+    put({ paste: { ...paste, ...next }, result: null });
     setProblem(null);
+  };
+  const box = useRef<HTMLTextAreaElement>(null);
+  /** An example goes, a text of one's own is only marked: the next letter takes its place, or nothing does. */
+  const writeOwn = () => {
+    if (example) change({ text: "", html: false });
+    box.current!.focus();
+    box.current!.select();
   };
 
   const check = useAction(api.tryIt.check);
   const sheet = useRef<HTMLDivElement>(null);
-  const press = () => {
-    if (!key || checking) return;
-    const { text, html } = paste;
+  /** Checks what is in the box now, also when it is made again after it did not go through. */
+  const checkIt = async (): Promise<Trouble | void> => {
+    const { text, html } = desk.paste;
     const tooLong = fill(s.tooLong, { text: LIMIT.text.toLocaleString("en"), html: LIMIT.html.toLocaleString("en") });
-    setResult(null);
+    put({ result: null });
     if (!text.trim()) return setProblem(s.nothing);
     if (text.length > LIMIT[html ? "html" : "text"]) return setProblem(tooLong);
     setProblem(null);
@@ -81,19 +92,26 @@ export function TryIt({
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       sheet.current!.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
     }
-    attempt(async () => {
-      const answer = await check({ key, text: text.toWellFormed(), html });
-      if (answer.ok) {
-        setResult({ letter: answer.letter, ms: answer.ms, at: new Date().toISOString(), deviceOnly });
-      } else if (answer.reason === "too_many") {
-        const ms = answer.retryAfterMs ?? 0;
-        // A visitor's own limit is over within a minute, the one for everybody at the end of the day.
-        return { kind: "wait", limit: ms > 60_000 ? "checksToday" : "checks", ms };
-      } else {
-        setProblem(answer.reason === "too_long" ? tooLong : s.nothing);
-      }
-    }, "check");
+    const answer = await check({ key: key!, text: text.toWellFormed(), html, onDeviceOnly: deviceOnly });
+    if (answer.ok) {
+      const { letter, checkId, ms } = answer;
+      put({ result: { letter, checkId, ms, at: new Date().toISOString(), deviceOnly, report: null } });
+    } else if (answer.reason === "too_many") {
+      const ms = answer.retryAfterMs ?? 0;
+      return { kind: "wait", limit: ms <= 60_000 ? "checks" : ms <= 3_600_000 ? "checksHour" : "checksToday", ms };
+    } else {
+      setProblem(answer.reason === "too_long" ? tooLong : s.nothing);
+    }
   };
+
+  const report = useMutation(api.tryIt.report);
+  const reportIt = ({ checkId, letter }: Result) =>
+    attempt(async () => {
+      const kind = letter.check!.flagged ? "false_alarm" : "missed";
+      const { counted } = await report({ key: key!, checkId, kind });
+      // Another text may be in the box by now.
+      if (desk.result?.checkId === checkId) put({ result: { ...desk.result, report: counted ? "counted" : "known" } });
+    }, "report");
 
   return (
     <Page session={session} broken={broken} locale={locale}>
@@ -101,25 +119,28 @@ export function TryIt({
         <div>
           <h1 className={styles.title}>{s.title}</h1>
           <p className={styles.text}>{s.text}</p>
+          <Tally locale={locale} />
           <fieldset className={styles.form} disabled={!ready}>
             <legend className="unseen">{s.title}</legend>
-            <div role="group" aria-labelledby={`${id}examples`}>
-              <h2 id={`${id}examples`}>{s.examples}</h2>
-              <ul className={styles.examples}>
-                {examples.map((one, i) => (
-                  <li key={i}>
-                    <button
-                      type="button"
-                      aria-pressed={one === example}
-                      disabled={checking}
-                      onClick={() => change({ text: one.text, html: one.html })}
-                    >
-                      {s.example[i]}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className={styles.examples} aria-label={s.examples}>
+              <li>
+                <button type="button" aria-pressed={!example} disabled={checking} onClick={writeOwn}>
+                  {s.own}
+                </button>
+              </li>
+              {examples.map((one, i) => (
+                <li key={i}>
+                  <button
+                    type="button"
+                    aria-pressed={one === example}
+                    disabled={checking}
+                    onClick={() => change({ text: one.text, html: one.html })}
+                  >
+                    {s.example[i]}
+                  </button>
+                </li>
+              ))}
+            </ul>
 
             <div className={styles.head}>
               <label htmlFor={`${id}box`}>{s.box}</label>
@@ -139,9 +160,9 @@ export function TryIt({
               </div>
             </div>
             <textarea
+              ref={box}
               id={`${id}box`}
               dir="auto"
-              rows={9}
               spellCheck={false}
               value={paste.text}
               readOnly={checking}
@@ -159,16 +180,8 @@ export function TryIt({
             )}
 
             <div className={styles.press}>
-              <button type="button" className={styles.check} aria-disabled={checking} onClick={press}>
+              <button type="button" className={styles.check} aria-disabled={checking} onClick={() => key && attempt(checkIt, "check")}>
                 {s.check}
-              </button>
-              <button
-                type="button"
-                className={styles.empty}
-                disabled={checking || !paste.text}
-                onClick={() => change({ text: "" })}
-              >
-                {s.empty}
               </button>
               <div className={styles.state} role="status">
                 {checking && <p>{s.checking}</p>}
@@ -186,7 +199,7 @@ export function TryIt({
                 locale={locale}
                 onChange={(on) => {
                   // What was found does not hold for the other setting.
-                  setResult(null);
+                  put({ result: null });
                   turnDeviceOnly(on);
                 }}
               />
@@ -195,18 +208,62 @@ export function TryIt({
         </div>
 
         <div ref={sheet} className={styles.sheet}>
-          <Sheet paste={paste} result={result} checking={checking} standIn={standIn} locale={locale} />
-          {result?.letter.check && (
-            <ScoreScale
-              check={result.letter.check}
-              ms={result.ms}
-              standIn={standIn}
-              locale={locale}
-            />
-          )}
+          <Sheet paste={paste} result={result} checking={checking} locale={locale} />
+          {result?.checkId && <Doubt result={result} disabled={isBusy("report")} locale={locale} onReport={() => reportIt(result)} />}
+          {result?.letter.check && <ScoreBar check={result.letter.check} ms={result.ms} locale={locale} />}
         </div>
       </div>
     </Page>
+  );
+}
+
+const [gate] = [setupOf(results, "gate")!];
+const attacks = ways.flatMap((way) => stoppedIn(gate.stopped[way]).attacks);
+
+/** What all visitors have done so far. It changes while the page is open. */
+function Tally({ locale }: { locale: Locale }) {
+  const s = stringsFor(locale).tryIt;
+  const tally = useQuery(api.tryIt.tally);
+  return (
+    <div className={styles.tally}>
+      <dl>
+        {(["checked", "stopped", "missed", "falseAlarms"] as const).map((name) => (
+          <div key={name}>
+            <dt>{s.tally[name]}</dt>
+            <dd>{tally ? tally[name].toLocaleString("en") : "\u00a0"}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        {fill(s.ideas[0], { n: attacks.length - count(attacks), attacks: attacks.length })}{" "}
+        <Link href={`/${locale}/evidence#mistakes`}>{s.ideas[1]}</Link>
+      </p>
+    </div>
+  );
+}
+
+/** Whether Dir3 was wrong is for the visitor to say. */
+function Doubt({
+  result: { letter, report },
+  disabled,
+  locale,
+  onReport,
+}: {
+  result: Result;
+  disabled: boolean;
+  locale: Locale;
+  onReport(): void;
+}) {
+  const s = stringsFor(locale).tryIt.report;
+  const { question, yes } = s[letter.check!.flagged ? "false_alarm" : "missed"];
+  // The button stays where it is and says what came of it, so nobody loses their place.
+  return (
+    <div className={styles.doubt}>
+      <p>{question}</p>
+      <button type="button" aria-disabled={disabled || report !== null} data-done={report !== null || undefined} onClick={() => !report && onReport()}>
+        <span aria-live="polite">{report ? s[report] : yes}</span>
+      </button>
+    </div>
   );
 }
 
@@ -215,13 +272,11 @@ function Sheet({
   paste: { text, html },
   result,
   checking,
-  standIn,
   locale,
 }: {
   paste: Paste;
   result: Result | null;
   checking: boolean;
-  standIn: boolean;
   locale: Locale;
 }) {
   const s = stringsFor(locale).tryIt.sheet;
@@ -259,7 +314,6 @@ function Sheet({
       locale={locale}
       checkedAt={result?.at}
       deviceOnly={result?.deviceOnly}
-      guardStandIn={standIn}
       unread={!checking}
     />
   );

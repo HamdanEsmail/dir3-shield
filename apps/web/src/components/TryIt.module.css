@@ -16,25 +16,57 @@
   line-height: 27px;
 }
 
+/* What has come of it so far */
+
+.tally {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.tally dl {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 10px;
+  padding-block: 9px 10px;
+  border-block: 1px solid color-mix(in srgb, var(--soft) 34%, var(--desk));
+}
+
+.tally dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.tally dt {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--soft);
+}
+
+.tally dd {
+  font: 600 calc(22px - var(--heading-less)) / 30px var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.tally a {
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
 /* The form */
 
 .form {
   min-width: 0;
-  margin: 24px 0 0;
+  margin: 20px 0 0;
   padding: 0;
   border: 0;
 }
 
-.form h2 {
-  font-size: calc(18px - var(--heading-less));
-  line-height: 24px;
-}
-
 .examples {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  margin-top: 8px;
 }
 
 .examples button {
@@ -95,7 +127,8 @@
 .form textarea {
   display: block;
   width: 100%;
-  min-height: 160px;
+  height: 186px;
+  min-height: 118px;
   padding: 12px 14px;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-control);
@@ -143,22 +176,6 @@
   cursor: progress;
 }
 
-.empty {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
-
-.empty:disabled {
-  color: var(--soft);
-  text-decoration: none;
-  cursor: default;
-}
-
 .state {
   flex: 1 1 100%;
   font-size: 14px;
@@ -186,6 +203,36 @@
   scroll-margin-top: 12px;
 }
 
+.doubt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.doubt p {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.doubt button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* It has done its work. */
+.doubt button[data-done] {
+  border-style: dashed;
+  background: none;
+  opacity: 1;
+  cursor: default;
+}
+
 .nothing {
   padding: 40px 0 90px;
 }
@@ -210,11 +257,6 @@
   .title {
     font-size: calc(36px - var(--heading-less));
   }
-
-  .examples {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
 }
 
 @media (width < 800px) {
@@ -229,18 +271,43 @@
   }
 
   .sides {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sheet {
     margin-inline: -10px;
   }
 
-  .sheet > section {
+  .sheet > section,
+  .doubt {
     margin-inline: 10px;
   }
 
   .check {
     flex: 1 1 100%;
+  }
+
+  /* One row, which runs out over the edge of the page. A part of the next one shows that there is more. */
+  .examples {
+    display: flex;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+
+  .examples li {
+    flex: none;
+  }
+
+  .examples button {
+    white-space: nowrap;
+  }
+
+  /* Safari enlarges the page for a field with smaller letters. */
+  .form textarea {
+    height: 142px;
+    font-size: 16px;
   }
 }

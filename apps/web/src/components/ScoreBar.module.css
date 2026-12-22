@@ -1,0 +1,160 @@
+.score {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.score h2 {
+  font-size: calc(22px - var(--heading-less));
+  line-height: 30px;
+  color: var(--ink);
+}
+
+.score .said {
+  margin: 2px 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 25px;
+  color: var(--ink);
+}
+
+.chart {
+  --towards-start: -1;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+:global([dir="rtl"]) .chart {
+  --towards-start: 1;
+}
+
+/* The email stands on the bar. Its point is at the score, and the tag over it stays on the page at both ends. */
+.yours {
+  position: relative;
+  height: 44px;
+  color: var(--paper);
+}
+
+.yours span {
+  position: absolute;
+  bottom: 9px;
+  inset-inline-start: calc(var(--at) * 100%);
+  translate: calc(var(--towards-start) * (10px + var(--at) * (100% - 20px))) 0;
+  padding: 4px 13px;
+  border-radius: var(--radius-tag);
+  background: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.yours::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: calc(var(--at) * 100% - 7px);
+  width: 14px;
+  height: 10px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* It comes from the middle, where nothing is decided, and goes to its side. */
+@property --at {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yours {
+    animation: decide 1100ms cubic-bezier(0.45, 0, 0.12, 1) 350ms backwards;
+  }
+}
+
+@keyframes decide {
+  from {
+    --at: 0.5;
+  }
+}
+
+.fields {
+  display: flex;
+  height: 38px;
+  background: var(--paper);
+  /* A border would take from the width that the scores are placed on. */
+  outline: 1.5px solid var(--ink);
+  outline-offset: -1.5px;
+}
+
+.fields div {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.fields [data-part="unsure"] {
+  border-inline: 1.5px solid var(--ink);
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 1.2px, transparent 1.2px 6px);
+}
+
+.fields [data-part="unsure"] span {
+  padding: 2px 7px;
+  background: var(--paper);
+}
+
+.fields [data-part="stopped"] {
+  background: var(--stop);
+  color: var(--paper);
+}
+
+/* The emails whose answer is known, one thin line for each */
+.known {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding-top: 8px;
+}
+
+.known div {
+  position: relative;
+  height: 18px;
+}
+
+.known svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:global([dir="rtl"]) .known svg {
+  transform: scaleX(-1);
+}
+
+.known path {
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Where no line of their kind stands */
+.known span {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  line-height: 18px;
+}
+
+.known [data-kind="harmless"] span {
+  inset-inline: auto 0;
+}
+
+.known i {
+  position: absolute;
+  inset-block: 0 -2px;
+  inset-inline-start: calc(var(--at) * 100%);
+  border-inline-start: 1.5px dashed var(--soft);
+}

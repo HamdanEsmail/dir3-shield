@@ -2,6 +2,7 @@
 
 import { useConvexConnectionState, useMutation, useQuery_experimental } from "convex/react";
 import type { FunctionReference } from "convex/server";
+import { ConvexError } from "convex/values";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RecordEntry } from "@dir3/gate/types";
 import type { ControlRoomView } from "@/view/types";
@@ -10,8 +11,8 @@ import { api } from "../../convex/_generated/api";
 /** Why something did not happen. The notice under the top bar says it. */
 export type Trouble =
   | { kind: "silent" }
-  | { kind: "failed"; again(): void }
-  | { kind: "wait"; limit: "plays" | "checks" | "checksToday"; ms: number }
+  | { kind: "failed" | "crowded"; again(): void }
+  | { kind: "wait"; limit: "plays" | "checks" | "checksHour" | "checksToday"; ms: number }
   | { kind: "broken" };
 
 /** One thing that a visitor asked for, from the call to what follows from it. It throws when the call is rejected. */
@@ -55,12 +56,20 @@ export function useSession(): Session {
     };
     mark(true);
     setTrouble(null);
+    // Two flows can be under way at once. One that goes through takes back its own words, not those of the other.
+    let said: Trouble | null = null;
+    const say = (next: Trouble | null) => {
+      const before = said;
+      said = next;
+      setTrouble((now) => (next || now === before ? next : now));
+    };
     // A check of the visitor's own text may take its time, and its page says so.
-    const timer = name === "check" ? undefined : setTimeout(() => setTrouble({ kind: "silent" }), SILENCE_MS);
+    const timer = name === "check" ? undefined : setTimeout(() => say({ kind: "silent" }), SILENCE_MS);
     try {
-      setTrouble((await flow()) ?? null);
-    } catch {
-      setTrouble({ kind: "failed", again: () => void attempt(flow, name) });
+      say((await flow()) ?? null);
+    } catch (error) {
+      const isFull = error instanceof ConvexError && error.data === "too_many";
+      say({ kind: isFull ? "crowded" : "failed", again: () => void attempt(flow, name) });
     }
     clearTimeout(timer);
     mark(false);

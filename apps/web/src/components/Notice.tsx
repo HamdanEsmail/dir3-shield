@@ -25,7 +25,7 @@ function Strip({ trouble, locale }: { trouble: Trouble | null; locale: Locale })
             <p>
               {trouble.kind === "wait" ? fill(s[trouble.limit], { wait: waitOf(trouble.ms, locale) }) : s[trouble.kind]}
             </p>
-            {trouble.kind === "failed" && (
+            {"again" in trouble && (
               <button type="button" onClick={trouble.again}>
                 {s.retry}
               </button>

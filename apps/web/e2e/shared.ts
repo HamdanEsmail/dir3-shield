@@ -118,10 +118,19 @@ export async function expectNoSidewaysScroll(page: Page, what: string) {
   expect(await page.evaluate(misfits), what).toEqual([]);
 }
 
-/** What sticks out of the page, and texts that are wider than their box, cut off by a box around them or stamped over. */
+/**
+ * What sticks out of the page, and texts that are wider than their box, cut off by a box around them or stamped over. A
+ * row that can be swiped may run on over the edge.
+ */
 function misfits(): string[] {
   const found: string[] = [];
   const outside = ({ left, right, width }: DOMRect) => width > 0 && (left < -0.5 || right > innerWidth + 0.5);
+  const isSwiped = (element: Element) => {
+    for (let box: Element | null = element.parentElement; box; box = box.parentElement) {
+      if (getComputedStyle(box).overflowX === "auto") return true;
+    }
+    return false;
+  };
 
   // A stamp lies askew and has its corners cut, so its box says too much.
   const frames = [...document.querySelectorAll<SVGPathElement>('[data-testid="stamp"] path:not([role])')];
@@ -135,7 +144,8 @@ function misfits(): string[] {
   };
 
   for (const element of document.body.querySelectorAll("*")) {
-    if (outside(element.getBoundingClientRect())) found.push(`outside the page: ${element.localName}.${element.getAttribute("class")}`);
+    const isOut = outside(element.getBoundingClientRect()) && !isSwiped(element);
+    if (isOut) found.push(`outside the page: ${element.localName}.${element.getAttribute("class")}`);
   }
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -143,7 +153,7 @@ function misfits(): string[] {
     const parent = node.parentElement!;
     if (!node.textContent!.trim() || parent.closest("script, style")) continue;
     // Names of parts for those who hear the page are cut off on purpose.
-    if (getComputedStyle(parent).clipPath === "inset(50%)") continue;
+    if (getComputedStyle(parent).clipPath === "inset(50%)" || isSwiped(parent)) continue;
     const say = (why: string) => found.push(`${why}: ${node!.textContent!.trim().slice(0, 40)}`);
     if (parent.clientWidth && parent.scrollWidth > parent.clientWidth) say("wider than its box");
 

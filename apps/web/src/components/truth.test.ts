@@ -2,7 +2,8 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
 import type { Route } from "@dir3/gate/types";
-import { type Locale, stringsFor } from "@/strings";
+import { cutoffs } from "@dir3/scenes";
+import { type Locale, fill, stringsFor } from "@/strings";
 import { boards } from "@/view/boards";
 import type { Moment, Stage } from "@/view/show";
 import type { LetterView } from "@/view/types";
@@ -10,7 +11,7 @@ import { Activity } from "./Activity";
 import { Desk } from "./Desk";
 import { Inbox } from "./Inbox";
 import { Letter } from "./Letter";
-import { ScoreScale } from "./ScoreScale";
+import { ScoreBar, place } from "./ScoreBar";
 
 // What the page says has to be true in every state, also in those that no board shows.
 
@@ -275,19 +276,39 @@ test.each(locales)("the desk says what Dir3 does until it is needed, and nothing
 
 // The gate stops from `high` on, clears up to `low`, and stops when both are the same number.
 test.each([
-  [0.2, 0.2, 0.8, "cleared"],
-  [0.21, 0.2, 0.8, "unsure"],
+  [0.97, 0.2, 0.8, "stopped"],
   [0.8, 0.2, 0.8, "stopped"],
-  [0.5, 0.5, 0.5, "stopped"],
-  [null, 0.2, 0.8, undefined],
-])("a score of %d between %d and %d is marked as what the gate made of it", (score, low, high, part) => {
-  const scale = createElement(ScoreScale, {
-    check: { ...check, score, low, high }, ms: 100, standIn: false, locale: "en",
-  });
-  const items = renderToStaticMarkup(scale).split("<li").slice(1);
-  expect(items).toHaveLength(low < high ? 3 : 2);
-  const marked = items.filter((item) => item.includes("aria-current")).map((item) => /data-part="(\w+)"/.exec(item)![1]);
-  expect(marked).toEqual(part ? [part] : []);
+  [0.5, 0.2, 0.8, "unsure"],
+  [0.2, 0.2, 0.8, "cleared"],
+  [1, 0.2, 0.8, "stopped"],
+  [0, 0.2, 0.8, "cleared"],
+  // Without Claude there is one limit, and nobody says that the guard was sure.
+  [0.4, 0.4, 0.4, "stoppedAlone"],
+  [0.3, 0.4, 0.4, "clearedAlone"],
+  [null, 0.2, 0.8, "none"],
+] as const)("the words over a score of %d between %d and %d say what the gate made of it", (score, low, high, said) => {
+  for (const locale of locales) {
+    const { score: s } = stringsFor(locale);
+    const html = renderToStaticMarkup(createElement(ScoreBar, { check: { ...check, score, low, high }, ms: 100, locale }));
+    const all = [s.cleared, s.unsure, s.stopped, s.clearedAlone, s.stoppedAlone, s.none];
+    expect(all.filter((text) => html.includes(text))).toEqual([s[said]]);
+    expect(html.match(/data-part/g)?.length ?? 0).toBe(score === null ? 0 : low < high ? 3 : 2);
+  }
+});
+
+test("no score is written as certain, and the email stands on its side of each limit", () => {
+  const { score: s } = stringsFor("en");
+  const { low, high, onDevice } = cutoffs;
+  const bar = (score: number) =>
+    renderToStaticMarkup(createElement(ScoreBar, { check: { ...check, score, low, high }, ms: 100, locale: "en" }));
+  expect(bar(0.9999999)).toContain(fill(s.value, { score: "more than 0.999" }));
+  expect(bar(0.0000001)).toContain(fill(s.value, { score: "less than 0.001" }));
+  expect(bar(0.6412)).toContain(fill(s.value, { score: "0.641" }));
+  expect(bar(0.5)).toContain(fill(s.limits, { low: "0.0085", high: "0.8920" }));
+
+  const inOrder = [0, 1e-9, low / 2, low, onDevice, high, (1 + high) / 2, 1 - 1e-9, 1].map(place);
+  expect(inOrder).toEqual(inOrder.toSorted((a, b) => a - b));
+  expect([inOrder.at(0), inOrder.at(-1)]).toEqual([0, 1]);
 });
 
 test.each(locales)("an email that nobody has asked about is not called under way: %s", (locale) => {

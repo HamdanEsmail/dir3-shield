@@ -48,6 +48,13 @@ test("a record that came broken from the server is not called whole", () => {
   const { check, links } = chainOf(forged, null);
   expect(check).toMatchObject({ ok: false, n: 2 });
   expect(links.map(({ holds }) => holds)).toEqual([true, false, false, false, false]);
+  // Also when only a seal was exchanged, and those after it would fit the old one.
+  for (const field of ["hash", "prev"]) {
+    const exchanged = kept.map((entry) => (entry.n === 3 ? { ...entry, [field]: "0".repeat(64) } : entry));
+    const { check, links } = chainOf(exchanged, null);
+    expect(check).toMatchObject({ ok: false, n: 3 });
+    expect(links.map(({ holds }) => holds)).toEqual([true, true, false, false, false]);
+  }
 });
 
 test("the entry to change is the earliest stopped email, for a forger's reason: it covers something up", () => {
