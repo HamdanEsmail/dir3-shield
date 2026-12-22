@@ -1,0 +1,235 @@
+.sides {
+  display: grid;
+  grid-template: "words form" auto "limits form" 1fr / minmax(0, 1fr) minmax(0, 940px);
+  gap: 34px 56px;
+  align-items: start;
+}
+
+.sides > :nth-child(2) {
+  grid-area: form;
+}
+
+/* Beside the sheet */
+
+.words {
+  grid-area: words;
+}
+
+.words h1 {
+  font-size: 38px;
+  line-height: 48px;
+}
+
+.words p {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.words .pending {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+.limits {
+  grid-area: limits;
+}
+
+.limits h2 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.limits p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--soft);
+}
+
+/* On the sheet */
+
+.heading {
+  font-size: 22px;
+  line-height: 32px;
+}
+
+.targets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 32px;
+  margin: 8px 0 30px;
+}
+
+.targets h3 {
+  font: 400 15px/22px var(--font-interface);
+  word-spacing: normal;
+}
+
+.targets li > p:last-child {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--soft);
+}
+
+.goal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font: 600 26px/38px var(--font-heading);
+  word-spacing: var(--heading-gap);
+}
+
+.goal span {
+  padding: 0 8px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-tag);
+  font: 500 13px/20px var(--font-interface);
+}
+
+/* The whole length stands for all emails. Dashes are an empty place, here and below: the result has to land there. */
+.ruler {
+  position: relative;
+  height: 14px;
+  margin: 8px 0 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.ruler div {
+  position: absolute;
+  inset-block: -7px;
+}
+
+.ruler div,
+.form [data-setup="gate"] td {
+  border: 1.5px dashed var(--ink);
+  background: color-mix(in srgb, var(--ink) 11%, var(--paper));
+}
+
+.form {
+  width: calc(100% + 16px);
+  margin: 10px -8px 0;
+  border-spacing: 8px;
+}
+
+.form th {
+  text-align: start;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.form th span {
+  display: block;
+  font-weight: 400;
+}
+
+.form thead th {
+  width: 15%;
+  vertical-align: top;
+}
+
+.form thead span {
+  font: 400 19px/22px var(--font-letter);
+}
+
+.form tbody span {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--soft);
+}
+
+.form tbody td {
+  height: 58px;
+  border: 1.5px dashed color-mix(in srgb, var(--soft) 60%, var(--paper));
+  background: var(--paper);
+}
+
+.more {
+  margin-top: 12px;
+  padding-bottom: 24px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--soft);
+}
+
+@media (width < 1200px) {
+  .sides {
+    display: block;
+  }
+
+  .words {
+    margin-bottom: 26px;
+  }
+
+  .words p,
+  .limits p {
+    max-width: 680px;
+  }
+
+  .limits {
+    margin-top: 34px;
+  }
+}
+
+@media (width < 800px) {
+  .words h1 {
+    font-size: 29px;
+    line-height: 38px;
+  }
+
+  .sides > :nth-child(2) {
+    margin-inline: -10px;
+  }
+
+  .targets {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* The ways of writing one below the other, then every set-up with its five fields */
+  .form,
+  .form thead,
+  .form tbody,
+  .form th {
+    display: block;
+  }
+
+  .form {
+    width: auto;
+    margin-inline: 0;
+  }
+
+  .form thead td {
+    display: none;
+  }
+
+  .form thead tr {
+    display: grid;
+    gap: 10px;
+  }
+
+  .form thead th {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    width: auto;
+  }
+
+  .form tbody tr {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .form tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .form tbody td {
+    height: 34px;
+  }
+}

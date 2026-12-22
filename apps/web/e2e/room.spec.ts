@@ -1,9 +1,9 @@
-// The control room and the record beyond the story of scene 1: other ways to use them, and when something fails.
+// The four pages beyond the story of scene 1: other ways to use them, other sizes, and when something fails.
 
 import { type Page, expect, test } from "@playwright/test";
 import { inbox as waiting } from "@dir3/scenes";
 import { fill, stringsFor } from "../src/strings";
-import { locales, readScene, seriousFaults } from "./shared";
+import { expectNoSidewaysScroll, locales, readScene, seriousFaults, sizes } from "./shared";
 
 const en = stringsFor("en");
 const ar = stringsFor("ar");
@@ -140,6 +140,53 @@ test("reduced motion: everything is in its place at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   const names = (await all()).map((name) => name.replace(/^.*_/, ""));
   for (const name of ["unfold", "land", "draw"]) expect(names).toContain(name);
+});
+
+test("no sideways scroll", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await play(page);
+
+  for (const locale of locales) {
+    const s = stringsFor(locale);
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      for (const path of paths) {
+        const what = `/${locale}${path} at ${size.width}`;
+        await page.goto(`/${locale}${path}`);
+        await page.evaluate(() => document.fonts.ready);
+        if (path === "") await expect(question(page, s)).toBeVisible();
+        if (path === "/record") await expect(page.getByTestId("chain").getByRole("listitem")).toHaveCount(8);
+        if (path === "/try") {
+          await page.getByRole("radio", { name: s.tryIt.asText }).check();
+          await page.getByRole("textbox", { name: s.tryIt.box }).fill("w".repeat(5000));
+          await expect(page.getByTestId("letter")).toContainText("w".repeat(5000));
+        }
+        await expectNoSidewaysScroll(page, what);
+        if (path === "/record") {
+          await page.getByRole("button", { name: s.recordPage.change }).click();
+          await expectNoSidewaysScroll(page, `${what}, changed`);
+        }
+      }
+    }
+  }
+});
+
+test("the evidence page shows no number but the targets", async ({ page }) => {
+  for (const locale of locales) {
+    const { evidence } = stringsFor(locale);
+    await page.goto(`/${locale}/evidence`);
+    const main = page.getByRole("main");
+    await expect(main).toContainText(evidence.pending);
+    const text = await main.innerText();
+    expect(text.match(/\p{Nd}+(?:[.,]\p{Nd}+)*%?/gu)).toEqual(["90%", "5%", "20%"]);
+    for (const { value } of Object.values(evidence.goal)) {
+      // The word "Target" stands in the same item as its number.
+      await expect(main.getByRole("listitem").filter({ hasText: value })).toContainText(evidence.target);
+    }
+    expect(await seriousFaults(page)).toEqual([]);
+  }
 });
 
 test("every page sends the security headers", async ({ request }) => {

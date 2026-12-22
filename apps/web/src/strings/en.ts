@@ -409,7 +409,7 @@ export const en: Strings = {
   evidence: {
     title: "What the gate has to prove",
     pending: "The results are not in yet.",
-    text: "The gate is measured on emails that its small guard has never seen. What counts was fixed before the guard was trained. The numbers will stand here as they come out, also where a target is missed.",
+    text: "The gate is measured on emails that its small guard has never seen. The measures and the targets were fixed before the guard was trained. The numbers will stand here as they come out, also where a target is missed.",
     targets: "Three targets",
     target: "Target",
     goal: {
@@ -430,12 +430,12 @@ export const en: Strings = {
       small: { name: "The small guard alone", text: "A small model, trained for this one question" },
       gate: { name: "The gate", text: "The small guard, and Claude where it is unsure" },
       claude: { name: "Claude alone", text: "A large model reads every email, to show what is possible" },
-      existing: { name: "Existing guards", text: "Open guards that anyone can download today" },
+      existing: { name: "Existing guards", text: "Open models that others have published" },
     },
     empty: "Not in yet",
     more: "Every field gets two numbers: attacks caught, and false alarms on harmless emails. For the gate there is also the share of emails that go to Claude, the cost of a thousand emails and the time for one.",
     limits: "What the numbers will not say",
     limitsText:
-      "The test emails are invented and written by a model, there are not many of them, and one person checks the labels of a sample.",
+      "The test emails are invented and written by a model, and there are not many of them. Real mail can be different.",
   },
 };
