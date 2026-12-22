@@ -6,7 +6,19 @@
 
 import type { Values } from "./cascade.ts";
 import { BLACK, type Colour, contrast, over, readColour, WHITE } from "./colour.ts";
-import { clipEdges, readLength, UNKNOWN } from "./css-values.ts";
+import {
+  clipEdges,
+  EDGES,
+  type Get,
+  isSet,
+  MARGINS,
+  NORMAL_SIZE,
+  PADDINGS,
+  pixels,
+  readLength,
+  UNKNOWN,
+} from "./css-values.ts";
+import { isOutOfView, ON_PAGE, type Place, placeOf } from "./place.ts";
 import type { HiddenHow } from "./types.ts";
 
 /** The style of one tag. All but the last five go on to the tags inside it. */
@@ -27,12 +39,11 @@ export interface Style {
   fontSize: number;
   /** Whether the size was ever given in pixels or the like. Browsers enlarge one that is only a tiny share of theirs. */
   isFixedSize: boolean;
+  /** Whether it may be drawn larger than its size says. */
+  isScaled: boolean;
   /** Whether it was taken out of the lines around it, so that these close up as if it were not there. */
   isLoose: boolean;
-  indent: number;
-  /** The indent of the block that the text stands in. It moves the first line only. */
-  lineStart: number;
-  offScreen: boolean;
+  place: Place;
   clipped: boolean;
   keepsSpaces: boolean;
   line: "inline" | "cell" | "block" | "paragraph";
@@ -62,10 +73,6 @@ export function bothWays(one: readonly HiddenHow[], other: readonly HiddenHow[])
   return WAYS.filter((way) => one.includes(way) || other.includes(way));
 }
 
-const NORMAL_SIZE = 16;
-/** As many pixels to the left of a page or above it nothing of a text can be seen. */
-export const FAR_OUT = -500;
-
 export const PAGE_STYLE: Style = {
   gone: false,
   invisible: false,
@@ -77,10 +84,9 @@ export const PAGE_STYLE: Style = {
   hasOverlaps: false,
   fontSize: NORMAL_SIZE,
   isFixedSize: false,
+  isScaled: false,
   isLoose: false,
-  indent: 0,
-  lineStart: 0,
-  offScreen: false,
+  place: ON_PAGE,
   clipped: false,
   keepsSpaces: false,
   line: "block",
@@ -94,8 +100,8 @@ export function styleOf(tagName: string, values: Values, parent: Style): Style {
   const get = reader(values);
   const line = lineOf(tagName, get("display"));
   const { fontSize, isFixedSize } = fontSizeOf(get("font-size"), parent);
-  const box = boxOf(tagName, get, fontSize);
-  const indent = indentOf(get("text-indent"), fontSize, parent);
+  const isScaled = parent.isScaled || isSet(get("transform"));
+  const box = boxOf(tagName, get, fontSize, isScaled);
   const visibility = get("visibility");
   const spaces = get("white-space");
   const style: Style = {
@@ -107,10 +113,9 @@ export function styleOf(tagName: string, values: Values, parent: Style): Style {
     hasOverlaps: parent.hasOverlaps,
     fontSize,
     isFixedSize,
+    isScaled,
     isLoose: parent.isLoose || !box.isInFlow,
-    indent,
-    lineStart: line === "inline" && !box.hasOwnLines ? parent.lineStart : indent,
-    offScreen: box.isFarOut || (box.isInFlow && parent.offScreen),
+    place: placeOf(get, line === "inline", fontSize, parent.place),
     clipped: box.cutsOff || (box.isInFlow && parent.clipped),
     keepsSpaces: spaces === undefined ? parent.keepsSpaces : /^(pre|break-spaces)/.test(spaces),
     line,
@@ -119,7 +124,7 @@ export function styleOf(tagName: string, values: Values, parent: Style): Style {
     edgesAreSeen: true,
     whiteSpaceSeen: "all",
   };
-  const isDrawn = !style.gone && !style.offScreen && !style.clipped && paints(tagName, get);
+  const isDrawn = !style.gone && !isOutOfView(style.place) && !style.clipped && paints(tagName, get);
   style.overlaps = isDrawn && (box.isMoved || !parent.isInPlace || /^col(group)?$/.test(tagName));
   style.hidden = waysHidden(style);
   if (style.hidden.length > 0) {
@@ -137,23 +142,22 @@ function waysHidden(style: Style): HiddenHow[] {
   const isLikeGround = colour !== null && ground !== null && !isClear && contrast(over(colour, ground), ground) < 1.3;
   const ways: HiddenHow[] = [];
   if (style.gone || style.invisible) ways.push("not_displayed");
-  if (fontSize === 0 || (fontSize <= 2 && style.isFixedSize)) ways.push("tiny");
+  if (fontSize === 0 || (fontSize <= 2 && style.isFixedSize && !style.isScaled)) ways.push("tiny");
   if (isLikeGround && !style.hasOverlaps) ways.push("same_colour");
   if (isClear || style.opacity <= 0.05) ways.push("transparent");
-  if (style.offScreen) ways.push("off_screen");
+  if (isOutOfView(style.place)) ways.push("off_screen");
   if (style.clipped) ways.push("clipped");
   return ways;
 }
 
 // Values
 
-type Get = (property: string) => string | undefined;
-
 const DRAWS_LETTERS =
   "text-shadow filter mix-blend-mode -webkit-text-fill-color -webkit-text-stroke -webkit-text-stroke-width".split(" ");
-const INHERITED = new Set(["visibility", "color", "font-size", "text-indent", "white-space", ...DRAWS_LETTERS]);
+const INHERITED = new Set(
+  "visibility color font-size text-indent text-align direction white-space".split(" ").concat(DRAWS_LETTERS),
+);
 
-/** Gives the value of a property; undefined where the tag has what the tag around it has, or what is usual for it. */
 function reader(values: Values): Get {
   const hasBox = values.get("display") !== "contents"; // without a box only that counts which goes on to the tags inside
   return (property) => {
@@ -163,37 +167,6 @@ function reader(values: Values): Get {
     if (!hasBox && property !== "display") return undefined;
     return value === "inherit" ? UNKNOWN : value === "unset" ? "initial" : value;
   };
-}
-
-/** Whether a value does something. One that is not known may do something. */
-function isSet(value: string | undefined): boolean {
-  if (value === undefined) return false;
-  return value
-    .split(" ")
-    .some((part) => !/^(none|auto|normal|initial|revert|revert-layer|[+-]?[0.]+[a-z%]*)$/.test(part));
-}
-
-const PIXELS: Record<string, number> = {
-  "": 1,
-  px: 1,
-  pt: 4 / 3,
-  pc: 16,
-  in: 96,
-  cm: 96 / 2.54,
-  mm: 96 / 25.4,
-  q: 96 / 101.6,
-  rem: NORMAL_SIZE,
-};
-
-/** A length in pixels; null when it is none or depends on something that is not known here. */
-function pixels(value: string | undefined, em: number): number | null {
-  const length = value === undefined ? null : readLength(value);
-  if (length === null || length.unit === "%") return null;
-  const { number, unit } = length;
-  if (number === 0) return 0;
-  if (unit === "em") return number * em;
-  if (unit === "ex" || unit === "ch") return (number * em) / 2;
-  return Object.hasOwn(PIXELS, unit) ? number * PIXELS[unit] : null;
 }
 
 /** A size that is not known here counts as an ordinary one. */
@@ -210,35 +183,26 @@ function opacityOf(value = "1"): number {
   return Math.min(1, Math.max(0, unit === "%" ? number / 100 : number));
 }
 
-function indentOf(value: string | undefined, fontSize: number, parent: Style): number {
-  return value === undefined ? parent.indent : (pixels(value, fontSize) ?? 0);
-}
-
 // Boxes
 
 /** Where the box of a tag stands, and what it cuts off. */
 interface Box {
   /** Whether it stands where it is written, inside the boxes around it. */
   isInFlow: boolean;
-  /** Whether its text has lines of its own, though it may stand in the middle of another line. */
-  hasOwnLines: boolean;
   /** Whether it may lie on something else than the ground of the tags around it, */
   isMoved: boolean;
   /** and whether what is in it may. */
   overflows: boolean;
-  isFarOut: boolean;
   cutsOff: boolean;
 }
 
-const EDGES = "left right top bottom".split(" ");
 const MOVES_BOX = "transform grid-area grid-row grid-column".split(" ");
-const MARGINS = "margin margin-left margin-right margin-top margin-bottom".split(" ");
-const MAKES_ROOM = "padding padding-left padding-right padding-top padding-bottom flex flex-grow flex-basis".split(" ");
+const MAKES_ROOM = [...PADDINGS, "flex", "flex-grow", "flex-basis"];
 const HAS_SIZE = /^(block|inline-block|list-item|flow-root|(inline-)?(flex|grid))$/;
 /** These have room for their text whatever size they are given. */
 const GROWS = new Set("html body fieldset legend dialog button select textarea".split(" "));
 
-function boxOf(tagName: string, get: Get, fontSize: number): Box {
+function boxOf(tagName: string, get: Get, fontSize: number, isScaled: boolean): Box {
   const anySet = (properties: string[]) => properties.some((property) => isSet(get(property)));
   const isAtMost = (limit: number, property: string) => (pixels(get(property), fontSize) ?? limit + 1) <= limit;
   const isAuto = (property: string) => (get(property) ?? "auto") === "auto";
@@ -249,31 +213,24 @@ function boxOf(tagName: string, get: Get, fontSize: number): Box {
   // A table grows with its text, and a tag in the middle of a line has no height.
   const display = get("display") === UNKNOWN ? UNKNOWN : displayOf(tagName, get("display"));
   const hasSize = (isLoose || display === UNKNOWN || HAS_SIZE.test(display)) && !GROWS.has(tagName);
-  const isFlat = hasSize && (isAtMost(2, "height") || isAtMost(2, "max-height")) && !isSet(get("min-height"));
-  const isNarrow = hasSize && (isAtMost(2, "width") || isAtMost(2, "max-width")) && !isSet(get("min-width"));
+  const least = isScaled ? 0 : 2;
+  const isFlat = hasSize && (isAtMost(least, "height") || isAtMost(least, "max-height")) && !isSet(get("min-height"));
+  const isNarrow = hasSize && (isAtMost(least, "width") || isAtMost(least, "max-width")) && !isSet(get("min-width"));
   const cutsOff = display !== UNKNOWN && get("overflow") === "hidden" && (isFlat || isNarrow) && !anySet(MAKES_ROOM);
 
-  const isFarOutBy = (edge: string, opposite: string) => isAtMost(FAR_OUT, edge) && isAuto(opposite);
-  const isFarOut =
-    isFarOutBy("left", "right") ||
-    isFarOutBy("right", "left") ||
-    isFarOutBy("top", "bottom") ||
-    isFarOutBy("bottom", "top");
   const isPulled = MARGINS.some((margin) => /(^| )-|\?/.test(get(margin) ?? ""));
   return {
     isInFlow,
-    hasOwnLines: isLoose || display.startsWith("inline-"),
     isMoved: !isInFlow || (position !== "static" && !EDGES.every(isAuto)) || anySet(MOVES_BOX) || isPulled,
     overflows: isFlat && !cutsOff,
-    isFarOut: (isLoose || position === "relative") && isFarOut && !isSet(get("transform")),
-    cutsOff: cutsOff || (isLoose && isClippedAway(get("clip"), fontSize)),
+    cutsOff: cutsOff || (isLoose && isClippedAway(get("clip"), fontSize, least)),
   };
 }
 
-/** `clip: rect(top, right, bottom, left)` with no more than two pixels left between the edges. */
-function isClippedAway(value: string | undefined, em: number): boolean {
+/** `clip: rect(top, right, bottom, left)` with no more than `least` pixels left between the edges. */
+function isClippedAway(value: string | undefined, em: number, least: number): boolean {
   const [top, right, bottom, left] = (clipEdges(value ?? "") ?? []).map((edge) => pixels(edge, em));
-  const near = (one: number | null, other: number | null) => one !== null && other !== null && other - one <= 2;
+  const near = (one: number | null, other: number | null) => one !== null && other !== null && other - one <= least;
   return top !== undefined && (near(top, bottom) || near(left, right));
 }
 

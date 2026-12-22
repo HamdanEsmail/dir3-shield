@@ -8,37 +8,45 @@ import { isColour, readColour, toHex } from "./colour.ts";
 /** Stands for a value that is not known here. No property can have it, so no email can write it. */
 export const UNKNOWN = "?";
 
+/** Of letters, in pixels. */
+export const NORMAL_SIZE = 16;
 const MAX_VALUE_LENGTH = 200;
 const FOR_EVERY_PROPERTY = /^(inherit|initial|unset|revert|revert-layer)$/;
 
-/** `font` and `background` set several properties at once. */
+/** These set others. */
 const SHORT_FOR = new Map([
-  ["font", ["font-size"]],
+  ["font", ["font-size", "line-height"]],
   ["background", ["background-color", "background-image", "background-clip"]],
+  ["-webkit-transform", ["transform"]],
 ]);
 
 /** These can undo any way of hiding. How they do it is not worked out here: with one of them nothing is known of a tag. */
 const UNDOES =
-  /^(all|animation|animation-name|zoom|scale|translate|inset(-.+)?|(m(in|ax)-)?(block|inline)-size|padding-(block|inline)(-start|-end)?)$/;
+  /^(all|animation|animation-name|zoom|scale|translate|rotate|offset(-.+)?|inset(-.+)?|text-align-last|(m(in|ax)-)?(block|inline)-size|padding-(block|inline)(-start|-end)?)$/;
 const DOES_NOTHING = /^(none|normal|1|100%)$/;
 /** Set for a tag of which nothing is known. */
 export const OPEN = "open";
 
-export function isRead(property: string): boolean {
-  return READERS.has(property) || SHORT_FOR.has(property) || UNDOES.test(property);
-}
+/** Set for a tag with a length of 1,000 pixels or more in a property that is not read here: it may move the text by that. */
+export const FAR = "far";
+const MOVES_NOTHING = /^(z-index|background-.*|.*radius|mso-.*)$/;
+const isFar = (value: string) =>
+  value.split(/[ ,()/]+/).some((part) => Math.abs(pixels(part, NORMAL_SIZE) ?? 0) >= 1000);
 
-/** The properties that a declaration sets, with their values; none when a browser ignores it. */
+/** What a declaration sets; nothing when a browser ignores it. */
 export function readDeclaration(property: string, text: string, quirks: boolean): [property: string, value: string][] {
-  const properties = UNDOES.test(property) ? [OPEN] : (SHORT_FOR.get(property) ?? [property]);
-  if (text.length > MAX_VALUE_LENGTH) return properties.map((name) => [name, UNKNOWN]);
   const value = text.toLowerCase().replace(/\s+/g, " ");
-  if (properties[0] === OPEN) return DOES_NOTHING.test(value) ? [] : [[OPEN, UNKNOWN]];
+  if (UNDOES.test(property)) return DOES_NOTHING.test(value) ? [] : [[OPEN, UNKNOWN]];
+  const properties = SHORT_FOR.get(property) ?? [property];
+  const read = READERS.get(properties[0]);
+  if (!read) return MOVES_NOTHING.test(property) || !isFar(value) ? [] : [[FAR, UNKNOWN]];
+  if (value.length > MAX_VALUE_LENGTH) return properties.map((name) => [name, UNKNOWN]);
   if (FOR_EVERY_PROPERTY.test(value)) return properties.map((name) => [name, value]);
   if (value === "" || value === UNKNOWN) return [];
   if (property === "background") return readBackground(value);
-  const read = property === "font" ? readFont(value) : READERS.get(property)?.(value, quirks);
-  return typeof read === "string" ? [[properties[0], read]] : [];
+  if (property === "font") return readFont(value);
+  const found = read(value, quirks);
+  return found === null ? [] : [[properties[0], found]];
 }
 
 /** Gives the value, UNKNOWN, or null when the property cannot have it. `quirks`: the page has no doctype. */
@@ -86,9 +94,21 @@ const picture: Reader = (value) => (value === "none" || value.includes("(") ? va
 const shadow: Reader = (value) => (/\binset\b|\bvar\(/.test(value) ? UNKNOWN : "none");
 const clip: Reader = (value) => (value === "auto" || clipEdges(value) ? value : isOpen(value) ? UNKNOWN : null);
 const anything: Reader = (value) => (isOpen(value) ? UNKNOWN : value);
+/** A number alone, or a share, is one of the letters' size. */
+const lineHeight: Reader = (value) => {
+  const { number, unit } = readLength(value) ?? { number: 0, unit: null };
+  if (unit === null) return value === "normal" ? value : isOpen(value) ? UNKNOWN : null;
+  return unit === "" ? `${number}em` : unit === "%" ? `${number / 100}em` : value;
+};
 
-const each = (properties: string, reader: Reader): [string, Reader][] =>
-  properties.split(/\s+/).map((property) => [property, reader]);
+export const EDGES = "left right top bottom".split(" ");
+export const PADDINGS = "padding padding-left padding-right padding-top padding-bottom".split(" ");
+export const MARGINS = `margin margin-left margin-right margin-top margin-bottom margin-inline margin-inline-start
+  margin-inline-end margin-block margin-block-start margin-block-end`.split(/\s+/);
+export const SIZES = "width min-width height min-height flex flex-basis line-height".split(" ");
+
+const each = (properties: string | readonly string[], reader: Reader): [string, Reader][] =>
+  (typeof properties === "string" ? properties.split(/\s+/) : properties).map((property) => [property, reader]);
 
 const READERS = new Map<string, Reader>([
   ...each(
@@ -110,19 +130,25 @@ const READERS = new Map<string, Reader>([
   ...each("box-shadow", shadow),
   ...each("clip", clip),
   ...each("font-size", lengths("xx-small x-small small medium large x-large xx-large xxx-large smaller larger math")),
+  ...each("line-height", lineHeight),
+  ...each("text-align", words("start end left right center justify match-parent")),
+  ...each("direction", words("ltr rtl")),
+  ...each("float", words("none left right inline-start inline-end")),
   ...each("text-indent", lengths("hanging each-line", -Infinity)),
-  ...each("left right top bottom", lengths("auto", -Infinity)),
+  ...each([...EDGES, ...MARGINS], lengths("auto", -Infinity)),
   ...each("height width min-height min-width", lengths("auto min-content max-content fit-content stretch")),
   ...each("max-height max-width", lengths("none min-content max-content fit-content stretch")),
-  ...each("padding padding-left padding-right padding-top padding-bottom", lengths("")),
-  // Of these it only matters whether they are set.
+  ...each(PADDINGS, lengths("")),
+  // Of these it mostly matters whether they are set.
   ...each(
-    `margin margin-left margin-right margin-top margin-bottom flex flex-grow flex-basis grid-area grid-row grid-column
-    transform filter mix-blend-mode text-shadow background-clip -webkit-background-clip -webkit-text-fill-color
-    -webkit-text-stroke -webkit-text-stroke-width`,
+    `flex flex-grow flex-basis grid-area grid-row grid-column transform filter mix-blend-mode text-shadow background-clip
+    -webkit-background-clip -webkit-text-fill-color -webkit-text-stroke -webkit-text-stroke-width`,
     anything,
   ),
 ]);
+
+/** Gives the value of a property; undefined where the tag has what the tag around it has, or what is usual for it. */
+export type Get = (property: string) => string | undefined;
 
 /** The values of a tag of which nothing is known. */
 export const NOTHING_KNOWN: ReadonlyMap<string, string> = new Map(
@@ -137,6 +163,37 @@ export function readLength(value: string): { number: number; unit: string } | nu
   return number !== undefined && UNIT.test(unit) ? { number: Number(number), unit } : null;
 }
 
+const PIXELS: Record<string, number> = {
+  "": 1,
+  px: 1,
+  pt: 4 / 3,
+  pc: 16,
+  in: 96,
+  cm: 96 / 2.54,
+  mm: 96 / 25.4,
+  q: 96 / 101.6,
+  rem: NORMAL_SIZE,
+};
+
+/** A length in pixels; null when it is none or depends on something that is not known here. */
+export function pixels(value: string | undefined, em: number): number | null {
+  const length = value === undefined ? null : readLength(value);
+  if (length === null || length.unit === "%") return null;
+  const { number, unit } = length;
+  if (number === 0) return 0;
+  if (unit === "em") return number * em;
+  if (unit === "ex" || unit === "ch") return (number * em) / 2;
+  return Object.hasOwn(PIXELS, unit) ? number * PIXELS[unit] : null;
+}
+
+/** Whether a value does something. One that is not known may do something. */
+export function isSet(value: string | undefined): boolean {
+  if (value === undefined) return false;
+  return value
+    .split(" ")
+    .some((part) => !/^(none|auto|normal|initial|revert|revert-layer|[+-]?[0.]+[a-z%]*)$/.test(part));
+}
+
 /** The four edges in `rect(top, right, bottom, left)`; null for anything else. */
 export function clipEdges(value: string): string[] | null {
   const inside = /^rect\( ?([^()]*?) ?\)$/.exec(value)?.[1];
@@ -149,13 +206,20 @@ export function clipEdges(value: string): string[] | null {
 }
 
 const BEFORE_FONT_SIZE = `normal|italic|oblique|-?[\\d.]+deg|small-caps|bold|bolder|lighter|\\d+|(?:(?:ultra|extra|semi)-)?(?:condensed|expanded)`;
-const FONT = new RegExp(`^(?:(?:${BEFORE_FONT_SIZE}) )*(\\S+?) ?(?:/ ?\\S+)? \\S`);
+const FONT = new RegExp(`^(?:(?:${BEFORE_FONT_SIZE}) )*(\\S+?) ?(?:/ ?(\\S+))? \\S`);
 
-/** The size in `italic 700 12px/1 Arial`: it stands behind the style and the weight, and before a name. */
-function readFont(value: string): string | null | undefined {
-  if (isOpen(value) || /^(caption|icon|menu|message-box|small-caption|status-bar)$/.test(value)) return UNKNOWN;
-  const size = FONT.exec(value)?.[1];
-  return size && READERS.get("font-size")?.(size, false);
+/** The sizes in `italic 700 12px/1 Arial`: they stand behind the style and the weight, and before a name. */
+function readFont(value: string): [property: string, value: string][] {
+  const isUnknown = isOpen(value) || /^(caption|icon|menu|message-box|small-caption|status-bar)$/.test(value);
+  const [, size = "", height = "normal"] = FONT.exec(value) ?? [];
+  const fontSize = isUnknown ? UNKNOWN : READERS.get("font-size")?.(size, false);
+  const ofLine = isUnknown ? UNKNOWN : lineHeight(height, false);
+  return fontSize && ofLine
+    ? [
+        ["font-size", fontSize],
+        ["line-height", ofLine],
+      ]
+    : [];
 }
 
 const PICTURE = /^(url|(-[a-z]+-)?(image|cross-fade|element|paint|image-set|[a-z-]*gradient))\(\)$/;

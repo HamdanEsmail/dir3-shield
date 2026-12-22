@@ -4,7 +4,8 @@
 import { type DefaultTreeAdapterTypes, defaultTreeAdapter, html as constants, parse, parseFragment } from "parse5";
 
 import { attribute, Cascade, type Sheet } from "./cascade.ts";
-import { bothWays, FAR_OUT, PAGE_STYLE, type Style, styleOf } from "./style.ts";
+import { isIndentedAway } from "./place.ts";
+import { bothWays, PAGE_STYLE, type Style, styleOf } from "./style.ts";
 import { isBlank, plainLineBreaks } from "./text.ts";
 import type { HiddenHow, HiddenText } from "./types.ts";
 
@@ -260,10 +261,9 @@ class Page {
     this.run.range.end = this.length;
   }
 
-  /** A far indent takes the first line of a block out of view, but no more of it than the indent is long. */
-  private waysHidden(word: string, { hidden, lineStart, fontSize }: Style): HiddenHow[] {
+  private waysHidden(word: string, { hidden, place, fontSize }: Style): HiddenHow[] {
     this.firstLine += (1 + word.length) * fontSize; // hardly a letter is wider than high
-    return lineStart <= FAR_OUT && this.firstLine <= -lineStart ? bothWays(hidden, ["off_screen"]) : hidden;
+    return isIndentedAway(place, this.firstLine) ? bothWays(hidden, ["off_screen"]) : hidden;
   }
 
   private putSeen(): void {

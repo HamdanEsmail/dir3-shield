@@ -321,6 +321,34 @@ test("what a person can see is not called hidden", () => {
     '<img src="cid:x" style="position:absolute"><h1 style="color:#fff;position:relative">x</h1>',
     '<p style="color:#fff;box-shadow:inset 0 0 0 99px #000">x</p>',
     '<div style="color:#fff"><mark>x</mark></div>',
+    // It is moved out of view and back, or made tiny and large again.
+    '<p style="position:absolute;left:-9999px;padding-left:10020px">x</p>',
+    '<p style="position:absolute;left:-9999px;width:10200px;text-align:right">x</p>',
+    '<p style="position:absolute;left:-9999px;margin-inline-start:10020px">x</p>',
+    '<p style="position:absolute;left:-9999px;border-left:10020px solid">x</p>',
+    '<p style="position:absolute;left:-9999px;-webkit-transform:translateX(10020px)">x</p>',
+    '<p style="position:absolute;top:-9999px;line-height:20100px">x</p>',
+    '<p style="position:absolute;top:-9999px;font:16px/1256 Arial">x</p>',
+    '<div style="position:relative;left:-9999px"><p style="position:relative;left:10020px">x</p></div>',
+    '<div style="position:relative;left:-9999px"><p style="position:relative;right:-10020px">x</p></div>',
+    '<div style="position:absolute;left:-9999px"><p style="margin-left:10020px">x</p></div>',
+    '<div style="position:absolute;left:-9999px"><p style="transform:translateX(10020px)">x</p></div>',
+    '<div style="position:absolute;left:-9999px"><table cellpadding="10020"><tr><td>x</td></tr></table></div>',
+    '<div style="position:relative;left:10020px"><p style="position:absolute;left:-9999px">x</p></div>',
+    '<div style="position:relative;right:-10020px"><p style="position:absolute;left:-9999px">x</p></div>',
+    '<div style="width:10200px;text-align:right"><i style="position:relative;left:-9999px">x</i></div>',
+    '<div style="transform:translateX(10020px)"><p style="position:absolute;left:-9999px">x</p></div>',
+    '<p style="text-indent:-9999px;padding-left:10020px">x</p>',
+    '<p style="text-indent:-9999px"><i style="position:relative;left:10020px">x</i></p>',
+    '<p style="text-indent:-9999px;text-align:right">x</p>',
+    '<p style="text-indent:-9999px;text-align-last:right">x</p>',
+    '<p dir="rtl" style="text-indent:-9999px;text-align:left">x</p>',
+    '<div style="text-indent:-9999px"><i align="right" style="float:left">x</i></div>',
+    '<div style="text-indent:-9999px;display:grid"><i style="text-align:right">x</i></div>',
+    '<table align="right"><tr><td align="right" style="text-indent:-9999px">x</td></tr></table>',
+    '<p style="font-size:1px;transform:scale(20)">x</p>',
+    '<div style="zoom:20"><p style="font-size:1px">x</p></div>',
+    '<div style="transform:scale(20)"><p style="height:2px;overflow:hidden">x</p></div>',
     // It is undone in a way that is not worked out.
     '<p style="opacity:0;animation:show 1s forwards">x</p>',
     '<p style="display:none;all:initial">x</p>',
@@ -331,6 +359,26 @@ test("what a person can see is not called hidden", () => {
   ]) {
     expect(hows(html), html).toEqual([]);
   }
+});
+
+test("what is moved out of view is found in an ordinary newsletter, too", () => {
+  const letter = (style: string, words = "x") =>
+    hows(`<style>@media (max-width: 600px) { .page, .cell { width: 100% !important; padding: 0 10px !important } }</style>
+      <div class=page style="width:600px;max-width:100%;margin:0 auto;padding:0 5%;line-height:150%"><table style="width:100%">
+      <tr><td class=cell style="padding:20px"><div style="${style}">${words}</div></td></tr></table></div>`);
+  expect(letter("position:absolute;left:-1000px")).toEqual([["off_screen"]]);
+  expect(letter("position:absolute;top:-9999px;left:-9999px;width:600px")).toEqual([["off_screen"]]);
+  expect(letter("position:relative;left:-9999px")).toEqual([["off_screen"]]);
+  expect(letter("text-indent:-9999px")).toEqual([["off_screen"]]);
+  const inner = '<table style="width:100%"><tr><td style="padding:20px;width:300px">x</td></tr></table>';
+  expect(letter("position:absolute;left:-9999px", inner)).toEqual([["off_screen"]]);
+  // What screen readers alone are to read.
+  expect(letter("position:absolute;left:-10000px;top:auto;width:1px;height:1px;margin:-1px;overflow:hidden")).toEqual([
+    ["off_screen", "clipped"],
+  ]);
+  // Nothing makes nothing larger.
+  expect(hows('<div style="transform:scale(20)"><p style="font-size:0">x</p></div>')).toEqual([["tiny"]]);
+  expect(hows('<div style="transform:scale(20)"><p style="height:0;overflow:hidden">x</p></div>')).toEqual([["clipped"]]);
 });
 
 test("a far indent takes the first line out of view, and no more than it is long", () => {
@@ -401,6 +449,8 @@ test.each<[rule: string, css: string, html: string]>([
   ["for the dark mode of Outlook.com", "[data-ogsc] p { color: #ffffff !important }", "<p>x</p>"],
   ["for a dark screen", "@media (prefers-color-scheme: dark) { p { color: #ffffff !important } }", "<p>x</p>"],
   ["for a small screen", "@media only screen and (max-width: 600px) { .wide { display: none !important } }", "<p class=wide>x</p>"],
+  ["for a small screen that moves the text back", "@media (max-width: 600px) { p { padding-left: 10020px } }", '<p style="position:absolute;left:-9999px">x</p>'],
+  ["for a small screen that makes room for the text", "@media (max-width: 600px) { p { height: auto !important } }", '<p style="height:0;overflow:hidden">x</p>'],
   ["for one mail program", "u + .body .note { display: none }", "<div class=body><p class=note>x</p></div>"],
   ["for tags that a mouse points at", ".menu:hover p { display: none }", "<p>x</p>"],
   ["for a frame that a mouse points at", ".frame:hover a { background: #ffffff !important }", '<div class=frame><a href="https://example.com/" style="background:#17274b;color:#ffffff">x</a></div>'],

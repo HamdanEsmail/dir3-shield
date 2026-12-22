@@ -5,11 +5,11 @@ import type { DefaultTreeAdapterTypes } from "parse5";
 
 import { readColour } from "./colour.ts";
 import { type Declaration, readRules, readStyle, type Rule } from "./css.ts";
-import { NOTHING_KNOWN, OPEN, UNKNOWN } from "./css-values.ts";
+import { FAR, MARGINS, NOTHING_KNOWN, OPEN, PADDINGS, SIZES, UNKNOWN } from "./css-values.ts";
 
 type Element = DefaultTreeAdapterTypes.Element;
 
-/** For each property that is set the value that counts, or UNKNOWN. */
+/** For each property that is set the value that counts, or what is known of it. */
 export type Values = ReadonlyMap<string, string>;
 
 export interface Sheet {
@@ -67,13 +67,16 @@ export class Cascade {
 
   /** "Important" first, then the more exact rule, then the later one. */
   private valuesFor(tag: Element, names: ReadonlySet<string>): Values {
-    const winners = new Map<string, { value: string; weight: number; order: number }>();
+    const winners = new Map<string, { value: string; isSure: boolean; all: string; weight: number; order: number }>();
     const offer = (declarations: ReadonlyMap<string, Declaration>, ruleWeight: number, order = 0, isSure = true) => {
       for (const [property, { value, important }] of declarations) {
         const weight = ruleWeight + (important ? IMPORTANT_WEIGHT : 0);
         const best = winners.get(property);
+        const all = best ? `${best.all} ${value}` : value;
         if (!best || weight > best.weight || (weight === best.weight && order > best.order)) {
-          winners.set(property, { value: isSure ? value : UNKNOWN, weight, order });
+          winners.set(property, { value, isSure, all, weight, order });
+        } else {
+          best.all = all;
         }
       }
     };
@@ -88,7 +91,9 @@ export class Cascade {
     }
     const style = attribute(tag, "style");
     if (style) offer(readStyle(style, this.quirks), INLINE_WEIGHT);
-    return new Map([...winners].map(([property, { value }]) => [property, value]));
+    return new Map(
+      [...winners].map(([property, { value, isSure, all }]) => [property, isSure ? value : anyOf(property, all)]),
+    );
   }
 
   /** Whether the open tags are what a selector asks for around its tag, looked up from the inside out. */
@@ -114,6 +119,13 @@ export class Cascade {
   }
 }
 
+const LENGTHS = new Set([...MARGINS, ...PADDINGS, ...SIZES]);
+
+/** What is known when it is not sure which value counts, if any: of a length all that it may be, of others nothing. */
+function anyOf(property: string, values: string): string {
+  return LENGTHS.has(property) && !values.includes("inherit") ? `${values} auto` : UNKNOWN;
+}
+
 function namesOf(tag: Element, quirks: boolean): Set<string> {
   const names = new Set([tag.tagName]);
   const read = (name: string) => attribute(tag, name)?.[quirks ? "toLowerCase" : "toString"]() ?? "";
@@ -131,6 +143,8 @@ const IN_OWN_COLOURS = new Set(["mark", "dialog", "button", "input", "select", "
 const IN_OWN_SIZE = new Set(["button", "input", "select", "textarea"]);
 const WITH_GROUND = new Set(["body", "table", "colgroup", "col", "thead", "tbody", "tfoot", "tr", "td", "th"]);
 const WITH_SPACES = new Set(["pre", "listing", "xmp", "plaintext", "textarea"]);
+/** Attributes that give a tag or its text room. */
+const TAKES_ROOM = /^(width|height|border|cellpadding|cellspacing|hspace|vspace|.*margin.*)$/;
 
 /** Weaker than any rule. */
 function ownStyle(tag: Element, quirks: boolean): ReadonlyMap<string, Declaration> {
@@ -146,6 +160,12 @@ function ownStyle(tag: Element, quirks: boolean): ReadonlyMap<string, Declaratio
     set("background-color", colourIn(tag, "bgcolor"));
     if (attribute(tag, "background")) set("background-image", "url()");
   }
+  const align = attribute(tag, "align")?.toLowerCase();
+  if (tagName === "center" || tagName === "th") set("text-align", "center");
+  if (align && tagName !== "table") set("text-align", /^(left|right|justify)$/.test(align) ? align : "center");
+  const direction = attribute(tag, "dir")?.toLowerCase();
+  if (direction) set("direction", /^(ltr|rtl)$/.test(direction) ? direction : UNKNOWN);
+  if (tag.attrs.some(({ name, value }) => TAKES_ROOM.test(name) && /^\s*\d{4}/.test(value))) set(FAR, UNKNOWN);
   if (tagName === "body") set("color", colourIn(tag, "text"));
   if (tagName === "font") {
     set("color", colourIn(tag, "color"));

@@ -1,7 +1,7 @@
 // Reads style sheets: which tags a rule is for, and what it sets. A rule that may count or not, because something in it
 // cannot be checked here, is not left out: it says so.
 
-import { isRead, readDeclaration, withoutBrackets } from "./css-values.ts";
+import { readDeclaration, withoutBrackets } from "./css-values.ts";
 
 export interface Declaration {
   value: string;
@@ -175,7 +175,7 @@ function readDeclarations(pieces: readonly string[], quirks: boolean): Map<strin
   for (const piece of pieces) {
     const colon = piece.indexOf(":");
     const property = piece.slice(0, Math.max(0, colon)).trim().toLowerCase();
-    if (!isRead(property)) continue;
+    if (property === "") continue;
     const value = piece.slice(colon + 1).trim();
     const mark = value.lastIndexOf("!");
     const important = mark !== -1 && /^\s*important$/i.test(value.slice(mark + 1));
