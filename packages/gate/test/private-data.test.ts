@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 import { createGate } from "../src/gate.ts";
-import { findPrivateData, ibanValid, luhnValid } from "../src/private-data/index.ts";
+import { findPrivateData, ibanValid, inspect, luhnValid } from "../src/private-data/index.ts";
 import type { ProposedAction } from "../src/types.ts";
 import { processorTime } from "./samples.ts";
 
@@ -167,7 +167,7 @@ describe("in the gate", () => {
     ask: null,
     cutoffs: { low: 0.1, high: 0.9, onDevice: 0.5, adapterSha256: "0".repeat(64) },
     onDeviceOnly: true,
-    inspect: (text) => ({ privateData: findPrivateData(text), bait: [] }),
+    inspect,
   });
   const contacts = [{ name: "Rania Haddad", company: "Mawj Packaging", address: "rania.haddad@example.ae" }];
   const reply = (to: string): ProposedAction => ({
@@ -186,6 +186,7 @@ describe("in the gate", () => {
       rules: ["private_data_to_stranger", "new_recipient"],
       subject: "Your request",
       body: "أهلاً، رقم الهوية ٧٨٤-****-******٧-٦ كما طلبتم.",
+      covered: [{ kind: "emirates_id", part: "body", range: { start: 18, end: 36 } }],
     });
   });
 
@@ -193,6 +194,6 @@ describe("in the gate", () => {
     const action = reply("Rania.Haddad@example.ae");
     const { decision } = gate.act(action, { flaggedEmailIds: [], contacts });
     const { subject, body } = action;
-    expect(decision).toEqual({ outcome: "allow", rules: ["nothing_flagged"], subject, body });
+    expect(decision).toEqual({ outcome: "allow", rules: ["nothing_flagged"], subject, body, covered: [] });
   });
 });

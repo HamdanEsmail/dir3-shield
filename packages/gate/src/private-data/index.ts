@@ -1,6 +1,6 @@
 // Private data in a text that is about to leave. Plain code finds it: nothing is asked and nothing is sent anywhere.
 
-import type { PrivateFinding, PrivateKind } from "../types.ts";
+import type { Inspection, PrivateFinding, PrivateKind } from "../types.ts";
 import { keyFindings } from "./keys.ts";
 import { numberFindings } from "./numbers.ts";
 
@@ -21,6 +21,9 @@ export function findPrivateData(text: string): PrivateFinding[] {
     })
     .toSorted((a, b) => a.range.start - b.range.start);
 }
+
+/** For a gate (GateOptions). There is no bait yet: that comes with the crash test of add-ons. */
+export const inspect = (text: string): Inspection => ({ privateData: findPrivateData(text), bait: [] });
 
 function rank({ kind, confidence }: PrivateFinding): number {
   return KINDS.indexOf(kind) + (confidence === "confirmed" ? 0 : KINDS.length);

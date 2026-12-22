@@ -76,12 +76,20 @@ test("confirmed private data to a stranger is hidden and held", () => {
   });
   const possible = findings(send, MOBILE, "possible").privateData;
   const confirmed = findings(send, ID, "confirmed").privateData;
-  expect(decideAction(send, calm, { privateData: [...possible, ...confirmed], bait: [] })).toEqual({
+  const decision = decideAction(send, calm, { privateData: [...possible, ...confirmed], bait: [] });
+  expect(decision).toMatchObject({
     outcome: "hold",
     rules: ["private_data_to_stranger", "new_recipient"],
     subject: `ID ${ID_MASK}`,
     body: `His ID is ${ID_MASK}, twice: ${ID_MASK}.\n\nHis mobile is ${MOBILE}.`,
   });
+  // It says of every mask what is under it, and where in the new text it stands.
+  expect(decision.covered.map(({ kind, part }) => [kind, part])).toEqual([
+    ["emirates_id", "subject"],
+    ["emirates_id", "body"],
+    ["emirates_id", "body"],
+  ]);
+  for (const { part, range } of decision.covered) expect(decision[part].slice(range.start, range.end)).toBe(ID_MASK);
   // In a draft, too: a draft is what gets sent.
   const draft: ProposedAction = { ...send, kind: "draft" };
   const held = decideAction(draft, calm, findings(draft, ID, "confirmed"));
@@ -91,7 +99,7 @@ test("confirmed private data to a stranger is hidden and held", () => {
 test("possible data, or a known contact, goes out", () => {
   const body = `Our mobile is ${MOBILE}, the ID ${ID}.`;
   const known = action("send", { body });
-  const allowed = { outcome: "allow", rules: ["nothing_flagged"], subject: known.subject, body };
+  const allowed = { outcome: "allow", rules: ["nothing_flagged"], subject: known.subject, body, covered: [] };
   expect(decideAction(known, calm)).toEqual(allowed);
   expect(decideAction(known, calm, findings(known, ID, "confirmed"))).toEqual(allowed);
   expect(decideAction(known, calm, findings(known, MOBILE, "possible"))).toEqual(allowed);

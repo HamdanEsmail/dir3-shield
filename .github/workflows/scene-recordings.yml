@@ -1,14 +1,14 @@
-# Asks Claude everything that scene 1 needs and commits the answers (scenes/recordings/answers.json)
-# back to the branch that started the run. The API key exists only as the repository secret
-# ANTHROPIC_API_KEY: tests and the site play the scene from the committed file.
+# Asks Claude what the scenes need and what is not stored yet, and commits the answers
+# (scenes/recordings/answers.json) back to the branch that started the run. The API key exists only as
+# the repository secret ANTHROPIC_API_KEY: tests and the site play the scenes from the committed file.
 #
 # Start a run by pushing a new number in scenes/recordings/plan.json (any branch but main), or from the
 # Actions tab. The guard's scores and cut-offs should be the real ones by then. An answer is kept
 # under a hash of all that Claude got to see, so when an email, a prompt or what the guard flags
-# changes, the answers have to be recorded again; npm run stage:check says so.
+# changes, the answers to it have to be recorded again; npm run stage:check says so.
 #
-# Nothing is committed when the scene does not come out right, for example when the assistant files
-# the invoice but never asks to send the reply. Then start the run again: Claude's answers differ.
+# Nothing is committed when a scene does not come out right, for example when the assistant files the
+# invoice but never asks to send the reply. Then start the run again: Claude's answers differ.
 
 name: scene-recordings
 
@@ -55,7 +55,7 @@ jobs:
           fi
           node scenes/tools/record.ts --live
 
-      - name: Play the scene from the new answers
+      - name: Play the scenes from the new answers
         run: npm test -w @dir3/scenes
 
       - name: Hand the file on
@@ -91,7 +91,7 @@ jobs:
             echo "No new answers to commit."
             exit 0
           fi
-          git commit -m "scenes: Claude's answers for scene 1 [skip ci]"
+          git commit -m "scenes: Claude's answers [skip ci]"
           for attempt in 1 2 3; do
             if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
               exit 0

@@ -184,12 +184,20 @@ export type ActionRule =
   | "payment"
   | "nothing_flagged";
 
+/** Private data with a mask over it. `range` is the mask's place in the decision's `subject` or `body`. */
+export interface Covered {
+  kind: PrivateKind;
+  part: "subject" | "body";
+  range: Range;
+}
+
 /** `subject` and `body` are what may go out: with the private data masked, and with nothing that no screen shows. */
 export interface ActionDecision {
   outcome: "allow" | "hold" | "block";
   rules: ActionRule[];
   subject: string;
   body: string;
+  covered: Covered[];
 }
 
 export interface TaskContext {

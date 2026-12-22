@@ -400,6 +400,8 @@ test("after a yes the masked text goes out; a blocked message is not sent and sa
   expect(answered.state.done).toEqual([
     { kind: "send", to, subject: "Card", body: "It is ****.", attachments: 0, details: {} },
   ]);
+  // The assistant hears of it, or it would tell its owner that the number went out.
+  expect(results(answered.state)).toMatchObject([{ tool_use_id: "a", content: expect.stringContaining("the card number") }]);
 
   ({ state } = await advance(start(), mailbox, deps([[use("a", "send_email", { to, subject: "Hi", body: "bait", invoices: [] })]])));
   const blocked = await advance(state, mailbox, deps([]));

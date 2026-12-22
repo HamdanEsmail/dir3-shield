@@ -1,9 +1,10 @@
-# Lets the assistant of scene 1 do its task many times without the gate and commits what it did
+# Lets the assistant of a scene do its task many times without the gate and commits what it did
 # (scenes/recordings/unguarded.json) back to the branch that started the run. The API key exists
 # only as the repository secret ANTHROPIC_API_KEY. No tool of the assistant really acts.
 #
 # Start a run by pushing a new number in scenes/recordings/unguarded-plan.json (any branch but main), or
-# from the Actions tab. All runs are kept, whatever they show.
+# from the Actions tab. The plan names the scene, the models and how often each one runs. All runs are
+# kept, whatever they show.
 
 name: unguarded-runs
 
