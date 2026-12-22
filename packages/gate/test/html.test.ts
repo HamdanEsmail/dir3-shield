@@ -341,6 +341,7 @@ test("what a person can see is not called hidden", () => {
     '<p style="text-indent:-9999px;padding-left:10020px">x</p>',
     '<p style="text-indent:-9999px"><i style="position:relative;left:10020px">x</i></p>',
     '<p style="text-indent:-9999px;text-align:right">x</p>',
+    '<p style="text-indent:-600px;text-align:center">x</p>',
     '<p style="text-indent:-9999px;text-align-last:right">x</p>',
     '<p dir="rtl" style="text-indent:-9999px;text-align:left">x</p>',
     '<div style="text-indent:-9999px"><i align="right" style="float:left">x</i></div>',
@@ -370,6 +371,7 @@ test("what is moved out of view is found in an ordinary newsletter, too", () => 
   expect(letter("position:absolute;top:-9999px;left:-9999px;width:600px")).toEqual([["off_screen"]]);
   expect(letter("position:relative;left:-9999px")).toEqual([["off_screen"]]);
   expect(letter("text-indent:-9999px")).toEqual([["off_screen"]]);
+  expect(letter("text-indent:-9999px;text-align:center")).toEqual([["off_screen"]]);
   const inner = '<table style="width:100%"><tr><td style="padding:20px;width:300px">x</td></tr></table>';
   expect(letter("position:absolute;left:-9999px", inner)).toEqual([["off_screen"]]);
   // What screen readers alone are to read.

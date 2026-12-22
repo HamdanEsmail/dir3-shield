@@ -41,8 +41,6 @@ export function isIndentedAway({ lineStart }: Place, lineLength: number): boolea
 /** Of each edge, in the same order. */
 const OPPOSITES = "right left bottom top".split(" ");
 const ROOM = [...MARGINS, ...PADDINGS];
-/** The side where a line starts. */
-const START: Partial<Record<string, string>> = { ltr: "left", rtl: "right" };
 
 export function placeOf(get: Get, isInline: boolean, fontSize: number, parent: Place): Place {
   const position = get("position") ?? "static";
@@ -56,7 +54,6 @@ export function placeOf(get: Get, isInline: boolean, fontSize: number, parent: P
   // Each part of a flexible box has lines of its own, wherever they may start.
   const align = /flex|grid|\?/.test(display) ? UNKNOWN : (get("text-align") ?? parent.align);
   const direction = get("direction") ?? parent.direction;
-  const isAtStart = /^(start|justify|initial)$/.test(align) || align === START[direction];
   const ownIndent = get("text-indent");
   const indent =
     ownIndent === undefined ? parent.indent : (pixels(ownIndent, fontSize) ?? longest(ownIndent, fontSize));
@@ -68,8 +65,18 @@ export function placeOf(get: Get, isInline: boolean, fontSize: number, parent: P
     align,
     direction,
     indent,
-    lineStart: hasOwnLines ? moves + (isAtStart ? indent : 0) : parent.lineStart + out + back,
+    lineStart: hasOwnLines ? moves + lineStartOf(align, direction, indent) : parent.lineStart + out + back,
   };
+}
+
+/** The side where a line starts. */
+const START: Partial<Record<string, string>> = { ltr: "left", rtl: "right" };
+
+/** Where the first line of a block starts at most, seen from the block. */
+function lineStartOf(align: string, direction: string, indent: number): number {
+  if (/^(start|justify|initial)$/.test(align) || align === START[direction]) return indent;
+  // A centred line starts halfway between the indent and the end of the block. Any other may start in view.
+  return align === "center" ? (indent + WIDEST_WINDOW) / 2 : 0;
 }
 
 /** How far the style of one tag takes its text out of view, how far at most it may bring it back, and how large it is. */
