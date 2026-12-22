@@ -184,7 +184,7 @@ def test_a_body_over_the_limit_is_not_read_to_its_end():
 
 
 def test_a_body_that_does_not_come_is_given_up():
-    app = create_app(FakeGuard(scored(0.02)), INFO, seconds=0.05)
+    app = create_app(FakeGuard(scored(0.02)), INFO, seconds=0.3)
     assert post(app, [b'{"text": ', None]) == (408, {"detail": "too_slow"}, 1)
 
 

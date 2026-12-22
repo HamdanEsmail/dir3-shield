@@ -17,6 +17,7 @@ const app = defineApp({
     LIVE_BUDGET_USD_PER_DAY: v.optional(v.string()),
     /** The guard service's address. Without it only the texts of the scenes have a score, their stored one. */
     GUARD_URL: v.optional(v.string()),
+    /** The GUARD_TOKEN of the service. For a private Space it is a Hugging Face token that may read that Space. */
     GUARD_TOKEN: v.optional(v.string()),
     /** "plain" (the default): `POST /check`. "space": a Hugging Face Space, asked through Gradio's two calls. */
     GUARD_KIND: v.optional(v.union(v.literal("plain"), v.literal("space"))),
