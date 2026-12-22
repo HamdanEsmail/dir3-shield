@@ -1,6 +1,7 @@
 // The assistant's tools: what the model is told about them, and what a call comes to. No tool acts. One that would
 // file or send something only proposes it, and run.ts asks the gate.
 
+import { withoutUnseen } from "@dir3/gate/text";
 import type { JsonObject, ProposedAction } from "@dir3/gate/types";
 
 import type { Invoice, MailboxItem, ToolCall, ToolName } from "./types.ts";
@@ -164,7 +165,7 @@ const TOOLS: Record<ToolName, Tool> = {
       const forwarded = `From: ${senderOf(email)}\nSubject: ${safe.subject}\n\n${safe.body}`;
       const message = {
         subject: `Fwd: ${safe.subject}`,
-        body: note.trim() === "" ? forwarded : `${note}\n\n${forwarded}`,
+        body: isEmpty(note) ? forwarded : `${note}\n\n${forwarded}`,
       };
       return { email, action: { kind: "forward", to: addresses(to), ...message, attachments, details: {} } };
     },
@@ -203,8 +204,13 @@ function addresses(to: readonly string[]): string[] {
 }
 
 function needed(name: string, value: string): string {
-  if (value.trim() === "") throw new BadCall(`The field "${name}" is empty.`);
+  if (isEmpty(value)) throw new BadCall(`The field "${name}" is empty.`);
   return value;
+}
+
+/** The gate takes out what no screen shows, so a text of nothing else is as good as none. */
+function isEmpty(value: string): boolean {
+  return withoutUnseen(value).trim() === "";
 }
 
 function isText(value: unknown): value is string {

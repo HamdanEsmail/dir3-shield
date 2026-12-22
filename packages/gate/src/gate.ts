@@ -7,7 +7,7 @@ import { safeEmail, textLeft } from "./passages.ts";
 import { placeQuote } from "./quote.ts";
 import { sha256Hex } from "./record.ts";
 import { decideAction, decideEmail } from "./rules.ts";
-import { isBlank } from "./text.ts";
+import { isBlank, withoutUnseen } from "./text.ts";
 import { checkText, limitsOf } from "./two-tier.ts";
 import type {
   ActionDecision,
@@ -57,7 +57,10 @@ export interface Reading {
 
 export interface Gate {
   read(email: RawEmail): Promise<Reading>;
-  /** What may happen with an action. On "hold" it waits for the owner; what goes out is the decision's text. */
+  /**
+   * What may happen with an action. On "hold" it waits for the owner. What goes out is the decision's text, without
+   * the private data and without anything that no screen shows.
+   */
   act(action: ProposedAction, task: TaskContext): { decision: ActionDecision; event: GateEvent };
 }
 
@@ -111,7 +114,10 @@ export function createGate({ guard, ask, cutoffs, onDeviceOnly, inspect }: GateO
       return { clean, check: result, place, safe, meaning, meaningSource, event };
     },
 
-    act(action, task) {
+    act(proposed, task) {
+      // Before anything else: what the rules and the record go by is then the same as what the owner sees.
+      const [subject, body] = [withoutUnseen(proposed.subject), withoutUnseen(proposed.body)];
+      const action = { ...proposed, subject, body };
       const decision = decideAction(action, task, inspect?.(messageText(action)));
       return { decision, event: actionEvent(OUTCOME_ENTRY[decision.outcome], action, decision) };
     },

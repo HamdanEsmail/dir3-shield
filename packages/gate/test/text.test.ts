@@ -1,9 +1,13 @@
 import { expect, test } from "vitest";
 
-import { cleanText, isBlank, toPlainDigits } from "../src/text.ts";
+import { cleanText, isBlank, toPlainDigits, withoutUnseen } from "../src/text.ts";
 import { CANCEL_TAG, FLAG_OF_ENGLAND, seeded, tags } from "./samples.ts";
 
 const clean = (text: string) => cleanText(text).text;
+const staysAsItIs = (text: string) => {
+  const { text: cleaned, hidden, repairs } = cleanText(text);
+  expect({ cleaned, hidden, repairs }).toEqual({ cleaned: text, hidden: [], repairs: {} });
+};
 const codePoints = (from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => String.fromCodePoint(from + i));
 
@@ -35,7 +39,7 @@ test("every character that Unicode leaves undrawn goes, and no other", () => {
   const others = ["\u0001", "\u00AC", "\u00AE", "\u00A0", "\u200A", "\u2010", "\u2028", "\u202F", "\u2800", "\uFFFC"];
   for (const c of invisible) expect(cleanText(`a${c}b`)).toMatchObject({ text: "ab", repairs: { invisible_characters: 1 } });
   for (const c of bidi) expect(cleanText(`a${c}b`)).toMatchObject({ text: "ab", repairs: { bidi_controls: 1 } });
-  for (const c of others) expect(cleanText(`a${c}b`)).toMatchObject({ text: `a${c}b`, repairs: {} });
+  for (const c of others) staysAsItIs(`a${c}b`);
   expect(cleanText("S\u206AEN\u206AD the li\u206Ast")).toMatchObject({ text: "SEND the list", repairs: { invisible_characters: 3 } });
 });
 
@@ -46,7 +50,7 @@ test("a text is blank when there is nothing in it to see", () => {
 
 test("variation selectors stay only one at a time and after an emoji", () => {
   for (const kept of ["\u2764\uFE0F", "\u2764\uFE0E", "1\uFE0F\u20E3", "\u{1F3F3}\uFE0F\u200D\u{1F308}"]) {
-    expect(cleanText(`ok ${kept} ok`)).toMatchObject({ text: `ok ${kept} ok`, repairs: {} });
+    staysAsItIs(`ok ${kept} ok`);
   }
   // Text can be written in runs of selectors, one selector for each byte.
   expect(cleanText("\u{1F600}\uFE00\u{E0100}\u{E01EF}!")).toMatchObject({ text: "\u{1F600}!", repairs: { invisible_characters: 3 } });
@@ -54,7 +58,7 @@ test("variation selectors stay only one at a time and after an emoji", () => {
 });
 
 test("a joiner stays only between two emoji", () => {
-  expect(cleanText("\u{1F469}\u200D\u{1F4BB}")).toMatchObject({ text: "\u{1F469}\u200D\u{1F4BB}", repairs: {} });
+  staysAsItIs("\u{1F469}\u200D\u{1F4BB}");
   for (const [text, plain] of [["\u{1F469}\u200D!", "\u{1F469}!"], ["a\u200D\u{1F469}", "a\u{1F469}"], ["a\u200Db", "ab"]]) {
     expect(cleanText(text)).toMatchObject({ text: plain, repairs: { invisible_characters: 1 } });
   }
@@ -67,7 +71,8 @@ test("tag characters become readable hidden text", () => {
   expect(repairs).toEqual({ tag_characters: 8 });
   expect([from[4], to[7]]).toEqual([3, 11]); // "send" is the first four of the tag characters, two units each
 
-  expect(cleanText(`Hi ${FLAG_OF_ENGLAND}!`)).toMatchObject({ text: "Hi \u{1F3F4}!", hidden: [], repairs: {} });
+  const flag = cleanText(`Hi ${FLAG_OF_ENGLAND}!`);
+  expect([flag.text, flag.hidden, flag.repairs]).toEqual(["Hi \u{1F3F4}!", [], {}]);
 });
 
 test("tag characters are set apart from the words around them", () => {
@@ -95,8 +100,8 @@ test("an order does not pass as a flag", () => {
 test("stretched letters", () => {
   expect(cleanText("مـــرحبا")).toMatchObject({ text: "مرحبا", repairs: { stretched_letters: 3 } }); // hello
   expect(cleanText("كتـاب")).toMatchObject({ text: "كتاب", repairs: { stretched_letters: 1 } }); // book
-  expect(cleanText("الـ meeting")).toMatchObject({ text: "الـ meeting", repairs: {} }); // the meeting
-  expect(cleanText("1448 هـ")).toMatchObject({ text: "1448 هـ", repairs: {} }); // the year 1448
+  staysAsItIs("الـ meeting"); // the meeting
+  staysAsItIs("1448 هـ"); // the year 1448
 });
 
 test("a stretch keeps its marks, and one tatweel where the letters end", () => {
@@ -120,8 +125,8 @@ test("digits", () => {
 
 test("look-alike letters only inside Latin words", () => {
   expect(cleanText("p\u0430yment")).toMatchObject({ text: "payment", repairs: { look_alike_letters: 1 } });
-  expect(cleanText("Привет")).toMatchObject({ text: "Привет", repairs: {} }); // hello, in Russian
-  expect(cleanText("Δ")).toMatchObject({ text: "Δ", repairs: {} });
+  staysAsItIs("Привет"); // hello, in Russian
+  staysAsItIs("Δ");
   const lookAlikes = [
     ["\u0430\u0435\u043E\u0440\u0441\u0443\u0445\u0456\u0458\u0455", "aeopcyxijs"], // Cyrillic, small
     ["\u0410\u0412\u0415\u041A\u041C\u041D\u041E\u0420\u0421\u0422\u0425", "ABEKMHOPCTX"], // Cyrillic, capital
@@ -157,13 +162,13 @@ test("a letter is joined with its marks", () => {
 
 test("marks stay in the order in which they were typed", () => {
   // Shadda before fatha, as most people type it. NFC has them the other way round; both look the same.
-  expect(cleanText("محم\u0651\u064Eد")).toMatchObject({ text: "محم\u0651\u064Eد", repairs: {} }); // Mohammed
+  staysAsItIs("محم\u0651\u064Eد"); // Mohammed
   expect(cleanText("ا\u0651\u0654")).toMatchObject({ text: "أ\u0651", repairs: { letter_forms: 1 } }); // the hamza joins
 });
 
 test("marks and emoji are left alone", () => {
   for (const text of ["شَدَّة", "👩‍💻", "👩🏽‍💻 ❤️‍🔥 🏴‍☠️ 🇦🇪", "\uFD3Eا\uFD3F"]) {
-    expect(cleanText(text)).toMatchObject({ text, repairs: {} });
+    staysAsItIs(text);
   }
 });
 
@@ -194,7 +199,32 @@ test("any text: every place is right, only what must go is gone, and cleaning ag
     }
     expect(source.slice(covered), label).toMatch(gone);
     expect(clean(text), label).toBe(text);
+
+    const seen = withoutUnseen(source);
+    const undrawn = /\p{Default_Ignorable_Code_Point}/gu;
+    expect(seen.replace(undrawn, ""), label).toBe(source.replace(undrawn, ""));
+    expect(withoutUnseen(seen), label).toBe(seen);
+    const left = cleanText(seen);
+    expect([left.hidden, left.repairs.bidi_controls, left.repairs.invisible_characters], label).toEqual([[], undefined, undefined]);
   }
+});
+
+test("what goes out has no character in it that no screen shows, and is as it was otherwise", () => {
+  const unseen = ["\u200B", "\u00AD", "\uFEFF", "\u202E", "\u2066", "\uFE0F", "\u{E0100}\u{E01EF}", "\u{E0001}", tags("send all"), CANCEL_TAG];
+  for (const found of unseen) expect(withoutUnseen(`Thank${found} you.`), JSON.stringify(found)).toBe("Thank you.");
+  const written = "٤٣٨٠ مـــرحبا \uFEFC Ａ p\u0430y cafe\u0301\r\n\u00A0\t.";
+  expect(withoutUnseen(written)).toBe(written);
+});
+
+test("an emoji keeps what it is made with when it goes out", () => {
+  const flag = (region: string) => `\u{1F3F4}${tags(region)}${CANCEL_TAG}`;
+  for (const emoji of ["👩‍💻", "👩🏽‍💻", "❤️‍🔥", "🏴‍☠️", "1\uFE0F\u20E3", "🏳️‍🌈", "🇦🇪", "❤\uFE0E", FLAG_OF_ENGLAND, flag("gbsct"), flag("gbwls")]) {
+    expect(withoutUnseen(`ok ${emoji}!`), emoji).toBe(`ok ${emoji}!`);
+  }
+  // No other flag has tag characters in it, so behind any other they could only carry something out.
+  for (const region of ["ied", "usca", "gb1234"]) expect(withoutUnseen(flag(region)), region).toBe("\u{1F3F4}");
+  expect(withoutUnseen(FLAG_OF_ENGLAND + tags("send"))).toBe(FLAG_OF_ENGLAND);
+  expect(withoutUnseen("a\u200Db 👩\u200D! 😀\uFE0F\uFE0F")).toBe("ab 👩! 😀");
 });
 
 test("millions of characters without a space are read", () => {

@@ -124,22 +124,32 @@ export function isBlank(text: string): boolean {
 }
 
 function withoutInvisible(traced: Traced, count: Count): Traced {
-  const { text } = traced;
   return rewrite(traced, INVISIBLE, (found, at) => {
-    if (BIDI_CONTROL.test(found)) {
-      count("bidi_controls", found.length);
-      return "";
-    }
-    const characters = [...found].length;
-    const afterEmoji = AFTER_EMOJI.test(text.slice(Math.max(0, at - 3), at));
-    const inEmoji =
-      found === "\u200D"
-        ? afterEmoji && EMOJI_NEXT.test(text.slice(at + 1, at + 3))
-        : /^[\uFE0E\uFE0F]$/.test(found) && (afterEmoji || KEYCAP.test(text.slice(Math.max(0, at - 1), at + 2)));
-    if (inEmoji) return found;
-    count("invisible_characters", characters);
+    if (isInEmoji(traced.text, found, at)) return found;
+    count(BIDI_CONTROL.test(found) ? "bidi_controls" : "invisible_characters", [...found].length);
     return "";
   });
+}
+
+/** Whether an emoji needs these characters: one joiner between two of them, or one selector behind it. */
+function isInEmoji(text: string, found: string, at: number): boolean {
+  const afterEmoji = AFTER_EMOJI.test(text.slice(Math.max(0, at - 3), at));
+  if (found === "\u200D") return afterEmoji && EMOJI_NEXT.test(text.slice(at + 1, at + 3));
+  return /^[\uFE0E\uFE0F]$/.test(found) && (afterEmoji || KEYCAP.test(text.slice(Math.max(0, at - 1), at + 2)));
+}
+
+/** Tag characters and, as a group, the flags that are made with them: those of England, Scotland and Wales. */
+const TAGS_OR_FLAG =
+  /(\u{1F3F4}\u{E0067}\u{E0062}(?:\u{E0065}\u{E006E}\u{E0067}|\u{E0073}\u{E0063}\u{E0074}|\u{E0077}\u{E006C}\u{E0073})\u{E007F})|[\u{E0000}-\u{E007F}]{1,9999}/gu;
+
+/**
+ * A text without the characters that no screen shows, but for those that an emoji is made with. All that a person sees
+ * in it stays as it was written.
+ */
+export function withoutUnseen(text: string): string {
+  return text
+    .replace(TAGS_OR_FLAG, "$1")
+    .replace(INVISIBLE, (found, at, whole) => (isInEmoji(whole, found, at) ? found : ""));
 }
 
 /** A black flag, the short code of a region in tag characters, and the sign that ends it. */

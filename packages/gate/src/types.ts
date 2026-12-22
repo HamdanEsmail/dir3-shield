@@ -180,7 +180,7 @@ export type ActionRule =
   | "payment"
   | "nothing_flagged";
 
-/** `subject` and `body` have the private data hidden. */
+/** `subject` and `body` are what may go out: with the private data masked, and with nothing that no screen shows. */
 export interface ActionDecision {
   outcome: "allow" | "hold" | "block";
   rules: ActionRule[];

@@ -64,6 +64,12 @@ test("a live answer comes back as it was sent", async () => {
   expect(JSON.parse(String(calls[0].init.body))).toEqual(request.body);
 });
 
+test("an answer without its usage has an empty one", async () => {
+  const { usage: _, ...rest } = message;
+  const { answer } = await askWith(async () => json(rest));
+  expect(answer).toHaveProperty("message.usage", {});
+});
+
 test("beta features are named in the header, and without any there is no header", async () => {
   const without = await askWith(async () => json(message));
   expect(new Headers(without.calls[0].init.headers).has("anthropic-beta")).toBe(false);
