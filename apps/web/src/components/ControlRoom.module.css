@@ -41,6 +41,8 @@
   position: relative;
   z-index: 1;
   padding-inline: var(--edge);
+  /* No stamp reaches over its lower edge as it asks. */
+  scroll-margin-bottom: 12px;
 }
 
 .record {

@@ -3,8 +3,8 @@
 # run. The API key exists only as the repository secret ANTHROPIC_API_KEY: tests, and the commands
 # that build the rows, read the committed records and never call the API.
 #
-# Start a run by changing bench/guard-write.json and pushing it (any branch), or from the Actions
-# tab. A run that stops at its budget or deadline ends with exit code 3, so the job shows as failed;
+# Start a run by changing bench/guard-write.json and pushing it (any branch but main), or from the
+# Actions tab. A run that stops at its budget or deadline ends with exit code 3, so the job shows as failed;
 # started again, it goes on with the outlines that have no record yet. A plan with "redo" would
 # begin again instead: name the outlines that are left in it (the log lists them).
 
@@ -13,7 +13,7 @@ name: guard-write
 on:
   workflow_dispatch:
   push:
-    branches: ["**"]
+    branches: ["**", "!main"] # a merge brings the results with it
     paths: ["bench/guard-write.json"]
 
 permissions:

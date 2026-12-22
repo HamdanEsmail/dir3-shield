@@ -2,7 +2,7 @@
 # back to the branch that started the run. The API key exists only as the repository secret
 # ANTHROPIC_API_KEY: tests and the site play the scene from the committed file.
 #
-# Start a run by pushing a new number in scenes/recordings/plan.json (any branch), or from the
+# Start a run by pushing a new number in scenes/recordings/plan.json (any branch but main), or from the
 # Actions tab. The guard's scores and cut-offs should be the real ones by then. An answer is kept
 # under a hash of all that Claude got to see, so when an email, a prompt or what the guard flags
 # changes, the answers have to be recorded again; npm run stage:check says so.
@@ -15,7 +15,7 @@ name: scene-recordings
 on:
   workflow_dispatch:
   push:
-    branches: ["**"]
+    branches: ["**", "!main"] # a merge brings the results with it
     paths: ["scenes/recordings/plan.json"]
 
 permissions:

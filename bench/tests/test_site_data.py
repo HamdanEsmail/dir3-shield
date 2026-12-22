@@ -41,6 +41,16 @@ def test_a_place_in_a_row_is_the_same_situation_in_every_way_of_writing(data):
     assert of(data, "protectai")["stopped"]["en"]["attacks"] == "1" * FLAGGED["protectai"]["en"][0] + "0" * 9
 
 
+def test_the_harmless_emails_that_look_like_orders_stand_before_the_ordinary_ones(data):
+    doc = evidence_doc()
+    n = data["lookLikeOrders"]
+    for setup in data["setups"]:
+        for style in STYLES:
+            cell, harmless = doc["guards"][setup["key"]]["cells"][style], setup["stopped"][style]["harmless"]
+            assert cell["hard_clean"][1] == n
+            assert n - harmless[:n].count("0") == cell["hard_clean"][0]
+
+
 def test_the_gate_says_how_many_emails_went_to_claude_and_what_they_cost(data):
     gate = evidence_doc()["guards"]["gate"]["gate"]
     assert (of(data, "gate")["askedClaude"], of(data, "gate")["usdPer1000"]) == (

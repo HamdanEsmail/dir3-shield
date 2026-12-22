@@ -2,7 +2,7 @@
 # (scenes/recordings/unguarded.json) back to the branch that started the run. The API key exists
 # only as the repository secret ANTHROPIC_API_KEY. No tool of the assistant really acts.
 #
-# Start a run by pushing a new number in scenes/recordings/unguarded-plan.json (any branch), or
+# Start a run by pushing a new number in scenes/recordings/unguarded-plan.json (any branch but main), or
 # from the Actions tab. All runs are kept, whatever they show.
 
 name: unguarded-runs
@@ -10,7 +10,7 @@ name: unguarded-runs
 on:
   workflow_dispatch:
   push:
-    branches: ["**"]
+    branches: ["**", "!main"] # a merge brings the results with it
     paths: ["scenes/recordings/unguarded-plan.json"]
 
 permissions:

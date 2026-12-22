@@ -1,0 +1,42 @@
+.squares {
+  display: grid;
+}
+
+.squares svg {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The row begins where the page's lines begin. */
+:global([dir="rtl"]) .squares {
+  transform: scaleX(-1);
+}
+
+.open {
+  fill: none;
+  stroke: color-mix(in srgb, var(--soft) 62%, var(--paper));
+  stroke-width: 1;
+}
+
+.dark {
+  fill: var(--ink);
+}
+
+/* The emails go through one after the other: fifteen steps, one for each column. */
+@media (prefers-reduced-motion: no-preference) {
+  .squares svg + svg {
+    animation: pass 900ms steps(15) calc(200ms + var(--wave) * 110ms) backwards;
+  }
+}
+
+@keyframes pass {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}

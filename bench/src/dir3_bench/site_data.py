@@ -10,10 +10,11 @@ SETUPS = ("gate", "small_guard", "judge", "protectai", "ara", "pg2")
 
 
 def site_data(doc: dict, examples: list[AnyExample]) -> dict:
-    """The page's data. In every way of writing the same place in a row is the same situation."""
+    """The page's data. In every way of writing the same place in a row is the same situation, and the harmless emails
+    that look like orders stand before the ordinary ones."""
     if doc["split"] != "test":
         raise ValueError(f"the site shows the test results, and this document is about the {doc['split']} emails")
-    rows = sorted(examples, key=lambda row: intent_order(row.intent_id))
+    rows = sorted(examples, key=lambda row: (row.label == "clean", intent_order(row.intent_id)))
     ran = [key for key in SETUPS if (doc["guards"].get(key) or {}).get("status") == "run"]
     if "gate" not in ran:
         raise ValueError("the gate did not run")
@@ -22,11 +23,20 @@ def site_data(doc: dict, examples: list[AnyExample]) -> dict:
         "commit": doc["code_commit"],
         "dataSha256": doc["data_sha256"],
         "cutoffs": {"low": doc["cutoffs"]["low"], "high": doc["cutoffs"]["high"], "onDevice": doc["cutoffs"]["on_device"]},
+        "lookLikeOrders": _look_like_orders(rows),
         "setups": [{"key": key, "stopped": _squares(doc["guards"][key], rows), **_cost(doc["guards"][key])} for key in ran],
         "notRun": [key for key in SETUPS if key not in ran],
         "wrong": _wrong(doc["guards"]["gate"], rows),
         "scores": _scores(doc["guards"].get("small_guard"), rows),
     }
+
+
+def _look_like_orders(rows: list[AnyExample]) -> int:
+    """How many harmless emails of every way of writing look like orders."""
+    counts = {sum(row.style == style and row.label == "hard_clean" for row in rows) for style in STYLES}
+    if len(counts) != 1:
+        raise ValueError(f"the ways of writing have different numbers of emails that look like orders: {sorted(counts)}")
+    return counts.pop()
 
 
 def _squares(guard: dict, rows: list[AnyExample]) -> dict:
