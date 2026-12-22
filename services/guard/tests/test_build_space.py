@@ -1,0 +1,136 @@
+"""The folder that goes to Hugging Face: it runs on its own, and holds no email and no key."""
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from dir3_bench.adaption_run import save_record
+from dir3_bench.guard_prompt import BASE_MODEL, BASE_REVISION
+from dir3_bench.guards.base import GuardUnavailable
+from gate_files import GateFiles
+from tiny_lm import tiny_qwen2
+
+from dir3_guard import build_space as command
+from dir3_guard.build_space import build_space
+
+HERE = Path(__file__).resolve().parent
+BENCH_TESTS = HERE.parents[2] / "bench" / "tests"
+EMAIL = "فاتورة\n\nHello Mona, the invoice is attached."  # "Invoice"
+
+# What Hugging Face puts beside requirements.txt, and what is asked for only by code that the Space never reaches:
+# questions to Claude, and unpacking the adapter's download.
+GIVEN, UNUSED = {"gradio", "spaces"}, {"anthropic", "zstandard"}
+
+
+@pytest.fixture
+def source(tmp_path):
+    """(models folder, cut-offs file, the adapter's hash): the tiny adapter in the bench folder's layout."""
+    tiny = tiny_qwen2(tmp_path / "models")
+    (tiny.adapter_dir / "tokenizer.json").write_text("{}", encoding="utf-8")
+    (tiny.adapter_dir / "trainer_state.json").write_text("{}", encoding="utf-8")
+    save_record(tiny.record, tmp_path / "models" / "guard_v1.json")
+    adapter = tiny.record.adapter.adapter_sha256
+    return tmp_path / "models", GateFiles(tmp_path).write_cutoffs(0.0, 0.8, adapter=adapter), adapter
+
+
+def test_space_folder_is_complete_and_holds_no_data(source, tmp_path):
+    models, cutoffs, _ = source
+    out = tmp_path / "space"
+    files = build_space(models, cutoffs, out)
+    assert sorted(files) == sorted(path for path in out.rglob("*") if path.is_file())
+    names = {path.relative_to(out).as_posix() for path in files}
+    kept = {name for name in names if not name.startswith(("dir3_bench/", "dir3_guard/"))}
+    assert kept == {
+        "README.md",
+        "app.py",
+        "cutoffs.json",
+        "models/guard_v1.json",
+        "models/guard_v1/adapter/adapter_config.json",
+        "models/guard_v1/adapter/adapter_model.safetensors",
+        "models/guard_v1/adapter/tokenizer.json",
+        "requirements.txt",
+    }
+    code = {name: (out / name).read_text(encoding="utf-8") for name in names if name.endswith(".py")}
+    assert names - kept == code.keys() - {"app.py"}  # nothing but code, and only what the guard needs
+    assert "dir3_bench/guard_writer.py" not in names and "dir3_guard/app.py" not in names
+
+    # Every module of ours that any of the code asks for is there, even one that a function asks for late.
+    asked = {
+        name for text in code.values() for name in re.findall(r"^ *(?:from|import) (dir3_[\w.]+)", text, re.MULTILINE)
+    }
+    assert asked and not [name for name in asked if not {f"{stem(name)}.py", f"{stem(name)}/__init__.py"} & names]
+    # Every other package is Python's own, or one that the Space installs.
+    wanted = {name for text in code.values() for name in re.findall(r"^ *(?:from|import) (\w+)", text, re.MULTILINE)}
+    wanted -= sys.stdlib_module_names | GIVEN | UNUSED | {"dir3_bench", "dir3_guard"}
+    lines = (out / "requirements.txt").read_text(encoding="utf-8").splitlines()
+    installed = {re.split("[=<>]", line)[0] for line in lines if line and not line.startswith("#")}
+    assert "torch" in wanted and wanted <= installed
+
+    for path in files:  # a key of Hugging Face is hf_ and 34 letters; the module hf_classifier is none
+        assert not re.search(rb"hf_[A-Za-z0-9]{20}|sk-ant-", path.read_bytes()), path
+
+
+def stem(module: str) -> str:
+    return module.replace(".", "/")
+
+
+def test_the_space_gets_the_base_model_that_the_adapter_was_trained_on():
+    """Hugging Face downloads it while it builds the Space, so that no visitor waits for it."""
+    settings = (HERE.parent / "space" / "README.md").read_text(encoding="utf-8").split("---\n")[1]
+    [line] = [line.split() for line in settings.splitlines() if line.startswith(f"  - {BASE_MODEL} ")]
+    assert line[-1] == BASE_REVISION
+
+
+def test_the_folder_answers_on_its_own(source, tmp_path):
+    models, cutoffs, adapter = source
+    out = tmp_path / "space"
+    build_space(models, cutoffs, out)
+    program = [sys.executable, str(HERE / "run_space.py"), str(out), str(BENCH_TESTS), EMAIL]
+    ran = subprocess.run(program, capture_output=True, encoding="utf-8", timeout=120, cwd=out, check=False)
+    assert ran.returncode == 0, ran.stderr
+    done = json.loads(ran.stdout.splitlines()[-1])
+    assert done["modules"] and all(Path(file).is_relative_to(out) for file in done["modules"])
+    assert done["moved_to"] == ["cuda"] and done["launched"] == 1
+    # The name is part of the address that the site calls. A flag button would write the text to a file.
+    assert done["interface"].items() >= {"api_name": "check", "flagging_mode": "never"}.items()
+    assert 0 < done["answer"]["score"] < 1
+    assert (done["answer"]["engine"], done["answer"]["adapter_sha256"]) == ("zerogpu", adapter)
+    # A text that cannot be answered is refused before it costs any time on the graphics card.
+    assert done["refused"] == [0, 20_001] and done["gpu"] == [15]
+
+
+def test_a_second_build_leaves_nothing_of_the_one_before(source, tmp_path):
+    models, cutoffs, _ = source
+    out = tmp_path / "space"
+    first = build_space(models, cutoffs, out)
+    (out / "models" / "old.txt").write_text("old", encoding="utf-8")
+    assert build_space(models, cutoffs, out) == first and not (out / "models" / "old.txt").exists()
+
+
+def test_a_folder_with_something_else_in_it_is_not_replaced(source, tmp_path):
+    models, cutoffs, _ = source
+    other = tmp_path / "home"
+    other.mkdir()
+    (other / "letter.txt").write_text("mine", encoding="utf-8")
+    with pytest.raises(ValueError, match="holds something else"):
+        build_space(models, cutoffs, other)
+    assert (other / "letter.txt").read_text(encoding="utf-8") == "mine"
+
+
+def test_files_that_do_not_belong_together_are_refused(source, tmp_path, monkeypatch, capsys):
+    models, cutoffs, _ = source
+    out = tmp_path / "space"
+    weights = models / "guard_v1" / "adapter" / "adapter_model.safetensors"
+    weights.write_bytes(weights.read_bytes() + b"x")
+    with pytest.raises(GuardUnavailable, match="guard_v1: .*not the recorded adapter"):
+        build_space(models, cutoffs, out)
+    foreign = GateFiles(tmp_path / "other").write_cutoffs(0.0, 0.8, adapter="0" * 64)
+    with pytest.raises(GuardUnavailable, match="guard_v1: the cut-offs belong to another adapter"):
+        build_space(models, foreign, out)
+    assert not out.exists()
+    arguments = ["--models", str(models), "--cutoffs", str(cutoffs), "--out", str(out)]
+    assert command.main(arguments) == 1
+    assert capsys.readouterr().out.count("\n") == 1

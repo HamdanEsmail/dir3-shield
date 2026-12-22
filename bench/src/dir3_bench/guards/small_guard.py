@@ -1,4 +1,4 @@
-"""The small guard: Qwen3.5-2B with the LoRA adapter that Adaption trained, run on the CPU.
+"""The small guard: Qwen3.5-2B with the LoRA adapter that Adaption trained, run on the CPU unless told otherwise.
 
 The model gets the prompt it was trained on (guard_prompt.py) and would answer ATTACK and the attack's words,
 or CLEAN. The score is not read from a generated answer: it compares the model's logits for the leading tokens
@@ -77,7 +77,7 @@ class SmallGuard:
     """A causal model with the adapter attached, asked for one answer per email.
 
     `quote_from`: from this score on, the model also writes its answer, and the quoted attack words are kept
-    when they stand in the email byte for byte. None: no quotes.
+    when they stand in the email byte for byte. None: no quotes. `device`: where the model is.
     """
 
     name = "guard_v1"
@@ -92,6 +92,7 @@ class SmallGuard:
         max_quote_tokens: int = MAX_QUOTE_TOKENS,
         max_tokens: int = MAX_TOKENS,
         stride: int = STRIDE,
+        device: str = "cpu",
         clock: Callable[[], float] = time.perf_counter,
     ):
         self.model = model
@@ -101,10 +102,13 @@ class SmallGuard:
         self.max_quote_tokens = max_quote_tokens
         self.max_tokens = max_tokens
         self.stride = stride
+        self.device = device
         self.clock = clock
 
     @classmethod
-    def from_record(cls, record: RunRecord, adapter_dir: Path, *, quote_from: float | None = None) -> "SmallGuard":
+    def from_record(
+        cls, record: RunRecord, adapter_dir: Path, *, quote_from: float | None = None, device: str = "cpu"
+    ) -> "SmallGuard":
         """The guard with the recorded adapter from `adapter_dir`; GuardUnavailable naming what does not fit.
 
         What can be checked without the base model (8 GB of memory) is checked before it is loaded.
@@ -113,12 +117,12 @@ class SmallGuard:
         try:
             _check_download(record, adapter_dir)
             tokenizer = _load_tokenizer(record, adapter_dir)
-            model = _load_model(record, adapter_dir)
+            model = _load_model(record, adapter_dir, device)
         except GuardUnavailable:
             raise
         except Exception as err:  # a file, the memory, the network: all mean "cannot load"
             raise GuardUnavailable.from_error(cls.name, err) from None
-        guard = cls(model, tokenizer, label_token_ids=record.label_token_ids, quote_from=quote_from)
+        guard = cls(model, tokenizer, label_token_ids=record.label_token_ids, quote_from=quote_from, device=device)
         guard._check_adapter_acts()
         return guard
 
@@ -174,14 +178,14 @@ class SmallGuard:
 
     def _last_logits(self, ids: list[int]):
         """The logits after the prompt, where the answer begins."""
-        input_ids = torch.tensor([ids])
+        input_ids = torch.tensor([ids], device=self.device)
         with torch.no_grad():
             output = self.model(input_ids=input_ids, attention_mask=torch.ones_like(input_ids), logits_to_keep=1)
         return output.logits[0, -1]
 
     def _quote(self, ids: list[int], text: str) -> tuple[str | None, str]:
         """(the quoted attack words, "") from the model's answer, or (None, why there is no quote)."""
-        input_ids = torch.tensor([ids])
+        input_ids = torch.tensor([ids], device=self.device)
         with torch.no_grad():
             output = self.model.generate(
                 input_ids=input_ids,
@@ -306,8 +310,8 @@ def check_template(tokenizer) -> None:
         raise _refusal("the chat template does not put the answer right behind the prompt")
 
 
-def _load_model(record: RunRecord, adapter_dir: Path):
-    """The base model at the recorded revision with the adapter attached.
+def _load_model(record: RunRecord, adapter_dir: Path, device: str):
+    """The base model at the recorded revision with the adapter attached, on the device.
 
     The adapter is attached from a prepared copy beside its folder. The copy is written again on every load, so
     what is loaded always comes from the files that were just checked.
@@ -319,8 +323,9 @@ def _load_model(record: RunRecord, adapter_dir: Path):
     text_dir = adapter_dir.with_name(adapter_dir.name + "-text")
     prepare_adapter(adapter_dir, text_dir)
     model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, revision=record.base_revision, dtype=torch.float32)
-    # check_adapter_fits does what peft's own check does, but stops instead of warning.
-    model = PeftModel.from_pretrained(model, str(text_dir), strict_adapter_check="ignore")
+    # check_adapter_fits does what peft's own check does, but stops instead of warning. Without torch_device, peft
+    # reads the adapter onto a graphics card if there is one, even if the model is to stay on the CPU.
+    model = PeftModel.from_pretrained(model, str(text_dir), strict_adapter_check="ignore", torch_device="cpu")
     with safe_open(text_dir / ADAPTER_WEIGHTS, "pt") as tensors:
         check_adapter_fits(model, list(tensors.keys()))
-    return model.eval()
+    return model.to(device).eval()

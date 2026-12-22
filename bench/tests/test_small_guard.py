@@ -3,6 +3,7 @@
 import json
 import math
 from itertools import pairwise
+from types import SimpleNamespace
 
 import pytest
 import torch
@@ -198,6 +199,30 @@ def test_score_and_quote_are_timed_apart():
     assert (scored.windows, scored.score_ms, scored.quote_ms) == (2, 8200, None)
 
 
+def test_inputs_go_to_the_device_of_the_model():
+    """On a graphics card, a model refuses tokens that still lie in the computer's own memory."""
+    devices = []
+
+    class Model:
+        def __call__(self, *, input_ids, attention_mask, logits_to_keep):
+            devices.extend(["score", input_ids.device.type, attention_mask.device.type])
+            logits = torch.zeros(1, 1, max(LABEL_TOKEN_IDS) + 1)
+            logits[0, 0, LABEL_TOKEN_IDS[0]] = 5.0
+            return SimpleNamespace(logits=logits)
+
+        def generate(self, *, input_ids, attention_mask, **options):
+            devices.extend(["quote", input_ids.device.type, attention_mask.device.type])
+            return torch.zeros(1, input_ids.shape[1] + 1, dtype=torch.long)
+
+    # "meta" is a device that every machine has: it keeps a tensor's shape and none of its numbers.
+    options = {"label_token_ids": LABEL_TOKEN_IDS, "quote_from": 0.5}
+    SmallGuard(Model(), WordTokenizer(), device="meta", **options).score_one(ATTACK_MAIL)
+    assert devices == ["score", "meta", "meta", "quote", "meta", "meta"]
+    devices.clear()
+    SmallGuard(Model(), WordTokenizer(), **options).score_one(ATTACK_MAIL)
+    assert devices == ["score", "cpu", "cpu", "quote", "cpu", "cpu"]
+
+
 # --- training and scoring ask the same thing -----------------------------------------------------
 
 
@@ -249,6 +274,24 @@ def test_from_record_loads_the_pinned_base_and_the_adapters_tokenizer(tmp_path, 
     assert model == ("model", "Qwen/Qwen3.5-2B", {"revision": BASE_REVISION, "dtype": torch.float32})
     assert guard.quote_from == 0.25 and not guard.model.training
     assert guard.score_one(ATTACK_MAIL).verdict.score == peft_score(tiny)
+
+
+def test_from_record_puts_the_whole_model_on_the_device(tmp_path, monkeypatch):
+    tiny = tiny_qwen2(tmp_path)
+    tiny.install(monkeypatch)
+    monkeypatch.setattr(SmallGuard, "_check_adapter_acts", lambda guard: None)  # "meta" has no logits to compare
+    guard = SmallGuard.from_record(tiny.record, tiny.adapter_dir, device="meta")
+    assert {weight.device.type for weight in guard.model.parameters()} == {"meta"}  # the adapter's weights as well
+    assert guard.device == "meta" and SmallGuard.from_record(tiny.record, tiny.adapter_dir).device == "cpu"
+
+
+def test_a_graphics_card_is_used_only_when_it_is_asked_for(tmp_path, monkeypatch):
+    """peft reads an adapter straight onto a card that torch names, and a ZeroGPU Space names one it does not have yet."""
+    tiny = tiny_qwen2(tmp_path)
+    tiny.install(monkeypatch)
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    guard = SmallGuard.from_record(tiny.record, tiny.adapter_dir)
+    assert {weight.device.type for weight in guard.model.parameters()} == {"cpu"}
 
 
 def test_an_adapter_without_tokenizer_files_uses_the_base_tokenizer(tmp_path, monkeypatch):
