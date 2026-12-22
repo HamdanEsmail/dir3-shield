@@ -125,6 +125,7 @@
 .form th span {
   display: block;
   font-weight: 400;
+  text-wrap: balance;
 }
 
 .form thead th {

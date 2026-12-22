@@ -174,6 +174,8 @@ export function TryIt({
                 {checking && <p>{s.checking}</p>}
                 {checking && <Slow text={s.slow} />}
                 {problem && <p data-testid="problem">{problem}</p>}
+                {/* The stamp says it to those who see the sheet. */}
+                {result && <p className="unseen">{all.state[result.letter.check?.flagged ? "stopped" : "cleared"]}</p>}
               </div>
             </div>
             <p className={styles.note}>{s.note}</p>

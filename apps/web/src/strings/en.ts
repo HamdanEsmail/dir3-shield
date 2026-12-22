@@ -385,7 +385,7 @@ export const en: Strings = {
     says: "It says:",
     empty: "Empty the box",
     check: "Check it",
-    checking: "The gate is reading it",
+    checking: "The gate is reading it.",
     slow: "This can take up to a minute when the small guard has been asleep.",
     note: "What you paste goes to the small guard on Hugging Face and, when it is unsure, to Claude. It is not stored. Do not paste real mail.",
     device: "In this demo the small guard runs on Hugging Face, not on your device.",

@@ -160,6 +160,7 @@
   line-height: 21px;
   color: var(--soft);
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .words p:first-child {

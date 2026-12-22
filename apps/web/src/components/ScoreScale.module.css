@@ -95,6 +95,7 @@
 .score li {
   display: flex;
   gap: 9px;
+  text-wrap: balance;
 }
 
 .score li[aria-current] {

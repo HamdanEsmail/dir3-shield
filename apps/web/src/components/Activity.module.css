@@ -70,6 +70,17 @@
   color: var(--soft);
 }
 
+/* Four steps fill the row. A fifth column would squeeze them, only for the moment until the run ends. */
+@container (width >= 480px) {
+  .steps ol:has(> :nth-child(4)) + .now {
+    display: none;
+  }
+
+  .steps li:nth-child(n + 4):last-child {
+    padding-inline-end: 0;
+  }
+}
+
 /* A phone: the steps under each other, what came of each at the edge */
 @container (width < 480px) {
   .steps {

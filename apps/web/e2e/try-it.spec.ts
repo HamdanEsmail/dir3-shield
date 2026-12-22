@@ -43,6 +43,8 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
     expect(places).toEqual(places.toSorted((a, b) => a - b));
 
     await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
+    // For those who hear the page and did not see the stamp come down.
+    await expect(page.getByRole("status")).toHaveText(words.state.stopped);
     await expect(sheet(page)).toContainText(words.route.small);
     await expect(score(page)).toContainText("0.97");
     await expect(score(page)).toContainText(fill(words.score.cleared, { low: cutoffs.low }));
@@ -66,6 +68,8 @@ test("an order in plain sight is marked where it stands", async ({ page }) => {
 test("on a phone the sheet comes into view", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/en/try");
+  // There is no order in it to find. The strip of one would come into view by itself.
+  await page.getByRole("button", { name: s.tryIt.example[1] }).click();
   await expect(sheet(page)).not.toBeInViewport();
   await check(page);
   await expect(sheet(page).getByTestId("stamp")).toBeInViewport();
@@ -87,6 +91,19 @@ test("the small guard was unsure", async ({ page }) => {
   await expect(sheet(page)).toContainText("The small guard was unsure, so Claude checked this email");
   await expect(sheet(page).getByTestId("stamp")).toContainText("Cleared");
   await expect(score(page)).toContainText("0.5");
+});
+
+test("with the switch on, Claude is not asked and a text that leaves the small guard unsure is stopped", async ({ page }) => {
+  await paste(page, "I am unsure which day suits you. Is Thursday fine?", "asText");
+  const onDeviceOnly = page.getByRole("switch", { name: s.inbox.deviceOnly });
+  await onDeviceOnly.check();
+  await check(page);
+  await expect(sheet(page)).toContainText(s.route.unsure_on_device);
+  await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
+  await expect(score(page)).toContainText(s.score.unsureOnDevice);
+  // It holds for the visitor's emails in the control room, too.
+  await page.goto("/en");
+  await expect(onDeviceOnly).toBeChecked();
 });
 
 test.describe("without a key", () => {
@@ -127,6 +144,10 @@ test("pasted markup is drawn as text", async ({ page }) => {
 });
 
 test("a text that is too long or empty is not sent", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("websocket", (socket) => socket.on("framesent", ({ payload }) => sent.push(String(payload))));
+  const checks = () => sent.filter((message) => message.includes("tryIt:check"));
+
   await paste(page, "a".repeat(5001), "asText");
   await check(page);
   const problem = page.getByTestId("problem");
@@ -135,4 +156,24 @@ test("a text that is too long or empty is not sent", async ({ page }) => {
   await expect(problem).toHaveCount(0);
   await check(page);
   await expect(problem).toHaveText(s.tryIt.nothing);
+  expect(checks()).toEqual([]);
+
+  // A good text is seen going out, so the list above would have shown the other two.
+  await box(page).fill("See you on Thursday.");
+  await check(page);
+  await expect.poll(() => checks().length).toBe(1);
+});
+
+test("whoever checks too often is told when to go on", async ({ page }) => {
+  await page.goto("/en/try");
+  const words = s.trouble.checks.split("{wait}")[0]!;
+  const told = page.getByRole("alert").filter({ hasText: words });
+  // Five checks a minute. A new minute may begin on the way.
+  for (let checks = 0; checks < 12 && !(await told.isVisible()); checks++) {
+    await check(page);
+    await expect(page.getByRole("status")).not.toContainText(s.tryIt.checking);
+  }
+  await expect(told).toContainText(/\d+ seconds?/);
+  await expect(sheet(page)).toContainText(s.letter.unread);
+  await expect(score(page)).toHaveCount(0);
 });

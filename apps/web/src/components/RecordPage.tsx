@@ -124,7 +124,7 @@ function Entry({
         {!holds && <figcaption>{s.recordPage.kept}</figcaption>}
       </figure>
       {!holds && (
-        <figure className={styles.now} data-testid="seal" style={{ "--after": `${after}ms` } as CSSProperties}>
+        <figure data-testid="seal" style={{ "--after": `${after}ms` } as CSSProperties}>
           <Seal hash={now.hash} size={120} drawing />
           <figcaption>{s.recordPage.now}</figcaption>
         </figure>

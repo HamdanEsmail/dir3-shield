@@ -112,6 +112,20 @@ test("two tabs show the same question; the second answer is told it came late", 
   await expect(desk(second)).toContainText(en.desk.late);
   await expect(desk(second).getByRole("heading", { name: en.entry.owner_no.send.record })).toBeVisible();
   for (const tab of [first, second]) await expect(steps(tab)).toHaveCount(4);
+
+  // What was said of that answer is not said of the next question.
+  await desk(first).getByRole("button", { name: en.desk.again }).click();
+  await expect(question(second)).toBeVisible();
+  await desk(first).getByRole("button", { name: en.desk.no.send }).click();
+  await expect(steps(second).nth(3)).toContainText(en.entry.owner_no.send.state);
+  await expect(desk(second)).not.toContainText(en.desk.late);
+});
+
+test("a scene that is played from another page is seen in the control room", async ({ page }) => {
+  await page.goto("/en/evidence");
+  await page.getByRole("button", { name: `1 ${en.bar.scene[0]}` }).click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(question(page)).toBeVisible();
 });
 
 test("reduced motion: everything is in its place at once", async ({ page }) => {
