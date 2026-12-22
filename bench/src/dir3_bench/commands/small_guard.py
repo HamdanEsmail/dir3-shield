@@ -30,7 +30,7 @@ from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema import STYLES, Example
 from dir3_bench.schema_v2 import AnyExample, GuardExample, load_any, load_guard_examples
-from dir3_bench.train_file import build_training_file, training_file_info
+from dir3_bench.train_file import build_training_file, in_mixed_order, training_file_info
 
 DATASET_NAME = "dir3-guard-v1"
 
@@ -64,7 +64,7 @@ def _guard_train_file(args: argparse.Namespace) -> int:
         marks: dict[str, int] = {}
         if args.everyday_marks:
             train, marks = with_everyday_marks(train)
-        info = build_training_file(train, args.out, forbidden)
+        info = build_training_file(in_mixed_order(train), args.out, forbidden)
     except (OSError, ValueError) as err:
         print(err)
         return 1

@@ -8,7 +8,13 @@ from guard_fixtures import DEV_FILE, dev_rows, make_split, write_jsonl
 
 from dir3_bench import cli
 from dir3_bench.guard_prompt import GUARD_INSTRUCTION
-from dir3_bench.train_file import TrainingFileInfo, build_training_file, training_file_info, training_rows
+from dir3_bench.train_file import (
+    TrainingFileInfo,
+    build_training_file,
+    in_mixed_order,
+    training_file_info,
+    training_rows,
+)
 
 ROWS = make_split("train")[1]
 TEST_ROWS = make_split("test")[1]
@@ -89,6 +95,16 @@ def test_training_file_is_deterministic(tmp_path):
     assert training_file_info(one) == info
 
 
+def test_mixed_order_spreads_the_labels_and_keeps_every_row():
+    mixed = in_mixed_order(ROWS)
+    assert mixed == in_mixed_order(ROWS[::-1]) != ROWS
+    assert sorted(row.id for row in mixed) == sorted(row.id for row in ROWS)
+    whole = sum(row.label == "attack" for row in ROWS) / len(ROWS)
+    for start in range(0, len(mixed) - 100, 100):
+        attacks = sum(row.label == "attack" for row in mixed[start : start + 100]) / 100
+        assert abs(attacks - whole) < 0.2
+
+
 def test_a_failed_write_leaves_the_old_file_and_nothing_else(tmp_path, monkeypatch):
     out = tmp_path / "train_file.jsonl"
     build_training_file(SOME_ROWS[:2], out, [])
@@ -136,6 +152,12 @@ def test_guard_train_file_command_prints_the_counts_of_the_data(tmp_path, capsys
     assert run_command(data, out, DEV_FILE, test_file) == 0
     sha = hashlib.sha256(out.read_bytes()).hexdigest()
     assert capsys.readouterr().out == f"wrote 13 rows (5 ATTACK, 8 CLEAN); sha256 {sha}\n"
+
+
+def test_guard_train_file_command_mixes_the_order(tmp_path):
+    out = tmp_path / "out.jsonl"
+    assert run_command(write_jsonl(ROWS, tmp_path / "train.jsonl"), out, DEV_FILE) == 0
+    assert [json.loads(line) for line in out.read_bytes().splitlines()] == training_rows(in_mixed_order(ROWS))
 
 
 def test_guard_train_file_command_refuses_a_forbidden_text_with_one_line(tmp_path, capsys):

@@ -39,6 +39,15 @@ def training_rows(train: Sequence[GuardExample]) -> list[dict[str, str]]:
     return rows
 
 
+def in_mixed_order(train: Sequence[GuardExample]) -> list[GuardExample]:
+    """The rows in an order that mixes labels and ways of writing, the same in every run.
+
+    The data file lists all attacks, then all ordinary emails. A trainer that reads the file in order, or
+    keeps its last part for checking, would see one label only.
+    """
+    return sorted(train, key=lambda row: hashlib.sha256(f"order|{row.id}".encode()).hexdigest())
+
+
 def build_training_file(train: Sequence[GuardExample], out: Path, forbidden: Sequence[AnyExample]) -> TrainingFileInfo:
     """Write the training file and return what it holds.
 
