@@ -6,11 +6,13 @@
 #   npm run e2e                   all browser tests
 #   npm run e2e -- room           arguments go to `playwright test`
 #   DIR3_BOARDS=1 npm run e2e     environment variables reach the built app
+#   DIR3_PORT=3390 npm run e2e    on other ports, next to the browser tests of another copy of this repository
 
 set -euo pipefail
 
 tools="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export NEXT_TELEMETRY_DISABLED=1
+port="${DIR3_PORT:-3290}"
 
 fakes=""
 finish() {
@@ -46,8 +48,8 @@ group pages "$@"
 # A guard service and a Claude server of our own. The key opens nothing.
 node e2e/fakes.ts &
 fakes=$!
-setting GUARD_URL http://127.0.0.1:3293
-setting ANTHROPIC_BASE_URL http://127.0.0.1:3294
+setting GUARD_URL "http://127.0.0.1:$((port + 3))"
+setting ANTHROPIC_BASE_URL "http://127.0.0.1:$((port + 4))"
 setting ANTHROPIC_API_KEY made-up
 group try-it "$@"
 

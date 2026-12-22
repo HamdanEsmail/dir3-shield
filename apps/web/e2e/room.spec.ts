@@ -4,6 +4,7 @@ import { type Page, expect as soon, test } from "@playwright/test";
 import { inbox as waiting, scene1 } from "@dir3/scenes";
 import { fill, stringsFor } from "../src/strings";
 import { scenes } from "../src/view/scenes";
+import { ports } from "./ports";
 import { checkButton, expectNoSidewaysScroll, locales, readScene, seriousFaults, sizes } from "./shared";
 
 // The server is quick here, but the page still shows one thing after the other.
@@ -439,7 +440,7 @@ test.describe("at once", () => {
       const headers = (await request.get(path)).headers();
       expect(headers["content-security-policy"], path).toBe(
         "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; " +
-          "font-src 'self'; connect-src 'self' http://127.0.0.1:3290 ws://127.0.0.1:3290; " +
+          `font-src 'self'; connect-src 'self' http://127.0.0.1:${ports.backend} ws://127.0.0.1:${ports.backend}; ` +
           "frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
       );
       expect(headers["x-content-type-options"], path).toBe("nosniff");

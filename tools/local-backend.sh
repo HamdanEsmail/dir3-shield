@@ -5,6 +5,8 @@
 #   tools/local-backend.sh start   starts it and writes apps/web/.env.local
 #   tools/local-backend.sh stop    stops it; its data stays in apps/web/.local
 #   tools/local-backend.sh reset   stops it and deletes its data
+#
+# DIR3_PORT=3390 before a command moves it to other ports, next to the backend of another copy of this repository.
 
 set -euo pipefail
 
@@ -16,8 +18,8 @@ web="$(cd "$(dirname "${BASH_SOURCE[0]}")/../apps/web" && pwd)"
 cache="${HOME}/.cache/dir3"
 program="${cache}/${release}/convex-local-backend"
 name="dir3-local"
-port=3290
-site_port=3291
+port="${DIR3_PORT:-3290}"
+site_port=$((port + 1))
 url="http://127.0.0.1:${port}"
 
 say() { echo "local backend: $*"; }

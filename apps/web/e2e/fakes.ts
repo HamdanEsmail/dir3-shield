@@ -6,8 +6,7 @@ import { pathToFileURL } from "node:url";
 import type { JsonObject } from "@dir3/gate/types";
 import { cutoffs } from "@dir3/scenes";
 import { examples } from "../src/view/examples.ts";
-
-const ports = { guard: 3293, claude: 3294 };
+import { ports } from "./ports.ts";
 
 /** The orders in the examples on the page: one is hidden, one stands in plain sight. The guard knows these two. */
 export const hiddenOrder = /7awwil [^<]+/.exec(examples[0]!.text)![0];

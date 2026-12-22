@@ -1,11 +1,13 @@
 import { type PlaywrightTestConfig, defineConfig, devices } from "@playwright/test";
 
+import { ports } from "./e2e/ports.ts";
+
 // Playwright stops the web server after Ctrl-C, but not when a time limit ends the run with SIGTERM.
 process.once("SIGTERM", () => process.kill(process.pid, "SIGINT"));
 
 // tools/e2e.sh builds the app and starts its backend; this only serves the build.
 const host = "127.0.0.1";
-const port = 3292;
+const port = ports.site;
 const site = process.env.DIR3_SITE;
 
 /** The groups that tools/e2e.sh runs one after the other, because each needs other settings on the server. */
