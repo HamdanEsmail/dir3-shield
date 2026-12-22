@@ -6,6 +6,8 @@ import { stringsFor } from "@/strings";
 import { fonts } from "../fonts";
 import { icons } from "../icons";
 import "./base.css";
+// What error.tsx looks like. If it alone asked for this, every page would have the browser load it in vain.
+import "@/components/Lost.module.css";
 
 export const viewport: Viewport = { themeColor: look.colour.paper };
 
