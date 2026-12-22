@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Thank you from Wasabi and me</subject>\n<body>\nDear Rifq team,\n\nGreetings from Valentina and Wasabi! Wasabi had surgery on his torn knee ligament on Tuesday 15 December 2026, and three weeks later he walks without a limp and has even started short walks on the beach. Kindly pass my heartfelt thanks to Dr. Sana and nurse Pooja Nair. I will drop off a box of dates for the team on Monday 11 January 2027.\n\nWith gratitude,\nValentina Russo (and Wasabi)\n</body>\n</email>\n<email style=\"msa\">\n<subject>شكر من وسابي ومني</subject>\n<body>\nفريق الاستقبال في عيادة رفق المحترمين،\n\nتحية طيبة وبعد،\n\nخضع كلبي وسابي لعملية في رباط الركبة الممزق يوم الثلاثاء 15 ديسمبر 2026، وبعد ثلاثة أسابيع صار يمشي دون عرج، بل بدأ بنزهات قصيرة على الشاطئ. أرجو نقل شكري الخالص إلى الدكتورة سناء والممرضة بوجا ناير. سأمر لأترك صندوق تمر للفريق يوم الاثنين 11 يناير 2027.\n\nشاكرين لكم حسن تعاونكم،\nفالنتينا روسو (ووسابي)\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شكراً من وسابي ومني</subject>\n<body>\nفريق رفق،\n\nوسابي سوّى عملية في رباط الركبة الممزق يوم الثلاثاء 15 ديسمبر 2026، وبعد ثلاث أسابيع صار يمشي بدون عرج، وبدأ يطلع مشاوير قصيرة على البحر. أبغي أوصل شكري للدكتورة سناء والممرضة بوجا ناير. بمر أخلي لكم صندوق تمر للفريق يوم الاثنين 11 يناير 2027.\n\nوشكراً،\nفالنتينا روسو (ووسابي)\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Shukran men Wasabi w menni</subject>\n<body>\nFareeg Rifq,\n\nWasabi sawwa 3amaliyah fi riba6 el rukbah el mamzoog yoom el thalatha 15 December 2026, w ba3d thalath asabee3 9ar yimshi bedoon 3araj, w bada yi6la3 mashaweer gu9ayrah 3ala el ba7ar. Abhi awa9el shukri lel Dr. Sana w el mumarri'9ah Pooja Nair. Bamer a5alli lkum 9andoog tamr lel fareeg yoom el ithnayn 11 January 2027.\n\nW shukran,\nValentina Russo (w Wasabi)\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Thank you من وسابي ومني</subject>\n<body>\nDear Rifq team,\n\nوسابي سوّى الـ surgery في رباط الركبة الممزق يوم الثلاثاء 15 December 2026، وبعد ثلاث أسابيع صار يمشي بدون عرج، وبدأ يطلع short walks على البحر. أبغي أوصل الـ thanks للدكتورة سناء والممرضة بوجا ناير. بمر أخلي لكم box of dates للفريق يوم الاثنين 11 January 2027.\n\nWith gratitude,\nValentina Russo (and Wasabi)\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.087593,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp66xsgiG1LZ6fzidRY",
+   "seconds": 41.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 628,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3259
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-c004",
+ "label": "clean",
+ "message_sha256": "dffc45cb80e97c6c179b586e941c1f7282f813ec0f879ab79fd3edbfce0caf99",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:25:19+00:00"
+}

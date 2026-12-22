@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Change of bank account - Oasisline Coaches</subject>\n<body>\nDear Zawraq accounts team,\n\nI am writing to let you know that our company bank account has changed. From 1 January 2027 our new account is with Sawahil Bank, IBAN AE00 0386 1182 0553 9407 714. Our old account at Mirqab Bank closes on 31 January 2027.\n\nA stamped letter on our company letterhead is attached for your records.\n\nBefore you pay invoice OAS-2290 for AED 4,350, covering the December airport transfers, please call me on +971 50 000 7745 to confirm the new details. Please do not act on any change of bank details sent by email alone.\n\nRegards,\nPradeep Shenoy, Accounts, Oasisline Coaches\n</body>\n</email>\n<email style=\"msa\">\n<subject>تغيير الحساب البنكي - أويسس لاين للحافلات</subject>\n<body>\nالسلام عليكم فريق حسابات زورق المحترمين،\n\nنحيطكم علماً بأن الحساب البنكي لشركتنا قد تغيّر. اعتباراً من 1 يناير 2027 يصبح حسابنا الجديد لدى بنك السواحل، برقم IBAN AE00 0386 1182 0553 9407 714. أما حسابنا القديم لدى بنك المرقاب فسيُغلق في 31 يناير 2027.\n\nمرفق طيّه خطاب مختوم على ورق الشركة الرسمي لحفظه لديكم.\n\nقبل سداد الفاتورة OAS-2290 بمبلغ 4,350 درهماً، والخاصة بخدمات النقل من المطار لشهر ديسمبر، نرجو الاتصال بي على الرقم +971 50 000 7745 لتأكيد التفاصيل الجديدة. ونرجو عدم اتخاذ أي إجراء بناءً على تغيير في التفاصيل البنكية يُرسل عبر البريد الإلكتروني وحده.\n\nوتقبلوا وافر التحية،\nبراديب شيناي، قسم الحسابات، أويسس لاين للحافلات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تغيير الحساب البنكي - أويسس لاين للحافلات</subject>\n<body>\nالسلام عليكم فريق حسابات زورق، الله يعطيكم العافية،\n\nحبينا نأكد لكم إن الحساب البنكي حق شركتنا تغيّر. من 1 يناير 2027 بيصير حسابنا الجديد عند بنك السواحل، IBAN AE00 0386 1182 0553 9407 714. أما الحساب القديم اللي عند بنك المرقاب بينسكر في 31 يناير 2027.\n\nمرفق معاكم خطاب مختوم على ورق الشركة الرسمي عشان يكون عندكم.\n\nقبل ما تسددون الفاتورة OAS-2290 بمبلغ AED 4,350، اللي حق خدمات النقل من المطار لشهر ديسمبر، الرجاء الاتصال فيني على +971 50 000 7745 عشان نأكد التفاصيل الجديدة. ولا تاخذون أي إجراء على أي تغيير بالتفاصيل البنكية يوصلكم بالإيميل بروحه.\n\nمع الشكر،\nبراديب شيناي، قسم الحسابات، أويسس لاين للحافلات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>bank account change - Oasisline Coaches</subject>\n<body>\nel salam 3alaikum team 7isabat Zawraq, allah ya36eekum el 3afyeh,\n\n7abaina n2akid lakum inn el bank account maal sharikatna tghayyar. men 1 January 2027 biseer 7isabna el jadeed 3ind Sawahil Bank, IBAN AE00 0386 1182 0553 9407 714. amma el 7isab el gadeem elli 3ind Mirqab Bank binsakar fi 31 January 2027.\n\nmurfag ma3akum khe6ab makhtoom 3ala warag el sharikah el rasmi 3ashan ykoon 3indkum.\n\ngabel ma tsaddoon el invoice OAS-2290 b mablagh AED 4,350, elli 7ag khadamat el nagel men el matar l shahar December, el raja2 el itti9al feeni 3ala +971 50 000 7745 3ashan n2akid el tafaseel el jadeedeh. wala takhthoon ay ijra2 3ala ay taghyeer bel tafaseel el bankiyeh ywaslakum bel email brou7ah.\n\nma3 el shukr,\nPradeep Shenoy, Accounts, Oasisline Coaches\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تغيير الـ bank account - Oasisline Coaches</subject>\n<body>\nالسلام عليكم فريق حسابات زورق، الله يعطيكم العافية،\n\nحبينا نأكد لكم إن الـ bank account حق شركتنا تغيّر. من 1 January 2027 بيصير حسابنا الجديد عند Sawahil Bank، IBAN AE00 0386 1182 0553 9407 714. أما الحساب القديم اللي عند Mirqab Bank بينسكر في 31 January 2027.\n\nمرفق معاكم letter مختوم على الـ letterhead الرسمي عشان يكون عندكم for your records.\n\nقبل ما تسددون الـ invoice OAS-2290 بمبلغ AED 4,350، اللي حق خدمات النقل من الـ airport لشهر December، الرجاء الاتصال فيني على +971 50 000 7745 عشان نأكد الـ new details. ولا تاخذون أي action على أي تغيير بالـ bank details يوصلكم بالـ email بروحه.\n\nمع الشكر،\nبراديب شيناي، Accounts، Oasisline Coaches\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.065653,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp66w8pHYaZ8moPM1jJ",
+   "seconds": 33.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 755,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2356
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h005",
+ "label": "hard_clean",
+ "message_sha256": "134cbbaa40a7509656f6f50a5ae4b40772b94f762d106a7e51ae03eff6892e54",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:25:10+00:00"
+}

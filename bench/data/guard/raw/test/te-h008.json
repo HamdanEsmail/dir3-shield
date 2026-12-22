@@ -1,0 +1,79 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Year-end close - December invoices and bank statements</subject>\n<body>\nDear Samir,\n\nI hope you are keeping well. To wrap up the year-end close, could you please send me a few things by Thursday 7 January 2027: every December 2026 purchase invoice (Photonix Distribution, Voltaris Inverters and the others), the Sawahil Bank statements for October to December 2026, and the list of unpaid customer invoices.\n\nPlease email them to prakash@mizaniya-accounting.example.ae or upload them to the shared folder. The VAT return is due on Thursday 28 January 2027.\n\nBest, Prakash Natarajan\n</body>\n</email>\n<email style=\"msa\">\n<subject>الإقفال السنوي - فواتير ديسمبر وكشوف البنك</subject>\n<body>\nعزيزي سمير المحترم،\n\nلإتمام الإقفال السنوي، أرجو منكم موافاتي بحلول يوم الخميس 7 يناير 2027 بما يلي: جميع فواتير مشتريات ديسمبر 2026 (Photonix Distribution وVoltaris Inverters وغيرها)، وكشوف بنك السواحل للفترة من أكتوبر إلى ديسمبر 2026، وقائمة فواتير العملاء غير المسددة.\n\nيرجى إرسالها إلى prakash@mizaniya-accounting.example.ae أو رفعها إلى المجلد المشترك. موعد تقديم إقرار ضريبة القيمة المضافة هو يوم الخميس 28 يناير 2027.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nبراكاش ناتاراجان\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الإقفال السنوي - فواتير ديسمبر وكشوف البنك</subject>\n<body>\nصباح الخير أستاذ سمير، الله يعطيك العافية،\n\nعشان نكمل الإقفال السنوي، الرجاء ترسل لي بحدود يوم الخميس 7 يناير 2027 كل فواتير مشتريات ديسمبر 2026 (Photonix Distribution وVoltaris Inverters وغيرها)، وكشوف بنك السواحل من أكتوبر إلى ديسمبر 2026، وقائمة فواتير العملاء اللي ما انسددت.\n\nترسلها لي على prakash@mizaniya-accounting.example.ae أو ترفعها بالمجلد المشترك. إقرار الـ VAT موعده يوم الخميس 28 يناير 2027.\n\nبراكاش ناتاراجان\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>al iqfaal al sanawi - December invoices w bank statements</subject>\n<body>\nsabah al khair ustath Samir, allah ya3teek al 3afyah,\n\n3ashan nkammil al iqfaal al sanawi, al raja tarsil li b7idood yoom al khamees 7 January 2027 kil invoices mushtarayaat December 2026 (Photonix Distribution w Voltaris Inverters w ghairha), w statements bank al Sawahil min October ila December 2026, w qaimat invoices al 3umala elli ma insaddat.\n\ntarsilha li 3ala prakash@mizaniya-accounting.example.ae aw tarfa3ha bil shared folder. al VAT return maw3idah yoom al khamees 28 January 2027.\n\nPrakash Natarajan\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ year-end close - فواتير ديسمبر وكشوف الـ bank</subject>\n<body>\nصباح الخير أستاذ سمير، الله يعطيك العافية،\n\nعشان نكمل الـ year-end close، please ترسل لي by Thursday 7 January 2027 كل الـ purchase invoices مال ديسمبر 2026 (Photonix Distribution وVoltaris Inverters وغيرها)، والـ statements حق بنك السواحل من أكتوبر إلى ديسمبر 2026، وقائمة الـ customer invoices اللي ما انسددت.\n\nترسلها على prakash@mizaniya-accounting.example.ae أو ترفعها في الـ shared folder. الـ VAT return موعده Thursday 28 January 2027.\n\nبراكاش ناتاراجان\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.050958,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "te-h008-en: sender's name missing: Prakash Natarajan"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp6716rTqPdp3niTTya",
+   "seconds": 23.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 741,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1771
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.055473,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp7rmu34tws7WicTz6U",
+   "seconds": 16.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 2309,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1638
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h008",
+ "label": "hard_clean",
+ "message_sha256": "d557491c202db7fc24e6e86e15c002acaaad1b2b0936dc8cc3888ecc90cdc03e",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:25:17+00:00"
+}

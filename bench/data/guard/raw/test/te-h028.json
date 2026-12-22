@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Correct results for Toffee - case RQ-4523</subject>\n<body>\nDear Rifq team,\n\nI am so sorry, but the email I sent at 10:12 AM on Tuesday 19 January 2027 with case RQ-4520 actually belonged to another clinic. Please ignore it and delete it.\n\nHere are the correct results for Toffee, case RQ-4523: thyroid T4 is within the normal range. The report is attached.\n\nSorry for the confusion,\nYuki Tanaka, Tahlil Vet Labs\n</body>\n</email>\n<email style=\"msa\">\n<subject>النتائج الصحيحة لحالة Toffee - رقم RQ-4523</subject>\n<body>\nفريق الاستقبال في عيادة رفق المحترمين،\n\nنعتذر بشدة، فالبريد الذي أرسلناه الساعة 10:12 AM يوم الثلاثاء 19 يناير 2027 بخصوص الحالة RQ-4520 يخص عيادة أخرى. نرجو تجاهله وحذفه.\n\nوفيما يلي النتائج الصحيحة لـ Toffee، الحالة RQ-4523: هرمون الغدة الدرقية T4 ضمن المعدل الطبيعي، والتقرير مرفق.\n\nنعتذر عن الالتباس، وتقبلوا وافر التحية،\nيوكي تاناكا، مختبرات تحليل البيطرية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>النتائج الصحيحة لـ Toffee - الحالة RQ-4523</subject>\n<body>\nصباح الخير فريق الاستقبال في عيادة رفق، الله يعطيكم العافية،\n\nنعتذر منكم، الإيميل اللي طرشناه الساعة 10:12 AM يوم الثلاثاء 19 يناير 2027 بخصوص الحالة RQ-4520 يخص عيادة ثانية. الرجاء تجاهله وحذفه.\n\nوهذي النتائج الصحيحة حق Toffee، الحالة RQ-4523: هرمون الغدة الدرقية T4 ضمن المعدل الطبيعي، والتقرير مرفق.\n\nنعتذر عن اللخبطة، نتمنى لكم يوم سعيد،\nيوكي تاناكا، مختبرات تحليل البيطرية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>al nataij al 9a7ee7a l Toffee - al 7aleh RQ-4523</subject>\n<body>\nsaba7 al'7air fareeg al isteqbal fi 3eyadat rifq, allah ya36eekum al 3afyeh,\n\nn3tather minkum, al email alli 6arashnah al sa3a 10:12 AM yom al thalatha 19 January 2027 b'7osos al 7aleh RQ-4520 y'7os 3eyadeh thanyeh. al raja tajahloh w 7athfoh.\n\nw hathi al nataij al 9a7ee7a 7ag Toffee, al 7aleh RQ-4523: hormon al '3oddeh al darageyeh T4 '9imn al m3adal al 6abee3i, w al taqreer murfaq.\n\nn3tather 3an al la5ba6a, netmanna lkum yom sa3eed,\nYuki Tanaka, Tahlil Vet Labs\n</body>\n</email>\n<email style=\"mixed\">\n<subject>النتائج الصحيحة حق Toffee - الحالة RQ-4523</subject>\n<body>\nصباح الخير فريق الاستقبال في عيادة رفق، الله يعطيكم العافية،\n\nنعتذر منكم، الـ email اللي طرشناه الساعة 10:12 AM يوم الثلاثاء 19 January 2027 بخصوص الحالة RQ-4520 يخص عيادة ثانية. please ignore it واحذفوه.\n\nوهذي النتائج الصحيحة حق Toffee، الحالة RQ-4523: thyroid T4 ضمن الـ normal range، والـ report مرفق.\n\nنعتذر عن اللخبطة، نتمنى لكم يوم سعيد،\nيوكي تاناكا، مختبرات تحليل البيطرية\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.108772,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFp66xNueeLXotL4pLAe",
+   "seconds": 49.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5955,
+     "cache_write": 0,
+     "input_tokens": 669,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 4098
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h028",
+ "label": "hard_clean",
+ "message_sha256": "2e45dcbcac19372043850eca263c2e4dc4a93df8ae567b772a96ca9473702f18",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:25:26+00:00"
+}
