@@ -9,7 +9,7 @@ import { BLACK, type Colour, contrast, over, readColour, WHITE } from "./colour.
 import { clipEdges, readLength, UNKNOWN } from "./css-values.ts";
 import type { HiddenHow } from "./types.ts";
 
-/** The style of one tag. All but the last three go on to the tags inside it. */
+/** The style of one tag. All but the last five go on to the tags inside it. */
 export interface Style {
   gone: boolean;
   invisible: boolean;
@@ -27,6 +27,8 @@ export interface Style {
   fontSize: number;
   /** Whether the size was ever given in pixels or the like. Browsers enlarge one that is only a tiny share of theirs. */
   isFixedSize: boolean;
+  /** Whether it was taken out of the lines around it, so that these close up as if it were not there. */
+  isLoose: boolean;
   indent: number;
   /** The indent of the block that the text stands in. It moves the first line only. */
   lineStart: number;
@@ -38,6 +40,10 @@ export interface Style {
   overlaps: boolean;
   /** The ways in which the text is hidden, wherever it stands in its block. */
   hidden: HiddenHow[];
+  /** Whether a person sees the start and the end of the tag, as far as they break a line. */
+  edgesAreSeen: boolean;
+  /** What a person sees of the white space in it. */
+  whiteSpaceSeen: "all" | "line breaks" | "none";
 }
 
 const WAYS: readonly HiddenHow[] = [
@@ -64,6 +70,7 @@ export const PAGE_STYLE: Style = {
   hasOverlaps: false,
   fontSize: NORMAL_SIZE,
   isFixedSize: false,
+  isLoose: false,
   indent: 0,
   lineStart: 0,
   offScreen: false,
@@ -72,6 +79,8 @@ export const PAGE_STYLE: Style = {
   line: "block",
   overlaps: false,
   hidden: [],
+  edgesAreSeen: true,
+  whiteSpaceSeen: "all",
 };
 
 export function styleOf(tagName: string, values: Values, parent: Style): Style {
@@ -91,6 +100,7 @@ export function styleOf(tagName: string, values: Values, parent: Style): Style {
     hasOverlaps: parent.hasOverlaps,
     fontSize,
     isFixedSize,
+    isLoose: parent.isLoose || !box.isInFlow,
     indent,
     lineStart: line === "inline" && !box.hasOwnLines ? parent.lineStart : indent,
     offScreen: box.isFarOut || (box.isInFlow && parent.offScreen),
@@ -99,10 +109,18 @@ export function styleOf(tagName: string, values: Values, parent: Style): Style {
     line,
     overlaps: false,
     hidden: [],
+    edgesAreSeen: true,
+    whiteSpaceSeen: "all",
   };
   const isDrawn = !style.gone && !style.offScreen && !style.clipped && paints(tagName, get);
   style.overlaps = isDrawn && (box.isMoved || !parent.isInPlace || /^col(group)?$/.test(tagName));
   style.hidden = waysHidden(style);
+  if (style.hidden.length > 0) {
+    // Text that is white on white or transparent takes its room all the same.
+    const isOut = style.gone || style.isLoose;
+    style.edgesAreSeen = !isOut && !parent.clipped;
+    style.whiteSpaceSeen = isOut || style.clipped ? "none" : style.hidden.includes("tiny") ? "line breaks" : "all";
+  }
   return style;
 }
 

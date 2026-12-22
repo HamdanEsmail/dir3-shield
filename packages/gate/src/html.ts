@@ -32,7 +32,7 @@ function readPage(document: ParentNode, cascade: Cascade, pageStyle: Style): Pag
       open.pop();
       if (defaultTreeAdapter.isElementNode(inner.node)) {
         cascade.close();
-        page.edge(inner.style.line, "end");
+        page.edge(inner.style, "end");
       }
       continue;
     }
@@ -42,15 +42,13 @@ function readPage(document: ParentNode, cascade: Cascade, pageStyle: Style): Pag
     } else if (defaultTreeAdapter.isElementNode(child)) {
       const style = styleOf(child.tagName, cascade.open(child), inner.style);
       page.hasOverlaps ||= style.overlaps;
-      // A tag that is not displayed and holds nothing to read must not break the line around it.
-      const leavesNoTrace = style.gone && !inner.style.gone && !holdsText(child);
-      if (leavesNoTrace || NEVER_TEXT.has(child.tagName)) {
+      if (NEVER_TEXT.has(child.tagName)) {
         cascade.close();
-      } else {
-        if (child.tagName === "br") page.lineBreak();
-        page.edge(style.line, "start");
-        open.push({ node: child, next: 0, style });
+        continue;
       }
+      if (child.tagName === "br") page.lineBreak(style);
+      page.edge(style, "start");
+      open.push({ node: child, next: 0, style });
     }
   }
   return page;
@@ -107,32 +105,73 @@ function styleSheets(document: ParentNode): Sheet[] {
   return sheets;
 }
 
-function holdsText(tag: Element): boolean {
-  const open: Element[] = [tag];
-  for (let node = open.pop(); node; node = open.pop()) {
-    for (const child of node.childNodes) {
-      if (defaultTreeAdapter.isTextNode(child) && !isBlank(child.value)) return true;
-      if (defaultTreeAdapter.isElementNode(child) && !NEVER_TEXT.has(child.tagName)) open.push(child);
-    }
+/** What is owed between the last word and the next one: line breaks, and spaces on the line that they lead to. */
+class Gap {
+  breaks = 0;
+  spaces = "";
+  /** Whether no word stands on that line yet. */
+  lineIsEmpty = true;
+  /** Whether it ends in a space that takes in the next one. */
+  private isOpen = false;
+
+  lineBreak(): void {
+    this.newLine(Math.min(2, this.breaks + 1));
   }
-  return false;
+
+  /** Where a block starts or ends. */
+  edge(breaks: number): void {
+    // A line with nothing but &nbsp; on it is an empty line.
+    if (this.lineIsEmpty && this.spaces !== "") this.lineBreak();
+    this.newLine(Math.max(this.breaks, breaks));
+  }
+
+  /** Adds a space. False at the start of a line, where none is drawn. */
+  space(): boolean {
+    if (this.lineIsEmpty && this.spaces === "") return false;
+    if (!this.isOpen) this.spaces += " ";
+    this.isOpen = true;
+    return true;
+  }
+
+  fixedSpaces(count: number): void {
+    this.spaces += " ".repeat(count);
+    this.isOpen = false;
+  }
+
+  text(): string {
+    return "\n".repeat(this.breaks) + this.spaces;
+  }
+
+  clear(): void {
+    this.breaks = 0;
+    this.spaces = "";
+    this.isOpen = false;
+  }
+
+  private newLine(breaks: number): void {
+    this.clear();
+    this.breaks = breaks;
+    this.lineIsEmpty = true;
+  }
 }
 
-/** Puts words into lines as a browser does. Spaces and line breaks are owed until the next word comes. */
+/**
+ * Puts words into lines as a browser does, with the hidden ones in their place. The gap that a person sees between two
+ * words stays outside of the hidden text between them. Any other gap there belongs to the hidden text, so that the
+ * words stand as the person sees them once it is cut out.
+ */
 class Page {
   /** Whether a box in it lies over or behind the text of others. */
   hasOverlaps = false;
   private readonly pieces: string[] = [];
   private readonly hidden: HiddenText[] = [];
   private length = 0;
-  /** Line breaks owed; more than none means that nothing stands on the line yet. */
-  private breaks = 0;
-  /** Spaces owed. */
-  private gap = "";
-  /** Whether the gap ends in a space that takes in the next one. */
-  private gapIsOpen = false;
-  /** Whether the last word was hidden and more hidden text would belong to it. */
-  private inHidden = false;
+  /** What a person sees between the last word and the next one, */
+  private readonly seen = new Gap();
+  /** and what is there for hidden text alone. */
+  private readonly unseen = new Gap();
+  /** The hidden text that ends in the last word. */
+  private run: HiddenText | null = null;
   /** How far the first line of a block reaches at most, in pixels; Infinity on its later lines. */
   private firstLine = 0;
 
@@ -143,86 +182,86 @@ class Page {
   write(text: string, style: Style): void {
     if (style.keepsSpaces) {
       for (const [piece] of plainLineBreaks(text).matchAll(/\n|[ \t\u00A0]+|[^\n \t\u00A0]+/g)) {
-        if (piece === "\n") this.lineBreak();
-        else if (/^[ \t\u00A0]/.test(piece)) this.fixedSpaces(piece.replaceAll("\u00A0", " "));
+        if (piece === "\n") this.lineBreak(style);
+        else if (/^[ \t\u00A0]/.test(piece)) this.fixedSpaces(piece.length, style);
         else this.word(piece, style);
       }
     } else {
       for (const [piece] of text.matchAll(/[ \t\n\f\r]+|\u00A0+|[^ \t\n\f\r\u00A0]+/g)) {
-        if (/^[ \t\n\f\r]/.test(piece)) this.space();
-        else if (piece.startsWith("\u00A0")) this.fixedSpaces(" ".repeat(piece.length));
+        if (/^[ \t\n\f\r]/.test(piece)) this.space(style);
+        else if (piece.startsWith("\u00A0")) this.fixedSpaces(piece.length, style);
         else this.word(piece, style);
       }
     }
   }
 
-  lineBreak(): void {
-    this.breaks = Math.min(2, this.breaks + 1);
+  lineBreak(style: Style): void {
+    (style.whiteSpaceSeen === "none" ? this.unseen : this.seen).lineBreak();
     this.firstLine = Number.POSITIVE_INFINITY;
-    this.dropGap();
   }
 
   /** The start or the end of a tag. */
-  edge(line: Style["line"], side: "start" | "end"): void {
+  edge({ line, edgesAreSeen }: Style, side: "start" | "end"): void {
     if (line === "inline") return;
+    const gap = edgesAreSeen ? this.seen : this.unseen;
+    if (line === "cell") gap.space();
+    else gap.edge(line === "paragraph" ? 2 : 1);
     this.firstLine = side === "start" ? 0 : Number.POSITIVE_INFINITY;
-    if (line === "cell") {
-      this.space();
-      return;
-    }
-    // A line with nothing but &nbsp; on it is an empty line.
-    if (!this.lineHasText() && this.gap !== "") this.breaks = Math.min(2, this.breaks + 1);
-    this.breaks = Math.max(this.breaks, line === "paragraph" ? 2 : 1);
-    this.dropGap();
-    this.inHidden = false;
+  }
+
+  private space(style: Style): void {
+    if (style.whiteSpaceSeen !== "all" || !this.seen.space()) this.unseen.space();
+  }
+
+  private fixedSpaces(count: number, style: Style): void {
+    (style.whiteSpaceSeen === "all" ? this.seen : this.unseen).fixedSpaces(count);
   }
 
   private word(word: string, style: Style): void {
     const how = this.waysHidden(word, style);
-    // Characters that nobody sees are no hidden text of their own.
-    const isHidden = how.length > 0 && (this.inHidden || !isBlank(word));
-    // Set apart, so that a hidden word never becomes part of a visible one.
-    if (this.lineHasText() && this.gap === "" && isHidden !== this.inHidden) this.gap = " ";
-    if (this.length > 0) this.put("\n".repeat(this.breaks));
-    this.put(this.gap);
-    const start = this.length;
-    this.put(word);
-    if (isHidden && this.inHidden) {
-      const last = this.hidden[this.hidden.length - 1];
-      last.range.end = this.length;
-      last.how = bothWays(last.how, how);
-    } else if (isHidden) {
-      this.hidden.push({ range: { start, end: this.length }, how });
+    if (how.length === 0) this.visibleWord(word);
+    else if (!isBlank(word)) this.hiddenWord(word, how);
+    else return; // hidden, and made of characters that nobody sees anyway
+    this.unseen.clear();
+    this.unseen.lineIsEmpty = false;
+    if (style.whiteSpaceSeen === "all") this.seen.lineIsEmpty = false;
+  }
+
+  private visibleWord(word: string): void {
+    if (this.run && this.seen.text() === "") {
+      this.put(this.unseen.text() || " ");
+      this.run.range.end = this.length;
     }
-    this.inHidden = isHidden;
-    this.breaks = 0;
-    this.dropGap();
+    this.run = null;
+    this.putSeen();
+    this.put(word);
+  }
+
+  private hiddenWord(word: string, how: HiddenHow[]): void {
+    if (this.run && this.seen.breaks === 0) {
+      // A space that is seen between two hidden words is still owed to the next visible one.
+      this.put(this.unseen.text() || this.seen.text());
+      this.run.how = bothWays(this.run.how, how);
+    } else {
+      const isApart = this.length === 0 || this.seen.text() !== "";
+      this.putSeen();
+      this.run = { range: { start: this.length, end: this.length }, how };
+      this.hidden.push(this.run);
+      if (!isApart) this.put(this.unseen.text() || " ");
+    }
+    this.put(word);
+    this.run.range.end = this.length;
   }
 
   /** A far indent takes the first line of a block out of view, but no more of it than the indent is long. */
   private waysHidden(word: string, { hidden, lineStart, fontSize }: Style): HiddenHow[] {
-    this.firstLine += (this.gap.length + word.length) * fontSize; // hardly a letter is wider than high
+    this.firstLine += (1 + word.length) * fontSize; // hardly a letter is wider than high
     return lineStart <= FAR_OUT && this.firstLine <= -lineStart ? bothWays(hidden, ["off_screen"]) : hidden;
   }
 
-  private lineHasText(): boolean {
-    return this.length > 0 && this.breaks === 0;
-  }
-
-  private space(): void {
-    if (this.gapIsOpen || (this.gap === "" && !this.lineHasText())) return;
-    this.gap += " ";
-    this.gapIsOpen = true;
-  }
-
-  private fixedSpaces(spaces: string): void {
-    this.gap += spaces;
-    this.gapIsOpen = false;
-  }
-
-  private dropGap(): void {
-    this.gap = "";
-    this.gapIsOpen = false;
+  private putSeen(): void {
+    this.put(this.length === 0 ? this.seen.spaces : this.seen.text());
+    this.seen.clear();
   }
 
   private put(text: string): void {

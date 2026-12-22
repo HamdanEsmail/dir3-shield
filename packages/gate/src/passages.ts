@@ -21,8 +21,8 @@ export function safeEmail(clean: CleanEmail, flagged: boolean, place: Range | nu
   const body = toGuardText(clean, { start: subjectEnd + 2, end: original.length });
   const inSubject = passages.some(({ start }) => start < subject.end);
   return {
-    subject: inSubject ? SUBJECT_WITHHELD : joinLines(safeLines(guardText, subject, hidden, [])),
-    body: joinLines(safeLines(guardText, body, hidden, passages)),
+    subject: inSubject ? SUBJECT_WITHHELD : cutOut(guardText, subject, hidden, [], null),
+    body: cutOut(guardText, body, hidden, wholeLines(guardText, passages), NOTICE_PASSAGE),
     withheld: flagged ? "passage" : hidden.length > 0 ? "hidden_text" : "nothing",
   };
 }
@@ -49,8 +49,9 @@ export function segments(clean: CleanEmail, place: Range | null, part: "subject"
     addUpTo(to, kind);
   };
   for (const { range } of hidden) {
-    addAroundFlagged(range.start, "plain");
-    addAroundFlagged(range.end, "hidden");
+    const words = trimRange(original, range);
+    addAroundFlagged(words.start, "plain");
+    addAroundFlagged(words.end, "hidden");
   }
   addAroundFlagged(end, "plain");
   return pieces;
@@ -69,62 +70,99 @@ function everyCopy(text: string, passage: Range): Range[] {
   return copies;
 }
 
-/**
- * The lines of a part: a notice for one that a passage touches, the others without their hidden text, null where
- * nothing else was. `hidden` and `passages` are ranges of `text`, in order.
- */
-function safeLines(text: string, part: Range, hidden: readonly Range[], passages: readonly Range[]): (string | null)[] {
-  const lines: (string | null)[] = [];
-  let nextHidden = 0;
-  let nextPassage = 0;
-  for (let start = part.start; start <= part.end; ) {
-    const lineBreak = text.indexOf("\n", start);
-    const end = lineBreak === -1 ? part.end : Math.min(lineBreak, part.end);
-    while (hidden[nextHidden]?.end <= start) nextHidden++;
-    while (passages[nextPassage]?.end <= start) nextPassage++;
-    const isFlagged = passages[nextPassage]?.start < Math.max(end, start + 1);
-    lines.push(isFlagged ? NOTICE_PASSAGE : withoutHidden(text, { start, end }, hidden, nextHidden));
-    start = end + 1;
+/** The lines that the passages touch. `passages` are in order and do not overlap. */
+function wholeLines(text: string, passages: readonly Range[]): Range[] {
+  const lines: Range[] = [];
+  for (const { start, end } of passages) {
+    const last = lines[lines.length - 1];
+    if (last && end <= last.end) continue;
+    const lineBreak = text.indexOf("\n", end);
+    const lineEnd = lineBreak === -1 ? text.length : lineBreak;
+    if (last && start < last.end) last.end = lineEnd;
+    else lines.push({ start: text.lastIndexOf("\n", start) + 1, end: lineEnd });
   }
   return lines;
 }
 
-/** A line without its hidden text, from `hidden[next]` on. One space stands where a piece was cut out of it. */
-function withoutHidden(text: string, line: Range, hidden: readonly Range[], next: number): string | null {
-  const pieces: string[] = [];
-  let at = line.start;
-  for (let i = next; hidden[i]?.start < line.end; i++) {
-    pieces.push(text.slice(at, Math.max(at, hidden[i].start)));
-    at = Math.max(at, hidden[i].end);
+/**
+ * What is left of a part of the text when the hidden ranges and the flagged lines are gone. A notice stands where a
+ * flagged line was, unless it is null.
+ */
+function cutOut(text: string, part: Range, hidden: readonly Range[], flagged: readonly Range[], notice: string | null): string {
+  const cuts = [...hidden.map((range) => ({ range, notice: null })), ...flagged.map((range) => ({ range, notice }))];
+  const rest = new Rest();
+  let at = part.start;
+  for (const { range, notice } of cuts.sort((one, other) => one.range.start - other.range.start)) {
+    if (range.end <= part.start || range.start >= part.end) continue;
+    if (range.start > at) rest.add(text.slice(at, range.start));
+    if (notice !== null) rest.addNotice(notice);
+    else if (range.end > at) rest.cut();
+    at = Math.max(at, range.end);
   }
-  pieces.push(text.slice(at, Math.max(at, line.end)));
-  const last = pieces.length - 1;
-  if (last === 0) return pieces[0];
-  const kept = pieces.map((piece, i) => (i === 0 ? piece.trimEnd() : i === last ? piece.trimStart() : piece.trim()));
-  return kept.filter((piece) => piece !== "").join(" ") || null;
+  if (at < part.end) rest.add(text.slice(at, part.end));
+  return rest.read();
 }
 
-/** Puts lines together. Around a line that is gone (null), blank lines count once, and at the ends of a part not at all. */
-function joinLines(lines: readonly (string | null)[]): string {
-  const joined: string[] = [];
-  let blank: string[] = [];
-  let gap: string[] = []; // the longest run of blank lines since the last line that stayed
-  let gone = false;
-  for (const line of lines) {
-    if (line?.trim() === "") {
-      blank.push(line);
-      continue;
-    }
-    if (blank.length > gap.length) gap = blank;
-    blank = [];
-    gone ||= line === null;
-    if (line === null) continue;
-    const goesOn = line === NOTICE_PASSAGE && joined[joined.length - 1] === line && gap.length === 0;
-    if (joined.length > 0 || !gone) for (const empty of gap) joined.push(empty);
-    if (!goesOn) joined.push(line);
-    gap = [];
-    gone = false;
+/**
+ * Closes a text up where something was cut out of it, as if it had never been there: white space that stood on both
+ * sides is there once, and where none stood, there is none. A notice has a line of its own.
+ */
+class Rest {
+  private readonly pieces: string[] = [];
+  /** The white space since the last word. Of that on both sides of a cut, the one with more line breaks. */
+  private gap = "";
+  private lineBreaks = 0;
+  /** The spaces at the start of the line that the next word stands on. */
+  private indent = "";
+  private isCut = false;
+  private endsInNotice = false;
+
+  add(piece: string): void {
+    const start = piece.length - piece.trimStart().length;
+    const words = piece.trim();
+    this.space(piece.slice(0, start));
+    if (words === "") return;
+    this.put(words);
+    this.space(piece.slice(start + words.length));
   }
-  if (!gone) for (const empty of blank) joined.push(empty);
-  return joined.join("\n");
+
+  cut(): void {
+    this.isCut = true;
+  }
+
+  addNotice(notice: string): void {
+    // One for all lines that follow each other.
+    if (this.endsInNotice && this.lineBreaks <= 1) return;
+    if (this.pieces.length > 0 && this.lineBreaks === 0) this.space("\n");
+    this.put(notice);
+    this.endsInNotice = true;
+  }
+
+  read(): string {
+    return this.pieces.join("") + (this.isCut ? "" : this.gap);
+  }
+
+  private space(space: string): void {
+    const lineBreaks = space.split("\n").length - 1;
+    this.indent = lineBreaks > 0 ? space.slice(space.lastIndexOf("\n") + 1) : "";
+    if (this.gap !== "" && lineBreaks <= this.lineBreaks) return;
+    this.gap = space;
+    this.lineBreaks = lineBreaks;
+  }
+
+  private put(words: string): void {
+    if (this.endsInNotice && this.lineBreaks === 0) this.space("\n");
+    if (!this.isCut) this.pieces.push(this.gap);
+    else if (this.pieces.length > 0) this.pieces.push(this.closedGap());
+    this.pieces.push(words);
+    this.gap = "";
+    this.lineBreaks = 0;
+    this.isCut = false;
+    this.endsInNotice = false;
+  }
+
+  private closedGap(): string {
+    if (this.lineBreaks === 0) return this.gap === "" ? "" : " ";
+    return this.gap.slice(0, this.gap.lastIndexOf("\n") + 1) + this.indent;
+  }
 }

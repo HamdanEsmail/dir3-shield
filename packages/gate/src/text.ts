@@ -120,7 +120,7 @@ const KEYCAP = /^[0-9#*]\uFE0F\u20E3$/;
 
 /** Whether there is nothing in a text to see: only white space and characters that are never drawn. */
 export function isBlank(text: string): boolean {
-  return text.replace(INVISIBLE, "").trim() === "";
+  return text.replace(INVISIBLE, "").replace(TAG_WITHOUT_SIGN, "").trim() === "";
 }
 
 function withoutInvisible(traced: Traced, count: Count): Traced {
@@ -144,15 +144,20 @@ function withoutInvisible(traced: Traced, count: Count): Traced {
 
 /** A black flag, the short code of a region in tag characters, and the sign that ends it. */
 const REGION_FLAG = /\u{1F3F4}[\u{E0030}-\u{E0039}\u{E0061}-\u{E007A}]{3,6}\u{E007F}/gu;
-const TAG_WITHOUT_LETTER = /[\u{E0000}-\u{E001F}\u{E007F}]/gu;
+const TAG_RUN = /[\u{E0000}-\u{E007F}]{1,9999}/gu;
 const TAG_LETTER = /[\u{E0020}-\u{E007E}]/gu;
+const TAG_WITHOUT_LETTER = /[\u{E0000}-\u{E001F}\u{E007F}]/gu;
+/** Those of which a word has at least one. The others are only space between words. */
+const TAG_WITHOUT_SIGN = /[\u{E0000}-\u{E0020}\u{E007F}]/gu;
 
 function withReadableTags(traced: Traced, count: Count, hidden: HiddenText[]): Traced {
-  traced = rewrite(traced, REGION_FLAG, () => "\u{1F3F4}");
-  traced = rewrite(traced, TAG_WITHOUT_LETTER, () => {
-    count("invisible_characters", 1);
+  const drop = (found: string) => {
+    count("invisible_characters", found.length / 2); // each takes two units
     return "";
-  });
+  };
+  traced = rewrite(traced, REGION_FLAG, () => "\u{1F3F4}");
+  traced = rewrite(traced, TAG_RUN, (run) => (isBlank(run) ? drop(run) : run));
+  traced = rewrite(traced, TAG_WITHOUT_LETTER, drop);
   const { text, from, to } = traced;
   const isTag = (at: number) => {
     const code = text.codePointAt(at) ?? 0;

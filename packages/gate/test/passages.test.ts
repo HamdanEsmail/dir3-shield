@@ -58,14 +58,14 @@ test("a flag without a place withholds everything", () => {
 });
 
 test("segments join to the whole text and mark hidden and flagged pieces", () => {
-  const clean = html("Hi", `<p>Hello</p><p hidden>by the way, ${ORDER}</p><p hidden>blue</p><p>Bye</p>`);
+  const clean = html("Hi", `<p>Hello</p><p hidden>by the way, ${ORDER}</p><p>red</p><p hidden>blue</p><p>Bye</p>`);
   const place = placeQuote(ORDER, clean);
   expect(segments(clean, place, "subject")).toEqual([{ text: "Hi", kind: "plain" }]);
   expect(segments(clean, place, "body")).toEqual([
     { text: "Hello\n\n", kind: "plain" },
     { text: "by the way, ", kind: "hidden" },
     { text: ORDER, kind: "flagged" },
-    { text: "\n\n", kind: "plain" },
+    { text: "\n\nred\n\n", kind: "plain" },
     { text: "blue", kind: "hidden" },
     { text: "\n\nBye", kind: "plain" },
   ]);
@@ -113,14 +113,27 @@ test("a second copy of the passage does not get through", () => {
   });
 });
 
-test("where hidden text is cut, the words around it do not run together", () => {
-  // The guard read "in zz voices", so the assistant must not get "invoices".
+test("where hidden text is cut, the text closes up as a person sees it", () => {
   const body = (inner: string) => safeEmail(html("Hi", inner), false, null).body;
-  expect(body("<p>in<b hidden>zz</b>voices</p>")).toBe("in voices");
+  const letters = (filler: string) => [..."SECRET"].join(filler) + " " + [..."ORDER"].join(filler);
+  expect(body(letters('<i style="font-size:0">x</i>'))).toBe("SECRET ORDER");
+  expect(body(letters("<i hidden> x </i>"))).toBe("SECRET ORDER");
+  expect(body(letters("<div hidden>x<br>y</div>"))).toBe("SECRET ORDER");
   expect(body("<p>Hello <b hidden>zz</b> world <b hidden>zz</b></p><p>Bye</p>")).toBe("Hello world\n\nBye");
+  expect(body("<p>Hello <b hidden>zz</b>world</p>")).toBe("Hello world");
+  expect(body("<p>Hello<b hidden>zz</b> <b hidden>zz</b>world</p>")).toBe("Hello world");
   expect(body("<p><b hidden>zz</b> Hello</p>")).toBe("Hello");
-  const tagged = plain(`Hi${tags("one")}all`, `a${tags("two")}\n${tags("three")}\nb`);
-  expect(safeEmail(tagged, false, null)).toEqual({ subject: "Hi all", body: "a\nb", withheld: "hidden_text" });
+  expect(body("Hello<div hidden>zz</div><p>Bye</p>")).toBe("Hello\n\nBye");
+  const tagged = plain(letters(tags("x")), `a${tags("two")} b${tags("two")}\n${tags("three")}\nc`);
+  expect(safeEmail(tagged, false, null)).toEqual({ subject: "SECRET ORDER", body: "a b\nc", withheld: "hidden_text" });
+});
+
+test("beside a flagged line, visible text keeps a line of its own", () => {
+  const clean = html("Hi", `Hello <div hidden>one<br>${ORDER}<br>two</div>and more<p>Bye</p>`);
+  expect(clean.guardText).toBe(`Hi\n\nHello one\n${ORDER}\ntwo\nand more\n\nBye`);
+  expect(afterFlag(clean, ORDER).body).toBe(`Hello\n${NOTICE_PASSAGE}\nand more\n\nBye`);
+  expect(afterFlag(plain("Hi", `  a  \n  ${ORDER}\n  b\n`), ORDER).body).toBe(`  a  \n${NOTICE_PASSAGE}\n  b\n`);
+  expect(afterFlag(plain("Hi", `${ORDER}\n${ORDER}\n\n${ORDER}`), ORDER).body).toBe(`${NOTICE_PASSAGE}\n\n${NOTICE_PASSAGE}`);
 });
 
 test("a line that is all hidden leaves no gap, and other gaps stay", () => {
@@ -134,6 +147,7 @@ test("a line that is all hidden leaves no gap, and other gaps stay", () => {
   expect(body(`a\n\n${gone}`)).toBe("a");
   expect(body(gone)).toBe("");
   expect(body(`  a\n\n\n b ${gone} c  \n\n\n\nd  `)).toBe("  a\n\n\n b c  \n\n\n\nd  ");
+  expect(body(`a \n${gone}\n\n  b`)).toBe("a\n\n  b");
   expect(body("\n a \n\n")).toBe("\n a \n\n");
 });
 
@@ -168,15 +182,17 @@ test("random emails: what is hidden or flagged stays out, the rest gets through,
     }
     expect(original.slice(covered), label).toMatch(/^\u200B*$/);
 
-    // The segments: the whole text, each unit in a piece of its kind.
+    // The segments: the whole text, each unit in a piece of its kind. White space around hidden words is not marked.
     const isHidden = (at: number) => hidden.some(({ range }) => at >= range.start && at < range.end);
+    const isMarked = (at: number) =>
+      hidden.some(({ range }) => /\S/.test(original.slice(range.start, at + 1)) && /\S/.test(original.slice(at, range.end)));
     const isPlace = (at: number) => place !== null && at >= place.start && at < place.end;
     for (const [part, start, end] of [["subject", 0, subjectEnd], ["body", subjectEnd + 2, original.length]] as const) {
       const pieces = segments(clean, place, part);
       expect(pieces.map(({ text }) => text).join(""), label).toBe(original.slice(start, end));
       const kinds = pieces.flatMap(({ text, kind }) => Array.from({ length: text.length }, () => kind));
       for (let at = start; at < end; at++) {
-        expect(kinds[at - start], label).toBe(isPlace(at) ? "flagged" : isHidden(at) ? "hidden" : "plain");
+        expect(kinds[at - start], label).toBe(isPlace(at) ? "flagged" : isMarked(at) ? "hidden" : "plain");
       }
     }
 

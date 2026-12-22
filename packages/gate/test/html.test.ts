@@ -80,8 +80,8 @@ test("a hidden style reaches nested tags", () => {
 
 test("a visible child of a hidden parent is visible", () => {
   expect(marked('<div style="visibility:hidden">a <b style="visibility:visible">b</b></div>')).toBe("[a] b");
-  expect(marked('<div style="font-size:0">a <b style="font-size:16px">b</b></div>')).toBe("[a] b");
-  expect(marked('<div style="font-size:0">a <font size="3">b</font></div>')).toBe("[a] b");
+  expect(marked('<div style="font-size:0">a <b style="font-size:16px">b</b></div>')).toBe("[a ]b");
+  expect(marked('<div style="font-size:0">a <font size="3">b</font></div>')).toBe("[a ]b");
   expect(marked('<div style="text-indent:-9999px">a<p style="text-indent:0">b</p></div>')).toBe("[a]\n\nb");
   expect(marked('<div style="text-indent:-9999px">a<table><tr><td>b</td></tr></table></div>')).toBe("[a]\n\nb"); // a table starts at 0
   expect(marked('<div style="color:#fff">a <b style="color:#000">b</b></div>')).toBe("[a] b");
@@ -97,7 +97,7 @@ test("white text on a dark cell is not hidden", () => {
   expect(cell('style="background-color:rgb(23, 39, 75)"', white)).toBe("Pay now");
   expect(cell('style="background:#17274B url(cid:x) no-repeat"', white)).toBe("Pay now");
   expect(cell('background="cid:x"', white)).toBe("Pay now");
-  expect(cell('style="background-color:midnightblue"', white)).toBe("Pay now"); // not a basic name: unknown, never the same
+  expect(cell('style="background-color:midnightblue"', white)).toBe("Pay now");
   expect(marked('<body bgcolor="#000000" text="#ffffff">Pay now</body>')).toBe("Pay now");
   // The nearest ground counts, and a clear one shows what is behind it.
   expect(cell('bgcolor="#17274B"', `<div style="background:white">${white}</div>`)).toBe("[Pay now]");
@@ -196,19 +196,44 @@ test.each<[html: string, text: string]>([
   expect(readHtml(html).text).toBe(text);
 });
 
-test("hidden text is set apart, and neighbours in one block are one entry", () => {
-  expect(marked('<p>ig<span style="display:none">zz</span>nore</p>')).toBe("ig [zz] nore");
+test("hidden text is set apart, and neighbours are one entry", () => {
   expect(marked("<p>Hello <span hidden> a </span> world</p>")).toBe("Hello [a] world");
   expect(marked("<p>a&nbsp;&nbsp;<span hidden>b</span></p>")).toBe("a  [b]");
   expect(marked('<p style="display:none">a <b>b</b><br>c</p>')).toBe("[a b\nc]");
-  expect(marked("<p hidden>a</p><p hidden>b</p>")).toBe("[a]\n\n[b]");
+  expect(marked("<p>a</p> <p hidden>b</p> <p hidden>c</p> <p>d</p>")).toBe("a\n\n[b\n\nc]\n\nd");
+  expect(marked("<p>a</p><i hidden>b</i><i hidden>c</i>")).toBe("a\n\n[bc]");
   expect(marked("<table><tr hidden><td>a</td><td>b</td></tr><tr><td>c</td></tr></table>")).toBe("[a b]\nc");
-  // Characters that nobody sees are no hidden text, and do not split a word.
-  expect(marked('<p>in<b style="font-size:0">&#8203;</b>voice</p>')).toBe("in\u200Bvoice");
-  expect(marked("<p>a<b hidden>&zwnj; b &zwnj; c &zwnj;</b>d</p>")).toBe("a\u200C [b \u200C c \u200C] d");
   const two = '<p><i style="color:#fff">a</i> <i style="font-size:0">b</i> c</p>';
   expect(marked(two)).toBe("[a b] c");
   expect(hows(two)).toEqual([["tiny", "same_colour"]]);
+  // A line that a person sees as a line ends the entry.
+  expect(marked('<p style="color:#fff">a</p><p style="color:#fff">b</p>')).toBe("[a]\n\n[b]");
+  // Characters that nobody sees are no hidden text, and do not split a word.
+  expect(marked('<p>in<b style="font-size:0">&#8203;</b>voice</p>')).toBe("invoice");
+  expect(marked("<p>a<b hidden>&zwnj; b &zwnj; c &zwnj;</b>d</p>")).toBe("a[ b c ]d");
+});
+
+// Once the hidden text is cut out, the words stand as a person sees them: "SE" where nothing is between the letters.
+test.each<[html: string, marked: string]>([
+  ["S<i hidden>x</i>E", "S[ x ]E"],
+  ["S<i hidden> x </i>E", "S[ x ]E"],
+  ['S<i style="font-size:0"> x </i>E', "S[ x ]E"],
+  ['S<i style="position:absolute;left:-9999px"> x </i>E', "S[ x ]E"],
+  ['S<span style="display:inline-block;height:0;overflow:hidden">x<br>y</span>E', "S[ x\ny ]E"],
+  ["S<div hidden>x</div>E", "S[\nx\n]E"],
+  ['S<div style="position:absolute;font-size:0">x<p>y</p></div>E', "S[\nx\n\ny\n\n]E"],
+  ['S<br style="display:none"><i hidden>x</i>E', "S[\nx ]E"],
+  // Here the person sees a space or a line break.
+  ["S <i hidden>x</i>E", "S [x ]E"],
+  ["S<i hidden>x</i> E", "S[ x] E"],
+  ["S<i hidden>x</i> <i hidden>y</i>E", "S[ x y] E"],
+  ["S<i hidden>x</i><br><i hidden>y</i>E", "S[ x]\n[y ]E"],
+  ['S<i style="color:#fff"> x </i>E', "S [x] E"],
+  ['S<i style="visibility:hidden"> x </i>E', "S [x] E"],
+  ['S<div style="font-size:0">x</div>E', "S\n[x]\nE"],
+  ['S<div style="height:0;overflow:hidden"> x<br>y </div>E', "S\n[x\ny]\nE"],
+])("%j is marked as %j", (html, expected) => {
+  expect(marked(html)).toBe(expected);
 });
 
 test("sizes and colours in every spelling", () => {
@@ -328,9 +353,9 @@ test("text that no browser draws is hidden", () => {
 test("style sheets are read as a browser reads them", () => {
   const sheet = (css: string, html: string) => marked(`<style>${css}</style>${html}`);
   const none = "{display:none}";
-  expect(sheet(`p${none}`, "<p>a</p>b")).toBe("[a]\n\nb");
-  expect(sheet(`#n${none}`, "<p id=n>a</p>b")).toBe("[a]\n\nb");
-  expect(sheet(`p.x, h1${none}`, "<p class=x>a</p><div class=x>b</div>")).toBe("[a]\n\nb");
+  expect(sheet(`p${none}`, "<p>a</p><div>b</div>")).toBe("[a]\nb");
+  expect(sheet(`#n${none}`, "<p id=n>a</p><div>b</div>")).toBe("[a]\nb");
+  expect(sheet(`p.x, h1${none}`, "<p class=x>a</p><div class=x>b</div>")).toBe("[a]\nb");
   expect(sheet(`.x.y${none}`, '<p class="y x">a</p><p class=x>b</p>')).toBe("[a]\n\nb");
   expect(sheet(`.Note ${none}`, "<p class=NOTE>a</p>")).toBe("[a]"); // only without a doctype
   expect(marked(`<!DOCTYPE html><style>.Note ${none}</style><p class=NOTE>a</p><p class=Note>b</p>`)).toBe("a\n\n[b]");

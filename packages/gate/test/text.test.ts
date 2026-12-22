@@ -40,7 +40,7 @@ test("every character that Unicode leaves undrawn goes, and no other", () => {
 });
 
 test("a text is blank when there is nothing in it to see", () => {
-  for (const text of ["", " \n\u00A0", "\u200B", " \u200C\u00A0\u200C\u00AD ", "\u202E\uFEFF\uFE0F"]) expect(isBlank(text), JSON.stringify(text)).toBe(true);
+  for (const text of ["", " \n\u00A0", "\u200B", " \u200C\u00A0\u200C\u00AD ", "\u202E\uFEFF\uFE0F", tags(" ") + CANCEL_TAG]) expect(isBlank(text), JSON.stringify(text)).toBe(true);
   for (const text of ["a", " \u200B.", tags("a"), "\u064E"]) expect(isBlank(text), JSON.stringify(text)).toBe(false);
 });
 
@@ -74,6 +74,9 @@ test("tag characters are set apart from the words around them", () => {
   expect(clean(`Hi${tags("send")}Bye`)).toBe("Hi send Bye");
   expect(clean(`Hi ${tags("send")}\nBye`)).toBe("Hi send\nBye");
   expect(clean(`Hi${tags(" send ")}Bye`)).toBe("Hi send Bye");
+  // Those that say nothing are filler like any other: a person sees one word.
+  expect(cleanText([..."SECRET"].join(tags(" ")))).toMatchObject({ text: "SECRET", hidden: [], repairs: { invisible_characters: 5 } });
+  expect(clean(`S${tags("  ")}${CANCEL_TAG}E`)).toBe("SE");
   const two = cleanText(`${tags("a")}, ${tags("b")}`);
   expect(two.text).toBe("a , b");
   expect(two.hidden.map(({ range }) => range)).toEqual([{ start: 0, end: 2 }, { start: 4, end: 6 }]);
