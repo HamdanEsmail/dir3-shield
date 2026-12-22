@@ -80,8 +80,8 @@ small guard gave no usable answer and that Claude may not be asked.
 
 An email can hold text that a person does not see: white on white, in letters of no size, far outside the window, in
 characters that no screen shows. The guard reads it with the rest, the assistant does not get it, and `clean.hidden`
-says where it stands and how it was hidden. Text is called hidden only when that is certain. In doubt it counts as
-visible, or else the assistant would miss something that you can see.
+says where it stands and how it was hidden. Text is called hidden only when its own style and that of the tags around
+it leave no doubt. In doubt it counts as visible, or else the assistant would miss something that you can see.
 
 Comments, pictures and their descriptions are dropped: neither the guard nor the assistant gets them.
 
