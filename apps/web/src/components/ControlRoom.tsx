@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { type Locale, stringsFor } from "@/strings";
 import type { ControlRoomView } from "@/view/types";
 import { Activity } from "./Activity";
@@ -18,12 +19,23 @@ import { TopBar } from "./TopBar";
 export function ControlRoom({
   view,
   locale,
+  guardStandIn = view.standIn,
+  notice,
+  busy,
+  late,
   onPlay,
   onAnswer,
   onDeviceOnly,
 }: {
   view: ControlRoomView;
   locale: Locale;
+  /** Whether the small guard's saved scores were written by hand, as `view.standIn` tells it of the whole run. */
+  guardStandIn?: boolean;
+  /** Stands under the top bar when something did not go through. */
+  notice?: ReactNode;
+  /** Whether an answer is on its way, and whether the last one came too late. */
+  busy?: boolean;
+  late?: boolean;
   onPlay(scene: 1): void;
   onAnswer(questionId: string, answer: "yes" | "no"): void;
   onDeviceOnly(on: boolean): void;
@@ -34,11 +46,12 @@ export function ControlRoom({
   return (
     <div className={styles.room}>
       <TopBar locale={locale} scene={view.scene} onPlay={onPlay} />
+      {notice}
       <main className={styles.main}>
         <h1 className="unseen">{stringsFor(locale).page.room}</h1>
         <div className={styles.wide}>
           <div className={styles.desk}>
-            <Desk view={view} locale={locale} onAnswer={onAnswer} onPlay={onPlay} />
+            <Desk view={view} locale={locale} busy={busy} late={late} onAnswer={onAnswer} onPlay={onPlay} />
           </div>
           <div className={styles.letter}>
             {letter ? (
@@ -47,15 +60,17 @@ export function ControlRoom({
                 letter={letter}
                 locale={locale}
                 checkedAt={checked?.at}
-                deviceOnly={view.onDeviceOnly}
+                // A saved translation is missing only when the switch was on as the gate read the email.
+                deviceOnly={view.mode === "recorded"}
                 standIn={view.standIn}
+                guardStandIn={guardStandIn}
               />
             ) : (
               <Cover locale={locale} onPlay={onPlay} />
             )}
           </div>
           <div className={styles.activity}>
-            <Activity view={view} locale={locale} />
+            <Activity view={view} locale={locale} guardStandIn={guardStandIn} />
           </div>
           <div className={styles.record}>
             <RecordStrip seals={seals} locale={locale} />

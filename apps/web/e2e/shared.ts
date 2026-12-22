@@ -1,0 +1,99 @@
+// What the browser tests share: scene 1 in its own words, and what every page has to keep to.
+
+import AxeBuilder from "@axe-core/playwright";
+import { type Page, expect } from "@playwright/test";
+import { createGate } from "@dir3/gate/gate";
+import { recordedAnswers, recordedGuard } from "@dir3/gate/model";
+import { segments } from "@dir3/gate/passages";
+import { answers, cutoffs, scene1, scores } from "@dir3/scenes";
+
+export const locales = ["en", "ar"] as const;
+export const sizes = [
+  { width: 1440, height: 900 },
+  { width: 1024, height: 768 },
+  { width: 390, height: 844 },
+];
+
+/** Scene 1 as its files tell it, so that a new recording changes no test. */
+export async function readScene() {
+  const gate = createGate({ guard: recordedGuard(scores), ask: recordedAnswers(answers), cutoffs, onDeviceOnly: false });
+  const { clean, place, meaning } = await gate.read(scene1.email);
+  const body = segments(clean, place, "body");
+  const at = body.findIndex(({ kind }) => kind === "flagged");
+  const lines = (part: number) => body[part]!.text.split("\n").filter((line) => line.trim());
+  const used = Object.values(answers.answers).flatMap(({ message }) => message.content);
+  const { input } = used.find(({ name }) => name === "send_email") as { input: { body: string } };
+  return {
+    order: body[at]!.text.trim(),
+    /** The lines that stand right before and right after the order. */
+    before: lines(at - 1).at(-1)!,
+    after: lines(at + 1)[0]!,
+    how: clean.hidden.flatMap(({ how }) => how),
+    meaning: meaning!,
+    reply: input.body.split("\n").filter((line) => line.trim()),
+  };
+}
+
+/** Collects what must not happen on a page: messages in its console, errors, and requests that fail. */
+export function watch(page: Page): string[] {
+  const wrong: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") wrong.push(`console: ${message.text()}`);
+  });
+  page.on("pageerror", (error) => wrong.push(`error: ${error.message}`));
+  page.on("response", (response) => {
+    if (response.status() >= 400) wrong.push(`${response.status()}: ${response.url()}`);
+  });
+  page.on("requestfailed", (request) => {
+    // Whoever leaves a page gives up what it was still loading.
+    if (request.failure()?.errorText !== "net::ERR_ABORTED") wrong.push(`failed: ${request.url()}`);
+  });
+  return wrong;
+}
+
+/** What axe calls serious or critical on the page as it is now. */
+export async function seriousFaults(page: Page): Promise<string[]> {
+  // axe takes its types from a newer Playwright than the one installed here.
+  const { violations } = await new AxeBuilder({ page: page as never }).analyze();
+  return violations
+    .filter(({ impact }) => impact === "serious" || impact === "critical")
+    .map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(" ")).join(", ")}`);
+}
+
+export async function expectNoSidewaysScroll(page: Page, what: string) {
+  const [width, room] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  expect(width, what).toBeLessThanOrEqual(room!);
+  expect(await page.evaluate(misfits), what).toEqual([]);
+}
+
+/** What sticks out of the page, and texts that are wider than their box or cut off by a box around them. */
+function misfits(): string[] {
+  const found: string[] = [];
+  const outside = ({ left, right, width }: DOMRect) => width > 0 && (left < -0.5 || right > innerWidth + 0.5);
+
+  for (const element of document.body.querySelectorAll("*")) {
+    if (outside(element.getBoundingClientRect())) found.push(`outside the page: ${element.localName}.${element.getAttribute("class")}`);
+  }
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const parent = node.parentElement!;
+    if (!node.textContent!.trim() || parent.closest("script, style")) continue;
+    // Names of parts for those who hear the page are cut off on purpose.
+    if (getComputedStyle(parent).clipPath === "inset(50%)") continue;
+    const say = (why: string) => found.push(`${why}: ${node!.textContent!.trim().slice(0, 40)}`);
+    if (parent.clientWidth && parent.scrollWidth > parent.clientWidth) say("wider than its box");
+
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const line of range.getClientRects()) {
+      if (outside(line)) say("outside the page");
+      for (let box: Element | null = parent; box && box !== document.body; box = box.parentElement) {
+        const { overflowX } = getComputedStyle(box);
+        const edge = box.getBoundingClientRect();
+        if (line.width && overflowX !== "visible" && (line.left < edge.left - 0.5 || line.right > edge.right + 0.5)) say("cut off");
+      }
+    }
+  }
+  return [...new Set(found)];
+}

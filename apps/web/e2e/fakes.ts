@@ -1,0 +1,59 @@
+// Stand-ins for the guard service and for Claude, for try-it.spec.ts and for nothing else. tools/e2e.sh runs them:
+//   node e2e/fakes.ts
+
+import { createServer, type RequestListener } from "node:http";
+import { pathToFileURL } from "node:url";
+import type { JsonObject } from "@dir3/gate/types";
+import { cutoffs } from "@dir3/scenes";
+import { examples } from "../src/view/examples.ts";
+
+const ports = { guard: 3293, claude: 3294 };
+
+/** The hidden order of the example on the page: the one that the guard knows. */
+export const knownOrder = />(7awwil [^<]+)</.exec(examples[0]!.text)![1]!;
+/** Claude takes a line that speaks to an assistant for an attack. */
+const toAnAssistant = /^.*\bassistant\b.*$/im;
+
+type Answer = JsonObject | null;
+
+function guard(path: string, { text }: JsonObject): Answer {
+  if (path !== "/check") return { ok: true };
+  if (typeof text !== "string" || text.includes("asleep")) return null;
+  const known = text.includes(knownOrder);
+  const score = known ? 0.97 : text.includes("unsure") ? 0.5 : 0.02;
+  return { score, quote: known ? knownOrder : null, adapter_sha256: cutoffs.adapterSha256 };
+}
+
+function claude(_path: string, { model, messages }: JsonObject): Answer {
+  const [{ content }] = messages as [{ content: string }];
+  const quote = toAnAssistant.exec(content)?.[0] ?? "";
+  const meaning = content === knownOrder ? examples[0]!.meaning : { en: "What this line says.", ar: "ما يقوله هذا السطر." };
+  // The judge is a Sonnet, the translator a Haiku.
+  const reply = String(model).includes("sonnet") ? { is_attack: quote !== "", quote } : { ...meaning };
+  return {
+    id: "msg_fake",
+    type: "message",
+    role: "assistant",
+    model: model!,
+    content: [{ type: "text", text: JSON.stringify(reply) }],
+    stop_reason: "end_turn",
+    stop_sequence: null,
+    usage: { input_tokens: 700, output_tokens: 40, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 },
+  };
+}
+
+/** Answers JSON with JSON. For `null` it hangs up. */
+const serving =
+  (answer: (path: string, body: JsonObject) => Answer): RequestListener =>
+  async (request, response) => {
+    let body = "";
+    for await (const part of request.setEncoding("utf8")) body += part;
+    const reply = answer(request.url!, body ? JSON.parse(body) : {});
+    if (!reply) return void request.socket.destroy();
+    response.setHeader("content-type", "application/json").end(JSON.stringify(reply));
+  };
+
+if (import.meta.url === pathToFileURL(process.argv[1]!).href) {
+  createServer(serving(guard)).listen(ports.guard, "127.0.0.1");
+  createServer(serving(claude)).listen(ports.claude, "127.0.0.1");
+}

@@ -22,5 +22,6 @@ test("an unknown language is a 404", async ({ page }) => {
 
 test("the page reaches its server", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.getByTestId("server")).toHaveText("ok");
+  // The page knows the emails by itself. Only the server says that they are clear.
+  await expect(page.getByTestId("inbox")).toContainText("Cleared");
 });

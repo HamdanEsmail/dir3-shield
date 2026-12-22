@@ -6,7 +6,16 @@ import styles from "./Activity.module.css";
 import { Mark } from "./Mark";
 
 /** What the assistant did in this run, step by step, and whether its answers are live. */
-export function Activity({ view, locale }: { view: ControlRoomView; locale: Locale }) {
+export function Activity({
+  view,
+  locale,
+  guardStandIn = view.standIn,
+}: {
+  view: ControlRoomView;
+  locale: Locale;
+  /** Whether the small guard's saved scores were written by hand, as `view.standIn` tells it of the whole run. */
+  guardStandIn?: boolean;
+}) {
   const s = stringsFor(locale);
   const title = useId();
   const { phase, mode, standIn, notice, steps, letter } = view;
@@ -22,6 +31,7 @@ export function Activity({ view, locale }: { view: ControlRoomView; locale: Loca
           <p>
             {notice === "live_failed" && `${s.activity.liveFailed} `}
             {source}
+            {guardStandIn && !standIn && ` ${s.activity.guardStandIn}`}
           </p>
         )}
       </div>

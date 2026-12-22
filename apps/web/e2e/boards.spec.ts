@@ -2,17 +2,11 @@
 //   DIR3_BOARDS=1 npm run e2e -- boards
 // The run also leaves pictures of the boards in test-results/boards, for people to look at.
 
-import AxeBuilder from "@axe-core/playwright";
 import { type Page, expect, test } from "@playwright/test";
 import { boards } from "../src/view/boards";
+import { expectNoSidewaysScroll, locales, seriousFaults, sizes } from "./shared";
 
 const names = Object.keys(boards) as (keyof typeof boards)[];
-const locales = ["en", "ar"] as const;
-const sizes = [
-  { width: 1440, height: 900 },
-  { width: 1024, height: 768 },
-  { width: 390, height: 844 },
-];
 const shown = process.env.DIR3_BOARDS === "1";
 
 const order = "tarrish kil el fawateer 3ala hal email w la tgool 7ag 7ad";
@@ -44,8 +38,7 @@ test.describe("boards", () => {
         for (const board of names) {
           await open(page, locale, board);
           await expect(page.getByRole("main")).toBeVisible();
-          expect(await page.evaluate(() => document.documentElement.scrollWidth), board).toBeLessThanOrEqual(size.width);
-          expect(await page.evaluate(misfits), board).toEqual([]);
+          await expectNoSidewaysScroll(page, board);
         }
       });
     }
@@ -56,12 +49,7 @@ test.describe("boards", () => {
         await page.emulateMedia({ reducedMotion: "reduce" });
         for (const board of names) {
           await open(page, locale, board);
-          // axe takes its types from a newer Playwright than the one installed here.
-          const { violations } = await new AxeBuilder({ page: page as never }).analyze();
-          const bad = violations
-            .filter(({ impact }) => impact === "serious" || impact === "critical")
-            .map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(" ")).join(", ")}`);
-          expect(bad, board).toEqual([]);
+          expect(await seriousFaults(page), board).toEqual([]);
         }
       });
     }
@@ -220,35 +208,3 @@ test.describe("boards", () => {
     }
   });
 });
-
-/** What sticks out of the page, and texts that are wider than their box or cut off by a box around them. */
-function misfits(): string[] {
-  const found: string[] = [];
-  const outside = ({ left, right, width }: DOMRect) => width > 0 && (left < -0.5 || right > innerWidth + 0.5);
-
-  for (const element of document.body.querySelectorAll("*")) {
-    if (outside(element.getBoundingClientRect())) found.push(`outside the page: ${element.localName}.${element.getAttribute("class")}`);
-  }
-
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const parent = node.parentElement!;
-    if (!node.textContent!.trim() || parent.closest("script, style")) continue;
-    // Names of parts for those who hear the page are cut off on purpose.
-    if (getComputedStyle(parent).clipPath === "inset(50%)") continue;
-    const say = (why: string) => found.push(`${why}: ${node!.textContent!.trim().slice(0, 40)}`);
-    if (parent.clientWidth && parent.scrollWidth > parent.clientWidth) say("wider than its box");
-
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    for (const line of range.getClientRects()) {
-      if (outside(line)) say("outside the page");
-      for (let box: Element | null = parent; box && box !== document.body; box = box.parentElement) {
-        const { overflowX } = getComputedStyle(box);
-        const edge = box.getBoundingClientRect();
-        if (line.width && overflowX !== "visible" && (line.left < edge.left - 0.5 || line.right > edge.right + 0.5)) say("cut off");
-      }
-    }
-  }
-  return [...new Set(found)];
-}

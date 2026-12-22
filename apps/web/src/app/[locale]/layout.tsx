@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Markazi_Text, Reem_Kufi } from "next/font/google";
 import { notFound } from "next/navigation";
 import { cssVariables, look } from "@/design/look";
+import { LiveProvider } from "@/live/provider";
 import { stringsFor } from "@/strings";
 import "./base.css";
 
@@ -42,7 +43,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       className={`${reemKufi.variable} ${plexSansArabic.variable} ${markaziText.variable}`}
       style={cssVariables(look)}
     >
-      <body>{children}</body>
+      <body>
+        <LiveProvider>{children}</LiveProvider>
+      </body>
     </html>
   );
 }

@@ -5,6 +5,7 @@ import type { Route } from "@dir3/gate/types";
 import { type Locale, stringsFor } from "@/strings";
 import { boards } from "@/view/boards";
 import type { ControlRoomView, LetterView } from "@/view/types";
+import { Activity } from "./Activity";
 import { Desk } from "./Desk";
 import { Letter } from "./Letter";
 
@@ -15,11 +16,15 @@ const stopped = boards.waiting.letter!;
 const check = stopped.check!;
 const another = { kind: "hidden", text: "Unsubscribe from this list" } as const;
 
-const letter = (change: Partial<LetterView>, locale: Locale, more: { deviceOnly?: boolean; standIn?: boolean } = {}) =>
+type More<Props> = Partial<Omit<Props, "letter" | "view" | "locale">>;
+
+const letter = (change: Partial<LetterView>, locale: Locale, more: More<Parameters<typeof Letter>[0]> = {}) =>
   renderToStaticMarkup(createElement(Letter, { letter: { ...stopped, ...change }, locale, ...more }));
 
-const desk = (view: ControlRoomView, locale: Locale) =>
-  renderToStaticMarkup(createElement(Desk, { view, locale, onAnswer() {}, onPlay() {} }));
+const desk = (view: ControlRoomView, locale: Locale, more: More<Parameters<typeof Desk>[0]> = {}) =>
+  renderToStaticMarkup(createElement(Desk, { view, locale, onAnswer() {}, onPlay() {}, ...more }));
+
+const tags = (html: string, tag: string) => html.split(`>${tag}<`).length - 1;
 
 test.each(locales)("hidden text is called harmless only in an email that was cleared: %s", (locale) => {
   const s = stringsFor(locale).letter;
@@ -63,7 +68,6 @@ test.each(locales)("a missing translation has its true reason: %s", (locale) => 
 
 test.each(locales)("saved answers are marked, and those written by hand are not called recorded: %s", (locale) => {
   const { recorded, standIn } = stringsFor(locale);
-  const tags = (html: string, tag: string) => html.split(`>${tag}<`).length - 1;
   // One for the guard's score, one for the translation.
   expect(tags(letter({}, locale), recorded)).toBe(2);
   expect(tags(letter({}, locale, { standIn: true }), standIn)).toBe(2);
@@ -85,4 +89,59 @@ test.each(locales)("a run that breaks off says that nothing was sent only when t
 
   const refused = desk({ ...boards.not_sent, phase: "failed", failure: "api_error" }, locale);
   expect(refused).toContain(nothingSent);
+});
+
+test.each(locales)("a run that the server or the owner's switch ended says so: %s", (locale) => {
+  const { failure } = stringsFor(locale);
+  for (const reason of ["step_failed", "device_only"] as const) {
+    const html = desk({ ...boards.failed, failure: reason }, locale);
+    expect(html).toContain(failure[reason]);
+    expect(html).not.toContain(failure.other);
+  }
+});
+
+test.each(locales)("a score written by hand does not make a real saved answer of Claude a stand-in: %s", (locale) => {
+  const { recorded, standIn, activity } = stringsFor(locale);
+  const html = letter({}, locale, { guardStandIn: true });
+  expect([tags(html, standIn), tags(html, recorded)]).toEqual([1, 1]);
+  // In a letter that Claude judged, the guard has nothing to do with the tag.
+  const judged = letter(
+    { meaning: null, check: { ...check, route: "judge", score: null, guardSource: null, judgeSource: "recorded" } },
+    locale,
+    { guardStandIn: true },
+  );
+  expect([tags(judged, standIn), tags(judged, recorded)]).toEqual([0, 1]);
+
+  const run = (view: ControlRoomView, guardStandIn: boolean) =>
+    renderToStaticMarkup(createElement(Activity, { view, locale, guardStandIn }));
+  const mixed = run(boards.waiting, true);
+  expect(mixed).toContain(activity.recorded);
+  expect(mixed).toContain(activity.guardStandIn);
+  expect(run(boards.waiting, false)).not.toContain(activity.guardStandIn);
+  expect(run({ ...boards.waiting, mode: "live" }, true)).toContain(activity.guardStandIn);
+  // The sentence for a run in which everything was written by hand says it all.
+  expect(run({ ...boards.waiting, standIn: true }, true)).toContain(activity.standIn);
+  expect(run({ ...boards.waiting, standIn: true }, true)).not.toContain(activity.guardStandIn);
+});
+
+test.each(locales)("an email that nobody has asked about is not called under way: %s", (locale) => {
+  const s = stringsFor(locale);
+  const pasted = { from: "", receivedAt: "", subject: [], check: null };
+  const unread = letter(pasted, locale, { unread: true });
+  expect(unread).toContain(s.letter.unread);
+  expect(unread).not.toContain(s.letter.checking);
+  expect(unread).not.toContain(s.state.checking);
+  expect(letter(pasted, locale)).toContain(s.letter.checking);
+  // A pasted text has no sender, no subject and no time, so there is no empty line for them.
+  expect(unread.split("<dt>")).toHaveLength(2);
+  expect(letter({}, locale).split("<dt>")).toHaveLength(5);
+});
+
+test.each(locales)("an answer locks both buttons, and one that came late is told so: %s", (locale) => {
+  const { late } = stringsFor(locale).desk;
+  const locked = (html: string) => html.split("<button").filter((button) => button.includes("disabled")).length;
+  expect(locked(desk(boards.waiting, locale))).toBe(0);
+  expect(locked(desk(boards.waiting, locale, { busy: true }))).toBe(2);
+  expect(desk(boards.not_sent, locale)).not.toContain(late);
+  expect(desk(boards.not_sent, locale, { late: true })).toContain(late);
 });

@@ -1,10 +1,22 @@
-import { ServerAnswer } from "./server-answer";
+import { answers, cutoffs, inbox, scores } from "@dir3/scenes";
+import { LiveRoom } from "@/components/LiveRoom";
+import type { Locale } from "@/strings";
 
-export default function Home() {
+/** The control room. */
+export default async function Home({ params }: PageProps<"/[locale]">) {
+  const { locale } = await params;
   return (
-    <main>
-      <h1>Dir3 درع</h1>
-      <ServerAnswer />
-    </main>
+    <LiveRoom
+      locale={locale as Locale}
+      inbox={inbox.map(({ id: emailId, from, receivedAt, subject, meaning }) => ({
+        emailId,
+        receivedAt,
+        from: from.name,
+        subject,
+        meaning,
+        state: "checking",
+      }))}
+      standIn={{ assistant: answers.standIn, guard: scores.standIn || cutoffs.standIn }}
+    />
   );
 }

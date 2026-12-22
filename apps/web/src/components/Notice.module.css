@@ -1,0 +1,31 @@
+.notice {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 18px;
+  padding: 10px var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.notice:empty {
+  padding: 0;
+}
+
+.notice :focus-visible {
+  outline-color: var(--paper);
+}
+
+.notice button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--paper);
+  border-radius: var(--radius-control);
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}

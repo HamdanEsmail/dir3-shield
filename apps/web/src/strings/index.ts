@@ -16,7 +16,7 @@ export interface EntryWords {
   record: string;
 }
 
-/** Why a run ended early: the assistant's own reasons and the reasons why Claude gave no answer. */
+/** Why a run ended early: the assistant's own reasons, the reasons why Claude gave no answer, and the server's. */
 export type Failure =
   | "refused"
   | "cut_off"
@@ -25,7 +25,12 @@ export type Failure =
   | "no_key"
   | "no_budget"
   | "api_error"
+  | "step_failed"
+  | "device_only"
   | "other";
+
+/** A time in words has one form for 1, another for 2 and so on. English gets by with "one" and "other". */
+type Count = Record<"one" | "two" | "few" | "many" | "other", string>;
 
 /** Every text of the interface. `{name}` marks a place that `fill` fills. */
 export interface Strings {
@@ -34,6 +39,7 @@ export interface Strings {
     scenes: string;
     scene: [string, string, string];
     later: string;
+    tryIt: string;
     evidence: string;
     record: string;
     /** The name of the other language, in that language. */
@@ -57,6 +63,8 @@ export interface Strings {
     received: string;
     checked: string;
     checking: string;
+    /** Before the gate has been asked to check it. */
+    unread: string;
     found: { hidden: string; visible: string; unplaced: string; unjudged: string };
     /** How a found order was hidden, and why that matters. A line breaks between the two. */
     hidden: [string, string];
@@ -86,6 +94,8 @@ export interface Strings {
     live: string;
     recorded: string;
     standIn: string;
+    /** After any of the three, while the small guard's score or its cut-offs are stand-ins. */
+    guardStandIn: string;
     liveFailed: string;
     checking: string;
     answered: string;
@@ -113,9 +123,98 @@ export interface Strings {
     nothingSent: string;
     startOver: string;
     again: string;
+    /** After an answer to a question that was already closed. */
+    late: string;
+    ownText: string;
   };
   failure: Record<Failure, string>;
   record: { title: string; text: string; entry: string; all: string };
+  /** When a call to the server does not go through. */
+  trouble: {
+    unreachable: string;
+    failed: string;
+    retry: string;
+    /** The server answers, but not with what the page needs. */
+    broken: string;
+    reload: string;
+    plays: string;
+    checks: string;
+    /** The limit for all visitors together. */
+    checksToday: string;
+  };
+  /** Go into `trouble` as {wait}. */
+  wait: Record<"second" | "minute" | "hour", Count>;
+  recordPage: {
+    title: string;
+    checking: string;
+    holds: string;
+    broken: string;
+    text: string;
+    change: string;
+    /** After the visitor has changed an entry. */
+    changed: string;
+    besides: string;
+    /** The server's own record does not hold, and nobody changed it here. */
+    received: string;
+    restore: string;
+    kept: string;
+    now: string;
+    noMatch: string;
+    last: string;
+    honest: string;
+    /** Over the seal that the changed record would end in. */
+    lastNow: string;
+    copy: string;
+    copied: string;
+    byHand: string;
+    times: string;
+  };
+  tryIt: {
+    title: string;
+    text: string;
+    examples: string;
+    example: [string, string, string];
+    readAs: string;
+    asText: string;
+    asHtml: string;
+    box: string;
+    empty: string;
+    check: string;
+    checking: string;
+    slow: string;
+    note: string;
+    nothing: string;
+    tooLong: string;
+    sheet: { title: string; text: string };
+  };
+  score: {
+    title: string;
+    value: string;
+    none: string;
+    cleared: string;
+    unsure: string;
+    unsureOnDevice: string;
+    stopped: string;
+    standIn: string;
+    took: string;
+  };
+  evidence: {
+    title: string;
+    pending: string;
+    text: string;
+    targets: string;
+    /** Marks a number as a target, so that nobody takes it for a result. */
+    target: string;
+    goal: Record<"caught" | "alarms" | "asked", { name: string; value: string; note: string }>;
+    form: string;
+    sentence: string;
+    ways: Record<"english" | "standard" | "gulf" | "arabizi" | "mixed", string>;
+    setup: Record<"small" | "gate" | "claude" | "existing", { name: string; text: string }>;
+    empty: string;
+    more: string;
+    limits: string;
+    limitsText: string;
+  };
 }
 
 export function stringsFor(locale: Locale): Strings {

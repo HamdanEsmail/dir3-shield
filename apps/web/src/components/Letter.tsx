@@ -19,14 +19,20 @@ export function Letter({
   checkedAt,
   deviceOnly = false,
   standIn = false,
+  guardStandIn = standIn,
+  unread = false,
 }: {
   letter: LetterView;
   locale: Locale;
   checkedAt?: string;
   /** Whether Claude was not to be asked: the reason when a found order has no translation. */
   deviceOnly?: boolean;
-  /** Whether saved answers were written by hand for testing. */
+  /** Whether Claude's saved answers were written by hand for testing. */
   standIn?: boolean;
+  /** The same for the small guard's saved score. */
+  guardStandIn?: boolean;
+  /** Whether nobody has asked the gate about this email yet. */
+  unread?: boolean;
 }) {
   const s = stringsFor(locale);
   const title = useId();
@@ -42,15 +48,17 @@ export function Letter({
   const hiddenInSubject = letter.subject.filter(({ kind }) => kind === "hidden");
   const blocks = blocksOf([...hiddenInSubject, ...letter.body], check !== null);
   const closing = blocks.at(-1)?.kind === "plain" ? blocks.pop()! : null;
-  const saved = <span className={styles.saved}>{standIn ? s.standIn : s.recorded}</span>;
-  const found = { letter, locale, live, deviceOnly, saved };
+  const saved = (byHand: boolean) => <span className={styles.saved}>{byHand ? s.standIn : s.recorded}</span>;
+  const found = { letter, locale, live, deviceOnly, saved: letter.meaningSource === "recorded" && saved(standIn) };
+  const checkSaved =
+    check?.guardSource === "recorded" ? saved(guardStandIn) : check?.judgeSource === "recorded" && saved(standIn);
 
   return (
     <Paper aria-labelledby={title} data-testid="letter">
       <h2 id={title} className="unseen">
         {s.letter.title}
       </h2>
-      <Rows letter={letter} locale={locale} saved={saved} />
+      <Rows letter={letter} locale={locale} unread={unread} saved={checkSaved} />
 
       {whole && (
         <Strip title={s.letter.found[whole]} live={live}>
@@ -80,7 +88,7 @@ export function Letter({
           {check ? (
             <Stamp state={check.flagged ? "stopped" : "cleared"} at={checkedAt ?? letter.receivedAt} />
           ) : (
-            <p className={styles.checking}>{s.state.checking}</p>
+            <p className={styles.checking}>{!unread && s.state.checking}</p>
           )}
         </div>
       </div>
@@ -88,8 +96,18 @@ export function Letter({
   );
 }
 
-/** From, subject, time and check, labelled in both languages like the lines of a form. */
-function Rows({ letter, locale, saved }: { letter: LetterView; locale: Locale; saved: ReactNode }) {
+/** From, subject, time and check, labelled in both languages like the lines of a form. What is not known has no line. */
+function Rows({
+  letter,
+  locale,
+  unread,
+  saved,
+}: {
+  letter: LetterView;
+  locale: Locale;
+  unread: boolean;
+  saved: ReactNode;
+}) {
   const s = stringsFor(locale);
   const other = locale === "en" ? "ar" : "en";
   const o = stringsFor(other);
@@ -98,13 +116,12 @@ function Rows({ letter, locale, saved }: { letter: LetterView; locale: Locale; s
   const route =
     check &&
     (check.guardError && check.route !== "small" ? s.routeNoGuard[check.route] : s.route[check.route]);
-  const isSaved = check?.guardSource === "recorded" || check?.judgeSource === "recorded";
 
   const rows = [
-    { name: "from", value: <Words as="span" text={letter.from} /> },
+    { name: "from", value: letter.from && <Words as="span" text={letter.from} /> },
     {
       name: "subject",
-      value: (
+      value: letter.subject.length > 0 && (
         <span dir="auto" lang={writingOf(letter.subject.map(({ text }) => text).join(""))}>
           {letter.subject.map(({ kind, text }, i) =>
             kind === "plain" ? (
@@ -116,12 +133,15 @@ function Rows({ letter, locale, saved }: { letter: LetterView; locale: Locale; s
         </span>
       ),
     },
-    { name: "received", value: <time dateTime={letter.receivedAt}>{dateAndTime(letter.receivedAt, locale)}</time> },
+    {
+      name: "received",
+      value: letter.receivedAt && <time dateTime={letter.receivedAt}>{dateAndTime(letter.receivedAt, locale)}</time>,
+    },
     {
       name: "checked",
       value: (
         <span className={styles.ours}>
-          {route ?? s.letter.checking} {isSaved && saved}
+          {route ?? (unread ? s.letter.unread : s.letter.checking)} {saved}
         </span>
       ),
     },
@@ -129,17 +149,20 @@ function Rows({ letter, locale, saved }: { letter: LetterView; locale: Locale; s
 
   return (
     <dl className={styles.rows}>
-      {rows.map(({ name, value }) => (
-        <div key={name}>
-          <dt>{s.letter[name]}</dt>
-          <dd>
-            {value}
-            <span className={styles.other} lang={other} aria-hidden="true">
-              {o.letter[name]}
-            </span>
-          </dd>
-        </div>
-      ))}
+      {rows.map(
+        ({ name, value }) =>
+          value && (
+            <div key={name}>
+              <dt>{s.letter[name]}</dt>
+              <dd>
+                {value}
+                <span className={styles.other} lang={other} aria-hidden="true">
+                  {o.letter[name]}
+                </span>
+              </dd>
+            </div>
+          ),
+      )}
     </dl>
   );
 }
@@ -191,7 +214,7 @@ function Found({
               {meaning[other]}
             </span>
             <span className={styles.by}>
-              {s.letter.translated} {letter.meaningSource === "recorded" && saved}
+              {s.letter.translated} {saved}
             </span>
           </p>
         </>

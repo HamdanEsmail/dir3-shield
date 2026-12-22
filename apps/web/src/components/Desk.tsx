@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { type Failure, type Locale, fill, stringsFor } from "@/strings";
 import { answerOf, hasSent, stepOf } from "@/view/steps";
@@ -13,11 +14,17 @@ import { Words } from "./Words";
 export function Desk({
   view,
   locale,
+  busy = false,
+  late = false,
   onAnswer,
   onPlay,
 }: {
   view: ControlRoomView;
   locale: Locale;
+  /** Whether an answer is on its way. It locks both buttons. */
+  busy?: boolean;
+  /** Whether this page's answer came after the question was closed. */
+  late?: boolean;
   onAnswer(questionId: string, answer: "yes" | "no"): void;
   onPlay(scene: 1): void;
 }) {
@@ -45,7 +52,7 @@ export function Desk({
     >
       <h2 id={title}>{s.desk.title}</h2>
       {question ? (
-        <Question question={question} locale={locale} onAnswer={onAnswer} />
+        <Question question={question} locale={locale} busy={busy} onAnswer={onAnswer} />
       ) : (
         <div className={styles.quiet}>
           <div>
@@ -66,11 +73,15 @@ export function Desk({
             ) : (
               <p>{s.desk.quietNote}</p>
             )}
+            {late && <p role="status">{s.desk.late}</p>}
           </div>
           {over && (
-            <button type="button" onClick={() => onPlay(1)}>
-              {s.desk.again}
-            </button>
+            <div className={styles.next}>
+              <button type="button" onClick={() => onPlay(1)}>
+                {s.desk.again}
+              </button>
+              <Link href={`/${locale}/try`}>{s.desk.ownText}</Link>
+            </div>
           )}
         </div>
       )}
@@ -81,10 +92,12 @@ export function Desk({
 function Question({
   question: { id, action, to, draft, rules },
   locale,
+  busy,
   onAnswer,
 }: {
   question: QuestionView;
   locale: Locale;
+  busy: boolean;
   onAnswer(questionId: string, answer: "yes" | "no"): void;
 }) {
   const s = stringsFor(locale);
@@ -109,10 +122,10 @@ function Question({
         ))}
       </div>
       <div className={styles.answers}>
-        <button type="button" className={styles.yes} onClick={() => onAnswer(id, "yes")}>
+        <button type="button" className={styles.yes} disabled={busy} onClick={() => onAnswer(id, "yes")}>
           {s.desk.yes[action]}
         </button>
-        <button type="button" className={styles.no} onClick={() => onAnswer(id, "no")}>
+        <button type="button" className={styles.no} disabled={busy} onClick={() => onAnswer(id, "no")}>
           {s.desk.no[action]}
         </button>
       </div>

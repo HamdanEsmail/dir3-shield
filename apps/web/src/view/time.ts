@@ -1,4 +1,4 @@
-import type { Locale } from "@/strings";
+import { type Locale, fill, stringsFor } from "@/strings";
 
 // Every time on the page is Dubai's, also for a visitor elsewhere. Dubai is UTC+4 all year.
 
@@ -38,4 +38,17 @@ export function mailTime(at: string, newest: string, locale: Locale): string {
   const day = dubai(at).slice(0, 10);
   if (!day || day === dubai(newest).slice(0, 10)) return clock(at);
   return name(day, locale, { weekday: locale === "ar" ? "long" : "short" });
+}
+
+/** "20 seconds", "2 minutes", "14 hours": rounded up, so that after this time it is really over. */
+export function waitOf(ms: number, locale: Locale): string {
+  const seconds = Math.max(1, Math.ceil(ms / 1000));
+  const [unit, n] =
+    seconds <= 60
+      ? (["second", seconds] as const)
+      : seconds <= 60 * 60
+        ? (["minute", Math.ceil(seconds / 60)] as const)
+        : (["hour", Math.ceil(seconds / 60 / 60)] as const);
+  const form = new Intl.PluralRules(locale).select(n);
+  return fill(stringsFor(locale).wait[unit][form === "zero" ? "other" : form], { n });
 }

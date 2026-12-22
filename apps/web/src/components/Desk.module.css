@@ -78,6 +78,11 @@
   background: none;
 }
 
+.answers button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 /* No open question */
 
 .quiet {
@@ -96,9 +101,21 @@
   color: var(--soft);
 }
 
-.quiet button {
-  min-height: 44px;
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
   margin-top: 16px;
+}
+
+.next a {
+  padding-block: 11px;
+  text-underline-offset: 4px;
+}
+
+.next button {
+  min-height: 44px;
   padding: 0 18px;
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-control);
@@ -183,7 +200,7 @@
     margin-top: 0;
   }
 
-  .quiet button {
+  .next {
     flex: none;
     margin-top: 0;
   }
@@ -212,5 +229,12 @@
   .question {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     column-gap: 24px;
+  }
+}
+
+/* On a phone the link is in the top bar, and this strip has to stay low. */
+@media (width < 800px) {
+  .next a {
+    display: none;
   }
 }

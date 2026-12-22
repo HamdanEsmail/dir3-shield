@@ -57,7 +57,7 @@
   background: color-mix(in srgb, var(--ink) 88%, var(--paper));
 }
 
-.scene:disabled {
+.later {
   color: var(--soft);
   cursor: default;
 }
@@ -93,9 +93,13 @@
   text-decoration: none;
 }
 
-.links a:hover {
+.links a:is(:hover, [aria-current]) {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 6px;
+}
+
+.links a[aria-current] {
+  text-decoration-thickness: 2px;
 }
 
 .links .language {
@@ -120,6 +124,11 @@
     justify-content: start;
   }
 
+  .scene {
+    gap: 8px;
+    padding: 0 14px 0 10px;
+  }
+
   .scenes p {
     grid-column: 2 / 4;
     margin-block: -7px -9px;
@@ -140,7 +149,7 @@
   .scenes {
     grid-row: 2;
     grid-column: 1 / -1;
-    margin-inline-start: calc(var(--edge) - 14px);
+    margin-inline-start: calc(var(--edge) - 10px);
   }
 }
 
@@ -151,18 +160,22 @@
   }
 
   .brand {
-    gap: 8px;
-    font-size: 27px;
+    gap: 7px;
+    font-size: 25px;
   }
 
   .links {
-    gap: 2px;
-    font-size: 14px;
+    gap: 0;
+    font-size: 13px;
+  }
+
+  .links a {
+    padding-inline: 6px;
   }
 
   .language span {
-    margin-inline-start: 6px;
-    padding-inline: 11px;
+    margin-inline-start: 4px;
+    padding-inline: 9px;
   }
 
   .scenes {
@@ -177,7 +190,7 @@
     font-size: 14px;
   }
 
-  .scene:disabled {
+  .later {
     padding-inline: 4px;
     font-size: 13px;
   }
@@ -197,8 +210,9 @@
   }
 
   .brand {
+    gap: 5px;
     margin-inline-start: 12px;
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .links a {
@@ -209,7 +223,7 @@
     margin-inline-start: 4px;
   }
 
-  .scene:disabled .number {
+  .later .number {
     display: none;
   }
 }

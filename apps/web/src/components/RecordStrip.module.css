@@ -15,6 +15,11 @@
   color: var(--soft);
 }
 
+/* The place of the seals, until the server has sent them. */
+.record ol {
+  min-height: 228px;
+}
+
 .record li {
   position: relative;
   display: flex;
@@ -54,6 +59,7 @@
   .record ol {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    min-height: 118px;
     margin-top: 14px;
   }
 

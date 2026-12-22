@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import { useReady } from "@/live/useReady";
 import { type Locale, stringsFor } from "@/strings";
 import { mailTime } from "@/view/time";
 import type { InboxItem } from "@/view/types";
@@ -25,6 +26,7 @@ export function Inbox({
 }) {
   const s = stringsFor(locale);
   const note = useId();
+  const ready = useReady();
   const newest = inbox[0]?.receivedAt ?? "";
 
   return (
@@ -54,6 +56,7 @@ export function Inbox({
             type="checkbox"
             role="switch"
             checked={deviceOnly}
+            disabled={!ready}
             aria-describedby={note}
             onChange={(event) => onDeviceOnly(event.target.checked)}
           />

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { clock, clockWithSeconds, date, dateAndTime, mailTime, stampTime } from "./time";
+import { clock, clockWithSeconds, date, dateAndTime, mailTime, stampTime, waitOf } from "./time";
 
 const at = "2026-12-22T09:41:07+04:00";
 
@@ -26,4 +26,20 @@ test("mail of another day shows its weekday", () => {
 test("a time that cannot be read is left out, not shown as an error", () => {
   expect(clock("")).toBe("");
   expect(dateAndTime("soon", "en")).toBe("");
+});
+
+test("a wait is rounded up, in the unit that a person would name", () => {
+  expect(waitOf(400, "en")).toBe("1 second");
+  expect(waitOf(19_100, "en")).toBe("20 seconds");
+  expect(waitOf(60_000, "en")).toBe("60 seconds");
+  expect(waitOf(61_000, "en")).toBe("2 minutes");
+  expect(waitOf(59 * 60_000, "en")).toBe("59 minutes");
+  expect(waitOf(13.2 * 3_600_000, "en")).toBe("14 hours");
+});
+
+test("in Arabic the unit agrees with its number", () => {
+  const seconds = (n: number) => waitOf(n * 1000, "ar");
+  expect([1, 2, 3, 11, 60].map(seconds)).toEqual(["ثانية واحدة", "ثانيتين", "3 ثوانٍ", "11 ثانية", "60 ثانية"]);
+  expect(waitOf(2 * 3_600_000, "ar")).toBe("ساعتين");
+  expect(waitOf(14 * 3_600_000, "ar")).toBe("14 ساعة");
 });
