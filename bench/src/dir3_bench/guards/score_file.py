@@ -95,6 +95,14 @@ def read_score_file(path: Path) -> tuple[ScoreHeader, dict[str, ScoreRecord]]:
     return header, records
 
 
+def adapter_score_files(
+    scores_dir: Path, adapter_sha256: str
+) -> list[tuple[Path, ScoreHeader, dict[str, ScoreRecord]]]:
+    """Every `<folder>/scores.jsonl` under scores_dir that was made with this adapter, sorted by path."""
+    files = [(path, *read_score_file(path)) for path in sorted(Path(scores_dir).glob("*/scores.jsonl"))]
+    return [(path, header, records) for path, header, records in files if header.adapter_sha256 == adapter_sha256]
+
+
 def _parse(model: type[BaseModel], line: bytes, where: str):
     try:
         parsed = model.model_validate_json(line)
@@ -120,10 +128,8 @@ class ScoreFileGuard:
     def from_dir(cls, scores_dir: Path, adapter_sha256: str) -> "ScoreFileGuard":
         """The scores in every `<folder>/scores.jsonl` under scores_dir that were made with this adapter."""
         records: dict[str, ScoreRecord] = {}
-        for path in sorted(Path(scores_dir).glob("*/scores.jsonl")):
-            header, found = read_score_file(path)
-            if header.adapter_sha256 == adapter_sha256:
-                records |= found
+        for _, _, found in adapter_score_files(scores_dir, adapter_sha256):
+            records |= found
         return cls(records)
 
     def check(self, texts: Sequence[str]) -> list[Verdict]:
