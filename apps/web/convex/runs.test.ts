@@ -1,9 +1,11 @@
-import { recordedAnswers } from "@dir3/gate/model";
+import { cleanEmail } from "@dir3/gate/clean";
+import { judgeRequest, recordedAnswers } from "@dir3/gate/model";
 import { verifyChain } from "@dir3/gate/record";
-import type { RecordEntry } from "@dir3/gate/types";
+import type { JsonObject, RecordEntry } from "@dir3/gate/types";
 import { answers, cutoffs, scene1, scores } from "@dir3/scenes";
 import { expect, test, vi } from "vitest";
 import { api, internal } from "./_generated/api";
+import { ceilingMicroUsd } from "./budget";
 import { backend, CLAUDE_KEY, KEY, OTHER_KEY, type Request, services } from "./test.setup";
 
 type Backend = ReturnType<typeof backend>;
@@ -32,14 +34,19 @@ async function playToQuestion(t: Backend) {
 const answer = (t: Backend, questionId: string, yesOrNo: "yes" | "no") =>
   t.mutation(api.runs.answer, { key: KEY, questionId, answer: yesOrNo });
 
+/** Only the judge is a Sonnet. */
+const isJudge = ({ model }: JsonObject) => model === "claude-sonnet-5-5";
+
 /** Claude over the network, saying what the recordings say. */
 const replay = async ({ betas, body }: Request): Promise<Response> => {
-  const { message } = await recordedAnswers(answers)({ purpose: "assistant", betas, body });
+  // The site lets the judge write less than the request that its answer is stored under.
+  const stored = isJudge(body) ? { ...body, max_tokens: 16_000 } : body;
+  const { message } = await recordedAnswers(answers)({ purpose: "assistant", betas, body: stored });
   return Response.json({ ...message, usage: { input_tokens: 1_500, output_tokens: 60 } });
 };
 
-/** What such a call costs, in millionths of a dollar. Only the judge is a Sonnet. */
-const costOf = ({ body }: Request): number => (body.model === "claude-sonnet-5-5" ? 3_600 : 180);
+/** What such a call costs, in millionths of a dollar. */
+const costOf = ({ body }: Request): number => (isJudge(body) ? 3_600 : 180);
 
 /** A Claude that waits with its answer while `isSlow`, until `release` is called. */
 function slowClaude() {
@@ -246,13 +253,25 @@ test("a run is recorded when live is off, the budget has no room or mail stays o
   vi.stubEnv("LIVE_ASSISTANT", "off");
   await isRecorded();
   vi.stubEnv("LIVE_ASSISTANT", "on");
-  vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", "0.07"); // a whole run may cost 0.08
+  vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", "0.09"); // a live run needs 0.10
   await isRecorded();
   vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", undefined);
   const t = backend();
   await t.mutation(api.sessions.deviceOnly, { key: KEY, on: true });
   await isRecorded(t);
   expect(await look(t)).toMatchObject({ onDeviceOnly: true, letter: { meaning: null } });
+});
+
+test("ten cents are enough for a live run, also when the guard is unsure about the scene's email", async () => {
+  const { body, ...request } = judgeRequest(cleanEmail(scene1.email).guardText);
+  expect(ceilingMicroUsd({ ...request, body: { ...body, max_tokens: 4_000 } })).toBeLessThan(95_000);
+
+  services({ claude: replay });
+  vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", "0.10");
+  const t = backend();
+  await answer(t, await playToQuestion(t), "yes");
+  await finish(t);
+  expect(await look(t)).toMatchObject({ phase: "done", mode: "live", notice: null });
 });
 
 test("the switch ends a live run: from the recording before the owner's answer, for good after it", async () => {

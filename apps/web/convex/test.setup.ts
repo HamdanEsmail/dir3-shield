@@ -39,8 +39,9 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-export function backend() {
-  const t = convexTest(schema, import.meta.glob("./**/*.ts"));
+/** An empty back end. A test may put a module of its own in the place of one. */
+export function backend(modules: Record<string, () => Promise<unknown>> = {}) {
+  const t = convexTest(schema, { ...import.meta.glob("./**/*.ts"), ...modules });
   rateLimiter.register(t);
   return t;
 }

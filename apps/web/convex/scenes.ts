@@ -1,11 +1,10 @@
 // Starting a scene.
 
-import { MAX_TURNS } from "@dir3/assistant/run";
 import type { Source } from "@dir3/gate/types";
 import { ConvexError } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
 import { env, mutation, type QueryCtx } from "./_generated/server";
-import { COST_CEILING_USD, hasRoomFor, limits } from "./budget";
+import { hasRoomFor, limits } from "./budget";
 import { begin } from "./runs";
 import { openSession } from "./sessions";
 
@@ -22,11 +21,14 @@ export const play = mutation({
   },
 });
 
-/** The most that a whole run can set aside: a second opinion, a translation and every turn of the assistant. */
-const RUN_CEILING_USD = COST_CEILING_USD.judge + COST_CEILING_USD.meaning + MAX_TURNS * COST_CEILING_USD.assistant;
+/**
+ * What has to be left of the day's budget for a live run. Its calls come one after the other, and each is settled before
+ * the next, so this is what the largest one sets aside, a second opinion on the scene's email, and a little for the rest.
+ */
+const RUN_NEEDS_USD = 0.1;
 
 /** Whether Claude is asked in this run or the recordings answer. It is decided once, here. */
 async function modeFor(ctx: QueryCtx, { onDeviceOnly }: Doc<"sessions">): Promise<Source> {
   if (!env.ANTHROPIC_API_KEY || env.LIVE_ASSISTANT === "off" || onDeviceOnly) return "recorded";
-  return (await hasRoomFor(ctx, RUN_CEILING_USD)) ? "live" : "recorded";
+  return (await hasRoomFor(ctx, RUN_NEEDS_USD)) ? "live" : "recorded";
 }

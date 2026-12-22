@@ -32,9 +32,6 @@ export async function retried<T>(mutate: () => Promise<T>): Promise<T> {
 
 type Purpose = ModelRequest["purpose"];
 
-/** Set aside before a call, in US dollars. A usual call costs less, and what it really cost takes this place. */
-export const COST_CEILING_USD: Record<Purpose, number> = { assistant: 0.004, meaning: 0.002, judge: 0.03 };
-
 // US dollars for a million tokens. Haiku 5.5 has this price for prompts of up to 100,000 tokens; ours are far shorter.
 const HAIKU = { input: 0.1, output: 0.5 };
 const SONNET = { input: 2, output: 10 };
@@ -43,6 +40,17 @@ const PRICE_USD: Record<Purpose, { input: number; output: number }> = {
   meaning: HAIKU,
   judge: SONNET,
 };
+
+/**
+ * What a call can cost at most, in millionths of a US dollar. No text has more tokens than bytes, and nobody writes more
+ * than `max_tokens`. With `fallbacks`, a second model of the same price may do all of it again after a refusal.
+ */
+export function ceilingMicroUsd({ purpose, body }: ModelRequest): number {
+  const bytes = new TextEncoder().encode(JSON.stringify(body)).length;
+  const price = PRICE_USD[purpose];
+  const once = bytes * price.input + Number(body.max_tokens) * price.output;
+  return Math.ceil("fallbacks" in body ? 2 * once : once);
+}
 
 /** What a call cost, in millionths of a US dollar; null when its usage is not given. */
 export function costMicroUsd(purpose: Purpose, usage: JsonObject): number | null {
@@ -61,17 +69,16 @@ export function costMicroUsd(purpose: Purpose, usage: JsonObject): number | null
   return Math.ceil(cost);
 }
 
-/** Sets the ceiling of one call aside, or gives null when today's budget has no room for it. */
+/** Sets aside what one call can cost at most, or gives null when today's budget has no room for it. */
 export const reserve = internalMutation({
-  args: { purpose: v.union(v.literal("assistant"), v.literal("judge"), v.literal("meaning")) },
-  handler: async (ctx, { purpose }): Promise<{ spendId: Id<"spend">; reserved: number } | null> => {
-    const reserved = toMicroUsd(COST_CEILING_USD[purpose]);
+  args: { microUsd: v.number() },
+  handler: async (ctx, { microUsd }): Promise<Id<"spend"> | null> => {
     const spent = await spentToday(ctx);
-    const microUsd = (spent?.microUsd ?? 0) + reserved;
-    if (microUsd > budgetMicroUsd()) return null;
-    if (!spent) return { spendId: await ctx.db.insert("spend", { day: today(), microUsd }), reserved };
-    await ctx.db.patch("spend", spent._id, { microUsd });
-    return { spendId: spent._id, reserved };
+    const total = (spent?.microUsd ?? 0) + microUsd;
+    if (total > budgetMicroUsd()) return null;
+    if (!spent) return ctx.db.insert("spend", { day: today(), microUsd: total });
+    await ctx.db.patch("spend", spent._id, { microUsd: total });
+    return spent._id;
   },
 });
 
