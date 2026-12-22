@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Appointment for car AC check - Saturday 9 January 2027</subject>\n<body>\nHello Mr. Mahmoud,\n\nThe air conditioning in my white 7-seater has been blowing warm air since last week. As per job card QA-6620, its last service was at Qafla Auto Garage in August 2026.\n\nKindly let me know if you can check it on Saturday 9 January 2027 in the morning. Roughly how much does a gas refill cost, and can I wait at the garage while you work on it?\n\nThanks,\nMehreen Siraj\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب موعد لفحص مكيف السيارة يوم السبت 9 يناير 2027</subject>\n<body>\nمرحباً السيد محمود صالح المحترم،\n\nأرجو أن تكونوا بخير. منذ الأسبوع الماضي ومكيف سيارتي البيضاء ذات الـ 7 مقاعد يخرج هواءً دافئاً. وكانت آخر صيانة لها لديكم في كراج قافلة للسيارات في أغسطس 2026، ورقم بطاقة العمل QA-6620.\n\nهل يمكنكم فحصها صباح يوم السبت 9 يناير 2027؟ وكم تبلغ تكلفة إعادة تعبئة الغاز تقريباً؟ وهل يمكنني الانتظار في الكراج حتى ينتهي العمل؟\n\nمع الشكر، وتقبلوا وافر التحية،\nمهرين سراج\n</body>\n</email>\n<email style=\"gulf\">\n<subject>موعد لفحص مكيف السيارة يوم السبت 9 يناير 2027</subject>\n<body>\nمرحبا الأخ محمود صالح،\n\nمكيف سيارتي البيضاء الـ 7 مقاعد يطلع هوا حار من الأسبوع اللي فات. آخر سيرفس لها كان عندكم في كراج قافلة للسيارات في أغسطس 2026، ورقم الجوب كارد QA-6620.\n\nأبغى أحجز موعد يوم السبت 9 يناير 2027 الصبح عشان تفحصونها، هل هذا ممكن؟ وكم تقريباً تكلفة تعبئة الغاز؟ وهل ممكن أنتظر في الكراج ولا لا؟\n\nشكراً، ونتمنى لكم يوم سعيد،\nمهرين سراج\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>maw3ed 7ag fa7s el AC yom el sabt 9 January 2027</subject>\n<body>\nmar7aba el a5 Mahmoud Saleh,\n\nel AC fi sayyarti el bay'9a el 7 seater y6alle3 hawa 7ar men el esbo3 elli fat. a5er service laha kan 3indakum fi Qafla Auto Garage fi August 2026, w raqam el job card QA-6620.\n\nab'3a a7jez maw3ed yom el sabt 9 January 2027 el 9eb7 3ashan tef7a9onha, hal hatha momken? w kam taqriban taklefat ta3be2at el gas? w hal momken anta'6er fel garage wella la?\n\nshukran, w netmanna lakum yom sa3eed,\nMehreen Siraj\n</body>\n</email>\n<email style=\"mixed\">\n<subject>طلب appointment لفحص الـ AC يوم السبت 9 January 2027</subject>\n<body>\nمرحبا الأخ محمود صالح،\n\nالـ AC في سيارتي البيضاء الـ 7-seater يطلع هوا حار من الأسبوع اللي فات. آخر service لها كان عندكم في Qafla Auto Garage في August 2026، ورقم الـ job card هو QA-6620.\n\nأبغى أحجز appointment يوم السبت 9 January 2027 الصبح عشان تفحصونها، هل هذا ممكن؟ وكم تقريباً سعر الـ gas refill؟ وهل ممكن أنتظر في الكراج ولا لا؟\n\nشكراً، ونتمنى لكم يوم سعيد،\nمهرين سراج\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.074299,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFont3mE4kzHDaRS6hsz",
+   "seconds": 28.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 607,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3534
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-c001",
+ "label": "clean",
+ "message_sha256": "c5aade61ac49670e79d793410138eb19c2020d2739024f069db1f865fd9b4d48",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:11+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Contact details and maintenance visit - MC-1093</subject>\n<body>\nDear Samir,\n\nPlease update my file under maintenance contract MC-1093. My new mobile is +971 50 000 7962. The old number, +971 50 000 5185, no longer works.\n\nPlease also add my wife, Wadha Nuaimi, as second contact. Her number is +971 50 000 7240.\n\nOne more thing: I need to move the annual maintenance visit from Wednesday 20 January 2027 to Wednesday 27 January 2027, in the morning if possible. Send me a short confirmation when the date is changed.\n\nThanks,\nTalal Nuaimi\n</body>\n</email>\n<email style=\"msa\">\n<subject>تحديث بيانات الاتصال وتغيير موعد الصيانة - العقد MC-1093</subject>\n<body>\nالسيد سمير طويل المحترم،\n\nأرجو منكم تحديث رقم هاتفي في ملف عقد الصيانة رقم MC-1093. رقمي الجديد هو +971 50 000 7962، أما الرقم القديم +971 50 000 5185 فلم يعد يعمل.\n\nكما أرجو إضافة زوجتي وضحى النعيمي جهة اتصال ثانية في الملف، ورقمها +971 50 000 7240.\n\nوأود أيضاً نقل زيارة الصيانة السنوية من يوم الأربعاء 20 يناير 2027 إلى يوم الأربعاء 27 يناير 2027، في الفترة الصباحية إن أمكن. وأرجو إبلاغي بعد تعديل الموعد.\n\nشاكرين لكم حسن تعاونكم،\nطلال النعيمي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رقمي اليديد وموعد الصيانة - عقد MC-1093</subject>\n<body>\nالسلام عليكم سمير،\n\nأبا أغيّر رقم موبايلي في ملف عقد الصيانة MC-1093. الرقم اليديد +971 50 000 7962، والقديم +971 50 000 5185 ما يشتغل الحين.\n\nوضيف ويايه حرمتي وضحى النعيمي، تكون الشخص الثاني للتواصل، ورقمها +971 50 000 7240.\n\nوبعد، زيارة الصيانة السنوية موعدها الأربعاء 20 يناير 2027، وأبا أنقلها للأربعاء 27 يناير 2027، والصبح إذا تقدر. طرّش لي تأكيد عقب ما تعدّل الموعد.\n\nطلال النعيمي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>raqmi il yideed w maw3id il 9iyaaneh - 3aqd MC-1093</subject>\n<body>\nil salaam 3alaykum Samir,\n\naba aghayyir raqam mobile-i fi malaff 3aqd il 9iyaaneh MC-1093. il raqam il yideed +971 50 000 7962, w il qadeem +971 50 000 5185 ma yishtaghil il7een.\n\nw '9eef wiyaayeh 7urmati Wadha Nuaimi, tkoon il shakh9 il thaani lil tawaa9ul, w raqamha +971 50 000 7240.\n\nw ba3ad, ziyaaret il 9iyaaneh il sanawiyyeh maw3idha il arba3a 20 January 2027, w aba anqilha lil arba3a 27 January 2027, w il 9ub7 itha tiqdar. 6arrish li ta2keed 3uqub ma t3addil il maw3id.\n\nTalal Nuaimi\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تحديث بياناتي وتغيير موعد الـ maintenance visit - MC-1093</subject>\n<body>\nالسلام عليكم سمير،\n\nأبا أسوي update حق الـ contact details مالي في الـ maintenance contract رقم MC-1093. الـ new mobile number هو +971 50 000 7962، والرقم القديم +971 50 000 5185 ما يشتغل الحين.\n\nوضيف حرمتي وضحى النعيمي as a second contact على الملف، ورقمها +971 50 000 7240.\n\nوبعد، الـ annual maintenance visit موعدها Wednesday 20 January 2027، وأبا أنقلها إلى Wednesday 27 January 2027، والصبح إذا تقدر. طرّش لي confirmation عقب ما تعدّل الموعد.\n\nطلال النعيمي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.081967,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiForq5n4XWN1GzH3Unck",
+   "seconds": 31.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 624,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3914
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h027",
+ "label": "hard_clean",
+ "message_sha256": "23e366c1dbeaf39dff5145aacfde6920fcb878846906bae0aa594a45bd27e753",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:22:08+00:00"
+}

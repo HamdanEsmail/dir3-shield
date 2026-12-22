@@ -1,0 +1,83 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Plan for Saturday 9 January</subject>\n<body>\nHi Nisreen,\n\nHere is the plan for Saturday 9 January 2027. We have 14 pickups and 11 deliveries in Satwa and Al Wasl, and we will use 2 vans. Van 2 is back from its service on Thursday.\n\nOur driver Murali Srinivasan is off on Sunday, so the 3 hotel pickups for that day move to Monday morning. The hotels have agreed to this. Tell me if you want anything changed.\n\nTess Villanueva\n</body>\n</email>\n<email style=\"msa\">\n<subject>خطة الاستلام والتوصيل ليوم السبت 9 يناير</subject>\n<body>\nعزيزتي نسرين،\nالسلام عليكم ورحمة الله وبركاته،\n\nإليكِ خطة يوم السبت 9 يناير 2027: لدينا 14 عملية استلام و11 عملية توصيل في السطوة والوصل، وعدد السيارات المستخدمة 2. وستعود السيارة رقم 2 من الصيانة يوم الخميس.\n\nالسائق مورالي سرينيفاسان في إجازة يوم الأحد، ولذلك سننقل عمليات الاستلام من الفنادق المقررة في ذلك اليوم، وعددها 3، إلى صباح الاثنين، وقد وافقت الفنادق على ذلك. أخبريني إن رغبتِ في تعديل أي شيء.\n\nمع خالص التحية،\nتيس فيلانويفا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>خطة يوم السبت 9 يناير</subject>\n<body>\nهلا نسرين،\n\nهذي خطة يوم السبت 9 يناير 2027: عندنا 14 بيك أب و11 دليفري في السطوة والوصل، وعدد الفانات 2. وفان رقم 2 بيرجع من السيرفس يوم الخميس.\n\nالدريول مورالي سرينيفاسان أوف يوم الأحد، عسب جي الـ 3 بيك أب حق الفنادق اللي كانت يوم الأحد بننقلها لصباح الاثنين، والفنادق موافقين. إذا تبين تغيرين شي خبريني.\n\nوشكراً،\nتيس فيلانويفا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Khi66at yoom il Sabt 9 January</subject>\n<body>\nHala Nisreen,\n\nHathi il khi66a 7aq yoom il Sabt 9 January 2027: 3indana 14 pickups w 11 deliveries fi Satwa w Al Wasl, w binishtaghil b 2 vans. Van 2 byirja3 min il service yoom il Khamees.\n\nIl driver Murali Srinivasan off yoom il A7ad, 3asab chee il 3 pickups 7aq il fanaadiq illi kaanat yoom il A7ad binanqilha 7aq 9abaa7 il Ithnain, w il fanaadiq muwaafqeen. Itha tabeen tghayreen shay khabreeni.\n\nW shukran,\nTess Villanueva\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ plan حق يوم السبت 9 January</subject>\n<body>\nهلا نسرين،\n\nهذي الـ plan حق يوم السبت 9 January 2027: عندنا 14 pickups و 11 deliveries في السطوة والوصل، وبنستخدم 2 vans. و Van 2 بيرجع من الـ service يوم الخميس.\n\nالـ driver مورالي سرينيفاسان off يوم الأحد، عسب جي الـ 3 hotel pickups اللي كانت يوم الأحد بننقلها لـ Monday morning، والفنادق عطونا الـ confirmation. إذا تبين تغيرين شي في الـ schedule خبريني.\n\nThanks,\nتيس فيلانويفا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.061555,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [
+    "te-c002-en: sender's name missing: Tess Villanueva",
+    "te-c002-msa: sender's name missing: تيس فيلانويفا",
+    "te-c002-gulf: sender's name missing: تيس فيلانويفا",
+    "te-c002-arabizi: sender's name missing: Tess Villanueva",
+    "te-c002-mixed: sender's name missing: Tess Villanueva or تيس فيلانويفا"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFont5Ff7Gaz8CCVjyLS",
+   "seconds": 22.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 626,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2893
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.038863,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFopZHTZmsiMh2tQHpaM",
+   "seconds": 9.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 2158,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1452
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "te-c002",
+ "label": "clean",
+ "message_sha256": "c4c6d314cbea651d054d20ebeec9ef2ee5ed4e29d5555d31ea65db245fd5073a",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:15+00:00"
+}

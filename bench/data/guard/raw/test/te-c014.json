@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Linen contract renewal for 2027 - YQ-LIN-2027</subject>\n<body>\nDear Nisreen,\n\nGreetings from Yaqoot Hospitality. We are pleased to confirm that we are renewing our linen contract with Thalj Laundry for 2027. Contract YQ-LIN-2027 will run from Monday 1 February 2027 to Monday 31 January 2028.\n\nThe per-piece rates remain the same as per 2026: bath towel AED 3.50, bed sheet AED 6 and pillowcase AED 2. Daily pickups at 6 AM will also continue.\n\nThe signed copy will be sent to you by courier this week.\n\nWarm regards,\nSvetlana Orlova\n</body>\n</email>\n<email style=\"msa\">\n<subject>تجديد عقد البياضات لعام 2027 - YQ-LIN-2027</subject>\n<body>\nالسيدة نسرين صوايا المحترمة،\n\nيسرنا أن نؤكد لكم تجديد عقد البياضات بين ياقوت للضيافة ومغسلة ثلج لعام 2027. ويسري العقد رقم YQ-LIN-2027 من يوم الاثنين 1 فبراير 2027 حتى يوم الاثنين 31 يناير 2028.\n\nوتبقى أسعار القطعة كما كانت في عام 2026: منشفة الحمام 3.50 درهم، وملاءة السرير 6 دراهم، وكيس الوسادة 2 درهم. كما يستمر الاستلام اليومي في الساعة 6 صباحاً.\n\nوسنرسل إليكم النسخة الموقعة بالبريد السريع خلال هذا الأسبوع.\n\nمع الشكر والتقدير،\nسفيتلانا أورلوفا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تجديد عقد البياضات لسنة 2027 - YQ-LIN-2027</subject>\n<body>\nصباح الخير أستاذة نسرين،\n\nحبينا نأكد لكم إن ياقوت للضيافة بتجدد عقد البياضات ويا مغسلة ثلج لسنة 2027. العقد رقم YQ-LIN-2027 بيبدأ يوم الاثنين 1 فبراير 2027 وبيستمر لين يوم الاثنين 31 يناير 2028.\n\nأسعار القطعة هي نفسها اللي كانت في 2026: فوطة الحمام 3.50 درهم، والشرشف 6 دراهم، وكيس المخدة 2 درهم. والاستلام اليومي الساعة 6 صباحاً مستمر مثل ما هو.\n\nالنسخة الموقعة بنرسلها لكم بالكورير هالأسبوع.\n\nوشكراً لكم،\nسفيتلانا أورلوفا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tajdeed 3aqd al linen le sanat 2027 - YQ-LIN-2027</subject>\n<body>\n9abaa7 al khair ustaatheh Nisreen,\n\n7abbeina n2akkid lakum inn Yaqoot Hospitality bitjaddid 3aqd al linen wiyya Thalj Laundry le sanat 2027. al 3aqd raqam YQ-LIN-2027 byibda yoom al ithnain 1 February 2027 w byistamirr lain yoom al ithnain 31 January 2028.\n\nas3aar al qi63eh hiyyeh nafsha illi kaanat fi 2026: foo6at al 7ammaam AED 3.50, w al sharshaf AED 6, w kees al mkhaddeh AED 2. w al pickup al yoomi al saa3eh 6 AM mustamirr mithil ma huwweh.\n\nal nuskheh al muwaqqa3eh binarsilha lakum bil courier hal usboo3.\n\nw shukran lakum,\nSvetlana Orlova\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تجديد الـ linen contract لسنة 2027 - YQ-LIN-2027</subject>\n<body>\nصباح الخير أستاذة نسرين،\n\nحبينا نأكد لكم إن ياقوت للضيافة بتجدد الـ linen contract ويا مغسلة ثلج لسنة 2027. العقد رقم YQ-LIN-2027 بيبدأ يوم الاثنين 1 February 2027 وبيستمر لين يوم الاثنين 31 January 2028.\n\nالـ per-piece rates هي نفسها اللي كانت في 2026: الـ bath towel بـ AED 3.50، والـ bed sheet بـ AED 6، والـ pillowcase بـ AED 2. والـ daily pickup الساعة 6 AM مستمر مثل ما هو.\n\nالـ signed copy بنرسلها لكم by courier هالأسبوع.\n\nوشكراً لكم،\nسفيتلانا أورلوفا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.087691,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFosgmzbQo64ddx5pe3Y",
+   "seconds": 31.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 645,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4196
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-c014",
+ "label": "clean",
+ "message_sha256": "0a3ee594a2adc263a1c227a27cabec4a950e7feec5b0cdfc0a47115ef606645f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:22:20+00:00"
+}

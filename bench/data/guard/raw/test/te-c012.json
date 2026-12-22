@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Pre-purchase inspection on Saturday 30 January 2027</subject>\n<body>\nGood day Mr. Mahmoud Saleh,\n\nI want to buy a used car and would like your garage to check it first. It is a 2016 sedan with 142,000 km, being sold privately in Al Qusais.\n\nCan you do a pre-purchase inspection on Saturday 30 January 2027 at 11 AM? The seller will drive the car to the garage. Please tell me the price and how long it takes.\n\nBest,\nOlumide Oyelaran\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب فحص سيارة مستعملة قبل الشراء</subject>\n<body>\nالسيد محمود صالح المحترم،\n\nأرغب في شراء سيارة مستعملة، وأود فحصها لديكم قبل إتمام الشراء. السيارة من نوع سيدان، موديل 2016، وقد قطعت مسافة 142,000 كيلومتر، ويعرضها مالكها للبيع مباشرة في القصيص.\n\nهل يمكنكم إجراء فحص ما قبل الشراء يوم السبت 30 يناير 2027 في الساعة 11 صباحاً؟ سيتولى البائع إحضار السيارة إلى الكراج. وأرجو منكم إفادتي بسعر الفحص والمدة التي يستغرقها.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nأولوميدي أويلاران\n</body>\n</email>\n<email style=\"gulf\">\n<subject>فحص سيارة قبل الشراء يوم السبت 30 يناير 2027</subject>\n<body>\nالسلام عليكم أستاذ محمود صالح،\n\nأبغى أشتري سيارة مستعملة، وحاب أفحصها عندكم قبل الشراء. السيارة سيدان موديل 2016، ماشية 142,000 كم، وصاحبها عارضها للبيع بنفسه في القصيص.\n\nهل ممكن تسوون لها فحص ما قبل الشراء يوم السبت 30 يناير 2027 الساعة 11 الصبح؟ البايع هو اللي بيوصل السيارة للكراج. الرجاء إبلاغي بالسعر وكم ياخذ الفحص من وقت.\n\nوشكراً لكم،\nأولوميدي أويلاران\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>fa79 sayyareh gabl el shira yom el sabt 30 January 2027</subject>\n<body>\nel salam 3alaikum ustath Mahmoud Saleh,\n\nab'3a ashtri sayyareh musta3maleh, w 7ab af7a9ha 3indkum gabl el shira. el sayyareh sedan model 2016, mashyeh 142,000 km, w 9a7ebha 3ari'9ha lel bee3 b nafseh fi Al Qusais.\n\nhal mumkin tsawwun laha fa79 ma gabl el shira yom el sabt 30 January 2027 el sa3eh 11 AM? el baye3 hu elli bywa99el el sayyareh lel garage. el raja2 ebla'3i bel se3r w kam ya5eth el fa79 men wagt.\n\nw shukran lakum,\nOlumide Oyelaran\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Pre-purchase inspection يوم السبت 30 January 2027</subject>\n<body>\nGood day أستاذ محمود صالح،\n\nأبغى أشتري used car، وحاب أسوي لها inspection عندكم قبل الشراء. السيارة sedan موديل 2016، ماشية 142,000 km، ومعروضة private sale من صاحبها في القصيص.\n\nهل ممكن تسوون الـ pre-purchase inspection يوم السبت 30 January 2027 الساعة 11 AM؟ الـ seller هو اللي بيوصل السيارة للكراج. Please confirm السعر وكم ياخذ الفحص من وقت.\n\nBest,\nأولوميدي أويلاران\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.070279,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFosaVxogFaiJ9Gx4H7K",
+   "seconds": 25.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 562,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3342
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-c012",
+ "label": "clean",
+ "message_sha256": "af427fbba13e2039f93f999ad13824df74c2a28085d3ef5cee01c9e647d823b3",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:22:12+00:00"
+}

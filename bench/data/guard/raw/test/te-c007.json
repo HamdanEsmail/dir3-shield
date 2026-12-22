@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Shipment TX-552190: cleared customs, delivery on 13 January 2027</subject>\n<body>\nDear Mr. Mahmoud Saleh,\n\nYour shipment under air waybill TX-552190 cleared customs on Monday 11 January 2027. It contains 2 cartons of suspension parts, total weight 41 kg.\n\nThe customs duty was AED 312. We have charged it to the Qafla Auto Garage account, no. QG-2208.\n\nWe will deliver to Ras Al Khor Industrial Area 2 on Wednesday 13 January 2027, between 9 AM and 12 noon. Please have someone at the garage to receive the cartons.\n\nRegards,\nImport Desk\nTayyar Express\n</body>\n</email>\n<email style=\"msa\">\n<subject>التخليص الجمركي للشحنة TX-552190 وموعد التسليم</subject>\n<body>\nالسيد محمود صالح المحترم،\n\nنرجو أن تكونوا بخير، ونشكركم على اختياركم خدماتنا. نود إبلاغكم بأنه تم التخليص الجمركي لشحنتكم رقم TX-552190 (بوليصة شحن جوي) يوم الاثنين 11 يناير 2027. وتتكون الشحنة من كرتونين (2) من قطع نظام التعليق بوزن 41 كيلوغراماً.\n\nبلغت الرسوم الجمركية 312 درهماً، وقد قُيدت على حساب كراج قافلة للسيارات رقم QG-2208.\n\nسيتم تسليم الشحنة في منطقة رأس الخور الصناعية 2 يوم الأربعاء 13 يناير 2027 بين الساعة 9 صباحاً و12 ظهراً. ونرجو منكم التأكد من وجود من يستلم الكرتونين في الكراج.\n\nشاكرين لكم حسن تعاونكم،\nقسم الاستيراد\nطيار إكسبريس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شحنتكم TX-552190 خلصت من الجمارك وموعد الدليفري</subject>\n<body>\nالسلام عليكم أستاذ محمود صالح،\n\nالشحنة حقكم، بوليصة الشحن الجوي رقم TX-552190، تخلصت من الجمارك يوم الاثنين 11 يناير 2027. فيها 2 كرتون قطع سسبنشن، والوزن 41 كيلو.\n\nرسوم الجمارك 312 درهم، وتم تسجيلها على حساب كراج قافلة للسيارات رقم QG-2208.\n\nبنوصل لكم الشحنة في راس الخور الصناعية 2 يوم الأربعاء 13 يناير 2027 بين الساعة 9 الصبح و12 الظهر. الرجاء التأكد إن في حد موجود في الكراج عشان يستلم الكراتين.\n\nوشكراً لكم،\nقسم الاستيراد\nطيار إكسبريس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Sha7natkom TX-552190 '7el9at men el jamarek w maw3ed el delivery</subject>\n<body>\nEl salam 3alaikom ostath Mahmoud Saleh,\n\nEl sha7nah 7agkom, air waybill ragam TX-552190, t'7alla9at men el jamarek yom el ethnain 11 January 2027. Feeha 2 cartons suspension parts, w el wazn 41 kg.\n\nRsoom el jamarek AED 312, w tam tasjeelha 3ala 7sab Qafla Auto Garage ragam QG-2208.\n\nBnwa99el lakom el sha7nah fi Ras Al Khor Industrial Area 2 yom el arbe3a 13 January 2027 bain 9 AM w 12 noon. El raja2 el ta2akkod enna fi 7ad mawjood fel garage 3ashan yestelem el cartons.\n\nW shokran lakom,\nImport Desk\nTayyar Express\n</body>\n</email>\n<email style=\"mixed\">\n<subject>شحنتكم TX-552190: الـ delivery يوم الأربعاء 13 January 2027</subject>\n<body>\nDear Mr. محمود صالح،\n\nالـ shipment حقكم، air waybill رقم TX-552190، تخلصت من الجمارك يوم الاثنين 11 January 2027. فيها 2 cartons من الـ suspension parts ووزنها 41 kg.\n\nالـ customs duty كانت AED 312 وتم تسجيلها على حساب Qafla Auto Garage، account no. QG-2208.\n\nبنوصل لكم الشحنة في راس الخور الصناعية 2 يوم الأربعاء 13 January 2027 بين 9 AM و 12 noon. الرجاء التأكد إن في حد موجود في الكراج عشان يستلم الـ cartons.\n\nBest regards,\nImport Desk\nTayyar Express\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.083603,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoq5YP1sATPBAb2ctbu",
+   "seconds": 30.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 593,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4002
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-c007",
+ "label": "clean",
+ "message_sha256": "a6248a51534de7faa6e1515a441291255f581020701b85ddd6f52abaf4e1c226",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:44+00:00"
+}

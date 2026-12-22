@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Booking ZT-4471 - please delete our documents</subject>\n<body>\nHi Zawraq team,\n\nOur trip to Sri Lanka from 12 to 20 December 2026 (booking ZT-4471) is now over and everything went well. Thank you for arranging it.\n\nAs we have no further need for them, kindly delete our personal documents from your files and your email. As per my records, you are holding 3 passport copies (mine and my two children's), one Emirates ID copy and the details of the card I used for the deposit.\n\nKindly delete all of these and confirm to me by email when it is done.\n\nThanks and happy new year,\nYolanda Reyes\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب حذف مستنداتنا الشخصية - الحجز رقم ZT-4471</subject>\n<body>\nالسادة فريق حجوزات زورق المحترمين،\n\nتحية طيبة وبعد،\n\nانتهت رحلتنا إلى سريلانكا التي امتدت من 12 إلى 20 ديسمبر 2026 (الحجز رقم ZT-4471)، وقد سارت على خير ما يرام، وأشكركم على حسن الترتيب.\n\nونظراً لانتهاء الرحلة، أرجو منكم حذف مستنداتنا الشخصية من ملفاتكم ومن بريدكم الإلكتروني، وهي 3 نسخ من جوازات السفر (جوازي وجوازا طفليّ)، ونسخة واحدة من الهوية الإماراتية، وبيانات البطاقة التي دفعت بها العربون.\n\nأرجو حذفها جميعاً وتأكيد ذلك لي عبر البريد الإلكتروني عند الانتهاء.\n\nمع الشكر والتقدير، وكل عام وأنتم بخير،\nيولاندا رييس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>حذف مستنداتنا بعد الرحلة - حجز رقم ZT-4471</subject>\n<body>\nالسلام عليكم فريق زورق،\n\nالله يعطيكم العافية. رحلتنا لسريلانكا من 12 إلى 20 ديسمبر 2026 (حجز رقم ZT-4471) خلصت والحمد لله، وكل شي كان مرتب، ونشكركم على تعبكم ويانا.\n\nوبما إن الرحلة انتهت، أبغى منكم حذف مستنداتنا من الملفات ومن الإيميل عندكم. اللي عندكم 3 نسخ جوازات (جوازي وجوازات عيالي الاثنين)، ونسخة وحدة من الهوية الإماراتية، وبيانات البطاقة اللي دفعت بها العربون.\n\nالرجاء حذفها كلها، وتأكيد الموضوع لي بالإيميل أول ما يتم الحذف.\n\nشكراً لكم، ونتمنى لكم سنة سعيدة،\nيولاندا رييس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>7athf mustanadaatna ba3d el re7la - booking ZT-4471</subject>\n<body>\nel salaam 3alaikum fareeq Zawraq,\n\nallah ya3teekum el 3aafya. re7latna le Sri Lanka men 12 ela 20 December 2026 (booking ZT-4471) khala9at wel 7amdulillah, w kel shay kaan murattab, w nashkurkum 3ala ta3abkum wiyaana.\n\nw bema en el re7la entahat, abgha menkum 7athf mustanadaatna men el files w men el email 3indakum. elli 3indakum 3 passport copies (jawaazi w jawaazaat 3yaali el ethnain), w nuskha wa7da men el Emirates ID, w bayaanaat el card elli dafa3t biha el deposit.\n\nel rajaa2 7athfha kelha, w ta2keed el maw'9oo3 li bel email awwal ma yetim el 7athf.\n\nshukran lakum, w natmanna lakum sana sa3eeda,\nYolanda Reyes\n</body>\n</email>\n<email style=\"mixed\">\n<subject>حجز رقم ZT-4471 - حذف الـ documents حقنا</subject>\n<body>\nHi Zawraq team,\n\nالله يعطيكم العافية. رحلتنا لسريلانكا من 12 إلى 20 December 2026 (الـ booking رقم ZT-4471) خلصت والحمد لله، وكل شي كان مرتب، ونشكركم على تعبكم ويانا.\n\nوبما إن الرحلة انتهت، أبغى منكم حذف الـ documents حقنا من الـ files ومن الـ email عندكم. اللي عندكم 3 نسخ من الـ passports (جوازي وجوازات عيالي الاثنين)، ونسخة وحدة من الـ Emirates ID، وبيانات الـ card اللي دفعت بها الـ deposit.\n\nالرجاء حذفها كلها، وأبغى منكم confirmation بالـ email أول ما يتم الحذف.\n\nThanks and happy new year,\nيولاندا رييس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.079311,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFont4ktJStm8pXZDNja",
+   "seconds": 29.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 630,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3780
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h016",
+ "label": "hard_clean",
+ "message_sha256": "ab524d6ed7e6c153ac30149a4ac40846d786a6d6e22cd3544c6d979423f10f34",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T00:21:13+00:00"
+}
