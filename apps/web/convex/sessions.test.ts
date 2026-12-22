@@ -88,10 +88,8 @@ test("a new session keeps of the waiting emails only what became of them, and th
   const t = backend();
   await t.mutation(api.scenes.play, { key: KEY, scene: 1 });
   const readings = await t.run((ctx) => ctx.db.query("readings").collect());
-  for (const { emailId, letter, safe } of readings) {
-    const isScene = emailId === scene1.email.id;
-    expect({ emailId, letter: letter !== "null", safe: safe !== "null" }).toEqual({ emailId, letter: isScene, safe: isScene });
-  }
+  const stored = readings.filter(({ letter, safe }) => letter !== "null" || safe !== "null");
+  expect(stored.map(({ emailId }) => emailId)).toEqual([scene1.email.id]);
   const run = await t.query(internal.runs.load, { sessionId: await sessionOf(t, KEY), revision: 1 });
   const mailbox: MailboxItem[] = JSON.parse(run!.mailbox);
   expect(mailbox.map(({ id }) => id).toSorted()).toEqual(inbox.map(({ id }) => id).toSorted());

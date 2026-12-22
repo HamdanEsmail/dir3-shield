@@ -38,19 +38,24 @@ export async function newestEntries(ctx: QueryCtx, sessionId: Id<"sessions">, co
   return entries.reverse().map(toEntry);
 }
 
-/** Seals events into the record. A mutation is one transaction, so no two entries can follow the same one. */
+/**
+ * Seals events into the record and gives the ids of the entries. A mutation is one transaction, so no two entries can
+ * follow the same one.
+ */
 export async function addEntries(
   ctx: MutationCtx,
   sessionId: Id<"sessions">,
   runId: string | null,
   events: readonly GateEvent[],
-): Promise<void> {
+): Promise<Id<"entries">[]> {
+  const ids: Id<"entries">[] = [];
   let last = (await newestEntries(ctx, sessionId, 1))[0] ?? null;
   const at = new Date().toISOString();
   for (const event of events) {
     last = appendEntry(last, event, at);
-    await ctx.db.insert("entries", { ...last, data: JSON.stringify(last.data), sessionId, runId });
+    ids.push(await ctx.db.insert("entries", { ...last, data: JSON.stringify(last.data), sessionId, runId }));
   }
+  return ids;
 }
 
 function toEntry({ n, at, kind, data, prev, hash }: Doc<"entries">): RecordEntry {

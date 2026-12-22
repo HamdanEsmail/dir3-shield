@@ -113,6 +113,11 @@ export const removeRows = internalMutation({
         .collect();
       for (const { _id } of rows) await ctx.db.delete(table, _id);
     }
+    const reports = await ctx.db
+      .query("reports")
+      .withIndex("by_sessionId_and_entryId", (q) => q.eq("sessionId", sessionId))
+      .collect();
+    for (const { _id } of reports) await ctx.db.delete("reports", _id);
     for (const name of ["play", "tryIt"] as const) await limits.reset(ctx, name, { key: sessionId });
 
     const entries = await ctx.db

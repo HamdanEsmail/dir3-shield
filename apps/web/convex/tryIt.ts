@@ -3,13 +3,13 @@
 import { cleanEmail } from "@dir3/gate/clean";
 import { createGate } from "@dir3/gate/gate";
 import { isBlank } from "@dir3/gate/text";
-import type { RawEmail } from "@dir3/gate/types";
+import type { GateEvent, RawEmail } from "@dir3/gate/types";
 import { cutoffs } from "@dir3/scenes";
 import { ConvexError, v } from "convex/values";
 import type { LetterView } from "../src/view/types";
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
-import { action, env, internalMutation } from "./_generated/server";
+import { action, env, internalMutation, mutation, type MutationCtx, query } from "./_generated/server";
 import { countOne, type Limit, retried, waitFor } from "./budget";
 import { guardPort } from "./guard";
 import { modelPort } from "./model";
@@ -19,7 +19,7 @@ import { letterView } from "./view";
 import { findSession, isKey } from "./visitor";
 
 export type TryItResult =
-  | { ok: true; letter: LetterView; ms: number }
+  | { ok: true; letter: LetterView; ms: number; checkId: string }
   | { ok: false; reason: "too_long" | "empty" | "too_many"; retryAfterMs: number | null };
 
 /** `onDeviceOnly`: the switch as the page shows it, which may not have arrived here yet. The stricter one counts. */
@@ -61,8 +61,8 @@ export const check = action({
     const ms = Date.now() - startedAt;
     const { email: _, ...data } = reading.event.data;
     const sealed = JSON.stringify({ ...data, flagged: reading.check.flagged });
-    await retried(() => ctx.runMutation(internal.tryIt.seal, { sessionId, data: sealed }));
-    return { ok: true, letter: letterView(email, reading), ms };
+    const checkId = await retried(() => ctx.runMutation(internal.tryIt.seal, { sessionId, data: sealed }));
+    return { ok: true, letter: letterView(email, reading), ms, checkId };
   },
 });
 
@@ -87,12 +87,69 @@ export const admit = internalMutation({
   },
 });
 
+/** Seals a check and gives its id. The session may have been deleted in the meantime: then it is only counted. */
 export const seal = internalMutation({
   args: { sessionId: v.id("sessions"), data: v.string() },
-  handler: async (ctx, { sessionId, data }): Promise<null> => {
-    // The session may have been deleted in the meantime.
-    if (!(await ctx.db.get("sessions", sessionId))) return null;
-    await addEntries(ctx, sessionId, null, [{ kind: "text_checked", data: JSON.parse(data) }]);
+  handler: async (ctx, { sessionId, data }): Promise<Id<"entries"> | ""> => {
+    const event: GateEvent = { kind: "text_checked", data: JSON.parse(data) };
+    await planCount(ctx, event.data.flagged ? ["checked", "stopped"] : ["checked"]);
+    if (!(await ctx.db.get("sessions", sessionId))) return "";
+    const [checkId] = await addEntries(ctx, sessionId, null, [event]);
+    return checkId;
+  },
+});
+
+type Report = { key: string; checkId: string; kind: "missed" | "false_alarm" };
+
+/** The visitor says that a check was wrong. It counts once for each of their own, and only as what it can be. */
+export const report = mutation({
+  handler: async (ctx, { key, checkId, kind }: Report): Promise<{ counted: boolean }> => {
+    const session = await findSession(ctx, key);
+    const entryId = typeof checkId === "string" ? ctx.db.normalizeId("entries", checkId) : null;
+    const entry = entryId && (await ctx.db.get("entries", entryId));
+    if (!session || entry?.sessionId !== session._id || entry.kind !== "text_checked") return { counted: false };
+    const isStopped: boolean = JSON.parse(entry.data).flagged;
+    if (kind !== (isStopped ? "false_alarm" : "missed")) return { counted: false };
+
+    const mine = { sessionId: session._id, entryId: entry._id };
+    const known = await ctx.db
+      .query("reports")
+      .withIndex("by_sessionId_and_entryId", (q) => q.eq("sessionId", mine.sessionId).eq("entryId", mine.entryId))
+      .unique();
+    if (known) return { counted: false };
+    await ctx.db.insert("reports", mine);
+    await planCount(ctx, [isStopped ? "falseAlarms" : "missed"]);
+    return { counted: true };
+  },
+});
+
+const NONE = { checked: 0, stopped: 0, missed: 0, falseAlarms: 0 };
+type Tally = typeof NONE;
+
+/** The checks of all visitors since the start. */
+export const tally = query({
+  handler: async (ctx): Promise<Tally> => {
+    const { checked, stopped, missed, falseAlarms } = (await ctx.db.query("tally").first()) ?? NONE;
+    return { checked, stopped, missed, falseAlarms };
+  },
+});
+
+/**
+ * Everyone's checks change the same row, so it is changed a moment later, by a mutation that Convex repeats until it goes
+ * through. No check waits for it or fails with it.
+ */
+const planCount = (ctx: MutationCtx, fields: (keyof Tally)[]) =>
+  ctx.scheduler.runAfter(0, internal.tryIt.count, { fields });
+
+const field = v.union(v.literal("checked"), v.literal("stopped"), v.literal("missed"), v.literal("falseAlarms"));
+
+export const count = internalMutation({
+  args: { fields: v.array(field) },
+  handler: async (ctx, { fields }): Promise<null> => {
+    const id = (await ctx.db.query("tally").first())?._id ?? (await ctx.db.insert("tally", NONE));
+    const row = (await ctx.db.get("tally", id))!;
+    for (const name of fields) row[name] += 1;
+    await ctx.db.replace("tally", id, row);
     return null;
   },
 });

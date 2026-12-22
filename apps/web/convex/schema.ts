@@ -58,6 +58,15 @@ export default defineSchema({
     .index("by_sessionId_and_n", ["sessionId", "n"])
     .index("by_runId_and_n", ["runId", "n"]),
 
+  /** The checks of "Try it" that their visitor has reported as wrong. */
+  reports: defineTable({
+    sessionId: v.id("sessions"),
+    entryId: v.id("entries"),
+  }).index("by_sessionId_and_entryId", ["sessionId", "entryId"]),
+
+  /** One row: how many checks of "Try it" there were since the start, and how many of them were reported. */
+  tally: defineTable({ checked: v.number(), stopped: v.number(), missed: v.number(), falseAlarms: v.number() }),
+
   /** What the calls to Claude cost on a day (UTC), those under way at their ceiling. */
   spend: defineTable({ day: v.string(), microUsd: v.number() }).index("by_day", ["day"]),
 

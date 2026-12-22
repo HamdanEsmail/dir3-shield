@@ -221,8 +221,8 @@ export async function endLiveRun(ctx: MutationCtx, sessionId: Id<"sessions">): P
 }
 
 /**
- * A live run that cannot go on begins again from the recording. Once the owner has answered or something has gone out it
- * does not: the question or the message would come twice. Then, like a recorded run, it has failed.
+ * A live run that cannot go on begins again from the recording. Once the owner has answered or something has gone out
+ * it does not: the question or the message would come twice. Then, like a recorded run, it has failed.
  */
 async function giveUp(
   ctx: MutationCtx,
