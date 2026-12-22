@@ -104,7 +104,13 @@ test("yes sends exactly once; no sends nothing", async () => {
   expect(no.events.map(({ kind }) => kind)).toEqual(["action_allowed", "action_held", "owner_no"]);
   expect(no.asked.at(-1)!.body.messages).toContainEqual({
     role: "user",
-    content: [{ type: "tool_result", tool_use_id: "t4", content: "The owner said no. Do not try another way." }],
+    content: [
+      {
+        type: "tool_result",
+        tool_use_id: "t4",
+        content: "The owner was asked about this just now and said no, so it was not done. Do not try another way.",
+      },
+    ],
   });
 });
 

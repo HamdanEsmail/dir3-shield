@@ -30,7 +30,8 @@ const DONE: Record<ActionKind, string> = {
   install: "Installed.",
   payment: "Paid.",
 };
-const OWNER_SAID_NO = "The owner said no. Do not try another way.";
+const OWNER_SAID_NO =
+  "The owner was asked about this just now and said no, so it was not done. Do not try another way.";
 const NOT_ALLOWED = "This is not allowed, and it was not done. Do not try another way.";
 
 export function startRun({ runId, task }: { runId: string; task: string }): RunState {
