@@ -61,19 +61,37 @@ export function watch(page: Page): string[] {
 }
 
 /**
+ * Behind the letter are the drawn lines of the paper, a pseudo-element, and over one axe judges no contrast unless it is
+ * told to look past it. Its other values have to be given with that; they are its own.
+ */
+const throughLines: Parameters<AxeBuilder["options"]>[0] & { checks: object } = {
+  checks: {
+    "color-contrast": {
+      options: {
+        ignorePseudo: true,
+        ignoreUnicode: true,
+        ignoreLength: false,
+        boldValue: 700,
+        boldTextPt: 14,
+        largeTextPt: 18,
+        contrastRatio: { normal: { expected: 4.5 }, large: { expected: 3 } },
+        shadowOutlineEmMax: 0.2,
+        textStrokeEmMin: 0.03,
+      },
+    },
+  },
+};
+
+/**
  * What axe calls serious or critical on the page as it is now, and every text in the colour of its own ground, which axe
  * leaves to people. One line may have it, the hidden order of the opening. It lies there as it was in the email, 1 px
  * high and in the colour of the paper, because the visitor is asked whether they can see it. Once the email is checked,
  * what it says stands there in full.
  */
 export async function seriousFaults(page: Page): Promise<string[]> {
-  // Behind the letter are the drawn lines of the paper, and over a drawing axe judges no contrast.
-  const plain = await page.addStyleTag({ content: "article::before, article::after { content: none !important }" });
   // axe takes its types from a newer Playwright than the one installed here. Its other mode opens a tab for every
   // look, and that tab would leave a video of its own.
-  const { violations } = await new AxeBuilder({ page: page as never }).setLegacyMode().analyze();
-  await plain.evaluate((style) => (style as Element).remove());
-
+  const { violations } = await new AxeBuilder({ page: page as never }).options(throughLines).setLegacyMode().analyze();
   const serious = violations.filter(({ impact }) => impact === "serious" || impact === "critical");
   return [
     ...serious.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`),

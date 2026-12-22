@@ -383,11 +383,13 @@ test.describe("at once", () => {
     }
   });
 
-  test("no text is as pale as its ground but the hidden order, and the check would find another", async ({ page }) => {
+  test("no text is too pale but the hidden order, and the check would find another, also on the drawn paper", async ({ page }) => {
     await page.goto("/en");
     expect(await seriousFaults(page)).toEqual([]);
     await page.getByTestId("unnoticed").evaluate((line) => line.removeAttribute("data-testid"));
     expect(await seriousFaults(page)).toEqual([`as pale as its ground: ${(await readScene()).order}`]);
+    await page.getByTestId("letter").getByText("Kind regards").evaluate((line) => line.style.setProperty("color", "silver"));
+    expect(await seriousFaults(page)).toEqual([expect.stringContaining("color-contrast"), expect.anything()]);
   });
 
   test("on small screens the question does not cover what it is about, and the headline is never cut in two", async ({ page }) => {
