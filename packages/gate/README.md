@@ -71,7 +71,9 @@ This is `test/readme-example.ts`. The tests run it.
   adapter only, so the answer of any other counts as no answer.
 - `onDeviceOnly`: with `true`, Claude is asked for nothing. The small guard decides alone then, by its own cut-off
   `onDevice`.
-- `inspect`: finds private data and bait in a message before that goes out. You can leave it out.
+- `inspect`: finds private data and bait in a message before that goes out. You can leave it out. `findPrivateData` in
+  `@dir3/gate/private-data` finds Emirates IDs, UAE IBANs, bank cards, UAE mobiles and keys, also in Arabic digits:
+  `inspect: (text) => ({ privateData: findPrivateData(text), bait: [] })`.
 
 When nobody can judge an email, it is stopped, and `check.route` says why. `unsure_on_device`, for one, means that the
 small guard gave no usable answer and that Claude may not be asked.
