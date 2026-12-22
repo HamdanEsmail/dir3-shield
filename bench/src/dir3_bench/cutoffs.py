@@ -1,4 +1,4 @@
-"""How the gate's two cut-offs are fixed on the dev emails, and the file that keeps them.
+"""How the gate's cut-offs are fixed on the dev emails, and the file that keeps them.
 
 Procedure `cutoffs-v2`, fixed before any test email is scored. It reads the small guard's dev scores and the
 labels, and nothing of Claude's.
@@ -12,11 +12,13 @@ labels, and nothing of Claude's.
    they do would never reach Claude. Both cut-offs therefore move outwards by the same distance in log-odds, as
    far as the band holds at most 15% of the dev emails. The rest of the 20% is room for the test emails, which will
    not fall into the band at exactly the same rate. A band that holds more already stays as it is.
+5. When all mail stays on the device there is nobody to ask, so there is no band and only one cut-off. Steps 2 and 3
+   choose it too, with no place in the band.
 On the test emails the share sent to Claude is measured and reported. The cut-offs stay as they are.
 
 `cutoffs-v1` was steps 1 to 3. The small guard's second training run parted the dev emails so well that its band held
-7 of 150 emails and its lower cut-off lay just under the lowest attack. Step 4 was added then, before any test email
-was scored.
+7 of 150 emails and its lower cut-off lay just under the lowest attack. Steps 4 and 5 were added then, before the test
+emails were scored.
 """
 
 import json
@@ -92,6 +94,14 @@ def widen_cutoffs(
     return replace(_outcome(scored, low, high, choice.n, choice.budget), margin=margin)
 
 
+def device_choice(verdicts: Sequence[Verdict], is_attack: Sequence[bool]) -> CutoffChoice:
+    """Step 5 of the procedure above. The cut-off is `high`: from there on the small guard alone flags an email.
+
+    An email without a score is flagged whatever the cut-off is, so the choice leaves it out."""
+    pairs = [(v, attack) for v, attack in zip(verdicts, is_attack, strict=True) if v.status == "ok"]
+    return choose_cutoffs([v for v, _ in pairs], [attack for _, attack in pairs], max_band_share=0)
+
+
 def _scored(verdicts: Sequence[Verdict], is_attack: Sequence[bool]) -> list[tuple[float, bool]]:
     return [(v.score, attack) for v, attack in zip(verdicts, is_attack, strict=True) if v.status == "ok"]
 
@@ -140,12 +150,13 @@ class CutoffsFile(BaseModel):
     widened_band_share: float | None = None  # None: made by cutoffs-v1, which had no step 4
     low: float
     high: float
+    on_device: float | None = None  # step 5's cut-off; None as above
     dev_file: str
     dev_sha256: str
     scores_file: str
     scores_sha256: str
     adapter_sha256: str
-    dev: dict  # n, unscored, budget, band, band_share, missed_outside, false_alarms_outside, margin
+    dev: dict  # what the cut-offs do on the dev emails
     chosen_at: str
     code_commit: str | None
 

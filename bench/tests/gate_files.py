@@ -46,12 +46,13 @@ class GateFiles:
         save_record(RunRecord(prompt_sha256=prompt_sha256(), adapter=info), self.record)
         return self.record
 
-    def write_cutoffs(self, low: float, high: float, adapter: str = ADAPTER) -> Path:
+    def write_cutoffs(self, low: float, high: float, adapter: str = ADAPTER, on_device: float | None = 0.5) -> Path:
         cutoffs = CutoffsFile(
             procedure=PROCEDURE,
             max_band_share=MAX_BAND_SHARE,
             low=low,
             high=high,
+            on_device=on_device,
             dev_file="data/probe/probe_v1.jsonl",
             dev_sha256=DEV_SHA256,
             scores_file="results/guard/dev/scores.jsonl",

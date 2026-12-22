@@ -272,7 +272,7 @@ def _flags_when(doc: dict, key: str) -> str:
     if cutoffs is None:
         return "no cut-offs were given"
     if key == "gate_device":
-        return f"the small guard's score is above {cutoffs['low']:.4f}, or it gave none"
+        return f"the small guard's score is {cutoffs['on_device']:.4f} or more, or it gave none"
     return (
         f"the small guard's score is {cutoffs['high']:.4f} or more, or it is unsure and Claude says attack or gives "
         "no usable answer"
@@ -399,8 +399,8 @@ def _gate(doc: dict) -> str:
     parts = [_bullets(counts)]
     if device := _ran(doc, "gate_device"):
         parts.append(
-            f'Exploratory: the last row of the tables above, "{device["display"]}". Nothing goes to Claude then, and '
-            "every unsure email is flagged."
+            f'Exploratory: the last row of the tables above, "{device["display"]}". Nothing goes to Claude then. '
+            "The small guard decides alone, with a cut-off of its own that was chosen on the dev emails."
         )
     return "\n\n".join([*parts, _cost_and_time(doc)])
 
