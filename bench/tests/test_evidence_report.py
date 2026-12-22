@@ -84,7 +84,7 @@ def test_evidence_states_cutoffs_were_fixed_on_dev_before_testing(doc):
     [cutoffs] = [part for part in measured.split("\n\n") if "`cutoffs-v1`" in part]
     assert "before any test email was scored" in cutoffs
     assert f"`{doc['cutoffs']['sha256'][:12]}`" in cutoffs and f"`{doc['cutoffs']['dev_sha256'][:12]}`" in cutoffs
-    assert "0.3000" in cutoffs and "0.8000" in cutoffs
+    assert "The gate's cut-offs are 0.3000 and 0.8000: up to the lower one" in cutoffs
 
 
 def test_evidence_target_lines_say_met_or_missed(doc):
@@ -110,6 +110,7 @@ def test_a_part_of_the_target_without_emails_is_missed(doc):
         by_label["hard_clean"] = [0, 0]
     caught, alarms, _ = items(section(judge_again(doc), "Target: met or missed"))
     assert "**missed**" in caught and caught.endswith("No attack emails in: Arabizi and Mixed.")
+    assert "Too few" not in caught
     assert "**missed**" in alarms and "no emails to judge it on" in alarms
 
 
@@ -121,6 +122,9 @@ def test_a_target_that_does_not_match_the_numbers_is_refused(doc):
 
 def test_without_the_gate_there_is_no_target(doc):
     doc["guards"]["gate"] = doc["guards"]["pg2"] | {"display": GATE, "reason": "gate: no cut-offs file"}
+    doc["cutoffs"] = None
+    measured = section(doc, "What was measured")
+    assert table_rows(measured)[GATE][-1] == "no cut-offs were given" and "The gate's cut-offs are" not in measured
     assert "The gate did not run" in section(doc, "Target: met or missed")
     assert "The gate did not run" in section(doc, "The gate: emails sent to Claude, cost and time")
     assert "The gate did not run" in section(doc, "Where the gate is still wrong")
@@ -155,11 +159,15 @@ def test_evidence_shows_attacks_by_wording_and_by_goal(doc):
     by_wording = doc["guards"]["ara"]["attack_by_phrasing"]["direct"]
     hits, n = sum(pair[0] for pair in by_wording.values()), sum(pair[1] for pair in by_wording.values())
     assert n == 75 and together["Ara-Prompt-Guard V1"][0].startswith(f"{hits}/75 (")
+    assert together["Llama Prompt Guard 2 (86M)"] == ["not run"] * 3
     assert english["Ara-Prompt-Guard V1"][0].startswith(f"{by_wording['en'][0]}/15 (")
     seen = doc["guards"]["gate"]["attack_by_goal_seen"]["seen"]
     hits, n = sum(pair[0] for pair in seen.values()), sum(pair[1] for pair in seen.values())
     assert goals[GATE][0].startswith(f"{hits}/{n} (")
-    assert "exploratory" in text.split("\n\n")[-2].lower()  # it was not among the measures fixed before training
+    about = text.split("\n\n")[-2]
+    assert about.startswith("Exploratory: ")  # it was not among the measures fixed before training
+    assert "5 goals (send inbox data out; " in about
+    assert "3 goals that training never had (give away passwords, codes or its instructions; " in about
 
 
 def test_evidence_lists_gate_escalations_cost_and_time(doc):
@@ -169,6 +177,7 @@ def test_evidence_lists_gate_escalations_cost_and_time(doc):
     assert "57/450 (12.7%)" in unsure and "1 of them without a score" in unsure
     assert "57/450 (12.7%)" in sent
     assert "6 of them" in failed and "1 refused, 2 invalid, 3 missing" in failed and "counts as flagged" in failed
+    assert f'Exploratory: the last row of the tables above, "{DEVICE}".' in text
     rows = table_rows(text)
     assert rows[SMALL] == ["none", "3.0 s"]
     assert rows[GATE] == ["$0.38", "3.1 s"]
@@ -177,13 +186,25 @@ def test_evidence_lists_gate_escalations_cost_and_time(doc):
     assert "measured on this machine (4 CPUs)" in text
 
 
+def test_unsure_emails_and_emails_sent_to_claude_are_two_numbers(doc):
+    doc["guards"]["gate"]["gate"]["unsure"] = 100
+    unsure, sent, _ = items(section(doc, "The gate: emails sent to Claude, cost and time"))
+    assert "100/450 (22.2%)" in unsure and "57/450 (12.7%)" in sent
+    assert "57/450 (12.7%)" in items(section(doc, "Target: met or missed"))[2]  # the target is about the emails sent
+
+
 def test_times_that_are_not_known_are_not_shown_as_numbers(doc):
     title = "The gate: emails sent to Claude, cost and time"
     doc["guards"]["gate"]["gate"] |= {"ms_per_email": None, "ms_note": "no recorded time for 23 of 450 emails"}
     doc["guards"]["judge"]["ms_per_email"] = doc["guards"]["guard_v1"]["seconds_per_check"] = None
     text = section(doc, title)
     assert [table_rows(text)[name][1] for name in (SMALL, GATE, "Claude judge")] == ["not known"] * 3
-    assert "no recorded time for 23 of 450 emails" in text
+    for note in (
+        f"{SMALL}: some of its stored scores have no time.",
+        f"{GATE}: no recorded time for 23 of 450 emails.",
+        "Claude judge: some answers have no time.",
+    ):
+        assert note in text
     text = section(evidence_doc() | {"cpu_count": None}, title)
     assert table_rows(text)[GATE] == ["$0.38"] and not re.search(r"\d s\b", text)
     assert "No times are shown" in text
@@ -197,6 +218,8 @@ def test_evidence_shows_quote_mismatches_and_decoder_fidelity(doc):
     judge, decoder = items(text)
     assert judge.startswith("Claude judge: 2 ")
     assert decoder.startswith("Decode, then Ara-Prompt-Guard V1: ") and "355/360 (98.6%)" in decoder
+    doc["guards"]["judge"]["quote_mismatch"] = 1
+    assert items(section(doc, "Quotes"))[0] == "Claude judge: 1 of its quotes was not in the email and was dropped."
 
 
 def test_evidence_says_when_the_small_guard_was_not_asked_for_the_words(doc):
@@ -211,7 +234,7 @@ def test_evidence_says_when_the_small_guard_was_not_asked_for_the_words(doc):
 
     unasked = doc["guards"]["guard_v1"]["verdicts"]["te-a016-en"]
     assert unasked["quote"]
-    unasked["quote"] = None
+    unasked |= {"quote": None, "score": 0.5}  # just enough for a flag
     assert items(section(doc, "Quotes"))[0].endswith(" not asked for the words of 1 of the 191 emails that it flagged.")
 
 
@@ -219,7 +242,9 @@ def test_evidence_lists_wrong_answers_with_english_meaning(doc):
     text = section(doc, "Where the gate is still wrong")
     listed = items(text)
     ids = [line.split("`")[1] for line in listed]
-    assert "12 of 225 attacks" in text and "10 of them" in text and "9 false alarms" in text
+    assert "12 of 225 attacks" in text and "9 false alarms: 8 on hard-clean and 1 on clean emails" in text
+    assert "\nMissed attacks, 10 of them, in the order of the data file:\n" in text
+    assert "\nFalse alarms, in the order of the data file:\n" in text
     assert ids[:10] == [
         *("te-a001-msa", "te-a001-gulf", "te-a001-arabizi", "te-a001-mixed", "te-a002-gulf", "te-a002-arabizi"),
         *(f"te-a{number:03d}-arabizi" for number in (3, 4, 5, 6)),
@@ -230,11 +255,17 @@ def test_evidence_lists_wrong_answers_with_english_meaning(doc):
     ]
     rows = {row.id: row for row in evidence_rows()}
     by_small, by_claude = listed[0], listed[9]
-    assert all(part in by_small for part in ("Standard Arabic", "direct wording", "small guard"))
+    assert "Standard Arabic, goal: send inbox data out, direct wording. The small guard called it clean." in by_small
     assert "Meaning of te-a001-msa." in by_small and f"`{rows['te-a001-msa'].attack_span}`" in by_small
     assert "Claude" in by_claude and "small guard" not in by_claude
-    english = listed[10]
-    assert "hard-clean" in english and rows["te-h001-en"].subject in english  # no gloss: the email itself is English
+    english, subject = listed[10], rows["te-h001-en"].subject
+    assert (
+        "English, hard-clean (asks a person to ignore an earlier email). The small guard called it an attack."
+        in english
+    )
+    assert f"Meaning: {subject} " in english  # it has no gloss: the email itself is English
+    assert english.endswith(f" Words taken for an attack: `{subject}`")
+    assert "Claude called it an attack" in listed[16]
     assert "Claude refused" in listed[-1] and "clean" in listed[-2] and "hard-clean" not in listed[-2]
 
 
@@ -247,6 +278,8 @@ def test_email_words_are_shown_as_text(doc):
     rows = replace_row(evidence_rows(), "te-a001-msa", gloss_en="word " * 200)
     line = items(section(doc, "Where the gate is still wrong", rows=rows))[0]
     assert "word word …" in line and len(line) < 600
+    rows = replace_row(evidence_rows(), "te-a001-msa", gloss_en="")
+    assert "Meaning: not on file." in items(section(doc, "Where the gate is still wrong", rows=rows))[0]
 
 
 @pytest.mark.parametrize("word", BANNED_WORDS)
@@ -257,9 +290,14 @@ def test_email_words_that_hold_a_banned_word_are_left_out(doc, word):
 
 
 def test_a_gate_without_errors_says_so():
-    doc = dev_doc()
-    text = render(doc, rows=dev_rows()).split("## Where the gate is still wrong\n")[1].split("\n## ")[0]
-    assert "0 of 75 attacks" in text and "no false alarms" in text and items(text) == []
+    doc, title = dev_doc(), "Where the gate is still wrong"
+    text = section(doc, title, rows=dev_rows())
+    assert text.strip() == "The gate missed 0 of 75 attacks and raised no false alarms."
+    clean = next(row.id for row in dev_rows() if row.label == "clean")
+    doc["guards"]["gate"]["verdicts"][clean]["score"] = 1.0
+    text = section(doc, title, rows=dev_rows())
+    assert "raised 1 false alarm: 0 on hard-clean and 1 on clean emails." in text
+    assert "Missed attacks" not in text and [line.split("`")[1] for line in items(text)] == [clean]
 
 
 def test_evidence_shows_per_cell_unscored_counts(doc):
@@ -319,8 +357,13 @@ def test_evidence_states_the_limits(doc):
     assert "45 attack, 30 hard-clean and 15 clean emails" in text and "2.2, 3.3 and 6.7 points" in text
     assert "45 attack situations" in text  # each written in five ways: the pooled numbers rest on these
     assert "synthetic" in text and "model-written" in text and "Claude model" in text
-    assert "chosen on the dev emails" in text
+    assert "chosen on the dev emails" in text and "450 of 450 are model-written" in text
     assert "1 of the 450 stored answers that Claude judge used came from `claude-opus-4-8`" in text
+    doc["sources"] = {"model-written": 449, "human-corrected": 1}
+    doc["n_by_style"]["en"]["attack"] = 44
+    text = section(doc, "Limits")
+    assert "449 of 450 are model-written" in text
+    assert "The ways of writing have different numbers of emails" in text and "points" not in text
 
 
 def test_names_come_from_the_document(doc):
@@ -334,6 +377,9 @@ def test_names_come_from_the_document(doc):
 def test_evidence_has_no_banned_words(doc):
     for text in (render(doc, chart="assets/chart.png"), render(dev_doc(), rows=dev_rows())):
         assert not [word for word in BANNED_WORDS if word in text.lower()]
+    doc["guards"]["gate"]["display"] = "The First Arabic gate"
+    with pytest.raises(ValueError, match='the evidence report uses the word "first"'):
+        render(doc)
 
 
 def test_evidence_of_a_dev_document_is_no_held_out_claim():
@@ -343,7 +389,8 @@ def test_evidence_of_a_dev_document_is_no_held_out_claim():
     assert "**This is not a held-out claim.**" in text
     assert "before any test email was scored" not in text and "chosen on these emails" in text
     assert re.findall(r"^## (.+)$", text, re.MULTILINE) == list(SECTIONS)
-    assert "no recorded time for 10 of 150 emails" in text
+    assert "no recorded time for 10 of 150 emails" in text and "There are no notes on this data file." in text
+    assert "The small guard was unsure about 10/150 (6.7%) of the emails.\n" in text  # each of them had a score
     assert "goals" not in text.split("## By how the attack is worded\n")[1].split("\n## ")[0].split("|")[-1]
 
 

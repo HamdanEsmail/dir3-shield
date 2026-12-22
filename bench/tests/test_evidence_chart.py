@@ -126,8 +126,9 @@ def test_chart_says_what_it_shows(doc):
     for part in ("data/guard/test_v1.jsonl", "synthetic, model-written", "cut-offs fixed on dev before testing"):
         assert part in spec.footer
     assert "2026-12-23" in spec.footer
-    doc["sources"] = {"model-written": 449, "human-corrected": 1}
-    assert "synthetic" in chart_spec(doc).footer and "model-written" not in chart_spec(doc).footer
+    doc["sources"], doc["cutoffs"] = {"model-written": 449, "human-corrected": 1}, None
+    footer = chart_spec(doc).footer
+    assert "synthetic" in footer and "model-written" not in footer and "cut-offs" not in footer
 
 
 def test_a_dev_chart_makes_no_held_out_claim():
@@ -155,6 +156,7 @@ def test_ticks_are_on_the_left_column_only(doc):
     ticks = [[text.get_text() for text in ax.get_yticklabels() if text.get_text()] for ax in fig.axes]
     assert ticks == [["0%", "50%", "100%"], [], [], []] * 2
     assert all([text.get_text() for text in ax.get_xticklabels()] == list(SHORT_STYLE.values()) for ax in fig.axes)
+    assert all(ax.get_ylim() == (0, 100) for ax in fig.axes)
 
 
 def crowded(doc: dict) -> dict:

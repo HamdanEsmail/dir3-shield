@@ -14,6 +14,8 @@ def test_rate_text_with_wilson_interval():
 def test_rate_text_without_the_interval_and_with_a_decimal():
     assert rate_text(Rate(27, 30), ci=False) == "27/30 (90%)"
     assert rate_text(Rate(8, 150), ci=False, digits=1) == "8/150 (5.3%)"
+    assert rate_text(Rate(8, 150), digits=1) == "8/150 (5.3%; 2.7–10.2%)"
+    assert rate_text(Rate(0, 10)) == "0/10 (0%; 0–28%)"
     assert rate_text(Rate(0, 0), ci=False, digits=1) == "n/a"
 
 
