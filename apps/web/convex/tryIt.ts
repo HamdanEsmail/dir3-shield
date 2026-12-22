@@ -10,19 +10,19 @@ import type { LetterView } from "../src/view/types";
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { action, env, internalMutation } from "./_generated/server";
-import { limits, retried } from "./budget";
+import { countOne, type Limit, retried, waitFor } from "./budget";
 import { guardPort } from "./guard";
 import { modelPort } from "./model";
 import { addEntries } from "./record";
-import { openSession } from "./sessions";
+import { NEW_SESSION, openSession } from "./sessions";
 import { letterView } from "./view";
-import { isKey } from "./visitor";
+import { findSession, isKey } from "./visitor";
 
 export type TryItResult =
   | { ok: true; letter: LetterView; ms: number }
   | { ok: false; reason: "too_long" | "empty" | "too_many"; retryAfterMs: number | null };
 
-/** `onDeviceOnly`: the switch as the page shows it, which may not have arrived here yet. The stricter of the two counts. */
+/** `onDeviceOnly`: the switch as the page shows it, which may not have arrived here yet. The stricter one counts. */
 type Paste = { key: string; text: string; html: boolean; onDeviceOnly?: boolean };
 
 /** What may be pasted, in UTF-16 units, as the browser counts them. */
@@ -68,16 +68,21 @@ export const check = action({
 
 type Admission = { ok: true; sessionId: Id<"sessions">; onDeviceOnly: boolean } | { ok: false; retryAfterMs: number };
 
-/** Counts a check against the visitor's limit and everyone's. One that is refused counts for neither. */
+const EVERYONES_CHECKS: readonly Limit[] = [{ name: "tryItHour" }, { name: "tryItDay" }];
+
+/** Counts a check against the visitor's limit and everyone's. A refused one counts for none and opens no session. */
 export const admit = internalMutation({
   args: { key: v.string() },
   handler: async (ctx, { key }): Promise<Admission> => {
-    const { _id: sessionId, onDeviceOnly } = await openSession(ctx, key);
-    const everyone = await limits.check(ctx, "tryItAll");
-    if (!everyone.ok) return { ok: false, retryAfterMs: everyone.retryAfter };
-    const visitor = await limits.limit(ctx, "tryIt", { key: sessionId });
-    if (!visitor.ok) return { ok: false, retryAfterMs: visitor.retryAfter };
-    await limits.limit(ctx, "tryItAll");
+    const known = await findSession(ctx, key);
+    const visitors: readonly Limit[] = known ? [{ name: "tryIt", key: known._id }] : NEW_SESSION;
+    const wait = await waitFor(ctx, [...EVERYONES_CHECKS, ...visitors]);
+    if (wait > 0) return { ok: false, retryAfterMs: wait };
+
+    const { session, retryAfterMs } = await openSession(ctx, key);
+    if (!session) return { ok: false, retryAfterMs };
+    const { _id: sessionId, onDeviceOnly } = session;
+    await countOne(ctx, [...EVERYONES_CHECKS, { name: "tryIt", key: sessionId }]);
     return { ok: true, sessionId, onDeviceOnly };
   },
 });

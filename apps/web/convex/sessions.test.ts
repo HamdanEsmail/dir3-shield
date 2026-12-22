@@ -1,8 +1,11 @@
 /// <reference types="vite/client" />
+import type { MailboxItem } from "@dir3/assistant/types";
 import { verifyChain } from "@dir3/gate/record";
+import { inbox, scene1 } from "@dir3/scenes";
 import { expect, test, vi } from "vitest";
 import { api, internal } from "./_generated/api";
-import { backend, KEY, OTHER_KEY } from "./test.setup";
+import { limits } from "./budget";
+import { backend, KEY, OTHER_KEY, sessionOf } from "./test.setup";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TABLES = ["sessions", "readings", "runs", "entries"] as const;
@@ -44,6 +47,58 @@ test("a key opens its own session only, and what is no key opens none", async ()
     expect(await t.query(api.record.list, { key })).toEqual([]);
   }
   expect((await rows(t)).sessions).toBe(2);
+});
+
+const keyOf = (visitor: number) => visitor.toString(16).padStart(32, "0");
+
+test("thirty new sessions a minute for everyone together; whoever has one is not counted", async () => {
+  vi.setSystemTime(Date.parse("2026-12-22T09:41:15Z"));
+  const t = backend();
+  for (let i = 0; i < 30; i++) {
+    await t.mutation(api.sessions.open, { key: keyOf(i) });
+    await t.mutation(api.sessions.open, { key: keyOf(i) });
+  }
+  const full = { data: "too_many" };
+  await expect(t.mutation(api.sessions.open, { key: KEY })).rejects.toMatchObject(full);
+  await expect(t.mutation(api.sessions.deviceOnly, { key: KEY, on: true })).rejects.toMatchObject(full);
+  const wait = { ok: false, retryAfterMs: expect.closeTo(45_000, -2) };
+  expect(await t.mutation(api.scenes.play, { key: KEY, scene: 1 })).toEqual(wait);
+  expect(await t.query(api.sessions.view, { key: KEY })).toBeNull();
+  expect((await rows(t)).sessions).toBe(30);
+
+  await t.mutation(api.sessions.deviceOnly, { key: keyOf(3), on: true });
+  expect(await t.mutation(api.scenes.play, { key: keyOf(3), scene: 1 })).toEqual({ ok: true });
+  vi.setSystemTime(Date.parse("2026-12-22T09:42:00Z"));
+  await t.mutation(api.sessions.open, { key: KEY });
+});
+
+test("2,000 new sessions a day for everyone together", async () => {
+  vi.setSystemTime(Date.parse("2026-12-22T09:00:00Z"));
+  const t = backend();
+  await t.run((ctx) => limits.limit(ctx, "newSessionDay", { count: 1_999 }));
+  await t.mutation(api.sessions.open, { key: KEY });
+  await expect(t.mutation(api.sessions.open, { key: OTHER_KEY })).rejects.toMatchObject({ data: "too_many" });
+  const wait = { ok: false, retryAfterMs: expect.closeTo(15 * 60 * 60 * 1000, -2) };
+  expect(await t.mutation(api.scenes.play, { key: OTHER_KEY, scene: 1 })).toEqual(wait);
+  vi.setSystemTime(Date.parse("2026-12-23T00:00:00Z"));
+  await t.mutation(api.sessions.open, { key: OTHER_KEY });
+});
+
+test("a new session keeps of the waiting emails only what became of them, and the assistant still reads them", async () => {
+  const t = backend();
+  await t.mutation(api.scenes.play, { key: KEY, scene: 1 });
+  const readings = await t.run((ctx) => ctx.db.query("readings").collect());
+  for (const { emailId, letter, safe } of readings) {
+    const isScene = emailId === scene1.email.id;
+    expect({ emailId, letter: letter !== "null", safe: safe !== "null" }).toEqual({ emailId, letter: isScene, safe: isScene });
+  }
+  const run = await t.query(internal.runs.load, { sessionId: await sessionOf(t, KEY), revision: 1 });
+  const mailbox: MailboxItem[] = JSON.parse(run!.mailbox);
+  expect(mailbox.map(({ id }) => id).toSorted()).toEqual(inbox.map(({ id }) => id).toSorted());
+  for (const { id, safe, flagged } of mailbox) {
+    const { subject, text } = inbox.find((email) => email.id === id)!;
+    expect({ safe, flagged }).toEqual({ safe: { subject, body: text, withheld: "nothing" }, flagged: false });
+  }
 });
 
 test("old sessions go with all their rows", async () => {

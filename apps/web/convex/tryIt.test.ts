@@ -37,6 +37,8 @@ const bytesOf = (text: string) => new TextEncoder().encode(text).length;
 const spending = (t: ReturnType<typeof backend>) =>
   t.run(async (ctx) => (await ctx.db.query("spend").collect()).reduce((sum, { microUsd }) => sum + microUsd, 0));
 
+const sessions = (t: ReturnType<typeof backend>) => t.run((ctx) => ctx.db.query("sessions").collect());
+
 test("the guard's verdict comes back as a letter, and the record gets a seal without the text", async () => {
   const requests = services({ guard: guard(scored(ATTACK, ORDER)) });
   const t = backend();
@@ -278,15 +280,50 @@ test("the sixth check in a minute is refused with the wait", async () => {
   expect(await checkText(t)).toMatchObject({ ok: true });
 });
 
-test("all visitors together get 150 checks a day", async () => {
-  vi.setSystemTime(Date.parse("2026-12-22T23:00:00Z"));
+const keyOf = (visitor: number) => visitor.toString(16).padStart(32, "0");
+const admit = (t: ReturnType<typeof backend>, visitor: number) => t.mutation(internal.tryIt.admit, { key: keyOf(visitor) });
+const MINUTE = 60_000;
+
+test("all visitors together get 40 checks an hour, so a script takes the hour from the others and not the day", async () => {
+  vi.setSystemTime(Date.parse("2026-12-22T09:10:00Z"));
   const t = backend();
-  const admit = (visitor: number) => t.mutation(internal.tryIt.admit, { key: visitor.toString(16).padStart(32, "0") });
-  for (let i = 0; i < 150; i++) expect(await admit(i % 30)).toMatchObject({ ok: true });
-  expect(await admit(30)).toEqual({ ok: false, retryAfterMs: expect.closeTo(60 * 60 * 1000, -2) });
+  for (let i = 0; i < 40; i++) expect(await admit(t, i % 8)).toMatchObject({ ok: true });
+  expect(await admit(t, 8)).toEqual({ ok: false, retryAfterMs: expect.closeTo(50 * MINUTE, -2) });
+  expect((await sessions(t)).length).toBe(8); // nobody gets a session for nothing
+  expect(await t.action(api.tryIt.check, { key: keyOf(8), text: TEXT, html: false })).toEqual({
+    ok: false,
+    reason: "too_many",
+    retryAfterMs: expect.closeTo(50 * MINUTE, -2),
+  });
+
+  vi.setSystemTime(Date.parse("2026-12-22T10:00:00Z"));
+  expect(await admit(t, 8)).toMatchObject({ ok: true });
+});
+
+test("300 checks a day for everyone; the wait is the one after which nothing stands in the way", async () => {
+  vi.setSystemTime(Date.parse("2026-12-22T00:00:00Z"));
+  const t = backend();
+  for (let i = 0; i < 300; i++) {
+    if (i > 0 && i % 40 === 0) vi.setSystemTime(Date.now() + 60 * MINUTE);
+    expect(await admit(t, i % 8), `check ${i}`).toMatchObject({ ok: true });
+  }
+  // It is 07:00. The 20 checks of this hour are left, but none of the day.
+  expect(await admit(t, 9)).toEqual({ ok: false, retryAfterMs: expect.closeTo(17 * 60 * MINUTE, -2) });
 
   vi.setSystemTime(Date.parse("2026-12-23T00:00:00Z"));
-  expect(await admit(30)).toMatchObject({ ok: true });
+  for (let i = 0; i < 5; i++) expect(await admit(t, 9)).toMatchObject({ ok: true });
+  expect(await admit(t, 9)).toEqual({ ok: false, retryAfterMs: expect.closeTo(MINUTE, -2) });
+  // One of the visitor's own five would be free in a minute, one of everyone's forty in an hour.
+  for (let i = 0; i < 35; i++) expect(await admit(t, 10 + (i % 7))).toMatchObject({ ok: true });
+  expect(await admit(t, 9)).toEqual({ ok: false, retryAfterMs: expect.closeTo(60 * MINUTE, -2) });
+});
+
+test("a new visitor who can get no session is told how long to wait", async () => {
+  vi.setSystemTime(Date.parse("2026-12-22T09:41:15Z"));
+  const t = backend();
+  for (let i = 0; i < 30; i++) await t.mutation(api.sessions.open, { key: keyOf(i) });
+  expect(await admit(t, 30)).toEqual({ ok: false, retryAfterMs: expect.closeTo(45_000, -2) });
+  expect(await admit(t, 29)).toMatchObject({ ok: true });
 });
 
 test("no email text and no key in entries, answers or logs", async () => {

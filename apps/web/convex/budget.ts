@@ -1,20 +1,42 @@
 // How much the site may spend on Claude, and how often a visitor may ask for something.
 
-import { DAY, MINUTE, RateLimiter } from "@convex-dev/rate-limiter";
+import { DAY, HOUR, MINUTE, RateLimiter } from "@convex-dev/rate-limiter";
 import type { JsonObject, ModelRequest } from "@dir3/gate/types";
 import { ConvexError, v } from "convex/values";
 import { components } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
-import { env, internalMutation, type QueryCtx } from "./_generated/server";
+import { env, internalMutation, type MutationCtx, type QueryCtx } from "./_generated/server";
 import { asker, mayAskClaude } from "./running";
 
-/** The limits per visitor are kept under the session's id, so the key goes no further than its session. */
+/**
+ * How often, in fixed windows that begin with the minute, the hour and the day (UTC). The limits per visitor are kept
+ * under the session's id, so the key goes no further than its session. Anyone can make up keys, and with them visitors.
+ * So what costs something also has a limit for everyone together, and a short one, or a script would use up the day.
+ */
 export const limits = new RateLimiter(components.rateLimiter, {
   play: { kind: "fixed window", rate: 10, period: MINUTE, start: 0 },
   tryIt: { kind: "fixed window", rate: 5, period: MINUTE, start: 0 },
-  // For everyone together: the guard's free GPU gives about five minutes a day.
-  tryItAll: { kind: "fixed window", rate: 150, period: DAY, start: 0 },
+  tryItHour: { kind: "fixed window", rate: 40, period: HOUR, start: 0 },
+  tryItDay: { kind: "fixed window", rate: 300, period: DAY, start: 0 },
+  newSession: { kind: "fixed window", rate: 30, period: MINUTE, start: 0 },
+  newSessionDay: { kind: "fixed window", rate: 2_000, period: DAY, start: 0 },
 });
+
+export type Limit = { name: "play" | "tryIt"; key: Id<"sessions"> } | { name: (typeof FOR_EVERYONE)[number] };
+const FOR_EVERYONE = ["tryItHour", "tryItDay", "newSession", "newSessionDay"] as const;
+
+/** The milliseconds until none of these limits stands in the way; 0 when none does. Counts nothing. */
+export async function waitFor(ctx: QueryCtx, all: readonly Limit[]): Promise<number> {
+  const waits = await Promise.all(all.map(({ name, ...key }) => limits.check(ctx, name, key)));
+  return Math.max(0, ...waits.map(({ ok, retryAfter }) => (ok ? 0 : retryAfter)));
+}
+
+/** Counts one use against each of these limits, or against none: then it gives the wait, else 0. */
+export async function countOne(ctx: MutationCtx, all: readonly Limit[]): Promise<number> {
+  const wait = await waitFor(ctx, all);
+  if (wait === 0) for (const { name, ...key } of all) await limits.limit(ctx, name, key);
+  return wait;
+}
 
 /**
  * For a mutation that an action needs. What all visitors share is counted in one row, and Convex gives a mutation up
@@ -43,7 +65,7 @@ const PRICE_USD: Record<Purpose, { input: number; output: number }> = {
 };
 
 /**
- * What a call can cost at most, in millionths of a US dollar. No text has more tokens than bytes, and nobody writes more
+ * What a call can cost at most, in millionths of a US dollar. No text has more tokens than bytes, and no answer more
  * than `max_tokens`. With `fallbacks`, a second model of the same price may do all of it again after a refusal.
  */
 export function ceilingMicroUsd({ purpose, body }: ModelRequest): number {

@@ -11,7 +11,7 @@ import { ceilingMicroUsd, costMicroUsd, retried } from "./budget";
 import type { Asker } from "./running";
 
 const TIMEOUT_MS = 30_000;
-/** Bench lets the judge write 16,000 tokens, and here all of them would have to be set aside. A cut-off answer flags. */
+/** Bench lets the judge write 16,000 tokens. Here all of them would have to be set aside. A cut-off answer flags. */
 const JUDGE_MAX_TOKENS = 4_000;
 
 export function modelPort(ctx: ActionCtx, mode: Source, who: Asker): AskModel {

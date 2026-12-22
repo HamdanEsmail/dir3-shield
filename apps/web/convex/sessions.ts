@@ -2,21 +2,25 @@
 
 import { createGate } from "@dir3/gate/gate";
 import { recordedAnswers, recordedGuard } from "@dir3/gate/model";
+import type { GateEvent } from "@dir3/gate/types";
 import { answers, cutoffs, inbox, scores } from "@dir3/scenes";
 import { ConvexError, v } from "convex/values";
 import type { ControlRoomView } from "../src/view/types";
 import { internal } from "./_generated/api";
 import type { Doc } from "./_generated/dataModel";
 import { internalMutation, mutation, type MutationCtx, query } from "./_generated/server";
-import { limits } from "./budget";
+import { countOne, type Limit, limits } from "./budget";
 import { addEntries } from "./record";
 import { endLiveRun } from "./runs";
 import { controlRoom, readingRow } from "./view";
 import { findSession, isKey } from "./visitor";
 
+/** The limits that a new session is counted against. */
+export const NEW_SESSION: readonly Limit[] = [{ name: "newSession" }, { name: "newSessionDay" }];
+
 export const open = mutation({
   handler: async (ctx, { key }: { key: string }): Promise<null> => {
-    await openSession(ctx, key);
+    await sessionFor(ctx, key);
     return null;
   },
 });
@@ -32,30 +36,50 @@ export const view = query({
 export const deviceOnly = mutation({
   handler: async (ctx, { key, on }: { key: string; on: boolean }): Promise<null> => {
     if (typeof on !== "boolean") throw new ConvexError("bad_arguments");
-    const { _id: sessionId } = await openSession(ctx, key);
+    const { _id: sessionId } = await sessionFor(ctx, key);
     await ctx.db.patch("sessions", sessionId, { onDeviceOnly: on });
     if (on) await endLiveRun(ctx, sessionId);
     return null;
   },
 });
 
-/** The session of a key. A new key gets one in which the gate has read the emails that wait in the inbox. */
-export async function openSession(ctx: MutationCtx, key: string): Promise<Doc<"sessions">> {
+async function sessionFor(ctx: MutationCtx, key: string): Promise<Doc<"sessions">> {
+  const { session } = await openSession(ctx, key);
+  if (!session) throw new ConvexError("too_many");
+  return session;
+}
+
+/** What stands for `letter` and `safe` in the reading of a waiting email. */
+const NOT_STORED = "null";
+
+type Opened = { session: Doc<"sessions">; retryAfterMs: null } | { session: null; retryAfterMs: number };
+
+/**
+ * The session of a key. A new key gets one in which the gate has read the emails that wait in the inbox, unless there
+ * were too many new ones just now.
+ */
+export async function openSession(ctx: MutationCtx, key: string): Promise<Opened> {
   if (!isKey(key)) throw new ConvexError("bad_key");
   const known = await findSession(ctx, key);
-  if (known) return known;
+  if (known) return { session: known, retryAfterMs: null };
+  const retryAfterMs = await countOne(ctx, NEW_SESSION);
+  if (retryAfterMs > 0) return { session: null, retryAfterMs };
 
   const sessionId = await ctx.db.insert("sessions", { key, onDeviceOnly: false, revision: 0, createdAt: Date.now() });
   // What the guard and Claude say about these emails is stored, so nothing has to be asked here.
   const [guard, ask] = [recordedGuard(scores), recordedAnswers(answers)];
   const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false });
   const inOrder = inbox.toSorted((a, b) => Date.parse(a.receivedAt) - Date.parse(b.receivedAt));
+  const events: GateEvent[] = [];
   for (const email of inOrder) {
     const reading = await gate.read(email);
-    await ctx.db.insert("readings", { sessionId, revision: 0, ...readingRow(email, reading) });
-    await addEntries(ctx, sessionId, null, [reading.event]);
+    // The page shows only what became of these emails, and the assistant's copy is made again when it is needed.
+    const row = { ...readingRow(email, reading), letter: NOT_STORED, safe: NOT_STORED };
+    await ctx.db.insert("readings", { sessionId, revision: 0, ...row });
+    events.push(reading.event);
   }
-  return (await ctx.db.get("sessions", sessionId))!;
+  await addEntries(ctx, sessionId, null, events);
+  return { session: (await ctx.db.get("sessions", sessionId))!, retryAfterMs: null };
 }
 
 const MAX_AGE_MS = 2 * 24 * 60 * 60 * 1000;

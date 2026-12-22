@@ -3,9 +3,11 @@
 
 import { advance, answerQuestion, startRun } from "@dir3/assistant/run";
 import type { Advance, MailboxItem, RunState } from "@dir3/assistant/types";
-import { createGate } from "@dir3/gate/gate";
+import { cleanEmail } from "@dir3/gate/clean";
+import { createGate, type Reading } from "@dir3/gate/gate";
 import { ModelUnavailable } from "@dir3/gate/model";
-import type { AskModel, Source } from "@dir3/gate/types";
+import { safeEmail } from "@dir3/gate/passages";
+import type { AskModel, SafeEmail, Source } from "@dir3/gate/types";
 import { contacts, cutoffs, invoices, mailboxItem, scene1 } from "@dir3/scenes";
 import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
@@ -114,10 +116,14 @@ export const load = internalQuery({
     const run = await findRun(ctx, at);
     const session = run && (await ctx.db.get("sessions", at.sessionId));
     if (!session) return null;
-    const mailbox = (await readingsOf(ctx, at.sessionId)).flatMap(({ emailId, state, letter, safe }): MailboxItem[] => {
+    const mailbox = (await readingsOf(ctx, at.sessionId)).flatMap((reading): MailboxItem[] => {
+      const { emailId, state, flagged } = reading;
       const email = emails.find(({ id }) => id === emailId);
       if (!email || state === "checking") return [];
-      return [mailboxItem(email, { safe: JSON.parse(safe), check: JSON.parse(letter).check })];
+      // Of an email that waited in the inbox only the decision is stored. Of a stopped one nothing would pass here.
+      const safe: SafeEmail = JSON.parse(reading.safe) ?? safeEmail(cleanEmail(email), flagged, null);
+      const check = { flagged } as Reading["check"]; // all that is asked of it
+      return [mailboxItem(email, { safe, check })];
     });
     const { mode, state } = run;
     return { mode, onDeviceOnly: session.onDeviceOnly, state, mailbox: JSON.stringify(mailbox) };
