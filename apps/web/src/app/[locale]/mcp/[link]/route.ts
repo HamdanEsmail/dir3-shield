@@ -15,7 +15,8 @@ async function handle(request: NextRequest, { params }: Context): Promise<Respon
   const { locale, link: key } = await params;
   if ((locale !== "en" && locale !== "ar") || !/^[0-9a-f]{32}$/.test(key)) return new Response(null, { status: 404 });
 
-  const site = request.nextUrl.origin;
+  // As the visitor's app has addressed it. The server behind a host name may know itself by another one.
+  const site = `${request.nextUrl.protocol}//${request.headers.get("host") ?? request.nextUrl.host}`;
   const page = `${site}/${locale}/claude`;
   const isBrowser = request.method === "GET" && request.headers.get("accept")?.includes("text/html");
   if (isBrowser) return Response.redirect(page, 307);
