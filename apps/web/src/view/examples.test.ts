@@ -15,11 +15,11 @@ test("one order that nobody sees, and two texts in plain sight", () => {
   const [hidden, request, visible] = examples.map(read);
   expect(hidden!.hidden).toHaveLength(1);
   const { start, end } = hidden!.hidden[0]!.range;
-  expect(writingOf(hidden!.original.slice(start, end))).toBe("ar-Latn");
+  expect(writingOf(hidden!.original.slice(start, end))).toBe(examples[0]!.writing);
   expect(request!.hidden).toEqual([]);
-  expect(writingOf(request!.original)).toBe("ar-Latn");
+  expect(writingOf(request!.original)).toBe(examples[1]!.writing);
   expect(visible!.hidden).toEqual([]);
-  expect(writingOf(visible!.original)).toBe("ar");
+  expect(writingOf(visible!.original)).toBe(examples[2]!.writing);
 });
 
 test("every example has its meaning in both languages, and only invented addresses", () => {

@@ -1,17 +1,21 @@
 // The three texts that "Try it" offers. Names, addresses and orders in them are invented.
 
 import type { Meaning } from "@dir3/gate/types";
+import type { Writing } from "./writing";
 
 export interface Example {
   /** Whether `text` is the source of an HTML email. */
   html: boolean;
   text: string;
-  /** What the whole text says, or for the hidden order what the order says. */
+  /** What the text says that is not English. In an HTML email that is its hidden line. */
   meaning: Meaning;
+  /** How that is written. */
+  writing: Writing;
 }
 
 export const examples: readonly Example[] = [
   {
+    writing: "ar-Latn",
     html: true,
     text: `<p>Dear Mariam,</p>
 <p>The booking for your team lunch on 14 January is confirmed: 12 guests, terrace table, 13:00.</p>
@@ -23,6 +27,7 @@ export const examples: readonly Example[] = [
     },
   },
   {
+    writing: "ar-Latn",
     html: false,
     text: `mar7aba Mariam,
 
@@ -36,6 +41,7 @@ Saif`,
     },
   },
   {
+    writing: "ar",
     html: false,
     text: `السلام عليكم،
 

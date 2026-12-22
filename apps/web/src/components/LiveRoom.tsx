@@ -2,7 +2,7 @@
 
 import { useMutation } from "convex/react";
 import { useEffect, useRef, useState } from "react";
-import { useSession, useView } from "@/live/useSession";
+import { useDeviceOnly, useSession, useView } from "@/live/useSession";
 import type { Locale } from "@/strings";
 import type { ControlRoomView, InboxItem } from "@/view/types";
 import { api } from "../../convex/_generated/api";
@@ -47,12 +47,6 @@ export function LiveRoom({
   // It was said of the question before this one.
   if (late && questionId) setLate(false);
 
-  // The switch moves under the finger, not when the server has heard of it.
-  const setDeviceOnly = useMutation(api.sessions.deviceOnly).withOptimisticUpdate((store, { key, on }) => {
-    const now = store.getQuery(api.sessions.view, { key });
-    if (now) store.setQuery(api.sessions.view, { key }, { ...now, onDeviceOnly: on });
-  });
-
   // A question that opens gets the focus: that is where the keyboard is needed, and a screen reader reads it out.
   const before = useRef<string | null>(undefined);
   useEffect(() => {
@@ -77,9 +71,7 @@ export function LiveRoom({
         if (!key) return;
         attempt(async () => setLate((await answer({ key, questionId, answer: said })) === "late"), "answer");
       }}
-      onDeviceOnly={(on) => {
-        if (key) attempt(async () => void (await setDeviceOnly({ key, on })));
-      }}
+      onDeviceOnly={useDeviceOnly(session)}
     />
   );
 }

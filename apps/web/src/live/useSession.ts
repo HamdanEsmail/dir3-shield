@@ -75,6 +75,17 @@ export function useSession(): Session {
   };
 }
 
+/** Turns the switch "on this device only". It moves under the finger, not when the server has heard of it. */
+export function useDeviceOnly({ key, attempt }: Session): (on: boolean) => void {
+  const turn = useMutation(api.sessions.deviceOnly).withOptimisticUpdate((store, { key, on }) => {
+    const view = store.getQuery(api.sessions.view, { key });
+    if (view) store.setQuery(api.sessions.view, { key }, { ...view, onDeviceOnly: on });
+  });
+  return (on) => {
+    if (key) attempt(() => turn({ key, on }).then(() => {}));
+  };
+}
+
 /** The visitor's control room, and anew whenever it changes. */
 export const useView = (session: Session) =>
   useKept<ControlRoomView | null>(session, api.sessions.view, (view) => view === null);

@@ -160,6 +160,16 @@
   color: var(--soft);
 }
 
+/* Below the order and its meaning, also when it takes two lines */
+.otherMeaning > :first-child {
+  text-align: left;
+  text-wrap: balance;
+}
+
+:global([dir="rtl"]) .otherMeaning > :first-child {
+  text-align: right;
+}
+
 .by {
   font-size: 13px;
 }

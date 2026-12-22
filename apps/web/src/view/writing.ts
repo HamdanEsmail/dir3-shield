@@ -1,3 +1,5 @@
+import type { Locale } from "@/strings";
+
 export type Writing = "en" | "ar" | "ar-Latn";
 
 const arabic = /\p{Script=Arabic}/gu;
@@ -26,6 +28,13 @@ export function writingOf(text: string): Writing {
   }
   return balance > 1 ? "ar-Latn" : "en";
 }
+
+/**
+ * The languages in which a text's meaning stands beside it: the page's own, when the text is in another one. Arabic
+ * and Arabizi have their English meaning on the Arabic page too: many who look at this page do not read Arabic.
+ */
+export const meaningsBeside = (writing: Writing, locale: Locale): Locale[] =>
+  (["ar", "en"] as const).filter((lang) => lang !== writing && (lang === "en" || locale === "ar"));
 
 /** A number with hyphens, such as MP-7790, or an amount with its currency, such as AED 4,380. */
 const wholeNumber = /((?:[A-Za-z0-9]{1,6}-){1,2}\d{1,8}|\b[A-Z]{3} \d(?:[\d,.]{0,10}\d)?)/;

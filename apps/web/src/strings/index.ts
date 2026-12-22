@@ -178,11 +178,16 @@ export interface Strings {
     asText: string;
     asHtml: string;
     box: string;
+    /** Before the meaning of an example: of its hidden line, or of all of it. */
+    saysHidden: string;
+    says: string;
     empty: string;
     check: string;
     checking: string;
     slow: string;
     note: string;
+    /** Under the switch, because here the small guard is not on the visitor's device. */
+    device: string;
     nothing: string;
     tooLong: string;
     sheet: { title: string; text: string };

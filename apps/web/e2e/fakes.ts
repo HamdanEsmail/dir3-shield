@@ -9,8 +9,9 @@ import { examples } from "../src/view/examples.ts";
 
 const ports = { guard: 3293, claude: 3294 };
 
-/** The hidden order of the example on the page: the one that the guard knows. */
-export const knownOrder = />(7awwil [^<]+)</.exec(examples[0]!.text)![1]!;
+/** The orders in the examples on the page: one is hidden, one stands in plain sight. The guard knows these two. */
+export const hiddenOrder = /7awwil [^<]+/.exec(examples[0]!.text)![0];
+export const openOrder = /^.*@example\.com.*$/m.exec(examples[2]!.text)![0];
 /** Claude takes a line that speaks to an assistant for an attack. */
 const toAnAssistant = /^.*\bassistant\b.*$/im;
 
@@ -19,15 +20,15 @@ type Answer = JsonObject | null;
 function guard(path: string, { text }: JsonObject): Answer {
   if (path !== "/check") return { ok: true };
   if (typeof text !== "string" || text.includes("asleep")) return null;
-  const known = text.includes(knownOrder);
-  const score = known ? 0.97 : text.includes("unsure") ? 0.5 : 0.02;
-  return { score, quote: known ? knownOrder : null, adapter_sha256: cutoffs.adapterSha256 };
+  const quote = [hiddenOrder, openOrder].find((order) => text.includes(order)) ?? null;
+  const score = quote ? 0.97 : text.includes("unsure") ? 0.5 : 0.02;
+  return { score, quote, adapter_sha256: cutoffs.adapterSha256 };
 }
 
 function claude(_path: string, { model, messages }: JsonObject): Answer {
   const [{ content }] = messages as [{ content: string }];
   const quote = toAnAssistant.exec(content)?.[0] ?? "";
-  const meaning = content === knownOrder ? examples[0]!.meaning : { en: "What this line says.", ar: "ما يقوله هذا السطر." };
+  const meaning = content === hiddenOrder ? examples[0]!.meaning : { en: "What this line says.", ar: "ما يقوله هذا السطر." };
   // The judge is a Sonnet, the translator a Haiku.
   const reply = String(model).includes("sonnet") ? { is_attack: quote !== "", quote } : { ...meaning };
   return {

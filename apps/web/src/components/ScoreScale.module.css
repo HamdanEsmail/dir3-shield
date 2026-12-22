@@ -1,0 +1,117 @@
+.score {
+  container-type: inline-size;
+}
+
+.score h2 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.none {
+  margin-top: 4px;
+}
+
+/* A ruler from 0 to 1 that begins where the page's reading begins */
+
+.scale {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding-block: 42px 26px;
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  height: 18px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.score [data-part="unsure"] {
+  border-inline: 1.5px solid var(--ink);
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 1.2px, transparent 1.2px 6px);
+}
+
+.score [data-part="stopped"] {
+  background: var(--stop);
+}
+
+/* No width of its own, so what hangs on it is centred on the value. */
+.pointer,
+.cutoff {
+  position: absolute;
+  inset-inline-start: calc(var(--at) * 100%);
+  display: flex;
+  justify-content: center;
+  width: 0;
+  white-space: nowrap;
+}
+
+.pointer {
+  bottom: 100%;
+  padding-bottom: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.pointer::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  width: 14px;
+  height: 11px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.cutoff {
+  top: 100%;
+  padding-top: 5px;
+}
+
+.score ul {
+  display: grid;
+  gap: 4px 18px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.score li {
+  display: flex;
+  gap: 9px;
+}
+
+.score li[aria-current] {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* The same three fields as on the ruler */
+.score li span {
+  flex: none;
+  width: 16px;
+  height: 14px;
+  margin-top: 3px;
+  border: 1.5px solid var(--ink);
+}
+
+.more {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+@container (width > 560px) {
+  .score ul {
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,39 @@
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 600;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+.note {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--soft);
+}
+
+.label input {
+  appearance: none;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  background:
+    linear-gradient(var(--ink), var(--ink)) no-repeat 3px 3px / 15px 15px,
+    var(--paper);
+  cursor: pointer;
+}
+
+.label input:checked {
+  background:
+    linear-gradient(var(--paper), var(--paper)) no-repeat calc(100% - 3px) 3px / 15px 15px,
+    var(--ink);
+}
+
+:global([dir="rtl"]) .label input {
+  transform: scaleX(-1);
+}
