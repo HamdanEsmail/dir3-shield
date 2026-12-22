@@ -385,7 +385,9 @@ def test_workflow_parses_and_gives_the_key_to_one_step_only():
     steps = job["steps"]
     (fill_job,) = fill["jobs"].values()
     actions = [(step["uses"], step["with"]) for step in steps if "uses" in step]
-    assert actions == [(step["uses"], step["with"]) for step in fill_job["steps"] if "uses" in step]
+    fill_actions = [(step["uses"], step["with"]) for step in fill_job["steps"] if "uses" in step]
+    fill_actions[0][1].pop("persist-credentials")  # only llm-fill keeps the checkout from storing its token
+    assert actions == fill_actions
     assert all(len(uses.split("@")[1]) == 40 for uses, _ in actions)  # pinned to a commit
 
     with_key = [step for step in steps if "secrets." in json.dumps(step)]

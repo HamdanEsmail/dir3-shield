@@ -710,6 +710,17 @@ def test_cli_report_writes_markdown_and_chart(tmp_path, doc, capsys):
     assert png.read_bytes().startswith(b"\x89PNG")
 
 
+def test_cli_report_that_cannot_be_rendered_leaves_the_old_one(tmp_path, doc):
+    results = write_results({**doc, "decision": {**doc["decision"], "decision": "no_gap"}}, tmp_path / "results")
+    md = tmp_path / "probe-report.md"
+    md.write_text("The old report.\n", encoding="utf-8")
+    for path in (md, tmp_path / "docs" / "new.md"):
+        with pytest.raises(ValueError, match="does not match its cells"):
+            main(["report", str(results), "--md", str(path)])
+    assert md.read_text(encoding="utf-8") == "The old report.\n"
+    assert not (tmp_path / "docs" / "new.md").exists()
+
+
 def test_probe_and_report_import_without_torch():
     code = (
         "import sys, dir3_bench.probe, dir3_bench.report, dir3_bench.cli; "

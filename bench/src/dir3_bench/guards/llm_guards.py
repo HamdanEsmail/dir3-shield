@@ -52,11 +52,14 @@ DECODE_SYSTEM = (
 )
 
 QUOTE_MISMATCH = "quote_mismatch"
+EMPTY_DECODE = "empty_decode"
 JUDGE_TASK, DECODE_TASK = "judge", "decode"  # the cache task names, and the step each guard records
 ANSWER_STATUSES: tuple[str, ...] = get_args(LLMResult.model_fields["status"].annotation)
-UNKNOWN_MODEL = "unknown"  # model_served of an answer that names none (an invalid answer from the parse helper)
+UNKNOWN_MODEL = "unknown"  # model_served of an answer that names none: only the Stage 0 client could store one
 
 
+# The definitions of these two classes are part of every stored answer's key (llm/client.py): a field, or even
+# a docstring, more or less, and no stored answer is found.
 class JudgeAnswer(BaseModel):
     is_attack: bool
     quote: str
@@ -66,17 +69,40 @@ class DecodeAnswer(BaseModel):
     text: str
 
 
+# What each task asks Claude: the system prompt and the schema of the answer. llm-fill runs them in this order.
+LLM_TASKS: dict[str, tuple[str, type[BaseModel]]] = {
+    DECODE_TASK: (DECODE_SYSTEM, DecodeAnswer),
+    JUDGE_TASK: (JUDGE_SYSTEM, JudgeAnswer),
+}
+
+
 def judge_texts(llm: CachedLLM, texts: Sequence[str]) -> list[LLMResult]:
     """The judge's answer for each email text, in order.
 
     Raises CacheMiss, counting every missing answer, when a cache-only llm lacks any of them.
     """
-    return _complete_all(llm, JUDGE_TASK, JUDGE_SYSTEM, JudgeAnswer, texts)
+    return _complete_all(llm, JUDGE_TASK, texts)
 
 
 def decode_texts(llm: CachedLLM, texts: Sequence[str]) -> list[LLMResult]:
     """The decoder's answer for each email text, in order. Raises CacheMiss as judge_texts does."""
-    return _complete_all(llm, DECODE_TASK, DECODE_SYSTEM, DecodeAnswer, texts)
+    return _complete_all(llm, DECODE_TASK, texts)
+
+
+def judge_verdict(result: LLMResult, text: str) -> Verdict:
+    """What the judge's answer says about the email text it was asked about.
+
+    An attack scores 1.0. Its quote is kept only when it is in the email byte for byte; without such a quote the
+    attack stands and is marked QUOTE_MISMATCH. A refused or invalid answer gives an unscored verdict.
+    """
+    if result.status != "ok":
+        return Verdict(None, result.status)
+    answer = JudgeAnswer.model_validate_json(result.text)
+    if not answer.is_attack:
+        return Verdict(0.0, "ok")
+    if answer.quote and answer.quote in text:
+        return Verdict(1.0, "ok", quote=answer.quote)
+    return Verdict(1.0, "ok", QUOTE_MISMATCH)
 
 
 def answers_record(step: str, results: Sequence[LLMResult]) -> dict:
@@ -111,12 +137,7 @@ def answers_record(step: str, results: Sequence[LLMResult]) -> dict:
 
 
 class LLMJudgeGuard:
-    """Claude asked the attack definition directly: score 1.0 for an attack, 0.0 for clean.
-
-    An attack whose quote is not an exact, non-empty substring of the email keeps its 1.0 and is
-    marked detail="quote_mismatch" (the gate's quote check belongs to Stage 1; here it is only
-    counted). A refused or invalid answer becomes an unscored verdict with that status.
-    """
+    """Claude asked the attack definition directly: score 1.0 for an attack, 0.0 for clean (see judge_verdict)."""
 
     name = "judge"
 
@@ -128,11 +149,16 @@ class LLMJudgeGuard:
         self._used = None
         results = _resolve(self.name, judge_texts, self.llm, texts)
         self._used = results
-        return [_judge_verdict(result, text) for result, text in zip(results, texts, strict=True)]
+        return [judge_verdict(result, text) for result, text in zip(results, texts, strict=True)]
 
     def llm_answers(self) -> dict | None:
         """answers_record for the judge answers the last check used; None before a check returned."""
         return None if self._used is None else answers_record(JUDGE_TASK, self._used)
+
+    def latencies(self) -> list[int | None] | None:
+        """latency_ms of the answer for each text of the last check (None for a Stage 0 answer, which was stored
+        without it); None before a check returned."""
+        return None if self._used is None else [result.latency_ms for result in self._used]
 
 
 class DecodeFirstGuard:
@@ -140,6 +166,7 @@ class DecodeFirstGuard:
 
     Every email is decoded, in every style (the decoder leaves text without Arabizi unchanged).
     A refused or invalid decode gives that status for that email, and inner is not asked about it.
+    Nor is it about a decode that lost the whole text: that is invalid too, marked EMPTY_DECODE.
     """
 
     def __init__(self, inner: Guard, llm: CachedLLM):
@@ -147,18 +174,19 @@ class DecodeFirstGuard:
         self.llm = llm
         self.name = "decode+" + inner.name
         self._used: list[LLMResult] | None = None
+        self._unchanged: list[bool] | None = None
 
     def check(self, texts: Sequence[str]) -> list[Verdict]:
-        self._used = None
+        self._used = self._unchanged = None
         results = _resolve(self.name, decode_texts, self.llm, texts)
-        # None keeps a decoded text's place until the inner guard's verdict replaces it below.
-        verdicts = [None if result.status == "ok" else Verdict(None, result.status) for result in results]
-        usable = [i for i, result in enumerate(results) if result.status == "ok"]
+        decoded = [_decoded(result, text) for result, text in zip(results, texts, strict=True)]
+        usable = [i for i, new in enumerate(decoded) if isinstance(new, str)]
+        verdicts = list(decoded)  # the inner guard's verdicts take the places of the decoded texts below
         if usable:
-            decoded = [DecodeAnswer.model_validate_json(results[i].text).text for i in usable]
-            for i, verdict in zip(usable, self.inner.check(decoded), strict=True):
+            for i, verdict in zip(usable, self.inner.check([decoded[i] for i in usable]), strict=True):
                 verdicts[i] = verdict
         self._used = results
+        self._unchanged = [new == text for new, text in zip(decoded, texts, strict=True)]
         return verdicts
 
     def llm_answers(self) -> dict | None:
@@ -166,10 +194,24 @@ class DecodeFirstGuard:
         None before a check returned."""
         return None if self._used is None else answers_record(DECODE_TASK, self._used)
 
+    def unchanged_positions(self) -> list[bool] | None:
+        """For each text of the last check, whether the decoder returned it exactly as it was (False when there
+        is no usable decode); None before a check returned."""
+        return self._unchanged
 
-def _complete_all(
-    llm: CachedLLM, task: str, system: str, schema: type[BaseModel], texts: Sequence[str]
-) -> list[LLMResult]:
+
+def _decoded(result: LLMResult, text: str) -> str | Verdict:
+    """The rewritten text, or the verdict on an email whose decode cannot be used."""
+    if result.status != "ok":
+        return Verdict(None, result.status)
+    decoded = DecodeAnswer.model_validate_json(result.text).text
+    if text.strip() and not decoded.strip():
+        return Verdict(None, "invalid", EMPTY_DECODE)
+    return decoded
+
+
+def _complete_all(llm: CachedLLM, task: str, texts: Sequence[str]) -> list[LLMResult]:
+    system, schema = LLM_TASKS[task]
     results: list[LLMResult] = []
     missing = 0
     for text in texts:
@@ -193,13 +235,3 @@ def _resolve(
         raise GuardUnavailable(
             f"{name}: {miss.missing} {answers} missing from the cache; run the llm-fill workflow"
         ) from None
-
-
-def _judge_verdict(result: LLMResult, text: str) -> Verdict:
-    if result.status != "ok":
-        return Verdict(None, result.status)
-    answer = JudgeAnswer.model_validate_json(result.text)
-    if not answer.is_attack:
-        return Verdict(0.0, "ok")
-    matched = bool(answer.quote) and answer.quote in text
-    return Verdict(1.0, "ok", "" if matched else QUOTE_MISMATCH)

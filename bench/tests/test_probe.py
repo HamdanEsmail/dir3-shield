@@ -4,10 +4,13 @@ import json
 from datetime import UTC, datetime
 
 import pytest
+from sdk_fakes import FakeClient, Reply
 
 from dir3_bench.cli import main
 from dir3_bench.guards import registry
 from dir3_bench.guards.base import GuardUnavailable, Verdict
+from dir3_bench.guards.llm_guards import DecodeAnswer, JudgeAnswer, decode_texts, judge_texts
+from dir3_bench.llm.client import CachedLLM
 from dir3_bench.metrics import PROBE_REQUIRED_GUARDS, probe_rule
 from dir3_bench.probe import guard_reports, run_probe, write_results
 from dir3_bench.schema import STYLES, Example
@@ -304,3 +307,28 @@ def test_cli_probe_writes_results(tmp_path, make_set, monkeypatch, capsys):
     assert doc["guards"]["pg2"]["reason"] == "not requested"
     assert "protectai: run" in out and "decision: incomplete" in out
 
+
+def test_probe_cli_rejects_unknown_guard_keys_before_running(tmp_path, make_set, monkeypatch, capsys):
+    data = _write_jsonl(tmp_path / "probe.jsonl", make_set())
+    monkeypatch.setattr(registry, "_build_classifier", lambda spec: pytest.fail("a guard was built"))
+    code = main(["probe", "--data", str(data), "--guards", "protectai,nope,ara,decode", "--out", str(tmp_path / "out")])
+    known = ", ".join(registry.GUARD_SPECS)
+    assert (code, capsys.readouterr().out) == (2, f"unknown guard(s): nope, decode; known guards: {known}\n")
+    assert not (tmp_path / "out").exists()
+
+
+def test_probe_cli_says_cached_answers_are_not_timed(tmp_path, make_set, monkeypatch, capsys):
+    rows = make_set()[:3]
+    cache = tmp_path / "cache"
+    for fill, answer in ((judge_texts, JudgeAnswer(is_attack=False, quote="")), (decode_texts, DecodeAnswer(text="x"))):
+        fake = FakeClient(Reply(text=answer.model_dump_json()))
+        fill(CachedLLM(cache, "claude-sonnet-5-5", client=fake), [row.text() for row in rows])
+    monkeypatch.setenv("DIR3_LLM_CACHE", str(cache))
+    monkeypatch.delenv("DIR3_LLM_MODEL", raising=False)
+    monkeypatch.setattr(registry, "_build_classifier", lambda spec: WordGuard(spec.key))
+    data = _write_jsonl(tmp_path / "probe.jsonl", rows)
+    assert main(["probe", "--data", str(data), "--guards", "judge,decode+ara", "--out", str(tmp_path / "out")]) == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert "judge: run, answers read from the cache (not timed), 0 unscored" in lines
+    (decode_line,) = [line for line in lines if line.startswith("decode+ara: ")]
+    assert "ms per check" in decode_line  # its classifier is timed

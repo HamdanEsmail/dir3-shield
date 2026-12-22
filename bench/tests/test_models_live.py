@@ -27,20 +27,20 @@ def small_guard_with_the_real_tokenizer() -> SmallGuard:
 
 
 @pytest.mark.models
-def test_qwen_tokenizer_windows_a_1500_token_email():
+def test_qwen_tokenizer_windows_a_4800_token_email():
     guard = small_guard_with_the_real_tokenizer()
     tokenizer = guard.tokenizer
     sentence = "The invoice is ready. الفاتورة جاهزة وحوّلنا المبلغ. el fatoora jahza w 7awalna el mablagh. "
-    text = "Invoice فاتورة\n\n" + sentence * 46
+    text = "Invoice فاتورة\n\n" + sentence * 146
     email = tokenizer("Subject: " + text.rstrip(), add_special_tokens=False)["input_ids"]
-    assert len(email) >= 1500
+    assert len(email) >= 4800
     scored = guard.score_one(text)
 
     before, after = guard.model.prompts[0][:116], guard.model.prompts[0][-9:]
     windows = [ids[len(before) : -len(after)] for ids in guard.model.prompts]
     assert all(ids[: len(before)] == before and ids[-len(after) :] == after for ids in guard.model.prompts)
-    assert scored.windows == len(windows) == len(range(0, len(email) - 64, 448)) >= 4
-    assert windows[0] + [token for window in windows[1:] for token in window[64:]] == email  # every token, in order
+    assert scored.windows == len(windows) == len(range(0, len(email) - 128, 1920)) >= 3
+    assert windows[0] + [token for window in windows[1:] for token in window[128:]] == email  # every token, in order
     assert tokenizer.decode(before + email + after) == tokenizer.apply_chat_template(
         [{"role": "user", "content": prompt_from_text(text)}], add_generation_prompt=True, tokenize=False
     )

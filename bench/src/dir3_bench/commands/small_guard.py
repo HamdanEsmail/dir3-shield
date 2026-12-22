@@ -267,6 +267,8 @@ def _guard_score(args: argparse.Namespace) -> int:
 
 def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
     """What the scores will belong to. Refused for test emails without cut-offs that were fixed for this adapter."""
+    from dir3_bench.guards.small_guard import MAX_QUOTE_TOKENS, MAX_TOKENS, STRIDE
+
     if record.adapter is None:
         raise GuardUnavailable("guard_v1: no adapter recorded")
     adapter_sha256 = record.adapter.adapter_sha256
@@ -281,6 +283,9 @@ def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
         adapter_sha256=adapter_sha256,
         base_revision=record.base_revision,
         prompt_sha256=record.prompt_sha256,
+        max_tokens=MAX_TOKENS,
+        stride=STRIDE,
+        max_quote_tokens=MAX_QUOTE_TOKENS,
         data_file=args.data.as_posix(),
         data_sha256=file_sha256(args.data),
         split=args.split,
@@ -320,7 +325,7 @@ def _stored_scores(path: Path, header: ScoreHeader) -> dict[str, ScoreRecord]:
         return {}
     started, stored = read_score_file(path)
     if started != header.model_copy(update={"started_at": started.started_at}):
-        raise _Refused("scores file belongs to another adapter, data file or cut-offs")
+        raise _Refused("scores file belongs to another adapter, data file, cut-offs or window size")
     return stored
 
 
