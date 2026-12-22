@@ -9,7 +9,7 @@ import type { ControlRoomView } from "../src/view/types";
 import { internal } from "./_generated/api";
 import type { Doc } from "./_generated/dataModel";
 import { internalMutation, mutation, type MutationCtx, query } from "./_generated/server";
-import { countOne, type Limit, limits } from "./budget";
+import { countOne, type Limit, limits, PER_SESSION } from "./budget";
 import { addEntries } from "./record";
 import { endLiveRun } from "./runs";
 import { controlRoom, readingRow } from "./view";
@@ -118,7 +118,7 @@ export const removeRows = internalMutation({
       .withIndex("by_sessionId_and_entryId", (q) => q.eq("sessionId", sessionId))
       .collect();
     for (const { _id } of reports) await ctx.db.delete("reports", _id);
-    for (const name of ["play", "tryIt", "link"] as const) await limits.reset(ctx, name, { key: sessionId });
+    for (const name of PER_SESSION) await limits.reset(ctx, name, { key: sessionId });
 
     const entries = await ctx.db
       .query("entries")

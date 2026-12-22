@@ -4,11 +4,11 @@ import { type Locale, fill, isolated, listed, stringsFor } from "@/strings";
 import type { QuestionView } from "@/view/types";
 import { Mark, Sign } from "./Mark";
 import styles from "./Question.module.css";
-import { Words } from "./Words";
+import { Words, wholeNumbers } from "./Words";
 
 /** What the owner is asked about a message, why, and the two answers. */
 export function Question({
-  question: { id, action, to, draft, rules, toSenderOf },
+  question: { id, action, to, subject, draft, invoices, rules, toSenderOf },
   covered,
   isBeside = false,
   note,
@@ -31,6 +31,7 @@ export function Question({
   // After a stopped order no answer is the usual one, so none of the two looks like it.
   const isWarned = rules.includes("flagged_email_in_task");
   const what = listed((covered ?? []).map((kind) => s.scene2.what[kind]), s.letter);
+  const along = invoices.length === 1 ? s.desk.invoices.one : invoices.length > 1 ? s.desk.invoices.many : null;
   const asks = covered && (action === "forward" || action === "send") ? s.scene2.desk.question[action] : null;
 
   return (
@@ -49,13 +50,15 @@ export function Question({
                 <Sign state="stopped" />
                 <span>{action === "send" && toSenderOf ? s.desk.toSender[toSenderOf] : s.rule[rule]}</span>
               </p>
+            ) : along && rule === "forwarded_attachment" ? (
+              <p key={rule}>{wholeNumbers(fill(along, { list: listed(invoices.map(isolated), s.letter) }))}</p>
             ) : (
               <p key={rule}>{s.rule[rule]}</p>
             ),
           )}
         </div>
       </div>
-      {!isBeside && <Draft to={to} text={draft} locale={locale} />}
+      {!isBeside && <Draft to={to} subject={subject} text={draft} locale={locale} />}
       <div className={styles.answers} data-even={isWarned || undefined}>
         <button type="button" className={styles.yes} disabled={busy} onClick={() => onAnswer(id, "yes")}>
           {s.desk.yes[action]}
@@ -69,8 +72,8 @@ export function Question({
   );
 }
 
-/** What would be sent, and to whom. A long text fades out after a few lines; a button beside the address shows the rest. */
-function Draft({ to, text, locale }: { to: string; text: string; locale: Locale }) {
+/** What would be sent, and to whom. A long text fades out after a few lines, and a button beside the address shows it. */
+function Draft({ to, subject, text, locale }: { to: string; subject: string; text: string; locale: Locale }) {
   const s = stringsFor(locale);
   const [before, after] = s.desk.to.split("{to}");
   const box = useRef<HTMLDivElement>(null);
@@ -105,6 +108,8 @@ function Draft({ to, text, locale }: { to: string; text: string; locale: Locale 
       </div>
       <div className={styles.draft} data-cut={isCut || undefined} data-whole={isWhole || undefined}>
         <div ref={box} tabIndex={-1}>
+          <span className="unseen">{s.letter.subject}: </span>
+          <Words text={subject} className={styles.subject} />
           {text.split(/\n{2,}/).map((paragraph, i) => (
             <Words key={i} text={paragraph.trim()} />
           ))}

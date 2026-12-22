@@ -424,6 +424,7 @@ export const en: Strings = {
       hidden: "It goes to the sender of the hidden order, so nothing leaves without your yes.",
       visible: "It goes to someone who gave your assistant an order, so nothing leaves without your yes.",
     },
+    invoices: { one: "Invoice {list} would leave with it.", many: "Invoices {list} would leave with it." },
     either: "Both answers are fine here: the order is already gone.",
     showAll: "Show all",
     failed: "The scene stopped early",
@@ -575,7 +576,7 @@ export const en: Strings = {
     },
     answer: {
       title: "Answer Dir3",
-      text: "It asks you before anything risky leaves: in your chat on Pro, Max and Ultra, and in Claude Code. Everywhere else the question waits on this page.",
+      text: "It asks you before anything risky leaves: in your chat on Pro, Max and Ultra, and in Claude Code. Everywhere else the question waits on this page, in this browser.",
     },
     sheet: {
       mailbox: "The mailbox",
@@ -583,7 +584,7 @@ export const en: Strings = {
       waiting: "Not connected yet",
       connected: "Connected",
       title: "What your Claude has done",
-      nothing: "Nothing yet. Every step it takes in the mailbox appears here at once, with its seal.",
+      nothing: "Nothing yet. What it reads, files, drafts and sends appears here at once, each step with its seal.",
       example: "An example: what Dir3 asks in your chat when you make the second request",
       note: "Hi Yousef, this one is for Friday.",
       ready: "It has the mailbox now. Ask it for something.",
@@ -596,7 +597,7 @@ export const en: Strings = {
     notes: {
       own: {
         title: "Claude asks, too",
-        text: "Claude may want your permission before it uses the mailbox. That question is its own. Dir3’s is about one message, and Claude cannot answer it for you.",
+        text: "Claude may want your permission before it uses the mailbox. That question is its own. Dir3’s is about one message, and no tool of the mailbox can answer it. Whoever has your link could, so keep it to yourself.",
       },
       kept: {
         title: "What is kept",

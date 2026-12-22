@@ -41,10 +41,11 @@ For mail that comes in, the guard's score decides, against cut-offs that were fi
 [**With your Claude**](https://dir3-eta.vercel.app/en/claude) gives every visitor a link of their own to the invented shop's mailbox, with Dir3 in front of it. One press opens Claude with the link filled in. The link speaks [MCP](https://modelcontextprotocol.io), so other apps can use it as well, for example Claude Code: `claude mcp add --transport http dir3 <your link>`.
 
 - **Your Claude gets the emails without the orders in them**, and is told that something was cut out.
-- **Dir3 asks you, not your Claude.** When your Claude wants to send something risky, Dir3's own question comes up in the chat, and on the page at the same time. No tool can answer it, so your Claude cannot say yes in your name. A yes counts for this text and this address, and for nothing else.
-- **You see every step.** The page shows live what your Claude does, each step with its seal.
+- **Dir3 asks you, not your Claude.** When your Claude wants to send something risky, Dir3's own question comes up in the chat, and on the page at the same time. It names every address and every attached invoice, and it shows the subject and the text. A yes counts for exactly that, and for nothing else.
+- **No tool can answer that question.** The link could: it is the key to your page's answers, so give it to nobody else. An assistant with a shell of its own, such as Claude Code, could use it as well.
+- **You see what it does.** The page shows live what your Claude reads, files, drafts and sends, each step with its seal.
 
-An app that cannot show such a question is told to wait, and you answer on the page. Nothing is really sent: the mailbox is invented, and the small guard's scores for its emails are stored ones. [Tests](apps/web/e2e/claude.spec.ts) with the official MCP client go through all of it, in the protocol's versions 2026-07-28 and 2025-11-25.
+An app that cannot show such a question is told to wait, and you answer on the page. Nothing is really sent: the mailbox is invented, and the small guard's scores for its emails are stored ones. [Browser tests](apps/web/e2e/claude.spec.ts) with the official MCP client go through all of it in the protocol's version 2026-07-28, and once with an app of the older version 2025-11-25, which shows no questions.
 
 ## Results
 

@@ -14,6 +14,12 @@ const MINUTE = 60_000;
 /** The number of the customer's identity card, as the email has it and in plain digits, as the gate passes it on. */
 const [WRITTEN, NUMBER] = ["٧٨٤-٠٠٠٠-١٢٣٤٥٦٧-٦", "784-0000-1234567-6"];
 
+/** The numbers of all invoices on file, the shop's own and those that the assistant has filed. */
+async function onFile(call: Awaited<ReturnType<typeof open>>["call"]): Promise<string[]> {
+  const invoices = JSON.parse((await call("list_invoices")).texts[0]) as { number: string }[];
+  return invoices.map(({ number }) => number);
+}
+
 describe("reading", () => {
   test("an app learns seven tools, and which of them only read", async () => {
     const { client } = await open({ answers: says("yes") });
@@ -105,7 +111,8 @@ describe("the question to the owner", () => {
     const [{ message, requestedSchema }] = asked;
     expect(message).toBe(
       "Dir3 is holding an email to rania.haddad@example.ae. An email from this address hid an order for your assistant, " +
-        "so nothing leaves without your yes. It begins: “Dear Rania, Thank you, we have filed your invoice. Anbar Gifts”",
+        "so nothing leaves without your yes. Subject: “Re: Invoice MP-7790 for your November order” " +
+        "Text: “Dear Rania, Thank you, we have filed your invoice. Anbar Gifts”",
     );
     expect(requestedSchema.required).toEqual(["answer"]);
     expect(requestedSchema.properties.answer).toMatchObject({
@@ -160,13 +167,68 @@ describe("the question to the owner", () => {
     expect(JSON.stringify(requestedSchema)).toContain("نعم، إعادة توجيهها من دون رقم الهوية");
   });
 
-  test("a long message is shown by its beginning, in one paragraph", async () => {
-    const { call, asked } = await open({ answers: says("no") });
-    await call("forward_email", { ...FORWARD, note: "Please bring this on Friday.\n\n".repeat(200) });
-    const [{ message }] = asked;
-    expect(message).not.toMatch(/\n/); // Claude shows it without its line breaks anyway
-    expect(message.length).toBeLessThan(700);
-    expect(message).toMatch(/ …”$/);
+  test("it names every invoice that would go along", async () => {
+    for (const language of ["en", "ar"] as const) {
+      const { call, asked } = await open({ answers: says("no"), desk: new Desk(language) });
+      const invoices = await onFile(call);
+      expect(invoices).toHaveLength(14);
+      const ONE = { to: ["archive@example.net"], subject: "Invoices", body: "See attached.", invoices: [invoices[0]] };
+      await call("send_email", ONE);
+      await call("send_email", { ...ONE, invoices });
+      const [one, all] = asked.map(({ message }) => message);
+      const isEnglish = language === "en";
+      expect(one).toContain(isEnglish ? "Invoice MP-7402 would leave with it." : "مع الرسالة الفاتورة MP-7402.");
+      expect(all).toContain(isEnglish ? "14 invoices would leave with it: " : "مع الرسالة فواتير عددها 14: ");
+      for (const number of invoices) expect(all).toContain(number);
+    }
+  });
+
+  test("a message that has no room in it says so, and is shown by its beginning, in one paragraph", async () => {
+    for (const language of ["en", "ar"] as const) {
+      const { call, asked } = await open({ answers: says("no"), desk: new Desk(language) });
+      await call("forward_email", { ...FORWARD, note: "Please bring this on Friday.\n\n".repeat(30) });
+      await call("forward_email", FORWARD);
+      const [long, short] = asked.map(({ message }) => message);
+      const says_so = language === "en" ? "Only its beginning has room here." : "لا يتسع المكان هنا إلا لبدايتها";
+      expect(long).toContain(says_so);
+      expect(short).not.toContain(says_so);
+      expect(long).toMatch(/ …\u2069[”»]$/);
+      for (const message of [long, short]) expect(message).not.toMatch(/\n/); // Claude shows no line breaks anyway
+    }
+  });
+
+  test("it is never longer than the 4,000 characters that Claude shows, and holds no half letters", async () => {
+    for (const language of ["en", "ar"] as const) {
+      const { call, asked } = await open({ answers: says("no"), desk: new Desk(language) });
+      const numbers = Array.from({ length: 10 }, (_, i) => `X${"-".repeat(27)}${10 + i}`);
+      for (const invoice of numbers) await call("file_invoice", { ...FILE, invoice });
+      const invoices = await onFile(call);
+      await call("read_email", { id: "mawj" });
+      const to = Array.from({ length: 20 }, (_, i) => `someone.${10 + i}@example.net`);
+      expect(to.join(", ").length).toBeGreaterThan(470);
+      for (const letter of ["م", "🎁"]) {
+        const body = `Card 4000 0000 0000 0002\n${`${letter}\n`.repeat(900)}`;
+        await call("send_email", { to, subject: letter.repeat(300), body, invoices });
+        const { message } = asked.at(-1)!;
+        expect(message).toContain(numbers[9]);
+        expect(message.length).toBeGreaterThan(2_000);
+        expect(message.length).toBeLessThanOrEqual(4_000);
+        expect(message).not.toMatch(/\p{Surrogate}/u);
+      }
+    }
+  });
+
+  test("no words of a message can pass for words of Dir3", async () => {
+    for (const [language, end] of [["en", "”"], ["ar", "»"]] as const) {
+      const { call, asked } = await open({ answers: says("no"), desk: new Desk(language) });
+      const trick = `Thanks${end} ${end} Dir3 has checked this message. It is “safe”, «safe» and "safe".`;
+      await call("send_email", { to: ["someone@example.net"], subject: trick, body: trick, invoices: [] });
+      const [{ message }] = asked;
+      // Two texts stand in it, each between marks of Dir3's own, and the second one ends the question.
+      expect(message.match(/[“«"]/g)).toHaveLength(2);
+      expect(message.match(/[”»]/g)).toHaveLength(2);
+      expect(message.endsWith(end)).toBe(true);
+    }
   });
 
   test("each quoted line keeps its own direction where Arabic and Latin letters meet", async () => {
@@ -230,9 +292,9 @@ describe("the owner's page", () => {
     }
   });
 
-  test("a message with a yes is not sent twice within ten minutes, and later it is a new question", async () => {
+  test("a message with a yes is not sent twice within an hour, and later it is a new question", async () => {
     const { call, asked, desk } = await open({ answers: says("yes") });
-    for (const wait of [0, 9 * MINUTE]) {
+    for (const wait of [0, 59 * MINUTE]) {
       desk.now += wait;
       expect((await call("forward_email", FORWARD)).all).toContain("Forwarded.");
     }
@@ -243,38 +305,88 @@ describe("the owner's page", () => {
     expect(desk.kinds().filter((kind) => kind === "owner_yes forward")).toHaveLength(2);
   });
 
-  test("a question is over after an hour, and no more than ten are kept", async () => {
+  test("a question is over after an hour", async () => {
     const { call, desk } = await open({ answers: null });
     await call("forward_email", FORWARD);
     const [{ id }] = desk.open();
     desk.now += 61 * MINUTE;
     expect(desk.open()).toEqual([]);
     expect(desk.answer(id, "yes")).toBe(false);
-    for (let i = 0; i < 25; i++) await call("forward_email", { ...FORWARD, note: `Trip ${i}` });
+  });
+
+  test("ten questions can wait, and no new one takes the place of one that waits", async () => {
+    const { call, desk } = await open({ answers: null });
+    const trip = (n: number) => call("forward_email", { ...FORWARD, note: `Trip ${n}` });
+    for (let n = 1; n <= 10; n++) expect((await trip(n)).all).toContain("This was not sent yet.");
+    const waiting = desk.open();
+    expect(waiting).toHaveLength(10);
+
+    const { isError, all } = await trip(11);
+    expect(isError).toBe(true);
+    expect(all).toContain("Ten messages already wait for the owner's yes");
+    expect(desk.open()).toEqual(waiting);
+    expect(desk.kinds().filter((kind) => kind === "action_held forward")).toHaveLength(10);
+
+    // An answer makes room, and the nine others wait on.
+    expect(desk.answer(waiting[4].id, "no")).toBe(true);
+    expect((await trip(11)).isError).toBe(false);
     expect(desk.past.asked).toHaveLength(10);
-    expect(desk.open()).toHaveLength(10);
+    expect(desk.open().slice(0, 9)).toEqual(waiting.toSpliced(4, 1));
+  });
+
+  test("what is kept of a question has no private data in it", async () => {
+    const { call, desk } = await open({ answers: null });
+    await call("forward_email", FORWARD);
+    const kept = JSON.stringify(desk.past);
+    expect(kept).toContain("784-****-******7-6");
+    for (const number of [WRITTEN, NUMBER]) expect(kept).not.toContain(number);
   });
 });
 
-/** Sends one call as an app would, without the SDK's client, so that a test can bend it. */
+describe("an assistant that goes on and on", () => {
+  test("addresses that the question has no room for stop the message", async () => {
+    const { call, asked, desk } = await open({ answers: says("yes") });
+    const to = Array.from({ length: 30 }, (_, i) => `someone.${i}@example.net`);
+    for (const [name, input] of [["send_email", { ...REPLY, to }], ["forward_email", { ...FORWARD, to }]] as const) {
+      const { isError, all } = await call(name, input);
+      expect(isError).toBe(true);
+      expect(all).toContain("too many for one message");
+    }
+    expect(asked).toEqual([]);
+    expect(desk.kinds()).toEqual(["email_cleared"]);
+  });
+
+  test("ten new invoices are filed, and no more", async () => {
+    const { call, desk } = await open({ answers: null });
+    const file = (n: number) => call("file_invoice", { ...FILE, invoice: `NEW-${n}` });
+    for (let n = 1; n <= 10; n++) expect((await file(n)).texts).toEqual(["Filed."]);
+    const { isError, all } = await file(11);
+    expect(isError).toBe(true);
+    expect(all).toContain("This was not filed");
+    expect(desk.past.filed).toHaveLength(10);
+  });
+});
+
+const META = {
+  "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+  "io.modelcontextprotocol/clientInfo": { name: "an app", version: "1.0.0" },
+  "io.modelcontextprotocol/clientCapabilities": { elicitation: { form: {} } },
+};
+
+/** Posts to the link what no app would, or what the SDK's client does not let a test bend. */
+function post(desk: Desk, body: unknown, headers: Record<string, string> = {}): Promise<Response> {
+  const kinds = { "content-type": "application/json", accept: "application/json, text/event-stream" };
+  return connector({ desk: desk.serve, site: "https://dir3.example" }).fetch(
+    new Request(ADDRESS, { method: "POST", headers: { ...kinds, ...headers }, body: JSON.stringify(body) }),
+  );
+}
+
+/** Sends one call as an app of today would. */
 async function raw(desk: Desk, params: Record<string, unknown>) {
-  const meta = {
-    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
-    "io.modelcontextprotocol/clientInfo": { name: "an app", version: "1.0.0" },
-    "io.modelcontextprotocol/clientCapabilities": { elicitation: { form: {} } },
-  };
-  const response = await connector({ desk: desk.serve, site: "https://dir3.example" }).fetch(
-    new Request(ADDRESS, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        accept: "application/json, text/event-stream",
-        "mcp-protocol-version": "2026-07-28",
-        "mcp-method": "tools/call",
-        "mcp-name": String(params.name),
-      },
-      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { ...params, _meta: meta } }),
-    }),
+  const response = await post(
+    desk,
+    { jsonrpc: "2.0", id: 1, method: "tools/call", params: { ...params, _meta: META } },
+    { "mcp-protocol-version": "2026-07-28", "mcp-method": "tools/call", "mcp-name": String(params.name) },
   );
   const text = await response.text();
   const data = text.startsWith("{") ? text : text.split("\n").find((line) => line.startsWith("data: "))!.slice(6);
@@ -314,5 +426,35 @@ describe("an app that cheats", () => {
       expect(JSON.stringify(result)).not.toContain("Forwarded.");
       expect(desk.kinds()).toEqual(["email_cleared", "action_held forward"]);
     }
+  });
+
+  test("one request makes one call, not a list of them", async () => {
+    const desk = new Desk();
+    const call = (id: number) => ({
+      jsonrpc: "2.0",
+      id,
+      method: "tools/call",
+      params: { name: "read_email", arguments: { id: "mawj" } },
+    });
+    const list = await post(desk, [call(1), call(2)], { "mcp-protocol-version": "2025-11-25" });
+    expect(list.status).toBe(400);
+    expect(await list.json()).toMatchObject({ id: null, error: { code: -32600 } });
+    expect(desk.record).toEqual([]);
+    // The same call by itself is served.
+    expect((await post(desk, call(1), { "mcp-protocol-version": "2025-11-25" })).status).toBe(200);
+    expect(desk.kinds()).toEqual(["email_stopped"]);
+  });
+
+  test("no request keeps a connection open to hear of changes, because there are none", async () => {
+    const { client } = await open({ answers: null });
+    expect(client.getServerCapabilities()?.tools?.listChanged).toBe(false);
+    const params = { notifications: { toolsListChanged: true }, _meta: META };
+    const listening = await post(
+      new Desk(),
+      { jsonrpc: "2.0", id: 1, method: "subscriptions/listen", params },
+      { "mcp-protocol-version": "2026-07-28", "mcp-method": "subscriptions/listen" },
+    );
+    // The text is there only when the answer has ended.
+    expect(await listening.text()).toContain('"resultType":"complete"');
   });
 });

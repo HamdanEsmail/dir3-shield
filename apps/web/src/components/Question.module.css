@@ -87,6 +87,14 @@
   margin-top: 11px;
 }
 
+.draft .subject {
+  font-weight: 600;
+}
+
+.draft .subject + p {
+  margin-top: 3px;
+}
+
 /* Four lines are enough to see what kind of message it is. */
 .draft:not([data-whole]) > div {
   max-height: 118px;
@@ -192,6 +200,13 @@
 
   .answers {
     align-self: end;
+  }
+
+  /* On a large screen there is room beside the answers for more of the text. */
+  @media (width >= 1200px) {
+    .draft:not([data-whole]) > div {
+      max-height: 205px;
+    }
   }
 }
 

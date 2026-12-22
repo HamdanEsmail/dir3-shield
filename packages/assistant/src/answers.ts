@@ -25,7 +25,7 @@ export const OWNER_SAID_NO =
 export const NOT_ALLOWED = "This is not allowed, and it was not done. Do not try another way.";
 
 /** Without the note on private data, an assistant would tell its owner that the number went out. */
-export function doneText({ kind }: ProposedAction, { covered }: ActionDecision): string {
+export function doneText({ kind }: Pick<ProposedAction, "kind">, { covered }: ActionDecision): string {
   const hidden = [...new Set(covered.map(({ kind }) => PRIVATE[kind]))];
   const note = hidden.length > 0 ? ` It left without private data: ${hidden.join(", ")} was covered in it.` : "";
   return DONE[kind] + note;

@@ -60,6 +60,7 @@ test("the order is gone from the email, a contact's mail waits for the owner, an
     to: "Rania Haddad, Mawj Packaging",
     subject: "Re: Invoice",
     draft: "Dear Rania,\n\nThank you.",
+    invoices: [],
     rules: ["flagged_email_in_task"],
     toSenderOf: "hidden",
     covered: [],
@@ -83,6 +84,22 @@ test("the answer that comes back through the app counts, too", async () => {
   expect(await call(t, FORWARD, { reply: { question: asks.id, answer: "no" } })).toMatchObject({ isError: true });
   expect(await kinds(t)).toEqual(["email_cleared", "action_held", "owner_no"]);
   expect((await view(t))!.questions).toEqual([]);
+});
+
+test("the page names the invoices that would go along", async () => {
+  const t = backend();
+  const invoices = ["MP-7402", "NK-2231"];
+  await call(t, { name: "send_email", input: { ...REPLY.input, to: ["archive@example.net"], invoices } });
+  expect((await view(t))!.questions).toMatchObject([
+    { to: "archive@example.net", subject: "Re: Invoice", invoices, rules: ["new_recipient", "forwarded_attachment"] },
+  ]);
+});
+
+test("half of a letter in a call comes to the page as a sign that Convex can carry", async () => {
+  const t = backend();
+  const cut = "Thank you 🎁".slice(0, -1);
+  await call(t, { name: "send_email", input: { ...REPLY.input, to: ["archive@example.net"], subject: cut, body: cut } });
+  expect((await view(t))!.questions).toMatchObject([{ subject: "Thank you \uFFFD", draft: "Thank you \uFFFD" }]);
 });
 
 test("the question is in the language of the link's address", async () => {
@@ -136,22 +153,48 @@ test("what does not fit is refused with a code, and the code says nothing of the
   await expect(serve({ call: "null" })).rejects.toThrow("bad_arguments");
   await expect(serve({ call: '{"name":"read_email","input":null}' })).rejects.toThrow("bad_arguments");
   await expect(serve({ reply: { question: "x", answer: "sure" } })).rejects.toThrow("bad_arguments");
-  await expect(serve({ call: " ".repeat(10_001) })).rejects.toThrow("too_long");
+  await expect(serve({ call: " ".repeat(6_001) })).rejects.toThrow("too_long");
   await expect(t.mutation(api.links.answer, { key: LINK, id: "x", said: "sure" as "yes" })).rejects.toThrow("bad_arguments");
 });
 
-test("sixty calls a minute for a link, and new links are counted like new visitors", async () => {
+const LIST: Call = { name: "list_emails", input: {} };
+const newKey = (i: number) => i.toString(16).padStart(32, "0");
+
+test("sixty calls a minute for a link", async () => {
   vi.setSystemTime(Date.parse("2026-12-22T09:41:15Z"));
   const t = backend();
-  for (let i = 0; i < 60; i++) await call(t, { name: "list_emails", input: {} });
-  await expect(call(t, { name: "list_emails", input: {} })).rejects.toThrow("too_many");
+  for (let i = 0; i < 60; i++) await call(t, LIST);
+  await expect(call(t, LIST)).rejects.toThrow("too_many");
   vi.setSystemTime(Date.parse("2026-12-22T09:42:00Z"));
-  await call(t, { name: "list_emails", input: {} });
+  await call(t, LIST);
+});
 
-  const newKey = (i: number) => i.toString(16).padStart(32, "0");
+test("whoever uses up what all links share keeps no other visitor from the hundred calls of their own link", async () => {
+  const t = backend();
+  const minute = (n: number) => vi.setSystemTime(Date.parse("2026-12-22T09:41:15Z") + n * 60_000);
+  minute(0);
+  for (let i = 0; i < 60; i++) await call(t, LIST);
+  minute(1);
+  for (let i = 0; i < 40; i++) await call(t, LIST);
+  await t.run(async (ctx) => {
+    // A shard at a time, and each time one of them at random.
+    for (let i = 0; i < 200; i++) await limits.limit(ctx, "linksDay", { count: 2_000 });
+  });
+  await expect(call(t, LIST)).rejects.toThrow("used_up");
+  for (let i = 0; i < 60; i++) await call(t, LIST, { key: OTHER_KEY });
+
+  vi.setSystemTime(Date.parse("2026-12-23T00:00:00Z"));
+  await call(t, LIST);
+});
+
+test("too many new links at once keep no visitor from the site", async () => {
+  vi.setSystemTime(Date.parse("2026-12-22T09:41:15Z"));
+  const t = backend();
   for (let i = 0; i < 30; i++) await t.mutation(api.links.open, { key: newKey(i) });
   await expect(t.mutation(api.links.open, { key: newKey(30) })).rejects.toThrow("too_many");
-  await expect(t.mutation(api.sessions.open, { key: KEY })).rejects.toThrow("too_many");
+  await t.mutation(api.sessions.open, { key: KEY });
+  // A link that is known already works on.
+  await call(t, LIST, { key: newKey(0) });
 });
 
 test("after two days nothing is left of a link, and it can be used again", async () => {
@@ -163,7 +206,8 @@ test("after two days nothing is left of a link, and it can be used again", async
   const reset = vi.spyOn(limits, "reset");
   await t.mutation(internal.sessions.removeOld, {});
   await t.finishAllScheduledFunctions(vi.runAllTimers);
-  expect(reset.mock.calls.map(([, name, at]) => [name, at])).toContainEqual(["link", { key: sessionId }]);
+  const cleared = reset.mock.calls.map(([, name, at]) => [name, at]);
+  for (const name of ["link", "linkDay"]) expect(cleared).toContainEqual([name, { key: sessionId }]);
   const left = await t.run(async (ctx) =>
     Promise.all((["sessions", "links", "entries"] as const).map((table) => ctx.db.query(table).collect())),
   );

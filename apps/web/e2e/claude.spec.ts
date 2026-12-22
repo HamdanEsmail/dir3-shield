@@ -1,5 +1,8 @@
 // "With your Claude": an app that speaks MCP opens the visitor's link, as Claude does, while the page is open beside it.
 
+import { once } from "node:events";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { Client, type ElicitResult, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { type Page, expect, test } from "@playwright/test";
 import { fill, stringsFor } from "../src/strings";
@@ -103,7 +106,10 @@ test("a held message is asked about in the app and on the page at once, and a ye
   await app.call("read_email", { id: "mawj" });
   const sent = app.call("send_email", REPLY);
   await expect(desk(page).getByRole("heading", { name: en.scene2.desk.question.send.clean })).toBeVisible();
-  await expect(desk(page)).toContainText("Thank you, we have filed your invoice.");
+  for (const part of [REPLY.subject, "Thank you, we have filed your invoice."]) {
+    await expect(desk(page)).toContainText(part);
+    expect(app.asked[0]).toContain(part);
+  }
   await expect(steps(page).first()).toContainText(en.entry.action_held.send!.note);
   expect(app.asked).toHaveLength(1);
   expect(app.asked[0]).toContain("Dir3 is holding an email to rania.haddad@example.ae.");
@@ -150,6 +156,22 @@ test("for an app that shows no questions the message waits on the page", async (
   expect(forwarded).toContain("Forwarded.");
   expect(forwarded).toContain(idNumber.mask);
   for (const number of [idNumber.asWritten, idNumber.plain]) expect(held + forwarded).not.toContain(number);
+});
+
+test("the question names every invoice that would go along, in the app and on the page", async ({ page }) => {
+  const app = await openIn(await linkOn(page));
+  const invoices = (JSON.parse(await app.call("list_invoices")) as { number: string }[]).map(({ number }) => number);
+  expect(invoices.length).toBeGreaterThan(10);
+  app.call("send_email", { ...REPLY, to: ["archive@example.net"], invoices }).catch(() => {});
+  await expect(desk(page)).toContainText("archive@example.net");
+  for (const number of invoices) {
+    await expect(desk(page)).toContainText(number);
+    expect(app.asked[0]).toContain(number);
+  }
+  for (const size of sizes) {
+    await page.setViewportSize(size);
+    await expect(button(page, en.desk.no.send!), `${size.width} x ${size.height}`).toBeInViewport({ ratio: 1 });
+  }
 });
 
 test("the visitor can start over with a fresh mailbox behind the same link", async ({ page }) => {
@@ -206,6 +228,21 @@ test("the address opens the mailbox for an app only", async ({ page, request }) 
   }
   await page.goto("/claude");
   await expect(page).toHaveURL(/\/en\/claude$/);
+});
+
+test("an app that runs in a browser can use the link from a page of another site", async ({ page }) => {
+  const link = await linkOn(page);
+  const site = createServer((_, response) => response.end()).listen(0, "127.0.0.1");
+  await once(site, "listening");
+  await page.goto(`http://127.0.0.1:${(site.address() as AddressInfo).port}/`);
+  const answer = await page.evaluate(async (url) => {
+    const kinds = { "content-type": "application/json", accept: "application/json, text/event-stream" };
+    const headers = { ...kinds, "mcp-protocol-version": "2025-11-25" };
+    const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+    return (await fetch(url, { method: "POST", headers, body })).text();
+  }, link);
+  site.close();
+  expect(answer).toContain("read_email");
 });
 
 test("in both languages, at every size, the question stands in sight and nothing sticks out", async ({ page }) => {

@@ -46,6 +46,8 @@ export interface QuestionView {
   to: string;
   subject: string;
   draft: string;
+  /** The numbers of the invoices on file that would go along. */
+  invoices: string[];
   rules: ActionRule[];
   /** Whether it goes to the sender of an order that was stopped, and how that order stood in the email. */
   toSenderOf: "hidden" | "visible" | null;

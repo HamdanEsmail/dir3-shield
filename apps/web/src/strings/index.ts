@@ -254,6 +254,7 @@ export interface Strings {
     /** When it goes to the sender of an order that was stopped: one that was hidden, or one in plain sight. */
     toSender: { hidden: string; visible: string };
     /** Then under the buttons: no answer is the wrong one. */
+    invoices: { one: string; many: string };
     either: string;
     showAll: string;
     failed: string;

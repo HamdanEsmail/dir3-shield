@@ -9,6 +9,17 @@ import { ConvexError } from "convex/values";
 import { after, type NextRequest } from "next/server";
 import { api } from "../../../../../convex/_generated/api";
 
+/** Seconds. No answer takes longer, and no app holds a connection open for longer. */
+export const maxDuration = 30;
+
+/** An app may also run in a browser, on a page of its own. Whoever has the link may ask, wherever they ask from. */
+const FROM_ANYWHERE = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, DELETE",
+  "access-control-allow-headers": "*",
+  "access-control-max-age": "86400",
+};
+
 type Context = RouteContext<"/[locale]/mcp/[link]">;
 
 async function handle(request: NextRequest, { params }: Context): Promise<Response> {
@@ -31,8 +42,8 @@ async function handle(request: NextRequest, { params }: Context): Promise<Respon
       try {
         return JSON.parse(await server.mutation(api.links.serve, one, { skipQueue: true })) as Served;
       } catch (error) {
-        const code = error instanceof ConvexError ? String(error.data) : "";
-        const text = code === "too_many" || code === "too_long" ? TROUBLE[code] : TROUBLE.other;
+        const code = error instanceof ConvexError ? String(error.data) : "other";
+        const text = code in TROUBLE ? TROUBLE[code as keyof typeof TROUBLE] : TROUBLE.other;
         return { kind: "says", texts: [text], isError: true };
       }
     },
@@ -40,7 +51,9 @@ async function handle(request: NextRequest, { params }: Context): Promise<Respon
   const response = await answer(request);
   // The app has looked at what there is and has not used it yet. The page says that it has come.
   if (!isKnown && response.ok) after(() => server.mutation(api.links.open, { key }, { skipQueue: true }).catch(() => {}));
+  for (const [name, value] of Object.entries(FROM_ANYWHERE)) response.headers.set(name, value);
   return response;
 }
 
 export { handle as GET, handle as POST, handle as DELETE };
+export const OPTIONS = () => new Response(null, { status: 204, headers: FROM_ANYWHERE });

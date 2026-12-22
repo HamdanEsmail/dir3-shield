@@ -1,6 +1,6 @@
 // Dir3 as a connector: a mailbox that any assistant can open which speaks MCP, with the gate at its door. An email is
 // checked before the assistant reads it. A message that the gate's rules hold comes back as a question, which the app
-// shows to the person in front of it. No tool answers it, so the assistant cannot.
+// shows to the person in front of it. No tool answers it.
 
 import { TOOL_DEFINITIONS } from "@dir3/assistant/tools";
 import type { ToolName } from "@dir3/assistant/types";
@@ -11,6 +11,7 @@ import {
   fromJsonSchema,
   inputRequired,
   inputResponse,
+  INVALID_REQUEST,
   McpServer,
 } from "@modelcontextprotocol/server";
 import type {
@@ -56,7 +57,10 @@ const ANSWER = "answer";
 /** The longest request that is read, in bytes. Whoever serves a call may take less. */
 const LONGEST = 64 * 1024;
 
-export function connector({ desk, site }: ConnectorOptions): McpHttpHandler {
+/** The tools never change. Said so, no app keeps a connection open to hear about it. */
+const CAPABILITIES = { tools: { listChanged: false } };
+
+export function connector({ desk, site }: ConnectorOptions): Pick<McpHttpHandler, "fetch"> {
   const answer = async (name: string, input: JsonObject, ctx: ServerContext) => {
     // The id of the question comes back through the app. It opens nothing by itself: the desk knows what it has asked.
     const question = ctx.mcpReq.requestState<unknown>();
@@ -86,7 +90,7 @@ export function connector({ desk, site }: ConnectorOptions): McpHttpHandler {
 
   const open = () => {
     const about = { name: "dir3", title: "Dir3", version: "1.0.0", websiteUrl: site };
-    const server = new McpServer(about, { instructions: INSTRUCTIONS });
+    const server = new McpServer(about, { instructions: INSTRUCTIONS, capabilities: CAPABILITIES });
     for (const { name, description, input_schema } of TOOL_DEFINITIONS) {
       const { title, readOnlyHint } = SHOWN[name as ToolName];
       const inputSchema = fromJsonSchema<JsonObject>(input_schema as JsonSchemaType);
@@ -99,8 +103,21 @@ export function connector({ desk, site }: ConnectorOptions): McpHttpHandler {
     }
     return server;
   };
-  return createMcpHandler(open, { maxRequestBodySize: LONGEST });
+  const { fetch } = createMcpHandler(open, { maxRequestBodySize: LONGEST });
+  return {
+    async fetch(request) {
+      // The protocol once took a list of messages, too. Then one request could make a hundred calls.
+      const isList = request.method === "POST" && /^\s*\[/.test(await request.clone().text());
+      return isList ? Response.json(ONE_BY_ONE, { status: 400 }) : fetch(request);
+    },
+  };
 }
+
+const ONE_BY_ONE = {
+  jsonrpc: "2.0",
+  id: null,
+  error: { code: INVALID_REQUEST, message: "Invalid request: one message at a time, not a list of them." },
+};
 
 const says = (texts: string[], isError: boolean): CallToolResult => ({
   content: texts.map((text) => ({ type: "text", text })),

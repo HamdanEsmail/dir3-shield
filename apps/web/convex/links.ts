@@ -1,7 +1,8 @@
 // A visitor's own assistant. Its app opens a link, and behind the link lies the demo mailbox with the gate at its door
 // (@dir3/connector). A link carries a key of its own, never the one of the visitor's page: it is made to be given to an
-// app, and it opens nothing but this mailbox and what was done in it.
+// app. What it opens is a session with invented emails and what was done with them, and nothing of the visitor's page.
 
+import { invoicesIn } from "@dir3/assistant/tools";
 import { demoOffice } from "@dir3/connector/demo";
 import { answer as answered, NOTHING_YET, openQuestions, serve as step } from "@dir3/connector/serve";
 import type { Asked, Call, Past, Reply, Step } from "@dir3/connector/serve";
@@ -9,18 +10,18 @@ import type { Language } from "@dir3/connector/words";
 import { actionEvent } from "@dir3/gate/gate";
 import { canonicalJson } from "@dir3/gate/record";
 import type { JsonObject, RecordEntry } from "@dir3/gate/types";
+import { MINUTE } from "@convex-dev/rate-limiter";
 import { ConvexError } from "convex/values";
 import { nameOf } from "../src/view/mail";
 import type { HeldView, LinkView } from "../src/view/types";
-import type { Doc } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import { mutation, type MutationCtx, query, type QueryCtx } from "./_generated/server";
-import { countOne } from "./budget";
+import { countOne, type Limit, waitFor } from "./budget";
 import { addEntries, newestEntries } from "./record";
-import { NEW_SESSION } from "./sessions";
 import { findSession, isKey } from "./visitor";
 
 /** The longest call that is served, in UTF-16 units of its JSON. */
-const LONGEST = 10_000;
+const LONGEST = 6_000;
 /** So many entries the page shows at most. */
 const SHOWN = 50;
 
@@ -49,9 +50,7 @@ export const serve = mutation({
     if (language !== "en" && language !== "ar") throw new ConvexError("bad_arguments");
     if (call.length > LONGEST) throw new ConvexError("too_long");
     const link = await linkFor(ctx, key);
-    if ((await countOne(ctx, [{ name: "link", key: link.sessionId }, { name: "linksDay" }])) > 0) {
-      throw new ConvexError("too_many");
-    }
+    refuseIfWaits(await countCall(ctx, link.sessionId));
     const at = { office: await demoOffice(), past: pastOf(link), now: Date.now(), language, page };
     const { served, ...next } = step(callIn(call), { ...at, reply: replyIn(reply) });
     await keep(ctx, link, next);
@@ -99,7 +98,8 @@ async function linkFor(ctx: MutationCtx, key: string): Promise<Doc<"links">> {
   const known = await findLink(ctx, key);
   if (known) return known;
   if (await findSession(ctx, key)) throw new ConvexError("bad_key"); // It opens a visitor's page, and no link.
-  if ((await countOne(ctx, NEW_SESSION)) > 0) throw new ConvexError("too_many");
+  // New links have a count of their own, so that no app keeps visitors from the site.
+  refuseIfWaits(await countOne(ctx, [{ name: "newLink" }, { name: "newLinkDay" }]));
   const sessionId = await ctx.db.insert("sessions", { key, onDeviceOnly: false, revision: 0, createdAt: Date.now() });
   const id = await ctx.db.insert("links", { sessionId, past: JSON.stringify(NOTHING_YET), since: 0 });
   return (await ctx.db.get("links", id))!;
@@ -114,16 +114,31 @@ async function findLink(ctx: QueryCtx, key: string): Promise<Doc<"links"> | null
     .unique();
 }
 
+/** Every link has its own calls for a day. Only the ones beyond them are counted for all links together. */
+async function countCall(ctx: MutationCtx, sessionId: Id<"sessions">): Promise<number> {
+  const own: Limit = { name: "linkDay", key: sessionId };
+  const isOwn = (await waitFor(ctx, [own])) === 0;
+  return countOne(ctx, [{ name: "link", key: sessionId }, isOwn ? own : { name: "linksDay" }]);
+}
+
+function refuseIfWaits(ms: number): void {
+  if (ms > 0) throw new ConvexError(ms > MINUTE ? "used_up" : "too_many");
+}
+
 const pastOf = ({ past }: Doc<"links">): Past => JSON.parse(past);
 
-async function keep(ctx: MutationCtx, { _id, sessionId }: Doc<"links">, { past, events }: Omit<Step, "served">) {
-  await ctx.db.patch("links", _id, { past: JSON.stringify(past) });
-  await addEntries(ctx, sessionId, null, events);
+async function keep(ctx: MutationCtx, link: Doc<"links">, { past, events }: Omit<Step, "served">): Promise<void> {
+  const next = JSON.stringify(past);
+  if (next !== link.past) await ctx.db.patch("links", link._id, { past: next });
+  if (events.length > 0) await addEntries(ctx, link.sessionId, null, events);
 }
 
 /** A call as it came. The tools look at its input themselves. */
 function callIn(json: string): Call {
-  const call: unknown = JSON.parse(json);
+  // A program may cut a text in the middle of a letter. Convex would store such a half, but not give it to the page.
+  const call: unknown = JSON.parse(json, (_, value: unknown) =>
+    typeof value === "string" ? value.replace(/\p{Surrogate}/gu, "\uFFFD") : value,
+  );
   const { name, input } = (call ?? {}) as Partial<Call>;
   if (typeof name !== "string" || typeof input !== "object" || input === null) throw new ConvexError("bad_arguments");
   return { name, input: input as JsonObject };
@@ -148,6 +163,7 @@ function heldView({ id, action, decision, toSenderOf }: Asked, steps: readonly R
     to: action.to.map(nameOf).join("; "),
     subject,
     draft: body,
+    invoices: invoicesIn(action),
     rules,
     toSenderOf,
     covered: [...new Set(covered.map(({ kind }) => kind))],
