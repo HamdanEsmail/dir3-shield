@@ -63,7 +63,7 @@ def test_empty_too_long_unauthorised_and_failed_checks(caplog):
     failures = (
         ScoredEmail(Verdict(None, "error"), 1, 4100, None),
         ScoreNotFinite("the model's score is not finite"),
-        GuardUnavailable("guard_v1: the chat template changes the email's text"),
+        GuardUnavailable("small_guard: the chat template changes the email's text"),
     )
     for guard.answers in failures:
         assert check(TEXT) == (503, "guard_failed")
@@ -164,8 +164,8 @@ def test_serve_takes_its_token_from_the_environment(monkeypatch, tmp_path, serve
 
 def test_serve_says_in_one_line_why_it_cannot_start(monkeypatch, capsys, served):
     def load(models, cutoffs):
-        raise GuardUnavailable("guard_v1: no adapter recorded")
+        raise GuardUnavailable("small_guard: no adapter recorded")
 
     monkeypatch.setattr(service, "load_reference", load)
     assert service.main([]) == 1
-    assert capsys.readouterr().out == "guard_v1: no adapter recorded\n" and served == {}
+    assert capsys.readouterr().out == "small_guard: no adapter recorded\n" and served == {}

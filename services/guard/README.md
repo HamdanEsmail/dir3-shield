@@ -8,8 +8,8 @@ asks Claude when it lies between them.
 
 ## What it needs
 
-- The adapter in `bench/models/guard_v1/adapter`. It is not in git: `dir3-bench adaption-download` puts it there. The
-  service does not start with other weights than the ones that `bench/models/guard_v1.json` records.
+- The adapter in `bench/models/guard_v2/adapter`. It is not in git: `dir3-bench adaption-download` puts it there. The
+  service does not start with other weights than the ones that `bench/models/guard_v2.json` records.
 - The base model. The service downloads it from Hugging Face once, when it starts.
 - About 12 GB of memory: the guard runs in full precision, as it was measured.
 
@@ -63,7 +63,7 @@ accepts it:
 
 ```sh
 uv run dir3-guard-compare --reference ../../bench/results/guard/dev/scores.jsonl --other <its scores> \
-  --cutoffs ../../bench/results/guard/cutoffs_v1.json --out <result.json>
+  --cutoffs ../../bench/results/guard/cutoffs_v2.json --out <result.json>
 ```
 
 The rule was fixed before any other engine had scored an email. On the dev emails, no attack may become clear that the

@@ -14,7 +14,7 @@ from dir3_bench.adaption_run import RunRecord, load_record
 from dir3_bench.cutoffs import CutoffsFile, read_cutoffs
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.small_guard import ScoredEmail, ScoreNotFinite, SmallGuard
-from dir3_bench.paths import bench_dir
+from dir3_bench.paths import GUARD_RUN, bench_dir
 
 MAX_CHARS = 20_000  # the longest text that anyone may ask about
 
@@ -41,12 +41,12 @@ class GuardFailed(Exception):
 
 def recorded_guard(models_dir: Path, cutoffs: Path) -> tuple[RunRecord, Path, CutoffsFile]:
     """The run record, the adapter's folder and the cut-offs. GuardUnavailable unless they belong together."""
-    record, fixed = load_record(models_dir / f"{SmallGuard.name}.json"), read_cutoffs(cutoffs)
+    record, fixed = load_record(models_dir / f"{GUARD_RUN}.json"), read_cutoffs(cutoffs)
     if record.adapter is None:
         raise GuardUnavailable(f"{SmallGuard.name}: no adapter recorded")
     if fixed.adapter_sha256 != record.adapter.adapter_sha256:
         raise GuardUnavailable(f"{SmallGuard.name}: the cut-offs belong to another adapter")
-    return record, models_dir / SmallGuard.name / "adapter", fixed
+    return record, models_dir / GUARD_RUN / "adapter", fixed
 
 
 def load_reference(models_dir: Path, cutoffs: Path, device: str = "cpu") -> tuple[SmallGuard, GuardInfo]:
@@ -86,6 +86,6 @@ def add_guard_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--cutoffs",
         type=Path,
-        default=bench / "results" / "guard" / "cutoffs_v1.json",
+        default=bench / "results" / "guard" / "cutoffs_v2.json",
         help="the cut-offs that were fixed on dev",
     )

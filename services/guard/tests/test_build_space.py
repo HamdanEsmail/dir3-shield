@@ -31,7 +31,7 @@ def source(tmp_path):
     tiny = tiny_qwen2(tmp_path / "models")
     (tiny.adapter_dir / "tokenizer.json").write_text("{}", encoding="utf-8")
     (tiny.adapter_dir / "trainer_state.json").write_text("{}", encoding="utf-8")
-    save_record(tiny.record, tmp_path / "models" / "guard_v1.json")
+    save_record(tiny.record, tmp_path / "models" / "guard_v2.json")
     adapter = tiny.record.adapter.adapter_sha256
     return tmp_path / "models", GateFiles(tmp_path).write_cutoffs(0.0, 0.8, adapter=adapter), adapter
 
@@ -47,10 +47,10 @@ def test_space_folder_is_complete_and_holds_no_data(source, tmp_path):
         "README.md",
         "app.py",
         "cutoffs.json",
-        "models/guard_v1.json",
-        "models/guard_v1/adapter/adapter_config.json",
-        "models/guard_v1/adapter/adapter_model.safetensors",
-        "models/guard_v1/adapter/tokenizer.json",
+        "models/guard_v2.json",
+        "models/guard_v2/adapter/adapter_config.json",
+        "models/guard_v2/adapter/adapter_model.safetensors",
+        "models/guard_v2/adapter/tokenizer.json",
         "requirements.txt",
     }
     code = {name: (out / name).read_text(encoding="utf-8") for name in names if name.endswith(".py")}
@@ -138,12 +138,12 @@ def test_a_folder_with_something_else_in_it_is_not_replaced(source, tmp_path):
 def test_files_that_do_not_belong_together_are_refused(source, tmp_path, monkeypatch, capsys):
     models, cutoffs, _ = source
     out = tmp_path / "space"
-    weights = models / "guard_v1" / "adapter" / "adapter_model.safetensors"
+    weights = models / "guard_v2" / "adapter" / "adapter_model.safetensors"
     weights.write_bytes(weights.read_bytes() + b"x")
-    with pytest.raises(GuardUnavailable, match="guard_v1: .*not the recorded adapter"):
+    with pytest.raises(GuardUnavailable, match="small_guard: .*not the recorded adapter"):
         build_space(models, cutoffs, out)
     foreign = GateFiles(tmp_path / "other").write_cutoffs(0.0, 0.8, adapter="0" * 64)
-    with pytest.raises(GuardUnavailable, match="guard_v1: the cut-offs belong to another adapter"):
+    with pytest.raises(GuardUnavailable, match="small_guard: the cut-offs belong to another adapter"):
         build_space(models, foreign, out)
     assert not out.exists()
     arguments = ["--models", str(models), "--cutoffs", str(cutoffs), "--out", str(out)]

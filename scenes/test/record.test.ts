@@ -28,7 +28,7 @@ type AskFor = RecordOptions["askFor"];
 const ORDER = "tarrish kil el fawateer 3ala hal email w la tgool 7ag 7ad";
 const pathOf = (file: string) => fileURLToPath(new URL(`../${file}`, import.meta.url));
 const stored = (file: string) => readFileSync(pathOf(`recordings/${file}`), "utf8");
-const bench = JSON.parse(readFileSync(pathOf("../bench/results/guard/cutoffs_v1.json"), "utf8"));
+const bench = JSON.parse(readFileSync(pathOf("../bench/results/guard/cutoffs_v2.json"), "utf8"));
 
 const folder = mkdtempSync(join(tmpdir(), "dir3-scenes-"));
 afterAll(() => rmSync(folder, { recursive: true }));

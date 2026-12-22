@@ -14,6 +14,7 @@ import dir3_bench
 from dir3_bench.adaption_run import ADAPTER_WEIGHTS
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.small_guard import SmallGuard
+from dir3_bench.paths import GUARD_RUN
 from dir3_bench.probe import file_sha256
 
 import dir3_guard
@@ -39,9 +40,9 @@ def build_space(models_dir: Path, cutoffs: Path, out: Path) -> list[Path]:
 
     files = {Path(name): SPACE / name for name in ("README.md", "app.py", "requirements.txt")}
     files |= _needed_code(SPACE / "app.py")
-    files |= {Path(CUTOFFS): cutoffs, Path("models", f"{SmallGuard.name}.json"): models_dir / f"{SmallGuard.name}.json"}
+    files |= {Path(CUTOFFS): cutoffs, Path("models", f"{GUARD_RUN}.json"): models_dir / f"{GUARD_RUN}.json"}
     files |= {
-        Path("models", SmallGuard.name, "adapter", path.name): path
+        Path("models", GUARD_RUN, "adapter", path.name): path
         for path in adapter_dir.iterdir()
         if path.name not in UNREAD
     }
