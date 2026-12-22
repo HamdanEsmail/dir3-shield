@@ -49,6 +49,7 @@
   margin-top: 14px;
   font-size: 14px;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* A phone: the stamps under each other, each with its meaning beside it */

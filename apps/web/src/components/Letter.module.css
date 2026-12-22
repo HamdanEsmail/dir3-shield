@@ -25,10 +25,16 @@
   font: 500 20px/24px var(--font-letter);
 }
 
+/* In its own direction, but always beside its label */
 .rows dd > :first-child {
   min-width: 0;
   overflow-wrap: anywhere;
+  text-align: left;
   text-wrap: balance;
+}
+
+:global([dir="rtl"]) .rows dd > :first-child {
+  text-align: right;
 }
 
 .rows .other {

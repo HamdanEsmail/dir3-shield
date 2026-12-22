@@ -26,3 +26,9 @@ export function writingOf(text: string): Writing {
   }
   return balance > 1 ? "ar-Latn" : "en";
 }
+
+/** A number with hyphens, such as MP-7790, or an amount with its currency, such as AED 4,380. */
+const wholeNumber = /((?:[A-Za-z0-9]{1,6}-){1,2}\d{1,8}|\b[A-Z]{3} \d(?:[\d,.]{0,10}\d)?)/;
+
+/** The text in pieces. Every second piece is a number that no line should break: at its hyphen or its space it would. */
+export const inPieces = (text: string): string[] => text.split(wholeNumber);

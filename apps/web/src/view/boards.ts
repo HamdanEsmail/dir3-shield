@@ -247,7 +247,7 @@ export const boards: Record<
       body: [
         {
           kind: "plain",
-          text: `Dear Anbar Gifts team,\n\n${longWord} for your November order. Invoice MP-7790 for 400 gift boxes is attached. The total is AED 4,380, due on 21 January 2027. Our bank details have not changed.\n\nالفاتورة مرفقة بالعربية أيضاً، والمبلغ والموعد كما هما في النسخة الإنجليزية.\n\n`,
+          text: `Dear Anbar Gifts team,\n\n${longWord} for your November order. Invoice MP-7790 for 400 gift boxes is attached. The total is AED 4,380, due on 21 January 2027. Our bank details have not changed. The invoice is attached in Arabic, too, with the same total and the same date.\n\nالفاتورة مرفقة بالعربية أيضاً، بالمبلغ نفسه والتاريخ نفسه.\n\n`,
         },
         { kind: "flagged", text: order },
         {

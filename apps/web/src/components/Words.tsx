@@ -1,17 +1,14 @@
-import { writingOf } from "@/view/writing";
+import { inPieces, writingOf } from "@/view/writing";
 import styles from "./Words.module.css";
 
-/** A number with hyphens, such as MP-7790. It stays in one piece; a line would break at its hyphen. */
-const number = /((?:[A-Za-z0-9]{1,6}-){1,2}\d{1,8})/;
-
 export const wholeNumbers = (text: string) =>
-  text.split(number).map((part, i) =>
+  inPieces(text).map((piece, i) =>
     i % 2 ? (
       <span key={i} className={styles.whole}>
-        {part}
+        {piece}
       </span>
     ) : (
-      part
+      piece
     ),
   );
 
