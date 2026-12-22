@@ -127,7 +127,7 @@ npx convex dev --once
 npm run dev                     # http://localhost:3000/en
 ```
 
-The scenes then play from recorded answers. "Try it" needs a guard or a key for Claude: `npx convex env set ANTHROPIC_API_KEY`. All settings are in [`convex.config.ts`](apps/web/convex/convex.config.ts). On other systems, `npx convex dev` offers a free account instead of the local backend. `tools/local-backend.sh stop` ends it.
+The scenes then play from recorded answers. "Try it" needs the guard or a key for Claude (`npx convex env set ANTHROPIC_API_KEY`): without them nobody can check an email, so each one is stopped. All settings are in [`convex.config.ts`](apps/web/convex/convex.config.ts). `tools/local-backend.sh stop` ends the backend. On other systems, `npx convex dev` offers a free Convex account in its place.
 
 | Command | What it checks |
 |---|---|
