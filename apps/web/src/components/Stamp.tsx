@@ -14,6 +14,9 @@ const arabic: Record<StampState, { size: number; line: number }> = {
   stopped: { size: 77, line: 98.5 },
 };
 
+/** The size of the name over the word, as in Stamp.module.css. */
+const NAME = 14;
+
 /** An ink stamp with its word in both languages, the same stamp on both sides of the page. `at` is the time of the check. */
 export function Stamp({ state, at }: { state: StampState; at?: string }) {
   const ink = useId();
@@ -39,9 +42,11 @@ export function Stamp({ state, at }: { state: StampState; at?: string }) {
           <path className={styles.frame} d={path} />
           {/* The inner line is the same shape, about 10 units further in. */}
           <path className={styles.inner} d={path} transform={`translate(${width / 2} ${height / 2}) scale(0.93 0.885) translate(${-width / 2} ${-height / 2})`} />
-          <text className={styles.name} x="150" y="38">
-            Dir3 <tspan lang="ar">درع</tspan>
+          <text className={styles.name} x="152" y="38">
+            Dir3
           </text>
+          {/* As large as the letters beside it. */}
+          <path role="img" aria-label="درع" d={look.word.path} transform={`translate(157 38) scale(${NAME / look.word.em})`} />
           <text className={styles.arabic} x="150" y={arabic[state].line} fontSize={arabic[state].size} lang="ar">
             {stringsFor("ar").state[state]}
           </text>

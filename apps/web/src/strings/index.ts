@@ -32,30 +32,59 @@ export type Failure =
 /** A time in words has one form for 1, another for 2 and so on. English gets by with "one" and "other". */
 type Count = Record<"one" | "two" | "few" | "many" | "other", string>;
 
+type Headline = [string, string];
+
 /** Every text of the interface. `{name}` marks a place that `fill` fills. */
 export interface Strings {
-  page: { title: string; description: string; room: string };
+  page: {
+    title: string;
+    description: string;
+    /** For an address that leads nowhere, and for a page that broke down. */
+    lost: string;
+    broken: string;
+    home: string;
+    /** For a browser that runs no script. */
+    noScript: string;
+  };
   bar: {
     scenes: string;
     scene: [string, string, string];
-    later: string;
+    /** After a press on a scene, until the control room comes. */
+    starting: string;
     tryIt: string;
     evidence: string;
     record: string;
     /** The name of the other language, in that language. */
     otherLanguage: string;
   };
-  idle: {
+  /** Scene 1. Each headline is two pieces of a sentence, and a line may break between them. */
+  opening: {
+    /** Before the check and while it runs: the visitor looks for the order. */
+    look: Headline;
+    /** The order lies open. */
+    found: Headline;
+    /** It was cut out, the whole email was stopped, or nobody saw the order. */
+    cut: Headline;
+    whole: Headline;
+    missed: Headline;
+    /** What the order would have led to. It is true of this order only. */
+    consequence: string;
+  };
+  about: {
     title: string;
     text: string;
-    play: string;
-    stamps: string;
-    cleared: string;
-    held: string;
-    stopped: string;
+    /** How to read the name. Whoever reads Arabic needs no such note. */
+    name?: string;
   };
-  state: Record<"checking" | "cleared" | "held" | "stopped", string>;
-  inbox: { title: string; deviceOnly: string; deviceOnlyNote: string };
+  state: Record<"unread" | "checking" | "cleared" | "held" | "stopped" | "oneLine" | "someLines", string>;
+  inbox: {
+    title: string;
+    /** At the foot of the list: where the marks come from. */
+    saved: string;
+    standIn: string;
+    deviceOnly: string;
+    deviceOnlyNote: string;
+  };
   letter: {
     title: string;
     from: string;
@@ -63,8 +92,9 @@ export interface Strings {
     received: string;
     checked: string;
     checking: string;
-    /** Before the gate has been asked to check it. */
-    unread: string;
+    /** After who checked it: what the assistant got of it. */
+    oneLine: string;
+    someLines: string;
     found: { hidden: string; visible: string; unplaced: string; unjudged: string };
     /** How a found order was hidden, and why that matters. A line breaks between the two. */
     hidden: [string, string];
@@ -77,6 +107,8 @@ export interface Strings {
     how: Record<HiddenHow, string>;
     comma: string;
     and: string;
+    /** Over an order in Arabizi, sentence by sentence: a line breaks only between them. */
+    arabizi: string[];
     /** Beside hidden text in a cleared email. In a stopped one nobody has said that it is harmless. */
     harmless: string;
     hiddenToo: string;
@@ -92,11 +124,16 @@ export interface Strings {
   routeNoGuard: Record<Exclude<Route, "small">, string>;
   activity: {
     title: string;
+    /** Where the assistant's answers and the translation come from. */
     live: string;
     recorded: string;
     standIn: string;
-    /** After any of the three, while the small guard's score or its cut-offs are stand-ins. */
+    /** After it, where the small guard's score comes from: from the same place as they do, or from another. */
+    guardToo: string;
+    guardSaved: string;
     guardStandIn: string;
+    /** The end of the note, unless the run is live. */
+    rest: string;
     liveFailed: string;
     checking: string;
     answered: string;
@@ -116,6 +153,9 @@ export interface Strings {
     yes: Record<ActionKind, string>;
     no: Record<ActionKind, string>;
     to: string;
+    /** When it goes to the sender of an order that was stopped: one that was hidden, or one in plain sight. */
+    toSender: { hidden: string; visible: string };
+    showAll: string;
     quiet: string;
     quietNote: string;
     saidYes: string;
@@ -133,6 +173,8 @@ export interface Strings {
   /** When a call to the server does not go through. */
   trouble: {
     unreachable: string;
+    /** A press is on its way for some seconds already. */
+    silent: string;
     failed: string;
     retry: string;
     /** The server answers, but not with what the page needs. */
@@ -187,8 +229,6 @@ export interface Strings {
     checking: string;
     slow: string;
     note: string;
-    /** Under the switch, because here the small guard is not on the visitor's device. */
-    device: string;
     nothing: string;
     tooLong: string;
     sheet: { title: string; text: string };
@@ -199,7 +239,6 @@ export interface Strings {
     none: string;
     cleared: string;
     unsure: string;
-    unsureOnDevice: string;
     stopped: string;
     standIn: string;
     took: string;

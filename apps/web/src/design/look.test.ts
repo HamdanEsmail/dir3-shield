@@ -22,7 +22,7 @@ test("no colour, font name, radius or stamp path outside look.ts", () => {
     expect(text, name).not.toMatch(colour);
     expect(text, name).not.toMatch(fontName);
     expect(text, name).not.toMatch(/border(-\w+)*-radius:(?!\s*(var\(--radius-|50%))/);
-    for (const { path } of Object.values(look.stamp)) expect(text, name).not.toContain(path);
+    for (const { path } of [...Object.values(look.stamp), look.word]) expect(text, name).not.toContain(path);
   }
 });
 
@@ -33,10 +33,20 @@ test("the paper files hold lines only; their colours come from look.ts", () => {
 });
 
 test("every value of the look reaches the page as a variable", () => {
-  const variables = cssVariables(look);
-  for (const [name, value] of Object.entries(look.colour)) expect(variables).toHaveProperty([`--${cssName(name)}`], value);
-  for (const [name, value] of Object.entries(look.font)) expect(variables).toHaveProperty([`--font-${name}`], value);
-  for (const value of Object.values(variables)) expect(value).not.toBe("");
+  for (const locale of ["en", "ar"] as const) {
+    const variables = cssVariables(look, locale);
+    for (const [name, value] of Object.entries(look.colour)) expect(variables).toHaveProperty([`--${cssName(name)}`], value);
+    for (const [name, value] of Object.entries(look.font)) expect(variables).toHaveProperty([`--font-${name}`], value);
+    for (const [name, ms] of Object.entries(look.motion)) expect(variables).toHaveProperty([`--motion-${name}`], `${ms}ms`);
+    const { font, gap, less } = look.heading[locale];
+    expect(variables).toMatchObject({ "--font-heading": font, "--heading-gap": gap, "--heading-less": less });
+    for (const value of Object.values(variables)) expect(value).not.toBe("");
+  }
+});
+
+test("Reem Kufi writes the stamps and the English headings, and no other Arabic", () => {
+  expect(look.heading.en.font).toBe(look.font.stamp);
+  expect(look.heading.ar.font).toBe(look.font.interface);
 });
 
 const cssName = (name: string) => name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);

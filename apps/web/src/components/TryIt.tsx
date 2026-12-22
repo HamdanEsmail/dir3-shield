@@ -190,7 +190,6 @@ export function TryIt({
                   turnDeviceOnly(on);
                 }}
               />
-              <p>{s.device}</p>
             </div>
           </fieldset>
         </div>
@@ -201,7 +200,6 @@ export function TryIt({
             <ScoreScale
               check={result.letter.check}
               ms={result.ms}
-              deviceOnly={result.deviceOnly}
               standIn={standIn}
               locale={locale}
             />
@@ -238,6 +236,7 @@ function Sheet({
       body: segments(clean, null, "body"),
       how: [],
       placed: false,
+      withheld: "everything",
       meaning: null,
       meaningSource: null,
       check: null,

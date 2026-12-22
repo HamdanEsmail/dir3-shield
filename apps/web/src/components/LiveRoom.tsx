@@ -3,44 +3,30 @@
 import { useMutation } from "convex/react";
 import { useEffect, useRef, useState } from "react";
 import { useDeviceOnly, useSession, useView } from "@/live/useSession";
+import { useShow } from "@/live/useShow";
 import type { Locale } from "@/strings";
-import type { ControlRoomView, InboxItem } from "@/view/types";
+import type { Opening } from "@/view/types";
 import { api } from "../../convex/_generated/api";
 import { ControlRoom } from "./ControlRoom";
 import { Notice } from "./Notice";
 
-/** What is on the page before the server has answered: the emails, which nobody has called clear yet. */
-const unanswered = (inbox: InboxItem[]): ControlRoomView => ({
-  phase: "idle",
-  scene: null,
-  mode: null,
-  standIn: false,
-  notice: null,
-  failure: null,
-  onDeviceOnly: false,
-  inbox,
-  letter: null,
-  steps: [],
-  question: null,
-  seals: [],
-});
-
 /** The control room with the server behind it. */
 export function LiveRoom({
   locale,
-  inbox,
+  opening,
   standIn,
 }: {
   locale: Locale;
-  inbox: InboxItem[];
+  /** What is on the page before the server has answered. */
+  opening: Opening;
   /** Whose saved answers were written by hand for testing. */
   standIn: { assistant: boolean; guard: boolean };
 }) {
   const session = useSession();
   const { key, attempt, isBusy, play } = session;
   const { kept, broken } = useView(session);
-  const view = kept ?? unanswered(inbox);
-  const questionId = view.question?.id ?? null;
+  const stage = useShow(kept ?? null, isBusy("play"), opening);
+  const questionId = stage.question?.id ?? null;
 
   const turnDeviceOnly = useDeviceOnly(session);
   const answer = useMutation(api.runs.answer);
@@ -48,20 +34,20 @@ export function LiveRoom({
   // It was said of the question before this one.
   if (late && questionId) setLate(false);
 
-  // A question that opens gets the focus: that is where the keyboard is needed, and a screen reader reads it out.
-  const before = useRef<string | null>(undefined);
+  // A question that comes up gets the focus: that is where the keyboard is needed, and a screen reader reads it out. One
+  // that the page has brought with it does not: there the visitor begins at the top.
+  const before = useRef({ at: stage.at, questionId });
   useEffect(() => {
-    if (!kept) return;
-    const opened = before.current !== undefined && questionId !== null && questionId !== before.current;
-    before.current = questionId;
+    const cameUp = questionId !== null && questionId !== before.current.questionId && before.current.at !== "unread";
+    before.current = { at: stage.at, questionId };
     const typing = document.activeElement?.matches("textarea, input:not([type=checkbox], [type=radio])");
-    if (opened && !typing) document.getElementById("question")?.focus();
-  }, [kept, questionId]);
+    if (cameUp && !typing) document.getElementById("question")?.focus();
+  }, [stage.at, questionId]);
 
   return (
     <ControlRoom
-      // `view.standIn` counts the guard's scores in. Here the page can tell the two apart.
-      view={{ ...view, standIn: view.mode === "recorded" && standIn.assistant }}
+      // The server counts the guard's scores in. Here the page can tell the two apart.
+      stage={{ ...stage, standIn: stage.mode === "recorded" && standIn.assistant }}
       locale={locale}
       guardStandIn={standIn.guard}
       notice={<Notice session={session} broken={broken} locale={locale} />}

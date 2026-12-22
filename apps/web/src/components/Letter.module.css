@@ -49,6 +49,11 @@
   font: 400 14px/24px var(--font-interface);
 }
 
+.rows mark {
+  background: none;
+  color: var(--stop);
+}
+
 /* The body */
 
 .body {
@@ -66,11 +71,16 @@
   margin-top: 9px;
 }
 
+.body > .unnoticed {
+  font-size: 1px;
+  line-height: 1px;
+  color: var(--paper);
+}
+
 /* The find: the full width of the paper, in the place where the line was hidden */
 
 .strip {
-  display: grid;
-  grid-template-rows: 1fr;
+  position: relative;
   margin: 14px calc(-1 * var(--side)) 0;
   background: var(--stop-tint);
   border-block: 1.5px solid var(--stop);
@@ -81,26 +91,15 @@
 }
 
 .fold {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+/* It has no height of its own, or the fold would never be closed. */
+.fold > * {
+  min-width: 0;
   min-height: 0;
   overflow: clip;
-}
-
-.inside {
-  padding: 14px var(--side) 15px;
-  scroll-margin-block: 20px;
-}
-
-/* Below 1200 px the question will cover the lower edge. */
-@media (width < 1200px) {
-  .inside {
-    scroll-margin-bottom: 170px;
-  }
-}
-
-@media (width < 800px) {
-  .inside {
-    scroll-margin-bottom: 290px;
-  }
 }
 
 .head {
@@ -109,6 +108,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 2px 16px;
+  padding: 14px var(--side) 0;
 }
 
 .head h3 {
@@ -122,56 +122,84 @@
   color: var(--soft);
 }
 
-.head p span {
+.head p span,
+.writing span {
   display: inline-block;
 }
 
-.strip mark,
-.rows mark {
-  background: none;
-  color: var(--stop);
-}
-
-.order {
-  margin: 7px 0 5px;
-  font: 600 27px/33px var(--font-letter);
+/* The order and the note over it begin where the letter's own lines begin. */
+.line {
+  padding-inline: var(--side);
   text-align: left;
-  overflow-wrap: anywhere;
 }
 
-:global([dir="rtl"]) .order {
+.line[dir="rtl"] {
   text-align: right;
 }
 
+.writing {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--soft);
+}
+
+.order {
+  padding: 4px 0 6px;
+  font: 600 27px/33px var(--font-letter);
+  color: var(--stop);
+  overflow-wrap: anywhere;
+}
+
+.order mark {
+  background: none;
+  color: inherit;
+}
+
+/* What it says, and beside it the place where the stamp comes down */
+
+.told {
+  padding: 0 var(--side) 16px;
+}
+
+.told[data-stamped] {
+  min-height: 162px;
+}
+
+.told[data-stamped] > div {
+  max-width: 380px;
+}
+
 .meaning {
-  font-size: 17px;
-  line-height: 26px;
+  font-size: 21px;
+  line-height: 28px;
   font-weight: 600;
   text-wrap: balance;
 }
 
-.otherMeaning {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 16px;
+.consequence {
+  margin-top: 6px;
+  text-wrap: balance;
+}
+
+.translation {
+  margin-top: 10px;
   line-height: 24px;
   color: var(--soft);
 }
 
-/* Below the order and its meaning, also when it takes two lines */
-.otherMeaning > :first-child {
+.translation > [dir] {
   text-align: left;
   text-wrap: balance;
 }
 
-:global([dir="rtl"]) .otherMeaning > :first-child {
+.strip[dir="rtl"] .translation > [dir] {
   text-align: right;
 }
 
 .by {
   font-size: 13px;
+  line-height: 20px;
 }
 
 .saved {
@@ -192,19 +220,28 @@
   color: var(--soft);
 }
 
-:global([dir="rtl"]) .hidden {
+.hidden[dir="rtl"] {
   text-align: right;
 }
 
-/* The last lines and the stamp, side by side when they fit */
+/* The stamp: on the edge of the strip, or in its place beside the last lines */
+
+.strip > .stamp {
+  --stamp-width: 246px;
+  position: absolute;
+  inset-block-end: -8px;
+  inset-inline-end: calc(var(--side) - 12px);
+}
 
 .end {
+  --place: 144px;
   display: flex;
   flex-wrap: wrap;
+  align-items: start;
   justify-content: space-between;
   gap: 0 24px;
   margin-top: 13px;
-  padding-bottom: 12px;
+  padding-bottom: 14px;
 }
 
 .end > p {
@@ -216,19 +253,58 @@
   margin-inline: auto -8px;
 }
 
-/* Right under the find the stamp reaches over its edge: it closes that line. */
-.body:has(> .strip:last-child) + .end .place {
-  margin-top: -14px;
+/* It is taller than its place, and nothing moves when it comes. */
+.place > .stamp {
+  margin-block: -14px;
 }
 
-/* The place for the stamp, as tall as the stamp will be there. */
-.checking {
+.box {
   display: grid;
   place-items: center;
   width: 272px;
-  height: 144px;
+  height: var(--place);
   border: 1.5px dashed color-mix(in srgb, var(--soft) 70%, var(--paper));
   color: var(--soft);
+}
+
+.check {
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check:hover {
+  background: color-mix(in srgb, var(--ink) 88%, var(--paper));
+}
+
+/* Pressed: the place waits for the stamp, and says so. */
+.check[aria-disabled="true"] {
+  border-color: transparent;
+  background: none;
+  color: var(--soft);
+  font-weight: 400;
+  opacity: 1;
+}
+
+/* A low window: closer lines, as on a phone */
+@media (width >= 800px) and (height < 800px) {
+  .rows > div {
+    padding: 3px 0 4px;
+  }
+
+  .rows dd {
+    line-height: 23px;
+  }
+
+  .body {
+    margin-top: 10px;
+  }
 }
 
 /* A phone */
@@ -238,16 +314,18 @@
     padding: 3px 0 4px;
   }
 
+  .rows [data-row="received"],
+  .rows .outcome,
+  .rows .other {
+    display: none;
+  }
+
   .rows dt {
     width: 70px;
   }
 
   .rows dd {
     line-height: 23px;
-  }
-
-  .rows .other {
-    display: none;
   }
 
   .body {
@@ -264,28 +342,130 @@
     margin-top: 11px;
   }
 
+  .head {
+    padding-top: 11px;
+  }
+
+  .order {
+    font-size: 25px;
+    line-height: 30px;
+  }
+
+  .told[data-stamped] > div {
+    max-width: none;
+  }
+
+  .meaning {
+    font-size: 18px;
+  }
+
+  .told[data-stamped] .translation {
+    min-height: 92px;
+    padding-inline-end: 176px;
+  }
+
+  .strip > .stamp {
+    --stamp-width: 180px;
+    inset-block-end: -10px;
+    inset-inline-end: 8px;
+  }
+
+  .end {
+    --place: 104px;
+    gap: 0 12px;
+  }
+
   .place {
     margin-inline-end: 0;
   }
 
-  .body:has(> .strip:last-child) + .end .place {
-    margin-top: -4px;
+  .place > .stamp {
+    --stamp-width: 196px;
+    margin-block: -10px;
+  }
+
+  .box {
+    width: 196px;
+  }
+
+  .check {
+    padding: 0 18px;
   }
 }
 
+/* The line itself comes out of the one pixel in which it was hidden, and then the words unfold around it. */
 @media (prefers-reduced-motion: no-preference) {
-  .strip {
-    animation: unfold 320ms cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  .strip[data-unfolds] {
+    animation: open var(--motion-strip) linear backwards;
   }
 
-  .place > div {
-    animation: land 180ms cubic-bezier(0.5, 0, 0.9, 0.5) 320ms backwards;
+  .strip[data-unfolds] .fold:has(.order) {
+    animation: unfold calc(var(--motion-strip) * 0.62) cubic-bezier(0.55, 0, 0.3, 1) backwards;
+  }
+
+  .strip[data-unfolds] .order {
+    transform-origin: 0 0;
+    animation: grow calc(var(--motion-strip) * 0.62) cubic-bezier(0.55, 0, 0.3, 1) backwards;
+  }
+
+  .strip[data-unfolds] .line[dir="rtl"] .order {
+    transform-origin: 100% 0;
+  }
+
+  .strip[data-unfolds] .fold:not(:has(.order)) {
+    animation: unfold calc(var(--motion-strip) * 0.6) cubic-bezier(0.4, 0, 0.1, 1) calc(var(--motion-strip) * 0.4) backwards;
+  }
+
+  .end[data-gives-way] {
+    animation: give-way calc(var(--motion-strip) * 0.6) cubic-bezier(0.4, 0, 0.1, 1) calc(var(--motion-strip) * 0.4) backwards;
+  }
+
+  .stamp[data-lands] > * {
+    animation: land var(--motion-stamp) cubic-bezier(0.5, 0, 0.9, 0.5) backwards;
+  }
+
+  .stamp[data-lands][data-alone] > * {
+    animation-delay: calc(var(--motion-strip) + 300ms);
+  }
+}
+
+@keyframes open {
+  from {
+    margin-top: 7px;
+    border-color: var(--paper);
+    background: var(--paper);
+  }
+
+  20% {
+    border-color: var(--stop);
+    background: var(--stop-tint);
+  }
+
+  60% {
+    margin-top: 7px;
   }
 }
 
 @keyframes unfold {
   from {
     grid-template-rows: 0fr;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0.037);
+    color: var(--paper);
+  }
+
+  20% {
+    color: var(--stop);
+  }
+}
+
+@keyframes give-way {
+  from {
+    min-height: calc(var(--place) + 28px);
   }
 }
 

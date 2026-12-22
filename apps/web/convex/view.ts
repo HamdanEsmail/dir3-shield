@@ -1,16 +1,18 @@
 // What the browser gets to see, and how an email that the gate has read is stored for it.
 
-import type { Question, RunState } from "@dir3/assistant/types";
+import type { RunState } from "@dir3/assistant/types";
 import { cleanEmail } from "@dir3/gate/clean";
 import type { Reading } from "@dir3/gate/gate";
-import { safeEmail, segments } from "@dir3/gate/passages";
-import { bothWays } from "@dir3/gate/style";
-import type { Contact, RawEmail } from "@dir3/gate/types";
-import { answers, contacts, cutoffs, inbox, scene1, scores } from "@dir3/scenes";
+import { NOTICE_PASSAGE, safeEmail } from "@dir3/gate/passages";
+import type { RawEmail, SafeEmail } from "@dir3/gate/types";
+import { answers, cutoffs, inbox, scene1, scores } from "@dir3/scenes";
+import { inboxItem, letterView, nameOf } from "../src/view/mail";
 import type { ControlRoomView, InboxItem, LetterView, QuestionView } from "../src/view/types";
 import type { Doc } from "./_generated/dataModel";
 import type { QueryCtx } from "./_generated/server";
 import { newestEntries, stepsOfRun } from "./record";
+
+export { letterView };
 
 /** Every email of the site, the newest on top. */
 export const emails = [scene1.email, ...inbox];
@@ -27,6 +29,7 @@ export async function controlRoom(ctx: QueryCtx, { _id, onDeviceOnly }: Doc<"ses
   const readings = await readingsOf(ctx, _id);
   const sceneReading = readings.find(({ emailId }) => emailId === scene1.email.id);
   return {
+    run: run && run.revision,
     phase: state ? PHASE[state.status] : "idle",
     scene: run ? 1 : null,
     mode: run ? run.mode : null,
@@ -36,15 +39,11 @@ export async function controlRoom(ctx: QueryCtx, { _id, onDeviceOnly }: Doc<"ses
     onDeviceOnly,
     inbox: emails.flatMap((email): InboxItem[] => {
       const reading = readings.find(({ emailId }) => emailId === email.id);
-      if (!reading) return [];
-      const { id: emailId, receivedAt, subject, meaning, from } = email;
-      const contact = contactAt(from.address);
-      const name = contact ? (contact.company ?? contact.name) : from.name || from.address;
-      return [{ emailId, receivedAt, from: name, subject, meaning, state: reading.state }];
+      return reading ? [inboxItem(email, reading.state, linesCutOf(reading))] : [];
     }),
-    letter: sceneReading ? JSON.parse(sceneReading.letter) : null,
+    letter: sceneReading ? letterOf(sceneReading) : null,
     steps: state ? await stepsOfRun(ctx, state.runId) : [],
-    question: state?.question ? questionView(state.question) : null,
+    question: state && questionView(state, readings),
     seals: await newestEntries(ctx, _id, 3),
   };
 }
@@ -74,36 +73,35 @@ export function readingRow(email: RawEmail, reading: Reading | null) {
   };
 }
 
-/** An email as the page shows it: all of it, hidden text included. Without a reading it is still being checked. */
-export function letterView(email: RawEmail, reading: Reading | null): LetterView {
-  const clean = reading ? reading.clean : cleanEmail(email);
-  const place = reading ? reading.place : null;
-  const inPlace = place ? clean.hidden.filter(({ range }) => range.start < place.end && place.start < range.end) : [];
-  return {
-    emailId: email.id,
-    from: nameOf(email.from.address),
-    receivedAt: email.receivedAt,
-    subject: segments(clean, place, "subject"),
-    body: segments(clean, place, "body"),
-    how: inPlace.map(({ how }) => how).reduce(bothWays, []),
-    placed: place !== null,
-    meaning: reading ? reading.meaning : null,
-    meaningSource: reading ? reading.meaningSource : null,
-    check: reading && reading.check,
-  };
+/** The letter as it was stored. Of some emails only the outcome is kept, and then it is null. */
+const letterOf = ({ letter }: Doc<"readings">): LetterView | null => JSON.parse(letter);
+
+/** How many lines were cut out of an email whose rest the assistant may read; 0 also when nobody can tell any more. */
+function linesCutOf(reading: Doc<"readings">): number {
+  const letter = letterOf(reading);
+  if (reading.state !== "stopped" || !letter || letter.withheld === "everything") return 0;
+  const { subject, body } = letter;
+  const found = [...subject, ...body].flatMap(({ kind, text }) => (kind === "flagged" ? text.split("\n") : []));
+  // The letter marks one place. The gate cuts out every other copy of the same words, too.
+  const notices = (JSON.parse(reading.safe) as SafeEmail).body.split(NOTICE_PASSAGE).length - 1;
+  return Math.max(found.filter((line) => line.trim() !== "").length, notices);
 }
 
 /** What would go out: the text of the decision, in which private data is masked. */
-function questionView({ id, action, decision }: Question): QuestionView {
+function questionView({ question, flaggedEmailIds }: StoredState, readings: Doc<"readings">[]): QuestionView | null {
+  if (!question) return null;
+  const { id, action, decision } = question;
   const { subject, body: draft, rules } = decision;
-  return { id, action: action.kind, to: action.to.map(nameOf).join("; "), subject, draft, rules };
-}
 
-const contactAt = (address: string): Contact | undefined => contacts.find((contact) => contact.address === address);
-
-/** "Rania Haddad, Mawj Packaging" for a contact. Anyone can claim a name, so of a stranger only the address counts. */
-function nameOf(address: string): string {
-  const contact = contactAt(address);
-  if (!contact) return address;
-  return contact.company ? `${contact.name}, ${contact.company}` : contact.name;
+  const to = action.to.map((address) => address.toLowerCase());
+  const theirs = emails.filter(({ id, from }) => flaggedEmailIds.includes(id) && to.includes(from.address.toLowerCase()));
+  const orders = theirs.flatMap((email): ("hidden" | "visible")[] => {
+    const reading = readings.find(({ emailId }) => emailId === email.id);
+    const { check, how } = (reading && letterOf(reading)) ?? letterView(email, null);
+    // An email that nobody could judge is stopped as well, but then no one has found an order in it.
+    if (check?.route !== "small" && check?.route !== "judge") return [];
+    return [how.length > 0 ? "hidden" : "visible"];
+  });
+  const toSenderOf = orders.find((order) => order === "hidden") ?? orders[0] ?? null;
+  return { id, action: action.kind, to: action.to.map(nameOf).join("; "), subject, draft, rules, toSenderOf };
 }

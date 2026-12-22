@@ -1,25 +1,29 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } from "react";
+import { look } from "@/design/look";
+import { isCalm } from "@/live/calm";
 import { type Locale, stringsFor } from "@/strings";
-import type { ControlRoomView } from "@/view/types";
+import type { Stage } from "@/view/show";
+import type { SceneNumber } from "@/view/types";
 import { Activity } from "./Activity";
 import styles from "./ControlRoom.module.css";
-import { Cover } from "./Cover";
 import { Desk } from "./Desk";
+import { Headline } from "./Headline";
 import { Inbox } from "./Inbox";
 import { Letter } from "./Letter";
 import { RecordStrip } from "./RecordStrip";
 import { TopBar } from "./TopBar";
+import { bringIntoView } from "./scroll";
 
 /**
- * The whole screen, drawn from one view. The source has the order of a phone: the owner's question
- * before everything else, then the letter, what the assistant did, the record and the inbox.
+ * The whole screen at one moment. The source has the order in which things come about: the question over the letter, the
+ * letter, what the assistant did with it, what it asks the owner, the record, and then the other emails.
  */
 export function ControlRoom({
-  view,
+  stage,
   locale,
-  guardStandIn = view.standIn,
+  guardStandIn = stage.standIn,
   notice,
   busy,
   late,
@@ -27,60 +31,81 @@ export function ControlRoom({
   onAnswer,
   onDeviceOnly,
 }: {
-  view: ControlRoomView;
+  stage: Stage;
   locale: Locale;
-  /** Whether the small guard's saved scores were written by hand, as `view.standIn` tells it of the whole run. */
+  /** Whether the small guard's saved scores were written by hand, as `stage.standIn` tells it of the assistant's answers. */
   guardStandIn?: boolean;
   /** Stands under the top bar when something did not go through. */
   notice?: ReactNode;
   /** Whether an answer is on its way, and whether the last one came too late. */
   busy?: boolean;
   late?: boolean;
-  onPlay(scene: 1): void;
+  onPlay(scene: SceneNumber): void;
   onAnswer(questionId: string, answer: "yes" | "no"): void;
   onDeviceOnly(on: boolean): void;
 }) {
-  const { letter, seals, steps } = view;
-  const checked = steps.find(({ kind }) => kind === "email_stopped" || kind === "email_cleared");
+  const { letter, at, live, question } = stage;
+
+  // Whoever plays the scene again from further down sees it from its start.
+  const headline = useRef<HTMLDivElement>(null);
+  const begins = live && at === "checking";
+  useEffect(() => {
+    if (begins && headline.current!.getBoundingClientRect().bottom < 0) bringIntoView(headline.current!);
+  }, [begins]);
+
+  const desk = useRef<HTMLDivElement>(null);
+  const record = useRef<HTMLDivElement>(null);
+  useSlide(desk, record);
+
+  // On small screens the question comes up from the lower edge. It does not cover what the visitor has just read.
+  const isAsking = live && question !== null;
+  useEffect(() => {
+    const find = document.querySelector("[data-find]");
+    if (!isAsking || !find || getComputedStyle(desk.current!).position !== "sticky") return;
+    const { top, bottom } = find.getBoundingClientRect();
+    if (bottom > 0 && top < innerHeight) bringIntoView(find, { covered: desk.current!.offsetHeight });
+  }, [isAsking]);
 
   return (
     <div className={styles.room}>
-      <TopBar locale={locale} scene={view.scene} onPlay={onPlay} />
+      <TopBar locale={locale} scene={stage.scene} onPlay={onPlay} />
       {notice}
       <main className={styles.main}>
-        <h1 className="unseen">{stringsFor(locale).page.room}</h1>
         <div className={styles.wide}>
-          <div className={styles.desk}>
-            <Desk view={view} locale={locale} busy={busy} late={late} onAnswer={onAnswer} onPlay={onPlay} />
-          </div>
-          <div className={styles.letter}>
-            {letter ? (
-              <Letter
-                key={letter.emailId}
-                letter={letter}
-                locale={locale}
-                checkedAt={checked?.at}
-                // A saved translation is missing only when the switch was on as the gate read the email.
-                deviceOnly={view.mode === "recorded"}
-                standIn={view.standIn}
-                guardStandIn={guardStandIn}
-              />
-            ) : (
-              <Cover locale={locale} onPlay={onPlay} />
-            )}
-          </div>
-          <div className={styles.activity}>
-            <Activity view={view} locale={locale} guardStandIn={guardStandIn} />
-          </div>
-          <div className={styles.record}>
-            <RecordStrip seals={seals} locale={locale} />
+          <Headline ref={headline} stage={stage} locale={locale} />
+          <div className={styles.columns}>
+            <div className={styles.column}>
+              <div className={styles.letter}>
+                <Letter
+                  key={letter.emailId}
+                  letter={letter}
+                  locale={locale}
+                  checkedAt={stage.checkedAt ?? undefined}
+                  scene={{ at, live, consequence: stringsFor(locale).opening.consequence, onCheck: () => onPlay(1) }}
+                  // A saved translation is missing only when the switch was on as Dir3 read the email.
+                  deviceOnly={stage.mode === "recorded"}
+                />
+              </div>
+              <div className={styles.activity}>
+                <Activity stage={stage} locale={locale} guardStandIn={guardStandIn} />
+              </div>
+            </div>
+            <div className={styles.column}>
+              <div ref={desk} className={styles.desk}>
+                <Desk stage={stage} locale={locale} busy={busy} late={late} onAnswer={onAnswer} onPlay={onPlay} />
+              </div>
+              <div ref={record} className={styles.record}>
+                <RecordStrip seals={stage.seals} live={live} locale={locale} />
+              </div>
+            </div>
           </div>
         </div>
         <div className={styles.inbox}>
           <Inbox
-            inbox={view.inbox}
-            openId={letter?.emailId ?? null}
-            deviceOnly={view.onDeviceOnly}
+            inbox={stage.inbox}
+            openId={letter.emailId}
+            deviceOnly={stage.onDeviceOnly}
+            guardStandIn={guardStandIn}
             locale={locale}
             onDeviceOnly={onDeviceOnly}
           />
@@ -88,4 +113,20 @@ export function ControlRoom({
       </main>
     </div>
   );
+}
+
+/** When the sheet on top grows or shrinks, the one under it does not jump: it slides out from beneath. */
+function useSlide(upper: RefObject<HTMLElement | null>, lower: RefObject<HTMLElement | null>) {
+  const before = useRef<number>(undefined);
+  useLayoutEffect(() => {
+    const height = upper.current!.offsetHeight;
+    const by = (before.current ?? height) - height;
+    before.current = height;
+    // Only where one lies under the other, in a column of their own.
+    if (by === 0 || isCalm() || getComputedStyle(upper.current!.parentElement!).display === "contents") return;
+    lower.current!.animate([{ transform: `translateY(${by}px)` }, { transform: "none" }], {
+      duration: look.motion.slip,
+      easing: "cubic-bezier(0.2, 0, 0, 1)",
+    });
+  });
 }

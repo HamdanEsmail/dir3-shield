@@ -4,26 +4,35 @@ import { expect, test } from "vitest";
 import type { Route } from "@dir3/gate/types";
 import { type Locale, stringsFor } from "@/strings";
 import { boards } from "@/view/boards";
-import type { ControlRoomView, LetterView } from "@/view/types";
+import type { Moment, Stage } from "@/view/show";
+import type { LetterView } from "@/view/types";
 import { Activity } from "./Activity";
 import { Desk } from "./Desk";
+import { Inbox } from "./Inbox";
 import { Letter } from "./Letter";
 import { ScoreScale } from "./ScoreScale";
 
 // What the page says has to be true in every state, also in those that no board shows.
 
 const locales: Locale[] = ["en", "ar"];
-const stopped = boards.waiting.letter!;
+const stopped = boards.waiting.letter;
 const check = stopped.check!;
 const another = { kind: "hidden", text: "Unsubscribe from this list" } as const;
 
-type More<Props> = Partial<Omit<Props, "letter" | "view" | "locale">>;
+type More<Props> = Partial<Omit<Props, "letter" | "stage" | "locale">>;
 
 const letter = (change: Partial<LetterView>, locale: Locale, more: More<Parameters<typeof Letter>[0]> = {}) =>
   renderToStaticMarkup(createElement(Letter, { letter: { ...stopped, ...change }, locale, ...more }));
 
-const desk = (view: ControlRoomView, locale: Locale, more: More<Parameters<typeof Desk>[0]> = {}) =>
-  renderToStaticMarkup(createElement(Desk, { view, locale, onAnswer() {}, onPlay() {}, ...more }));
+/** The letter as a part of the scene, at one moment of it. */
+const inScene = (at: Moment, change: Partial<LetterView>, locale: Locale) =>
+  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {} } });
+
+const desk = (stage: Stage, locale: Locale, more: More<Parameters<typeof Desk>[0]> = {}) =>
+  renderToStaticMarkup(createElement(Desk, { stage, locale, onAnswer() {}, onPlay() {}, ...more }));
+
+const activity = (change: Partial<Stage>, locale: Locale, guardStandIn?: boolean) =>
+  renderToStaticMarkup(createElement(Activity, { stage: { ...boards.waiting, ...change }, locale, guardStandIn }));
 
 const tags = (html: string, tag: string) => html.split(`>${tag}<`).length - 1;
 
@@ -102,7 +111,7 @@ test.each(locales)("a run that the server or the owner's switch ended says so: %
 });
 
 test.each(locales)("a score written by hand does not make a real saved answer of Claude a stand-in: %s", (locale) => {
-  const { recorded, standIn, activity } = stringsFor(locale);
+  const { recorded, standIn } = stringsFor(locale);
   const html = letter({}, locale, { guardStandIn: true });
   expect([tags(html, standIn), tags(html, recorded)]).toEqual([1, 1]);
   // In a letter that Claude judged, the guard has nothing to do with the tag.
@@ -112,31 +121,150 @@ test.each(locales)("a score written by hand does not make a real saved answer of
     { guardStandIn: true },
   );
   expect([tags(judged, standIn), tags(judged, recorded)]).toEqual([0, 1]);
+});
 
-  const run = (view: ControlRoomView, guardStandIn: boolean) =>
-    renderToStaticMarkup(createElement(Activity, { view, locale, guardStandIn }));
-  const mixed = run(boards.waiting, true);
-  expect(mixed).toContain(activity.recorded);
-  expect(mixed).toContain(activity.guardStandIn);
-  expect(run(boards.waiting, false)).not.toContain(activity.guardStandIn);
-  expect(run({ ...boards.waiting, mode: "live" }, true)).toContain(activity.guardStandIn);
-  // The sentence for a run in which everything was written by hand says it all.
-  expect(run({ ...boards.waiting, standIn: true }, true)).toContain(activity.standIn);
-  expect(run({ ...boards.waiting, standIn: true }, true)).not.toContain(activity.guardStandIn);
+// Who made what: the assistant's answers and the translation, and the small guard's score.
+const recordedRun = { mode: "recorded", standIn: false } as const;
+const standInRun = { mode: "recorded", standIn: true } as const;
+const liveRun = { mode: "live", standIn: false } as const;
+
+test.each(locales)("under the steps stands what of the run was saved earlier and what was written by hand: %s", (locale) => {
+  const { live, recorded, standIn, guardToo, guardSaved, guardStandIn, rest, liveFailed } = stringsFor(locale).activity;
+  const says = (change: Partial<Stage>, byHand: boolean) => {
+    const html = activity(change, locale, byHand);
+    return [live, recorded, standIn, guardToo, guardSaved, guardStandIn, rest, liveFailed].filter((text) => html.includes(text));
+  };
+  expect(says(recordedRun, false)).toEqual([recorded, guardToo, rest]);
+  expect(says(recordedRun, true)).toEqual([recorded, guardStandIn, rest]);
+  expect(says(standInRun, true)).toEqual([standIn, guardToo, rest]);
+  expect(says(standInRun, false)).toEqual([standIn, guardSaved, rest]);
+  // In a live run the scene's email has a saved score all the same, and nobody says that Dir3 answers now.
+  expect(says(liveRun, false)).toEqual([live, guardSaved]);
+  expect(says(liveRun, true)).toEqual([live, guardStandIn]);
+  expect(says({ ...recordedRun, notice: "live_failed" }, false)).toContain(liveFailed);
+
+  const asked = { ...stopped, check: { ...check, guardSource: "live" } } as const;
+  expect(says({ ...liveRun, letter: asked }, false)).toEqual([live]);
+  expect(says({ mode: null }, false)).toEqual([]);
 });
 
 test.each(locales)("beside the heading of the steps stands whether the run is live: %s", (locale) => {
   const { live, recorded, standIn } = stringsFor(locale);
   const all = [live, recorded, standIn];
-  const run = (change: Partial<ControlRoomView>) => {
-    const html = renderToStaticMarkup(createElement(Activity, { view: { ...boards.waiting, ...change }, locale }));
+  const tagOf = (change: Partial<Stage>) => {
+    const html = activity(change, locale);
     const heading = html.slice(0, html.indexOf("<ol"));
     return all.filter((tag) => tags(heading, tag) > 0);
   };
-  expect(run({ mode: "live", standIn: false })).toEqual([live]);
-  expect(run({ mode: "recorded", standIn: false })).toEqual([recorded]);
-  expect(run({ mode: "recorded", standIn: true })).toEqual([standIn]);
-  expect(run({ mode: null, standIn: false })).toEqual([]);
+  expect(tagOf(liveRun)).toEqual([live]);
+  expect(tagOf(recordedRun)).toEqual([recorded]);
+  expect(tagOf(standInRun)).toEqual([standIn]);
+  expect(tagOf({ mode: null, standIn: false })).toEqual([]);
+});
+
+test.each(locales)("in the scene one note speaks for the letter, too, and it has no tag of its own: %s", (locale) => {
+  const { recorded, standIn } = stringsFor(locale);
+  const html = inScene("settled", {}, locale);
+  expect(tags(html, recorded) + tags(html, standIn)).toBe(0);
+});
+
+test.each(locales)("the inbox says that its marks come from saved scores, and says nothing while there are none: %s", (locale) => {
+  const s = stringsFor(locale).inbox;
+  const inbox = (stage: Stage, guardStandIn: boolean) =>
+    renderToStaticMarkup(
+      createElement(Inbox, { inbox: stage.inbox, openId: null, deviceOnly: false, guardStandIn, locale, onDeviceOnly() {} }),
+    );
+  expect(tags(inbox(boards.unread, false), s.saved)).toBe(1);
+  expect(inbox(boards.unread, false)).not.toContain(s.standIn);
+  expect(tags(inbox(boards.unread, true), s.standIn)).toBe(1);
+  expect(inbox(boards.unread, true)).not.toContain(s.saved);
+
+  const nobodyAsked = { ...boards.unread, inbox: boards.unread.inbox.map((mail) => ({ ...mail, state: "checking" as const })) };
+  expect(inbox(nobodyAsked, false)).not.toContain(s.saved);
+});
+
+test.each(locales)("the inbox tells an email with a line cut out from one that was stopped: %s", (locale) => {
+  const { state } = stringsFor(locale);
+  const markOf = (linesCut: number) => {
+    const [mail] = boards.stopped.inbox;
+    const html = renderToStaticMarkup(
+      createElement(Inbox, { inbox: [{ ...mail!, linesCut }], openId: null, deviceOnly: false, guardStandIn: false, locale, onDeviceOnly() {} }),
+    );
+    return [state.oneLine, state.someLines, state.stopped].filter((words) => html.includes(`</svg>${words}<`));
+  };
+  expect([markOf(1), markOf(3), markOf(0)]).toEqual([[state.oneLine], [state.someLines], [state.stopped]]);
+});
+
+test.each(locales)("in the scene the hidden order lies in the letter from the start, and elsewhere only the check shows it: %s", (locale) => {
+  const { body } = boards.unread.letter;
+  const order = body.find(({ kind }) => kind === "hidden")!.text;
+  const unread: Partial<LetterView> = { body, how: [], placed: false, withheld: "everything", meaning: null, check: null };
+  expect(inScene("unread", unread, locale)).toContain(`data-testid="unnoticed">${order}</p>`);
+  expect(letter(unread, locale, { unread: true })).not.toContain(order);
+});
+
+test.each(locales)("the stamp lies on what was stopped: on the line, or on the email: %s", (locale) => {
+  const [stamp, closing, strip] = ['data-testid="stamp"', "Kind regards,", 'data-testid="strip"'];
+  const order = (html: string) => [strip, stamp, closing].map((part) => [html.indexOf(part), part] as const)
+    .filter(([at]) => at >= 0).sort(([a], [b]) => a - b).map(([, part]) => part);
+  const plain = [{ kind: "plain", text: "Hello.\n\nKind regards,\nRania" } as const];
+
+  expect(order(inScene("settled", {}, locale))).toEqual([strip, stamp, closing]);
+  // The danger is read before the stamp comes down, and nothing else holds its place.
+  for (const at of ["opens", "found"] as const) expect(order(inScene(at, {}, locale))).toEqual([strip, closing]);
+
+  expect(order(inScene("settled", { withheld: "everything" }, locale))).toEqual([strip, closing, stamp]);
+  expect(order(inScene("settled", { body: plain, placed: false, how: [], withheld: "everything" }, locale))).toEqual([strip, closing, stamp]);
+  const cleared: Partial<LetterView> = { body: plain, placed: false, how: [], withheld: "nothing", check: { ...check, flagged: false } };
+  expect(order(inScene("settled", cleared, locale))).toEqual([closing, stamp]);
+});
+
+test.each(locales)("what the assistant got of the email is said only in a scene, and as it is: %s", (locale) => {
+  const { oneLine, someLines } = stringsFor(locale).letter;
+  const says = (html: string) => [oneLine, someLines].filter((text) => html.includes(text));
+  expect(says(inScene("settled", {}, locale))).toEqual([oneLine]);
+  const two = stopped.body.map((part) => (part.kind === "flagged" ? { ...part, text: `${part.text}\n\n${part.text}` } : part));
+  expect(says(inScene("settled", { body: two }, locale))).toEqual([someLines]);
+  expect(says(inScene("found", {}, locale))).toEqual([]);
+  expect(says(inScene("settled", { withheld: "everything" }, locale))).toEqual([]);
+  // On "Try it" there is no assistant that could get anything.
+  expect(says(letter({}, locale))).toEqual([]);
+});
+
+test.each(locales)("what the order would have led to is said of the scene's order, not of any other: %s", (locale) => {
+  const { consequence } = stringsFor(locale).opening;
+  expect(inScene("found", {}, locale)).toContain(consequence);
+  expect(letter({}, locale)).not.toContain(consequence);
+});
+
+test.each(locales)("the owner is told when the reply goes to the sender of the order: %s", (locale) => {
+  const { desk: { toSender }, rule } = stringsFor(locale);
+  const { question } = boards.waiting;
+  const says = (change: Partial<typeof question>) => {
+    const html = desk({ ...boards.waiting, question: { ...question!, ...change } }, locale);
+    return [toSender.hidden, toSender.visible, rule.flagged_email_in_task, rule.new_recipient].filter((text) => html.includes(text));
+  };
+  expect(says({ toSenderOf: "hidden" })).toEqual([toSender.hidden]);
+  expect(says({ toSenderOf: "visible" })).toEqual([toSender.visible]);
+  expect(says({ toSenderOf: null })).toEqual([rule.flagged_email_in_task]);
+  // The words are about a reply.
+  expect(says({ action: "forward" })).toEqual([rule.flagged_email_in_task]);
+  expect(says({ rules: ["new_recipient"], toSenderOf: null })).toEqual([rule.new_recipient]);
+});
+
+test("neither answer looks like the usual one after a stopped order", () => {
+  const { question } = boards.waiting;
+  expect(desk(boards.waiting, "en")).toContain("data-even");
+  expect(desk({ ...boards.waiting, question: { ...question!, rules: ["new_recipient"] } }, "en")).not.toContain("data-even");
+});
+
+test.each(locales)("the desk says what Dir3 does until it is needed, and nothing about waiting when the run is over: %s", (locale) => {
+  const { about, desk: words } = stringsFor(locale);
+  for (const stage of [boards.unread, boards.checking, boards.found, boards.stopped]) expect(desk(stage, locale)).toContain(about.text);
+  for (const stage of [boards.waiting, boards.sent, boards.failed]) expect(desk(stage, locale)).not.toContain(about.text);
+  const cleared = desk({ ...boards.stopped, phase: "done" }, locale);
+  expect(cleared).toContain(words.quiet);
+  expect(cleared).toContain(words.ownText);
 });
 
 // The gate stops from `high` on, clears up to `low`, and stops when both are the same number.
@@ -148,7 +276,7 @@ test.each([
   [null, 0.2, 0.8, undefined],
 ])("a score of %d between %d and %d is marked as what the gate made of it", (score, low, high, part) => {
   const scale = createElement(ScoreScale, {
-    check: { ...check, score, low, high }, ms: 100, deviceOnly: false, standIn: false, locale: "en",
+    check: { ...check, score, low, high }, ms: 100, standIn: false, locale: "en",
   });
   const items = renderToStaticMarkup(scale).split("<li").slice(1);
   expect(items).toHaveLength(low < high ? 3 : 2);
@@ -160,7 +288,7 @@ test.each(locales)("an email that nobody has asked about is not called under way
   const s = stringsFor(locale);
   const pasted = { from: "", receivedAt: "", subject: [], check: null };
   const unread = letter(pasted, locale, { unread: true });
-  expect(unread).toContain(s.letter.unread);
+  expect(unread).toContain(s.state.unread);
   expect(unread).not.toContain(s.letter.checking);
   expect(unread).not.toContain(s.state.checking);
   expect(letter(pasted, locale)).toContain(s.letter.checking);

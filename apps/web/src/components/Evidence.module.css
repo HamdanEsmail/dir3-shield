@@ -16,7 +16,7 @@
 }
 
 .words h1 {
-  font-size: 38px;
+  font-size: calc(38px - var(--heading-less));
   line-height: 48px;
 }
 
@@ -37,7 +37,7 @@
 }
 
 .limits h2 {
-  font-size: 18px;
+  font-size: calc(18px - var(--heading-less));
   line-height: 24px;
 }
 
@@ -51,7 +51,7 @@
 /* On the sheet */
 
 .heading {
-  font-size: 22px;
+  font-size: calc(22px - var(--heading-less));
   line-height: 32px;
 }
 
@@ -78,15 +78,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font: 600 26px/38px var(--font-heading);
+  font: 600 calc(26px - var(--heading-less)) / 38px var(--font-heading);
   word-spacing: var(--heading-gap);
 }
 
 .goal span {
-  padding: 0 8px;
-  border: 1.5px solid currentColor;
-  border-radius: var(--radius-tag);
-  font: 500 13px/20px var(--font-interface);
+  font: 400 13px/20px var(--font-interface);
+  word-spacing: normal;
+  color: var(--soft);
 }
 
 /* The whole length stands for all emails. Dashes are an empty place, here and below: the result has to land there. */
@@ -178,7 +177,7 @@
 
 @media (width < 800px) {
   .words h1 {
-    font-size: 29px;
+    font-size: calc(29px - var(--heading-less));
     line-height: 38px;
   }
 

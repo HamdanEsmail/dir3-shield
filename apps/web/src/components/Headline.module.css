@@ -1,0 +1,64 @@
+/* Over the letter and the desk, and as long as it is needed also when they are scrolled. */
+.headline {
+  padding: 22px 20px 16px;
+}
+
+/* The words stand at the lower end of their room, close to the letter. */
+.headline h1 {
+  display: grid;
+  align-items: end;
+  font-size: calc(clamp(30px, 2.4vw, 35px) - var(--heading-less));
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.headline h1::before {
+  content: attr(data-room);
+  grid-area: 1 / 1;
+  visibility: hidden;
+  white-space: pre-line;
+}
+
+.words {
+  grid-area: 1 / 1;
+}
+
+.words > span {
+  display: block;
+}
+
+.headline[data-stays] {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--desk);
+}
+
+@media (width < 800px) {
+  .headline {
+    padding: 13px var(--edge) 11px;
+  }
+
+  .headline h1 {
+    font-size: calc(26px - var(--heading-less));
+  }
+}
+
+/* Too low a window for both: there the find counts. */
+@media (height < 520px) {
+  .headline[data-stays] {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .words[data-new] {
+    animation: come 220ms ease-out backwards;
+  }
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}

@@ -54,6 +54,20 @@ button {
   color: inherit;
 }
 
+/* A button that waits for the page's script, or for what its press has begun */
+button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.6;
+  cursor: default;
+}
+
+noscript {
+  display: block;
+  padding: 10px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+
 a {
   color: inherit;
 }

@@ -14,15 +14,40 @@ const flat = (value: unknown, key = ""): [string, string][] =>
 const all = (locale: Locale) => flat(stringsFor(locale));
 const slots = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(([, slot]) => slot).sort();
 
+/** Whoever reads Arabic needs nobody to explain the name, or the 3 in a word. */
+const onlyInEnglish = ["about.name", "letter.arabizi.1"];
+
 test("both languages have the same keys and no empty text", () => {
   const [en, ar] = [all("en"), all("ar")];
-  expect(ar.map(([key]) => key).sort()).toEqual(en.map(([key]) => key).sort());
+  expect([...ar.map(([key]) => key), ...onlyInEnglish].sort()).toEqual(en.map(([key]) => key).sort());
   for (const [key, text] of [...en, ...ar]) expect(text.trim(), key).not.toBe("");
 });
 
 test("both languages fill the same places", () => {
   const ar = new Map(all("ar"));
-  for (const [key, text] of all("en")) expect(slots(ar.get(key)!), key).toEqual(slots(text));
+  for (const [key, text] of all("en")) expect(slots(ar.get(key) ?? ""), key).toEqual(slots(text));
+});
+
+test("the site is not called by three names: only the evidence page, which explains it, speaks of the gate", () => {
+  for (const locale of locales) {
+    for (const [key, text] of all(locale)) {
+      if (key.startsWith("evidence.")) continue;
+      expect(text, `${locale} ${key}`).not.toMatch(/\bgate\b|البوابة/i);
+    }
+  }
+});
+
+test("no text speaks of this device: the small guard is on a server", () => {
+  for (const locale of locales) {
+    for (const [key, text] of all(locale)) expect(text, `${locale} ${key}`).not.toMatch(/\bdevice\b|الجهاز|جهازك/i);
+  }
+});
+
+test("in Arabic an order is always one of several", () => {
+  for (const [key, text] of all("ar")) {
+    // In the singular the word also means "a matter".
+    expect(text, key).not.toMatch(/(^|\s)(ال)?أمر(اً|ها)?([\s،.:]|$)/);
+  }
 });
 
 test("no banned word and no em dash", () => {

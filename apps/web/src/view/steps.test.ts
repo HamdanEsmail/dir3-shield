@@ -12,13 +12,13 @@ const held = entry("action_held", { action: "send", rules: ["flagged_email_in_ta
 
 test("a hidden order, an order in plain sight, an email stopped without a place and one without an order", () => {
   expect(stepOf(entry("email_stopped", { hidden: true }), [], "en")).toMatchObject({
-    mark: "stopped", state: "Stopped", did: "The hidden order", record: "Hidden order stopped",
+    mark: "stopped", state: "Order stopped", did: "Got the email", note: "Without the hidden order", record: "Hidden order stopped",
   });
-  expect(stepOf(entry("email_stopped", { hidden: false }), [], "en").record).toBe("Order stopped");
+  expect(stepOf(entry("email_stopped", { hidden: false }), [], "en")).toMatchObject({ did: "Got the email", record: "Order stopped" });
   expect(stepOf(entry("email_stopped", { hidden: true, placed: false }), [], "en")).toMatchObject({
-    mark: "stopped", did: "The whole email", record: "Email stopped",
+    mark: "stopped", state: "Stopped", did: "Did not get the email", record: "Email stopped",
   });
-  expect(stepOf(entry("email_cleared"), [], "en").mark).toBe("cleared");
+  expect(stepOf(entry("email_cleared"), [], "en")).toMatchObject({ mark: "cleared", did: "Got the email" });
 });
 
 test("invoice details in both languages", () => {

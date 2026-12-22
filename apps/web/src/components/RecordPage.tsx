@@ -41,7 +41,7 @@ export function RecordPage({ locale, names }: { locale: Locale; names: Names }) 
     <Page session={session} broken={broken} locale={locale}>
       <div className={styles.top}>
         <div className={styles.verdict}>
-          <h1 aria-live="polite">
+          <h1 aria-live="polite" data-waits={!last || undefined}>
             {!last ? s.checking : check.ok ? fill(s.holds, { count: links.length }) : fill(s.broken, { n: check.n })}
           </h1>
           {/* Both texts keep their place, so nothing below moves when one takes the other's. */}

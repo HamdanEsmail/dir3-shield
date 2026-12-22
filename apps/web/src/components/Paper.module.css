@@ -43,6 +43,14 @@
   mask-composite: intersect;
 }
 
+/* A phone, or a window so low that the last lines and the stamp would lie under its edge */
+@media (width >= 800px) and (height < 800px) {
+  .paper {
+    --band: 36px;
+    padding-top: calc(var(--band) + 6px);
+  }
+}
+
 @container (width < 480px) {
   .paper {
     --side: 18px;

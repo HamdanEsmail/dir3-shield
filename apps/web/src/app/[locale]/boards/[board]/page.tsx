@@ -7,5 +7,5 @@ import { Board } from "./board";
 export default async function BoardPage({ params }: PageProps<"/[locale]/boards/[board]">) {
   const { locale, board } = await params;
   if (process.env.DIR3_BOARDS !== "1" || !Object.hasOwn(boards, board)) notFound();
-  return <Board start={board as keyof typeof boards} locale={locale as Locale} />;
+  return <Board name={board as keyof typeof boards} locale={locale as Locale} />;
 }

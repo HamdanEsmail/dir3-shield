@@ -1,6 +1,6 @@
 .inbox h2 {
   margin: 0 var(--edge) 14px;
-  font-size: 22px;
+  font-size: calc(22px - var(--heading-less));
   line-height: 30px;
 }
 
@@ -65,9 +65,19 @@
   margin-top: 3px;
 }
 
+/* Where the marks come from. The place is there before the server has said it. */
+.source {
+  min-height: 58px;
+  padding: 10px var(--edge);
+  border-top: 1px solid color-mix(in srgb, var(--soft) 18%, var(--desk));
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--soft);
+}
+
 /* The switch */
 
 .device {
-  padding: 18px var(--edge) 24px;
+  padding: 14px var(--edge) 24px;
   border-top: 1px solid color-mix(in srgb, var(--soft) 18%, var(--desk));
 }

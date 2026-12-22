@@ -10,7 +10,7 @@
   color: var(--stop);
 }
 
-.mark svg {
+.sign {
   flex: none;
   width: 16px;
   height: 16px;
@@ -20,7 +20,7 @@
   stroke-linejoin: round;
 }
 
-.mark[data-state="checking"] .line {
+.sign[data-state="checking"] .line {
   stroke-linecap: round;
 }
 
@@ -29,7 +29,8 @@
   stroke: none;
 }
 
+/* What the sign stands on shows through. */
 .cut {
-  stroke: var(--paper);
+  stroke: var(--sign-ground, var(--paper));
   stroke-width: 2.2;
 }

@@ -1,6 +1,6 @@
 .stamp {
   --tilt: -7deg;
-  width: 272px;
+  width: var(--stamp-width, 272px);
   color: var(--ink);
   mix-blend-mode: multiply;
   transform: rotate(var(--tilt));
@@ -32,16 +32,21 @@
   stroke-width: 2;
 }
 
+.stamp :is(text, path[role]) {
+  fill: currentColor;
+}
+
 .stamp text {
   direction: ltr;
-  fill: currentColor;
-  font-family: var(--font-heading);
+  font-family: var(--font-stamp);
   text-anchor: middle;
 }
 
+/* It ends where the Arabic name begins; the two together stand in the middle. */
 .stamp .name {
   font-size: 14px;
   font-weight: 600;
+  text-anchor: end;
 }
 
 .stamp .arabic {

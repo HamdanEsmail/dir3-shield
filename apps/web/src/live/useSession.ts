@@ -9,12 +9,16 @@ import { api } from "../../convex/_generated/api";
 
 /** Why something did not happen. The notice under the top bar says it. */
 export type Trouble =
+  | { kind: "silent" }
   | { kind: "failed"; again(): void }
   | { kind: "wait"; limit: "plays" | "checks" | "checksToday"; ms: number }
   | { kind: "broken" };
 
 /** One thing that a visitor asked for, from the call to what follows from it. It throws when the call is rejected. */
 type Flow = () => Promise<Trouble | void>;
+
+/** So long a press may wait for the server without a word about it. */
+const SILENCE_MS = 5000;
 
 export interface Session {
   /** Null until the page runs in a browser. */
@@ -33,6 +37,12 @@ export function useSession(): Session {
   const [busy, setBusy] = useState<readonly string[]>([]);
   const begin = useMutation(api.scenes.play);
 
+  const isHere = useRef(true);
+  useEffect(() => {
+    isHere.current = true;
+    return () => void (isHere.current = false);
+  }, []);
+
   const underWay = useRef(new Set<string>());
   const attempt = useCallback(async (flow: Flow, name?: string) => {
     const { current } = underWay;
@@ -44,11 +54,15 @@ export function useSession(): Session {
       setBusy([...current]);
     };
     mark(true);
+    setTrouble(null);
+    // A check of the visitor's own text may take its time, and its page says so.
+    const timer = name === "check" ? undefined : setTimeout(() => setTrouble({ kind: "silent" }), SILENCE_MS);
     try {
       setTrouble((await flow()) ?? null);
     } catch {
       setTrouble({ kind: "failed", again: () => void attempt(flow, name) });
     }
+    clearTimeout(timer);
     mark(false);
   }, []);
 
@@ -69,13 +83,14 @@ export function useSession(): Session {
       void attempt(async () => {
         const answer = await begin({ key, scene: 1 });
         if (!answer.ok) return { kind: "wait", limit: "plays", ms: answer.retryAfterMs };
-        then?.();
+        // Whoever has opened another page in the meantime stays there.
+        if (isHere.current) then?.();
       }, "play");
     },
   };
 }
 
-/** Turns the switch "on this device only". It moves under the finger, not when the server has heard of it. */
+/** Turns the switch "Check without Claude". It moves under the finger, not when the server has heard of it. */
 export function useDeviceOnly({ key, attempt }: Session): (on: boolean) => void {
   const turn = useMutation(api.sessions.deviceOnly).withOptimisticUpdate((store, { key, on }) => {
     const view = store.getQuery(api.sessions.view, { key });
@@ -112,15 +127,20 @@ function useKept<Kept>(
 
 /** Whether the server has not been heard for a while. Only for a component that does not run on the server. */
 export function useCutOff(): boolean {
-  // A connection that opens and closes at once counts as a try that failed.
-  const { isWebSocketConnected, connectionRetries } = useConvexConnectionState();
-  const silent = !isWebSocketConnected || connectionRetries > 0;
+  const { isWebSocketConnected: isOpen } = useConvexConnectionState();
+  // A connection counts as good only when it has lasted: one that closes again at once is another try that failed.
+  const [isGood, setIsGood] = useState(true);
   const [cutOff, setCutOff] = useState(false);
   useEffect(() => {
-    if (!silent) return setCutOff(false);
+    if (!isOpen) return setIsGood(false);
+    const timer = setTimeout(() => setIsGood(true), 1500);
+    return () => clearTimeout(timer);
+  }, [isOpen]);
+  useEffect(() => {
+    if (isGood) return setCutOff(false);
     const timer = setTimeout(() => setCutOff(true), 4000);
     return () => clearTimeout(timer);
-  }, [silent]);
+  }, [isGood]);
   return cutOff;
 }
 

@@ -6,8 +6,19 @@
 }
 
 .verdict h1 {
-  font-size: 38px;
+  font-size: calc(38px - var(--heading-less));
   line-height: 48px;
+}
+
+/* The seals are usually checked before anyone could read that they are being checked. */
+.verdict h1[data-waits] {
+  animation: wait 0s 300ms backwards;
+}
+
+@keyframes wait {
+  from {
+    visibility: hidden;
+  }
 }
 
 .verdict p {
@@ -50,7 +61,7 @@
 /* The slip */
 
 .slip h2 {
-  font-size: 18px;
+  font-size: calc(18px - var(--heading-less));
   line-height: 24px;
 }
 
@@ -233,7 +244,7 @@
   }
 
   .verdict h1 {
-    font-size: 29px;
+    font-size: calc(29px - var(--heading-less));
     line-height: 38px;
   }
 

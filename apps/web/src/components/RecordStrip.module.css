@@ -4,7 +4,7 @@
 
 .record h2 {
   margin-bottom: 4px;
-  font-size: 18px;
+  font-size: calc(18px - var(--heading-less));
   line-height: 24px;
 }
 
@@ -40,6 +40,13 @@
 
 .record li p:first-child {
   font-weight: 600;
+}
+
+/* As in the inbox: the same thing has the same sign. */
+.record li p > svg {
+  margin-inline-end: 6px;
+  color: var(--stop);
+  vertical-align: -2.5px;
 }
 
 .record li p + p {

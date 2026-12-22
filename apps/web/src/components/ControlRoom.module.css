@@ -9,42 +9,41 @@
 
 .main {
   display: grid;
-  grid-template: auto auto auto 1fr / var(--inbox) minmax(0, 740px) minmax(320px, 1fr);
-  grid-template-areas:
-    "inbox letter   desk"
-    "inbox letter   record"
-    "inbox activity record"
-    "inbox .        record";
+  grid-template-columns: var(--inbox) minmax(0, 1fr);
   max-width: var(--page);
   margin-inline: auto;
 }
 
-.wide {
-  display: contents;
-}
-
 .inbox {
-  grid-area: inbox;
+  grid-area: 1 / 1;
   padding-top: 26px;
 }
 
+.wide {
+  grid-area: 1 / 2;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 740px) minmax(320px, 1fr);
+  align-items: start;
+}
+
 .letter {
-  grid-area: letter;
-  padding: 26px 20px 0;
+  padding: 0 20px;
 }
 
 .activity {
-  grid-area: activity;
-  padding: 20px 20px 24px;
+  padding: 30px 20px 28px;
 }
 
 .desk {
-  grid-area: desk;
-  padding: 26px var(--edge) 0;
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--edge);
 }
 
 .record {
-  grid-area: record;
   padding: 24px var(--edge);
 }
 
@@ -56,43 +55,42 @@
     --edge: 20px;
   }
 
-  .main {
-    grid-template: auto / var(--inbox) minmax(0, 1fr);
-  }
-
-  .inbox {
-    grid-area: 1 / 1;
-  }
-
   .wide {
     display: flex;
-    grid-area: 1 / 2;
     flex-direction: column;
     justify-self: center;
     width: 100%;
     max-width: 780px;
   }
 
-  .desk {
+  .columns,
+  .column {
+    display: contents;
+  }
+
+  .letter {
     order: 1;
-    padding-top: 24px;
+  }
+
+  .desk {
+    order: 2;
+    padding-top: 26px;
+  }
+
+  .activity {
+    order: 3;
+  }
+
+  .record {
+    order: 4;
+    padding-top: 0;
   }
 
   .desk:has([data-dock]) {
     position: sticky;
     bottom: 0;
-    z-index: 1;
     margin-top: 24px;
     padding: 0;
-  }
-
-  .activity {
-    order: 2;
-  }
-
-  .record {
-    order: 3;
-    padding-top: 0;
   }
 }
 
@@ -108,7 +106,7 @@
   }
 
   .letter {
-    padding: 12px 10px 0;
+    padding-inline: 10px;
   }
 
   .activity,
@@ -116,13 +114,17 @@
     padding-inline: var(--edge);
   }
 
-  /* An empty desk says nothing here that the rest of the page does not say. */
-  .desk:not(:has([data-dock])) {
-    display: none;
+  .inbox {
+    order: 4;
+    padding-top: 12px;
+  }
+
+  .record {
+    order: 5;
   }
 
   .desk:has([data-dock]) {
-    order: 5;
+    order: 6;
     margin: 0;
   }
 
@@ -130,16 +132,7 @@
   @media (height < 520px) and (width < 660px) {
     .desk:has([data-dock]) {
       position: static;
-      order: -1;
+      order: 0;
     }
-  }
-
-  .inbox {
-    order: 3;
-    padding-top: 12px;
-  }
-
-  .record {
-    order: 4;
   }
 }

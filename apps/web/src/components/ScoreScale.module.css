@@ -3,7 +3,7 @@
 }
 
 .score h2 {
-  font-size: 18px;
+  font-size: calc(18px - var(--heading-less));
   line-height: 24px;
 }
 

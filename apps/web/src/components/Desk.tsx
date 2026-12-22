@@ -3,34 +3,35 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { type Failure, type Locale, fill, stringsFor } from "@/strings";
+import type { Stage } from "@/view/show";
 import { answerOf, hasSent, stepOf } from "@/view/steps";
 import { clockWithSeconds } from "@/view/time";
-import type { ControlRoomView, QuestionView } from "@/view/types";
+import type { QuestionView, SceneNumber } from "@/view/types";
 import styles from "./Desk.module.css";
-import { Mark } from "./Mark";
+import { Mark, Sign } from "./Mark";
 import { Words } from "./Words";
 
-/** The owner's side: one question with yes or no, or what came of it. */
+/** The owner's side: one question with yes or no, then what came of it. Until then it says what Dir3 does. */
 export function Desk({
-  view,
+  stage,
   locale,
   busy = false,
   late = false,
   onAnswer,
   onPlay,
 }: {
-  view: ControlRoomView;
+  stage: Stage;
   locale: Locale;
   /** Whether an answer is on its way. It locks both buttons. */
   busy?: boolean;
   /** Whether this page's answer came after the question was closed. */
   late?: boolean;
   onAnswer(questionId: string, answer: "yes" | "no"): void;
-  onPlay(scene: 1): void;
+  onPlay(scene: SceneNumber): void;
 }) {
   const s = stringsFor(locale);
   const title = useId();
-  const { question, phase, failure, steps } = view;
+  const { question, phase, failure, steps } = stage;
   const answer = answerOf(steps);
   const over = phase === "done" || phase === "failed";
 
@@ -42,19 +43,26 @@ export function Desk({
     asked.current = question !== null;
   }, [question]);
 
+  if (!question && !answer && !over) {
+    return (
+      <section className={`${styles.desk} ${styles.about}`} aria-labelledby={title} data-testid="desk">
+        <h2 id={title}>{s.about.title}</h2>
+        <p>{s.about.text}</p>
+        {s.about.name && <p>{s.about.name}</p>}
+      </section>
+    );
+  }
+
   return (
-    <section
-      className={styles.desk}
-      // On small screens a question and its result stay at the lower edge (ControlRoom.module.css).
-      data-dock={question || answer || over ? "" : undefined}
-      aria-labelledby={title}
-      data-testid="desk"
-    >
-      <h2 id={title}>{s.desk.title}</h2>
+    // On small screens a question and its result stay at the lower edge (ControlRoom.module.css).
+    <section className={styles.desk} data-dock="" aria-labelledby={title} data-testid="desk">
+      <h2 id={title} className="unseen">
+        {s.desk.title}
+      </h2>
       {question ? (
-        <Question question={question} locale={locale} busy={busy} onAnswer={onAnswer} />
+        <Question key={question.id} question={question} locale={locale} busy={busy} onAnswer={onAnswer} />
       ) : (
-        <div className={styles.quiet}>
+        <div className={styles.result}>
           <div>
             <h3 ref={result} tabIndex={-1}>
               {phase === "failed" ? s.desk.failed : answer ? stepOf(answer, steps, locale).record : s.desk.quiet}
@@ -77,10 +85,10 @@ export function Desk({
           </div>
           {over && (
             <div className={styles.next}>
+              <Link href={`/${locale}/try`}>{s.desk.ownText}</Link>
               <button type="button" onClick={() => onPlay(1)}>
                 {s.desk.again}
               </button>
-              <Link href={`/${locale}/try`}>{s.desk.ownText}</Link>
             </div>
           )}
         </div>
@@ -90,7 +98,7 @@ export function Desk({
 }
 
 function Question({
-  question: { id, action, to, draft, rules },
+  question: { id, action, to, draft, rules, toSenderOf },
   locale,
   busy,
   onAnswer,
@@ -102,6 +110,9 @@ function Question({
 }) {
   const s = stringsFor(locale);
   const [before, after] = s.desk.to.split("{to}");
+  // After a stopped order no answer is the usual one, so none of the two looks like it.
+  const isWarned = rules.includes("flagged_email_in_task");
+
   return (
     <div className={styles.question}>
       <div className={styles.ask}>
@@ -109,19 +120,28 @@ function Question({
         <h3 id="question" tabIndex={-1}>
           {s.desk.question[action]}
         </h3>
+        <div className={styles.why}>
+          {rules.map((rule) =>
+            rule === "flagged_email_in_task" ? (
+              <p key={rule} className={styles.warning}>
+                <Sign state="stopped" />
+                <span>{action === "send" && toSenderOf ? s.desk.toSender[toSenderOf] : s.rule[rule]}</span>
+              </p>
+            ) : (
+              <p key={rule}>{s.rule[rule]}</p>
+            ),
+          )}
+        </div>
+      </div>
+      <div className={styles.message}>
         <p>
           {before}
           <bdi>{to}</bdi>
           {after}
         </p>
+        <Draft text={draft} locale={locale} />
       </div>
-      <Draft text={draft} />
-      <div className={styles.why}>
-        {rules.map((rule) => (
-          <p key={rule}>{s.rule[rule]}</p>
-        ))}
-      </div>
-      <div className={styles.answers}>
+      <div className={styles.answers} data-even={isWarned || undefined}>
         <button type="button" className={styles.yes} disabled={busy} onClick={() => onAnswer(id, "yes")}>
           {s.desk.yes[action]}
         </button>
@@ -133,20 +153,36 @@ function Question({
   );
 }
 
-/** What would be sent. On a small screen a long one scrolls in its box, and only then the keyboard stops there. */
-function Draft({ text }: { text: string }) {
+/** What would be sent, all of it. On a small screen a long one fades out over a button that shows the rest. */
+function Draft({ text, locale }: { text: string; locale: Locale }) {
   const box = useRef<HTMLDivElement>(null);
-  const [scrolls, setScrolls] = useState(true);
+  const [isCut, setIsCut] = useState(false);
+  const [isWhole, setIsWhole] = useState(false);
   useEffect(() => {
     const element = box.current!;
-    const observer = new ResizeObserver(() => setScrolls(element.scrollHeight > element.clientHeight));
+    const observer = new ResizeObserver(() => setIsCut(element.scrollHeight > element.clientHeight + 1));
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={box} className={styles.draft} tabIndex={scrolls ? 0 : undefined}>
-      <Words text={text} />
+    <div className={styles.draft} data-cut={isCut || undefined} data-whole={isWhole || undefined}>
+      <div ref={box} tabIndex={-1}>
+        {text.split(/\n{2,}/).map((paragraph, i) => (
+          <Words key={i} text={paragraph.trim()} />
+        ))}
+      </div>
+      {isCut && (
+        <button
+          type="button"
+          onClick={() => {
+            setIsWhole(true);
+            box.current!.focus();
+          }}
+        >
+          {stringsFor(locale).desk.showAll}
+        </button>
+      )}
     </div>
   );
 }

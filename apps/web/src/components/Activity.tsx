@@ -1,27 +1,43 @@
 import { useId } from "react";
 import { type Locale, stringsFor } from "@/strings";
+import type { Stage } from "@/view/show";
 import { stepOf } from "@/view/steps";
-import type { ControlRoomView } from "@/view/types";
 import styles from "./Activity.module.css";
 import { Mark } from "./Mark";
 
-/** What the assistant did in this run, step by step, and whether its answers are live. */
+/** As many steps stand in a row. A usual run has no more. */
+const COLUMNS = 4;
+
+/** What the assistant did in this run, step by step, and what of it was saved earlier. */
 export function Activity({
-  view,
+  stage,
   locale,
-  guardStandIn = view.standIn,
+  guardStandIn = stage.standIn,
 }: {
-  view: ControlRoomView;
+  stage: Stage;
   locale: Locale;
-  /** Whether the small guard's saved scores were written by hand, as `view.standIn` tells it of the whole run. */
+  /** Whether the small guard's saved scores were written by hand, as `stage.standIn` tells it of the assistant's answers. */
   guardStandIn?: boolean;
 }) {
   const s = stringsFor(locale);
   const title = useId();
-  const { phase, mode, standIn, notice, steps, letter } = view;
+  const { phase, at, mode, standIn, notice, steps, letter } = stage;
+
+  // Until the stamp is down the assistant has nothing, whatever the server has already done.
+  const now = phase === "playing" && at !== "settled" ? s.activity.checking : s.phase[phase];
+  const isUnderWay = phase === "idle" || phase === "playing";
+  const inRow = steps.length % COLUMNS;
 
   const source = standIn ? "standIn" : mode;
-  const now = phase === "playing" && letter && !letter.check ? s.activity.checking : s.phase[phase];
+  // The score of a scene's email is a saved one, in a live run, too.
+  const guard =
+    letter.check?.guardSource === "live"
+      ? null
+      : standIn === guardStandIn && mode !== "live"
+        ? "guardToo"
+        : guardStandIn
+          ? "guardStandIn"
+          : "guardSaved";
 
   return (
     <section className={styles.activity} aria-labelledby={title} data-testid="activity">
@@ -42,13 +58,26 @@ export function Activity({
             );
           })}
         </ol>
-        {(phase === "idle" || phase === "playing") && <p className={styles.now}>{now}</p>}
+        {(isUnderWay || inRow > 0) && (
+          <p
+            className={styles.rest}
+            data-full={(steps.length > 0 && inRow === 0) || undefined}
+            style={{ gridColumn: `${inRow + 1} / -1` }}
+          >
+            {isUnderWay && now}
+          </p>
+        )}
       </div>
       {source && (
         <p className={styles.source}>
-          {notice === "live_failed" && `${s.activity.liveFailed} `}
-          {s.activity[source]}
-          {guardStandIn && !standIn && ` ${s.activity.guardStandIn}`}
+          {[
+            notice === "live_failed" && s.activity.liveFailed,
+            s.activity[source],
+            guard && s.activity[guard],
+            source !== "live" && s.activity.rest,
+          ]
+            .filter(Boolean)
+            .join(" ")}
         </p>
       )}
     </section>

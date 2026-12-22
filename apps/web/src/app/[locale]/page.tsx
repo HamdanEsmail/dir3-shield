@@ -1,6 +1,7 @@
-import { answers, cutoffs, inbox, scores } from "@dir3/scenes";
+import { answers, cutoffs, scores } from "@dir3/scenes";
 import { LiveRoom } from "@/components/LiveRoom";
 import type { Locale } from "@/strings";
+import { openingOf } from "@/view/mail";
 
 /** The control room. */
 export default async function Home({ params }: PageProps<"/[locale]">) {
@@ -8,14 +9,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   return (
     <LiveRoom
       locale={locale as Locale}
-      inbox={inbox.map(({ id: emailId, from, receivedAt, subject, meaning }) => ({
-        emailId,
-        receivedAt,
-        from: from.name,
-        subject,
-        meaning,
-        state: "checking",
-      }))}
+      opening={openingOf()}
       standIn={{ assistant: answers.standIn, guard: scores.standIn || cutoffs.standIn }}
     />
   );

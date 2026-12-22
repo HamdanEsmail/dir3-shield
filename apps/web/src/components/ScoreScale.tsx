@@ -10,15 +10,12 @@ const short = (value: number) => String(Number(value.toFixed(3)));
 export function ScoreScale({
   check: { score, low, high },
   ms,
-  deviceOnly,
   standIn,
   locale,
 }: {
   check: NonNullable<LetterView["check"]>;
   /** How long the gate took. */
   ms: number;
-  /** Whether Claude was not to be asked. */
-  deviceOnly: boolean;
   /** Whether the cut-offs were set by hand for testing. */
   standIn: boolean;
   locale: Locale;
@@ -28,7 +25,7 @@ export function ScoreScale({
   const part = score === null ? null : score >= high ? "stopped" : score <= low ? "cleared" : "unsure";
   const parts = [
     { name: "cleared", text: fill(s.cleared, { low: short(low) }), share: low },
-    { name: "unsure", text: deviceOnly ? s.unsureOnDevice : s.unsure, share: high - low },
+    { name: "unsure", text: s.unsure, share: high - low },
     { name: "stopped", text: fill(s.stopped, { high: short(high) }), share: 1 - high },
   ].filter(({ name }) => name !== "unsure" || low < high);
   const at = (value: number) => ({ "--at": value }) as CSSProperties;

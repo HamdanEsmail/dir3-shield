@@ -6,7 +6,7 @@
 }
 
 .title {
-  font-size: 38px;
+  font-size: calc(38px - var(--heading-less));
   line-height: 48px;
 }
 
@@ -26,7 +26,7 @@
 }
 
 .form h2 {
-  font-size: 18px;
+  font-size: calc(18px - var(--heading-less));
   line-height: 24px;
 }
 
@@ -66,7 +66,7 @@
 }
 
 .head > label {
-  font: 600 18px/24px var(--font-heading);
+  font: 600 calc(18px - var(--heading-less)) / 24px var(--font-heading);
   word-spacing: var(--heading-gap);
 }
 
@@ -140,7 +140,6 @@
 }
 
 .check[aria-disabled="true"] {
-  opacity: 0.6;
   cursor: progress;
 }
 
@@ -179,12 +178,6 @@
   border-top: 1px solid color-mix(in srgb, var(--soft) 26%, var(--desk));
 }
 
-.device > p:last-child {
-  font-size: 13px;
-  line-height: 19px;
-  color: var(--soft);
-}
-
 /* The sheet and the score under it */
 
 .sheet {
@@ -198,7 +191,7 @@
 }
 
 .nothing h2 {
-  font-size: 26px;
+  font-size: calc(26px - var(--heading-less));
   line-height: 36px;
 }
 
@@ -215,7 +208,7 @@
   }
 
   .title {
-    font-size: 36px;
+    font-size: calc(36px - var(--heading-less));
   }
 
   .examples {
@@ -226,7 +219,7 @@
 
 @media (width < 800px) {
   .title {
-    font-size: 29px;
+    font-size: calc(29px - var(--heading-less));
     line-height: 38px;
   }
 
