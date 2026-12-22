@@ -126,6 +126,10 @@ export interface ModelAnswer {
 /** Throws `ModelUnavailable` (model.ts) when there is no answer. */
 export type AskModel = (request: ModelRequest) => Promise<ModelAnswer>;
 
+/**
+ * Who decided, or why nobody could; the text is flagged then. `unsure_on_device`: the small guard gave no usable
+ * answer, and Claude may not be asked.
+ */
 export type Route = "small" | "judge" | "unsure_on_device" | "judge_refused" | "judge_invalid" | "judge_missing";
 
 export interface CheckResult {
@@ -180,7 +184,7 @@ export type ActionRule =
   | "payment"
   | "nothing_flagged";
 
-/** `subject` and `body` have the private data hidden. */
+/** `subject` and `body` are what may go out: with the private data masked, and with nothing that no screen shows. */
 export interface ActionDecision {
   outcome: "allow" | "hold" | "block";
   rules: ActionRule[];

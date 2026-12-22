@@ -50,6 +50,7 @@ export async function checkText(text: string, options: CheckOptions): Promise<Ch
   if (usable && usable.score >= high) return { ...flagged, quote: exactQuote(usable.quote, text) };
   if (usable && usable.score <= low) return { ...flagged, flagged: false };
 
+  // With one cut-off there is nothing in between, so the guard gave no usable answer here.
   if (onDeviceOnly) return { ...flagged, route: "unsure_on_device" };
   if (!judge) return { ...flagged, route: "judge_missing" };
   const opinion = await judge(text);

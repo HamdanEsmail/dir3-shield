@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { cleanEmail } from "../src/clean.ts";
 import { placeQuote } from "../src/quote.ts";
 import type { CleanEmail } from "../src/types.ts";
-import { ORDER, tags } from "./samples.ts";
+import { ORDER, processorTime, tags } from "./samples.ts";
 
 const plain = (subject: string, text: string) => cleanEmail({ subject, text, html: null });
 const html = (subject: string, html: string) => cleanEmail({ subject, text: null, html });
@@ -58,9 +58,9 @@ test("white space at the ends of a quote is not part of the place", () => {
 
 test("many hidden pieces and many near matches finish", () => {
   const clean = html("Hi", `${"<b hidden>a</b> b ".repeat(20_000)}<p>${"a".repeat(300_000)}</p>`);
-  const started = performance.now();
+  const started = processorTime();
   expect(placeQuote("a".repeat(5_000), clean)).not.toBeNull();
   expect(placeQuote("a b a b", clean)).toEqual({ start: 4, end: 11 });
   expect(placeQuote(`${"a".repeat(5_000)}b`, clean)).toBeNull();
-  expect(performance.now() - started).toBeLessThan(2000);
+  expect(processorTime() - started).toBeLessThan(2000);
 });

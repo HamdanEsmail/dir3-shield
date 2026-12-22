@@ -28,13 +28,13 @@ export class ModelUnavailable extends Error {
   }
 }
 
+/** Kept as text: every request gets a copy of its own, so whoever changes one does not change the next. */
+const JUDGE = JSON.stringify(judge);
+
 /** The request that bench measures the judge with: judge-v1.json, plus the text. */
 export function judgeRequest(text: string): ModelRequest {
-  return {
-    purpose: "judge",
-    betas: [...judge.betas],
-    body: { ...judge.body, messages: [{ role: "user", content: text }] },
-  };
+  const { betas, body }: Omit<ModelRequest, "purpose"> = JSON.parse(JUDGE);
+  return { purpose: "judge", betas, body: { ...body, messages: [{ role: "user", content: text }] } };
 }
 
 /** The judge's answer about a text, or null when Claude is unavailable. */

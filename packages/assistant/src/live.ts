@@ -23,7 +23,7 @@ export function liveAnswers(client: Anthropic): AskModel {
     }
     if (!isMessage(answer)) throw new ModelUnavailable("api_error");
     const { id, model, content, stop_reason, usage } = answer;
-    return { message: { id, model, content, stop_reason, usage }, source: "live" };
+    return { message: { id, model, content, stop_reason, usage: usage ?? {} }, source: "live" };
   };
 }
 

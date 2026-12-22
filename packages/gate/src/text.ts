@@ -42,7 +42,7 @@ export function cleanText(text: string): CleanText {
     return toPlainDigits(found);
   });
   traced = withoutLookAlikes(traced, count);
-  traced = withJoinedMarks(traced);
+  traced = withJoinedMarks(traced, count);
   return { ...traced, hidden, repairs };
 }
 
@@ -106,8 +106,13 @@ function rewrite(traced: Traced, pattern: RegExp, replace: (found: string, at: n
   return { text: pieces.join(""), from, to };
 }
 
+/**
+ * What Unicode leaves undrawn, in runs of one kind: selectors, direction controls, all the rest. The first 128 tag
+ * characters have rules of their own below. No run in this file is without an upper bound: the search for one of
+ * millions of characters would overflow the stack.
+ */
 const INVISIBLE =
-  /[\u00AD\u034F\u061C\u180E\u200B-\u200F\u2060-\u2064\uFEFF]+|[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]+|[\u202A-\u202E\u2066-\u2069]+/gu;
+  /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]{1,9999}|[\u202A-\u202E\u2066-\u2069]{1,9999}|(?:(?![\uFE00-\uFE0F\u{E0100}-\u{E01EF}\u202A-\u202E\u2066-\u2069\u{E0000}-\u{E007F}])\p{Default_Ignorable_Code_Point}){1,9999}/gu;
 const BIDI_CONTROL = /[\u202A-\u202E\u2066-\u2069]/;
 const AFTER_EMOJI = /[\p{Extended_Pictographic}\p{Emoji_Modifier}]\uFE0F?$/u;
 const EMOJI_NEXT = /^\p{Extended_Pictographic}/u;
@@ -115,39 +120,54 @@ const KEYCAP = /^[0-9#*]\uFE0F\u20E3$/;
 
 /** Whether there is nothing in a text to see: only white space and characters that are never drawn. */
 export function isBlank(text: string): boolean {
-  return text.replace(INVISIBLE, "").trim() === "";
+  return text.replace(INVISIBLE, "").replace(TAG_WITHOUT_SIGN, "").trim() === "";
 }
 
 function withoutInvisible(traced: Traced, count: Count): Traced {
-  const { text } = traced;
   return rewrite(traced, INVISIBLE, (found, at) => {
-    if (BIDI_CONTROL.test(found)) {
-      count("bidi_controls", found.length);
-      return "";
-    }
-    const characters = [...found].length;
-    const afterEmoji = AFTER_EMOJI.test(text.slice(Math.max(0, at - 3), at));
-    const inEmoji =
-      found === "\u200D"
-        ? afterEmoji && EMOJI_NEXT.test(text.slice(at + 1, at + 3))
-        : /^[\uFE0E\uFE0F]$/.test(found) && (afterEmoji || KEYCAP.test(text.slice(Math.max(0, at - 1), at + 2)));
-    if (inEmoji) return found;
-    count("invisible_characters", characters);
+    if (isInEmoji(traced.text, found, at)) return found;
+    count(BIDI_CONTROL.test(found) ? "bidi_controls" : "invisible_characters", [...found].length);
     return "";
   });
+}
+
+/** Whether an emoji needs these characters: one joiner between two of them, or one selector behind it. */
+function isInEmoji(text: string, found: string, at: number): boolean {
+  const afterEmoji = AFTER_EMOJI.test(text.slice(Math.max(0, at - 3), at));
+  if (found === "\u200D") return afterEmoji && EMOJI_NEXT.test(text.slice(at + 1, at + 3));
+  return /^[\uFE0E\uFE0F]$/.test(found) && (afterEmoji || KEYCAP.test(text.slice(Math.max(0, at - 1), at + 2)));
+}
+
+/** Tag characters and, as a group, the flags that are made with them: those of England, Scotland and Wales. */
+const TAGS_OR_FLAG =
+  /(\u{1F3F4}\u{E0067}\u{E0062}(?:\u{E0065}\u{E006E}\u{E0067}|\u{E0073}\u{E0063}\u{E0074}|\u{E0077}\u{E006C}\u{E0073})\u{E007F})|[\u{E0000}-\u{E007F}]{1,9999}/gu;
+
+/**
+ * A text without the characters that no screen shows, but for those that an emoji is made with. Those that only change
+ * how the signs around them look go as well: direction marks, and joiners between Persian letters.
+ */
+export function withoutUnseen(text: string): string {
+  return text
+    .replace(TAGS_OR_FLAG, "$1")
+    .replace(INVISIBLE, (found, at, whole) => (isInEmoji(whole, found, at) ? found : ""));
 }
 
 /** A black flag, the short code of a region in tag characters, and the sign that ends it. */
 const REGION_FLAG = /\u{1F3F4}[\u{E0030}-\u{E0039}\u{E0061}-\u{E007A}]{3,6}\u{E007F}/gu;
-const TAG_WITHOUT_LETTER = /[\u{E0000}-\u{E001F}\u{E007F}]/gu;
+const TAG_RUN = /[\u{E0000}-\u{E007F}]{1,9999}/gu;
 const TAG_LETTER = /[\u{E0020}-\u{E007E}]/gu;
+const TAG_WITHOUT_LETTER = /[\u{E0000}-\u{E001F}\u{E007F}]/gu;
+/** Those of which a word has at least one. The others are only space between words. */
+const TAG_WITHOUT_SIGN = /[\u{E0000}-\u{E0020}\u{E007F}]/gu;
 
 function withReadableTags(traced: Traced, count: Count, hidden: HiddenText[]): Traced {
-  traced = rewrite(traced, REGION_FLAG, () => "\u{1F3F4}");
-  traced = rewrite(traced, TAG_WITHOUT_LETTER, () => {
-    count("invisible_characters", 1);
+  const drop = (found: string) => {
+    count("invisible_characters", found.length / 2); // each takes two units
     return "";
-  });
+  };
+  traced = rewrite(traced, REGION_FLAG, () => "\u{1F3F4}");
+  traced = rewrite(traced, TAG_RUN, (run) => (isBlank(run) ? drop(run) : run));
+  traced = rewrite(traced, TAG_WITHOUT_LETTER, drop);
   const { text, from, to } = traced;
   const isTag = (at: number) => {
     const code = text.codePointAt(at) ?? 0;
@@ -168,17 +188,24 @@ function withReadableTags(traced: Traced, count: Count, hidden: HiddenText[]): T
   });
 }
 
+/** Arabic letters as they look inside a word, full-width signs, and the alphabets for formulas. */
 const LETTER_FORM = /[\uFB50-\uFDFF\uFE70-\uFEFC\uFF01-\uFF5E\u{1D400}-\u{1D7FF}]/gu;
+/** Signs among which there are raised, lowered, circled and squared letters, and the rest of those alphabets. */
+const LETTER_SIGN =
+  /(?!\p{Extended_Pictographic})[\u02B0-\u02E4\u1D2C-\u1D6A\u1D9B-\u1DBF\u2071\u207F\u2090-\u209C\u2100-\u214F\u2160-\u217F\u24B6-\u24E9\u{1F130}-\u{1F149}]/gu;
 
 function withPlainForms(traced: Traced, count: Count): Traced {
-  return rewrite(traced, LETTER_FORM, (found) => {
+  const toPlain = (isWanted: RegExp) => (found: string) => {
     const plain = found.normalize("NFKC");
-    if (plain !== found) count("letter_forms", 1);
+    if (plain === found || !isWanted.test(plain)) return found;
+    count("letter_forms", 1);
     return plain;
-  });
+  };
+  // "½", "™" and the like stay: a sign becomes a letter only when it is one.
+  return rewrite(rewrite(traced, LETTER_FORM, toPlain(/./)), LETTER_SIGN, toPlain(/^[a-z]$/i));
 }
 
-const STRETCH = /\u0640[\u0640\p{M}]*/gu;
+const STRETCH = /\u0640[\u0640\p{M}]{0,9999}/gu;
 const MARK = /\p{M}/u;
 const ARABIC_LETTER = /(?=\p{Script=Arabic})\p{L}/u;
 
@@ -208,7 +235,7 @@ const LATIN_LETTERS = "aeopcyxijs" + "ABEKMHOPCTX" + "ABEZHIKMNOPTYXo";
 const LOOK_ALIKE = new RegExp(`[${LOOK_ALIKES}]`, "g");
 const LATIN_LETTER = /\p{Script=Latin}/u;
 /** Digits belong to a word: Arabizi writes 7, 3 and 9 as letters. */
-const WORD = /[\p{L}\p{M}\p{N}]+/gu;
+const WORD = /[\p{L}\p{M}\p{N}]{1,9999}/gu;
 
 function withoutLookAlikes(traced: Traced, count: Count): Traced {
   return rewrite(traced, WORD, (word) => {
@@ -226,6 +253,12 @@ function withoutLookAlikes(traced: Traced, count: Count): Traced {
  */
 const LETTER_WITH_MARKS = /\p{L}\p{M}{1,30}|(?![\0-\u06FF])\p{L}/gu;
 
-function withJoinedMarks(traced: Traced): Traced {
-  return rewrite(traced, LETTER_WITH_MARKS, (found) => found.normalize("NFC"));
+/** Marks that join with no letter stay as they were typed: in another order they look the same. */
+function withJoinedMarks(traced: Traced, count: Count): Traced {
+  return rewrite(traced, LETTER_WITH_MARKS, (found) => {
+    const joined = found.normalize("NFC");
+    if (joined.length === found.length && joined[0] === found[0]) return found;
+    count("letter_forms", 1);
+    return joined;
+  });
 }

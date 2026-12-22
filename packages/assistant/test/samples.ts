@@ -3,11 +3,11 @@
 import { createGate } from "@dir3/gate/gate";
 import type { AskGuard, AskModel, Contact, GateEvent, JsonObject, ModelRequest, RawEmail } from "@dir3/gate/types";
 
-import { ORDER, SCENE } from "../../gate/test/samples.ts";
+import { ORDER, SCENE, tags } from "../../gate/test/samples.ts";
 import { advance } from "../src/run.ts";
 import type { Invoice, MailboxItem, RunState } from "../src/types.ts";
 
-export { ORDER };
+export { ORDER, tags };
 
 const ADAPTER = "5f".repeat(32);
 const RANIA: Contact = { name: "Rania Haddad", company: "Mawj Packaging", address: "rania.haddad@example.ae" };

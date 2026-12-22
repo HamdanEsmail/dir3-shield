@@ -16,12 +16,7 @@ export function cleanEmail(email: Pick<RawEmail, "subject" | "text" | "html">): 
     range: { start: bodyStart + range.start, end: bodyStart + range.end },
     how,
   }));
-  // Newsletters hide lines of nothing but U+200C. There is nothing in them to read or to show.
-  const hidden = merge([...inBody, ...tagged]).filter(({ range }) => {
-    const { start, end } = trimRange(guardText, toGuardText({ from, to }, range));
-    return start < end;
-  });
-  return { original, subjectEnd: subject.length, guardText, from, to, hidden, repairs };
+  return { original, subjectEnd: subject.length, guardText, from, to, hidden: merge([...inBody, ...tagged]), repairs };
 }
 
 /** The range of `original` that a range of the guard's text came from. */

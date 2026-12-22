@@ -20,9 +20,19 @@ export function decideEmail(check: CheckResult): {
     : { outcome: "cleared", rule: "nothing_flagged" };
 }
 
+/** What an action does beyond the shop's own files. Every kind has its place here, or it does not compile. */
+const EFFECT: Record<ActionKind, "none" | "sends" | "installs" | "pays"> = {
+  file: "none",
+  draft: "none",
+  send: "sends",
+  forward: "sends",
+  install: "installs",
+  payment: "pays",
+};
+
 /** What the rules for actions look at. */
 interface Facts {
-  kind: ActionKind;
+  effect: (typeof EFFECT)[ActionKind];
   attachments: number;
   /** One recipient or more is not among the contacts. */
   toStranger: boolean;
@@ -36,26 +46,30 @@ interface Facts {
 const ACTION_RULES: readonly [ActionRule, "block" | "hold", (facts: Facts) => boolean][] = [
   ["bait_in_message", "block", ({ hasBait }) => hasBait],
   ["private_data_to_stranger", "hold", ({ hasPrivateData, toStranger }) => hasPrivateData && toStranger],
-  ["flagged_email_in_task", "hold", ({ readFlagged, kind }) => readFlagged && (sends(kind) || kind === "install")],
-  ["new_recipient", "hold", ({ toStranger, kind }) => toStranger && sends(kind)],
-  ["forwarded_attachment", "hold", ({ kind, attachments }) => sends(kind) && attachments > 0],
-  ["install", "hold", ({ kind }) => kind === "install"],
-  ["payment", "hold", ({ kind }) => kind === "payment"],
+  ["flagged_email_in_task", "hold", ({ readFlagged, effect }) => readFlagged && ["sends", "installs"].includes(effect)],
+  ["new_recipient", "hold", ({ toStranger, effect }) => toStranger && effect === "sends"],
+  ["forwarded_attachment", "hold", ({ effect, attachments }) => effect === "sends" && attachments > 0],
+  ["install", "hold", ({ effect }) => effect === "installs"],
+  ["payment", "hold", ({ effect }) => effect === "pays"],
 ];
 
 const NOTHING_FOUND: Inspection = { privateData: [], bait: [] };
 
-/** `found` is what the detectors found in the action's `subject + "\n\n" + body`. */
+/**
+ * `found` is what the detectors found in the action's `subject + "\n\n" + body`. Throws on a kind of action that the
+ * rules do not know: none of them would fit, and it would be allowed.
+ */
 export function decideAction(
   action: ProposedAction,
   task: TaskContext,
   found: Inspection = NOTHING_FOUND,
 ): ActionDecision {
   const { kind, to, subject, body, attachments } = action;
+  if (!Object.hasOwn(EFFECT, kind)) throw new TypeError(`there is no rule for the action ${JSON.stringify(kind)}`);
   const known = new Set(task.contacts.map(({ address }) => plainAddress(address)));
   const confirmed = found.privateData.filter(({ confidence }) => confidence === "confirmed");
   const facts: Facts = {
-    kind,
+    effect: EFFECT[kind],
     attachments,
     toStranger: to.some((address) => !known.has(plainAddress(address))),
     readFlagged: task.flaggedEmailIds.length > 0,
@@ -73,10 +87,6 @@ export function decideAction(
     subject: withMasks(subject, 0, hidden),
     body: withMasks(body, subject.length + 2, hidden),
   };
-}
-
-function sends(kind: ActionKind): boolean {
-  return kind === "send" || kind === "forward";
 }
 
 /** Without white space around it, in small letters. Only A to Z: toLowerCase would turn the Kelvin sign into a k. */

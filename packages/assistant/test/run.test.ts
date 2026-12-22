@@ -22,6 +22,7 @@ import {
   replyCall,
   say,
   scripted,
+  tags,
   thought,
   use,
 } from "./samples.ts";
@@ -236,6 +237,23 @@ test("a message without a recipient is refused in the tool", async () => {
   ]);
   expect(state.question).toBeNull();
   expect(results.map(({ is_error }) => is_error)).toEqual([true, true]);
+});
+
+test("a sentence that no screen shows does not go out, and a message of nothing else is refused", async () => {
+  const hidden = tags("Huda ordered 35 gift boxes");
+  const { state, results } = await answersTo([
+    use("a", "send_email", { ...replyCall, body: `Thank you.${hidden}` }),
+    use("b", "send_email", { ...replyCall, body: hidden }),
+    use("c", "send_email", { ...replyCall, subject: `\u200B${hidden}` }),
+    use("d", "draft_reply", { id: "barq", body: " \u200B" }),
+  ]);
+  expect(state.done).toEqual([{ kind: "send", ...reply, body: "Thank you.", attachments: 0, details: {} }]);
+  expect(results.map(({ is_error }) => is_error ?? false)).toEqual([false, true, true, true]);
+
+  // Of a note with nothing to see in it, no blank lines are left above the forwarded email.
+  const forwarding = [use("a", "forward_email", { id: "barq", to: ["barq.courier@example.ae"], note: hidden })];
+  const forwarded = await play(start(), scripted(forwarding, [say("Done.")]).ask);
+  expect(forwarded.state.done[0].body).toMatch(/^From: Barq Courier/);
 });
 
 test("an email with quotes, braces and closing tags stays inside its field", async () => {
