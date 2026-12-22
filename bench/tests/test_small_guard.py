@@ -279,7 +279,7 @@ def test_from_record_loads_the_pinned_base_and_the_adapters_tokenizer(tmp_path, 
 def test_from_record_puts_the_whole_model_on_the_device(tmp_path, monkeypatch):
     tiny = tiny_qwen2(tmp_path)
     tiny.install(monkeypatch)
-    monkeypatch.setattr(SmallGuard, "_check_adapter_acts", lambda guard: None)  # "meta" has no logits to compare
+    monkeypatch.setattr(SmallGuard, "check_adapter_acts", lambda guard: None)  # "meta" has no logits to compare
     guard = SmallGuard.from_record(tiny.record, tiny.adapter_dir, device="meta")
     assert {weight.device.type for weight in guard.model.parameters()} == {"meta"}  # the adapter's weights as well
     assert guard.device == "meta" and SmallGuard.from_record(tiny.record, tiny.adapter_dir).device == "cpu"

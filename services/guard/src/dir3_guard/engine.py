@@ -8,7 +8,7 @@ the model, takes its place only after compare.py has accepted its scores.
 import argparse
 import math
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Protocol
 
@@ -93,8 +93,21 @@ def recorded_guard(models_dir: Path, cutoffs: Path) -> tuple[RunRecord, Path, Cu
 
 def load_reference(models_dir: Path, cutoffs: Path) -> tuple[TimedGuard, GuardInfo]:
     """The recorded guard, which quotes the attack's words from the lower cut-off on: a text below it is clear."""
+    return _load(models_dir, cutoffs)
+
+
+def load_for_card(models_dir: Path, cutoffs: Path) -> tuple[TimedGuard, GuardInfo]:
+    """The same guard for a Space's graphics card, which is given out later and for a few seconds only.
+
+    Nothing may be computed before that, so whoever gets the card has to call check_adapter_acts first.
+    """
+    guard, info = _load(models_dir, cutoffs, device="cuda", try_out=False)
+    return guard, replace(info, engine="zerogpu")
+
+
+def _load(models_dir: Path, cutoffs: Path, **options) -> tuple[TimedGuard, GuardInfo]:
     record, adapter_dir, fixed = recorded_guard(models_dir, cutoffs)
-    guard = TimedGuard.from_record(record, adapter_dir, quote_from=fixed.low)
+    guard = TimedGuard.from_record(record, adapter_dir, quote_from=fixed.low, **options)
     return guard, GuardInfo(record.adapter.adapter_sha256, record.base_revision, fixed.low, "reference")
 
 

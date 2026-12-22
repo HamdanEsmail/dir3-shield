@@ -1,8 +1,8 @@
 """Runs a built Space's app.py in a process of its own and prints what it did as JSON (see test_build_space.py).
 
 Stand-ins take the place of what only Hugging Face has: its two packages, the base model and the graphics card.
-As on a ZeroGPU Space, whatever is sent to "cuda" stays in the computer's own memory, and nothing can be computed there
-until a card is given out.
+As on a ZeroGPU Space, whatever is sent to "cuda" stays in the computer's own memory. Nothing may be computed until a card
+is given out, not even on the processor: the real one then finds no card later.
 """
 
 import json
@@ -19,7 +19,7 @@ import pytest
 import torch
 from tiny_lm import TinyQwen2
 
-done = {"interface": {}, "queue": {}, "launch": [], "gpu": [], "moved_to": [], "refused": []}
+done = {"interface": {}, "queue": {}, "launch": [], "gpu": [], "moved_to": [], "refused": [], "apis": []}
 cards_out = 0
 
 
@@ -45,6 +45,12 @@ class Interface:
         done["interface"] = {name: value for name, value in options.items() if isinstance(value, (str, bool))}
         done["fn"] = fn
 
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return None
+
     def queue(self, **options):
         done["queue"] = options
 
@@ -56,14 +62,15 @@ spaces, gradio = types.ModuleType("spaces"), types.ModuleType("gradio")
 spaces.GPU = gpu
 gradio.Interface, gradio.Error = Interface, type("Error", (Exception,), {"__init__": lambda self, message, **_: None})
 gradio.Textbox = gradio.JSON = lambda **options: None
+gradio.api = lambda fn, api_name: (done["apis"].append(api_name), done.update(many=fn))
 sys.modules |= {"spaces": spaces, "gradio": gradio}
 
 tensor, move = torch.tensor, torch.nn.Module.to
 
 
 def tensor_in_memory(data, device=None, **options):
-    if device == "cuda" and not cards_out:
-        raise RuntimeError("no card is given out")
+    if device is not None and not cards_out:
+        raise RuntimeError("no card is given out yet")
     return tensor(data, **options)
 
 
@@ -88,6 +95,13 @@ for refused in ("", "x" * 20_001, None, 7, ["a text"]):
         check(refused)
     except gradio.Error:
         done["refused"].append(len(refused) if isinstance(refused, str) else repr(refused))
+many, done["refused_lists"] = done.pop("many"), 0
+done["scores"] = many([text, "Another text"])
+for refused in ([], ["x"] * 151, [""], [None], "text"):
+    try:
+        many(refused)
+    except gradio.Error:
+        done["refused_lists"] += 1
 ours = [module for name, module in sorted(sys.modules.items()) if name.startswith("dir3_")]
 done["modules"] = [module.__file__ for module in ours]
 print(json.dumps(done))

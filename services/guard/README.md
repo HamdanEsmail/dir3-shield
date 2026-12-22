@@ -106,7 +106,15 @@ git history stays. How to call the Space is written in `space/README.md`.
 
 - **Keep the Space private.** The minutes on the graphics card are few, and anyone who may call a public Space can use
   them up. The site's `GUARD_TOKEN` is then a Hugging Face token that may read this one Space and nothing else.
-- **Compare it first.** A graphics card gives slightly other scores (see above).
+- **Compare it first.** A graphics card can give other scores (see above). This asks the Space for the scores of the 150
+  dev emails, in one call of about 20 seconds:
+
+  ```sh
+  GUARD_TOKEN=… uv run dir3-guard-space-scores --space https://<space>.hf.space \
+    --reference ../../bench/results/guard/dev_v2/scores.jsonl --out ../../bench/results/engines/zerogpu/scores.jsonl
+  ```
+
+  The Space that the site uses was compared on December 22, 2026, and accepted: `bench/results/engines/zerogpu/compare.json`.
 
 ## Tests
 

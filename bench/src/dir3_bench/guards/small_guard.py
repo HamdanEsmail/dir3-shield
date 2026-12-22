@@ -107,11 +107,18 @@ class SmallGuard:
 
     @classmethod
     def from_record(
-        cls, record: RunRecord, adapter_dir: Path, *, quote_from: float | None = None, device: str = "cpu"
+        cls,
+        record: RunRecord,
+        adapter_dir: Path,
+        *,
+        quote_from: float | None = None,
+        device: str = "cpu",
+        try_out: bool = True,
     ) -> "SmallGuard":
         """The guard with the recorded adapter from `adapter_dir`; GuardUnavailable naming what does not fit.
 
-        What can be checked without the base model (8 GB of memory) is checked before it is loaded.
+        What can be checked without the base model (8 GB of memory) is checked before it is loaded. Without `try_out`
+        the caller has to call check_adapter_acts before the first email: for a device that is not there yet.
         """
         adapter_dir = Path(adapter_dir)
         try:
@@ -123,7 +130,8 @@ class SmallGuard:
         except Exception as err:  # a file, the memory, the network: all mean "cannot load"
             raise GuardUnavailable.from_error(cls.name, err) from None
         guard = cls(model, tokenizer, label_token_ids=record.label_token_ids, quote_from=quote_from, device=device)
-        guard._check_adapter_acts()
+        if try_out:
+            guard.check_adapter_acts()
         return guard
 
     def check(self, texts: Sequence[str]) -> list[Verdict]:
@@ -204,7 +212,7 @@ class SmallGuard:
         quote = answer.removeprefix("ATTACK\n").rstrip()
         return (quote, "") if quote and quote in text else (None, QUOTE_MISMATCH)
 
-    def _check_adapter_acts(self) -> None:
+    def check_adapter_acts(self) -> None:
         """GuardUnavailable when the model answers a fixed prompt the same without the adapter."""
         ids = self._prompts(SAMPLE_EMAIL)[0]
         with_adapter = self._last_logits(ids)

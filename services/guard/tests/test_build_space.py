@@ -88,7 +88,7 @@ def test_spaces_comes_before_anything_that_loads_torch():
     """Until a card is given out it stands in for one, and for that it must be there before torch is."""
     app = (HERE.parent / "space" / "app.py").read_text(encoding="utf-8")
     modules = re.findall(r"^(?:import|from) ([\w.]+)", app, re.MULTILINE)
-    assert modules[: modules.index("spaces")] == ["dataclasses", "pathlib", "gradio"]
+    assert modules[: modules.index("spaces")] == ["copy", "functools", "pathlib", "gradio"]
 
 
 def test_the_space_gets_the_base_model_that_the_adapter_was_trained_on():
@@ -118,13 +118,19 @@ def test_the_folder_answers_on_its_own(source, tmp_path):
     assert 0 < done["answer"]["score"] < 1
     assert (done["answer"]["engine"], done["answer"]["adapter_sha256"]) == ("zerogpu", adapter)
     # A text that cannot be answered is refused before it costs any time on the graphics card.
-    assert done["refused"] == [0, 20_001, "None", "7", "['a text']"] and done["gpu"] == [15]
+    assert done["refused"] == [0, 20_001, "None", "7", "['a text']"]
+    # Many texts in one go, for the comparison: the same scores, no quotes, and one card for all of them.
+    assert done["apis"] == ["scores"]
+    [first, second] = done["scores"]
+    assert first == {**done["answer"], "quote": None, "detail": "", "quote_ms": None, "score_ms": first["score_ms"]}
+    assert first["score"] != second["score"]
+    assert done["refused_lists"] == 5 and done["gpu"] == [15, 60]
 
 
 def test_the_answer_leaves_the_card_before_its_time_is_over():
     """Hugging Face stops the program when the card's time is over, and then even the score would be lost."""
     app = (HERE.parent / "space" / "app.py").read_text(encoding="utf-8")
-    [card] = re.findall(r"@spaces.GPU\(duration=(\d+)\)", app)
+    [card] = re.findall(r"@spaces.GPU\(duration=(\d+)\)\ndef check_on_card", app)
     [text] = re.findall(r"answer\(guard, info, text, seconds=(\d+)\)", app)
     assert int(text) <= int(card) - 3
 

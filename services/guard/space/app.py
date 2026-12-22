@@ -3,34 +3,59 @@
 POST /gradio_api/call/check {"data": [text]} gives an event_id. GET /gradio_api/call/check/<event_id> gives the answer.
 """
 
-import dataclasses
+import copy
+import functools
 from pathlib import Path
 
 import gradio as gr
 import spaces  # before anything that loads torch: until a card is given out, it stands in for one
 
-from dir3_guard.engine import MAX_CHARS, answer, load_reference
+from dir3_guard.engine import MAX_CHARS, answer, load_for_card
 
 HERE = Path(__file__).resolve().parent
 
-# Loading ends with a try-out of the adapter. No card is given out yet, so that happens on the processor.
-guard, info = load_reference(HERE / "models", HERE / "cutoffs.json")
-guard.model.to("cuda")
-guard.device = "cuda"
-info = dataclasses.replace(info, engine="zerogpu")
+MAX_TEXTS = 150
+
+guard, info = load_for_card(HERE / "models", HERE / "cutoffs.json")
+scorer = copy.copy(guard)  # the same model, but it writes no quotes
+scorer.quote_from = None
+
+
+@functools.cache
+def try_out() -> None:
+    """Once in every process that gets a card: does the adapter change the model's answers?"""
+    guard.check_adapter_acts()
 
 
 @spaces.GPU(duration=15)
 def check_on_card(text: str) -> dict:
+    try_out()
     # Hugging Face stops whatever runs longer than the card was asked for, and part of that goes by before this line.
     return answer(guard, info, text, seconds=10)
 
 
+@spaces.GPU(duration=60)
+def score_on_card(texts: list[str]) -> list[dict]:
+    try_out()
+    return [answer(scorer, info, text) for text in texts]
+
+
+def is_text(text: object) -> bool:
+    return isinstance(text, str) and 1 <= len(text) <= MAX_CHARS
+
+
 def check(text: str) -> dict:
     """The guard's answer. A text that has none is refused here, before it takes any of the day's few minutes."""
-    if not isinstance(text, str) or not 1 <= len(text) <= MAX_CHARS:
+    if not is_text(text):
         raise gr.Error(f"Send a text of 1 to {MAX_CHARS} characters.", print_exception=False)
     return check_on_card(text)
+
+
+def scores(texts: list[str]) -> list[dict]:
+    """The answers to many texts, without quotes. dir3-guard-space-scores asks this way; the site never does."""
+    if not isinstance(texts, list) or not 1 <= len(texts) <= MAX_TEXTS or not all(map(is_text, texts)):
+        raise gr.Error(f"Send 1 to {MAX_TEXTS} texts of 1 to {MAX_CHARS} characters.", print_exception=False)
+    return score_on_card(texts)
 
 
 demo = gr.Interface(
@@ -44,6 +69,8 @@ demo = gr.Interface(
     deep_link=False,  # so would the link for sharing, which Gradio adds on Hugging Face, and it shows it to anyone
     analytics_enabled=False,
 )
+with demo:
+    gr.api(scores, api_name="scores")
 demo.queue(max_size=8)  # a text comes after 20 seconds of waiting too late for the site
 
 if __name__ == "__main__":
