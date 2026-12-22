@@ -1,0 +1,15 @@
+.page {
+  composes: room from "./ControlRoom.module.css";
+}
+
+.main {
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: 34px var(--edge) 64px;
+}
+
+@media (width < 800px) {
+  .main {
+    padding-top: 22px;
+  }
+}

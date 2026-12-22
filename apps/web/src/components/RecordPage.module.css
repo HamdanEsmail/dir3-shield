@@ -1,0 +1,276 @@
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 700px);
+  gap: 28px 48px;
+  align-items: start;
+}
+
+.verdict h1 {
+  font-size: 38px;
+  line-height: 48px;
+}
+
+.verdict p {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* Two states in one place, as tall as the taller one */
+.either {
+  display: grid;
+  margin-top: 10px;
+}
+
+.either > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.either > [data-on] {
+  visibility: visible;
+}
+
+.dock {
+  margin-top: 18px;
+}
+
+.dock button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The slip */
+
+.slip h2 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.characters {
+  min-height: 28px;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.characters span {
+  display: inline-block;
+  width: 12.5%;
+}
+
+.copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  align-self: start;
+}
+
+.copy button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slip .honest {
+  margin-top: 10px;
+  padding-bottom: 18px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+/* The chain. A line joins every seal to the next one, until a second seal stands in its place. */
+
+.chain {
+  --gap: 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+  gap: 30px var(--gap);
+  margin-top: 36px;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px 120px;
+  grid-template-rows: 120px auto;
+  align-content: start;
+  gap: 10px 14px;
+  /* The end of the last intact link shows above the changed entry. */
+  scroll-margin-top: 90px;
+}
+
+.entry::before,
+.entry::after {
+  position: absolute;
+  inset-block-start: 59px;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.entry[data-from]::before {
+  content: "";
+  inset-inline: calc(6px - var(--gap)) auto;
+  width: calc(var(--gap) - 12px);
+}
+
+.entry[data-to]::after {
+  content: "";
+  inset-inline: 126px calc(6px - var(--gap));
+}
+
+.entry figure {
+  position: relative;
+}
+
+.entry figcaption {
+  position: absolute;
+  inset-block-end: -4px;
+  inset-inline: 0;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 7px 1px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-tag);
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.words {
+  grid-column: 1 / -1;
+}
+
+.words p {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.words p:first-child {
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.words del {
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.words ins {
+  text-decoration: none;
+}
+
+.words > span {
+  margin-top: 4px;
+}
+
+/* The line of the mark is there from the start. */
+.entry:not([data-broken]) {
+  padding-bottom: 26px;
+}
+
+.times {
+  margin-top: 26px;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+/* Where the chain does not fit under the button, the button stays at the lower edge. */
+@media (width < 1200px) or (height < 860px) {
+  .dock {
+    position: fixed;
+    z-index: 1;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 12px var(--edge) max(12px, env(safe-area-inset-bottom));
+    border-top: 1.5px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .times {
+    margin-bottom: 60px;
+  }
+}
+
+@media (width < 1200px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+  }
+
+  .characters {
+    min-height: 56px;
+    font-size: 16px;
+  }
+
+  .characters span {
+    width: 25%;
+  }
+}
+
+/* A phone: the chain hangs down along the edge */
+@media (width < 800px) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+
+  .verdict h1 {
+    font-size: 29px;
+    line-height: 38px;
+  }
+
+  .slip {
+    margin-inline: -10px;
+  }
+
+  .dock button {
+    width: 100%;
+  }
+
+  .chain {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .entry {
+    padding: 0;
+  }
+
+  .entry:not([data-broken]) {
+    grid-template: 120px / 120px 1fr;
+    padding: 0;
+  }
+
+  .entry:not([data-broken]) .words {
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .entry::before {
+    display: none;
+  }
+
+  .entry[data-to]::after {
+    inset-block: 125px calc(5px - var(--gap));
+    inset-inline: 59px auto;
+    width: 1.5px;
+    height: auto;
+  }
+}

@@ -1,8 +1,8 @@
-// The control room beyond the story of scene 1: other ways to use it, and when something fails.
+// The control room and the record beyond the story of scene 1: other ways to use them, and when something fails.
 
 import { type Page, expect, test } from "@playwright/test";
 import { inbox as waiting } from "@dir3/scenes";
-import { stringsFor } from "../src/strings";
+import { fill, stringsFor } from "../src/strings";
 import { locales, readScene, seriousFaults } from "./shared";
 
 const en = stringsFor("en");
@@ -114,6 +114,34 @@ test("two tabs show the same question; the second answer is told it came late", 
   for (const tab of [first, second]) await expect(steps(tab)).toHaveCount(4);
 });
 
+test("reduced motion: everything is in its place at once", async ({ page }) => {
+  await page.addInitScript(() => {
+    const names: string[] = [];
+    Object.assign(window, { motions: names });
+    document.addEventListener("animationstart", ({ animationName }) => names.push(animationName));
+    document.addEventListener("transitionrun", ({ propertyName }) => names.push(propertyName));
+  });
+  const motions = () => page.evaluate(() => (window as unknown as { motions: string[] }).motions);
+  const all = async () => {
+    await page.goto("/en");
+    await play(page);
+    const seen = [...(await motions())];
+    await page.goto("/en/record");
+    await page.getByRole("button", { name: en.recordPage.change }).click();
+    await expect(page.getByText(en.recordPage.noMatch).first()).toBeVisible();
+    return [...seen, ...(await motions())];
+  };
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await all()).toEqual([]);
+
+  // The same way for everyone else shows that the list above would have caught a motion.
+  await page.evaluate(() => localStorage.clear());
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const names = (await all()).map((name) => name.replace(/^.*_/, ""));
+  for (const name of ["unfold", "land", "draw"]) expect(names).toContain(name);
+});
+
 test("every page sends the security headers", async ({ request }) => {
   const local = "http://127.0.0.1:3290 ws://127.0.0.1:3290";
   for (const path of [...locales.flatMap((locale) => paths.map((rest) => `/${locale}${rest}`)), "/fr"]) {
@@ -176,3 +204,14 @@ test("a press that does not go through can be repeated", async ({ page }) => {
   await expect(failed).toHaveCount(0);
 });
 
+test("the last seal can be copied, to note it somewhere else", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/en/record");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(fill(en.recordPage.holds, { count: 5 }));
+  const last = page.getByTestId("last-seal");
+  await last.getByRole("button", { name: en.recordPage.copy }).click();
+  await expect(last).toContainText(en.recordPage.copied);
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toMatch(/^[0-9a-f]{64}$/);
+  expect((await last.innerText()).replace(/\s/g, "")).toContain(copied);
+});
