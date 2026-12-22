@@ -159,7 +159,7 @@
 }
 
 .saved {
-  margin-inline-start: 8px;
+  margin-inline-start: 4px;
   padding: 0 6px 1px;
   border: 1px solid currentColor;
   border-radius: var(--radius-tag);

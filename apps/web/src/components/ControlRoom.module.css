@@ -3,6 +3,8 @@
   --inbox: 300px;
   --edge: 28px;
   min-height: 100dvh;
+  /* The stamp comes from above, larger than it will be, and may stick out for a moment. */
+  overflow-x: clip;
 }
 
 .main {
@@ -123,6 +125,14 @@
     display: block;
     order: 5;
     margin: 0;
+  }
+
+  /* Too low a window, or a page made very large: there the question would cover everything. */
+  @media (height < 520px) and (width < 660px) {
+    .desk:has([data-dock]) {
+      position: static;
+      order: -1;
+    }
   }
 
   .inbox {

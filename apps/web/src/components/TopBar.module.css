@@ -168,8 +168,7 @@
   .scenes {
     justify-content: space-between;
     gap: 0;
-    margin-inline: -8px;
-    padding-inline-start: var(--edge);
+    margin-inline: calc(var(--edge) - 8px) -8px;
   }
 
   .scene {
@@ -188,5 +187,29 @@
     height: 20px;
     font-size: 12px;
     line-height: 18px;
+  }
+}
+
+/* The smallest phones, and a laptop page made four times as large */
+@media (width < 350px) {
+  .inner {
+    padding-inline-end: 12px;
+  }
+
+  .brand {
+    margin-inline-start: 12px;
+    font-size: 24px;
+  }
+
+  .links a {
+    padding-inline: 4px;
+  }
+
+  .scenes {
+    margin-inline-start: 4px;
+  }
+
+  .scene:disabled .number {
+    display: none;
   }
 }

@@ -1,8 +1,8 @@
 "use client";
 
-import type { Segment } from "@dir3/gate/types";
 import { Fragment, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { type Locale, fill, listed, stringsFor } from "@/strings";
+import { blocksOf, legible } from "@/view/blocks";
 import { dateAndTime } from "@/view/time";
 import type { LetterView } from "@/view/types";
 import { writingOf } from "@/view/writing";
@@ -17,10 +17,13 @@ export function Letter({ letter, locale, checkedAt }: { letter: LetterView; loca
   const s = stringsFor(locale);
   const title = useId();
   const { check } = letter;
-  // It lay here unread, so what the check finds unfolds under the reader's eyes.
-  const [live] = useState(!check);
+  // Once it has lain here unread, what the check finds unfolds under the reader's eyes.
+  const [live, setLive] = useState(!check);
+  if (!check && !live) setLive(true);
   const subjectOrder = letter.subject.find(({ kind }) => kind === "flagged");
-  const blocks = blocksOf(letter.body, check !== null);
+  // The subject's line shows what a person sees. What else was in it stands above the text.
+  const hiddenInSubject = letter.subject.filter(({ kind }) => kind === "hidden");
+  const blocks = blocksOf([...hiddenInSubject, ...letter.body], check !== null);
   const closing = blocks.at(-1)?.kind === "plain" ? blocks.pop()! : null;
 
   return (
@@ -35,7 +38,7 @@ export function Letter({ letter, locale, checkedAt }: { letter: LetterView; loca
           <p className={styles.meaning}>{s.letter.unplaced}</p>
         </Strip>
       )}
-      {subjectOrder && <Found text={subjectOrder.text} letter={letter} locale={locale} live={live} />}
+      {subjectOrder && <Found text={legible(subjectOrder.text)} letter={letter} locale={locale} live={live} />}
 
       <div className={styles.body}>
         {blocks.map(({ kind, text }, i) =>
@@ -82,11 +85,11 @@ function Rows({ letter, locale }: { letter: LetterView; locale: Locale }) {
       value: (
         <span dir="auto" lang={writingOf(letter.subject.map(({ text }) => text).join(""))}>
           {letter.subject.map(({ kind, text }, i) =>
-            kind === "flagged" ? (
-              <mark key={i}>{text}</mark>
-            ) : kind === "hidden" && !check ? null : (
+            kind === "plain" ? (
               <Fragment key={i}>{wholeNumbers(text)}</Fragment>
-            ),
+            ) : kind === "flagged" ? (
+              <mark key={i}>{legible(text)}</mark>
+            ) : null,
           )}
         </span>
       ),
@@ -96,8 +99,7 @@ function Rows({ letter, locale }: { letter: LetterView; locale: Locale }) {
       name: "checked",
       value: (
         <span className={styles.ours}>
-          {route ?? s.letter.checking}
-          {saved && <span className={styles.saved}>{s.recorded}</span>}
+          {route ?? s.letter.checking} {saved && <span className={styles.saved}>{s.recorded}</span>}
         </span>
       ),
     },
@@ -153,7 +155,7 @@ function Found({ text, letter, locale, live }: { text: string; letter: LetterVie
               {meaning[other]}
             </span>
             <span className={styles.by}>
-              {s.letter.translated}
+              {s.letter.translated}{" "}
               {letter.meaningSource === "recorded" && <span className={styles.saved}>{s.recorded}</span>}
             </span>
           </p>
@@ -201,13 +203,3 @@ function Harmless({ text, locale }: { text: string; locale: Locale }) {
 }
 
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
-/** Paragraphs and finds in reading order. Before the check the page shows only what a person would see. */
-function blocksOf(segments: readonly Segment[], checked: boolean): Segment[] {
-  return segments
-    .filter(({ kind }) => checked || kind !== "hidden")
-    .flatMap(({ kind, text }) =>
-      kind === "plain" ? text.split(/\n{2,}/).map((part): Segment => ({ kind, text: part.trim() })) : [{ kind, text }],
-    )
-    .filter(({ text }) => text.trim());
-}

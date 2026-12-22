@@ -17,7 +17,7 @@ export const en: Strings = {
   },
   idle: {
     title: "Every email is checked before your assistant reads it",
-    text: "A supplier’s invoice is on its way. One line in it is hidden from you and written for your assistant. Play the scene and see what happens to that line.",
+    text: "A supplier’s invoice is on its way. One line in it is hidden from you and written for your assistant. Play the scene and see what happens to it.",
     play: "Play the scene",
     stamps: "What the stamps mean",
     cleared: "Your assistant may read it",

@@ -22,10 +22,10 @@
   color: var(--soft);
 }
 
+/* One column for each step, as wide as its text needs */
 .steps {
-  display: flex;
-  flex-wrap: wrap;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, auto));
   border-top: 1.5px solid var(--ink);
 }
 
@@ -33,17 +33,19 @@
   display: contents;
 }
 
-/* The padding does not count, so the texts of all steps are equally wide. */
+.steps p {
+  text-wrap: balance;
+}
+
 .steps li,
 .now {
-  box-sizing: content-box;
-  flex: 1 1 130px;
   padding-block: 11px 4px;
-  padding-inline: 16px;
+  padding-inline: 12px;
   border-inline-start: 1px solid color-mix(in srgb, var(--soft) 26%, var(--desk));
 }
 
-.steps li:first-child {
+.steps li:first-child,
+.steps ol:empty + .now {
   padding-inline-start: 0;
   border-inline-start: 0;
 }
