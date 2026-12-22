@@ -281,10 +281,10 @@ export interface Strings {
     /** The server answers, but not with what the page needs. */
     broken: string;
     reload: string;
-    /** Too many new visitors at the same moment. */
+    /** Too many new visitors at the same moment, or, once in a while, on the same day. */
     crowded: string;
     plays: string;
-    /** A visitor's own limit is over within a minute, those for all visitors together within the hour and the day. */
+    /** A visitor's own limits are over within a minute and an hour, those for all together within an hour and a day. */
     checks: string;
     checksHour: string;
     checksToday: string;

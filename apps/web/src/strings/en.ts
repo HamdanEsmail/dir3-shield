@@ -73,7 +73,7 @@ export const en: Strings = {
     },
     desk: {
       title: "What you told your assistant",
-      text: "Dir3 reads what leaves, too. Plain code, not AI, looks for ID numbers, IBANs, card numbers, mobile numbers and secret keys.",
+      text: "Dir3 reads what leaves, too. Plain code, not AI, looks for Emirates IDs, UAE IBANs, card numbers and secret keys.",
       question: {
         forward: { covered: "Forward it without the {what}?", clean: "Forward this email?" },
         send: { covered: "Send it without the {what}?", clean: "Send this message?" },
@@ -103,7 +103,7 @@ export const en: Strings = {
       assistant: { title: "Your assistant works", text: "It reads, answers and forwards, without the order." },
       check: {
         title: "What leaves is checked",
-        text: "ID numbers, IBANs, card and mobile numbers and secret keys are covered for strangers.",
+        text: "Emirates IDs, UAE IBANs, card numbers and secret keys are covered for strangers.",
       },
       you: { title: "You decide", text: "New people, payments and add-ons wait for your yes." },
       record: { title: "All of it is written down", text: "Each decision gets a seal, drawn from the one before it." },
@@ -472,10 +472,10 @@ export const en: Strings = {
     retry: "Try again",
     broken: "The server did not answer as it should.",
     reload: "Load the page again",
-    crowded: "Many visitors came at the same moment. There is room again within a minute.",
+    crowded: "Many visitors came at the same moment. There is room again in {wait}.",
     plays: "Many scenes were played in a short time. The next one can start in {wait}.",
     checks: "Many emails were checked in a short time. The next one can be checked in {wait}.",
-    checksHour: "This hour’s checks for all visitors are used up. There are new ones in {wait}.",
+    checksHour: "This hour’s checks are used up. There are new ones in {wait}.",
     checksToday: "Today’s checks for all visitors are used up. There are new ones in {wait}.",
   },
   wait: {

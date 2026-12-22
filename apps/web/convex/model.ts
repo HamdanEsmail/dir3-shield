@@ -11,8 +11,11 @@ import { ceilingMicroUsd, costMicroUsd, retried } from "./budget";
 import type { Asker } from "./running";
 
 const TIMEOUT_MS = 30_000;
-/** Bench lets the judge write 16,000 tokens. Here all of them would have to be set aside. A cut-off answer flags. */
-const JUDGE_MAX_TOKENS = 4_000;
+/**
+ * Bench lets the judge write 16,000 tokens. Here all of them would have to be set aside for every call, and few calls
+ * would fit into a day. The longest of its 860 answers in the bench has 532. One that is cut off flags the text.
+ */
+const JUDGE_MAX_TOKENS = 1_500;
 
 export function modelPort(ctx: ActionCtx, mode: Source, who: Asker): AskModel {
   return mode === "live" ? (request) => askClaude(ctx, who, asSent(request)) : recordedAnswers(answers);

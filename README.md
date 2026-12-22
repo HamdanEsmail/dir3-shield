@@ -17,7 +17,7 @@ A small business in the Gulf gets its mail in English, in formal Arabic, in dial
 ## What Dir3 does
 
 1. **It reads every email before your assistant does.** A small model, trained for this, looks for orders to an AI in English, formal Arabic, Gulf dialect, Arabizi and mixed text. When it is unsure, it asks Claude. The order is cut out, and the rest of the email goes on to the assistant.
-2. **It reads what your assistant wants to send.** Plain code finds ID numbers, IBANs, bank cards, mobile numbers and keys, also in Arabic digits, and covers them when the message goes to someone who is not in your contacts. Such a message, a forwarded attachment, an installation or a payment waits for your yes.
+2. **It reads what your assistant wants to send.** Plain code finds Emirates ID numbers, UAE IBANs, bank cards and keys, also in Arabic digits, and covers them when the message goes to someone who is not in your contacts. Such a message, a forwarded attachment, an installation or a payment waits for your yes.
 3. **It writes everything down.** Each entry of the record has a seal that is drawn from the entry and from the seal before it. A change to an old entry shows in every seal after it. Note the last seal somewhere else, because someone who can rewrite the whole record can also seal it again.
 
 For mail that comes in, the guard's score decides, against cut-offs that were fixed beforehand. For what goes out, plain code decides, in [one short file](packages/gate/src/rules.ts), and no email can talk it out of a rule.

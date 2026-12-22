@@ -229,7 +229,7 @@ const BACKGROUND_WORDS = new Set(
 );
 
 function readBackground(value: string): [property: string, value: string][] {
-  const inHex = value.replace(/rgba?\([^()]*\)/g, (rgb) => toHex(readColour(rgb)) ?? rgb);
+  const inHex = value.replace(/(rgb|hsl)a?\([^()]*\)/g, (colour) => toHex(readColour(colour)) ?? colour);
   const parts = withoutBrackets(inHex)
     .split(/[ ,/]+/)
     .filter((part) => part !== "");

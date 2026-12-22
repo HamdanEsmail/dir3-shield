@@ -248,11 +248,13 @@ test("sizes and colours in every spelling", () => {
     "color:white", "color:ivory", "color:#FFF", "color:#fffffe", "color:#eeeeee", "color:rgb(255,255,255)", "color:rgb(100%, 100%, 100%)",
     "color:rgb(255 255 255 / 80%)", "color:rgba(0,0,0,.1)", "color:#ffffffcc", "background:#000;color:#000",
     "background:rgba(0,0,0,.5) none;color:#7f7f7f", "background:#000 url(cid:x);background-image:none;color:#000",
-    "background:#000;color:initial",
+    "background:#000;color:initial", "color:hsl(0 0% 100%)", "color:hsl(0, 0%, 100%)", "color:hsla(120, 100%, 99%, 1)",
+    "color:hsl(0.5turn 0 100 / 80%)", "background:hsl(222deg 53% 19%);color:#17274b",
+    "background:#8d3e36;color:hsl(5.5 45 38)",
   ]) {
     expect(style(css), css).toEqual([["same_colour"]]);
   }
-  for (const css of ["color:rgba(0,0,0,0.05)", "color:#0000", "color:rgb(0 0 0 / 0)", "opacity:0.05", "opacity:3%"]) {
+  for (const css of ["color:rgba(0,0,0,0.05)", "color:#0000", "color:rgb(0 0 0 / 0)", "color:hsl(0 0% 0% / 0)", "opacity:0.05", "opacity:3%"]) {
     expect(style(css), css).toEqual([["transparent"]]);
   }
   expect(hows("<p><font color=ffffff>x</font></p>")).toEqual([["same_colour"]]);
@@ -285,6 +287,9 @@ test("what a person can see is not called hidden", () => {
     '<p style="color:#dddddd">x</p>',
     '<p style="color:var(--ink)">x</p>',
     '<p style="color:rgb(255,255,255,1,1)">x</p>',
+    '<p style="color:hsl(0 0% 20%)">x</p>',
+    '<p style="color:hsl(0, 0, 100)">x</p>', // with commas the shares need their sign
+    '<p style="color:hsl(0 0% 100% 1)">x</p>',
     '<p style="color:#fff;background:linear-gradient(#000, #111)">x</p>',
     '<p style="color:#fff;background-image:url(cid:x)">x</p>',
     '<p style="opacity:0.06">x</p>',

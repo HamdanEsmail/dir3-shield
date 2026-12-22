@@ -49,16 +49,23 @@ const OF_THE_DEVICE = new Set(
 );
 
 const HEX = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/;
-const PART = "([+-]?(?:\\d+|\\d*\\.\\d+)%?)";
-const RGB_WITH_COMMAS = new RegExp(`^rgba?\\( ?${PART} ?, ?${PART} ?, ?${PART} ?(?:, ?${PART} ?)?\\)$`);
-const RGB_WITH_SPACES = new RegExp(`^rgba?\\( ?${PART} ${PART} ${PART} ?(?:/ ?${PART} ?)?\\)$`);
+const NUMBER = "[+-]?(?:\\d+|\\d*\\.\\d+)";
+const PART = `(${NUMBER}%?)`;
+/** The older form of a function has commas, the newer one spaces, and a slash before the alpha. */
+const written = (name: string, start: string) => ({
+  withCommas: new RegExp(`^${name}a?\\( ?${start} ?, ?${PART} ?, ?${PART} ?(?:, ?${PART} ?)?\\)$`),
+  withSpaces: new RegExp(`^${name}a?\\( ?${start} ${PART} ${PART} ?(?:/ ?${PART} ?)?\\)$`),
+});
+const RGB = written("rgb", PART);
+const HSL = written("hsl", `(${NUMBER}(?:deg|grad|rad|turn)?)`);
+const FULL_TURN: Record<string, number> = { "": 360, deg: 360, grad: 400, rad: 2 * Math.PI, turn: 1 };
 
 /** Whether CSS has this colour, functions left aside. */
 export function isColour(value: string): boolean {
   return NAMED.has(value) || OF_THE_DEVICE.has(value) || HEX.test(value);
 }
 
-/** null for a colour whose value is not known here: a name of the device's, or a function other than rgb(). */
+/** null for a colour whose value is not known here: a name of the device's, or a function other than rgb() and hsl(). */
 export function readColour(value: string): Colour | null {
   const digits = NAMED.get(value) ?? HEX.exec(value)?.[1];
   if (digits !== undefined) {
@@ -66,17 +73,39 @@ export function readColour(value: string): Colour | null {
     const [red, green, blue, alpha = 255] = pairs.map((pair) => Number.parseInt(pair, 16));
     return { red, green, blue, alpha: alpha / 255 };
   }
-  const withCommas = RGB_WITH_COMMAS.exec(value);
-  const parts = (withCommas ?? RGB_WITH_SPACES.exec(value))?.slice(1);
+  return readRgb(value) ?? readHsl(value);
+}
+
+function readRgb(value: string): Colour | null {
+  const withCommas = RGB.withCommas.exec(value);
+  const parts = (withCommas ?? RGB.withSpaces.exec(value))?.slice(1);
   if (!parts) return null;
   const percents = parts.slice(0, 3).filter((part) => part.endsWith("%")).length;
   if (withCommas && percents % 3 !== 0) return null; // the older form does not mix the two
-  const read = (part: string, whole: number) => {
-    const number = Number.parseFloat(part);
-    return Math.min(whole, Math.max(0, part.endsWith("%") ? (number / 100) * whole : number));
+  const [red, green, blue] = parts.slice(0, 3).map((part) => readPart(part, 255));
+  return { red, green, blue, alpha: readPart(parts[3] ?? "1", 1) };
+}
+
+/** By the formula of CSS Color 4. */
+function readHsl(value: string): Colour | null {
+  const withCommas = HSL.withCommas.exec(value);
+  const [hue, ...shares] = (withCommas ?? HSL.withSpaces.exec(value))?.slice(1) ?? [];
+  if (hue === undefined) return null;
+  if (withCommas && !shares.slice(0, 2).every((share) => share.endsWith("%"))) return null; // the older form has the sign
+  const turns = Number.parseFloat(hue) / FULL_TURN[hue.replace(/[^a-z]/g, "")];
+  const [saturation, lightness] = shares.slice(0, 2).map((share) => readPart(share, 100) / 100);
+  const reach = saturation * Math.min(lightness, 1 - lightness);
+  const channel = (n: number) => {
+    const place = (((n + 12 * turns) % 12) + 12) % 12;
+    return 255 * (lightness - reach * Math.max(-1, Math.min(place - 3, 9 - place, 1)));
   };
-  const [red, green, blue] = parts.slice(0, 3).map((part) => read(part, 255));
-  return { red, green, blue, alpha: read(parts[3] ?? "1", 1) };
+  return { red: channel(0), green: channel(8), blue: channel(4), alpha: readPart(shares[2] ?? "1", 1) };
+}
+
+/** A part of a colour, as a number up to `whole` or as a share of it. */
+function readPart(part: string, whole: number): number {
+  const number = Number.parseFloat(part);
+  return Math.min(whole, Math.max(0, part.endsWith("%") ? (number / 100) * whole : number));
 }
 
 export function toHex(colour: Colour | null): string | null {

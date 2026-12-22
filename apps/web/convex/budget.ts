@@ -16,22 +16,24 @@ import { asker, mayAskClaude } from "./running";
 export const limits = new RateLimiter(components.rateLimiter, {
   play: { kind: "fixed window", rate: 10, period: MINUTE, start: 0 },
   tryIt: { kind: "fixed window", rate: 5, period: MINUTE, start: 0 },
+  tryItOwnHour: { kind: "fixed window", rate: 20, period: HOUR, start: 0 },
   link: { kind: "fixed window", rate: 60, period: MINUTE, start: 0 },
   linkDay: { kind: "fixed window", rate: 100, period: DAY, start: 0 },
   linksDay: { kind: "fixed window", rate: 20_000, period: DAY, start: 0, shards: 10 },
-  tryItHour: { kind: "fixed window", rate: 40, period: HOUR, start: 0 },
+  playLiveHour: { kind: "fixed window", rate: 60, period: HOUR, start: 0 },
+  tryItHour: { kind: "fixed window", rate: 120, period: HOUR, start: 0 },
   tryItDay: { kind: "fixed window", rate: 300, period: DAY, start: 0 },
   newSession: { kind: "fixed window", rate: 30, period: MINUTE, start: 0 },
-  newSessionDay: { kind: "fixed window", rate: 2_000, period: DAY, start: 0 },
+  newSessionDay: { kind: "fixed window", rate: 5_000, period: DAY, start: 0 },
   newLink: { kind: "fixed window", rate: 30, period: MINUTE, start: 0 },
   newLinkDay: { kind: "fixed window", rate: 2_000, period: DAY, start: 0 },
 });
 
 export type Limit =
   { name: (typeof PER_SESSION)[number]; key: Id<"sessions"> } | { name: (typeof FOR_EVERYONE)[number] };
-export const PER_SESSION = ["play", "tryIt", "link", "linkDay"] as const;
+export const PER_SESSION = ["play", "tryIt", "tryItOwnHour", "link", "linkDay"] as const;
 const FOR_EVERYONE = [
-  "linksDay", "tryItHour", "tryItDay", "newSession", "newSessionDay", "newLink", "newLinkDay",
+  "linksDay", "playLiveHour", "tryItHour", "tryItDay", "newSession", "newSessionDay", "newLink", "newLinkDay",
 ] as const;
 
 /** The milliseconds until none of these limits stands in the way; 0 when none does. Counts nothing. */

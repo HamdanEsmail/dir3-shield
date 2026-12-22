@@ -44,8 +44,8 @@ export const deviceOnly = mutation({
 });
 
 async function sessionFor(ctx: MutationCtx, key: string): Promise<Doc<"sessions">> {
-  const { session } = await openSession(ctx, key);
-  if (!session) throw new ConvexError("too_many");
+  const { session, retryAfterMs } = await openSession(ctx, key);
+  if (!session) throw new ConvexError({ code: "too_many", retryAfterMs });
   return session;
 }
 

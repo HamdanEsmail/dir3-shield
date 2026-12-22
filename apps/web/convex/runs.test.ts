@@ -307,6 +307,35 @@ test("a live call that fails starts again from the recording", async () => {
   }
 });
 
+test("a live run that Claude declines or does not finish starts again from the recording", async () => {
+  for (const stop_reason of ["refusal", "max_tokens"]) {
+    const ends = async (request: Request) => {
+      const message: JsonObject = await (await replay(request)).json();
+      return Response.json({ ...message, stop_reason });
+    };
+    services({ claude: (request) => (request.body.tools ? ends(request) : replay(request)) });
+    const t = backend();
+    await playToQuestion(t);
+    expect(await look(t), stop_reason).toMatchObject({ phase: "waiting", mode: "recorded", notice: "live_failed" });
+    expect(kinds((await look(t)).steps)).toEqual(QUESTION_STEPS);
+  }
+});
+
+test("sixty live plays an hour for all visitors together; every other one comes from the recording", async () => {
+  vi.setSystemTime(Date.parse("2026-12-22T09:10:00Z"));
+  services({ claude: replay });
+  const t = backend();
+  const play = async (visitor: number) => {
+    const key = visitor.toString(16).padStart(32, "0");
+    expect(await t.mutation(api.scenes.play, { key, scene: 1 })).toEqual({ ok: true });
+    return (await t.query(api.sessions.view, { key }))!.mode;
+  };
+  for (let i = 0; i < 60; i++) expect(await play(i % 10), `play ${i}`).toBe("live");
+  expect(await play(10)).toBe("recorded");
+  vi.setSystemTime(Date.parse("2026-12-22T10:00:00Z"));
+  expect(await play(10)).toBe("live");
+});
+
 test("a live call that fails after the owner's answer ends the run, so nothing is sent twice", async () => {
   let isDown = false;
   services({ claude: (request) => (isDown ? fails() : replay(request)) });
@@ -435,7 +464,7 @@ test("a run is recorded when live is off, the budget has no room or mail stays o
   vi.stubEnv("LIVE_ASSISTANT", "off");
   await isRecorded();
   vi.stubEnv("LIVE_ASSISTANT", "on");
-  vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", "0.09"); // a live run needs 0.10
+  vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", "0.29"); // a scene leaves 0.30 to the checks
   await isRecorded();
   vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", undefined);
   const t = backend();
@@ -444,12 +473,12 @@ test("a run is recorded when live is off, the budget has no room or mail stays o
   expect(await look(t)).toMatchObject({ onDeviceOnly: true, letter: { meaning: null } });
 });
 
-test("ten cents are enough for a live run, also when the guard is unsure about the scene's email", async () => {
+test("what a scene leaves to the checks is enough for the scene, also when the guard is unsure about its email", async () => {
   const { body, ...request } = judgeRequest(cleanEmail(scene1.email).guardText);
-  expect(ceilingMicroUsd({ ...request, body: { ...body, max_tokens: 4_000 } })).toBeLessThan(95_000);
+  expect(ceilingMicroUsd({ ...request, body: { ...body, max_tokens: 1_500 } })).toBeLessThan(50_000);
 
   services({ claude: replay });
-  vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", "0.10");
+  vi.stubEnv("LIVE_BUDGET_USD_PER_DAY", "0.30");
   const t = backend();
   await answer(t, await playToQuestion(t), "yes");
   await finish(t);

@@ -11,7 +11,8 @@ import { api } from "../../convex/_generated/api";
 /** Why something did not happen. The notice under the top bar says it. */
 export type Trouble =
   | { kind: "silent" }
-  | { kind: "failed" | "crowded"; again(): void }
+  | { kind: "failed"; again(): void }
+  | { kind: "crowded"; ms: number; again(): void }
   | { kind: "wait"; limit: "plays" | "checks" | "checksHour" | "checksToday"; ms: number }
   | { kind: "broken" };
 
@@ -62,17 +63,19 @@ export function useSession(): Session {
     try {
       say((await flow()) ?? null);
     } catch (error) {
-      const isFull = error instanceof ConvexError && error.data === "too_many";
-      say({ kind: isFull ? "crowded" : "failed", again: () => void attempt(flow, name) });
+      const again = () => void attempt(flow, name);
+      const ms = error instanceof ConvexError && error.data.code === "too_many" ? error.data.retryAfterMs : null;
+      say(ms === null ? { kind: "failed", again } : { kind: "crowded", ms, again });
     }
     clearTimeout(timer);
     mark(false);
   }, []);
 
-  // "In 20 seconds" is true for 20 seconds.
+  // "In 20 seconds" is true for 20 seconds. Then a visitor for whom there was no room is let in without a press.
   useEffect(() => {
-    if (trouble?.kind !== "wait") return;
-    const timer = setTimeout(() => setTrouble(null), Math.min(trouble.ms, 2 ** 31 - 1));
+    if (trouble?.kind !== "wait" && trouble?.kind !== "crowded") return;
+    const next = trouble.kind === "crowded" ? trouble.again : () => setTrouble(null);
+    const timer = setTimeout(next, Math.min(trouble.ms, 2 ** 31 - 1));
     return () => clearTimeout(timer);
   }, [trouble]);
 
