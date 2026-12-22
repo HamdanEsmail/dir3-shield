@@ -26,6 +26,7 @@ dev = [
 ]
 adaption = [
     "adaption==0.21.0",
+    "zstandard>=0.26.0",
 ]
 
 [build-system]

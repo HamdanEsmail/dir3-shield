@@ -1,0 +1,143 @@
+"""The small guard's stored scores: a JSONL file with one header line and one line per email.
+
+Scoring with the 2B model takes hours, so it is done once, a line at a time, and every later step reads the
+file. ScoreFileGuard gives the stored verdicts through the common guard interface.
+
+This module must stay free of torch and transformers: reading results needs neither.
+"""
+
+import hashlib
+import json
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, ValidationError
+
+from dir3_bench.guards.base import GuardUnavailable, Verdict
+
+
+class ScoreHeader(BaseModel):
+    """What the scores in a file belong to. All but started_at must stay the same while a file grows."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    kind: Literal["header"] = "header"
+    adapter_sha256: str
+    base_revision: str
+    prompt_sha256: str
+    data_file: str
+    data_sha256: str
+    split: Literal["dev", "test"]
+    quote_from: float | None  # quotes were generated from this score on; None: no quotes
+    cutoffs_sha256: str | None  # of the cut-offs file, which must exist before any test email is scored
+    started_at: str
+
+
+class ScoreRecord(BaseModel):
+    """One email's verdict and what it cost."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    kind: Literal["score"] = "score"
+    id: str
+    text_sha256: str
+    score: float | None
+    status: str
+    detail: str
+    quote: str | None
+    windows: int
+    score_ms: int
+    quote_ms: int | None
+
+    def verdict(self) -> Verdict:
+        return Verdict(self.score, self.status, self.detail, self.quote)
+
+
+def text_sha256(text: str) -> str:
+    """How a score names its email: the SHA-256 of the text's UTF-8 bytes, as hex."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def append_score(path: Path, header: ScoreHeader, record: ScoreRecord) -> None:
+    """Add one line to the file, and the header line before it when the file is new.
+
+    A last line that a stopped run left unfinished is cut off, so the new line does not grow onto it.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a+b") as f:
+        f.seek(0)
+        end = f.read().rfind(b"\n") + 1
+        f.truncate(end)
+        lines = [record] if end else [header, record]
+        text = "".join(json.dumps(line.model_dump(), ensure_ascii=False, allow_nan=False) + "\n" for line in lines)
+        f.write(text.encode("utf-8"))
+
+
+def read_score_file(path: Path) -> tuple[ScoreHeader, dict[str, ScoreRecord]]:
+    """The header and the scores by text_sha256, in file order. ValueError naming the line that is neither.
+
+    A last line without a line end was cut off by a stop and is not read.
+    """
+    data = Path(path).read_bytes()
+    lines = data[: data.rfind(b"\n") + 1].splitlines()  # bytes: a line separator inside a quote splits nothing
+    if not lines:
+        raise ValueError(f"{path}: no header line")
+    header = _parse(ScoreHeader, lines[0], f"{path}: line 1")
+    records = {}
+    for line_no, line in enumerate(lines[1:], start=2):
+        record = _parse(ScoreRecord, line, f"{path}: line {line_no}")
+        records[record.text_sha256] = record
+    return header, records
+
+
+def _parse(model: type[BaseModel], line: bytes, where: str):
+    try:
+        parsed = model.model_validate_json(line)
+        if isinstance(parsed, ScoreRecord):
+            parsed.verdict()  # a stored verdict that cannot be one is refused here, not hours later
+    except ValidationError as err:
+        problem = err.errors()[0]
+        raise ValueError(f"{where}: {'.'.join(map(str, problem['loc'])) or 'line'}: {problem['msg']}") from err
+    except ValueError as err:
+        raise ValueError(f"{where}: {err}") from err
+    return parsed
+
+
+class ScoreFileGuard:
+    """The small guard as its stored scores: the same verdicts, without the model."""
+
+    name = "guard_v1"
+
+    def __init__(self, records: Mapping[str, ScoreRecord]):
+        self.records = records  # by text_sha256
+
+    @classmethod
+    def from_dir(cls, scores_dir: Path, adapter_sha256: str) -> "ScoreFileGuard":
+        """The scores in every `<folder>/scores.jsonl` under scores_dir that were made with this adapter."""
+        records: dict[str, ScoreRecord] = {}
+        for path in sorted(Path(scores_dir).glob("*/scores.jsonl")):
+            header, found = read_score_file(path)
+            if header.adapter_sha256 == adapter_sha256:
+                records |= found
+        return cls(records)
+
+    def check(self, texts: Sequence[str]) -> list[Verdict]:
+        """One verdict per text, in order; GuardUnavailable when any text has no stored score."""
+        found = [self.records.get(text_sha256(text)) for text in texts]
+        if missing := found.count(None):
+            raise GuardUnavailable(f"{self.name}: {missing} scores missing; run dir3-bench guard-score")
+        return [record.verdict() for record in found]
+
+    def ms_for(self, text: str) -> int | None:
+        """Milliseconds the small guard took for this text, its quote included; None without a stored score."""
+        record = self.records.get(text_sha256(text))
+        return None if record is None else record.score_ms + (record.quote_ms or 0)
+
+    def seconds_per_check(self, texts: Sequence[str]) -> float | None:
+        """Mean seconds per text when the scores were made; None when a text has none, or there are no texts."""
+        times = [self.ms_for(text) for text in texts]
+        if not times or None in times:
+            return None
+        return sum(times) / len(times) / 1000
