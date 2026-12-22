@@ -139,13 +139,11 @@ def _build_gate(spec: GuardSpec, ctx: BuildContext, on_device_only: bool) -> Gua
     if scored_with - {None, file_sha256(ctx.cutoffs)}:  # dev scores name none; test scores name the ones fixed on dev
         raise GuardUnavailable(f"{spec.key}: the test emails were scored with other cut-offs")
     small = ScoreFileGuard.from_dir(ctx.scores_path(), adapter_sha256)
-    low, high, llm = cutoffs.low, cutoffs.high, None
-    if on_device_only:  # nobody is asked, so there is one cut-off and nothing in between
-        low = high = cutoffs.on_device
-        if high is None:
-            raise GuardUnavailable(f"{spec.key}: the cut-offs file has none for mail that stays on the device")
-    else:
-        llm = ctx.answers()
+    limits = cutoffs.limits(on_device_only)
+    if limits is None:
+        raise GuardUnavailable(f"{spec.key}: the cut-offs file has none for mail that stays on the device")
+    low, high = limits
+    llm = None if on_device_only else ctx.answers()  # nobody is asked about mail that stays on the device
 
     def ask_judge(text: str) -> Opinion | None:
         try:
