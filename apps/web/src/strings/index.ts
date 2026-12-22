@@ -1,4 +1,5 @@
 import type { ActionKind, ActionRule, EntryKind, HiddenHow, Route } from "@dir3/gate/types";
+import type { SetupKey, Way } from "@/evidence";
 import type { ControlRoomView } from "@/view/types";
 import { ar } from "./ar";
 import { en } from "./en";
@@ -245,20 +246,53 @@ export interface Strings {
   };
   evidence: {
     title: string;
-    pending: string;
+    /** How many of the three targets were met: none, one, two, all. */
+    met: [string, string, string, string];
     text: string;
+    /** When the targets were set. */
+    fixed: string;
+    /** Leads to the list of mistakes. */
+    read: string;
+    grid: {
+      title: string;
+      stopped: string;
+      passed: string;
+      /** How to read a box. */
+      rule: string;
+      /** A box in words, for those who hear the page. */
+      box: string;
+      /** In the gate's own box, when it missed its target there. */
+      short: string;
+      samples: string;
+      published: string;
+      publishedNote: string;
+      parts: string;
+    };
+    ways: Record<Way, string>;
+    setup: Record<SetupKey, { name: string; text: string }>;
     targets: string;
-    /** Marks a number as a target, so that nobody takes it for a result. */
-    target: string;
-    goal: Record<"caught" | "alarms" | "asked", { name: string; value: string; note: string }>;
-    form: string;
-    sentence: string;
-    ways: Record<"english" | "standard" | "gulf" | "arabizi" | "mixed", string>;
-    setup: Record<"small" | "gate" | "claude" | "existing", { name: string; text: string }>;
-    empty: string;
-    more: string;
-    limits: string;
-    limitsText: string;
+    is: { met: string; missed: string };
+    of: string;
+    goal: Record<"caught" | "alarms" | "asked", { name: string; note: string }>;
+    mistakes: {
+      title: string;
+      text: string;
+      missed: string;
+      false_alarm: string;
+      /** Before the words' meaning, which the results have in English only. */
+      says: string;
+      about: string;
+      /** Who decided: Claude, asked by the small guard, or the small guard alone. */
+      claude: { missed: string; false_alarm: string };
+      alone: string;
+      /** The empty slip after the last mistake: it leads to "Try it". */
+      next: string;
+      nextText: string;
+      nextLink: string;
+    };
+    cost: { title: string; text: string };
+    limits: { title: string; points: string[] };
+    again: { title: string; text: string; mark: string };
   };
 }
 

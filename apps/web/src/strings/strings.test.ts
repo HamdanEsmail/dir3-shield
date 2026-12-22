@@ -28,12 +28,9 @@ test("both languages fill the same places", () => {
   for (const [key, text] of all("en")) expect(slots(ar.get(key) ?? ""), key).toEqual(slots(text));
 });
 
-test("the site is not called by three names: only the evidence page, which explains it, speaks of the gate", () => {
+test("the site has one name: no text speaks of the gate", () => {
   for (const locale of locales) {
-    for (const [key, text] of all(locale)) {
-      if (key.startsWith("evidence.")) continue;
-      expect(text, `${locale} ${key}`).not.toMatch(/\bgate\b|البوابة/i);
-    }
+    for (const [key, text] of all(locale)) expect(text, `${locale} ${key}`).not.toMatch(/\bgate\b|البوابة/i);
   }
 });
 

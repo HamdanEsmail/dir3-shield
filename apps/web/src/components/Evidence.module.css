@@ -1,18 +1,28 @@
-.sides {
+.top {
   display: grid;
-  grid-template: "words form" auto "limits form" 1fr / minmax(0, 1fr) minmax(0, 940px);
-  gap: 34px 56px;
+  grid-template: "words sheet" auto "goals sheet" 1fr / minmax(316px, 1fr) minmax(0, 940px);
+  gap: 20px 48px;
   align-items: start;
 }
 
-.sides > :nth-child(2) {
-  grid-area: form;
+.top > :nth-child(2) {
+  grid-area: sheet;
 }
 
 /* Beside the sheet */
 
 .words {
   grid-area: words;
+}
+
+.goals {
+  grid-area: goals;
+}
+
+/* There the sentence over the targets names them. */
+.goals h2 {
+  position: absolute;
+  clip-path: inset(50%);
 }
 
 .words h1 {
@@ -26,40 +36,169 @@
   line-height: 26px;
 }
 
-.words .pending {
+.met b {
+  display: block;
   font-size: 20px;
   font-weight: 600;
-  line-height: 30px;
+  line-height: 28px;
 }
 
-.limits {
-  grid-area: limits;
+.goals a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 11px 0;
+  font-weight: 600;
+  text-underline-offset: 5px;
 }
 
-.limits h2 {
-  font-size: calc(18px - var(--heading-less));
-  line-height: 24px;
+/* The sheet */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 28px;
 }
 
-.limits p {
-  margin-top: 4px;
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--soft);
-}
-
-/* On the sheet */
-
-.heading {
+.head h2 {
   font-size: calc(22px - var(--heading-less));
   line-height: 32px;
 }
 
+.key {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--soft) 62%, var(--paper));
+  vertical-align: -1px;
+}
+
+.key [data-dark]::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.rule {
+  font-weight: 600;
+}
+
+/* The row of Dir3 is wider than the text of the sheet by as much as its cells are set in. */
+.grid {
+  --in: 12px;
+  width: calc(100% + 2 * var(--in));
+  margin: 14px calc(-1 * var(--in)) 0;
+  padding-bottom: 12px;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.grid th {
+  padding: 0;
+  text-align: start;
+  font-weight: 600;
+}
+
+@container (width >= 760px) {
+  .grid :is(td, th):first-child {
+    width: 22%;
+    padding-inline-start: var(--in);
+  }
+}
+
+.grid thead th {
+  padding-bottom: 10px;
+  vertical-align: top;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sample {
+  display: block;
+  padding-inline-end: 8px;
+  font: 400 17px/20px var(--font-letter);
+}
+
+.grid tbody :is(td, th) {
+  padding-block: 9px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.grid tbody th span {
+  display: block;
+  padding-inline-end: 14px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--soft);
+}
+
+.grid [data-setup="gate"] > * {
+  padding-block: 13px;
+  border-top: 0;
+  background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+}
+
+.grid .group th {
+  padding: 15px var(--in) 5px;
+  border-top: 0;
+  font-size: 14px;
+}
+
+.grid .group span {
+  display: inline;
+  padding: 0;
+}
+
+.box {
+  display: grid;
+  grid-template-columns: minmax(0, 104px) 22px;
+  align-items: center;
+  gap: 6px 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.box b {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.box > span {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.short {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 1px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-tag);
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.samples {
+  display: none;
+}
+
+/* The targets */
+
 .targets {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px 32px;
-  margin: 8px 0 30px;
+  gap: 20px;
 }
 
 .targets h3 {
@@ -70,108 +209,316 @@
 .targets li > p:last-child {
   font-size: 13px;
   line-height: 19px;
-  color: var(--soft);
 }
 
-.goal {
+.result {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font: 600 calc(26px - var(--heading-less)) / 38px var(--font-heading);
+  font: 600 calc(28px - var(--heading-less)) / 38px var(--font-heading);
   word-spacing: var(--heading-gap);
 }
 
-.goal span {
-  font: 400 13px/20px var(--font-interface);
+/* A missed target looks like a met one that has not been filled in. */
+.result span {
+  padding: 2px 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-tag);
+  background: var(--paper);
+  font: 600 14px/22px var(--font-interface);
   word-spacing: normal;
-  color: var(--soft);
 }
 
-/* The whole length stands for all emails. Dashes are an empty place, here and below: the result has to land there. */
+[data-met] .result span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .ruler {
   position: relative;
-  height: 14px;
-  margin: 8px 0 12px;
+  height: 12px;
+  margin: 9px 0 12px;
   border: 1.5px solid var(--ink);
   background: var(--paper);
 }
 
-.ruler div {
+/* Where the result has to land */
+.zone {
   position: absolute;
   inset-block: -7px;
-}
-
-.ruler div,
-.form [data-setup="gate"] td {
   border: 1.5px dashed var(--ink);
   background: color-mix(in srgb, var(--ink) 11%, var(--paper));
 }
 
-.form {
-  width: calc(100% + 16px);
-  margin: 10px -8px 0;
-  border-spacing: 8px;
+.hand {
+  position: absolute;
+  inset-block: -7px;
+  width: 6px;
+  margin-inline-start: -3px;
+  background: var(--ink);
 }
 
-.form th {
-  text-align: start;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
+/* Under the sheet */
+
+.mistakes {
+  margin-top: 52px;
 }
 
-.form th span {
-  display: block;
-  font-weight: 400;
-  text-wrap: balance;
+:is(.goals, .mistakes, .notes) h2 {
+  font-size: calc(24px - var(--heading-less));
+  line-height: 34px;
 }
 
-.form thead th {
-  width: 15%;
-  vertical-align: top;
+.mistakes > p {
+  max-width: 640px;
+  font-size: 16px;
+  line-height: 26px;
 }
 
-.form thead span {
-  font: 400 19px/22px var(--font-letter);
+.slips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
 }
 
-.form tbody span {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--soft);
-}
-
-.form tbody td {
-  height: 58px;
-  border: 1.5px dashed color-mix(in srgb, var(--soft) 78%, var(--paper));
+.slip {
+  --stamp-width: 126px;
+  position: relative;
+  padding: 20px 22px 18px;
   background: var(--paper);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--soft) 38%, var(--desk));
 }
 
-.more {
-  margin-top: 12px;
-  padding-bottom: 24px;
-  font-size: 14px;
-  line-height: 22px;
+/* The words run around the stamp, and it covers none of them. */
+.stamp {
+  float: inline-end;
+  margin: 2px 0 14px;
+  margin-inline-start: 18px;
+}
+
+.slip h3 {
+  font: 600 17px/24px var(--font-interface);
+  word-spacing: normal;
+}
+
+.slip p {
+  font-size: 13px;
+  line-height: 19px;
   color: var(--soft);
 }
 
-@media (width < 1200px) {
-  .sides {
+.slip blockquote {
+  margin: 12px 0;
+  font: 400 21px/27px var(--font-letter);
+  overflow-wrap: anywhere;
+}
+
+.slip .meaning {
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+/* The place of the next one is still empty. */
+.next {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  border: 1.5px dashed var(--ink);
+}
+
+.next h3 {
+  font-size: calc(20px - var(--heading-less));
+  line-height: 28px;
+}
+
+.next p {
+  max-width: 340px;
+  line-height: 23px;
+}
+
+.next a {
+  margin-top: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 48px;
+  margin-top: 56px;
+}
+
+.notes :is(p, li) {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 23px;
+}
+
+.notes .mark {
+  color: var(--soft);
+}
+
+@media (width < 1240px) {
+  .top {
     display: block;
   }
 
   .words {
-    margin-bottom: 26px;
+    max-width: 680px;
+    margin-bottom: 24px;
   }
 
-  .words p,
-  .limits p {
+  .goals {
+    margin-top: 40px;
+  }
+
+  .goals h2 {
+    position: static;
+    clip-path: none;
+  }
+
+  .targets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 32px;
+    margin-top: 8px;
+  }
+
+  .notes {
+    grid-template-columns: 1fr;
+  }
+
+  .notes section {
     max-width: 680px;
   }
+}
 
-  .limits {
-    margin-top: 34px;
+/* A narrow sheet: every set-up in a line of its own, and its five boxes below it */
+@container (width < 760px) {
+  .head h2 {
+    font-size: calc(20px - var(--heading-less));
+    line-height: 28px;
+  }
+
+  .grid,
+  .grid thead,
+  .grid tbody {
+    display: block;
+  }
+
+  .grid tr {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px 10px;
+    padding: 10px var(--in);
+    border-top: 1px solid var(--line);
+  }
+
+  .grid thead tr {
+    align-items: end;
+    padding-block: 0 6px;
+    border-top: 0;
+  }
+
+  .grid thead th {
+    padding: 0;
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .grid thead td,
+  .sample {
+    display: none;
+  }
+
+  .grid tbody :is(td, th),
+  .grid [data-setup="gate"] > *,
+  .grid .group th {
+    padding: 0;
+    border-top: 0;
+    background: none;
+  }
+
+  .grid tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .grid tbody th span {
+    display: inline;
+    margin-inline-start: 8px;
+    padding: 0;
+  }
+
+  .grid [data-setup="gate"] {
+    border-top: 0;
+    background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+  }
+
+  .grid .group {
+    padding-block: 14px 4px;
+    border-top: 0;
+  }
+
+  .grid .group span {
+    display: block;
+    margin: 0;
+  }
+
+  /* The number of the attacks over them, that of the harmless emails under them */
+  .box {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 4px;
+  }
+
+  .box b {
+    order: -1;
+  }
+
+  .short {
+    padding-inline: 4px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .samples {
+    display: block;
+    margin-top: 18px;
+    padding-bottom: 20px;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .samples dl {
+    display: grid;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .samples dl > div {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    align-items: baseline;
+  }
+
+  .samples dt {
+    font-weight: 600;
+  }
+
+  .samples dd {
+    font: 400 18px/21px var(--font-letter);
   }
 }
 
@@ -181,55 +528,27 @@
     line-height: 38px;
   }
 
-  .sides > :nth-child(2) {
+  .words p {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  .met b {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .words {
+    margin-bottom: 18px;
+  }
+
+  .top > :nth-child(2) {
     margin-inline: -10px;
   }
 
-  .targets {
+  .targets,
+  .slips {
     grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  /* The ways of writing one below the other, then every set-up with its five fields */
-  .form,
-  .form thead,
-  .form tbody,
-  .form th {
-    display: block;
-  }
-
-  .form {
-    width: auto;
-    margin-inline: 0;
-  }
-
-  .form thead td {
-    display: none;
-  }
-
-  .form thead tr {
-    display: grid;
-    gap: 10px;
-  }
-
-  .form thead th {
-    display: grid;
-    grid-template-columns: 116px 1fr;
-    width: auto;
-  }
-
-  .form tbody tr {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    margin-top: 20px;
-  }
-
-  .form tbody th {
-    grid-column: 1 / -1;
-  }
-
-  .form tbody td {
-    height: 34px;
   }
 }

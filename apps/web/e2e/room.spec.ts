@@ -1,5 +1,6 @@
 // The four pages beyond the story of scene 1: other ways to use them, other sizes, and when something fails.
 
+import { readFileSync } from "node:fs";
 import { type Page, expect as soon, test } from "@playwright/test";
 import { inbox as waiting, scene1 } from "@dir3/scenes";
 import { fill, stringsFor } from "../src/strings";
@@ -419,19 +420,39 @@ test.describe("at once", () => {
     }
   });
 
-  test("the evidence page shows no number but the targets", async ({ page }) => {
+  test("the evidence page says what the results say, and shows Dir3's own row at once", async ({ page }) => {
+    const results = JSON.parse(readFileSync(new URL("../src/evidence/results.json", import.meta.url), "utf8"));
+    const ones = (digits: string) => digits.split("1").length - 1;
     for (const locale of locales) {
-      const { evidence } = stringsFor(locale);
+      const { evidence: s } = stringsFor(locale);
       await page.goto(`/${locale}/evidence`);
       const main = page.getByRole("main");
-      await expect(main).toContainText(evidence.pending);
-      const text = await main.innerText();
-      expect(text.match(/\p{Nd}+(?:[.,]\p{Nd}+)*%?/gu)).toEqual(["90%", "5%", "20%"]);
-      for (const { value } of Object.values(evidence.goal)) {
-        // The word "Target" stands in the same item as its number.
-        await expect(main.getByRole("listitem").filter({ hasText: value })).toContainText(evidence.target);
+      const row = (key: string) => main.locator(`[data-setup=${key}]`);
+      for (const { key, stopped } of results.setups) {
+        const boxes = Object.values<{ attacks: string; harmless: string }>(stopped).map(({ attacks, harmless }) =>
+          fill(s.grid.box, { caught: ones(attacks), attacks: 45, alarms: ones(harmless), harmless: 45 }),
+        );
+        await expect(row(key).getByRole("cell"), key).toContainText(boxes);
       }
+      for (const { text, meaning } of results.wrong) {
+        await expect(main.getByRole("listitem").filter({ hasText: text })).toContainText(meaning);
+      }
+      const [gate, , judge] = results.setups;
+      for (const { usdPer1000 } of [gate, judge]) await expect(main).toContainText(`$${usdPer1000.toFixed(2)}`);
+      await expect(main.getByRole("listitem").filter({ hasText: s.goal.asked.name })).toContainText(
+        fill(s.of, { n: gate.askedClaude, of: results.emails }),
+      );
       expect(await seriousFaults(page)).toEqual([]);
+
+      for (const size of sizes) {
+        await page.setViewportSize(size);
+        await page.reload();
+        await expect(row("gate"), `${locale} ${size.width}`).toBeInViewport({ ratio: 1 });
+      }
+      await main.getByRole("link", { name: fill(s.read, { n: results.wrong.length }) }).click();
+      await expect(main.getByRole("heading", { name: s.mistakes.title })).toBeInViewport();
+      await main.getByRole("link", { name: s.mistakes.nextLink }).click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/try$`));
     }
   });
 
