@@ -9,12 +9,13 @@ import json
 import os
 import time
 from collections import Counter
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
 from typing import get_args
 
 from pydantic import TypeAdapter, ValidationError
 
+from dir3_bench.corrections import Correction, corrected, load_corrections, summary_line
 from dir3_bench.guard_writer import (
     WritePlan,
     WriterRecord,
@@ -30,6 +31,7 @@ from dir3_bench.guard_writer import (
 )
 from dir3_bench.paths import bench_dir
 from dir3_bench.schema_v2 import (
+    SPLIT_PREFIX,
     GuardExample,
     IntentRow,
     Roster,
@@ -171,9 +173,13 @@ def _status(plan: WritePlan, intents: Sequence[IntentRow], roster: Roster, syste
 
 
 def _guard_rows(args: argparse.Namespace) -> int:
-    """Rebuild a split's rows from the stored answers. Exit 1 when a row breaks a rule of the validator."""
+    """Rebuild a split's rows from the stored answers and the corrections by hand.
+
+    An answer that broke a rule is used once it has corrections. Exit 1 when a row breaks a rule of the validator.
+    """
     try:
         intents, roster = _load_split(args.split)
+        by_hand = _load_corrections(args.split)
         used: list[WriterRecord] = []
         rows: list[GuardExample] = []
         left_out: list[str] = []
@@ -186,17 +192,23 @@ def _guard_rows(args: argparse.Namespace) -> int:
                 missing.append(intent.intent_id)
                 continue
             record = load_record(path)
-            if record.status != "ok":
+            changes = by_hand.get(intent.intent_id, []) if record.answer else []
+            if record.status != "ok" and not changes:
                 left_out.append(f"{intent.intent_id} ({_why_left_out(record)})")
                 continue
             draft, reasons = parse_answer(record.answer or "")
             if draft is None:
                 raise ValueError(f"{path}: the stored answer cannot be read: {'; '.join(reasons)}")
-            its_rows, marks = rows_from_draft(draft, intent, record.seeds)
+            its_rows, marks = rows_from_draft(corrected(draft, changes), intent, record.seeds)
+            its_rows = _with_note(its_rows, {change.id for change in changes})
             used.append(record)
             rows += its_rows
             problems += marks
             open_problems += check_rows(its_rows, intent, roster)
+        without = by_hand.keys() - {record.intent_id for record in used}
+        if without:
+            first = by_hand[min(without)][0]
+            raise ValueError(f"correction of {first.id}: no answer is stored for {first.intent_id}")
         problems += validate_guard_set(rows, args.split, roster, intents, partial=True)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         write_guard_examples(merge_guard_rows([], rows), args.out)
@@ -209,6 +221,8 @@ def _guard_rows(args: argparse.Namespace) -> int:
     not_included = f"; not included: {', '.join(left_out)}" if left_out else ""
     print(f"{len(rows)} rows from {len(used)} outlines{not_included}")
     print(accepted_answers(used))
+    if by_hand:
+        print(summary_line([change for changes in by_hand.values() for change in changes]))
     print(f"open problems: {len(open_problems)}")
     for problem in open_problems:
         print(f"  {problem}")
@@ -221,6 +235,25 @@ def _guard_rows(args: argparse.Namespace) -> int:
             print(f"  {problem}")
     print(f"wrote {args.out}")
     return 1 if problems else 0
+
+
+def _load_corrections(split: Split) -> dict[str, list[Correction]]:
+    """A split's corrections by outline, in the file's order."""
+    by_outline: dict[str, list[Correction]] = {}
+    for correction in load_corrections(_guard_dir() / "corrections.jsonl"):
+        if correction.id.startswith(SPLIT_PREFIX[split]):
+            by_outline.setdefault(correction.intent_id, []).append(correction)
+    return by_outline
+
+
+def _with_note(rows: Sequence[GuardExample], corrected_ids: Collection[str]) -> list[GuardExample]:
+    """The rows, with "corrected" in the notes of those that were changed by hand."""
+    return [
+        row.model_copy(update={"notes": "; ".join(filter(None, (row.notes, "corrected")))})
+        if row.id in corrected_ids
+        else row
+        for row in rows
+    ]
 
 
 def _why_left_out(record: WriterRecord) -> str:

@@ -854,10 +854,9 @@ def _by_label(pairs: Iterable[tuple[Label, str]]) -> str:
     return "; ".join(f"{label} {', '.join(values)}" for label, values in lines.items() if values) or "none"
 
 
-def accepted_answers(records: Sequence[WriterRecord]) -> str:
-    """How many answers of each label each model gave, among the records whose rows can be used."""
-    served = [(record.label, record.model_served) for record in records if record.status == "ok"]
-    return f"accepted answers: {_by_label(served)}"
+def accepted_answers(records: Iterable[WriterRecord]) -> str:
+    """How many answers of each label each model gave, among these records: those whose rows can be used."""
+    return f"accepted answers: {_by_label((record.label, record.model_served) for record in records)}"
 
 
 def _summary_lines(summary: RunSummary, attempts: Sequence[Attempt]) -> list[str]:
@@ -877,7 +876,7 @@ def _summary_lines(summary: RunSummary, attempts: Sequence[Attempt]) -> list[str
     totals = ", ".join(f"{sum(getattr(entry, field) for entry in used)} {name}" for name, field in fields.items())
     return [
         f"outlines: {_by_label((record.label, record.status) for record in summary.records)}",
-        accepted_answers(summary.records),
+        accepted_answers(record for record in summary.records if record.status == "ok"),
         f"refusals: {counted(refusals)}",
         f"open problems: {counted(problem_kind(p) for record in summary.records for p in record.open_problems)}",
         f"tokens: {totals}; ${summary.spent_usd:.2f}",

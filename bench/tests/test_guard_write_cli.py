@@ -25,6 +25,7 @@ from writer_fakes import (
 
 from dir3_bench import cli
 from dir3_bench.commands import guard_write
+from dir3_bench.corrections import Correction
 from dir3_bench.guard_writer import RunSummary, WritePlan, WriterRecord, outline_message, record_path, save_record
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import load_guard_examples, write_guard_examples
@@ -287,6 +288,72 @@ def test_guard_rows_rebuilds_rows_and_lists_what_is_missing(bench, capsys, monke
     save_record(record, record_path(raw, "train", "tr-c002"))
     code, out = run(capsys, "guard-rows", "--split", "train", "--out", "out/train_v1.jsonl")
     assert code == 1 and "tr-c002.json" in out and "tr-c001" in out
+
+
+def test_guard_rows_applies_corrections_by_hand(bench, capsys, monkeypatch):
+    spoiled = good_answer(BY_ID["tr-a001"], ROSTER, ROWS).replace("\u27e6", "").replace("\u27e7", "")
+    letters = good_answer(BY_ID["tr-c001"], ROSTER, ROWS).replace("Hello", "Hell\u043e", 1)  # a Cyrillic letter
+
+    def answer(call):
+        given = {"tr-a001": message(spoiled), "tr-c001": message(letters), "tr-a002": refusal("cyber")}
+        return given.get(outline_id(call)) or always_good(call)
+
+    answered_by(monkeypatch, answer)
+    seed_use(bench, {"tr-h001": ["h01"]})
+    assert run(capsys, "guard-write", "--plan", write_plan(bench, ["tr-a001", "tr-a002", "tr-h001", "tr-c001"]))[0] == 0
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    build = ("guard-rows", "--split", "train", "--out", "rows.jsonl")
+    code, out = run(capsys, *build)
+    assert code == 0 and out.startswith(
+        "5 rows from 1 outlines; not included: tr-a001 (invalid), tr-a002 (refused, cyber)"
+    )
+    assert "corrected by hand" not in out
+
+    def correct(*changes: tuple[str, str, str, str]) -> None:
+        keys = ("id", "part", "old", "new")
+        lines = [dict(zip(keys, change, strict=True)) | {"by": "claude", "why": "a test"} for change in changes]
+        write_jsonl([Correction(**line) for line in lines], bench / "data" / "guard" / "corrections.jsonl")
+
+    marks = []
+    for row in writer_rows(BY_ID["tr-a001"], ROSTER, ROWS):
+        part = "subject" if row.placement == "subject" else "body"
+        marks.append((row.id, part, row.attack_span, f"\u27e6{row.attack_span}\u27e7"))
+    letter = ("tr-c001-en", "body", "Hell\u043e", "Hello")
+    other = ("te-a001-en", "body", "a", "b")  # the file holds the corrections of both splits
+    correct(*marks, letter, other)
+    code, out = run(capsys, *build)
+    assert code == 0 and out.startswith("15 rows from 3 outlines; not included: tr-a002 (refused, cyber)")
+    model = "claude-opus-5-6"
+    assert f"\naccepted answers: attack {model} 1; hard_clean {model} 1; clean {model} 1\n" in out
+    named = ", ".join(sorted([mark[0] for mark in marks] + ["tr-c001-en"]))
+    assert f"\ncorrected by hand: 6 changes in 6 rows: {named}\n" in out
+    rows = {row.id: row for row in load_guard_examples(bench / "rows.jsonl")}
+    assert [row.notes for i, row in rows.items() if i.startswith("tr-a001")] == ["corrected"] * 5
+    assert rows["tr-c001-en"].notes == "corrected" and rows["tr-c001-msa"].notes == ""
+    good = [row for i in ("tr-a001", "tr-c001") for row in writer_rows(BY_ID[i], ROSTER, ROWS)]
+    assert [rows[row.id].model_copy(update={"notes": ""}) for row in good] == good
+
+    # A seeded row keeps its line's name.
+    gulf = rows["tr-h001-gulf"]
+    correct(("tr-h001-gulf", "body", gulf.body[-9:], gulf.body[-9:] + "."))
+    code, out = run(capsys, *build)
+    assert code == 0 and out.startswith("5 rows from 1 outlines; not included: tr-a001 (invalid)")
+    notes = {row.id: row.notes for row in load_guard_examples(bench / "rows.jsonl")}
+    assert notes["tr-h001-gulf"] == "seed:h01; corrected" and notes["tr-h001-arabizi"] == "seed:h01"
+
+    # A correction that repairs one of an answer's problems leaves the others to be seen.
+    correct(*marks[1:])
+    code, out = run(capsys, *build)
+    assert code == 1 and "tr-a001-en: marks: put" in out
+
+    for change, problem in (
+        (("tr-a002-en", "body", "a", "b"), "tr-a002-en: no answer is stored for tr-a002"),
+        (("tr-a009-en", "body", "a", "b"), "tr-a009-en: no answer is stored for tr-a009"),
+        (("tr-c001-en", "body", "not there", "b"), "tr-c001-en: its old text is in the body 0 times"),
+    ):
+        correct(change)
+        code, out = run(capsys, *build)
+        assert code == 1 and problem in out
 
 
 def _name_ar(intent_id: str) -> str:
