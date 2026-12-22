@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import type { Question as Asked } from "@dir3/connector/words";
 import { useCopy } from "@/live/useCopy";
 import { useLink } from "@/live/useLink";
@@ -20,7 +20,7 @@ import { Seal } from "./Seal";
 import { Tick } from "./TopBar";
 import { Word } from "./Word";
 
-/** Opens the form in which a person gives Claude a connector, filled in. Nothing is added before the person says so there. */
+/** Opens the form that adds a connector to Claude, filled in. Nothing is added before the person says so there. */
 const formFor = (address: string): string =>
   `https://claude.ai/customize/connectors?${new URLSearchParams({
     modal: "add-custom-connector",
@@ -198,7 +198,7 @@ function Prompt({ say, what, locale }: { say: string; what: string; locale: Loca
   );
 }
 
-/** One line that is made to be pasted somewhere else. A press on it marks all of it, for a browser that copies nothing. */
+/** One line to paste somewhere else. A press on it marks all of it, for a browser that copies nothing. */
 function ToPaste({ text, locale, ...rest }: { text: string | undefined; locale: Locale; "data-testid"?: string }) {
   const { page } = stringsFor(locale);
   const { came, copy } = useCopy(text);
@@ -206,7 +206,17 @@ function ToPaste({ text, locale, ...rest }: { text: string | undefined; locale: 
     <>
       <div className={styles.paste}>
         <p dir="ltr" {...rest}>
-          {text}
+          {/* A line may end after the site, not at the hyphen in its name. */}
+          {text?.split(/(https?:\/\/[^/]+)/).map((part, at) =>
+            at === 1 ? (
+              <Fragment key="site">
+                <span className={styles.site}>{part}</span>
+                <wbr />
+              </Fragment>
+            ) : (
+              part
+            ),
+          )}
         </p>
         <button type="button" className={styles.copy} disabled={!text} onClick={copy}>
           <span aria-live="polite">{came === "copied" ? page.copied : page.copy}</span>

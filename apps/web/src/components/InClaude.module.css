@@ -111,6 +111,10 @@
   user-select: all;
 }
 
+.site {
+  white-space: nowrap;
+}
+
 .paste button {
   align-self: stretch;
   min-height: 44px;
