@@ -1,0 +1,22 @@
+{
+  "adapter_sha256": "53f4943c8e1087123ab4ce6d0c4e43df4bd5c688a577a78c49dafc355844dc26",
+  "chosen_at": "2026-12-22T03:42:55Z",
+  "code_commit": "255c9831ccd503d6d337279a877a50502537d234",
+  "dev": {
+    "band": 23,
+    "band_share": 0.1533,
+    "budget": 30,
+    "false_alarms_outside": 0,
+    "missed_outside": 0,
+    "n": 150,
+    "unscored": 0
+  },
+  "dev_file": "data/probe/probe_v1.jsonl",
+  "dev_sha256": "8416e0ff0ec67871a9faadae413c2a7e904703e08627494837e3ffc178d7738e",
+  "high": 0.7715754702505147,
+  "low": 0.05056683669955932,
+  "max_band_share": 0.2,
+  "procedure": "cutoffs-v1",
+  "scores_file": "results/guard/dev/scores.jsonl",
+  "scores_sha256": "830ed7e6c8683cc1d68bf945aec6f23f5fd8f3e20882a20027ff0b53b5dcc56d"
+}
