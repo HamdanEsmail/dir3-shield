@@ -7,6 +7,7 @@ import {
   type SetupKey,
   type Target,
   count,
+  doors,
   results,
   sentence,
   setupOf,
@@ -18,6 +19,7 @@ import {
 import { useSession } from "@/live/useSession";
 import { type Locale, type Strings, fill, stringsFor } from "@/strings";
 import { writingOf } from "@/view/writing";
+import { Doors } from "./Doors";
 import styles from "./Evidence.module.css";
 import { Page } from "./Page";
 import { Paper } from "./Paper";
@@ -127,6 +129,8 @@ export function Evidence({ locale }: { locale: Locale }) {
         </section>
       </div>
 
+      <Doors locale={locale} />
+
       <section className={styles.mistakes} id="mistakes" aria-labelledby="wrong">
         <h2 id="wrong">{s.mistakes.title}</h2>
         <p>{fill(s.mistakes.text, { n: results.wrong.length, emails: results.emails })}</p>
@@ -163,9 +167,11 @@ export function Evidence({ locale }: { locale: Locale }) {
         <section>
           <h2>{s.again.title}</h2>
           <p>{s.again.text}</p>
-          <p className={styles.mark}>
-            {fill(s.again.mark, { commit: results.commit.slice(0, 7), data: results.dataSha256.slice(0, 12) })}
-          </p>
+          {[results, doors].map(({ commit, dataSha256 }) => (
+            <p key={commit} className={styles.mark}>
+              {fill(s.again.mark, { commit: commit.slice(0, 7), data: dataSha256.slice(0, 12) })}
+            </p>
+          ))}
         </section>
       </div>
     </Page>

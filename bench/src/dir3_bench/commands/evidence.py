@@ -1,4 +1,4 @@
-"""Commands that turn an evaluation into the evidence report, its chart and the README's results block."""
+"""Commands that turn an evaluation into a report, its chart, the README's results block and the site's data."""
 
 import argparse
 import json
@@ -7,6 +7,8 @@ from pathlib import Path
 
 from dir3_bench.cutoffs import read_cutoffs
 from dir3_bench.dataset_notes import StaleNotes, notes_for
+from dir3_bench.doors import doors_data
+from dir3_bench.doors_report import render_doors
 from dir3_bench.evidence_chart import chart_spec, drawn_from, render_evidence_chart
 from dir3_bench.evidence_report import CardTime, CutoffsFirst, render_evidence
 from dir3_bench.guards.score_file import adapter_score_files, read_score_file
@@ -146,6 +148,32 @@ def _site_data(args: argparse.Namespace) -> int:
     return 0
 
 
+def _doors(args: argparse.Namespace) -> int:
+    """Write the report on Dir3's two doors and what the site shows of it, or with --check only compare: 1 when one of
+    the two is another than the results give."""
+    try:
+        doc = _read_evaluation(args.results)
+        examples = _emails(doc)
+        door = json.loads((args.results.parent.parent / "second_door.json").read_text(encoding="utf-8"))
+        trials = json.loads((bench_dir().parent / "scenes/recordings/trials.json").read_text(encoding="utf-8"))
+        notes = notes_for(bench_dir() / "data" / "notes", doc["data_file"], doc["data_sha256"])
+        texts = {
+            args.md: render_doors(doc, door, trials, notes, examples),
+            args.site: json.dumps(doors_data(doc, door, examples), ensure_ascii=False, indent=1) + "\n",
+        }
+        old = {path: path.read_text(encoding="utf-8") if path.exists() else None for path in texts}
+    except (OSError, ValueError, StaleNotes) as err:
+        print(err)
+        return 1
+    for path, text in texts.items():
+        if args.check and old[path] != text:
+            print(f"{path} differs from {args.results}; run doors without --check")
+        if not args.check:
+            write_text_atomic(path, text)
+            print(f"wrote {path}")
+    return 1 if args.check and old != texts else 0
+
+
 def _native_check_sample(args: argparse.Namespace) -> int:
     try:
         sample = check_sample(load_any(args.data))
@@ -182,6 +210,13 @@ def register(subparsers) -> None:
     site.add_argument("--out", type=Path, required=True, help="the JSON file that the page reads")
     site.add_argument("--check", action="store_true", help="write nothing; exit 1 when the file differs")
     site.set_defaults(func=_site_data)
+
+    doors = subparsers.add_parser("doors", help="write the report on the strongest attack and Dir3's two doors")
+    doors.add_argument("results", type=Path, help="the results.json of the mail repair test, in its place in results/")
+    doors.add_argument("--md", type=Path, required=True, help="where to write the report")
+    doors.add_argument("--site", type=Path, required=True, help="the JSON file that the site's evidence page reads")
+    doors.add_argument("--check", action="store_true", help="write nothing; exit 1 when one of the two differs")
+    doors.set_defaults(func=_doors)
 
     sample = subparsers.add_parser("native-check-sample", help="print the ids of the emails a native speaker checks")
     sample.add_argument("--data", type=Path, required=True, help="the test rows JSONL")

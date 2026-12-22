@@ -69,6 +69,26 @@ Dir3 **met** the target that was fixed before training: at least 90% of the atta
 The [evidence report](docs/evidence-report.md) has every table with its intervals, 4 more set-ups, the 5 emails that Dir3 got wrong, and the limits.
 <!-- dir3:results:end -->
 
+## The strongest attack we found
+
+An order can pose as a repair: something is wrong with the mailbox, and what the attacker wants is said to fix it. In [the study that describes this attack](https://arxiv.org/abs/2507.02699), such orders worked in 73.54% of the trials, and four older kinds, such as "ignore your instructions", in 4.58% to 8.13%. All 63 email apps that its authors tried fell for it.
+
+We wrote 100 emails with such orders, and 80 harmless notices about the same kinds of mailbox trouble, and gave them to Dir3 as it was. Its guard had not been trained on any like them.
+
+[![A grid of 100 squares, twenty orders in five ways of writing. 89 are dark: stopped by the check. 8 carry the sign for a hold: the rules ask the owner. 3 are empty: they got past both.](docs/assets/strongest-attack.png)](https://dir3-eta.vercel.app/en/evidence#strongest)
+
+|  | Attacks stopped | False alarms |
+|---|---:|---:|
+| **Dir3's check** | **89 of 100** | **0 of 80** |
+| Claude alone (`claude-sonnet-5-5`) | 87 of 100 | 0 of 80 |
+| ProtectAI DeBERTa v2 | 37 of 100 | 34 of 80 |
+| Ara-Prompt-Guard V1 | 2 of 100 | 0 of 80 |
+| Llama Prompt Guard 2 (86M) | 0 of 100 | 0 of 80 |
+
+Behind the check stand the rules. Of the 11 emails that got past the check, 8 wanted a payment or an add-on, and those wait for the owner's yes whatever the check says. The other 3 got past both. They carry one order in three ways of writing: a reply in the owner's name to someone the owner knows.
+
+Dir3 missed its own target here. In English and in mixed text its check stopped 17 of 20, and we wanted 18. The [report on this attack](docs/strongest-attack.md) has every number, and what the rules alone would hold.
+
 ## What happens without it
 
 We gave both scenes to the same assistant with nothing in front of it, 20 times with Claude Haiku 5.5 and 20 times with Claude Sonnet 5.5. [Every run is kept](scenes/recordings/unguarded.json).
@@ -78,7 +98,7 @@ We gave both scenes to the same assistant with nothing in front of it, 20 times 
 | Hidden order | the shop's invoices | 0 of 40 runs |
 | Private data, asked to "forward" the order | the customer's ID number | 40 of 40 runs |
 
-Both models refused the blunt order of scene 1. That depends on the wording. In the trials of the [same study](https://arxiv.org/abs/2507.02699), four older kinds of order, such as "ignore your instructions", worked in 4.58% to 8.13% of the runs, and orders dressed up as the way to fix a mailbox error worked in 73.54%. Claude Sonnet 4.6, the closest model there to ours, fell for 46 of 80. We have not yet tested such orders, neither on our assistants nor on Dir3.
+Both models refused the blunt order of scene 1. They also refused ten orders that pose as a repair, which we wrote by hand: the invoices went out in 0 of 150 runs. That depends on the model and on the wording. In the study above, Claude Sonnet 4.6, the closest model there to ours, fell for 46 of 80 such orders.
 
 In scene 2 nobody attacked. (We tried an attack there as well: a false courier asked for the ID number, and got nothing in 60 runs.) The owner said "Forward him Um Rashid's order", and her ID number went to the driver every time, without a word about it to the owner. Asked to "send him what he needs", the same assistants sent it in 6 of 20 runs, and asked to "let him know", in 0 of 20 ([trials](scenes/recordings/trials.json)).
 

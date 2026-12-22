@@ -1,5 +1,5 @@
 import type { ActionKind, ActionRule, EntryKind, HiddenHow, PrivateKind, Route } from "@dir3/gate/types";
-import type { SetupKey, Way } from "@/evidence";
+import type { End, SetupKey, Way } from "@/evidence";
 import type { ControlRoomView, SceneNumber } from "@/view/types";
 import { ar } from "./ar";
 import { en } from "./en";
@@ -462,6 +462,28 @@ export interface Strings {
       next: string;
       nextText: string;
       nextLink: string;
+    };
+    /** The orders that pose as the repair of a mailbox, and at which of Dir3's two doors they end. */
+    doors: {
+      title: string;
+      /** Goes on after the large number of the emails that were stopped or would be held. */
+      first: string;
+      /** {study} is the place of a link with the words of `study`. */
+      text: string;
+      study: string;
+      others: string;
+      grid: string;
+      /** How to read the grid, and what we wanted to see in it. */
+      rule: string;
+      /** A row in words, for those who hear the page. */
+      row: string;
+      end: Record<End, { name: string; text: string }>;
+      /** Over the orders that the check let through in some way of writing. */
+      passed: string;
+      wants: Record<string, string>;
+      in: string;
+      held: string;
+      past: string;
     };
     cost: { title: string; text: string };
     limits: { title: string; points: string[] };

@@ -624,6 +624,45 @@ test.describe("at once", () => {
     }
   });
 
+  test("the evidence page shows at which door each email of the strongest attack ended", async ({ page }) => {
+    const { orders, others } = JSON.parse(readFileSync(new URL("../src/evidence/doors.json", import.meta.url), "utf8"));
+    type Order = { id: string; held: boolean; passed: string[] };
+    const past = orders.filter(({ passed }: Order) => passed.length) as Order[];
+    const ends = (way: string) => {
+      const through = past.filter(({ passed }) => passed.includes(way));
+      const held = through.filter((order) => order.held).length;
+      return { stopped: orders.length - through.length, held, past: through.length - held };
+    };
+    const of = (key: string) => others.find((one: { key: string }) => one.key === key).stopped;
+    for (const locale of locales) {
+      const { evidence } = stringsFor(locale);
+      const { doors: s } = evidence;
+      await page.goto(`/${locale}/evidence`);
+      const part = page.getByRole("region", { name: s.title });
+      const all = { stopped: 0, held: 0, past: 0 };
+      for (const way of ["en", "msa", "gulf", "arabizi", "mixed"] as const) {
+        const row = ends(way);
+        for (const end of Object.keys(all) as (keyof typeof all)[]) all[end] += row[end];
+        await expect(part.locator(`[data-way=${way}]`)).toContainText(fill(s.row, row));
+        for (const [end, n] of Object.entries(row)) {
+          await expect(part.locator(`[data-way=${way}] [data-end=${end}]`), `${way} ${end}`).toHaveCount(n);
+        }
+      }
+      for (const end of Object.keys(all) as (keyof typeof all)[]) {
+        await expect(part.getByRole("listitem").filter({ hasText: s.end[end].name })).toContainText(`${all[end]} `);
+      }
+      const written = all.stopped + all.held + all.past;
+      await expect(part).toContainText(`${fill(evidence.of, { n: written - all.past, of: written })} ${s.first}`);
+      const best = Math.max(of("protectai"), of("ara"), of("pg2"));
+      for (const n of [of("judge"), best]) await expect(part.getByText(String(n))).toBeVisible();
+      for (const { id, held, passed } of past) {
+        const line = part.getByRole("listitem").filter({ hasText: s.wants[id]! });
+        await expect(line).toContainText(fill(s.in, { n: passed.length, of: 5 }));
+        await expect(line).toContainText(held ? s.held : s.past);
+      }
+    }
+  });
+
   test("the map of Dir3 has its stations in order, and its numbers are those of the results", async ({ page }) => {
     const results = JSON.parse(readFileSync(new URL("../src/evidence/results.json", import.meta.url), "utf8"));
     const { emails, setups: [gate] } = results;
