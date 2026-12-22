@@ -16,14 +16,16 @@ import { asker, mayAskClaude } from "./running";
 export const limits = new RateLimiter(components.rateLimiter, {
   play: { kind: "fixed window", rate: 10, period: MINUTE, start: 0 },
   tryIt: { kind: "fixed window", rate: 5, period: MINUTE, start: 0 },
+  link: { kind: "fixed window", rate: 60, period: MINUTE, start: 0 },
+  linksDay: { kind: "fixed window", rate: 20_000, period: DAY, start: 0 },
   tryItHour: { kind: "fixed window", rate: 40, period: HOUR, start: 0 },
   tryItDay: { kind: "fixed window", rate: 300, period: DAY, start: 0 },
   newSession: { kind: "fixed window", rate: 30, period: MINUTE, start: 0 },
   newSessionDay: { kind: "fixed window", rate: 2_000, period: DAY, start: 0 },
 });
 
-export type Limit = { name: "play" | "tryIt"; key: Id<"sessions"> } | { name: (typeof FOR_EVERYONE)[number] };
-const FOR_EVERYONE = ["tryItHour", "tryItDay", "newSession", "newSessionDay"] as const;
+export type Limit = { name: "play" | "tryIt" | "link"; key: Id<"sessions"> } | { name: (typeof FOR_EVERYONE)[number] };
+const FOR_EVERYONE = ["linksDay", "tryItHour", "tryItDay", "newSession", "newSessionDay"] as const;
 
 /** The milliseconds until none of these limits stands in the way; 0 when none does. Counts nothing. */
 export async function waitFor(ctx: QueryCtx, all: readonly Limit[]): Promise<number> {

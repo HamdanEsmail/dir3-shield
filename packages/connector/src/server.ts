@@ -53,6 +53,9 @@ has answered Dir3's own question.`;
 /** In what an app sends back, the owner's answer stands under this name. */
 const ANSWER = "answer";
 
+/** The longest request that is read, in bytes. Whoever serves a call may take less. */
+const LONGEST = 64 * 1024;
+
 export function connector({ desk, site }: ConnectorOptions): McpHttpHandler {
   const answer = async (name: string, input: JsonObject, ctx: ServerContext) => {
     // The id of the question comes back through the app. It opens nothing by itself: the desk knows what it has asked.
@@ -81,7 +84,7 @@ export function connector({ desk, site }: ConnectorOptions): McpHttpHandler {
     });
   };
 
-  return createMcpHandler(() => {
+  const open = () => {
     const about = { name: "dir3", title: "Dir3", version: "1.0.0", websiteUrl: site };
     const server = new McpServer(about, { instructions: INSTRUCTIONS });
     for (const { name, description, input_schema } of TOOL_DEFINITIONS) {
@@ -95,7 +98,8 @@ export function connector({ desk, site }: ConnectorOptions): McpHttpHandler {
       );
     }
     return server;
-  });
+  };
+  return createMcpHandler(open, { maxRequestBodySize: LONGEST });
 }
 
 const says = (texts: string[], isError: boolean): CallToolResult => ({

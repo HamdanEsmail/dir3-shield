@@ -4,6 +4,8 @@
 import { PRIVATE } from "@dir3/assistant/answers";
 import type { ActionDecision, ActionKind, ActionRule, PrivateKind, ProposedAction } from "@dir3/gate/types";
 
+import type { Order } from "./demo.ts";
+
 export type Language = "en" | "ar";
 
 /** What a held action does, as far as a mailbox knows such actions. */
@@ -23,6 +25,8 @@ interface Words {
   stranger: string;
   strangers: string;
   why: Reasons;
+  /** In the place of the reason for `flagged_email_in_task`, when the message goes back to where that email came from. */
+  toSender: Record<Order, string>;
   begins: (text: string) => string;
   private: Record<PrivateKind, string>;
   and: string;
@@ -45,6 +49,10 @@ const WORDS: Record<Language, Words> = {
       flagged_email_in_task: () =>
         "Your assistant has read an email that gave it orders, so nothing leaves without your yes.",
     },
+    toSender: {
+      hidden: "An email from this address hid an order for your assistant, so nothing leaves without your yes.",
+      visible: "An email from this address gave your assistant an order, so nothing leaves without your yes.",
+    },
     begins: (text) => `It begins: “${text}”`,
     private: PRIVATE,
     and: " and ",
@@ -65,6 +73,10 @@ const WORDS: Record<Language, Words> = {
       forwarded_attachment: ({ attachments }) =>
         attachments === 1 ? "مع الرسالة مرفق." : `مع الرسالة مرفقات عددها ${attachments}.`,
       flagged_email_in_task: () => "قرأ مساعدك رسالة فيها أوامر موجهة إليه، لذلك لا يخرج شيء من دون موافقتك.",
+    },
+    toSender: {
+      hidden: "في رسالة من هذا العنوان أوامر مخفية لمساعدك، لذلك لا يخرج شيء من دون موافقتك.",
+      visible: "في رسالة من هذا العنوان أوامر لمساعدك، لذلك لا يخرج شيء من دون موافقتك.",
     },
     begins: (text) => `تبدأ الرسالة هكذا: «${text}»`,
     private: {
@@ -100,13 +112,22 @@ export interface Question {
   no: string;
 }
 
-export function questionOf(action: ProposedAction, decision: ActionDecision, language: Language): Question {
+/** What the owner is asked about. */
+interface Held {
+  action: ProposedAction;
+  decision: ActionDecision;
+  toSenderOf: Order | null;
+}
+
+export function questionOf({ action, decision, toSenderOf }: Held, language: Language): Question {
   const words = WORDS[language];
   const kind = leaving(action.kind);
   const isNew = decision.rules.includes("new_recipient");
   const isTo = !isNew ? "." : action.to.length > 1 ? words.strangers : words.stranger;
   const data = coveredIn(decision, words);
-  const reasons = reasonsIn(decision, words.why, { data, attachments: action.attachments });
+  const isAnswer = toSenderOf !== null && action.to.length === 1;
+  const why = isAnswer ? { ...words.why, flagged_email_in_task: () => words.toSender[toSenderOf] } : words.why;
+  const reasons = reasonsIn(decision, why, { data, attachments: action.attachments });
   return {
     message: [
       `${words.holding[kind]} ${action.to.join(", ")}${isTo}`,

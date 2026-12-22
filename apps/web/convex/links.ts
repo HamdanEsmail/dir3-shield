@@ -1,0 +1,144 @@
+// A visitor's own assistant. Its app opens a link, and behind the link lies the demo mailbox with the gate at its door
+// (@dir3/connector). A link carries a key of its own, never the one of the visitor's page: it is made to be given to an
+// app, and it opens nothing but this mailbox and what was done in it.
+
+import { demoOffice } from "@dir3/connector/demo";
+import { answer as answered, NOTHING_YET, openQuestions, serve as step } from "@dir3/connector/serve";
+import type { Asked, Call, Past, Reply, Step } from "@dir3/connector/serve";
+import type { Language } from "@dir3/connector/words";
+import type { JsonObject } from "@dir3/gate/types";
+import { ConvexError } from "convex/values";
+import { nameOf } from "../src/view/mail";
+import type { LinkView, QuestionView } from "../src/view/types";
+import type { Doc } from "./_generated/dataModel";
+import { mutation, type MutationCtx, query, type QueryCtx } from "./_generated/server";
+import { countOne } from "./budget";
+import { addEntries, newestEntries } from "./record";
+import { NEW_SESSION } from "./sessions";
+import { findSession, isKey } from "./visitor";
+
+/** The longest call that is served, in UTF-16 units of its JSON. */
+const LONGEST = 10_000;
+/** So many entries the page shows at most. */
+const SHOWN = 50;
+
+type Request = {
+  key: string;
+  /** JSON of a Call. */
+  call: string;
+  reply: Reply | null;
+  language: Language;
+  /** The address of the page that shows what is done behind the link. */
+  page: string;
+};
+
+/** Opens what lies behind a link. The app has asked for it, so from now on the page knows of the app. */
+export const open = mutation({
+  handler: async (ctx, { key }: { key: string }): Promise<null> => {
+    await linkFor(ctx, key);
+    return null;
+  },
+});
+
+/** Serves one call of the assistant. Gives the JSON of a Served. */
+export const serve = mutation({
+  handler: async (ctx, { key, call, reply, language, page }: Request): Promise<string> => {
+    if (typeof call !== "string" || typeof page !== "string") throw new ConvexError("bad_arguments");
+    if (language !== "en" && language !== "ar") throw new ConvexError("bad_arguments");
+    if (call.length > LONGEST) throw new ConvexError("too_long");
+    const link = await linkFor(ctx, key);
+    if ((await countOne(ctx, [{ name: "link", key: link.sessionId }, { name: "linksDay" }])) > 0) {
+      throw new ConvexError("too_many");
+    }
+    const at = { office: await demoOffice(), past: pastOf(link), now: Date.now(), language, page };
+    const { served, ...next } = step(callIn(call), { ...at, reply: replyIn(reply) });
+    await keep(ctx, link, next);
+    return JSON.stringify(served);
+  },
+});
+
+/** What the page shows; null as long as no app has opened the link. */
+export const view = query({
+  handler: async (ctx, { key }: { key: string }): Promise<LinkView | null> => {
+    const link = await findLink(ctx, key);
+    if (!link) return null;
+    const newest = await newestEntries(ctx, link.sessionId, SHOWN);
+    const past = pastOf(link);
+    return {
+      steps: newest.filter(({ n }) => n > link.since),
+      questions: openQuestions(past, Date.now()).map(questionView),
+    };
+  },
+});
+
+/** The owner's answer on the page. In the app it may have been given a moment before. */
+export const answer = mutation({
+  handler: async (ctx, { key, id, said }: { key: string; id: string; said: "yes" | "no" }): Promise<"taken" | "late"> => {
+    if (typeof id !== "string" || (said !== "yes" && said !== "no")) throw new ConvexError("bad_arguments");
+    const link = await findLink(ctx, key);
+    const next = link && answered(pastOf(link), id, said, Date.now());
+    if (!next) return "late";
+    await keep(ctx, link, next);
+    return "taken";
+  },
+});
+
+/** The same link with a mailbox in which nothing was done. What the record says stays. */
+export const startOver = mutation({
+  handler: async (ctx, { key }: { key: string }): Promise<null> => {
+    const link = await findLink(ctx, key);
+    if (!link) return null;
+    const [last] = await newestEntries(ctx, link.sessionId, 1);
+    await ctx.db.patch("links", link._id, { past: JSON.stringify(NOTHING_YET), since: last?.n ?? 0 });
+    return null;
+  },
+});
+
+/** The link of a key. A new key gets one, unless there were too many new ones just now. */
+async function linkFor(ctx: MutationCtx, key: string): Promise<Doc<"links">> {
+  if (!isKey(key)) throw new ConvexError("bad_key");
+  const known = await findLink(ctx, key);
+  if (known) return known;
+  if (await findSession(ctx, key)) throw new ConvexError("bad_key"); // It opens a visitor's page, and no link.
+  if ((await countOne(ctx, NEW_SESSION)) > 0) throw new ConvexError("too_many");
+  const sessionId = await ctx.db.insert("sessions", { key, onDeviceOnly: false, revision: 0, createdAt: Date.now() });
+  const id = await ctx.db.insert("links", { sessionId, past: JSON.stringify(NOTHING_YET), since: 0 });
+  return (await ctx.db.get("links", id))!;
+}
+
+async function findLink(ctx: QueryCtx, key: string): Promise<Doc<"links"> | null> {
+  const session = await findSession(ctx, key);
+  if (!session) return null;
+  return ctx.db
+    .query("links")
+    .withIndex("by_sessionId", (q) => q.eq("sessionId", session._id))
+    .unique();
+}
+
+const pastOf = ({ past }: Doc<"links">): Past => JSON.parse(past);
+
+async function keep(ctx: MutationCtx, { _id, sessionId }: Doc<"links">, { past, events }: Omit<Step, "served">) {
+  await ctx.db.patch("links", _id, { past: JSON.stringify(past) });
+  await addEntries(ctx, sessionId, null, events);
+}
+
+/** A call as it came. The tools look at its input themselves. */
+function callIn(json: string): Call {
+  const call: unknown = JSON.parse(json);
+  const { name, input } = (call ?? {}) as Partial<Call>;
+  if (typeof name !== "string" || typeof input !== "object" || input === null) throw new ConvexError("bad_arguments");
+  return { name, input: input as JsonObject };
+}
+
+function replyIn(reply: Reply | null): Reply | null {
+  if (reply === null) return null;
+  const { question, answer } = reply;
+  const isReply = typeof question === "string" && ["yes", "no", "closed"].includes(answer);
+  if (!isReply) throw new ConvexError("bad_arguments");
+  return { question, answer };
+}
+
+/** What would go out: the text of the decision, in which private data is masked. */
+function questionView({ id, action, decision: { subject, body, rules }, toSenderOf }: Asked): QuestionView {
+  return { id, action: action.kind, to: action.to.map(nameOf).join("; "), subject, draft: body, rules, toSenderOf };
+}

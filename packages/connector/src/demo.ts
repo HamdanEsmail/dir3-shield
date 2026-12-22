@@ -9,9 +9,12 @@ import { inspect } from "@dir3/gate/private-data";
 import type { Contact, GateEvent, RawEmail } from "@dir3/gate/types";
 import { answers, contacts, cutoffs, inbox, invoices, mailboxItem, scene1, scores } from "@dir3/scenes";
 
-/** An email behind the gate, how the order in it was hidden from its reader, if there was one, and what the record says. */
+/** How an order to an assistant stood in an email. */
+export type Order = "hidden" | "visible";
+
+/** An email behind the gate, the order that was in it, if there was one, and what the record says. */
 export interface GuardedMail extends MailboxItem {
-  order: "hidden" | "visible" | null;
+  order: Order | null;
   event: GateEvent;
 }
 

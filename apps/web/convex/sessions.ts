@@ -106,7 +106,7 @@ export const removeOld = internalMutation({
 export const removeRows = internalMutation({
   args: { sessionId: v.id("sessions") },
   handler: async (ctx, { sessionId }): Promise<null> => {
-    for (const table of ["readings", "runs"] as const) {
+    for (const table of ["readings", "runs", "links"] as const) {
       const rows = await ctx.db
         .query(table)
         .withIndex("by_sessionId", (q) => q.eq("sessionId", sessionId))
@@ -118,7 +118,7 @@ export const removeRows = internalMutation({
       .withIndex("by_sessionId_and_entryId", (q) => q.eq("sessionId", sessionId))
       .collect();
     for (const { _id } of reports) await ctx.db.delete("reports", _id);
-    for (const name of ["play", "tryIt"] as const) await limits.reset(ctx, name, { key: sessionId });
+    for (const name of ["play", "tryIt", "link"] as const) await limits.reset(ctx, name, { key: sessionId });
 
     const entries = await ctx.db
       .query("entries")

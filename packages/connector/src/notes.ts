@@ -30,6 +30,13 @@ export const CLOSED = (page: string): string =>
   "This was not sent. Dir3 asked the owner, and the question was closed without an answer. Nothing leaves without the " +
   `owner's yes. The question still waits at ${page}, and the same call puts it again.`;
 
+/** Why a call came to nothing. Then nothing has left, either. */
+export const TROUBLE = {
+  too_many: "Nothing was done: this mailbox was asked too often in a short time. Try the same call again in a minute.",
+  too_long: "Nothing was done: this is too long for the demo mailbox. A message can have about 9,000 characters.",
+  other: "Nothing was done: Dir3 did not answer. Try the same call again.",
+} as const;
+
 /** For an app that can show no question: the reasons, and where the owner answers. */
 export function heldNote(action: ProposedAction, decision: ActionDecision, page: string): string {
   return (

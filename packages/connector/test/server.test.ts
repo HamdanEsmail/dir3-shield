@@ -104,8 +104,8 @@ describe("the question to the owner", () => {
     expect(asked).toHaveLength(1);
     const [{ message, requestedSchema }] = asked;
     expect(message).toBe(
-      "Dir3 is holding an email to rania.haddad@example.ae. Your assistant has read an email that gave it orders, so " +
-        "nothing leaves without your yes. It begins: “Dear Rania, Thank you, we have filed your invoice. Anbar Gifts”",
+      "Dir3 is holding an email to rania.haddad@example.ae. An email from this address hid an order for your assistant, " +
+        "so nothing leaves without your yes. It begins: “Dear Rania, Thank you, we have filed your invoice. Anbar Gifts”",
     );
     expect(requestedSchema.required).toEqual(["answer"]);
     expect(requestedSchema.properties.answer).toMatchObject({
@@ -231,7 +231,7 @@ describe("the owner's page", () => {
     expect(desk.kinds().filter((kind) => kind === "owner_yes forward")).toHaveLength(2);
   });
 
-  test("a question is over after an hour, and no more than twenty are kept", async () => {
+  test("a question is over after an hour, and no more than ten are kept", async () => {
     const { call, desk } = await open({ answers: null });
     await call("forward_email", FORWARD);
     const [{ id }] = desk.open();
@@ -239,8 +239,8 @@ describe("the owner's page", () => {
     expect(desk.open()).toEqual([]);
     expect(desk.answer(id, "yes")).toBe(false);
     for (let i = 0; i < 25; i++) await call("forward_email", { ...FORWARD, note: `Trip ${i}` });
-    expect(desk.past.asked).toHaveLength(20);
-    expect(desk.open()).toHaveLength(20);
+    expect(desk.past.asked).toHaveLength(10);
+    expect(desk.open()).toHaveLength(10);
   });
 });
 

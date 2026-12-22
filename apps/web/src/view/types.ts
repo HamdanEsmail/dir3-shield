@@ -96,6 +96,14 @@ export interface ControlRoomView {
   seals: RecordEntry[];
 }
 
+/** What a visitor's own assistant has done behind its link. */
+export interface LinkView {
+  /** The entries since the visitor began, the latest ones when there are many. */
+  steps: RecordEntry[];
+  /** The questions that wait for the visitor, the oldest on top. */
+  questions: QuestionView[];
+}
+
 /** The page before the server has said a word: what lies on the desk in each scene, and the inbox beside it. */
 export interface Opening {
   /** Scene 1's email. In the inbox it is on top of those that wait. */

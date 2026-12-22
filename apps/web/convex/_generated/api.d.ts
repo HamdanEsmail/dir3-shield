@@ -12,6 +12,7 @@ import type * as budget from "../budget.js";
 import type * as crons from "../crons.js";
 import type * as guard from "../guard.js";
 import type * as health from "../health.js";
+import type * as links from "../links.js";
 import type * as model from "../model.js";
 import type * as record from "../record.js";
 import type * as running from "../running.js";
@@ -33,6 +34,7 @@ declare const fullApi: ApiFromModules<{
   crons: typeof crons;
   guard: typeof guard;
   health: typeof health;
+  links: typeof links;
   model: typeof model;
   record: typeof record;
   running: typeof running;

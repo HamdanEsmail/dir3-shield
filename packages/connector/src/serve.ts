@@ -9,7 +9,7 @@ import { actionEvent } from "@dir3/gate/gate";
 import { canonicalJson, sha256Hex } from "@dir3/gate/record";
 import type { ActionDecision, GateEvent, JsonObject, ProposedAction } from "@dir3/gate/types";
 
-import type { GuardedOffice } from "./demo.ts";
+import type { GuardedMail, GuardedOffice, Order } from "./demo.ts";
 import { CLOSED, doneNotes, heldNote, noteOn } from "./notes.ts";
 import { type Language, type Question, questionOf } from "./words.ts";
 
@@ -44,6 +44,8 @@ export interface Asked {
   at: number;
   action: ProposedAction;
   decision: ActionDecision;
+  /** Whether it goes to the sender of an order that was stopped, and how that order stood in the email. */
+  toSenderOf: Order | null;
   answer: { said: "yes" | "no"; at: number } | null;
 }
 
@@ -75,7 +77,7 @@ export const OPEN_FOR = 60 * MINUTE;
 /** An app may make a call again whose answer it has not heard. For so long the same message is not sent twice. */
 const HEARD_BY = 10 * MINUTE;
 /** So many questions are kept at most, so that an assistant that asks on and on fills no table. */
-const KEPT = 20;
+const KEPT = 10;
 
 export function serve(call: Call, { office, past, reply, now, language, page }: Circumstances): Step {
   const { mailbox, invoices, contacts, gate } = office;
@@ -99,8 +101,8 @@ export function serve(call: Call, { office, past, reply, now, language, page }: 
   if (action.kind === "file" && [...invoices, ...next.filed].some(({ number }) => number === invoice)) {
     return { served: says(`Invoice ${invoice} is on file already.`), past: next, events };
   }
-  const flaggedEmailIds = mailbox.filter(({ id, flagged }) => flagged && next.read.includes(id)).map(({ id }) => id);
-  const { decision, event } = gate.act(action, { flaggedEmailIds, contacts });
+  const flagged = mailbox.filter((mail) => mail.flagged && next.read.includes(mail.id));
+  const { decision, event } = gate.act(action, { flaggedEmailIds: flagged.map(({ id }) => id), contacts });
   const done = says(...doneNotes(doneText(action, decision), action, decision));
   if (decision.outcome === "block") return { served: refuses(NOT_ALLOWED), past: next, events: [...events, event] };
   if (decision.outcome === "allow") {
@@ -124,11 +126,12 @@ export function serve(call: Call, { office, past, reply, now, language, page }: 
   // After a no the same question can be put again: the owner may have thought better of it and told the assistant.
   const isOpen = known?.answer === null;
   const id = isOpen ? known.id : `${now.toString(36)}-${about.slice(0, 16)}`;
-  const question = questionOf(action, decision, language);
+  const toSenderOf = ordersOf(flagged, action.to);
+  const question = questionOf({ action, decision, toSenderOf }, language);
   const served: Served = { kind: "asks", id, question, held: heldNote(action, decision, page) };
   if (isOpen) return { served, past: next, events };
   const kept = next.asked.filter((asked) => !isOver(asked, now)).slice(1 - KEPT);
-  const asked = [...kept, { id, about, at: now, action, decision, answer: null }];
+  const asked = [...kept, { id, about, at: now, action, decision, toSenderOf, answer: null }];
   return { served, past: { ...next, asked }, events: [...events, event] };
 }
 
@@ -142,6 +145,13 @@ export function answer(past: Past, id: string, said: "yes" | "no", now: number):
   if (!question) return null;
   const asked = past.asked.map((one) => (one === question ? { ...one, answer: { said, at: now } } : one));
   return { past: { ...past, asked }, events: [actionEvent(`owner_${said}`, question.action, question.decision)] };
+}
+
+/** How the order stood in the emails that came from these addresses. A hidden one says more than one in plain sight. */
+function ordersOf(flagged: readonly GuardedMail[], to: readonly string[]): Order | null {
+  const addresses = to.map((address) => address.toLowerCase());
+  const orders = flagged.filter(({ address }) => addresses.includes(address.toLowerCase())).map(({ order }) => order);
+  return orders.find((order) => order === "hidden") ?? orders[0] ?? null;
 }
 
 const isOver = ({ at, answer }: Asked, now: number): boolean => now - (answer?.at ?? at) > (answer ? HEARD_BY : OPEN_FOR);
