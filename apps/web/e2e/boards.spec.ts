@@ -30,8 +30,9 @@ test.describe("boards", () => {
   });
 
   for (const locale of locales) {
-    // 320 is the smallest phone, and a laptop's page at 400 %.
-    for (const size of [...sizes, { width: 320, height: 568 }]) {
+    // 1200 and 800 are where the letter is narrowest before the page gives a column up; 320 is the smallest phone, and a
+    // laptop's page at 400 %.
+    for (const size of [...sizes, { width: 1200, height: 720 }, { width: 800, height: 1000 }, { width: 320, height: 568 }]) {
       test(`every board draws with no sideways scroll and no clipped text, ${locale} ${size.width}`, async ({ page }) => {
         await page.setViewportSize(size);
         await page.emulateMedia({ reducedMotion: "reduce" });

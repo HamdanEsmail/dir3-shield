@@ -100,10 +100,21 @@ export async function expectNoSidewaysScroll(page: Page, what: string) {
   expect(await page.evaluate(misfits), what).toEqual([]);
 }
 
-/** What sticks out of the page, and texts that are wider than their box or cut off by a box around them. */
+/** What sticks out of the page, and texts that are wider than their box, cut off by a box around them or stamped over. */
 function misfits(): string[] {
   const found: string[] = [];
   const outside = ({ left, right, width }: DOMRect) => width > 0 && (left < -0.5 || right > innerWidth + 0.5);
+
+  // A stamp lies askew and has its corners cut, so its box says too much.
+  const frames = [...document.querySelectorAll<SVGPathElement>('[data-testid="stamp"] path:not([role])')];
+  const isStamped = ({ left, right, top, bottom }: DOMRect) => {
+    for (let x = left; x <= right; x += 4) {
+      for (const y of [top + 4, (top + bottom) / 2, bottom - 4]) {
+        if (frames.some((frame) => frame.isPointInFill(new DOMPoint(x, y).matrixTransform(frame.getScreenCTM()!.inverse())))) return true;
+      }
+    }
+    return false;
+  };
 
   for (const element of document.body.querySelectorAll("*")) {
     if (outside(element.getBoundingClientRect())) found.push(`outside the page: ${element.localName}.${element.getAttribute("class")}`);
@@ -122,6 +133,8 @@ function misfits(): string[] {
     range.selectNodeContents(node);
     for (const line of range.getClientRects()) {
       if (outside(line)) say("outside the page");
+      // What lies over the letter, as the question does on a phone, lies over its stamp, too.
+      if (parent.closest("article") && !parent.closest('[data-testid="stamp"]') && isStamped(line)) say("stamped over");
       for (let box: Element | null = parent; box && box !== document.body; box = box.parentElement) {
         const { overflowX } = getComputedStyle(box);
         const edge = box.getBoundingClientRect();

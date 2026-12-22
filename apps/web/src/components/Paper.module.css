@@ -44,7 +44,7 @@
 }
 
 /* A phone, or a window so low that the last lines and the stamp would lie under its edge */
-@media (width >= 800px) and (height < 800px) {
+@media (width >= 800px) and (height < 840px) {
   .paper {
     --band: 30px;
     padding-top: calc(var(--band) + 5px);

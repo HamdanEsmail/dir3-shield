@@ -1,7 +1,8 @@
 import { isCalm } from "@/live/calm";
 
-/** So much room is left between a part and the edge of the window. The stamp reaches over the edge of its strip. */
-const GAP = 32;
+/** So much room is left over a part, and under it: there the stamp reaches over the edge of its strip. */
+const OVER = 12;
+const UNDER = 32;
 
 /**
  * Scrolls no further than it takes to have a part of the page in sight; when it is taller than the window, its top
@@ -12,8 +13,8 @@ export function bringIntoView(part: Element, { height, covered = 0 }: { height?:
   const bottom = top + (height ?? now);
   // The headline may lie over the upper edge.
   const above = document.querySelector("[data-stays]");
-  const ceiling = GAP + (above && getComputedStyle(above).position === "sticky" ? above.getBoundingClientRect().height : 0);
-  const floor = innerHeight - covered - GAP;
+  const ceiling = OVER + (above && getComputedStyle(above).position === "sticky" ? above.getBoundingClientRect().height : 0);
+  const floor = innerHeight - covered - UNDER;
 
   const by = bottom > floor ? Math.min(bottom - floor, top - ceiling) : Math.min(0, top - ceiling);
   if (Math.abs(by) > 1) scrollBy({ top: by, behavior: isCalm() ? "instant" : "smooth" });

@@ -80,6 +80,7 @@
 /* The find: the full width of the paper, in the place where the line was hidden */
 
 .strip {
+  --stamp-width: 246px;
   position: relative;
   margin: 14px calc(-1 * var(--side)) 0;
   background: var(--stop-tint);
@@ -148,6 +149,7 @@
   padding: 4px 0 6px;
   font: 600 27px/33px var(--font-letter);
   color: var(--stop);
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
@@ -166,8 +168,9 @@
   min-height: 162px;
 }
 
+/* The words end where the stamp begins. It lies askew, so it is a little wider than its width. */
 .told[data-stamped] > div {
-  max-width: 380px;
+  max-width: min(380px, 100% - 1.03 * var(--stamp-width));
 }
 
 .meaning {
@@ -227,7 +230,6 @@
 /* The stamp: on the edge of the strip, or in its place beside the last lines */
 
 .strip > .stamp {
-  --stamp-width: 246px;
   position: absolute;
   inset-block-end: -8px;
   inset-inline-end: calc(var(--side) - 12px);
@@ -293,7 +295,7 @@
 }
 
 /* A low window: closer lines and no time of arrival, as on a phone. Then the find has room without a scroll. */
-@media (width >= 800px) and (height < 800px) {
+@media (width >= 800px) and (height < 840px) {
   .rows > div {
     padding: 3px 0 4px;
   }
@@ -327,6 +329,18 @@
   }
 }
 
+/* A narrow sheet beside the desk */
+@container (width < 660px) {
+  /* What reached the assistant would take a second line, and everything under it would jump. The headline says it. */
+  .rows .outcome {
+    display: none;
+  }
+
+  .strip {
+    --stamp-width: 200px;
+  }
+}
+
 /* A phone */
 @container (width < 480px) {
   .rows > div {
@@ -335,7 +349,6 @@
   }
 
   .rows [data-row="received"],
-  .rows .outcome,
   .rows .other {
     display: none;
   }
@@ -359,6 +372,7 @@
   }
 
   .strip {
+    --stamp-width: 180px;
     margin-top: 11px;
   }
 
@@ -385,7 +399,6 @@
   }
 
   .strip > .stamp {
-    --stamp-width: 180px;
     inset-block-end: -10px;
     inset-inline-end: 8px;
   }

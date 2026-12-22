@@ -107,7 +107,7 @@
   border-radius: var(--radius-control);
 }
 
-@media (width >= 800px) and (height < 800px) {
+@media (width >= 800px) and (height < 840px) {
   .inner {
     min-height: 56px;
   }

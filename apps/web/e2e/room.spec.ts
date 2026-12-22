@@ -106,12 +106,28 @@ test("in a laptop's window the line comes out where the visitor looked: the page
     await page.goto(`/${locale}`);
     await page.evaluate(() => localStorage.clear());
     await page.reload();
+    // Playwright scrolls to a button that it finds locked at first.
+    await expect(checkButton(page, locale)).toBeEnabled();
     await page.evaluate(() => addEventListener("scroll", () => (document.body.dataset.moved = "yes")));
     await checkButton(page, locale).click();
     await expect(question(page, stringsFor(locale))).toBeFocused();
     await expect(page.getByTestId("strip").getByTestId("stamp")).toBeInViewport({ ratio: 1 });
     await expect(page.locator("body"), locale).not.toHaveAttribute("data-moved");
   }
+});
+
+test("in a narrower window, too, nothing moves under the stamp when it comes down", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 720 });
+  await page.goto("/en");
+  await checkButton(page).click();
+  await expect(headline(page)).toHaveText(en.opening.found.join(" "));
+  const strip = page.getByTestId("strip");
+  // The page may still be on its way to it.
+  await page.waitForTimeout(700);
+  const place = await strip.boundingBox();
+  await expect(headline(page)).toHaveText(en.opening.cut.join(" "));
+  await expect(strip.getByTestId("stamp")).toBeInViewport({ ratio: 1 });
+  expect(await strip.boundingBox()).toEqual(place);
 });
 
 test("on a phone the scene can be followed without scrolling by hand", async ({ page }) => {
