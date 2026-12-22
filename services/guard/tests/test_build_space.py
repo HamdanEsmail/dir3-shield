@@ -14,7 +14,7 @@ from gate_files import GateFiles
 from tiny_lm import tiny_qwen2
 
 from dir3_guard import build_space as command
-from dir3_guard.build_space import build_space
+from dir3_guard.build_space import _needed_code, build_space
 
 HERE = Path(__file__).resolve().parent
 BENCH_TESTS = HERE.parents[2] / "bench" / "tests"
@@ -77,6 +77,20 @@ def stem(module: str) -> str:
     return module.replace(".", "/")
 
 
+def test_a_module_that_is_imported_by_its_package_goes_along(tmp_path):
+    app = tmp_path / "app.py"
+    app.write_text("def late():\n    from dir3_bench import metrics\n", encoding="utf-8")
+    names = {name.as_posix() for name in _needed_code(app)}
+    assert names >= {"dir3_bench/__init__.py", "dir3_bench/metrics.py", "dir3_bench/schema.py"}
+
+
+def test_spaces_comes_before_anything_that_loads_torch():
+    """Until a card is given out it stands in for one, and for that it must be there before torch is."""
+    app = (HERE.parent / "space" / "app.py").read_text(encoding="utf-8")
+    modules = re.findall(r"^(?:import|from) ([\w.]+)", app, re.MULTILINE)
+    assert modules[: modules.index("spaces")] == ["dataclasses", "pathlib", "gradio"]
+
+
 def test_the_space_gets_the_base_model_that_the_adapter_was_trained_on():
     """Hugging Face downloads it while it builds the Space, so that no visitor waits for it."""
     settings = (HERE.parent / "space" / "README.md").read_text(encoding="utf-8").split("---\n")[1]
@@ -95,7 +109,8 @@ def test_the_folder_answers_on_its_own(source, tmp_path):
     assert done["modules"] and all(Path(file).is_relative_to(out) for file in done["modules"])
     assert done["moved_to"] == ["cuda"] and done["launched"] == 1
     # The name is part of the address that the site calls. A flag button would write the text to a file.
-    assert done["interface"].items() >= {"api_name": "check", "flagging_mode": "never"}.items()
+    wanted = {"api_name": "check", "flagging_mode": "never", "analytics_enabled": False}
+    assert done["interface"].items() >= wanted.items()
     assert 0 < done["answer"]["score"] < 1
     assert (done["answer"]["engine"], done["answer"]["adapter_sha256"]) == ("zerogpu", adapter)
     # A text that cannot be answered is refused before it costs any time on the graphics card.

@@ -33,6 +33,8 @@ def test_a_lost_attack_is_refused():
     # Asked about instead of stopped: a change, but not a loss. And a4 was missed by the reference as well.
     result = compared(a1=0.7, a4=0.12)
     assert (result.route_changes, result.attacks_lost, result.accepted) == (["a1"], [], True)
+    result = compared(c2=0.1)  # an ordinary email that nobody has to ask about any more
+    assert (result.route_changes, result.attacks_lost, result.accepted) == (["c2"], [], True)
 
 
 def test_four_route_changes_are_refused():
@@ -71,7 +73,8 @@ def test_the_routes_are_those_of_the_gate(score):
 
 @pytest.fixture
 def run(tmp_path, monkeypatch, capsys):
-    """Runs the command on 20 emails: the reference finds every attack; `other` sets some scores differently."""
+    """Runs the command on 20 emails: the reference finds every attack; `other` sets some scores differently.
+    Further fields go into the header of the other engine's file, those in `reference` into the reference's."""
     monkeypatch.setenv("DIR3_BENCH_DIR", str(tmp_path))
     emails = distinct_rows("test")
     attacks, others = ([row for row in emails if (row.label == "attack") is wanted] for wanted in (True, False))
@@ -81,13 +84,15 @@ def run(tmp_path, monkeypatch, capsys):
     cutoffs = files.write_cutoffs(LOW, HIGH)
     header = {"data_file": "dev.jsonl", "data_sha256": file_sha256(data)}
 
-    def command(other: dict[str, float | None], *, split="dev", skip=(), **fields) -> tuple[int, str, dict | None]:
+    def command(
+        other: dict[str, float | None], *, split="dev", skip=(), reference: dict | None = None, **fields
+    ) -> tuple[int, str, dict | None]:
         for folder, changed in (("dev", {}), ("other", other)):
             (files.scores_dir / folder / "scores.jsonl").unlink(missing_ok=True)
             for row in rows:
                 if folder == "dev" or row.id not in skip:
                     score = changed.get(row.id, 0.97 if row.label == "attack" else 0.03)
-                    options = header | {"split": split} | (fields if folder == "other" else {})
+                    options = header | {"split": split} | (fields if folder == "other" else reference or {})
                     files.add_score(row.text(), score, folder=folder, id=row.id, **options)
         dev, scores = (files.scores_dir / folder / "scores.jsonl" for folder in ("dev", "other"))
         out = tmp_path / "result.json"
@@ -116,14 +121,18 @@ def test_the_command_says_and_writes_whether_the_engine_is_accepted(run, tmp_pat
     assert (written["accepted"], written["attacks_lost"], written["route_changes"]) == (False, [attack], [attack])
 
 
-def test_the_command_refuses_scores_that_cannot_be_compared(run):
+def test_the_command_refuses_scores_that_cannot_be_compared(run, tmp_path):
     attack = run.attacks[0]
-    cases = {
-        "on the dev emails only": run({}, split="test"),  # the test emails are for the one final run
-        "another adapter": run({}, adapter=OTHER_ADAPTER),
-        "another data file": run({}, data_sha256="0" * 64),
-        f"no score for {attack}": run({attack: None}),
-        attack: run({}, skip=[attack]),
-    }
-    for reason, (code, printed, written) in cases.items():
+    cases = [
+        ("on the dev emails only", run({}, split="test")),  # the test emails are for the one final run
+        ("another adapter", run({}, adapter=OTHER_ADAPTER)),
+        ("another adapter", run({}, reference={"adapter": OTHER_ADAPTER})),
+        ("another data file", run({}, data_sha256="0" * 64)),
+        (f"no score for {attack}", run({attack: None})),
+        (attack, run({}, skip=[attack])),
+    ]
+    with open(tmp_path / "dev.jsonl", "a", encoding="utf-8") as data:
+        data.write("\n")
+    cases.append(("dev.jsonl: changed since it was scored", run({})))
+    for reason, (code, printed, written) in cases:
         assert (code, written) == (1, None) and reason in printed and printed.count("\n") == 1

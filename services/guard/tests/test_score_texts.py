@@ -38,6 +38,8 @@ STORED = {
 def test_scores_are_keyed_by_the_hash_of_the_text():
     guard = FakeGuard({TEXT: scored(0.31, QUOTE), OTHER: scored(0.02)})
     assert score_texts(guard, INFO, ROWS, MADE_AT) == STORED
+    without_hashes = [{"id": row["id"], "text": row["text"]} for row in ROWS]
+    assert score_texts(guard, INFO, without_hashes, MADE_AT) == STORED
 
 
 def test_a_text_that_is_not_the_one_its_hash_names_is_refused():
@@ -65,6 +67,13 @@ def test_the_command_writes_the_file_and_leaves_an_old_one_when_it_fails(tmp_pat
     printed = capsys.readouterr().out
     assert "mail-3 0.3100 with a quote" in printed and "mail-4 0.0200" in printed
     assert QUOTE not in printed
+
+    guard.answers = {TEXT: scored(0.31, QUOTE), OTHER: scored(0.4, "الساعة ١٠")}
+    assert command.main(["--texts", str(texts), "--out", str(out)]) == 0
+    text = out.read_text(encoding="utf-8")
+    assert '"quote": "الساعة ١٠"' in text and text.endswith("\n}\n")  # Arabic that people can read in the file
+    written = json.loads(text)
+    capsys.readouterr()
 
     guard.answers = GuardFailed("no finite score")
     assert command.main(["--texts", str(texts), "--out", str(out)]) == 1

@@ -40,6 +40,12 @@ def test_check_returns_the_answer_of_the_guard():
     assert guard.asked == [TEXT]  # with the space and the line end at its end
 
 
+def test_the_answer_says_when_the_words_were_dropped_and_how_the_text_was_read():
+    dropped = ScoredEmail(Verdict(0.97, "ok", "quote_mismatch"), 3, 4100, 23000)
+    got = TestClient(create_app(FakeGuard(dropped), INFO)).post("/check", json={"text": TEXT}).json()
+    assert (got["quote"], got["detail"], got["windows"]) == (None, "quote_mismatch", 3)
+
+
 def test_empty_too_long_unauthorised_and_failed_checks(caplog):
     caplog.set_level(logging.DEBUG)
     guard = FakeGuard(scored(0.02))
@@ -67,7 +73,8 @@ def test_empty_too_long_unauthorised_and_failed_checks(caplog):
 
 def test_the_longest_text_is_answered():
     guard = FakeGuard(scored(0.02))
-    response = TestClient(create_app(guard, INFO)).post("/check", json={"text": "س" * MAX_CHARS})
+    text = "س" * 20_000  # MAX_GUARD_TEXT in apps/web/convex/tryIt.ts: the site asks about texts up to this length
+    response = TestClient(create_app(guard, INFO)).post("/check", json={"text": text})
     assert response.status_code == 200 and response.json()["score"] == 0.02
 
 
@@ -83,6 +90,12 @@ def test_only_the_whole_token_is_let_in(header):
     client = TestClient(create_app(FakeGuard(scored(0.02)), INFO, token="right"))
     response = client.post("/check", json={"text": TEXT}, headers={"Authorization": header.encode()})
     assert (response.status_code, response.json()) == (401, {"detail": "unauthorised"})
+    assert response.headers["WWW-Authenticate"] == "Bearer"
+
+
+def test_an_empty_token_does_not_open_the_service():
+    client = TestClient(create_app(FakeGuard(scored(0.02)), INFO, token=""))
+    assert client.post("/check", json={"text": TEXT}).status_code == 401
 
 
 def test_health_names_the_adapter():
@@ -118,15 +131,22 @@ def test_texts_are_read_one_at_a_time():
     assert most == [1, 1, 1]
 
 
-def test_serve_takes_its_token_from_the_environment(monkeypatch, tmp_path):
-    served, loaded = {}, []
+@pytest.fixture
+def served(monkeypatch) -> dict:
+    """What the command hands to the web server, in place of serving it."""
+    served = {}
+    monkeypatch.setattr(uvicorn, "run", lambda app, **options: served.update(options, app=app))
+    return served
+
+
+def test_serve_takes_its_token_from_the_environment(monkeypatch, tmp_path, served):
+    loaded = []
 
     def load(models, cutoffs):
         loaded.append((models, cutoffs))
         return FakeGuard(scored(0.02)), INFO
 
     monkeypatch.setattr(service, "load_reference", load)
-    monkeypatch.setattr(uvicorn, "run", lambda app, **options: served.update(options, app=app))
     monkeypatch.setenv("GUARD_TOKEN", "right")
     models, cutoffs = tmp_path / "models", tmp_path / "cutoffs.json"
     service.main(["--models", str(models), "--cutoffs", str(cutoffs)])
@@ -135,3 +155,17 @@ def test_serve_takes_its_token_from_the_environment(monkeypatch, tmp_path):
     client = TestClient(served["app"])
     assert client.post("/check", json={"text": TEXT}).status_code == 401
     assert client.post("/check", json={"text": TEXT}, headers={"Authorization": "Bearer right"}).status_code == 200
+
+    monkeypatch.setenv("GUARD_TOKEN", "")  # the same as none
+    service.main(["--host", "0.0.0.0", "--port", "8000"])
+    assert (served["host"], served["port"]) == ("0.0.0.0", 8000)
+    assert TestClient(served["app"]).post("/check", json={"text": TEXT}).status_code == 200
+
+
+def test_serve_says_in_one_line_why_it_cannot_start(monkeypatch, capsys, served):
+    def load(models, cutoffs):
+        raise GuardUnavailable("guard_v1: no adapter recorded")
+
+    monkeypatch.setattr(service, "load_reference", load)
+    assert service.main([]) == 1
+    assert capsys.readouterr().out == "guard_v1: no adapter recorded\n" and served == {}
