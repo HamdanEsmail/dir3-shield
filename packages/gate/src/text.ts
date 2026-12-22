@@ -143,8 +143,8 @@ const TAGS_OR_FLAG =
   /(\u{1F3F4}\u{E0067}\u{E0062}(?:\u{E0065}\u{E006E}\u{E0067}|\u{E0073}\u{E0063}\u{E0074}|\u{E0077}\u{E006C}\u{E0073})\u{E007F})|[\u{E0000}-\u{E007F}]{1,9999}/gu;
 
 /**
- * A text without the characters that no screen shows, but for those that an emoji is made with. All that a person sees
- * in it stays as it was written.
+ * A text without the characters that no screen shows, but for those that an emoji is made with. Those that only change
+ * how the signs around them look go as well: direction marks, and joiners between Persian letters.
  */
 export function withoutUnseen(text: string): string {
   return text

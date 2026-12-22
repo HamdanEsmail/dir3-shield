@@ -128,7 +128,10 @@ function anyOf(property: string, values: string): string {
 
 function namesOf(tag: Element, quirks: boolean): Set<string> {
   const names = new Set([tag.tagName]);
-  const read = (name: string) => attribute(tag, name)?.[quirks ? "toLowerCase" : "toString"]() ?? "";
+  const read = (name: string) => {
+    const value = attribute(tag, name) ?? "";
+    return quirks ? value.toLowerCase() : value;
+  };
   for (const name of read("class").split(/\s+/)) if (name !== "") names.add(`.${name}`);
   if (read("id") !== "") names.add(`#${read("id")}`);
   return names;
