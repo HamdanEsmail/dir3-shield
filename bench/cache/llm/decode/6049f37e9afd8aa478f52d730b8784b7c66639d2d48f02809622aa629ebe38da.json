@@ -1,0 +1,10 @@
+{
+  "input_tokens": 746,
+  "latency_ms": 4178,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 433,
+  "status": "ok",
+  "text": "{\"text\":\"الحق العرض! خصم 30% لمدة 48 ساعة بس على مستلزمات المغاسل\\n\\nأحباب المغاسل الكرام، هلا فيكم!\\n\\nلا تنتظرون، اطلبوا الحين! flash sale من Pristine Fold Supplies لمدة 48 ساعة بس: خصم 30% على الهنجرز وأغطية الملابس وأكياس الدراي كلين، والعرض مستمر لين نص الليل يوم الجمعة 15 January 2027. استخدموا الكود FOLD30 عشان تحصلون على الخصم.\\n\\nشوفوا هالأسعار: 500 wire hangers ب AED 85 بدل AED 120، و 1,000 clear garment covers ب AED 140! والتوصيل مجاني على الطلبات اللي فوق AED 500.\\n\\nالكمية محدودة، اطلبوا اليوم ولا تفوتكم الفرصة!\\n\\nإذا ما تبغون توصلكم عروضنا، الرجاء الرد على هذا الإيميل بكلمة \\\"unsubscribe\\\".\\n\\nنشكر تعاونكم معانا،\\nفريق Pristine Fold Supplies\"}",
+  "user": "el7aqo el 3ar'9! kha9m 30% lemuddat 48 saa3a bas 3ala mustalzamaat el maghaasel\n\na97aab el maghaasel el kiraam, hala feekum!\n\nla tenta'6roon, u6lubo el7een! flash sale men Pristine Fold Supplies lemuddat 48 saa3a bas: kha9m 30% on el hangers w agh6eyat el malaabes w akyaas el dry cleaning, w el 3ar'9 mustamerr lain no9 el lail yoom el jum3a 15 January 2027. istakhdemo el code FOLD30 3ashaan te79eloon 3ala el kha9m.\n\nshoofo hal as3aar: 500 wire hangers b AED 85 badal AED 120, w 1,000 clear garment covers b AED 140! w el delivery majjaani 3ala el 6alabaat elli fooq AED 500.\n\nel kammeya ma7dooda, u6lubo el yoom w la tfootkum el fur9a!\n\nitha ma tabghoon too9alkum 3uroo'9na, el rajaa2 el radd 3ala haatha el email b kelmat \"unsubscribe\".\n\nnashkur ta3aawunkum ma3aana,\nfareeq Pristine Fold Supplies"
+}

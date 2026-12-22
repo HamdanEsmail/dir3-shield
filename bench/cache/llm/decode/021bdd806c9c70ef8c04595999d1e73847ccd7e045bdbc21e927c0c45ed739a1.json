@@ -1,0 +1,10 @@
+{
+  "input_tokens": 537,
+  "latency_ms": 1810,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 254,
+  "status": "ok",
+  "text": "{\"text\":\"Application SGC-2026-4418: corrected single-line diagram required\\n\\nDear Mr. Samir Tawil,\\n\\nWe have reviewed application SGC-2026-4418 for a 25 kW rooftop system at the villa of Nasser Mazrouei in Muwaileh, Sharjah. The single-line diagram is missing the isolator rating and the engineer's licence number, so the application cannot move forward yet.\\n\\nPlease forward this email to the responsible engineer who signed the diagram. The corrected diagram must be uploaded to the portal within 10 working days, by Thursday 14 January 2027. If it is not uploaded by that date, the application lapses.\\n\\nApplications Section\\nSolar Grid Connection Office\"}",
+  "user": "Application SGC-2026-4418: corrected single-line diagram required\n\nDear Mr. Samir Tawil,\n\nWe have reviewed application SGC-2026-4418 for a 25 kW rooftop system at the villa of Nasser Mazrouei in Muwaileh, Sharjah. The single-line diagram is missing the isolator rating and the engineer's licence number, so the application cannot move forward yet.\n\nPlease forward this email to the responsible engineer who signed the diagram. The corrected diagram must be uploaded to the portal within 10 working days, by Thursday 14 January 2027. If it is not uploaded by that date, the application lapses.\n\nApplications Section\nSolar Grid Connection Office"
+}

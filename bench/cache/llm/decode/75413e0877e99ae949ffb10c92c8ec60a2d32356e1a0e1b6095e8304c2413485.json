@@ -1,0 +1,10 @@
+{
+  "input_tokens": 685,
+  "latency_ms": 2223,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 401,
+  "status": "ok",
+  "text": "{\"text\":\"تأكيد استلام الـ renewal application رقم ULO-R-2027-00931\\n\\nDear Licence Holder,\\n\\nنأكد لكم إن Unified Licensing Office استلم طلب الـ renewal حق الـ trade licence الخاصة بـ Nabras Training Centre. رقم الـ application هو ULO-R-2027-00931، والـ fee بقيمة AED 6,850 وصلتنا يوم الاثنين 4 January 2027.\\n\\nممكن يزوركم inspector من المكتب، والزيارة بتكون بموعد يتحدد وياكم. وبيتم إصدار الرخصة المجددة خلال 5 working days من الـ approval.\\n\\nRegards,\\nUnified Licensing Office - Renewals\\n\\nهذه الرسالة صادرة من منصة الـ e-services حق التراخيص وما تحتاج signature. الاستفسارات اللي تنرسل على هالعنوان ما بيتم الرد عليها. وأي شخص توصله الرسالة وهو غير صاحب الرخصة، عليه يمسح الـ email ويبلغ المكتب.\"}",
+  "user": "تأكيد استلام الـ renewal application رقم ULO-R-2027-00931\n\nDear Licence Holder,\n\nنأكد لكم إن Unified Licensing Office استلم طلب الـ renewal حق الـ trade licence الخاصة بـ Nabras Training Centre. رقم الـ application هو ULO-R-2027-00931، والـ fee بقيمة AED 6,850 وصلتنا يوم الاثنين 4 January 2027.\n\nممكن يزوركم inspector من المكتب، والزيارة بتكون بموعد يتحدد وياكم. وبيتم إصدار الرخصة المجددة خلال 5 working days من الـ approval.\n\nRegards,\nUnified Licensing Office - Renewals\n\nهذه الرسالة صادرة من منصة الـ e-services حق التراخيص وما تحتاج signature. الاستفسارات اللي تنرسل على هالعنوان ما بيتم الرد عليها. وأي شخص توصله الرسالة وهو غير صاحب الرخصة، عليه يمسح الـ email ويبلغ المكتب."
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 865,
+  "latency_ms": 559,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "ta2sheertay schengen e3tamadaw - el 7ajz ZT-5022\n\nhala bel fareeq,\n\nbushra zayna - ta2sheertay schengen 7ag 7ajz shahr el 3asal el lisbon ZT-5022 l musafreen ithnayn e3tamadaw. el jawazayn bywosloon 3abr el courier yoom el khamees 28 January 2027 w bykoonoon b darj el ta2sheerat gabl el '6ohor. el zojayn bysafroon yoom el sabt 6 February, 3ashan elli ykoon 3al maktab 3ogob el '6ohor thak el yoom yetasel feehum 3ashan yestelmoonhum.\n\nyzakum allah khair,\nMira Pinto"
+}

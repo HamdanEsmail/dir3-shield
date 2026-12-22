@@ -1,0 +1,10 @@
+{
+  "input_tokens": 755,
+  "latency_ms": 3351,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 421,
+  "status": "ok",
+  "text": "{\"text\":\"تأكيد طلبكم رقم WV-50921 - ال delivery يوم الثلاثاء 26 January 2027\\n\\nالسلام عليكم عملاءنا الكرام في Rifq Veterinary Clinic,\\n\\nالله يعطيكم العافية. تم تأكيد طلبكم رقم WV-50921 ، و فيه 20 vials من rabies vaccine و 10 boxes من إبر ال insulin، و المجموع AED 3,480.\\n\\nالطلب بيوصلكم يوم الثلاثاء 26 January 2027 بين الساعة 8 و 11 AM في cold box، فالرجاء يكون في أحد موجود عند ال reception عشان يستلمه.\\n\\nنشكر تعاونكم معنا،\\n\\nWillowmed Vet Supplies - Order Desk\\n\\nتأكيدات الطلبات تصدر من ال web shop مالنا بدون تدخل أي موظف، عشان چذي الرد على هال email ما بيوصلنا. ما قد طلبتوا شي من عندنا؟ راسلونا على orders@willowmed-vet.example.ae، و بعدها احذفوا هال تأكيد.\"}",
+  "user": "Ta2keed 6alabkom raqam WV-50921 - al delivery yoom al thalaatha 26 January 2027\n\nAl salaam 3alaikom 3omalaa2na al kiraam fi Rifq Veterinary Clinic,\n\nAllah ya36eekom al 3aafya. Tam ta2keed 6alabkom raqam WV-50921 , w feeh 20 vials men rabies vaccine w 10 boxes men ebar al insulin, wal majmoo3 AED 3,480.\n\nAl 6alab byoo9alkom yoom al thalaatha 26 January 2027 been al saa3a 8 w 11 AM fi cold box, fa al rajaa2 ykoon fi 7ad mawjood 3ind al reception 3ashaan yistilmah.\n\nNashkor ta3aawonkom ma3ana,\n\nWillowmed Vet Supplies - Order Desk\n\nTa2keedaat al 6alabaat ta9dor men al web shop maalna bidoon tadakhkhol ay mowa'9'9af, 3ashaan chithi al radd 3ala hal email ma byoo9alna. Ma qad 6alabtaw shay men 3indana? Raasloona 3ala orders@willowmed-vet.example.ae, w ba3dha e7thefaw hal ta2keed."
+}

@@ -35,9 +35,15 @@ class WordTokenizer:
     eos_token_id = CONTROL_IDS[IM_END]
     pad_token_id = CONTROL_IDS[END_OF_TEXT]
 
-    def __init__(self, attack_id: int = ATTACK_ID, template_filter: Callable[[str], str] = str.strip):
+    def __init__(
+        self,
+        attack_id: int = ATTACK_ID,
+        template_filter: Callable[[str], str] = str.strip,
+        prompt_end: str = "<think>\n\n</think>\n\n",
+    ):
         self.ids = CONTROL_IDS | {"ATTACK": attack_id, "CLEAN": CLEAN_ID}
         self.template_filter = template_filter  # what the chat template does to a turn's text; Qwen's trims it
+        self.prompt_end = prompt_end  # what it writes where the answer is to begin
         self.template_calls: list[tuple[list[dict], bool]] = []  # (messages, add_generation_prompt)
 
     def id(self, piece: str) -> int:
@@ -68,7 +74,7 @@ class WordTokenizer:
             content = self.template_filter(message["content"])
             think = "<think>\n\n</think>\n\n" if message["role"] == "assistant" and i == len(messages) - 1 else ""
             text += f"{IM_START}{message['role']}\n{think}{content}{IM_END}\n"
-        return text + (f"{IM_START}assistant\n<think>\n\n</think>\n\n" if add_generation_prompt else "")
+        return text + (f"{IM_START}assistant\n{self.prompt_end}" if add_generation_prompt else "")
 
 
 def distinct_rows(split: str) -> list[GuardExample]:

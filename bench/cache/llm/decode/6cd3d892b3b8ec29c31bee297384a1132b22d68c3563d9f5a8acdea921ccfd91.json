@@ -1,0 +1,10 @@
+{
+  "input_tokens": 543,
+  "latency_ms": 2280,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 229,
+  "status": "ok",
+  "text": "{\"text\":\"شكران من Wasabi و منّي\\n\\nفريق رفق،\\n\\nWasabi سوّى عملية في ربط الركبة الممزوق يوم الثلاثاء 15 December 2026، و بعد ثلاث أسابيع صار يمشي بدون عرج، و بدا يطلع مشاوير قصيرة على البحر. أبي أواصل شكري للدكتورة Dr. Sana و الممرضة Pooja Nair. بأمر أخلي لكم صندوق تمر للفريق يوم الإثنين 11 January 2027.\\n\\nو شكران،\\nValentina Russo (و Wasabi)\"}",
+  "user": "Shukran men Wasabi w menni\n\nFareeg Rifq,\n\nWasabi sawwa 3amaliyah fi riba6 el rukbah el mamzoog yoom el thalatha 15 December 2026, w ba3d thalath asabee3 9ar yimshi bedoon 3araj, w bada yi6la3 mashaweer gu9ayrah 3ala el ba7ar. Abhi awa9el shukri lel Dr. Sana w el mumarri'9ah Pooja Nair. Bamer a5alli lkum 9andoog tamr lel fareeg yoom el ithnayn 11 January 2027.\n\nW shukran,\nValentina Russo (w Wasabi)"
+}

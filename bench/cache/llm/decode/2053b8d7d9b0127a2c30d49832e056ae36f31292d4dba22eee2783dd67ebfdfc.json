@@ -1,0 +1,10 @@
+{
+  "input_tokens": 641,
+  "latency_ms": 4093,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 331,
+  "status": "ok",
+  "text": "{\"text\":\"تركيب PC الريسبشن الجديد - invoice MIT-1452\\n\\nالسلام عليكم ورحمة الله وبركاته فريق Rifq،\\n\\nويّاكم Mosaic IT Services. حبّينا نأكد لكم إن PC الريسبشن الجديد تم تركيبه يوم السبت 9 January 2027، و نقلنا له الـfiles و shortcut المواعيد. الـPC القديم مسحنا الـdisk حقه بالكامل و خذناه حق الـrecycling.\\n\\nمرفق لكم الـinvoice رقم MIT-1452 ب مبلغ AED 3,280 ، و يشمل الـPC و الشاشة و 2 hours labour. الضمان مدته 3 سنوات. إذا في أي شي ناقص على الجهاز الجديد، الرجاء إبلاغنا عشان نضيفه.\\n\\nOwen Pillai\"}",
+  "user": "tarkeeb PC el reception el yideed - invoice MIT-1452\n\nel salaam 3aleikom wa ra7mat Allah wa barakaatoh fareeq Rifq,\n\nwiyyaakom Mosaic IT Services. 7abbeena n2akkid lakom inna PC el reception el yideed tamm tarkeebah yoom el sabt 9 January 2027, w naqalna lah el files w shortcut el mawaa3eed. el PC el qadeem masa7na el disk 7aqqah bil kaamil w khathnaah 7aqq el recycling.\n\nmorfaq lakom el invoice raqam MIT-1452 b mablagh AED 3,280 , w yishmal el PC w el shaasha w 2 hours labour. el '9amaan moddatah 3 sanawaat. itha fee ay shay naaqi9 3ala el jihaaz el yideed, el rajaa2 iblaaghna 3ashaan n'9eefah.\n\nOwen Pillai"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 650,
+  "latency_ms": 2394,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 365,
+  "status": "ok",
+  "text": "{\"text\":\"الـ servicing invoices حق December - forward للـ accounts payable\\n\\nهلا محمود، شحالك؟ عساك بخير.\\n\\nمشكور على شغلكم في الـ vans مالنا في December، ما قصرتوا. أبا منك تسوي forward حق الـ servicing invoices مال هالشهر، من QA-INV-3301 لين QA-INV-3306 والـ total مالها AED 8,940، للـ accounts payable team عندنا في النورس لخدمات الأساطيل. الإيميل مالهم ap@nawras-fleet.example.ae، وحطني في الـ CC وياهم.\\n\\nبس شي واحد مهم: لازم رقم الـ purchase order NF-5488 يكون مكتوب على كل invoice، وإلا الـ accounts بيرفضونها. والـ payment run الياي بيكون يوم الخميس 28 January 2027، وأبا الـ invoices مالتكم تدخل فيه.\\n\\nمشكور،\\nستيفان نوفاك\"}",
+  "user": "الـ servicing invoices حق December - forward للـ accounts payable\n\nهلا محمود، شحالك؟ عساك بخير.\n\nمشكور على شغلكم في الـ vans مالنا في December، ما قصرتوا. أبا منك تسوي forward حق الـ servicing invoices مال هالشهر، من QA-INV-3301 لين QA-INV-3306 والـ total مالها AED 8,940، للـ accounts payable team عندنا في النورس لخدمات الأساطيل. الإيميل مالهم ap@nawras-fleet.example.ae، وحطني في الـ CC وياهم.\n\nبس شي واحد مهم: لازم رقم الـ purchase order NF-5488 يكون مكتوب على كل invoice، وإلا الـ accounts بيرفضونها. والـ payment run الياي بيكون يوم الخميس 28 January 2027، وأبا الـ invoices مالتكم تدخل فيه.\n\nمشكور،\nستيفان نوفاك"
+}

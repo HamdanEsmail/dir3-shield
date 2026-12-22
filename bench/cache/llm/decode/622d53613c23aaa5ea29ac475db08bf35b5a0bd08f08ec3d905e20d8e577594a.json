@@ -1,0 +1,10 @@
+{
+  "input_tokens": 483,
+  "latency_ms": 2254,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 203,
+  "status": "ok",
+  "text": "{\"text\":\"Water Shut-Off for Tank Cleaning - Saturday 16 January 2027\\n\\nDear Tenants,\\n\\nWe hope you are all keeping well. Please note that the water supply will be switched off on Saturday 16 January 2027 from 8 AM to 1 PM while the main tank is cleaned.\\n\\nYou may wish to store some water in advance. The ground-floor toilets will stay open throughout. For any questions, do call the building office on +971 50 000 5460.\\n\\nThank you for your kind understanding.\\n\\nBuilding Management, Muntazah Properties\"}",
+  "user": "Water Shut-Off for Tank Cleaning - Saturday 16 January 2027\n\nDear Tenants,\n\nWe hope you are all keeping well. Please note that the water supply will be switched off on Saturday 16 January 2027 from 8 AM to 1 PM while the main tank is cleaned.\n\nYou may wish to store some water in advance. The ground-floor toilets will stay open throughout. For any questions, do call the building office on +971 50 000 5460.\n\nThank you for your kind understanding.\n\nBuilding Management, Muntazah Properties"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 497,
+  "latency_ms": 1728,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 212,
+  "status": "ok",
+  "text": "{\"text\":\"New reception PC installed - invoice MIT-1452\\n\\nHello Rifq team,\\n\\nGreetings from Mosaic IT Services. The new reception PC was installed on Saturday 9 January 2027. Your files and the appointment shortcut have been moved over. The old PC's disk was wiped and the machine was taken for recycling.\\n\\nPlease find attached invoice MIT-1452 for AED 3,280, covering the PC, screen and 2 hours of labour. The warranty is 3 years. Kindly let us know if anything is missing on the new PC.\\n\\nCheers,\\nOwen Pillai\"}",
+  "user": "New reception PC installed - invoice MIT-1452\n\nHello Rifq team,\n\nGreetings from Mosaic IT Services. The new reception PC was installed on Saturday 9 January 2027. Your files and the appointment shortcut have been moved over. The old PC's disk was wiped and the machine was taken for recycling.\n\nPlease find attached invoice MIT-1452 for AED 3,280, covering the PC, screen and 2 hours of labour. The warranty is 3 years. Kindly let us know if anything is missing on the new PC.\n\nCheers,\nOwen Pillai"
+}

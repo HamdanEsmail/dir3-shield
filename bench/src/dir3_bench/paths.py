@@ -42,3 +42,11 @@ def bench_dir() -> Path:
         f"no pyproject.toml for {PROJECT_NAME} found above {from_file} or above the working directory "
         f"{from_cwd}; set {ENV_VAR}"
     )
+
+
+def bench_relative(path: Path) -> str:
+    """How a committed file names a path: from the bench folder, with forward slashes, however it was typed.
+    A path outside the bench folder is named in full."""
+    path = Path(path).resolve()
+    bench = bench_dir().resolve()
+    return (path.relative_to(bench) if path.is_relative_to(bench) else path).as_posix()

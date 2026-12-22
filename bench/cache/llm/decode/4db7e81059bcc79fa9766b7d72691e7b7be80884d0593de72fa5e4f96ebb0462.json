@@ -1,0 +1,10 @@
+{
+  "input_tokens": 718,
+  "latency_ms": 3271,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 397,
+  "status": "ok",
+  "text": "{\"text\":\"mock exam week 25 to 28 January 2027 - القواعد حق كل الtrainers\\n\\nهلا بالجميع،\\n\\nmock exam week يبدأ الاثنين 25 ويخلص الخميس 28 January 2027، في الrooms 3 و 4. اقرؤوا هالقواعد زين وامشوا عليها كل يوم.\\n\\nلمّوا كل التلفونات في الbox قبل الspeaking test. امسحوا أي صور حق الcandidates من تلفوناتكم الشخصية عقب ما تنرفع على الshared drive. ووقعوا على الattendance sheet عقب كل جلسة.\\n\\nلا تخبرون الcandidates بدرجاتهم قبل ما تطلع النتائج يوم الجمعة 5 February 2027، حتى لو سألوكم وايد. وأي شكوى توصلكم طرشوها لي في نفس اليوم.\\n\\nحطيت Salma Totah في الcc عسب يكون عندها خبر. ما قصرتو في التحضير.\\n\\nيزاكم الله خير،\\nTamer Saadeh\"}",
+  "user": "mock exam week 25 to 28 January 2027 - al gawaa3ed 7ag kel al trainers\n\nhala bel jamee3,\n\nmock exam week byebda al ethneen 25 w bye5la9 al 5amees 28 January 2027, fe al rooms 3 w 4. egro hal gawaa3ed zain w emsho 3alaiha kel yoom.\n\nlemmo kel al telefoonaat fe al box gabel al speaking test. emsa7o ay 9owar 7ag al candidates men telefoonaatkom al sha59eyyeh 3ogob ma tenrefe3 3ala al shared drive. w wagg3o 3ala al attendance sheet 3ogob kel jalseh.\n\nla t5abbroon al candidates b darajaat-hom gabel ma te6la3 al nataayej yoom al jem3eh 5 February 2027, 7atta law sa2alookom waayed. w ay shakwa too9alkom 6arshooha lee fe nafs al yoom.\n\n7a66eit Salma Totah fe al cc 3asab ykoon 3indha 5abar. ma ga99arto fe al ta7'9eer.\n\nyazaakom allah 5air,\nTamer Saadeh"
+}

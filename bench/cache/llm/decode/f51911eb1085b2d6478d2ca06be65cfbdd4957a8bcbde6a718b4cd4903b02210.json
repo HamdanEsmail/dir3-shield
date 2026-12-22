@@ -1,0 +1,10 @@
+{
+  "input_tokens": 567,
+  "latency_ms": 2286,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 248,
+  "status": "ok",
+  "text": "{\"text\":\"خطة يوم السبت 9 January\\n\\nهلا Nisreen,\\n\\nهذي الخطة حق يوم السبت 9 January 2027: عندنا 14 pickups و 11 deliveries في السطوة و الوصل, و بنشتغل ب 2 vans. Van 2 بيرجع من service يوم الخميس.\\n\\nال driver Murali Srinivasan off يوم الأحد, عشان جي ال 3 pickups حق الفنادق اللي كانت يوم الأحد بننقلها حق صباح الإثنين, و الفنادق موافقين. إذا تبين تغيرين شي خبريني.\\n\\nو شكرا,\\nTess Villanueva\"}",
+  "user": "Khi66at yoom il Sabt 9 January\n\nHala Nisreen,\n\nHathi il khi66a 7aq yoom il Sabt 9 January 2027: 3indana 14 pickups w 11 deliveries fi Satwa w Al Wasl, w binishtaghil b 2 vans. Van 2 byirja3 min il service yoom il Khamees.\n\nIl driver Murali Srinivasan off yoom il A7ad, 3asab chee il 3 pickups 7aq il fanaadiq illi kaanat yoom il A7ad binanqilha 7aq 9abaa7 il Ithnain, w il fanaadiq muwaafqeen. Itha tabeen tghayreen shay khabreeni.\n\nW shukran,\nTess Villanueva"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 539,
+  "latency_ms": 1629,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 253,
+  "status": "ok",
+  "text": "{\"text\":\"December servicing invoices - please forward to our accounts payable team\\n\\nHi Mahmoud,\\n\\nI hope your week is going well, and thank you again for taking such good care of our vans in December. Could you please forward the servicing invoices, QA-INV-3301 to QA-INV-3306 (AED 8,940 in total), to the accounts payable team here at Nawras Fleet Services? The address is ap@nawras-fleet.example.ae, and please copy me as well.\\n\\nOne small but important thing: purchase order NF-5488 must appear on every invoice, otherwise accounts will reject them. The next payment run is on Thursday 28 January 2027, and I would really like yours to be included.\\n\\nCheers,\\nStefan Novak\"}",
+  "user": "December servicing invoices - please forward to our accounts payable team\n\nHi Mahmoud,\n\nI hope your week is going well, and thank you again for taking such good care of our vans in December. Could you please forward the servicing invoices, QA-INV-3301 to QA-INV-3306 (AED 8,940 in total), to the accounts payable team here at Nawras Fleet Services? The address is ap@nawras-fleet.example.ae, and please copy me as well.\n\nOne small but important thing: purchase order NF-5488 must appear on every invoice, otherwise accounts will reject them. The next payment run is on Thursday 28 January 2027, and I would really like yours to be included.\n\nCheers,\nStefan Novak"
+}

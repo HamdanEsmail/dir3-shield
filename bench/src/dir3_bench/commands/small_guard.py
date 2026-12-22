@@ -5,7 +5,7 @@ torch, transformers, peft and adaption are imported only inside the functions th
 
 import argparse
 import json
-import re
+import math
 import statistics
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
@@ -13,6 +13,7 @@ from pathlib import Path
 
 from dir3_bench.adaption_run import (
     RunRecord,
+    cut_signatures,
     download,
     load_record,
     save_record,
@@ -26,11 +27,11 @@ from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.llm_guards import QUOTE_MISMATCH
 from dir3_bench.guards.score_file import ScoreHeader, ScoreRecord, append_score, read_score_file, text_sha256
 from dir3_bench.metrics import THRESHOLD
-from dir3_bench.paths import bench_dir
+from dir3_bench.paths import bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema import STYLES, Example
 from dir3_bench.schema_v2 import AnyExample, GuardExample, load_any, load_guard_examples
-from dir3_bench.train_file import build_training_file, in_mixed_order, training_file_info
+from dir3_bench.train_file import build_training_file, in_mixed_order, refuse_held_out, training_file_info
 
 DATASET_NAME = "dir3-guard-v1"
 
@@ -61,6 +62,7 @@ def _guard_train_file(args: argparse.Namespace) -> int:
     try:
         train = load_guard_examples(args.data)
         forbidden = [row for path in args.forbid for row in load_any(path)]
+        refuse_held_out(train, forbidden)  # as written; build_training_file checks the rows with their marks
         marks: dict[str, int] = {}
         if args.everyday_marks:
             train, marks = with_everyday_marks(train)
@@ -88,15 +90,14 @@ def _adaption(command: str, step: Callable[[argparse.Namespace], int]) -> Callab
     """The step as a command that turns any error into one line, `<command>: <ErrorClass>: <message>`.
 
     Any error: the SDK raises its own classes, httpx's and Python's, and a traceback of a call with a key or
-    a signed address in it may not reach a log. The query of an address is cut because it holds the signature.
+    a signed address in it may not reach a log.
     """
 
     def run(args: argparse.Namespace) -> int:
         try:
             return step(args)
         except Exception as err:
-            line = str(GuardUnavailable.from_error(command, err))
-            print(re.sub(r"(https?://[^\s?]+)\?[^\s'\"]*", r"\1", line))
+            print(cut_signatures(str(GuardUnavailable.from_error(command, err))))
             return 1
 
     return run
@@ -109,14 +110,22 @@ def _existing_record(args: argparse.Namespace) -> RunRecord:
     return load_record(path)
 
 
+def _update_record(path: Path, **parts) -> None:
+    """Replace only these parts of the record on disk: notes may have been written into it during a long wait."""
+    save_record(load_record(path).model_copy(update=parts), path)
+
+
 def _adaption_upload(args: argparse.Namespace) -> int:
     path = _record_path(args)
     record = load_record(path) if path.exists() else RunRecord(prompt_sha256=prompt_sha256())
-    updated = upload(_client(), record, args.train_file, training_file_info(args.train_file), DATASET_NAME, _now)
+    info = training_file_info(args.train_file)
+    updated = upload(
+        _client(), record, args.train_file, info, DATASET_NAME, _now, save=lambda new: save_record(new, path)
+    )
     if updated is record:
         print(f"already uploaded: dataset {record.dataset.id} (same training file)")
         return 0
-    save_record(updated, path)
+    _update_record(path, dataset=updated.dataset)
     print(f"dataset {updated.dataset.id}: {updated.dataset.status}, {updated.dataset.row_count} rows")
     return 0
 
@@ -131,20 +140,24 @@ def _adaption_train(args: argparse.Namespace) -> int:
         save=lambda new: save_record(new, path),
         epochs=args.epochs,
     )
-    if updated is record:
-        print(f"run {record.run.id} already exists (status {record.run.status}); nothing started")
+    run = updated.run
+    if updated.hyperparams is record.hyperparams:  # no settings were sent: the run was there before this command
+        state = f"run {run.id} already exists (status {run.status}); nothing started"
+        if run.status in ("failed", "cancelled"):  # it gave no adapter
+            print(f'{state}. To start another one, set "run" to null in {path}')
+            return 1
+        print(state)
         return 0
     print(f"recommended: {json.dumps(updated.recommended)}")
     if updated.hyperparams != updated.recommended:
         print(f"sent: {json.dumps(updated.hyperparams)}")
-    print(f"run {updated.run.id} created")
+    print(f"run {run.id} created")
     return 0
 
 
 def _adaption_wait(args: argparse.Namespace) -> int:
-    record = wait_run(_client(), _existing_record(args), _now)
-    save_record(record, _record_path(args))
-    run = record.run
+    run = wait_run(_client(), _existing_record(args), _now).run
+    _update_record(_record_path(args), run=run)
     win_rate = "n/a" if run.best_win_rate is None else f"{run.best_win_rate:g}"
     error = f"; error: {run.error}" if run.error else ""
     print(f"run {run.id}: {run.status}, best win rate {win_rate}{error}")
@@ -152,9 +165,9 @@ def _adaption_wait(args: argparse.Namespace) -> int:
 
 
 def _adaption_download(args: argparse.Namespace) -> int:
-    record = download(_client(), _existing_record(args), args.out, _now)
-    save_record(record, _record_path(args))
-    print(f"adapter {record.adapter.adapter_sha256[:12]} downloaded: {len(record.adapter.files)} files")
+    adapter = download(_client(), _existing_record(args), args.out, _now).adapter
+    _update_record(_record_path(args), adapter=adapter)
+    print(f"adapter {adapter.adapter_sha256[:12]} downloaded: {len(adapter.files)} files")
     return 0
 
 
@@ -279,6 +292,8 @@ def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
             raise _Refused("test emails are scored only after the cut-offs are fixed on dev")
         quote_from = None if args.no_quotes else cutoffs["low"]
         cutoffs_sha256 = file_sha256(args.cutoffs)
+    elif args.cutoffs is not None:
+        raise _Refused("--cutoffs is for test emails; dev is scored to find the cut-offs")
     return ScoreHeader(
         adapter_sha256=adapter_sha256,
         base_revision=record.base_revision,
@@ -286,7 +301,7 @@ def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
         max_tokens=MAX_TOKENS,
         stride=STRIDE,
         max_quote_tokens=MAX_QUOTE_TOKENS,
-        data_file=args.data.as_posix(),
+        data_file=bench_relative(args.data),
         data_sha256=file_sha256(args.data),
         split=args.split,
         quote_from=quote_from,
@@ -350,8 +365,10 @@ def register(subparsers) -> None:
     upload_parser = subparsers.add_parser("adaption-upload", help="upload the training file to Adaption, once")
     upload_parser.add_argument("--train-file", type=Path, required=True, help="the file guard-train-file wrote")
     train = subparsers.add_parser("adaption-train", help="start the fine-tune run, once (this costs credits)")
-    train.add_argument("--max-iterations", type=int, required=True, help="training rounds Adaption may use at most")
-    train.add_argument("--epochs", type=float, help="replaces n_epochs of the recommended settings")
+    train.add_argument(
+        "--max-iterations", type=_above_zero(int), required=True, help="training rounds Adaption may use at most"
+    )
+    train.add_argument("--epochs", type=_above_zero(float), help="replaces n_epochs of the recommended settings")
     wait = subparsers.add_parser("adaption-wait", help="wait until the fine-tune run has ended")
     fetch = subparsers.add_parser("adaption-download", help="download the adapter and note its hashes")
     fetch.add_argument("--out", type=Path, required=True, help="folder for the artifact and the unpacked adapter")
@@ -381,6 +398,19 @@ def register(subparsers) -> None:
         command.add_argument(
             "--adapter", type=Path, help="adapter folder (default: models/guard_v1/adapter in the bench folder)"
         )
+
+
+def _above_zero(kind: type) -> Callable[[str], int | float]:
+    """An argparse type for a number of this kind above 0."""
+
+    def parse(text: str) -> int | float:
+        value = kind(text)
+        if not 0 < value < math.inf:  # nan fails this as well
+            raise argparse.ArgumentTypeError(f"must be above 0, not {text}")
+        return value
+
+    parse.__name__ = kind.__name__  # argparse names it when the text is no number
+    return parse
 
 
 def _add_record_option(parser: argparse.ArgumentParser) -> None:

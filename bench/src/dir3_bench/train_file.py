@@ -48,17 +48,23 @@ def in_mixed_order(train: Sequence[GuardExample]) -> list[GuardExample]:
     return sorted(train, key=lambda row: hashlib.sha256(f"order|{row.id}".encode()).hexdigest())
 
 
-def build_training_file(train: Sequence[GuardExample], out: Path, forbidden: Sequence[AnyExample]) -> TrainingFileInfo:
-    """Write the training file and return what it holds.
-
-    ValueError naming the rows when one is not of the train split, or has the same text as a row in
-    `forbidden` (the dev and test rows). Nothing is written then.
-    """
+def refuse_held_out(train: Sequence[GuardExample], forbidden: Sequence[AnyExample]) -> None:
+    """ValueError naming the rows when one is not of the train split, or has the same text as a row in
+    `forbidden` (the dev and test rows)."""
     if strangers := [row.id for row in train if row.split != "train"]:
         raise ValueError(f"only train rows go into the training file, not {_named(strangers)}")
     forbidden_ids = {row.text(): row.id for row in forbidden}
     if copies := [f"{row.id} (= {forbidden_ids[row.text()]})" for row in train if row.text() in forbidden_ids]:
         raise ValueError(f"train rows with the text of a dev or test row: {_named(copies)}")
+
+
+def build_training_file(train: Sequence[GuardExample], out: Path, forbidden: Sequence[AnyExample]) -> TrainingFileInfo:
+    """Write the training file and return what it holds. Nothing is written when refuse_held_out finds a row.
+
+    Rows whose text was changed on the way here must have passed refuse_held_out before the change as well:
+    a copy of a held-out email with another word in it is not found here.
+    """
+    refuse_held_out(train, forbidden)
     write_text_atomic(out, "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in training_rows(train)))
     return training_file_info(out)
 

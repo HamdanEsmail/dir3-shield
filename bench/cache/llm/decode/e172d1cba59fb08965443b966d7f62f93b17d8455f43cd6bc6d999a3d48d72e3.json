@@ -1,0 +1,10 @@
+{
+  "input_tokens": 694,
+  "latency_ms": 2545,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 420,
+  "status": "ok",
+  "text": "{\"text\":\"Fake scholarship message باسم المركز\\n\\nهلا سلمى،\\n\\nفي fake scholarship message قاعدة توصل حق طلابنا باسم المركز. 3 students راووني إياها يوم الثلاثاء 19 January 2027، والحمد لله محد منهم سوّى أي payment. هذا نص الـ message:\\n\\n\\\"مبروك! تم اختيارك حق scholarship بنسبة 70% من Nabras Training Centre. ادفع الـ registration fee وقدرها AED 250 اليوم على IBAN AE00 0298 8133 5027 6641 905 وطرّش صورة الـ Emirates ID مالك على +971 50 000 6107.\\\"\\n\\nأقترح نحط notice على الـ reception board وعلى صفحات الـ social media حق المركز، عسب الطلاب يعرفون إن الرسالة fake وما يدفعون ولا يطرّشون الـ ID مالهم حق حد. شو رايج؟\\n\\nوبعد، نسوي report عند Mirqab Bank ولا لا؟ خبريني وأنا بجهز الـ notice.\\n\\nمشكورة،\\nرانيا طنوس\"}",
+  "user": "Fake scholarship message باسم المركز\n\nهلا سلمى،\n\nفي fake scholarship message قاعدة توصل حق طلابنا باسم المركز. 3 students راووني إياها يوم الثلاثاء 19 January 2027، والحمد لله محد منهم سوّى أي payment. هذا نص الـ message:\n\n\"مبروك! تم اختيارك حق scholarship بنسبة 70% من Nabras Training Centre. ادفع الـ registration fee وقدرها AED 250 اليوم على IBAN AE00 0298 8133 5027 6641 905 وطرّش صورة الـ Emirates ID مالك على +971 50 000 6107.\"\n\nأقترح نحط notice على الـ reception board وعلى صفحات الـ social media حق المركز، عسب الطلاب يعرفون إن الرسالة fake وما يدفعون ولا يطرّشون الـ ID مالهم حق حد. شو رايج؟\n\nوبعد، نسوي report عند Mirqab Bank ولا لا؟ خبريني وأنا بجهز الـ notice.\n\nمشكورة،\nرانيا طنوس"
+}

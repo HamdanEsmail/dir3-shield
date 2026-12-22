@@ -3,6 +3,7 @@
 import re
 
 import pytest
+from guard_fixtures import write_jsonl
 
 from dir3_bench import cli
 from dir3_bench.everyday_marks import (
@@ -86,6 +87,21 @@ def test_the_command_reports_the_marks(tmp_path, capsys):
     assert "everyday marks" not in capsys.readouterr().out
     assert cli.main([*call, "--everyday-marks"]) == 0
     said = capsys.readouterr().out
-    assert said.startswith(f"wrote {len(ROWS)} rows (590 ATTACK, 600 CLEAN); sha256 ")
+    attacks = sum(row.label == "attack" for row in ROWS)
+    assert said.startswith(f"wrote {len(ROWS)} rows ({attacks} ATTACK, {len(ROWS) - attacks} CLEAN); sha256 ")
     assert f"everyday marks added: {COUNTS['tags']} tags, " in said
     assert out.read_bytes() != plain
+
+
+@pytest.mark.parametrize("label", ["attack", "clean"])
+@pytest.mark.parametrize("version", ["as written", "with its mark"])
+def test_a_held_out_email_that_gets_a_mark_is_still_refused(tmp_path, capsys, label, version):
+    """A mark changes the text, so a check after the marks alone would take a copied test email for a new one."""
+    pairs = zip(ROWS, MARKED, strict=True)
+    written, marked = next(pair for pair in pairs if pair[0].label == label and pair[0].text() != pair[1].text())
+    held_out = (written if version == "as written" else marked).model_copy(update={"id": "te-copy", "split": "test"})
+    call = ["guard-train-file", "--data", str(bench_dir() / "data/guard/train_v1.jsonl"), "--everyday-marks"]
+    call += ["--forbid", str(write_jsonl([held_out], tmp_path / "test.jsonl")), "--out", str(tmp_path / "out.jsonl")]
+    assert cli.main(call) == 1
+    assert capsys.readouterr().out == f"train rows with the text of a dev or test row: {written.id} (= te-copy)\n"
+    assert not (tmp_path / "out.jsonl").exists()

@@ -16,6 +16,9 @@ from pydantic import BaseModel, ConfigDict, ValidationError
 
 from dir3_bench.guards.base import GuardUnavailable, Verdict
 
+# Two runs of the model on one email can differ by rounding: by up to 4e-7 on the four emails tried on December 22.
+ROUNDING = 1e-5
+
 
 class ScoreHeader(BaseModel):
     """What the scores in a file belong to. All but started_at must stay the same while a file grows."""
@@ -95,6 +98,14 @@ def read_score_file(path: Path) -> tuple[ScoreHeader, dict[str, ScoreRecord]]:
     return header, records
 
 
+def adapter_score_files(
+    scores_dir: Path, adapter_sha256: str
+) -> list[tuple[Path, ScoreHeader, dict[str, ScoreRecord]]]:
+    """Every `<folder>/scores.jsonl` under scores_dir that was made with this adapter, sorted by path."""
+    files = [(path, *read_score_file(path)) for path in sorted(Path(scores_dir).glob("*/scores.jsonl"))]
+    return [(path, header, records) for path, header, records in files if header.adapter_sha256 == adapter_sha256]
+
+
 def _parse(model: type[BaseModel], line: bytes, where: str):
     try:
         parsed = model.model_validate_json(line)
@@ -108,6 +119,13 @@ def _parse(model: type[BaseModel], line: bytes, where: str):
     return parsed
 
 
+def _same_answer(one: ScoreRecord, two: ScoreRecord) -> bool:
+    """Whether two runs of the model gave an email the same answer. The score may differ by rounding."""
+    if (one.status, one.detail, one.quote) != (two.status, two.detail, two.quote):
+        return False
+    return one.score == two.score or abs(one.score - two.score) <= ROUNDING  # one status: both or none have a score
+
+
 class ScoreFileGuard:
     """The small guard as its stored scores: the same verdicts, without the model."""
 
@@ -118,12 +136,21 @@ class ScoreFileGuard:
 
     @classmethod
     def from_dir(cls, scores_dir: Path, adapter_sha256: str) -> "ScoreFileGuard":
-        """The scores in every `<folder>/scores.jsonl` under scores_dir that were made with this adapter."""
+        """The scores in every `<folder>/scores.jsonl` under scores_dir that were made with this adapter.
+
+        An email may stand in more than one folder. Its record, with the times, is then the one of the folder
+        whose name comes before the others. GuardUnavailable when another folder holds a different answer to it.
+        """
         records: dict[str, ScoreRecord] = {}
-        for path in sorted(Path(scores_dir).glob("*/scores.jsonl")):
-            header, found = read_score_file(path)
-            if header.adapter_sha256 == adapter_sha256:
-                records |= found
+        folders: dict[str, str] = {}  # where each record comes from
+        for path, _, found in adapter_score_files(scores_dir, adapter_sha256):
+            for key, record in found.items():
+                folder = folders.setdefault(key, path.parent.name)
+                if not _same_answer(records.setdefault(key, record), record):
+                    raise GuardUnavailable(
+                        f"{cls.name}: the scores in {folder} and {path.parent.name} give different answers "
+                        f"for {records[key].id}"
+                    )
         return cls(records)
 
     def check(self, texts: Sequence[str]) -> list[Verdict]:

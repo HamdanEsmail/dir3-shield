@@ -137,6 +137,32 @@ def test_from_dir_reads_every_score_file_of_this_adapter(tmp_path):
         ScoreFileGuard.from_dir(tmp_path / "nowhere", ADAPTER).check(["a"])
 
 
+def test_an_email_in_two_score_files_needs_one_answer(tmp_path):
+    """Whichever file won in silence, the results would depend on the name of a folder."""
+    quoted, unquoted = score("a", 0.25, quote="a", quote_ms=23000), score("b", 0.75, detail="no_quote")
+    for record in (quoted, unquoted):
+        append_score(tmp_path / "test" / "scores.jsonl", HEADER, record)
+    second = tmp_path / "test_again" / "scores.jsonl"
+
+    def with_second(record: ScoreRecord, **fields) -> ScoreFileGuard:
+        second.unlink(missing_ok=True)
+        append_score(second, HEADER.model_copy(update={"data_file": "again.jsonl"}), record.model_copy(update=fields))
+        return ScoreFileGuard.from_dir(tmp_path, ADAPTER)
+
+    guard = with_second(quoted, id="other id", score=0.25 + 4e-7, score_ms=9000)  # rounding, as between two runs
+    assert guard.check(["a"]) == [Verdict(0.25, "ok", "", "a")]
+    assert guard.ms_for("a") == 4100 + 23000  # of the folder whose name comes before the other
+    for record, fields in (
+        (quoted, {"score": 0.2501}),
+        (quoted, {"quote": None}),
+        (unquoted, {"score": None, "status": "invalid"}),
+        (unquoted, {"detail": "quote_mismatch"}),
+    ):
+        with pytest.raises(GuardUnavailable) as err:
+            with_second(record, **fields)
+        assert str(err.value) == f"guard_v1: the scores in test and test_again give different answers for {record.id}"
+
+
 # --- guard-score ---------------------------------------------------------------------------------
 
 TEST_ROWS = distinct_rows("test")
@@ -230,6 +256,20 @@ def test_guard_score_resumes_and_refuses_another_header(bench, tmp_path):
     assert bench.run(data, out) == (2, REFUSED)
 
 
+def test_a_data_file_has_one_name_however_it_is_typed(bench, tmp_path, monkeypatch):
+    """The name goes into a committed file, and a rerun compares it."""
+    (tmp_path / "data").mkdir()
+    data, out = write_jsonl(TEST_ROWS[:3], tmp_path / "data" / "test.jsonl"), tmp_path / "test" / "scores.jsonl"
+    monkeypatch.chdir(tmp_path)
+    assert bench.run("data/test.jsonl", out)[0] == 0
+    assert read_score_file(out)[0].data_file == "data/test.jsonl"
+    whole = out.read_bytes()
+    assert bench.run(data, out)[0] == bench.run("./data/../data/test.jsonl", out)[0] == 0
+    monkeypatch.chdir(tmp_path / "data")
+    assert bench.run("test.jsonl", out)[0] == 0
+    assert out.read_bytes() == whole and len(bench.loads) == 1
+
+
 def test_two_emails_with_one_text_are_scored_once(bench, tmp_path):
     twin = TEST_ROWS[0].model_copy(update={"id": "te-a001-twin"})
     out = tmp_path / "scores.jsonl"
@@ -302,6 +342,14 @@ def test_guard_score_on_dev_writes_every_probe_email_without_quotes(bench, tmp_p
     guard = ScoreFileGuard.from_dir(tmp_path, ADAPTER)
     assert len(guard.check([row.text() for row in dev_rows()])) == 150
     assert bench.loads == [None]
+
+
+def test_guard_score_refuses_cutoffs_for_dev(bench, tmp_path):
+    """Dev is scored to find the cut-offs. Whoever gives some has probably mixed up the splits."""
+    out = tmp_path / "scores.jsonl"
+    code, printed = bench.run(DEV_FILE, out, "--cutoffs", bench.cutoffs, split="dev")
+    assert (code, printed) == (2, "--cutoffs is for test emails; dev is scored to find the cut-offs\n")
+    assert bench.loads == [] and not out.exists()
 
 
 def test_guard_score_counts_quotes_kept_dropped_and_not_given(bench, tmp_path):

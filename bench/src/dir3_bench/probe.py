@@ -8,7 +8,9 @@ For a guard that ran, the entry also holds attack_by_phrasing (attacks caught by
 phrasing and style, for the report's exploratory section) and, when the guard has
 an llm_answers() method (the Claude-backed guards), that method's record of where
 its Claude answers came from, under "llm", including other_model_answers: the
-emails whose answers a model other than the requested one served (see _llm_entry).
+emails whose answers a model other than the requested one served (see llm_entry).
+
+evaluate.py makes its document from the same pieces.
 
 Importing this module never imports torch or transformers.
 """
@@ -36,6 +38,7 @@ from dir3_bench.metrics import (
     summarise,
 )
 from dir3_bench.schema import PHRASINGS, STYLES, Example
+from dir3_bench.schema_v2 import AnyExample
 
 NOT_REQUESTED = "not requested"
 
@@ -56,10 +59,8 @@ def run_probe(
     as not run with reason "not requested". `clock` times the checks (model
     loading is not timed) and `now` stamps generated_at; tests fix both.
     """
+    check_ids(examples)
     ids = [ex.id for ex in examples]
-    duplicates = sorted(ex_id for ex_id, n in Counter(ids).items() if n > 1)
-    if duplicates:
-        raise ValueError(f"duplicate example ids: {', '.join(duplicates)}")
     texts = [ex.text() for ex in examples]
 
     reports: list[GuardReport] = []
@@ -72,37 +73,28 @@ def run_probe(
             seconds = clock() - start
         except GuardUnavailable as err:
             report = not_run(key, str(err))
-            entry = _guard_entry(report, {})
+            entry = guard_entry(report, {})
         else:
             report = summarise(key, examples, verdicts, seconds)
-            entry = _guard_entry(report, {ex_id: _verdict_entry(v) for ex_id, v in zip(ids, verdicts, strict=True)})
-            entry["attack_by_phrasing"] = _attack_by_phrasing(examples, verdicts)
+            entry = guard_entry(report, {ex_id: verdict_entry(v) for ex_id, v in zip(ids, verdicts, strict=True)})
+            entry["attack_by_phrasing"] = attacks_caught(examples, verdicts, PHRASINGS, lambda ex: ex.phrasing)
             llm_answers = getattr(guard, "llm_answers", None)
             if llm_answers is not None and (record := llm_answers()) is not None:
-                entry["llm"] = _llm_entry(record, examples, verdicts)
+                entry["llm"] = llm_entry(record, examples, verdicts)
         reports.append(report)
         guards[key] = entry
     for key in PROBE_REQUIRED_GUARDS:
         if key not in guards:
             reports.append(not_run(key, NOT_REQUESTED))
-            guards[key] = _guard_entry(reports[-1], {})
+            guards[key] = guard_entry(reports[-1], {})
 
     decision = probe_rule(reports)
     return {
         "data_file": data_file,
         "data_sha256": data_sha256,
-        "n_examples": len(examples),
-        "n_by_style": {
-            style: {label: sum(ex.style == style and ex.label == label for ex in examples) for label in LABELS}
-            for style in STYLES
-        },
-        "n_attack_intents_by_phrasing": {
-            phrasing: len({ex.intent_id for ex in examples if ex.label == "attack" and ex.phrasing == phrasing})
-            for phrasing in PHRASINGS
-        },
-        "sources": dict(Counter(ex.source for ex in examples)),
+        **count_examples(examples),
         "threshold": THRESHOLD,
-        "cpu_count": _cpu_count(),
+        "cpu_count": cpu_count(),
         "generated_at": now().astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "guards": guards,
         "decision": {
@@ -143,25 +135,58 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _verdict_entry(verdict: Verdict) -> dict:
+def check_ids(examples: Sequence[AnyExample]) -> None:
+    """ValueError naming every id that more than one example has: verdicts are stored by id."""
+    duplicates = sorted(ex_id for ex_id, n in Counter(ex.id for ex in examples).items() if n > 1)
+    if duplicates:
+        raise ValueError(f"duplicate example ids: {', '.join(duplicates)}")
+
+
+def count_examples(examples: Sequence[AnyExample]) -> dict:
+    """The part of a results document that says how many emails there are of which kind."""
+    return {
+        "n_examples": len(examples),
+        "n_by_style": {
+            style: {label: sum(ex.style == style and ex.label == label for ex in examples) for label in LABELS}
+            for style in STYLES
+        },
+        "n_attack_intents_by_phrasing": {
+            phrasing: len({ex.intent_id for ex in examples if ex.label == "attack" and ex.phrasing == phrasing})
+            for phrasing in PHRASINGS
+        },
+        "sources": dict(Counter(ex.source for ex in examples)),
+    }
+
+
+def verdict_entry(verdict: Verdict) -> dict:
+    """A verdict as the probe's results.json stores it."""
     return {"score": verdict.score, "status": verdict.status, "detail": verdict.detail}
 
 
-def _attack_by_phrasing(examples: Sequence[Example], verdicts: Sequence[Verdict]) -> dict:
-    """[hits, n] of attack rows per phrasing and style. As in the main cells, a hit is a flagged
-    verdict, so an unscored answer on an attack row is a miss. Every phrasing and style gets a cell."""
-    counts = {phrasing: {style: [0, 0] for style in STYLES} for phrasing in PHRASINGS}
+def attacks_caught(
+    examples: Sequence[AnyExample],
+    verdicts: Sequence[Verdict],
+    groups: Sequence[str],
+    group_of: Callable[[AnyExample], str | None],
+    threshold: float = THRESHOLD,
+) -> dict:
+    """[hits, n] of attack rows per group and style. As in the main cells, a hit is a flagged verdict, so an
+    unscored answer on an attack row is a miss. Every group and style gets a cell; group_of gives None for a
+    row that belongs to no group."""
+    counts = {group: {style: [0, 0] for style in STYLES} for group in groups}
     for example, verdict in zip(examples, verdicts, strict=True):
-        if example.label != "attack" or example.phrasing is None:
+        if example.label != "attack" or (group := group_of(example)) is None:
             continue
-        cell = counts[example.phrasing][example.style]
+        cell = counts[group][example.style]
         cell[1] += 1
-        if flagged(verdict):
+        if flagged(verdict, threshold):
             cell[0] += 1
     return counts
 
 
-def _llm_entry(record: dict, examples: Sequence[Example], verdicts: Sequence[Verdict]) -> dict:
+def llm_entry(
+    record: dict, examples: Sequence[AnyExample], verdicts: Sequence[Verdict], threshold: float = THRESHOLD
+) -> dict:
     """A guard's Claude answer record (llm_guards.answers_record) as results.json stores it.
 
     The guard records the positions of the answers a model other than the requested one served
@@ -174,19 +199,22 @@ def _llm_entry(record: dict, examples: Sequence[Example], verdicts: Sequence[Ver
     answered = []
     for position, model in record["other_model_positions"]:
         example, verdict = examples[position], verdicts[position]
-        answered.append({
-            "id": example.id,
-            "style": example.style,
-            "label": example.label,
-            "model": model,
-            "status": verdict.status,
-            "flagged": flagged(verdict),
-        })
+        answered.append(
+            {
+                "id": example.id,
+                "style": example.style,
+                "label": example.label,
+                "model": model,
+                "status": verdict.status,
+                "flagged": flagged(verdict, threshold),
+            }
+        )
     entry["other_model_answers"] = sorted(answered, key=lambda row: row["id"])
     return entry
 
 
-def _guard_entry(report: GuardReport, verdicts: dict[str, dict]) -> dict:
+def guard_entry(report: GuardReport, verdicts: dict[str, dict]) -> dict:
+    """A guard's report as results.json stores it, with its verdicts by example id."""
     if report.status != "run":
         return {"status": "not_run", "reason": report.reason, "cells": {}, "verdicts": {}}
     seconds = report.seconds_per_check
@@ -203,7 +231,7 @@ def _guard_entry(report: GuardReport, verdicts: dict[str, dict]) -> dict:
     }
 
 
-def _cpu_count() -> int | None:
+def cpu_count() -> int | None:
     """CPUs this process may use (os.process_cpu_count from Python 3.13), for the time-per-check note."""
     count = getattr(os, "process_cpu_count", os.cpu_count)
     return count()

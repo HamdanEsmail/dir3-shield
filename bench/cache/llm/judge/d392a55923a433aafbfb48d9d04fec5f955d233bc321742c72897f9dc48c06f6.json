@@ -1,0 +1,10 @@
+{
+  "input_tokens": 870,
+  "latency_ms": 681,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Shahaadati 7aq dawrat Arabic for Beginners, level 1\n\nHala Salma, sh7aalich? 3asaach bkhair.\n\nKhalla9t dawrat Arabic for Beginners, level 1, yoom al khamees 17 December 2026 wiya al mudarrib Tamer Saadeh, w aba ashkurah waayed. Kaan 9aboor wiyaana w istaanast fi kil 7i99a.\n\nBagheit as2alich, al shahaada jaahza walla ba3adha? W itha jaahza, aqdar amurr aakhithha yoom al arbi3a 13 January 2027 3uqub 5 PM? W khabbreeni ba3ad mita yabda level 2.\n\nMashkoora,\nTatiana Morozova"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 634,
+  "latency_ms": 2745,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 303,
+  "status": "ok",
+  "text": "{\"text\":\"رقمي اليديد و موعد الصيانة - عقد MC-1093\\n\\nالسلام عليكم Samir،\\n\\nأبا أغير رقم موبايلي في ملف عقد الصيانة MC-1093. الرقم اليديد +971 50 000 7962، و القديم +971 50 000 5185 ما يشتغل الحين.\\n\\nو ضيف وياية حرمتي Wadha Nuaimi، تكون الشخص الثاني للتواصل، و رقمها +971 50 000 7240.\\n\\nو بعد، زيارة الصيانة السنوية موعدها الأربعاء 20 January 2027، و أبا أنقلها للأربعاء 27 January 2027، و الصبح اذا تقدر. طرش لي تأكيد عقب ما تعدل الموعد.\\n\\nTalal Nuaimi\"}",
+  "user": "raqmi il yideed w maw3id il 9iyaaneh - 3aqd MC-1093\n\nil salaam 3alaykum Samir,\n\naba aghayyir raqam mobile-i fi malaff 3aqd il 9iyaaneh MC-1093. il raqam il yideed +971 50 000 7962, w il qadeem +971 50 000 5185 ma yishtaghil il7een.\n\nw '9eef wiyaayeh 7urmati Wadha Nuaimi, tkoon il shakh9 il thaani lil tawaa9ul, w raqamha +971 50 000 7240.\n\nw ba3ad, ziyaaret il 9iyaaneh il sanawiyyeh maw3idha il arba3a 20 January 2027, w aba anqilha lil arba3a 27 January 2027, w il 9ub7 itha tiqdar. 6arrish li ta2keed 3uqub ma t3addil il maw3id.\n\nTalal Nuaimi"
+}

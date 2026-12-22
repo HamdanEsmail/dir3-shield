@@ -86,6 +86,8 @@ class FakeBinary:
 class FakeAdaption:
     """`dataset` and `run` change fields of the final answers; `errors` maps a method to what it raises.
 
+    `lost` names methods that do their work although the answer never arrives; `meanwhile` maps a method to
+    what happens while it is at work. `runs` holds the runs at Adaption, the newest at the front.
     `calls` holds (method, positional arguments, keyword arguments) in order; `methods()` only the names.
     """
 
@@ -97,11 +99,18 @@ class FakeAdaption:
         run: dict | None = None,
         artifact: bytes = b"",
         errors: dict[str, Exception] | None = None,
+        lost: tuple[str, ...] = (),
         shape: Callable = as_objects,
+        page: Callable = iter,
     ):
         self.calls: list[tuple[str, tuple, dict]] = []
         self.errors = errors or {}
+        self.lost = lost
+        self.meanwhile: dict[str, Callable[[], None]] = {}
         self.shape = shape
+        self.page = page  # what `list` makes of the runs; like the SDK's page, it can only be gone through
+        self.runs: list[dict] = []
+        self.keys: dict[str, str] = {}  # run id -> idempotency key, which no answer of the SDK holds
         self.status = {
             "dataset_id": DATASET_ID,
             "status": "succeeded",
@@ -119,6 +128,8 @@ class FakeAdaption:
 
     def record(self, method: str, args: tuple, kwargs: dict) -> None:
         self.calls.append((method, args, copy.deepcopy(kwargs)))
+        if method in self.meanwhile:
+            self.meanwhile[method]()
         if method in self.errors:
             raise self.errors[method]
 
@@ -129,7 +140,7 @@ class _Datasets:
 
     def upload_file(self, *args, **kwargs):
         self._owner.record("datasets.upload_file", args, kwargs)
-        return self._owner.shape({"dataset_id": DATASET_ID, "status": "pending"})
+        return self._owner.shape({"dataset_id": DATASET_ID, "status": "running"})
 
     def get_status(self, *args, **kwargs):
         self._owner.record("datasets.get_status", args, kwargs)
@@ -149,12 +160,28 @@ class _Autoscientist:
         return self._owner.shape({"model": "Qwen/Qwen3.5-2B", "hyperparams": RECOMMENDED | UNSET_SETTINGS})
 
     def create(self, *args, **kwargs):
-        self._owner.record("autoscientist.create", args, kwargs)
-        return self._owner.shape(RUN_STARTED)
+        """A new run, or the one still in progress that was started with the same key."""
+        owner, key = self._owner, kwargs["idempotency_key"]
+        owner.record("autoscientist.create", args, kwargs)
+        going = [run for run in owner.runs if run["status"] == "running" and owner.keys.get(run["id"]) == key]
+        run = going[0] if going else RUN_STARTED | {"id": f"run-{len(owner.runs) + 1:04d}"}
+        if not going:
+            owner.runs.insert(0, run)
+            owner.keys[run["id"]] = key
+        if "autoscientist.create" in owner.lost:
+            raise ConnectionError("the answer was lost")
+        return owner.shape(run)
+
+    def list(self, *args, **kwargs):
+        self._owner.record("autoscientist.list", args, kwargs)
+        return self._owner.page([self._owner.shape(run) for run in self._owner.runs])
 
     def get(self, *args, **kwargs):
-        self._owner.record("autoscientist.get", args, kwargs)
-        return self._owner.shape(self._owner.run)
+        owner = self._owner
+        owner.record("autoscientist.get", args, kwargs)
+        ended = owner.run | {"id": args[0]}
+        owner.runs = [ended if run["id"] == ended["id"] else run for run in owner.runs]
+        return owner.shape(ended)
 
     def wait_for_completion(self, *args, **kwargs):
         self._owner.record("autoscientist.wait_for_completion", args, kwargs)

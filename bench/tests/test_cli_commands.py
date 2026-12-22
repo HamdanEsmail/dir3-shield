@@ -72,6 +72,19 @@ def test_bench_dir_finds_the_package_and_honours_the_env(tmp_path, monkeypatch):
     assert "site-packages" in str(err.value) and "elsewhere" in str(err.value)
 
 
+def test_committed_files_name_a_path_from_the_bench_folder(tmp_path, monkeypatch):
+    bench = tmp_path / "checkout" / "bench"
+    (bench / "data").mkdir(parents=True)
+    monkeypatch.setenv("DIR3_BENCH_DIR", str(bench))
+    monkeypatch.chdir(bench)
+    absolute = bench / "data" / "x.jsonl"
+    for typed in ("data/x.jsonl", "./data/x.jsonl", "../bench/data/x.jsonl", absolute):
+        assert paths.bench_relative(Path(typed)) == "data/x.jsonl"
+    monkeypatch.chdir(tmp_path)
+    assert paths.bench_relative(Path("checkout/bench/data/x.jsonl")) == "data/x.jsonl"
+    assert paths.bench_relative(Path("y.jsonl")) == (tmp_path / "y.jsonl").as_posix()  # outside: the whole path
+
+
 def test_validate_guard_and_check_splits_cli(tmp_path, capsys):
     intents, rows, roster = make_split("train")
     test_intents, test_rows, test_roster = make_split("test")
@@ -122,13 +135,14 @@ def test_validate_guard_and_check_splits_cli(tmp_path, capsys):
     code, out = run("check-splits", "--train-roster", roster_path, "--test-roster", roster_path)
     assert code == 1 and "both rosters" in out and "OK" not in out
     leaked = write_jsonl([test_rows[0], *rows[1:]], tmp_path / "leaked.jsonl")
-    code, out = run(
-        "check-splits", "--train-roster", roster_path, "--test-roster", test_roster_path, "--train", leaked
-    )
+    code, out = run("check-splits", "--train-roster", roster_path, "--test-roster", test_roster_path, "--train", leaked)
     assert code == 1 and test_rows[0].id in out and "OK" not in out
 
     into = tmp_path / "merged" / "train_v1.jsonl"
-    parts = [write_jsonl(chunk, tmp_path / f"part{i}.jsonl") for i, chunk in enumerate((rows[600:], rows[:300], rows[300:600]))]
+    parts = [
+        write_jsonl(chunk, tmp_path / f"part{i}.jsonl")
+        for i, chunk in enumerate((rows[600:], rows[:300], rows[300:600]))
+    ]
     assert run("merge-guard", "--into", into, parts[0]) == (0, f"merged 600 rows into {into} (now 600)\n")
     assert run("merge-guard", "--into", into, parts[1], parts[2]) == (0, f"merged 600 rows into {into} (now 1200)\n")
     assert load_guard_examples(into) == rows
