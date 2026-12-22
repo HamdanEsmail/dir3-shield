@@ -34,6 +34,12 @@
   background: var(--desk);
 }
 
+@media (width >= 800px) and (height < 800px) {
+  .headline {
+    padding-block: 16px 14px;
+  }
+}
+
 @media (width < 800px) {
   .headline {
     padding: 13px var(--edge) 11px;

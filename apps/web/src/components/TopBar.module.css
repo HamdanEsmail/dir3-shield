@@ -107,6 +107,12 @@
   border-radius: var(--radius-control);
 }
 
+@media (width >= 800px) and (height < 800px) {
+  .inner {
+    min-height: 56px;
+  }
+}
+
 /* The scenes begin over the letter. */
 @media (width >= 1000px) {
   .inner[data-tabs] .brand {

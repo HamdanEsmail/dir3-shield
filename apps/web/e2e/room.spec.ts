@@ -100,6 +100,20 @@ test("the keyboard alone plays scene 1", async ({ page }) => {
   await expect(desk(page).getByRole("heading", { name: en.entry.owner_yes.send.record })).toBeFocused();
 });
 
+test("in a laptop's window the line comes out where the visitor looked: the page stands still", async ({ page }) => {
+  await page.setViewportSize(lowWindows[0]!);
+  for (const locale of locales) {
+    await page.goto(`/${locale}`);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.evaluate(() => addEventListener("scroll", () => (document.body.dataset.moved = "yes")));
+    await checkButton(page, locale).click();
+    await expect(question(page, stringsFor(locale))).toBeFocused();
+    await expect(page.getByTestId("strip").getByTestId("stamp")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("body"), locale).not.toHaveAttribute("data-moved");
+  }
+});
+
 test("on a phone the scene can be followed without scrolling by hand", async ({ page }) => {
   await page.setViewportSize(lowWindows[1]!);
   await page.goto("/en");

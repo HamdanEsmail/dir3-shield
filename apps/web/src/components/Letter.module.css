@@ -292,10 +292,14 @@
   opacity: 1;
 }
 
-/* A low window: closer lines, as on a phone */
+/* A low window: closer lines and no time of arrival, as on a phone. Then the find has room without a scroll. */
 @media (width >= 800px) and (height < 800px) {
   .rows > div {
     padding: 3px 0 4px;
+  }
+
+  .rows [data-row="received"] {
+    display: none;
   }
 
   .rows dd {
@@ -304,6 +308,22 @@
 
   .body {
     margin-top: 10px;
+  }
+
+  .strip {
+    margin-top: 11px;
+  }
+
+  .head {
+    padding-top: 11px;
+  }
+
+  .writing {
+    margin-top: 5px;
+  }
+
+  .told {
+    padding-bottom: 12px;
   }
 }
 
