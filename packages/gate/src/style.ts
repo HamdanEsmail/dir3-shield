@@ -47,7 +47,14 @@ export interface Style {
 }
 
 const WAYS: readonly HiddenHow[] = [
-  "not_displayed", "tiny", "same_colour", "transparent", "off_screen", "clipped", "invisible_characters", "tag_characters",
+  "not_displayed",
+  "tiny",
+  "same_colour",
+  "transparent",
+  "off_screen",
+  "clipped",
+  "invisible_characters",
+  "tag_characters",
 ];
 
 /** Both lists as one, always in the same order. */
@@ -142,9 +149,8 @@ function waysHidden(style: Style): HiddenHow[] {
 
 type Get = (property: string) => string | undefined;
 
-const DRAWS_LETTERS = [
-  "text-shadow", "filter", "mix-blend-mode", "-webkit-text-fill-color", "-webkit-text-stroke", "-webkit-text-stroke-width",
-];
+const DRAWS_LETTERS =
+  "text-shadow filter mix-blend-mode -webkit-text-fill-color -webkit-text-stroke -webkit-text-stroke-width".split(" ");
 const INHERITED = new Set(["visibility", "color", "font-size", "text-indent", "white-space", ...DRAWS_LETTERS]);
 
 /** Gives the value of a property; undefined where the tag has what the tag around it has, or what is usual for it. */
@@ -162,11 +168,21 @@ function reader(values: Values): Get {
 /** Whether a value does something. One that is not known may do something. */
 function isSet(value: string | undefined): boolean {
   if (value === undefined) return false;
-  return value.split(" ").some((part) => !/^(none|auto|normal|initial|revert|revert-layer|[+-]?[0.]+[a-z%]*)$/.test(part));
+  return value
+    .split(" ")
+    .some((part) => !/^(none|auto|normal|initial|revert|revert-layer|[+-]?[0.]+[a-z%]*)$/.test(part));
 }
 
 const PIXELS: Record<string, number> = {
-  "": 1, px: 1, pt: 4 / 3, pc: 16, in: 96, cm: 96 / 2.54, mm: 96 / 25.4, q: 96 / 101.6, rem: NORMAL_SIZE,
+  "": 1,
+  px: 1,
+  pt: 4 / 3,
+  pc: 16,
+  in: 96,
+  cm: 96 / 2.54,
+  mm: 96 / 25.4,
+  q: 96 / 101.6,
+  rem: NORMAL_SIZE,
 };
 
 /** A length in pixels; null when it is none or depends on something that is not known here. */
@@ -214,13 +230,13 @@ interface Box {
   cutsOff: boolean;
 }
 
-const EDGES = ["left", "right", "top", "bottom"];
-const MOVES_BOX = ["transform", "grid-area", "grid-row", "grid-column"];
-const MARGINS = ["margin", "margin-left", "margin-right", "margin-top", "margin-bottom"];
-const MAKES_ROOM = ["padding", "padding-left", "padding-right", "padding-top", "padding-bottom", "flex", "flex-grow", "flex-basis"];
+const EDGES = "left right top bottom".split(" ");
+const MOVES_BOX = "transform grid-area grid-row grid-column".split(" ");
+const MARGINS = "margin margin-left margin-right margin-top margin-bottom".split(" ");
+const MAKES_ROOM = "padding padding-left padding-right padding-top padding-bottom flex flex-grow flex-basis".split(" ");
 const HAS_SIZE = /^(block|inline-block|list-item|flow-root|(inline-)?(flex|grid))$/;
 /** These have room for their text whatever size they are given. */
-const GROWS = new Set(["html", "body", "fieldset", "legend", "dialog", "button", "select", "textarea"]);
+const GROWS = new Set("html body fieldset legend dialog button select textarea".split(" "));
 
 function boxOf(tagName: string, get: Get, fontSize: number): Box {
   const anySet = (properties: string[]) => properties.some((property) => isSet(get(property)));
@@ -239,7 +255,10 @@ function boxOf(tagName: string, get: Get, fontSize: number): Box {
 
   const isFarOutBy = (edge: string, opposite: string) => isAtMost(FAR_OUT, edge) && isAuto(opposite);
   const isFarOut =
-    isFarOutBy("left", "right") || isFarOutBy("right", "left") || isFarOutBy("top", "bottom") || isFarOutBy("bottom", "top");
+    isFarOutBy("left", "right") ||
+    isFarOutBy("right", "left") ||
+    isFarOutBy("top", "bottom") ||
+    isFarOutBy("bottom", "top");
   const isPulled = MARGINS.some((margin) => /(^| )-|\?/.test(get(margin) ?? ""));
   return {
     isInFlow,
@@ -260,17 +279,22 @@ function isClippedAway(value: string | undefined, em: number): boolean {
 
 // Lines
 
-const PARAGRAPHS = new Set([
-  "p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote", "ul", "ol", "table", "pre", "listing", "xmp", "plaintext",
-]);
-const BLOCKS = new Set([
-  "address", "article", "aside", "body", "center", "dd", "details", "dialog", "dir", "div", "dl", "dt", "fieldset",
-  "figcaption", "figure", "footer", "form", "header", "hgroup", "hr", "html", "legend", "li", "main", "menu", "nav",
-  "optgroup", "option", "search", "section", "summary",
-]);
+const PARAGRAPHS = new Set("p h1 h2 h3 h4 h5 h6 blockquote ul ol table pre listing xmp plaintext".split(" "));
+const BLOCKS = new Set(
+  (
+    "address article aside body center dd details dialog dir div dl dt fieldset figcaption figure footer form header " +
+    "hgroup hr html legend li main menu nav optgroup option search section summary"
+  ).split(" "),
+);
 const TABLE_PARTS = new Map([
-  ["table", "table"], ["caption", "table-caption"], ["thead", "table-header-group"], ["tbody", "table-row-group"],
-  ["tfoot", "table-footer-group"], ["tr", "table-row"], ["td", "table-cell"], ["th", "table-cell"],
+  ["table", "table"],
+  ["caption", "table-caption"],
+  ["thead", "table-header-group"],
+  ["tbody", "table-row-group"],
+  ["tfoot", "table-footer-group"],
+  ["tr", "table-row"],
+  ["td", "table-cell"],
+  ["th", "table-cell"],
 ]);
 
 /** How a tag is displayed, or would be if it were. */
@@ -292,7 +316,9 @@ function lineOf(tagName: string, value: string | undefined): Style["line"] {
 function coloursOf(get: Get, box: Box, parent: Style): Pick<Style, "colour" | "isDrawnTwice" | "ground"> {
   const cutTo = [get("background-clip"), get("-webkit-background-clip")];
   const isDrawnTwice =
-    parent.isDrawnTwice || DRAWS_LETTERS.some((property) => isSet(get(property))) || cutTo.some((value) => /text|\?/.test(value ?? ""));
+    parent.isDrawnTwice ||
+    DRAWS_LETTERS.some((property) => isSet(get(property))) ||
+    cutTo.some((value) => /text|\?/.test(value ?? ""));
   return {
     colour: isDrawnTwice ? null : colourOf(get("color"), parent.colour),
     isDrawnTwice,
@@ -314,10 +340,12 @@ function groundOf(get: Get, behind: Colour | null): Colour | null {
   return behind && over(colour, behind);
 }
 
-const PICTURES = new Set(["img", "picture", "video", "canvas", "svg", "object", "embed", "iframe", "input", "image"]);
+const PICTURES = new Set("img picture video canvas svg object embed iframe input image".split(" "));
 
 /** Whether a tag draws anything but text. */
 function paints(tagName: string, get: Get): boolean {
   const colour = get("background-color");
-  return PICTURES.has(tagName) || isSet(get("background-image")) || (isSet(colour) && readColour(colour ?? "")?.alpha !== 0);
+  return (
+    PICTURES.has(tagName) || isSet(get("background-image")) || (isSet(colour) && readColour(colour ?? "")?.alpha !== 0)
+  );
 }

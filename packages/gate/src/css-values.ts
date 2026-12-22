@@ -60,7 +60,10 @@ const lengths = (list: string, least = 0): Reader => {
   const known = new Set(list.split(" "));
   return (value, quirks) => {
     if (isOpen(value)) return UNKNOWN;
-    const found = value.split(" ").filter((part) => !known.has(part)).map(readLength);
+    const found = value
+      .split(" ")
+      .filter((part) => !known.has(part))
+      .map(readLength);
     if (found.some((length) => length === null || length.number < least)) return null;
     if (found.some((length) => length?.unit === "" && length.number !== 0)) return quirks ? UNKNOWN : null;
     return value;
@@ -97,7 +100,10 @@ const READERS = new Map<string, Reader>([
   ...each("visibility", words("visible hidden collapse")),
   ...each("position", words("static relative absolute fixed sticky")),
   ...each("overflow", words("visible hidden clip scroll auto overlay")),
-  ...each("white-space", words("normal pre nowrap pre-wrap pre-line break-spaces collapse preserve preserve-breaks wrap")),
+  ...each(
+    "white-space",
+    words("normal pre nowrap pre-wrap pre-line break-spaces collapse preserve preserve-breaks wrap"),
+  ),
   ...each("opacity", opacity),
   ...each("color background-color", colour),
   ...each("background-image", picture),
@@ -119,7 +125,9 @@ const READERS = new Map<string, Reader>([
 ]);
 
 /** The values of a tag of which nothing is known. */
-export const NOTHING_KNOWN: ReadonlyMap<string, string> = new Map([...READERS.keys()].map((property) => [property, UNKNOWN]));
+export const NOTHING_KNOWN: ReadonlyMap<string, string> = new Map(
+  [...READERS.keys()].map((property) => [property, UNKNOWN]),
+);
 
 const UNIT = /^(|%|px|cm|mm|q|in|pc|pt|r?(em|ex|ch|cap|ic|lh)|[sld]?v([whib]|min|max)|cq([whib]|min|max))$/;
 
@@ -158,7 +166,9 @@ const BACKGROUND_WORDS = new Set(
 
 function readBackground(value: string): [property: string, value: string][] {
   const inHex = value.replace(/rgba?\([^()]*\)/g, (rgb) => toHex(readColour(rgb)) ?? rgb);
-  const parts = withoutBrackets(inHex).split(/[ ,/]+/).filter((part) => part !== "");
+  const parts = withoutBrackets(inHex)
+    .split(/[ ,/]+/)
+    .filter((part) => part !== "");
   const pictures = parts.filter((part) => PICTURE.test(part));
   const others = parts.filter((part) => !PICTURE.test(part) && !BACKGROUND_WORDS.has(part) && !readLength(part));
   const isUnknown = others.some((part) => part.endsWith("()"));

@@ -166,7 +166,10 @@ function ownStyle(tag: Element, quirks: boolean): ReadonlyMap<string, Declaratio
 
 /** In an attribute any text is a colour, but only these are the one that they look like. */
 function colourIn(tag: Element, name: string): string | undefined {
-  const value = attribute(tag, name)?.trim().toLowerCase().replace(/^(?=[0-9a-f]{6}$)/, "#");
+  const value = attribute(tag, name)
+    ?.trim()
+    .toLowerCase()
+    .replace(/^(?=[0-9a-f]{6}$)/, "#");
   if (!value || value === "transparent") return undefined;
   return /^(#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]+)$/.test(value) && readColour(value) ? value : UNKNOWN;
 }

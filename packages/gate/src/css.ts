@@ -106,7 +106,10 @@ function readBlocks(css: string, applies: Applies): Block[] {
 }
 
 function openBlock(text: string, around: Block | null, inSheet: Applies): Block {
-  const own = text.replace(/<!--|-->/g, " ").replace(/^(?:\s*@[^;]*;){1,9999}/, "").trim(); // "@import …;"
+  const own = text
+    .replace(/<!--|-->/g, " ")
+    .replace(/^(?:\s*@[^;]*;){1,9999}/, "")
+    .trim(); // "@import …;"
   // In a rule, "@media" and the like hold more for some of its tags. Which ones is not looked up.
   const before = own.startsWith("@") && around && !around.before.startsWith("@") ? "*" : own;
   const applies = around ? around.inside : inSheet;
@@ -175,7 +178,7 @@ function readDeclarations(pieces: readonly string[], quirks: boolean): Map<strin
     if (!isRead(property)) continue;
     const value = piece.slice(colon + 1).trim();
     const mark = value.lastIndexOf("!");
-    const important = mark !== -1 && value.slice(mark + 1).trim().toLowerCase() === "important";
+    const important = mark !== -1 && /^\s*important$/i.test(value.slice(mark + 1));
     for (const [name, read] of readDeclaration(property, important ? value.slice(0, mark).trim() : value, quirks)) {
       if (important || !declarations.get(name)?.important) declarations.set(name, { value: read, important });
     }

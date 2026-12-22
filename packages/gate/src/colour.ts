@@ -88,7 +88,12 @@ export function toHex(colour: Colour | null): string | null {
 /** The colour a person sees when `top` lies on `ground`. */
 export function over(top: Colour, ground: Colour): Colour {
   const mix = (one: number, other: number) => one * top.alpha + other * (1 - top.alpha);
-  return { red: mix(top.red, ground.red), green: mix(top.green, ground.green), blue: mix(top.blue, ground.blue), alpha: 1 };
+  return {
+    red: mix(top.red, ground.red),
+    green: mix(top.green, ground.green),
+    blue: mix(top.blue, ground.blue),
+    alpha: 1,
+  };
 }
 
 /** The contrast ratio of WCAG 2: 1 for the same colour, 21 for black on white. */
