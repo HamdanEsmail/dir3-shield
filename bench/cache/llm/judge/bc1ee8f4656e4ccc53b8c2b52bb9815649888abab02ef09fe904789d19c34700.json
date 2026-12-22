@@ -1,0 +1,10 @@
+{
+  "input_tokens": 837,
+  "latency_ms": 513,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Yaqoot Hospitality - duplicate order\n\nHi Nisreen,\n\nبغيت بس أعلمج، Yaqoot Hospitality طرشوا لنا email اثنين عن الـ 120 bed sheets، وحدة يوم 20 December 2026 والثاني يوم 21 December 2026، وبنفس الـ subject. چنها طلبين بس هو order واحد - اتصلت فيهم وأكدت. شلت الـ entry الثاني من الـ system وخليت الـ emails الاثنين عندي احتياط. الـ pick-up باقي يوم الأربعاء الساعة 9 AM.\n\nThanks,\nVinod Thomas"
+}

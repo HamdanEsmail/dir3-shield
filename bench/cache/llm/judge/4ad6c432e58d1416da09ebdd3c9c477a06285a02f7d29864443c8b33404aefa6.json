@@ -1,0 +1,10 @@
+{
+  "input_tokens": 828,
+  "latency_ms": 482,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "مجموعة Mendes - thread وحدة بس\n\nهلا فريق حجوزات زورق، شحالكم،\n\nرحلة مجموعة Mendes صار لها thread ثنتين، والموضوع بدا يلخبط شوي.\n\nالرجاء الـ reply في الـ thread الأحدث بس، لأنها اللي فيها الـ date الصحيح، Saturday 30 January 2027. وأنا نسخت الـ 3 answers من الـ thread القديمة لها عشان ما يضيع شي.\n\nخلونا نخلي كل شي في هالـ thread من الحين وجاي.\n\nوشكراً،\n\nنادية رحمن"
+}

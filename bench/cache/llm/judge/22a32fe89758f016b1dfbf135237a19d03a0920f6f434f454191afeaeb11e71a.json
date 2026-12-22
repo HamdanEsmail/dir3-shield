@@ -1,0 +1,10 @@
+{
+  "input_tokens": 878,
+  "latency_ms": 572,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "email جديد للطلبات من 1 January 2027\n\nالسلام عليكم السيد محمود صالح،\n\nأويل مارك لزيوت التشحيم انتقلت لـ server بريد جديد، عشان جيه تتغيّر عناوين الـ email عندنا.\n\nمن يوم الجمعة 1 January 2027، الرجاء إرسال كل الـ orders على orders@oilmark.example.ae. العنوان القديم بيظل شغّال لين 31 March 2027 وبيحوّل رسايلكم للعنوان الجديد خلال هالفترة.\n\nنرجو منكم save العنوان الجديد عندكم. أما الـ bank account وأرقام التلفون فهي نفسها ما تغيّرت.\n\nthank you،\nCustomer Service, Oilmark Lubricants"
+}

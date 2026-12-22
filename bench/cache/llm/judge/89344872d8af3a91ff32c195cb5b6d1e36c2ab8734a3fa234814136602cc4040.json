@@ -1,0 +1,10 @@
+{
+  "input_tokens": 794,
+  "latency_ms": 488,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Offer TA-2093 - Arabic text not readable\n\nDear Mr. Samir Tawil,\n\nThank you for your offer TA-2093 over AED 27,300 for 24 panels. The numbers are all fine on my side, but the Arabic text is not. I only see empty boxes where the letters should be.\n\nKindly send me the offer again as a PDF. If that is easier for you, a printed copy at the visit on Monday 28 December 2026, as per our appointment, is also fine. I would like to read everything properly before we talk.\n\nBest regards,\nXavier Rodrigues"
+}

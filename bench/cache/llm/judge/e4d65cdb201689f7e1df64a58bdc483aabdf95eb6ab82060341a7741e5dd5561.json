@@ -1,0 +1,10 @@
+{
+  "input_tokens": 789,
+  "latency_ms": 560,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Returned linen list, 14 to 20 December 2026 - file is empty\n\nDear Ms. Nisreen Sawaya,\n\nGreetings from Tamarind Suites. We received your email with the list of returned linen for the week from 14 to 20 December 2026, but the attached file is empty. It shows 0 KB and nothing opens.\n\nKindly send the file again before the count on Thursday. As per our own count, 14 towels are missing, and we would like to check this against your list.\n\nThank you for your support.\n\nBest regards,\nHousekeeping, Tamarind Suites"
+}

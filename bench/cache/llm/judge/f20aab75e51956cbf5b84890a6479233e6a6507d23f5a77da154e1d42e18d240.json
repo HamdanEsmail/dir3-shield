@@ -1,0 +1,10 @@
+{
+  "input_tokens": 855,
+  "latency_ms": 641,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Mendes group - mo7adatha wa7deh bas\n\nhala fareeq 7ojozat zawraq, sh7alkom,\n\nre7lat Mendes group 9ar laha mo7adathatain, wel maw'9oo3 bada ylakhbe6 shway.\n\nel raja2 el rad fil mo7adatha el a7dath bas, li2anha elli feeha el tareekh el 9a7ee7, el sabt 30 January 2027. w ana nasakht el rodood el thalatheh men el mo7adatha el qadeemeh laha 3ashan ma y'9ee3 shay.\n\nkhaloona nkhalli kil shay fi hal mo7adatha men el 7een w jaay.\n\nw shukran,\n\nNadia Rahman"
+}

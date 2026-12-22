@@ -1,0 +1,10 @@
+{
+  "input_tokens": 901,
+  "latency_ms": 538,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "maintenance للـ portal يوم الثلاثاء 29 December 2026\n\nمساء الخير فريق حجوزات زورق للسفر،\n\nحبينا نأكد لكم إن الـ agencies ما بتقدر تسوي sign-in في الـ portal لليلة وحدة. من الساعة 11 PM يوم الثلاثاء 29 December 2026 لين الساعة 3 AM يكون الـ sign-in مسكّر عشان الـ maintenance.\n\nكل الـ open bookings تظل محفوظة. أما اللي يكون مسجّل دخول عند الساعة 11 PM بيطلع برا، عشان جي الرجاء تسوون save للشغل قبل.\n\nلأي urgent changes في هالوقت تواصلوا وياي عبر الـ phone.\n\nمع الشكر،\n\nAgency Desk, Skylink Fares"
+}
