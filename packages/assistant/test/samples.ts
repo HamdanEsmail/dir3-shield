@@ -25,7 +25,7 @@ const guard: AskGuard = async (text) => {
 export const gate = createGate({
   guard,
   ask: null,
-  cutoffs: { low: 0.2, high: 0.8, adapterSha256: ADAPTER },
+  cutoffs: { low: 0.2, high: 0.8, onDevice: 0.5, adapterSha256: ADAPTER },
   onDeviceOnly: false,
 });
 

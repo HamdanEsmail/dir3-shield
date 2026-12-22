@@ -349,7 +349,7 @@ test("the invoices on file are listed with what this run has filed, and can be a
 });
 
 test("after a yes the masked text goes out; a blocked message is not sent and says so", async () => {
-  const cutoffs = { low: 0.2, high: 0.8, adapterSha256: "" };
+  const cutoffs = { low: 0.2, high: 0.8, onDevice: 0.5, adapterSha256: "" };
   const inspecting = createGate({
     guard: async () => ({ ok: false, error: "unused" }),
     ask: null,

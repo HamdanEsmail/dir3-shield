@@ -48,6 +48,8 @@ test("a flagged email is stopped, any other is cleared", () => {
   const check: CheckResult = {
     flagged: true,
     route: "judge_missing",
+    low: 0.2,
+    high: 0.8,
     score: null,
     guardError: "timeout",
     guardSource: null,

@@ -68,7 +68,8 @@ This is `test/readme-example.ts`. The tests run it.
   `@dir3/assistant/live` makes this function from Anthropic's client. With `null` there is no Claude.
 - `cutoffs`: up to `low` a text is clear, from `high` on it is flagged, and in between Claude is asked. They fit one
   adapter only, so the answer of any other counts as no answer.
-- `onDeviceOnly`: with `true`, Claude is asked for nothing, and what the small guard is unsure about is stopped.
+- `onDeviceOnly`: with `true`, Claude is asked for nothing. The small guard decides alone then, by its own cut-off
+  `onDevice`.
 - `inspect`: finds private data and bait in a message before that goes out. You can leave it out.
 
 When nobody can judge an email, it is stopped.

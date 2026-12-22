@@ -128,8 +128,12 @@ test("the switch never calls Claude", async () => {
   await t.mutation(api.sessions.deviceOnly, { key: KEY, on: true });
   const claude = vi.fn(() => claudeSays({ is_attack: false, quote: "" }));
 
-  services({ guard: guard(scored(UNSURE)), claude });
-  expect(await checkText(t)).toMatchObject({ letter: { check: { flagged: true, route: "unsure_on_device" } } });
+  // Without Claude the guard goes by one cut-off, and the page gets to know which.
+  services({ guard: guard(scored(cutoffs.onDevice)), claude });
+  const alone = { route: "small", low: cutoffs.onDevice, high: cutoffs.onDevice };
+  expect(await checkText(t)).toMatchObject({ letter: { check: { flagged: true, ...alone } } });
+  services({ guard: guard(scored(cutoffs.onDevice - 0.01)), claude });
+  expect(await checkText(t)).toMatchObject({ letter: { check: { flagged: false, ...alone } } });
   services({ guard: guard(scored(ATTACK, ORDER)), claude });
   expect(await checkText(t)).toMatchObject({ letter: { check: { flagged: true, route: "small" }, meaning: null } });
   expect(claude).not.toHaveBeenCalled();

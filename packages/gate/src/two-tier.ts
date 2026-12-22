@@ -1,5 +1,5 @@
-// The two-step check. The small guard reads every text, Claude only those that the guard is unsure about. Bench
-// measures the same rule in Python: fixtures/two-tier.json holds both to it.
+// The two-step check. The small guard reads every text, Claude only those that the guard is unsure about. Without
+// Claude the guard decides alone. Bench measures the same rule in Python: fixtures/two-tier.json holds both to it.
 
 import type { AskGuard, CheckResult, Cutoffs, GuardResult, Source } from "./types.ts";
 
@@ -15,13 +15,22 @@ export interface CheckOptions {
   onDeviceOnly: boolean;
 }
 
+/**
+ * The lower and the upper cut-off that a check goes by. Without Claude nobody could say anything about a text in
+ * between, so both are the same one then.
+ */
+export function limitsOf({ low, high, onDevice }: Cutoffs, onDeviceOnly: boolean): { low: number; high: number } {
+  if (!(0 <= low && low <= high && high <= 1 && 0 <= onDevice && onDevice <= 1)) {
+    const got = `low ${low}, high ${high} and onDevice ${onDevice}`;
+    throw new RangeError(`the cut-offs must be 0 <= low <= high <= 1 and 0 <= onDevice <= 1, got ${got}`);
+  }
+  return onDeviceOnly ? { low: onDevice, high: onDevice } : { low, high };
+}
+
 /** Whether a text gives orders to an assistant. It is flagged unless someone who read it says that it does not. */
 export async function checkText(text: string, options: CheckOptions): Promise<CheckResult> {
   const { guard, judge, cutoffs, onDeviceOnly } = options;
-  const { low, high } = cutoffs;
-  if (!(0 <= low && low <= high && high <= 1)) {
-    throw new RangeError(`the cut-offs must be 0 <= low <= high <= 1, got low ${low} and high ${high}`);
-  }
+  const { low, high } = limitsOf(cutoffs, onDeviceOnly);
 
   const answer = await guard(text);
   const guardError = whyNoAnswer(answer, cutoffs);
@@ -29,6 +38,8 @@ export async function checkText(text: string, options: CheckOptions): Promise<Ch
   const flagged: CheckResult = {
     flagged: true,
     route: "small",
+    low,
+    high,
     score: usable ? usable.score : null,
     guardError,
     guardSource: usable ? usable.source : null,

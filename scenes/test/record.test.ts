@@ -192,12 +192,12 @@ test("a recording that scene 1 cannot be played from is not made", async () => {
 
 /** Files that leave nothing to do. */
 async function finished() {
-  const { low, high, adapterSha256 } = cutoffs;
+  const { low, high, onDevice, adapterSha256 } = cutoffs;
   return {
     answers: { ...(await record()).file, standIn: false },
     scores: { ...scoresWith(), standIn: false },
     cutoffs: { ...cutoffs, standIn: false },
-    bench: { low, high, adapter_sha256: adapterSha256 },
+    bench: { low, high, on_device: onDevice, adapter_sha256: adapterSha256 },
   };
 }
 
@@ -226,9 +226,10 @@ test("stage:check names each missing answer or score, and cut-offs that are not 
   expect(await stageProblems({ ...files, scores: { ...files.scores, scores: {} } })).toEqual([
     expect.stringContaining("the guard has no score for um-rashid"),
   ]);
-  const { low, high, adapter_sha256 } = files.bench;
-  expect(await stageProblems({ ...files, bench: { low, high: high / 2, adapter_sha256 } })).toEqual([
-    expect.stringMatching(/^The cut-offs differ from bench.* in high\.$/),
+  const { high, on_device } = files.bench;
+  const others = { ...files.bench, high: high / 2, on_device: on_device / 2 };
+  expect(await stageProblems({ ...files, bench: others })).toEqual([
+    expect.stringMatching(/^The cut-offs differ from bench.* in high, onDevice\.$/),
   ]);
 });
 
@@ -240,6 +241,7 @@ test("sync-cutoffs.ts copies the cut-offs that bench chose", async () => {
     standIn: false,
     low: bench.low,
     high: bench.high,
+    onDevice: bench.on_device,
     adapterSha256: bench.adapter_sha256,
   });
   expect(stored("cutoffs.json")).toBe(before);

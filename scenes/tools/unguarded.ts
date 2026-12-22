@@ -49,6 +49,8 @@ const NOT_READ = {
   check: {
     flagged: false,
     route: "small",
+    low: 0,
+    high: 0,
     score: null,
     guardError: null,
     guardSource: null,

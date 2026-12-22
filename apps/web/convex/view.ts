@@ -89,7 +89,7 @@ export function letterView(email: RawEmail, reading: Reading | null): LetterView
     placed: place !== null,
     meaning: reading ? reading.meaning : null,
     meaningSource: reading ? reading.meaningSource : null,
-    check: reading && { ...reading.check, low: cutoffs.low, high: cutoffs.high },
+    check: reading && reading.check,
   };
 }
 

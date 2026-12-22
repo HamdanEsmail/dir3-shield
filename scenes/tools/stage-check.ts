@@ -12,7 +12,7 @@ export interface StageFiles {
   answers: RecordingsFile;
   scores: ScoresFile;
   cutoffs: Cutoffs & { standIn: boolean };
-  bench: { low: number; high: number; adapter_sha256: string };
+  bench: { low: number; high: number; on_device: number; adapter_sha256: string };
 }
 
 /** What makes the real file. */
@@ -49,8 +49,8 @@ export async function stageProblems({ answers, scores, cutoffs, bench }: StageFi
     }
   }
 
-  const { low, high, adapter_sha256: adapterSha256 } = bench;
-  const differing = Object.entries({ low, high, adapterSha256 }).filter(
+  const { low, high, on_device: onDevice, adapter_sha256: adapterSha256 } = bench;
+  const differing = Object.entries({ low, high, onDevice, adapterSha256 }).filter(
     ([name, value]) => cutoffs[name as keyof Cutoffs] !== value,
   );
   if (differing.length > 0) {

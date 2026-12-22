@@ -11,6 +11,7 @@ import anthropic
 import httpx2
 import pytest
 
+from dir3_bench.cutoffs import CutoffsFile
 from dir3_bench.guards.base import Verdict
 from dir3_bench.guards.llm_guards import judge_texts, judge_verdict
 from dir3_bench.guards.two_tier import Opinion, TwoTierGuard
@@ -96,7 +97,9 @@ def test_two_tier_table_matches_the_gate(row):
         result = LLMResult(status=status, text=answer, model_requested=DEFAULT_MODEL, model_served=DEFAULT_MODEL)
         return Opinion(judge_verdict(result, text), None, 0, 0, DEFAULT_MODEL)
 
-    guard = TwoTierGuard("gate", SetGuard(row["small"]), ask_judge, TABLE["low"], TABLE["high"], row["on_device_only"])
+    values = {name: TABLE[name] for name in ("low", "high", "on_device")}
+    low, high = CutoffsFile.model_construct(**values).limits(row["on_device_only"])  # as the registry does it
+    guard = TwoTierGuard("gate", SetGuard(row["small"]), ask_judge, low, high, row["on_device_only"])
     [verdict] = guard.check([TABLE["text"]])
     assert flagged(verdict) == row["flagged"]
     assert (verdict.detail, verdict.quote, verdict.escalated) == (row["route"], row["quote"], row["escalated"])

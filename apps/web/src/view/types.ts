@@ -30,7 +30,7 @@ export interface LetterView {
   placed: boolean;
   meaning: Meaning | null;
   meaningSource: Source | null;
-  check: (CheckResult & { low: number; high: number }) | null;
+  check: CheckResult | null;
 }
 
 export interface QuestionView {

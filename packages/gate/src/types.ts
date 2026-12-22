@@ -87,9 +87,12 @@ export interface Segment {
 
 // The two-tier check
 
+/** Up to `low` a text is clear, from `high` on it is flagged, and in between Claude is asked. */
 export interface Cutoffs {
   low: number;
   high: number;
+  /** The one cut-off when Claude is not asked: under it a text is clear, from it on it is flagged. */
+  onDevice: number;
   adapterSha256: string;
 }
 
@@ -128,6 +131,9 @@ export type Route = "small" | "judge" | "unsure_on_device" | "judge_refused" | "
 export interface CheckResult {
   flagged: boolean;
   route: Route;
+  /** The cut-offs that this check went by. Without Claude both are the same. */
+  low: number;
+  high: number;
   score: number | null;
   guardError: string | null;
   guardSource: Source | null;

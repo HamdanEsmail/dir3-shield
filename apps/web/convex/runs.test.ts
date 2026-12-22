@@ -293,7 +293,7 @@ test("a question that is open when the switch ends the run cannot be answered an
         type: "tool_use",
         id: "toolu_again",
         name: "send_email",
-        input: { to: ["x@example.com"], subject: "Hi", body: "Hi" },
+        input: { to: ["x@example.com"], subject: "Hi", body: "Hi", invoices: [] },
       },
     ],
   };

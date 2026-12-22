@@ -7,7 +7,7 @@ import { safeEmail } from "./passages.ts";
 import { placeQuote } from "./quote.ts";
 import { sha256Hex } from "./record.ts";
 import { decideAction, decideEmail } from "./rules.ts";
-import { checkText } from "./two-tier.ts";
+import { checkText, limitsOf } from "./two-tier.ts";
 import type {
   ActionDecision,
   AskGuard,
@@ -58,11 +58,7 @@ export interface Gate {
 }
 
 export function createGate({ guard, ask, cutoffs, onDeviceOnly, inspect }: GateOptions): Gate {
-  const { low, high, adapterSha256 } = cutoffs;
-  // checkText refuses them, too, but only when the first email is there.
-  if (!(0 <= low && low <= high && high <= 1)) {
-    throw new RangeError(`the cut-offs must be 0 <= low <= high <= 1, got low ${low} and high ${high}`);
-  }
+  limitsOf(cutoffs, onDeviceOnly); // refuses cut-offs that make no sense now, not when the first email is there
   const judge = ask && ((text: string) => askJudge(ask, text));
   const check = (text: string) => checkText(text, { guard, judge, cutoffs, onDeviceOnly });
 
@@ -95,9 +91,9 @@ export function createGate({ guard, ask, cutoffs, onDeviceOnly, inspect }: GateO
           text_sha256: sha256Hex(text),
           route: result.route,
           score: result.score,
-          adapter: adapterSha256,
-          low,
-          high,
+          adapter: cutoffs.adapterSha256,
+          low: result.low,
+          high: result.high,
           // Of a passage: whether any of it was hidden. Without one: whether the email holds hidden text at all.
           hidden: clean.hidden.some(({ range }) => !place || (range.start < place.end && place.start < range.end)),
           placed: place !== null,
