@@ -31,7 +31,7 @@
     20951,
     28441
   ],
-  "notes": [],
+  "notes": ["The dataset was read back from Adaption on December 22: all 1,190 prompts and answers hold the same bytes as the training file."],
   "prompt_sha256": "0d8d40ba231cfbb81588c69f3669d6054ade80d37c573bb175e26b7363890d9c",
   "recommended": {
     "batch_size": "max",
