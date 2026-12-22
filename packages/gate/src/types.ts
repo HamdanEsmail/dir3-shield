@@ -126,6 +126,10 @@ export interface ModelAnswer {
 /** Throws `ModelUnavailable` (model.ts) when there is no answer. */
 export type AskModel = (request: ModelRequest) => Promise<ModelAnswer>;
 
+/**
+ * Who decided, or why nobody could; the text is flagged then. `unsure_on_device`: the small guard gave no usable
+ * answer, and Claude may not be asked.
+ */
 export type Route = "small" | "judge" | "unsure_on_device" | "judge_refused" | "judge_invalid" | "judge_missing";
 
 export interface CheckResult {

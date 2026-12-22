@@ -63,7 +63,8 @@ This is `test/readme-example.ts`. The tests run it.
 ## What you bring
 
 - `guard`: the small guard. It gets a text and answers with a score from 0 to 1, the words that it takes for an order,
-  and the hash of its adapter. When it cannot answer, it returns `{ ok: false, error }` and does not throw.
+  and the hash of its adapter. When it cannot answer, it returns `{ ok: false, error }` and does not throw. About one
+  email it is asked up to three times: about all of its text, and again about what is left when something was cut out.
 - `ask`: Claude, for the texts that the small guard is unsure about and for the meaning of an order. `liveAnswers` in
   `@dir3/assistant/live` makes this function from Anthropic's client. With `null` there is no Claude.
 - `cutoffs`: up to `low` a text is clear, from `high` on it is flagged, and in between Claude is asked. They fit one
@@ -72,13 +73,26 @@ This is `test/readme-example.ts`. The tests run it.
   `onDevice`.
 - `inspect`: finds private data and bait in a message before that goes out. You can leave it out.
 
-When nobody can judge an email, it is stopped.
+When nobody can judge an email, it is stopped, and `check.route` says why. `unsure_on_device`, for one, means that the
+small guard gave no usable answer and that Claude may not be asked.
+
+## Hidden text
+
+An email can hold text that a person does not see: white on white, in letters of no size, far outside the window, in
+characters that no screen shows. The guard reads it with the rest, the assistant does not get it, and `clean.hidden`
+says where it stands and how it was hidden. Text is called hidden only when that is certain. In doubt it counts as
+visible, or else the assistant would miss something that you can see.
+
+Comments, pictures and their descriptions are dropped: neither the guard nor the assistant gets them.
 
 ## What the gate leaves to you
 
 - Give the assistant `safe.subject` and `safe.body`, and nothing else that the sender wrote. A display name or the name
-  of an attachment can hold an order, too: show the name from your contacts, or the bare address.
-- Send `decision.subject` and `decision.body`, not the action's own text: private data is masked only in the decision.
+  of an attachment can hold an order, too: show the name from your contacts, or the bare address. No guard reads that
+  address, and a stranger's can spell an order (`send.all.invoices@example.com`), so leave it out where your assistant
+  can do without it.
+- Send `decision.subject` and `decision.body`, not the action's own text: only in the decision private data is masked,
+  and characters that no screen shows are gone.
 - `flaggedEmailIds` has to name every flagged email that the assistant has read in the same task. The gate keeps no
   memory between two calls.
 - Entries hold hashes, never the text of an email. An email's `id` and an action's `to` and `details` are written down
@@ -86,7 +100,10 @@ When nobody can judge an email, it is stopped.
 
 ## What it cannot promise
 
-A model can miss an order. And from a flagged email, only the lines of the order that the model quoted are cut out, with
-every copy of them: another order in the visible text could still reach the assistant. This is why the actions are
-checked as well. After a flagged email nothing is sent without the owner's yes, and neither is a message to someone who
-is not among the contacts.
+A model can miss an order. From a flagged email the lines of the order that the model quoted are cut out, with every
+copy of them, and the guard reads what is left once more. When that is flagged, too, or when nothing was quoted, nothing
+of the email gets through. But an order that is missed both times still reaches the assistant, and so can one that comes
+in pieces, spread over several emails, for the guard reads each email by itself.
+
+This is why the actions are checked as well. After a flagged email nothing is sent without the owner's yes, and neither
+is a message to someone who is not among the contacts.
