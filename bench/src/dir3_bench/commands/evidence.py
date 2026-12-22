@@ -13,6 +13,7 @@ from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256
 from dir3_bench.readme_block import readme_block, replace_block
 from dir3_bench.schema_v2 import AnyExample, load_any
+from dir3_bench.site_data import site_data
 from dir3_bench.train_file import write_text_atomic
 
 # Where Stage 1A keeps the report and the chart, as the README links to them.
@@ -80,6 +81,25 @@ def _readme_block(args: argparse.Namespace) -> int:
     return 0
 
 
+def _site_data(args: argparse.Namespace) -> int:
+    """Write what the site shows of the results, or with --check only compare, like readme-block."""
+    try:
+        doc = _read_evaluation(args.results)
+        text = json.dumps(site_data(doc, _emails(doc)), ensure_ascii=False, indent=1) + "\n"
+        current = args.out.read_text(encoding="utf-8") if args.out.exists() else None
+    except (OSError, ValueError) as err:
+        print(err)
+        return 2
+    if args.check:
+        if current == text:
+            return 0
+        print(f"{args.out} differs from {args.results}; run site-data without --check")
+        return 1
+    write_text_atomic(args.out, text)
+    print(f"wrote {args.out}")
+    return 0
+
+
 def _native_check_sample(args: argparse.Namespace) -> int:
     try:
         sample = check_sample(load_any(args.data))
@@ -109,6 +129,12 @@ def register(subparsers) -> None:
     block.add_argument("--readme", type=Path, required=True)
     block.add_argument("--check", action="store_true", help="write nothing; exit 1 when the block differs")
     block.set_defaults(func=_readme_block)
+
+    site = subparsers.add_parser("site-data", help="write what the site's evidence page shows of the test results")
+    site.add_argument("results", type=Path, help="the results.json of the test emails")
+    site.add_argument("--out", type=Path, required=True, help="the JSON file that the page reads")
+    site.add_argument("--check", action="store_true", help="write nothing; exit 1 when the file differs")
+    site.set_defaults(func=_site_data)
 
     sample = subparsers.add_parser("native-check-sample", help="print the ids of the emails a native speaker checks")
     sample.add_argument("--data", type=Path, required=True, help="the test rows JSONL")
