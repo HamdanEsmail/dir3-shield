@@ -289,10 +289,10 @@
   }
 }
 
-/* A phone */
+/* A phone. In a low window the reply gives way, so that the find's meaning can be read above the question. */
 @media (width < 800px) {
   .draft:not([data-whole]) > div {
-    max-height: 176px;
+    max-height: min(176px, 23vh);
   }
 }
 
