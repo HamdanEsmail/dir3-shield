@@ -1,0 +1,25 @@
+{
+  "name": "@dir3/connector",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dir3/assistant": "*",
+    "@dir3/gate": "*",
+    "@dir3/scenes": "*",
+    "@modelcontextprotocol/server": "2.6.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/node": "^22",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}
