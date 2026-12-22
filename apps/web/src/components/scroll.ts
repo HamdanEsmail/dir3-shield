@@ -13,9 +13,22 @@ export function bringIntoView(part: Element, { height, covered = 0 }: { height?:
   const bottom = top + (height ?? now);
   // The headline may lie over the upper edge.
   const above = document.querySelector("[data-stays]");
-  const ceiling = OVER + (above && getComputedStyle(above).position === "sticky" ? above.getBoundingClientRect().height : 0);
+  const stays = above !== null && getComputedStyle(above).position === "sticky";
+  const most = top - OVER - (stays ? above.getBoundingClientRect().height : 0);
   const floor = innerHeight - covered - UNDER;
 
-  const by = bottom > floor ? Math.min(bottom - floor, top - ceiling) : Math.min(0, top - ceiling);
+  let by = bottom > floor ? Math.min(bottom - floor, most) : Math.min(0, most);
+  // One that does not stay is in sight or out of it, but never cut in two.
+  const words = stays ? null : headline();
+  if (words && by > words.top && by < words.bottom) by = Math.min(Math.ceil(words.bottom), most);
   if (Math.abs(by) > 1) scrollBy({ top: by, behavior: isCalm() ? "instant" : "smooth" });
+}
+
+/** Where the words of the headline stand. Its box may be higher. */
+function headline(): DOMRect | null {
+  const title = document.querySelector("h1");
+  if (!title) return null;
+  const words = document.createRange();
+  words.selectNodeContents(title);
+  return words.getBoundingClientRect();
 }

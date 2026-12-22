@@ -390,12 +390,24 @@ test.describe("at once", () => {
     expect(await seriousFaults(page)).toEqual([`as pale as its ground: ${(await readScene()).order}`]);
   });
 
-  test("on a phone the question does not cover what it is about", async ({ page }) => {
-    await page.setViewportSize(lowWindows[1]!);
-    await page.goto("/en");
-    await play(page);
-    await expect(question(page)).toBeFocused();
-    await expectFindOverQuestion(page);
+  test("on small screens the question does not cover what it is about, and the headline is never cut in two", async ({ page }) => {
+    for (const locale of locales) {
+      for (const size of [lowWindows[1]!, sizes[1]!]) {
+        await page.setViewportSize(size);
+        await page.goto(`/${locale}`);
+        await page.evaluate(() => localStorage.clear());
+        await page.reload();
+        await play(page, locale);
+        await expect(question(page, stringsFor(locale))).toBeFocused();
+        await expectFindOverQuestion(page);
+        const { top, bottom } = await headline(page).evaluate((title) => {
+          const words = document.createRange();
+          words.selectNodeContents(title);
+          return words.getBoundingClientRect().toJSON() as DOMRect;
+        });
+        expect(top >= 0 || bottom <= 0, `${locale} ${size.width}: the words go from ${top} to ${bottom}`).toBe(true);
+      }
+    }
   });
 
   test("the evidence page shows no number but the targets", async ({ page }) => {
