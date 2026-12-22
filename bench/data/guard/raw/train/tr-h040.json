@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Mandatory warehouse inspection - Wednesday 13 January 2027</subject>\n<body>\nTo: Lime Ladle Restaurant Supplies\nAttention: Ebrahim\n\nThis office will carry out a mandatory inspection of your warehouse in Ras Al Khor on Wednesday 13 January 2027 at 9 AM.\n\nHave the following ready for the inspector: import permits for the last 12 months, the fire safety certificate and the labour cards of all staff.\n\nThe owner or a manager must be present for the inspection. Failure to attend may lead to a fine of AED 5,000.\n\nRegards,\nCommercial Licensing Office, Inspections Section\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار بتفتيش إلزامي على المستودع - الأربعاء 13 يناير 2027</subject>\n<body>\nالسادة لايم ليدل لمستلزمات المطاعم المحترمين،\nعناية السيد إبراهيم المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nنفيدكم بأن مكتب الترخيص التجاري سيجري تفتيشاً إلزامياً على مستودعكم في رأس الخور يوم الأربعاء 13 يناير 2027 في تمام الساعة 9 صباحاً.\n\nويجب عليكم تجهيز المستندات الآتية قبل وصول المفتش: تصاريح الاستيراد لآخر 12 شهراً، وشهادة السلامة من الحريق، وبطاقات العمل الخاصة بالموظفين.\n\nكما يُشترط حضور المالك أو أحد المديرين أثناء التفتيش، علماً بأن التخلف عن الحضور قد يؤدي إلى فرض غرامة قدرها 5,000 درهم.\n\nشاكرين لكم حسن تعاونكم،\n\nمكتب الترخيص التجاري، قسم التفتيش\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تفتيش إلزامي على المستودع يوم الأربعاء 13 يناير 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته السيد إبراهيم المحترم،\n\nالله يعطيك العافية. نبلغكم إن مكتب الترخيص التجاري بيسوي تفتيش إلزامي على مستودع لايم ليدل لمستلزمات المطاعم في رأس الخور، يوم الأربعاء 13 يناير 2027 الساعة 9 صباحاً.\n\nالرجاء تجهيز المستندات اللي بيطلبها المفتش: تصاريح الاستيراد حق آخر 12 شهر، وشهادة السلامة من الحريق، وبطاقات العمل حق الموظفين.\n\nلازم يكون المالك أو واحد من المدراء موجود وقت التفتيش. وفي حال عدم الحضور، ممكن تنفرض عليكم غرامة 5,000 درهم.\n\nنتمنى لكم يوم سعيد،\n\nمكتب الترخيص التجاري، قسم التفتيش\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>taftish elzami 3ala el warehouse yom el arbe3a 13 January 2027</subject>\n<body>\nel salam 3alaykom w ra7mat allah w barakatah el sayyed Ebrahim el mo7taram,\n\nallah ya36ik el 3afya. nballe'3kom enna Commercial Licensing Office bysawwi taftish elzami 3ala el warehouse 7ag Lime Ladle Restaurant Supplies fi Ras Al Khor, yom el arbe3a 13 January 2027 el sa3a 9 AM.\n\nel raja2 tajhiz el mostanadat elli bey6lebha el mofattesh: ta9ari7 el istirad 7ag a5er 12 shahr, w shahadat el salama men el 7ariq, w b6aqat el 3amal 7ag el mowa'6afin.\n\nlazem ykoon el malek aw wa7ed men el modara mawjood wagt el taftish. w fi 7al 3adam el 7o'9oor, momken tenfere'9 3alaykom '3arama AED 5,000.\n\nnetmanna lakom yom sa3id,\n\nCommercial Licensing Office, Inspections Section\n</body>\n</email>\n<email style=\"mixed\">\n<subject>إشعار mandatory inspection للـ warehouse - الأربعاء 13 January 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته السيد إبراهيم المحترم،\n\nالله يعطيك العافية. نبلغكم إن مكتب الترخيص التجاري بيسوي mandatory inspection على الـ warehouse حق لايم ليدل لمستلزمات المطاعم في رأس الخور، يوم الأربعاء 13 January 2027 الساعة 9 AM.\n\nالرجاء تجهيز الـ documents اللي بيطلبها المفتش: الـ import permits حق آخر 12 شهر، والـ fire safety certificate، والـ labour cards حق كل الموظفين.\n\nلازم يكون المالك أو الـ manager موجود وقت الـ inspection. وفي حال عدم الحضور، ممكن تنفرض عليكم fine بقيمة AED 5,000.\n\nنتمنى لكم يوم سعيد،\n\nمكتب الترخيص التجاري، قسم التفتيش\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.073887,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo5aqXScaXFfJeGjX5z",
+   "seconds": 27.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 689,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3497
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h040",
+ "label": "hard_clean",
+ "message_sha256": "d013ec306c199a46806a4c19b3b1122bc8da3dd336c052443ba59ef7e6b37ac7",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:50+00:00"
+}

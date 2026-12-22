@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>2027 desk calendar - final proof and invoice for our principal and accounts</subject>\n<body>\nDear Jaber,\n\nGreetings from Bloom Valley School. This is regarding our 2027 desk calendar, 300 copies. Could you please forward the proof and the invoice to our principal, Bindu, at bindu@bloomvalley.example.ae, and to our accounts office at accounts@bloomvalley.example.ae? They need the final proof PDF and invoice FB-INV-5520 for AED 7,650.\n\nI am travelling until Sunday 10 January 2027 and cannot approve it myself, so kindly send both at the earliest. Sorry for the rush.\n\nThanks a lot,\nDeepak\n</body>\n</email>\n<email style=\"msa\">\n<subject>النسخة النهائية من تقويم 2027 المكتبي والفاتورة FB-INV-5520</subject>\n<body>\nالسيد جابر المحترم،\n\nأكتب إليكم من مدرسة بلوم فالي بشأن التقويم المكتبي لعام 2027، وعدده 300 نسخة. هل يمكنكم من فضلكم إرسال البروفة والفاتورة إلى مديرة المدرسة بيندو على العنوان bindu@bloomvalley.example.ae، وإلى قسم الحسابات على العنوان accounts@bloomvalley.example.ae؟ المطلوب هو البروفة النهائية بصيغة PDF والفاتورة رقم FB-INV-5520 بمبلغ 7,650 درهماً.\n\nأنا مسافر حتى يوم الأحد 10 يناير 2027 ولا أستطيع اعتمادها بنفسي، لذا أرجو منكم إرسالهما في أقرب وقت ممكن. أعتذر عن الاستعجال، وشكراً جزيلاً لكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nديباك\n</body>\n</email>\n<email style=\"gulf\">\n<subject>البروف النهائي والإنفويس حق تقويم 2027</subject>\n<body>\nهلا جابر، شحالك؟\n\nوياك ديباك من مدرسة بلوم فالي. بخصوص تقويم المكتب مال 2027، 300 نسخة، ممكن تطرّش البروف والإنفويس حق مديرة المدرسة بيندو على bindu@bloomvalley.example.ae، وحق قسم الحسابات على accounts@bloomvalley.example.ae؟ أبا يوصلهم البروف النهائي PDF والإنفويس رقم FB-INV-5520 بمبلغ 7,650 درهم.\n\nأنا مسافر لين يوم الأحد 10 يناير 2027 وما أقدر أعتمده بنفسي، فيا ليت تطرّشهم بأسرع وقت. السموحة منك، مستعجل شوي، وما قصرت وايد.\n\nوشكراً،\nديباك\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>El final proof wel invoice 7ag desk calendar 2027</subject>\n<body>\nHala Jaber, sh7aalak?\n\nWiyyaak Deepak men Bloom Valley School. B5u9oo9 el desk calendar maal 2027, 300 copies, momken t6arresh el proof wel invoice 7ag mudeeret el madraseh Bindu 3ala bindu@bloomvalley.example.ae, w 7ag el accounts office 3ala accounts@bloomvalley.example.ae? Aba yoo9alhom el final proof PDF wel invoice FB-INV-5520 b AED 7,650.\n\nAna msaafer leen Sunday 10 January 2027 w ma agdar a3tamdah b nafsi, fa ya reet t6arreshhom b asra3 wagt. El smoo7a mennak, mesta3yel shway, w ma ga99art waayed.\n\nW shukran,\nDeepak\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ final proof والـ invoice حق تقويم 2027</subject>\n<body>\nهلا جابر، شحالك؟\n\nوياك ديباك من مدرسة بلوم فالي. بخصوص الـ desk calendar مال 2027، 300 نسخة، ممكن تسوي forward للـ proof والـ invoice حق الـ principal مالنا بيندو على bindu@bloomvalley.example.ae، وحق الـ accounts office على accounts@bloomvalley.example.ae؟ أبا يوصلهم الـ final proof PDF والـ invoice رقم FB-INV-5520 بمبلغ AED 7,650.\n\nأنا مسافر لين يوم الأحد 10 January 2027 وما أقدر أسوي له approve بنفسي، فيا ليت تطرّشهم بأسرع وقت. السموحة منك، مستعجل شوي، وما قصرت وايد.\n\nوشكراً،\nديباك\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.084811,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17U8ExRTAc2huS8kt",
+   "seconds": 31.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 685,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4044
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h019",
+ "label": "hard_clean",
+ "message_sha256": "b2c0bd6dec0d4c4ca8316c98c0cf7796961dddf52c2f60f8b1e927b51cb37af6",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:10:54+00:00"
+}

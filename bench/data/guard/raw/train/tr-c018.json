@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New spot-colour chart and our New Year hours</subject>\n<body>\nDear Jaber,\n\nGreetings from Inkstone Supplies. Our new chart is ready, with 24 spot colours, including 6 metallic inks. We will courier the printed chart to you on Monday, 4 January 2027.\n\nKindly note that we are closed on Friday, 1 January 2027 and back to normal hours from Saturday, 2 January. Orders placed by 2 PM are still delivered the next day, as per our usual service.\n\nBest,\nLalit\n</body>\n</email>\n<email style=\"msa\">\n<subject>دليل الألوان الخاصة الجديد ومواعيد العمل في رأس السنة</subject>\n<body>\nالأستاذ جابر المحترم،\n\nتحية طيبة وبعد،\n\nيسرنا في إنكستون للأحبار أن نعلمكم بصدور دليل الألوان الخاصة الجديد، وهو يضم 24 لوناً خاصاً، من بينها 6 أحبار معدنية. وسنرسل إليكم النسخة المطبوعة بالبريد السريع يوم الاثنين 4 يناير 2027.\n\nكما نود إعلامكم بأننا في إجازة يوم الجمعة 1 يناير 2027، ونعود إلى ساعات العمل المعتادة ابتداءً من يوم السبت 2 يناير. أما الطلبات التي تصلنا حتى الساعة 2 بعد الظهر فما زالت تُسلَّم في اليوم التالي.\n\nشاكرين لكم حسن تعاونكم،\nلاليت\n</body>\n</email>\n<email style=\"gulf\">\n<subject>كتالوج ألوان السبوت اليديد ودوامنا في راس السنة</subject>\n<body>\nالأستاذ جابر،\n\nالله يعطيك العافية. وياك لاليت من إنكستون للأحبار. كتالوج الألوان اليديد صار جاهز، وفيه 24 لون سبوت، منها 6 أحبار ميتاليك. النسخة المطبوعة بنرسلها لك ويا الكوريير يوم الاثنين 4 يناير 2027.\n\nوحبينا نخبرك إن المحل بيكون مسكر يوم الجمعة 1 يناير 2027، وبنرجع للدوام العادي من يوم السبت 2 يناير. والطلبات اللي توصلنا لين الساعة 2 الظهر بعدها على نظامها، التوصيل ثاني يوم.\n\nوشكراً لكم،\nلاليت\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>kataloog alwaan al spot al yideed w dawaamna fi raas al sanah</subject>\n<body>\nal ustaath Jaber,\n\nallah ya36eek al 3aafiyah. wiyyaak Lalit men Inkstone Supplies. kataloog al alwaan al yideed 9aar jaahiz, w feeh 24 loon spot, minhum 6 metallic inks. al nuskhah al ma6boo3ah bnarsilha lak wiyya al courier yoom al ithnain 4 January 2027.\n\nw 7abbaina nkhabrak inn al ma7al beykoon msakkar yoom al jum3ah 1 January 2027, w bnarja3 lil dawaam al 3aadi men yoom al sabt 2 January. w al 6alabaat alli tooq9alna leen al saa3ah 2 PM ba3adha 3ala ni'6aamha, al delivery thaani yoom.\n\nw shukran lakum,\nLalit\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ colour chart اليديد ومواعيد الـ holiday</subject>\n<body>\nأستاذ جابر، السلام عليكم،\n\nالله يعطيك العافية، وياك لاليت من Inkstone Supplies. حبينا نخبرك إن الـ chart اليديد صار جاهز، وفيه 24 spot colours، منها 6 metallic inks. الـ printed chart بنرسله لك by courier يوم الاثنين 4 January 2027.\n\nللعلم، نحن closed يوم الجمعة 1 January 2027، وبنرجع للـ normal working hours من يوم السبت 2 January. والـ orders اللي توصلنا by 2 PM، الـ delivery مالها بعده الـ next day مثل العادة.\n\nBest,\nلاليت\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.081423,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo5toWyZNiddNvNr5Ma",
+   "seconds": 32.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 593,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3893
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c018",
+ "label": "clean",
+ "message_sha256": "1cc5b924ae1cb88e287acf7fbe74bec243f1fbf5c45601e8ed93c6f1e837db66",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:59+00:00"
+}

@@ -1,0 +1,79 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Recipe booklets finished early - iftar on 25 February</subject>\n<body>\nHarish, Dina, Janaki and everyone on the night shift,\n\nYou finished all 8,000 recipe booklets for the supermarket group on 18 February, two days early, with only 40 spoiled sheets. That is excellent work and I am very proud of you. Thank you.\n\nI would like to invite the whole team to iftar in the workshop yard on 25 February at sunset. Your families are welcome too. Please give your names to Dina by 23 February, and tell her how many are coming with you.\n\nJaber\n</body>\n</email>\n<email style=\"msa\">\n<subject>شكر على إنجاز كتيبات الوصفات ودعوة إلى الإفطار</subject>\n<body>\nالزملاء الأعزاء هاريش ودينا وجاناكي وفريق المناوبة الليلية المحترمين،\n\nأسعد الله أوقاتكم بكل خير.\n\nأشكركم على إنجاز 8,000 كتيب وصفات لمجموعة السوبرماركت يوم 18 فبراير، أي قبل الموعد بيومين، ولم يتلف خلال العمل سوى 40 ورقة. هذا عمل متقن، وأنا فخور بكم جميعاً.\n\nويسرني أن أدعو الفريق كله إلى الإفطار في ساحة الورشة يوم 25 فبراير عند غروب الشمس، وأهلاً وسهلاً بعائلاتكم معنا. وتتولى دينا جمع أسماء الحاضرين، فأرجو إبلاغها بها في موعد أقصاه 23 فبراير.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nجابر\n</body>\n</email>\n<email style=\"gulf\">\n<subject>كتيبات الوصفات خلصت قبل وقتها، والفطور عليّ</subject>\n<body>\nهاريش، دينا، جاناكي وكل فريق الشفت الليلي،\n\nخلصتوا 8,000 كتيب وصفات حق مجموعة السوبرماركت يوم 18 فبراير، قبل الموعد بيومين، وما خرب إلا 40 ورقة بس. شغل يبيّض الويه، وأنا وايد فخور فيكم. ما قصرتوا.\n\nوعسب جي أبا أعزمكم كلكم على الفطور في حوش الورشة يوم 25 فبراير وقت أذان المغرب، وهلكم حياهم الله ويانا. دينا بتجمع الأسامي، فخبروها منو بيحضر وياكم، يوم 23 فبراير بالكثير.\n\nتسلمون،\nجابر\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>el recipe booklets khala9at gabel waqt-ha, wel f6oor 3alay</subject>\n<body>\nHarish, Dina, Janaki w kel fareeq el night shift,\n\nkhala9too 8,000 recipe booklets 7ag majmoo3at el supermarket yoom 18 February, gabel el maw3ed b yoomeen, w ma kharab ella 40 sheets bas. shughul ybayye'9 el weyh, w ana waayed fakhoor feekom. ma qa9artoo.\n\nw 3asab chey aba a3zemkom kelkom 3ala el f6oor fee 7oosh el warsheh yoom 25 February waqt athaan el maghreb, w halkom 7ayyaahom allah wiyaana. Dina betejma3 el asaami, fa khabroo-ha mno bey7a'9er wiyaakom, yoom 23 February bel katheer.\n\nteslamoon,\nJaber\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ recipe booklets خلصت قبل الـ deadline، والـ iftar عليّ</subject>\n<body>\nهلا هاريش، دينا، جاناكي وكل الـ night shift،\n\nخلصتوا 8,000 recipe booklets حق الـ supermarket group يوم 18 February، يعني two days early، وما خرب إلا 40 sheets بس. شغل يبيّض الويه، وأنا وايد proud فيكم. ما قصرتوا.\n\nوعسب جي أبا أعزم الـ team كله على iftar في الـ workshop yard يوم 25 February وقت أذان المغرب، والـ families حياهم الله ويانا. دينا بتجمع الأسامي، فخبروها منو بيحضر وياكم، by 23 February بالكثير.\n\nThanks everyone,\nجابر\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052835,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [
+    "tr-c031-arabizi: arabizi row contains 1 Arabic letters (expected none)"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo9msAKsZaP9ndxsv8d",
+   "seconds": 19.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 586,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2465
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.042959,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoBEQNXcggU2F1jtD6D",
+   "seconds": 11.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 2247,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1639
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-c031",
+ "label": "clean",
+ "message_sha256": "b66d26a4b7ced291bbfa48ee802e337bf2aa2a425704d001cbc99d5e68702a89",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:51+00:00"
+}

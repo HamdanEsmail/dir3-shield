@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Mood board approved - next site visit</subject>\n<body>\nHi Elena,\n\nWe love version 3 of the mood board, so please take it as approved. The sage-green palette is just right for the villa, and the rattan dining chairs are my favourite part.\n\nCan we schedule the next site visit? Saturday 23 January 2027 at 10 AM or Sunday 24 January 2027 at 4 PM would both work for us. My wife will join too.\n\nCould the lighting supplier bring some samples that day?\n\nCheers,\nGaurav\n</body>\n</email>\n<email style=\"msa\">\n<subject>اعتماد لوحة التصميم وموعد زيارة الموقع القادمة</subject>\n<body>\nالسيدة إيلينا المحترمة،\n\nيسعدني أن أعتمد النسخة 3 من لوحة التصميم الخاصة بالفيلا. لقد أعجبتنا كثيراً درجات الأخضر المريمي، وكذلك كراسي الطعام المصنوعة من الروطان.\n\nأرجو منكم تحديد موعد زيارة الموقع القادمة، ويناسبنا يوم السبت 23 يناير 2027 الساعة 10 صباحاً أو يوم الأحد 24 يناير 2027 الساعة 4 مساءً. وستنضم إلينا زوجتي في الزيارة.\n\nوهل يمكن لمورّد الإضاءة أن يحضر معه بعض العينات في ذلك اليوم؟\n\nغوراف\n</body>\n</email>\n<email style=\"gulf\">\n<subject>المود بورد معتمد، ونبا موعد لزيارة الموقع</subject>\n<body>\nإيلينا،\n\nالمود بورد النسخة 3 وايد عيبنا، وخلاص معتمد من صوبي. درجات الأخضر المريمي طالعة حلوة، وكراسي الطعام الروطان هي اللي كنا ندورها حق الفيلا.\n\nالحين نبا نرتب وياج زيارة الموقع الياية. شو يناسبج، السبت 23 يناير 2027 الساعة 10 الصبح ولا الأحد 24 يناير 2027 الساعة 4 العصر؟ حرمتي بتكون ويانا بعد.\n\nوشي ثاني، يقدر مورد الإضاءة اييب وياه عينات عسب نشوفها في الفيلا؟\n\nمشكورة،\nغوراف\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>il mood board mo3tamad, w naba maw3id 7ag ziyaarat il mawqi3</subject>\n<body>\nElena,\n\nil mood board version 3 waayid 3yabna, w khalaa9 mo3tamad men 9oobi. darajaat il sage-green 6aal3a 7elwa, w karaasi il 6a3aam il rattan hiya illi kenna ndawwerha 7ag il villa.\n\nil7een naba nrattib wayyaach ziyaarat il mawqi3 il yaaya. shoo ynaasbich, il sabt 23 January 2027 il saa3a 10 AM walla il a7ad 24 January 2027 il saa3a 4 PM? 7ormati bitkoon wayyaana ba3ad.\n\nw shay thaani, yeqdar il lighting supplier yeeyeeb wayyaah samples 3asab nshoofha fil villa?\n\nmashkoora,\nGaurav\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ mood board معتمد، ونبا موعد حق الـ site visit</subject>\n<body>\nهلا إيلينا،\n\nالـ mood board version 3 وايد عيبنا، وخلاص approved من صوبي. الـ sage-green palette طالعة حلوة، والـ rattan dining chairs هي اللي كنا ندورها حق الفيلا.\n\nالحين نبا نرتب وياج الـ next site visit. شو يناسبج، Saturday 23 January 2027 الساعة 10 AM ولا Sunday 24 January 2027 الساعة 4 PM؟ حرمتي بتكون ويانا بعد.\n\nوشي ثاني، يقدر الـ lighting supplier اييب وياه samples عسب نشوفها on site؟\n\nCheers,\nغوراف\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.063919,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo4AznhC2AzSAhtmYpD",
+   "seconds": 23.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 532,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3030
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c015",
+ "label": "clean",
+ "message_sha256": "14255651dce59ca4e57c0ad95e1b96d8b3a486724a4e8087b4b0558fe17041e9",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:27+00:00"
+}

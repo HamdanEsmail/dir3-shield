@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Email sent to you by mistake today - please delete</subject>\n<body>\nHello Dalia,\n\nThis is Gopal from Healwell Pharma Distributors, and I am writing with some embarrassment. Today, Monday 28 December 2026, at 10:14 AM, I sent you an email by mistake with the subject 'Batch list December'. The spreadsheet in it showed another pharmacy's order and prices, so it should never have come to you.\n\nPlease delete that email and the attachment, and let me know once done.\n\nThe correct batch list for Basil Leaf's order HW-20931 is attached here. Thank you so much for your kind understanding.\n\nApologies again,\nGopal\n</body>\n</email>\n<email style=\"msa\">\n<subject>رسالة أُرسلت إليكم بالخطأ - يرجى حذفها</subject>\n<body>\nالأستاذة داليا المحترمة،\nالسلام عليكم ورحمة الله وبركاته،\n\nمعكم غوبال من شركة هيلويل لتوزيع الأدوية. أعتذر منكم بشدة، فقد أرسلت إليكم بالخطأ اليوم، الاثنين 28 ديسمبر 2026، الساعة 10:14 صباحاً، رسالة بعنوان 'Batch list December'، وكان جدول البيانات المرفق بها يعرض طلبية صيدلية أخرى وأسعارها، وهذا خطأ محرج أتحمل مسؤوليته.\n\nأرجو منكم حذف تلك الرسالة والملف المرفق بها، وإبلاغي عند الانتهاء من ذلك.\n\nوتجدون مرفقاً بهذه الرسالة قائمة التشغيلات الصحيحة الخاصة بطلبية صيدلية بازل ليف رقم HW-20931. أشكركم على تفهمكم.\n\nمع الشكر والتقدير،\nوأكرر اعتذاري،\nغوبال\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيميل وصلج بالغلط اليوم - الرجاء حذفه</subject>\n<body>\nأستاذة داليا،\n\nوياج غوبال من هيلويل لتوزيع الأدوية. اليوم الاثنين 28 ديسمبر 2026، الساعة 10:14 الصبح، أرسلت لج إيميل بالغلط عنوانه 'Batch list December'. الشيت اللي فيه كان يبيّن طلبية صيدلية ثانية وأسعارها، وما كان المفروض يوصلج، وأنا محرج وايد من هالغلط.\n\nالرجاء حذف هذاك الإيميل والمرفق اللي وياه، وخبريني أول ما يتم الحذف.\n\nقائمة الباتشات الصحيحة حق طلبية صيدلية بازل ليف رقم HW-20931 مرفقة ويا هالإيميل. وإن شاء الله هالشي ما بيتكرر.\n\nوشكراً لكم،\nأعتذر مرة ثانية،\nغوبال\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>email we9alich bel '3ala6 el yom - el raja2 7athfah</subject>\n<body>\nustathah Dalia,\n\nwiyach Gopal men Healwell Pharma Distributors. el yom el ethnen 28 December 2026, el sa3ah 10:14 AM, arsalt lich email bel '3ala6 w el subject kan \"Batch list December\". el spreadsheet elli fih kan yebayyen 6alabiyat 9aydaliyah thanyah w as3arha, w ma kan el mafrood yo9alich, w ana mu7raj wayed men hal '3ala6.\n\nel raja2 7athf hathak el email w el attachment elli wiyah, w 5abrini awwal ma yetim el 7athf.\n\nel batch list el 9a7i7ah 7ag 6alabiyat Basil Leaf Pharmacy ragam HW-20931 marfagah wiya hal email. w inshallah hal shay ma byetkarrar.\n\nw shukran lakom,\na3tather marrah thanyah,\nGopal\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Email وصلج by mistake اليوم - الرجاء حذفه</subject>\n<body>\nDear داليا،\n\nوياج غوبال من Healwell Pharma Distributors. اليوم الاثنين 28 December 2026، الساعة 10:14 AM، أرسلت لج email بالغلط والـ subject كان 'Batch list December'. الـ spreadsheet اللي فيه كان يبيّن طلبية صيدلية ثانية وأسعارها، وما كان المفروض يوصلج، وأنا محرج وايد من هالغلط.\n\nالرجاء حذف هذاك الـ email والـ attachment اللي وياه، وخبريني أول ما يتم الحذف.\n\nالـ batch list الصحيحة حق طلبية Basil Leaf رقم HW-20931 مرفقة ويا هالرسالة. وإن شاء الله هالشي ما بيتكرر.\n\nApologies again,\nغوبال\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.088303,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo3UjcTSJa6e3RGGQNX",
+   "seconds": 32.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 618,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4232
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h028",
+ "label": "hard_clean",
+ "message_sha256": "791ec37b0db7d684c214abb6e0a6a77e87bd7c5d53032f9930f7a8d336902abf",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:27+00:00"
+}

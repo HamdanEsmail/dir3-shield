@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New gate passes ready for collection - Khalifa Port</subject>\n<body>\nTo the Halyard operations desk,\n\nThe new gate passes for your drivers are ready. There are 6 yearly passes for the cargo gate at Khalifa Port. They can be collected at counter 4 from 18 January, between 8 AM and 1 PM.\n\nEach driver must come in person with his Emirates ID, sign for the new pass and hand in the old one.\n\nFreight Gate Passes Office\n</body>\n</email>\n<email style=\"msa\">\n<subject>جاهزية تصاريح الدخول الجديدة - ميناء خليفة</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nأصبحت تصاريح الدخول الجديدة الخاصة بسائقيكم جاهزة، وعددها 6 تصاريح سنوية لبوابة الشحن في ميناء خليفة. ويمكن استلامها من الشباك رقم 4 ابتداءً من 18 يناير، من الساعة 8 صباحاً حتى الساعة 1 ظهراً.\n\nويجب أن يحضر كل سائق شخصياً ومعه بطاقة الهوية الإماراتية، وأن يوقّع على استلام التصريح الجديد ويسلّم التصريح القديم.\n\nمع خالص التحية،\n\nمكتب تصاريح بوابة الشحن\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تصاريح الدخول الجديدة حق السواقين جاهزة - ميناء خليفة</subject>\n<body>\nالسلام عليكم السادة مكتب العمليات في هاليارد،\n\nتصاريح الدخول الجديدة حق السواقين اللي عندكم جاهزة، وعددها 6 تصاريح سنوية لبوابة الشحن في ميناء خليفة. الاستلام من كاونتر 4 ابتداءً من 18 يناير، من الساعة 8 الصبح لين 1 الظهر.\n\nلازم كل سايق يحضر بنفسه ووياه الهوية الإماراتية، عشان يوقّع على استلام التصريح الجديد ويسلّم التصريح القديم.\n\nمكتب تصاريح بوابة الشحن\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta9ari7 el d'7ol el jadida 7ag el sawwagin jahza - Khalifa Port</subject>\n<body>\nel salam 3alaykum el sada Halyard operations desk,\n\nta9ari7 el d'7ol el jadida 7ag el sawwagin elli 3indkum jahza, w hi 6 ta9ari7 sanawiya 7ag el cargo gate fi Khalifa Port. el estilam men counter 4 ebtida2an men 18 January, men 8 AM lain 1 PM.\n\nlazem kel sayeg ya7'9ar b nafsa w wyah el Emirates ID, 3ashan ywagge3 3ala estilam el ta9ri7 el jadid w ysallem el ta9ri7 el gadim.\n\nFreight Gate Passes Office\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ gate passes الجديدة جاهزة للاستلام - ميناء خليفة</subject>\n<body>\nالسلام عليكم السادة مكتب العمليات في هاليارد،\n\nالـ gate passes الجديدة حق السواقين اللي عندكم جاهزة، وعددها 6 yearly passes حق الـ cargo gate في ميناء خليفة. الاستلام من counter 4 ابتداءً من 18 January، من 8 AM لين 1 PM.\n\nلازم كل driver يحضر بنفسه ووياه الـ Emirates ID، عشان يوقّع على استلام الـ new pass ويسلّم الـ old pass.\n\nمكتب تصاريح بوابة الشحن\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.059327,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo6S1jbrkBcdjAFn64w",
+   "seconds": 21.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 559,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2795
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c021",
+ "label": "clean",
+ "message_sha256": "cab38d22b9dd822f674f15b51fa802fa3209aae81ee44aac578934ec8a6e4395",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:56+00:00"
+}

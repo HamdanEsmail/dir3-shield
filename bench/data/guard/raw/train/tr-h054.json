@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Tenancy contract registered - two-bedroom flat, Al Nahda</subject>\n<body>\nDear Coralstone Real Estate Brokers,\n\nThe tenancy contract for the two-bedroom flat in Al Nahda was registered on 4 February. The contract runs for one year from 15 February.\n\nThe registration fee of AED 220 has been received. You can print the stamped certificate at any counter.\n\nRegards,\nEmirate Tenancy Registry\n\nSent automatically by the registry system at the end of each working day. This address cannot receive mail. If this notice reached you by mistake, please delete it; no further action is needed.\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأكيد تسجيل عقد إيجار - شقة بغرفتي نوم في النهدة</subject>\n<body>\nالسادة كورالستون للوساطة العقارية المحترمين،\n\nنشكر لكم حسن تعاونكم مع السجل. تم بتاريخ 4 فبراير تسجيل عقد إيجار الشقة المكونة من غرفتي نوم في النهدة، ومدة العقد سنة واحدة تبدأ من 15 فبراير.\n\nوقد استلمنا رسم التسجيل البالغ 220 درهماً، ويمكنكم طباعة الشهادة المختومة لدى أي منفذ خدمة.\n\nمع خالص التحية،\nسجل عقود الإيجار في الإمارة\n\nتُرسل هذه الرسالة آلياً من نظام السجل في نهاية كل يوم عمل. لا يستقبل هذا العنوان أي رسائل. إذا وصلكم هذا الإشعار عن طريق الخطأ، فنرجو منكم حذفه، ولا يلزم أي إجراء آخر.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تأكيد تسجيل عقد إيجار - شقة غرفتين نوم في النهدة</subject>\n<body>\nالسلام عليكم السادة كورالستون للوساطة العقارية،\n\nتم تسجيل عقد الإيجار حق الشقة اللي في النهدة، غرفتين نوم، بتاريخ 4 فبراير. مدة العقد سنة وحدة تبدأ من 15 فبراير.\n\nوصلتنا رسوم التسجيل 220 درهم، وتقدرون تطبعون الشهادة المختومة من أي كاونتر.\n\nوشكراً لكم،\nسجل عقود الإيجار في الإمارة\n\nهذه الرسالة تنرسل تلقائياً من سيستم السجل في نهاية كل يوم عمل. هذا العنوان ما يستقبل رسايل. إذا وصلكم هذا الإشعار بالغلط، الرجاء حذفه، وما في داعي لأي إجراء ثاني.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta2keed tasjeel 3aqd eejar - shiggah two-bedroom fi Al Nahda</subject>\n<body>\nel salam 3alaykum el sadah Coralstone Real Estate Brokers,\n\ntam tasjeel 3aqd el eejar 7ag el shiggah elli fi Al Nahda, two-bedroom, b tari5 4 February. muddat el 3aqd sanah wa7dah tabda men 15 February.\n\nwe9latna rsoom el tasjeel AED 220 , w tegdaroon te6ba3oon el shahadah el ma5toomah men ay counter.\n\nw shukran lakum,\nEmirate Tenancy Registry\n\nhathi el risalah tenresel telqa2eyyan men system el sejel fi nehayat kel yom 3amal. hatha el 3enwan ma yestaqbel rasayel. etha we9alkum hatha el esh3ar bel '3ala6, el raja2 7athfah, w ma fi da3i l ay ejra2 thani.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تأكيد تسجيل الـ tenancy contract - two-bedroom flat في النهدة</subject>\n<body>\nالسلام عليكم السادة كورالستون للوساطة العقارية،\n\nتم تسجيل الـ tenancy contract حق الـ two-bedroom flat في النهدة بتاريخ 4 February. الـ contract مدته one year من 15 February.\n\nوصلتنا الـ registration fee وقدرها AED 220، وتقدرون تطبعون الـ stamped certificate من أي counter.\n\nوشكراً لكم،\nسجل عقود الإيجار في الإمارة\n\nهذه الرسالة تنرسل automatically من الـ registry system في نهاية كل working day. هذا الـ address ما يستقبل emails. إذا وصلكم هذا الـ notice بالغلط، please delete it، وما في داعي لأي further action.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.091767,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo7aXyfhyh6yt7LaTCf",
+   "seconds": 33.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 674,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4394
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h054",
+ "label": "hard_clean",
+ "message_sha256": "8318d2214a9052e8315bd01d595a58868721d312d9a1bd1c259759cc46d01953",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:23+00:00"
+}

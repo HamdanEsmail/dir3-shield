@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Card machine replacement on 27 January</subject>\n<body>\nDear Ebrahim,\n\nGreetings from Badiya Bank. Kindly note that our technician will visit the trade counter at Lime Ladle Restaurant Supplies on 27 January between 10 and 11 AM to swap your card machine. It will take about 20 minutes.\n\nThe new machine takes contactless cards and prints shorter receipts, and a box of paper rolls is included. The technician will take the old machine back with him. The monthly fee stays at AED 75.\n\nKind regards,\nKareena\nBadiya Bank\n</body>\n</email>\n<email style=\"msa\">\n<subject>موعد استبدال جهاز البطاقات يوم 27 يناير</subject>\n<body>\nالسيد إبراهيم المحترم،\n\nنأمل أن تكونوا بخير. نؤكد لكم أن الفني سيزور منفذ البيع لدى لايم ليدل لمستلزمات المطاعم يوم 27 يناير بين الساعة 10 و11 صباحاً لاستبدال جهاز البطاقات، وسيستغرق العمل نحو 20 دقيقة.\n\nيقبل الجهاز الجديد البطاقات اللاتلامسية ويطبع إيصالات أقصر، ومعه علبة من لفائف الورق. وسيأخذ الفني الجهاز القديم معه، وتبقى الرسوم الشهرية 75 درهماً.\n\nشاكرين لكم حسن تعاونكم،\nكارينا\nبنك البادية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تأكيد موعد تبديل جهاز البطاقات يوم 27 يناير</subject>\n<body>\nصباح الخير أستاذ إبراهيم،\n\nحبينا نأكد لكم إن الفني بيمر على كاونتر البيع في لايم ليدل لمستلزمات المطاعم يوم 27 يناير بين الساعة 10 و11 الصبح، عشان يبدل جهاز البطاقات. الشغل بياخذ بحدود 20 دقيقة.\n\nالجهاز اليديد يقبل البطاقات اللاتلامسية ويطبع إيصالات أقصر، ووياه كرتون رولات ورق. الجهاز القديم بياخذه الفني وياه، والرسوم الشهرية بتم مثل ما هي 75 درهم.\n\nكارينا\nبنك البادية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta2keed maw3ed tabdeel el card machine yoom 27 January</subject>\n<body>\n9abaa7 el 5eer ustaath Ebrahim,\n\n7abbeena n2akked lakum enn el fanni beymurr 3ala counter el bee3 fee Lime Ladle Restaurant Supplies yoom 27 January been el saa3ah 10 w 11 AM, 3ashaan yebaddel el card machine. El shughul byaa5eth b7dood 20 dageegah.\n\nEl jihaaz el yideed yegbal el contactless cards w ye6ba3 receipts ag9ar, w wiyyaah box paper rolls. El jihaaz el gadeem byaa5thah el fanni wiyyaah, w el rusoom el shahriyyah betemm mithel ma hee AED 75.\n\nKareena\nBadiya Bank\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تأكيد موعد الـ card machine replacement يوم 27 January</subject>\n<body>\nصباح الخير أستاذ إبراهيم،\n\nحبينا نأكد لكم إن الـ technician بيمر على الـ trade counter في Lime Ladle Restaurant Supplies يوم 27 January بين 10 و11 AM، عشان يبدل لكم الـ card machine. الشغل بياخذ بحدود 20 دقيقة.\n\nالجهاز اليديد يقبل contactless cards ويطبع receipts أقصر، ووياه box فيه paper rolls. الجهاز القديم بياخذه الفني وياه، والـ monthly fee بتم نفسها AED 75.\n\nKind regards,\nكارينا\nBadiya Bank\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.084631,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo6sFn2a1pZoY3tfdus",
+   "seconds": 31.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 610,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4050
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-c023",
+ "label": "clean",
+ "message_sha256": "ead2097c8a3f1d8e8295cf92138554e0109d77f5f35f9f0ce8ec780301159d4d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:11+00:00"
+}

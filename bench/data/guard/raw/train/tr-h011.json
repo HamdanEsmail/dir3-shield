@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Kitchen is available on 20 January after all</subject>\n<body>\nHi Aisha,\n\nPlease ignore my email from Sunday, 27 December 2026, about the venue kitchen being closed for the corporate breakfast. The renovation has been postponed to February. I am sorry for the confusion.\n\nJuniper Table can use our kitchen at Jadeite Conference Centre from 5 AM as originally planned, so you do not need to bring your mobile kitchen truck. The breakfast itself has not changed: 120 guests on Wednesday 20 January 2027 at 7:30 AM in the Garden Hall.\n\nBest,\nAzza\n</body>\n</email>\n<email style=\"msa\">\n<subject>مطبخ المركز متاح لفطور يوم 20 يناير</subject>\n<body>\nالفاضلة عائشة المحترمة،\nتحية طيبة وبعد،\n\nأرجو منكم تجاهل رسالتي المرسلة يوم الأحد 27 ديسمبر 2026 بشأن إغلاق مطبخ المركز خلال فطور الشركات، فقد تأجلت أعمال تجديد المطبخ إلى شهر فبراير. وأعتذر لكم عن هذا الإرباك.\n\nيمكن لفريق جونيبر تيبل استخدام المطبخ في مركز جاديت للمؤتمرات ابتداءً من الساعة 5 صباحاً كما كان مقرراً في الأصل، ولا حاجة إلى إحضار شاحنة المطبخ المتنقل. أما موعد الفطور فلم يتغير: 120 ضيفاً يوم الأربعاء 20 يناير 2027 الساعة 7:30 صباحاً في قاعة الحديقة.\n\nعزة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>المطبخ بيكون مفتوح يوم 20 يناير</subject>\n<body>\nهلا عائشة، شحالج؟\n\nالسموحة منج، تجاهلي إيميلي اللي طرشته يوم الأحد 27 ديسمبر 2026 عن تسكير مطبخ المركز وقت ريوق الشركات. تجديد المطبخ تأجل لشهر فبراير، والسموحة مرة ثانية على اللخبطة.\n\nالحين تقدرون في جونيبر تيبل تستخدمون مطبخنا في مركز جاديت للمؤتمرات من الساعة 5 الصبح مثل ما كنا متفقين من الأول، وما في داعي تييبون تراك المطبخ المتنقل. والريوق على حاله: 120 ضيف يوم الأربعاء 20 يناير 2027 الساعة 7:30 الصبح في قاعة الحديقة.\n\nتسلمين،\nعزة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Il ma6ba5 bykoon maftoo7 yoom 20 January</subject>\n<body>\nHala Aisha, sh7aalich?\n\nIl samoo7a minnich, tajaahalay il email illi 6arrashteh yoom il a7ad 27 December 2026 3an taskeer ma6ba5 il markaz wagt ryoog il sharikaat. Tajdeed il ma6ba5 t2ajjal 7ag February, wil samoo7a marreh thaanyeh 3ala il la5ba6eh.\n\nIl7een tegdaroon fi Juniper Table testa5dimoon ma6ba5na fi Jadeite Conference Centre men il saa3a 5 AM mithel ma kinna mittafgeen men il awwal, w ma fi daa3i tyeeboon il mobile kitchen truck. Wil ryoog 3ala 7aaleh: 120 guests yoom il arbi3a 20 January 2027 il saa3a 7:30 AM fi il Garden Hall.\n\nTislameen,\nAzza\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ kitchen بيكون available يوم 20 January</subject>\n<body>\nهلا عائشة، شحالج؟\n\nالسموحة منج، please ignore الـ email اللي طرشته لج يوم الأحد 27 December 2026 عن تسكير مطبخ الـ venue وقت الـ corporate breakfast. الـ renovation تأجل لشهر February، والسموحة مرة ثانية على اللخبطة.\n\nالحين تقدرون في جونيبر تيبل تستخدمون مطبخنا في مركز جاديت للمؤتمرات من الساعة 5 AM مثل ما كنا متفقين من الأول، وما تحتاجون تييبون الـ mobile kitchen truck. والريوق على حاله: 120 guests يوم الأربعاء 20 January 2027 الساعة 7:30 AM في الـ Garden Hall.\n\nتسلمين،\nعزة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.063663,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17XMCjVVYquZqFQ4g",
+   "seconds": 23.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 668,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2990
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h011",
+ "label": "hard_clean",
+ "message_sha256": "10c0b92efd5e4ab39b661008ef5b00fe5da9cd3fb2743f46c0dc9f8ebc2ec39e",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:10:45+00:00"
+}

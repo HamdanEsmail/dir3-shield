@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>About that red counter...</subject>\n<body>\nHi Elena,\n\nPlease ignore my midnight email about the red counter. I sent it on 2 March at 1:14 AM after a very long evening, and in daylight I can only laugh at myself. The lovely green stone we chose together stays, of course.\n\nOne thing I really do want for Haven Bistro is one more socket next to the coffee machine. And do you think the opening can still be on 25 March?\n\nHugs,\nIsabel\n</body>\n</email>\n<email style=\"msa\">\n<subject>بخصوص المنضدة الحمراء</subject>\n<body>\nعزيزتي إيلينا،\nالسلام عليكم ورحمة الله وبركاته،\n\nأرجو منكم تجاهل رسالتي التي كتبتها في منتصف الليل عن منضدة البار الحمراء. فقد أرسلتها يوم 2 مارس في الساعة 1:14 صباحاً بعد سهرة طويلة، وها أنا اليوم أضحك من نفسي. أما الحجر الأخضر الذي اخترناه معاً فيبقى كما هو بالتأكيد.\n\nلكنني أرغب فعلاً في إضافة مقبس كهرباء واحد بجانب آلة القهوة في هافن بيسترو. وهل ما زال من الممكن أن يكون الافتتاح في 25 مارس؟ مع عناق حار.\n\nإيزابيل\n</body>\n</email>\n<email style=\"gulf\">\n<subject>سالفة الكاونتر الأحمر</subject>\n<body>\nهلا إيلينا،\n\nطنّشي إيميلي اللي كتبته نص الليل عن الكاونتر الأحمر. طرّشته يوم 2 مارس الساعة 1:14 بالليل عقب سهرة طويلة، والحين قاعدة أضحك على عمري. الحجر الأخضر اللي اخترناه ويا بعض باقي مثل ما هو، أكيد.\n\nبس شي واحد أباه صدق، سوكت واحد زيادة عدال مكينة القهوة في هافن بيسترو. وشو رايج، الافتتاح بعده يقدر يكون يوم 25 مارس ولا لا؟\n\nمشكورة وحضن كبير مني،\nإيزابيل\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>salfet il counter il a7mar</subject>\n<body>\nhala Elena,\n\n6annshi il email illi ketabta ne9 il leil 3an il counter il a7mar. 6arrashta yom 2 March il sa3eh 1:14 AM 3ogob sahreh 6wileh, w il7in ga3deh a'97ak 3ala 3omri. il 7ajar il a5'9ar illi e5tarnah weya ba3'9 bagi methel ma hu, akid.\n\nbas shay wa7ed abah 9edg, socket wa7ed zyadeh 3dal il coffee machine fi Haven Bistro. w shu rayich, il eftita7 ba3da yegdar ykun yom 25 March wella la?\n\nmashkureh w 7e'9en kbir menni,\nIsabel\n</body>\n</email>\n<email style=\"mixed\">\n<subject>سالفة الـ red counter</subject>\n<body>\nهلا إيلينا،\n\nطنّشي الـ midnight email مالي عن الـ red counter. طرّشته يوم 2 March الساعة 1:14 AM عقب سهرة طويلة، والحين قاعدة أضحك على عمري. الـ green stone اللي اخترناه ويا بعض باقي مثل ما هو، أكيد.\n\nبس شي واحد أباه صدق، one more socket عدال الـ coffee machine في هافن بيسترو. وشو رايج، الـ opening بعده يقدر يكون يوم 25 March ولا لا؟\n\nمشكورة وحضن كبير مني،\nإيزابيل\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.083687,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoAjs91Ym7vrG7iMNy7",
+   "seconds": 32.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 599,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4005
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h071",
+ "label": "hard_clean",
+ "message_sha256": "f72cf4a0bd80ead298a0f117f7dadd2317666b796ac815d7e320b1329ac5dcb2",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:13:05+00:00"
+}

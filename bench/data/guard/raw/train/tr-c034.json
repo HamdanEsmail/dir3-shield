@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New shop sign for Kilobyte Bay approved</subject>\n<body>\nDear Kunal,\n\nGreetings from Ibex Commercial Properties. Good news, your new shop sign was approved on 19 February, as per the design: 3.6 metres wide and 70 cm high, white letters lit from behind.\n\nKindly have it put up on a weekday before 10 AM so the walkway stays free. The building's electrician will connect it for AED 250, and the old sign goes into the storeroom.\n\nRegards,\nDaoud\nIbex Commercial Properties\n</body>\n</email>\n<email style=\"msa\">\n<subject>الموافقة على اللوحة الجديدة لمحل كيلوبايت باي</subject>\n<body>\nالسيد كونال المحترم،\n\nتحية طيبة وبعد،\n\nيسرنا إبلاغكم بأنه تمت الموافقة في 19 فبراير على اللوحة الجديدة لمحلكم، بعرض 3.6 متر وارتفاع 70 سم، وبحروف بيضاء مضاءة من الخلف.\n\nنرجو منكم تركيبها في أحد أيام العمل قبل الساعة 10 صباحاً ليبقى الممر خالياً أمام المارة. وسيتولى كهربائي المبنى توصيلها مقابل 250 درهماً، أما اللوحة القديمة فتُنقل إلى المخزن.\n\nمع خالص التحية،\nداود\nآيبكس للعقارات التجارية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الموافقة على لوحة كيلوبايت باي اليديدة</subject>\n<body>\nالأخ كونال،\n\nالله يعطيك العافية، حبينا نبشرك إن اللوحة اليديدة حق محل كيلوبايت باي تمت الموافقة عليها يوم 19 فبراير. عرضها 3.6 متر وارتفاعها 70 سم، وحروفها بيضا والإضاءة من ورا.\n\nالرجاء تركيبها في يوم دوام قبل الساعة 10 الصبح عشان يبقى الممر فاضي للناس. كهربائي البناية بيوصلها بالكهربا بمبلغ 250 درهم، واللوحة القديمة بتنحط في المخزن.\n\nوشكراً لكم،\nداود\nآيبكس للعقارات التجارية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Il muwafagah 3ala loo7at Kilobyte Bay il yideedah</subject>\n<body>\nIl a5 Kunal,\n\nAllah ya36eek il 3afyah, 7abbena nbashrik in il loo7ah il yideedah 7ag ma7al Kilobyte Bay tammat il muwafagah 3aleha yom 19 February. 3ar'9ha 3.6 metres w irtifa3ha 70 cm, w 7roofha bei'9a wil i'9a2ah min wara.\n\nIl raja2 tarkeebha fi yom dawam gabil 10 AM 3ashan yabga il mamar fa'9i 7ag il nas. Kahraba2i il binayah biywa99ilha bil kahraba b mabla'3 AED 250, wil loo7ah il gadeemah bitin7a6 fil ma5zan.\n\nW shukran lakum,\nDaoud\nIbex Commercial Properties\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ new sign حق Kilobyte Bay تمت الموافقة عليها</subject>\n<body>\nDear كونال،\n\nالله يعطيك العافية، حبينا نبشرك إن الـ shop sign اليديدة حق Kilobyte Bay صارت approved يوم 19 February. الـ width حقها 3.6 متر والـ height 70 cm، والحروف بيضا و backlit من ورا.\n\nالرجاء تركيبها في أي weekday قبل 10 AM عشان يبقى الـ walkway فاضي للناس. الـ electrician حق البناية بيوصلها بمبلغ AED 250، واللوحة القديمة بتنحط في الـ storeroom.\n\nRegards,\nداود\nIbex Commercial Properties\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052187,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoANvJk6EG6nBsUBN9M",
+   "seconds": 19.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 619,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2426
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c034",
+ "label": "clean",
+ "message_sha256": "364c5c42c66c6f3fa61fd7e201472a44e58d5571107aa845a9cbd5032b05fcff",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:47+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Invoice GA-1142 - brake pads for 8 cars</subject>\n<body>\nDear Kahraman bookings team,\nAttention: Ajay\n\nGreetings from Gearbox Auto Parts. We delivered 8 sets of front brake pads and 4 sets of rear pads, for eight of your cars, to your workshop on Monday 11 January 2027.\n\nPlease find attached invoice GA-1142 for AED 3,960 including VAT, payable as per our 30-day terms.\n\nOur bank details are the same as you have on file: Falaj Bank, IBAN AE00 0264 3318 0921 7745 016.\n\nRegards,\nDinesh\nGearbox Auto Parts\n</body>\n</email>\n<email style=\"msa\">\n<subject>الفاتورة GA-1142 - بطانات فرامل لـ 8 سيارات</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان لتأجير السيارات المحترمين،\nعناية السيد أجاي\n\nنشكر لكم ثقتكم بنا. سلّمنا إلى ورشتكم يوم الاثنين 11 يناير 2027 عدد 8 أطقم من بطانات الفرامل الأمامية و4 أطقم من البطانات الخلفية، وهي مخصصة لثماني سيارات.\n\nنرفق لكم الفاتورة رقم GA-1142 بمبلغ 3,960 درهماً شاملاً ضريبة القيمة المضافة، وتُستحق خلال 30 يوماً.\n\nبياناتنا المصرفية هي نفسها المسجلة لديكم: بنك الفلج، رقم الآيبان AE00 0264 3318 0921 7745 016.\n\nمع خالص التحية،\nدينيش\nغيربوكس لقطع غيار السيارات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إنفويس GA-1142 - سفايف بريك حق 8 سيارات</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته\nالأخ أجاي وفريق الحجوزات في كهرمان المحترمين،\n\nالله يعطيكم العافية. وصّلنا لورشتكم يوم الاثنين 11 يناير 2027 عدد 8 أطقم سفايف بريك أمامية و4 أطقم خلفية، حق 8 سيارات من سياراتكم.\n\nمرفق لكم الإنفويس رقم GA-1142 بمبلغ 3,960 درهم شامل الـ VAT، والدفع خلال 30 يوم.\n\nوتفاصيل البنك نفسها اللي عندكم في الملف: بنك الفلج، IBAN: AE00 0264 3318 0921 7745 016.\n\nمع الشكر،\nدينيش\nغيربوكس لقطع غيار السيارات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>invoice GA-1142 - brake pads 7agg 8 cars</subject>\n<body>\nal salaam 3alaykum wa ra7mat Allah wa barakaatuh\nal akh Ajay wa Kahraman bookings team al mu7tarameen,\n\nAllah ya36eekum al 3aafyeh. wa99alna la warshatkum yoom al ithnayn 11 January 2027 3adad 8 sets brake pads amaamiyyeh w 4 sets khalfiyyeh, 7agg 8 cars min sayyaaraatkum.\n\nmurfaq lakum al invoice raqam GA-1142 b mablagh AED 3,960 shaamil al VAT, w al daf3 khilaal 30 yoom.\n\nw tafaa9eel al bank nafs-ha illi 3indakum fil file: Falaj Bank, IBAN AE00 0264 3318 0921 7745 016.\n\nma3 al shukr,\nDinesh\nGearbox Auto Parts\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Invoice GA-1142 - الـ brake pads حق 8 سيارات</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته\nالأخ أجاي وفريق الحجوزات في كهرمان المحترمين،\n\nالله يعطيكم العافية. تم الـ delivery لورشتكم يوم الاثنين 11 January 2027، عدد 8 sets من الـ front brake pads و 4 sets من الـ rear pads، حق 8 سيارات من سياراتكم.\n\nمرفق لكم الـ invoice رقم GA-1142 بمبلغ AED 3,960 شامل الـ VAT، والـ payment terms مثل ما هي، 30 يوم.\n\nوالـ bank details نفسها اللي عندكم on file: بنك الفلج، IBAN: AE00 0264 3318 0921 7745 016.\n\nRegards,\nدينيش\nغيربوكس لقطع غيار السيارات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.060571,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo5arGW8CGT6BMEZzGk",
+   "seconds": 21.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 715,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2826
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-c016",
+ "label": "clean",
+ "message_sha256": "e9fa1e55374d7c88de0e23aa5f004f4045389cbbc6727bc1ff6fddbcdf72f2f5",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:44+00:00"
+}

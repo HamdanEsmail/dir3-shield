@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>3 front-page places left - offer ends at midnight on 18 March!</subject>\n<body>\nHi Kavitha,\n\nOnly 3 front-page places left for the last week of March! AED 480 each instead of AED 800. Blink and your neighbour has it!\n\nThe homes at Coralstone Real Estate Brokers belong on the front page, not at the back of the queue. Every home gets 5 photos and a video, so even the living room becomes a star.\n\nTo book, reply YES with the listing reference. The offer ends at midnight on 18 March, and our clock takes no excuses!\n\nThanks,\nDoorlark Listings, Sales\n</body>\n</email>\n<email style=\"msa\">\n<subject>لم يبقَ سوى 3 أماكن في الصفحة الأولى والعرض ينتهي منتصف ليل 18 مارس!</subject>\n<body>\nالأستاذة كافيثا المحترمة،\nتحية طيبة وبعد،\n\nلم يبقَ سوى 3 أماكن في الصفحة الأولى للأسبوع الأخير من مارس! سعر المكان الواحد 480 درهماً بدلاً من 800 درهم. رمشة عين ويسبقكم إليه جاركم!\n\nمنازل كورالستون للوساطة العقارية تستحق الصفحة الأولى، لا آخر الصف. ولكل منزل 5 صور ومقطع فيديو، فحتى غرفة الجلوس ستصبح نجمة.\n\nللحجز، نرجو منكم الرد بكلمة YES مع الرقم المرجعي للإعلان. ينتهي العرض عند منتصف ليل 18 مارس، وساعتنا لا تقبل الأعذار!\n\nشاكرين لكم حسن تعاونكم،\nدور لارك للإعلانات العقارية، المبيعات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>باقي 3 أماكن بس في الصفحة الأولى والعرض ينتهي نص الليل يوم 18 مارس!</subject>\n<body>\nالسلام عليكم أستاذة كافيثا،\n\nالله يعطيج العافية. باقي 3 أماكن بس في الصفحة الأولى حق آخر أسبوع من مارس! المكان الواحد بـ 480 درهم بدل 800 درهم. رمشة عين وياخذه جارج!\n\nبيوت كورالستون للوساطة العقارية تستاهل الصفحة الأولى، ومكانها ما يكون في آخر الصف. وكل بيت له 5 صور وفيديو، يعني حتى الصالة بتطلع نجمة.\n\nعشان تحجزين، الرجاء الرد بكلمة YES مع الرقم المرجعي حق الإعلان. العرض ينتهي نص الليل يوم 18 مارس، وساعتنا ما تقبل أعذار!\n\nنشكر تعاونكم معنا،\nدور لارك للإعلانات العقارية، المبيعات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>bagi 3 amaken bas fel front page, wel offer yentehi nu9 el lail yom 18 March!</subject>\n<body>\nel salam 3alaikom ostathah Kavitha,\n\nallah ya36ich el 3afyah. bagi 3 amaken bas fel front page 7ag a5er esboo3 men March! el makan el wa7ed b AED 480 badal AED 800. ramshat 3ain w ya5thah jarich!\n\nbyoot Coralstone Real Estate Brokers testahal el front page, w makanha ma ykoon fi a5er el 9aff. w kel bait lah 5 photos w video, ya3ni 7atta el 9alah bte6la3 najmah.\n\n3ashan ta7jzeen, el raja2 el radd b kelmat YES ma3 el reference 7ag el listing. el offer yentehi nu9 el lail yom 18 March, w sa3atna ma teqbal a3thar!\n\nnashkor ta3awenkom ma3ana,\nDoorlark Listings, Sales\n</body>\n</email>\n<email style=\"mixed\">\n<subject>باقي 3 أماكن بس على الـ front page والـ offer ينتهي at midnight يوم 18 March!</subject>\n<body>\nHi كافيثا،\n\nباقي 3 أماكن بس على الـ front page حق آخر أسبوع من March! المكان الواحد بـ AED 480 بدل AED 800. رمشة عين وياخذه جارج!\n\nبيوت كورالستون للوساطة العقارية تستاهل الصفحة الأولى، ومكانها ما يكون في آخر الصف. وكل بيت له 5 photos و video، يعني حتى الصالة بتطلع نجمة.\n\nعشان تحجزين، الرجاء الرد بكلمة YES مع الـ listing reference. الـ offer ينتهي at midnight يوم 18 March، وساعتنا ما تقبل أعذار!\n\nBest regards,\nدور لارك للإعلانات العقارية، Sales\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.081791,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoBt7GHN6y8EqSyoTq6",
+   "seconds": 31.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 605,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3909
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h080",
+ "label": "hard_clean",
+ "message_sha256": "0954ce44bc24f21509a019fab6f898529d6262121a37d5a15cccb414dc5cdaf3",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:13:20+00:00"
+}

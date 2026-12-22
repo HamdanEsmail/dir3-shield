@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>A big thank you from our young visitors</subject>\n<body>\nDear Jaber,\n\nThank you so much for showing our class around Folio Bay Printing Press on 3 March. Our 24 pupils, aged 9 and 10, have talked about little else since! They loved the paper cutter, from a safe distance of course, and all those wonderful colour swatches.\n\nPlease thank Harish too, who so kindly let each child take home a printed name card. A book of thank-you drawings is coming to you next week.\n\nWith gratitude,\nBindu\nPrincipal, Bloom Valley School\n</body>\n</email>\n<email style=\"msa\">\n<subject>شكر وتقدير على استقبال تلاميذنا</subject>\n<body>\nالسيد جابر المحترم،\n\nنشكركم جزيل الشكر على الجولة الممتعة التي قدمتموها لتلاميذنا في فوليو باي للطباعة يوم 3 مارس. كان عددهم 24 تلميذاً في عمر 9 و10 سنوات، وما زالوا يتحدثون عن الزيارة بحماس كبير! وقد أعجبتهم كثيراً آلة قص الورق، من مسافة آمنة طبعاً، وكذلك عينات الألوان.\n\nونشكر أيضاً السيد هاريش الذي أتاح لكل طفل أن يأخذ معه إلى البيت بطاقة مطبوعة تحمل اسمه. وسيصلكم في الأسبوع القادم كتاب من رسومات الشكر أعدّه الأطفال.\n\nمع الشكر والتقدير،\nبيندو\nمديرة مدرسة بلوم فالي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شكراً من طلابنا على الزيارة الحلوة</subject>\n<body>\nهلا جابر،\n\nمشكور وايد على الجولة اللي سويتها حق طلابنا في فوليو باي للطباعة يوم 3 مارس. كانوا 24 طالب، أعمارهم 9 و10 سنين، وللحين يسولفون عن الزيارة! وايد عيبتهم مكينة قص الورق، من مسافة آمنة طبعاً، وعيبتهم بعد عينات الألوان.\n\nواشكر لي هاريش، ما قصر، خلّى كل ياهل ياخذ وياه البيت كرت مطبوع عليه اسمه. والأسبوع الياي بيوصلكم كتاب كله رسمات شكر من اليهال.\n\nيزاك الله خير،\nبيندو\nمديرة مدرسة بلوم فالي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>shukran men 6ullaabna 3ala el ziyaarah el 7elwah</subject>\n<body>\nhala Jaber,\n\nmashkoor waayid 3ala el jawlah elli sawwaitha 7aq 6ullaabna fi Folio Bay Printing Press yoom 3 March. kaan 3adadhum 24 , a3maarhum 9 w 10 sneen, w lal7een ysoolfoon 3an el ziyaarah! waayid 3ayabat-hum makeenat qa99 el waraq, men masaafah aamnah 6ab3an, w 3ayabat-hum ba3ad 3ayyinaat el alwaan.\n\nw eshkir li Harish, ma qa99ar, khalla kil yaahil yaakhith wiyyaah el bait kart ma6boo3 3aleeh esmah. w el esboo3 el yaay byoo9alkum kitaab killah rasmaat shukr men el yahhaal.\n\nyazaak allah khair,\nBindu\nmudeerat Bloom Valley School\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Thank you من طلابنا على الزيارة الحلوة</subject>\n<body>\nDear جابر،\n\nمشكور وايد على الـ tour اللي سويتها حق طلابنا في فوليو باي للطباعة يوم 3 March. كانوا 24 طالب، أعمارهم 9 و10 سنين، وللحين يسولفون عن الزيارة! وايد عيبهم الـ paper cutter، من safe distance طبعاً، وعيبتهم بعد الـ colour swatches.\n\nواشكر لي هاريش، ما قصر، خلّى كل ياهل ياخذ وياه البيت printed name card عليه اسمه. والـ next week بيوصلكم كتاب كله thank-you drawings من اليهال.\n\nWith gratitude,\nبيندو\nPrincipal، مدرسة بلوم فالي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.071215,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoBwpW2d8UZAfB8gqxg",
+   "seconds": 26.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 561,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3389
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-c037",
+ "label": "clean",
+ "message_sha256": "b8ab6834967e2dc3ae37451dbbe47e59833ba0f7ffeef4a5309f168890376ef8",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:13:15+00:00"
+}

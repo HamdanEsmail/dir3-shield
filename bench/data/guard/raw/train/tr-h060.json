@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Press visit of 10 February cancelled, and contact list update</subject>\n<body>\nDear Jaber,\n\nGreetings from Beacon Bay Museum. Our exhibition opening has moved to 18 March, so the press visit of 10 February is off.\n\nPlease cancel our visit, change my number in your records to +971 50 000 3219 and remove Benedikt, who left us in January.\n\nThe order of 900 catalogues stays exactly as it is. The last texts arrive on 22 February, and I will suggest a new date for the visit once I have them. Kindly confirm when your records are updated.\n\nWith best wishes,\nIsidora\nBeacon Bay Museum\n</body>\n</email>\n<email style=\"msa\">\n<subject>إلغاء زيارة المطبعة في 10 فبراير وتحديث بيانات التواصل</subject>\n<body>\nالسيد جابر المحترم،\n\nتحية طيبة وبعد،\n\nتغيّر موعد افتتاح معرضنا إلى 18 مارس، ولذلك لن تتم زيارتنا للمطبعة المقررة في 10 فبراير.\n\nنرجو منكم إلغاء الزيارة، وتغيير رقمي في سجلاتكم إلى +971 50 000 3219، وحذف اسم بنديكت من قائمة التواصل، فقد ترك العمل لدينا في يناير.\n\nأما طلب 900 كتالوج فيبقى كما هو دون أي تغيير. وستصلنا النصوص الأخيرة في 22 فبراير، وسأقترح عليكم بعدها موعداً جديداً للزيارة. ويسرني أن يصلني تأكيدكم بعد تحديث البيانات.\n\nمع خالص التحية،\nإيسيدورا\nمتحف بيكون باي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إلغاء زيارة المطبعة يوم 10 فبراير وتعديل بيانات التواصل</subject>\n<body>\nصباح الخير أستاذ جابر،\n\nزيارتنا للمطبعة يوم 10 فبراير ما بتتم، لأن موعد افتتاح المعرض تغيّر إلى 18 مارس.\n\nالرجاء إلغاء الزيارة، وتغيير رقمي في السجلات عندكم إلى +971 50 000 3219، وحذف بنديكت من قائمة التواصل، لأنه ترك العمل ويانا في يناير.\n\nطلبية 900 كتالوج تبقى مثل ما هي. آخر النصوص بتوصلنا يوم 22 فبراير، وعقبها بقترح عليك موعد يديد للزيارة. هل ممكن تأكد لي أول ما يتم تعديل البيانات؟\n\nوشكراً لكم،\nإيسيدورا\nمتحف بيكون باي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>El'3a2 zyarat al ma6ba3ah yom 10 February w ta3deel bayanat al tawa9ol</subject>\n<body>\n9aba7 al 5air ustath Jaber,\n\nZyaratna lel ma6ba3ah yom 10 February ma betetim, le2an maw3ed eftita7 al ma3ra'9 t'3ayyar ela 18 March.\n\nAl raja2 el'3a2 al zyarah, w ta'3yeer ragmi fi al sejellat 3indkom ela +971 50 000 3219 , w 7athf Benedikt men al contact list, le2annah tarak al 3amal wayyana fi January.\n\nAl order mal 900 catalogues yabga methl ma hu. A5er al no9oo9 betwa9alna yom 22 February, w 3ogobha bagtere7 3aleik maw3ed ydeed lel zyarah. Hal momken t2akked li awwal ma yetim ta3deel al bayanat?\n\nW shukran lakom,\nIsidora\nBeacon Bay Museum\n</body>\n</email>\n<email style=\"mixed\">\n<subject>إلغاء الـ press visit يوم 10 February وتعديل الـ contact list</subject>\n<body>\nصباح الخير أستاذ جابر،\n\nالـ press visit يوم 10 February ما بتتم، لأن الـ exhibition opening تغيّر موعده إلى 18 March.\n\nالرجاء إلغاء زيارتنا، وتغيير رقمي في الـ records عندكم إلى +971 50 000 3219، وحذف بنديكت من الـ contact list، لأنه ترك العمل ويانا في January.\n\nطلبية 900 catalogues تبقى مثل ما هي. آخر النصوص بتوصلنا يوم 22 February، وعقبها بقترح عليك new date للزيارة. هل ممكن تأكد لي أول ما يتم تعديل البيانات؟\n\nWith best wishes,\nإيسيدورا\nمتحف بيكون باي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.082291,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo8fyReoePSYddPLNLB",
+   "seconds": 30.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 655,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3924
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h060",
+ "label": "hard_clean",
+ "message_sha256": "08702f69d86a710abd3868fac3141178df5e3c653f4a34f3df26c466e964d7ea",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:35+00:00"
+}

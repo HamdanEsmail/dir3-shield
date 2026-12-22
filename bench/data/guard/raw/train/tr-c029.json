@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Permit question - flat in Al Nahda</subject>\n<body>\nDear Elena,\n\nThank you for your question about the small flat in Al Nahda. Painting, new cupboards and floor tiles do not need a permit.\n\nMoving the kitchen wall does need one. Please include a drawing signed by an engineer with the application. The review takes 5 working days.\n\nYou can apply at our counter, which is open from 8 AM to 1 PM. No booking is needed.\n\nRegards,\nKhawla\nFit-Out Permits Desk\n</body>\n</email>\n<email style=\"msa\">\n<subject>استفساركم عن تصاريح الأعمال في شقة النهدة</subject>\n<body>\nالسيدة إيلينا المحترمة،\nالسلام عليكم ورحمة الله وبركاته،\n\nنشكركم على استفساركم بشأن الشقة الصغيرة في النهدة. لا تحتاج أعمال الطلاء وتركيب الخزائن الجديدة وبلاط الأرضيات إلى تصريح.\n\nأما نقل جدار المطبخ فيتطلب تصريحاً، ويُرفق بالطلب مخطط موقّع من مهندس. وتستغرق المراجعة 5 أيام عمل.\n\nيمكنكم تقديم الطلب لدى مكتب الاستقبال من الساعة 8 صباحاً حتى 1 ظهراً، دون الحاجة إلى حجز موعد.\n\nمع الشكر والتقدير،\nخولة\nمكتب تصاريح أعمال التجهيز\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تصاريح الشغل في شقة النهدة</subject>\n<body>\nالسلام عليكم أستاذة إيلينا،\n\nبخصوص سؤالج عن الشقة الصغيرة في النهدة، الصبغ والكبتات اليديدة وبلاط الأرضية ما يحتاج لها تصريح.\n\nأما نقل جدار المطبخ فلازم له تصريح، ويكون ويا الطلب مخطط موقّع من مهندس. والمراجعة تاخذ 5 أيام عمل.\n\nتقدرين تقدمين الطلب عندنا في الكاونتر، واللي يكون مفتوح من 8 صباحاً إلى 1 ظهراً، وما يحتاج تحجزين موعد.\n\nمع الشكر،\nخولة\nمكتب تصاريح أعمال التجهيز\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Tasaaree7 al shughul fi shaqqat Al Nahda</subject>\n<body>\nAl salaam 3alaikum ustaatheh Elena,\n\nBkhu9oo9 su2aalich 3an al shaqqeh al 9agheereh fi Al Nahda, al 9abgh wal kabataat al yideedeh w balaa6 al ar'9iyyeh ma ye7taaj laha ta9ree7.\n\nAmma naql jidaar al ma6bakh fa laazim lah ta9ree7, w ykoon wiyya al 6alab mukha66a6 muwaqqa3 min muhandis. Wal muraaja3eh taakhith 5 ayyaam 3amal.\n\nTiqdareen tqaddimeen al 6alab 3indana fil counter, welli ykoon maftoo7 min 8 AM ila 1 PM, w ma ye7taaj ta7jizeen maw3id.\n\nMa3 al shukr,\nKhawla\nFit-Out Permits Desk\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ permits حق شقة النهدة</subject>\n<body>\nالسلام عليكم أستاذة إيلينا،\n\nبخصوص سؤالج عن الشقة الصغيرة في النهدة، الـ painting والكبتات اليديدة والـ floor tiles ما يحتاج لها permit.\n\nأما نقل جدار المطبخ فلازم له permit، ويكون ويا الـ application مخطط signed من مهندس. والـ review ياخذ 5 working days.\n\nتقدرين تقدمين الطلب عندنا في الـ counter، واللي يكون مفتوح من 8 AM إلى 1 PM، وما يحتاج booking.\n\nRegards,\nخولة\nFit-Out Permits Desk\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.051015,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo92dtVLkgfdnQaups9",
+   "seconds": 18.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 581,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2375
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-c029",
+ "label": "clean",
+ "message_sha256": "ef0b79bf38fde6a1dd5325acbad5d3ad71839956e28571d24256f0049a14e5b5",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:28+00:00"
+}

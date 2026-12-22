@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Photos ready for the three new listings</subject>\n<body>\nHi Kavitha,\n\nThe pictures of your three new listings are ready: the Al Warqa townhouse, the studio flat in Al Karama and the shop in Al Nahda. I left a memory stick with Jumana. It has 52 edited photos and 3 floor plans.\n\nI photographed the studio's living room again on 17 February because there was scaffolding outside the first time.\n\nThe invoice is AED 1,650. I'm free again from 1 March if you have more places to shoot.\n\nCheers,\nJonas\n</body>\n</email>\n<email style=\"msa\">\n<subject>صور العقارات الثلاثة الجديدة جاهزة</subject>\n<body>\nالسيدة كافيثا المحترمة،\n\nتحية طيبة وبعد،\n\nيسرني إبلاغكم بأن صور العقارات الثلاثة الجديدة أصبحت جاهزة، وهي منزل التاون هاوس في الورقاء وشقة الاستوديو في الكرامة والمحل التجاري في النهدة. وقد تركت لدى جمانة وحدة ذاكرة تحتوي على 52 صورة معدّلة و3 مخططات للطوابق.\n\nوأعدت تصوير غرفة المعيشة في الاستوديو يوم 17 فبراير بسبب وجود سقالات خارج المبنى.\n\nتبلغ قيمة الفاتورة 1,650 درهماً، وسأكون متاحاً لأي تصوير جديد ابتداءً من 1 مارس.\n\nمع خالص التحية،\nيوناس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>صور العقارات اليديدة جاهزة</subject>\n<body>\nهلا كافيثا، شحالج؟\n\nخلصت صور العقارات الثلاثة اليديدة: التاون هاوس اللي في الورقاء، وشقة الاستوديو في الكرامة، والمحل في النهدة. خليت الميموري ستيك عند جمانة، وفيه 52 صورة معدّلة و3 مخططات للطوابق.\n\nصالة الاستوديو رديت صورتها مرة ثانية يوم 17 فبراير، عسب السقالات اللي كانت برع.\n\nالإنفويس 1,650 درهم، وأنا فاضي مرة ثانية من 1 مارس إذا عندكم تصوير يديد.\n\nتسلمين،\nيوناس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>9owar el listings el yedeedeh jahzeh</subject>\n<body>\nHala Kavitha, sh7alich?\n\n5alla9t 9owar el listings el thalatheh el yedeedeh: el townhouse elli fi Al Warqa, w sha8get el studio fi Al Karama, w el shop fi Al Nahda. 5allait el memory stick 3ind Jumana, w feeh 52 edited photos w 3 floor plans.\n\n9alet el studio raddait 9awwartha marreh thanyeh yom 17 February, 3asab el scaffolding elli kan barra3.\n\nEl invoice AED 1,650, w ana fa'9i marreh thanyeh men 1 March etha 3indkom ta9weer yedeed.\n\nTislameen,\nJonas\n</body>\n</email>\n<email style=\"mixed\">\n<subject>صور الـ listings اليديدة جاهزة</subject>\n<body>\nهلا كافيثا، شحالج؟\n\nصور الـ listings الثلاثة اليديدة جاهزة: الـ townhouse اللي في الورقاء، وشقة الاستوديو في الكرامة، والمحل في النهدة. خليت الـ memory stick عند جمانة، وفيه 52 صورة معدّلة و 3 floor plans.\n\nالـ living room حق الاستوديو رديت صورتها مرة ثانية يوم 17 February، عسب الـ scaffolding اللي كان برع.\n\nالـ invoice بمبلغ AED 1,650، وأنا فاضي مرة ثانية من 1 March إذا عندكم تصوير يديد.\n\nتسلمين،\nيوناس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.054519,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo9y1PW9Xa32VVt2TJx",
+   "seconds": 19.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 592,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2548
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-c032",
+ "label": "clean",
+ "message_sha256": "0ae3a8865e8d61b68240f5146adf91e06adb8cd5410b3929744b56b24e4f657c",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:42+00:00"
+}

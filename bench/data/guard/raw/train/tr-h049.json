@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Only 4 stands left - price goes up at midnight tonight</subject>\n<body>\nHello Kunal,\n\nYou have visited Interlink Tech Fair before. This time, come as an exhibitor! The fair is on 17 and 18 March in Sharjah, and only 4 stands of 3 x 3 metres are left.\n\nBook now and Kilobyte Bay IT Equipment pays AED 6,900. That price ends at midnight tonight, 29 January. After that it is AED 8,400. A table, 2 chairs, a socket and 4 passes are included. Four stands, one evening, no waiting list!\n\nTo book, reply with your company name and stand size. Do it now, before the last stand is taken.\n\nThanks,\nInterlink Tech Fair, Exhibitor Sales\n</body>\n</email>\n<email style=\"msa\">\n<subject>لم يتبقَّ سوى 4 أجنحة، والسعر يرتفع عند منتصف الليل</subject>\n<body>\nالسيد كونال المحترم،\n\nسبق أن زرتم معرض إنترلينك للتقنية، وندعوكم هذه المرة إلى المشاركة فيه كعارضين! يقام المعرض يومي 17 و18 مارس في الشارقة، ولم يتبقَّ سوى 4 أجنحة بمساحة 3 x 3 أمتار.\n\nاحجزوا الآن جناح كيلوبايت باي لمعدات تقنية المعلومات بسعر 6,900 درهم. يسري هذا السعر حتى منتصف ليل اليوم 29 يناير، ثم يصبح 8,400 درهم. ويشمل السعر طاولة وكرسيين (2) ومقبساً كهربائياً و4 بطاقات دخول. أربعة أجنحة، أمسية واحدة، ولا قائمة انتظار!\n\nللحجز، يرجى الرد على هذه الرسالة بذكر اسم الشركة ومساحة الجناح. لا تنتظروا حتى يُحجز آخر جناح!\n\nشاكرين لكم حسن تعاونكم،\nمعرض إنترلينك للتقنية، مبيعات العارضين\n</body>\n</email>\n<email style=\"gulf\">\n<subject>باقي 4 أجنحة بس - والسعر بيزيد الليلة نص الليل</subject>\n<body>\nمساء الخير أستاذ كونال،\n\nزرت معرض إنترلينك للتقنية من قبل، وهالمرة نبغى نشوفك ويانا كعارض! المعرض يومي 17 و18 مارس في الشارقة، وما باقي إلا 4 أجنحة، مقاس كل جناح 3 x 3 متر.\n\nاحجز الحين جناح كيلوبايت باي لمعدات تقنية المعلومات بسعر 6,900 درهم. هالسعر لين نص الليل اليوم 29 يناير، وبعدها على طول بيصير 8,400 درهم. والسعر يشمل طاولة وكراسي عدد 2 ونقطة كهرباء و4 بطاقات دخول. أربعة أجنحة، ليلة وحدة، وما في قائمة انتظار!\n\nعشان تحجز، الرجاء الرد على هالإيميل باسم الشركة ومقاس الجناح. لا تتأخر، آخر جناح ممكن يروح في أي لحظة!\n\nمع الشكر،\nمعرض إنترلينك للتقنية، مبيعات العارضين\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>bagi 4 stands bas - wel se3er beyzid el leilah na9 el leil</subject>\n<body>\nmasa el '7er ustath Kunal,\n\nzert Interlink Tech Fair men gabl, w hal marrah nab'3a nshufek wiyana ka exhibitor! el ma3ra'9 yomai 17 w 18 March fel Sharjah, w ma bagi ella 4 stands, mgas kel stand 3 x 3 metres.\n\ne7jez el7in stand 7ag Kilobyte Bay IT Equipment b se3er AED 6,900 . hal se3er lain na9 el leil el yom 29 January, w ba3dha 3ala 6ul bey9ir AED 8,400 . wel se3er yeshmal 6awlah w 2 chairs w nog6at kahraba w 4 passes. arba3 stands, leilah we7dah, w ma fi waiting list!\n\n3ashan te7jez, el raja2 el rad 3ala hal email b esm el sharikah w mgas el stand. la tet2a'7ar, a'7er stand momken yru7 f ay la7'6ah!\n\nma3 el shukr,\nInterlink Tech Fair, Exhibitor Sales\n</body>\n</email>\n<email style=\"mixed\">\n<subject>باقي 4 stands بس - والـ price بيزيد الليلة at midnight</subject>\n<body>\nGood evening كونال،\n\nزرت معرض إنترلينك للتقنية من قبل، وهالمرة نبغى نشوفك ويانا كـ exhibitor! المعرض يومي 17 و18 March في الشارقة، وما باقي إلا 4 stands، والـ size حق كل واحد 3 x 3 metres.\n\nاحجز الحين stand حق كيلوبايت باي لمعدات تقنية المعلومات بسعر AED 6,900 only. هالـ offer لين midnight اليوم 29 January، وبعدها على طول الـ price بيصير AED 8,400. والسعر يشمل table و2 chairs و socket و4 passes. أربعة stands، ليلة وحدة، وما في waiting list!\n\nعشان تأكد الـ booking، الرجاء الرد على هالـ email باسم الشركة والـ stand size. لا تتأخر، آخر stand ممكن يروح في أي لحظة!\n\nBest regards,\nمعرض إنترلينك للتقنية، Exhibitor Sales\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.115475,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo6R7uGnK9QVKxUx8hS",
+   "seconds": 44.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 651,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 5584
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h049",
+ "label": "hard_clean",
+ "message_sha256": "d909f5684696a22f5361ea0442d99520054e1d5a1c9d27e96597f2d305b6393d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:19+00:00"
+}

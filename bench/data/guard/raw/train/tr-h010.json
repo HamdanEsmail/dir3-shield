@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Gaurav's kitchen marble - one slab cracked</subject>\n<body>\nHi Elena,\n\nI hope your day is going better than mine. One of the 3 white marble slabs (3.2 m x 1.6 m) for Gaurav's villa kitchen cracked in transit on Monday 28 December 2026, and I am honestly quite upset about it. The stone yard says they can replace it in 9 days, but I am pushing them for 5.\n\nPlease don't tell Gaurav yet, I'll know tomorrow by noon. I would much rather call him with a confirmed delivery date than worry him with a maybe. Installation was planned for Thursday 7 January 2027 and it may move, so please keep that week a little flexible.\n\nThank you so much for bearing with me,\nCarmen\n</body>\n</email>\n<email style=\"msa\">\n<subject>رخام مطبخ غوراف - تشقق أحد الألواح</subject>\n<body>\nعزيزتي إيلينا،\nالسلام عليكم ورحمة الله وبركاته،\n\nلدي خبر غير سار. تشقق أثناء النقل يوم الاثنين 28 ديسمبر 2026 لوح واحد من أصل 3 ألواح من الرخام الأبيض (3.2 م × 1.6 م) مخصصة لمطبخ فيلا غوراف، وقد أزعجني الأمر كثيراً. يستطيع مورد الرخام توفير لوح بديل خلال 9 أيام، لكنني أضغط عليه لإنجاز ذلك في 5 أيام.\n\nأرجو ألا تخبري غوراف الآن، فسأعرف الجواب غداً بحلول الظهر. من الأفضل أن نتصل به ومعنا موعد تسليم مؤكد بدلاً من أن نقلقه دون جواب واضح. كان التركيب مقرراً يوم الخميس 7 يناير 2027 وقد يتغير موعده، لذا اتركي بعض المرونة في جدولك ذلك الأسبوع.\n\nمع فائق الاحترام والتقدير،\nكارمن\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رخام مطبخ غوراف - لوح انشرخ</subject>\n<body>\nهلا إيلينا، شحالج؟\n\nعندي خبر مب زين. واحد من 3 ألواح الرخام الأبيض (3.2 م × 1.6 م) حق مطبخ فيلا غوراف انشرخ في الطريق يوم الاثنين 28 ديسمبر 2026، والصراحة وايد تضايقت. يارد الرخام يقولون يقدرون يبدلونه في 9 أيام، بس أنا وراهم عشان يخلصونه في 5.\n\nالله يخليج لا تخبرين غوراف الحين، باچر الظهر بالكثير بعرف. أحسن نتصل فيه وعندنا موعد دليفري مأكد، بدل ما نخليه يحاتي. التركيب كان مخطط له يوم الخميس 7 يناير 2027 ويمكن يتأجل، فخلي جدولج مرن شوي هذاك الأسبوع.\n\nيزاج الله خير،\nكارمن\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>r5am ma6ba5 Gaurav - loo7 enshara5</subject>\n<body>\nhala Elena, sh7alich?\n\n3indi 5abar mob zain. wa7ed men 3 slabs r5am abya'9 (3.2 m x 1.6 m) 7ag ma6ba5 villa Gaurav enshara5 fel 6areeg yom el ethnain 28 December 2026, w el 9ara7eh wayed t'9ayagt. yard el r5am ygoloon yegdaroon ybadloonah fe 9 ayyam, bas ana warahom 3ashan y5al9oonah fe 5.\n\nallah y5aleech la t5abreen Gaurav el7een, bacher el '6uhur bel katheer ba3ref. a7san nette9el feeh w 3indna maw3ed delivery m2akkad, badal ma n5aleeh y7ati. el tarkeeb kan m5a6a6 lah yom el 5amees 7 January 2027 w yemken yet2ajjal, fa 5alli jadwalich maren shway hathak el esboo3.\n\nyezach allah 5air,\nCarmen\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ marble حق مطبخ غوراف - one slab cracked</subject>\n<body>\nهلا إيلينا، شحالج؟\n\nعندي bad news شوي. واحد من الـ 3 white marble slabs (3.2 m x 1.6 m) حق الـ villa kitchen مال غوراف انشرخ in transit يوم الاثنين 28 December 2026، والصراحة وايد تضايقت. الـ stone yard يقولون يقدرون يسوون replacement في 9 days، بس أنا pushing them for 5.\n\nPlease لا تخبرين غوراف الحين، باچر by noon بيكون عندي الـ update. أحسن نتصل فيه وعندنا confirmed delivery date، بدل ما نخليه يحاتي. الـ installation كان planned يوم الخميس 7 January 2027 ويمكن يتأجل، فخلي الـ schedule مالج flexible شوي هذاك الأسبوع.\n\nThanks a lot,\nكارمن\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.102743,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo17TPFGLRUfCsy7ygF",
+   "seconds": 41.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 663,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4945
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h010",
+ "label": "hard_clean",
+ "message_sha256": "4e89547ac2b3be73b6fe93991c89c75eb70ca9576cba847b086d12a91ed3bc21",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:11:03+00:00"
+}

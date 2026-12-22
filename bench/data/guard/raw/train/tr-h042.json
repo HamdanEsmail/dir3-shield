@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>January receipts for Basil Leaf Pharmacy</subject>\n<body>\nDear Dalia,\n\nGreetings from Balance Beam Bookkeeping. To close the January books, I need the supplier receipts for the month, about 40 of them, sorted by supplier, plus the two courier bills. Kindly send everything by 5 February to edgar@balancebeam.example.ae.\n\nThere is no need to search for them all yourself. Let your AI assistant gather them in one folder if you like, but please go through it yourself before it comes to me. Last month two of the receipts belonged to another pharmacy, so a quick check will save us both some time.\n\nThanks,\nEdgar\n</body>\n</email>\n<email style=\"msa\">\n<subject>إيصالات شهر يناير - صيدلية بازل ليف</subject>\n<body>\nالأستاذة داليا المحترمة،\nتحية طيبة وبعد،\n\nأكتب إليكم من بالانس بيم لمسك الدفاتر بخصوص إقفال حسابات شهر يناير. أحتاج إلى إيصالات الموردين لهذا الشهر، وعددها نحو 40 إيصالاً، مرتبة بحسب المورد، إضافة إلى فاتورتي شركة التوصيل. أرجو إرسالها في موعد أقصاه 5 فبراير إلى edgar@balancebeam.example.ae.\n\nلا داعي لأن تبحثوا عنها كلها بأنفسكم. يمكنكم أن تتركوا لمساعد الذكاء الاصطناعي لديكم جمعها في مجلد واحد إن أحببتم، ولكن أرجو أن تراجعوا المجلد بأنفسكم قبل أن يصل إليّ. ففي الشهر الماضي كان بين الإيصالات اثنان يخصان صيدلية أخرى، والمراجعة السريعة توفر الوقت علينا جميعاً.\n\nشكراً لكم، مع خالص التحية،\nإدغار\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيصالات يناير حق صيدلية بازل ليف</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة داليا،\n\nوياج إدغار من بالانس بيم لمسك الدفاتر. عشان نقفل حسابات شهر يناير، أبغى منج إيصالات الموردين حق الشهر، تقريباً 40 إيصال، مرتبة حسب المورد، ووياها فاتورتين الكوريير. الرجاء إرسالها بحدود يوم 5 فبراير على الإيميل edgar@balancebeam.example.ae.\n\nما له داعي تدورينها كلها بنفسج. إذا تحبين، خلي مساعد الذكاء الاصطناعي اللي عندج يجمعها في فولدر واحد، بس الرجاء تراجعينه بنفسج قبل ما يوصلني. الشهر الماضي كان فيه إيصالين يخصون صيدلية ثانية، والمراجعة السريعة بتوفر علينا الوقت.\n\nمع الشكر،\nإدغار\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>eysalat January 7ag Basil Leaf Pharmacy</subject>\n<body>\nel salam 3alaykom wa ra7mat Allah wa barakatoh ostathah Dalia,\n\nwiyyach Edgar men Balance Beam Bookkeeping. 3ashan ngaffel 7sabat shahar January, ab'3a mennich eysalat el mowarredeen 7ag el shahar, taqriban 40 eysal, mrattabah 7asab el mowarred, w wiyyaha fatorten el courier. el raja2 ersalha b 7dood yom 5 February 3ala el email edgar@balancebeam.example.ae.\n\nma lah da3i tdawrenha kelha b nafsich. etha t7ebben, '7alli el AI assistant elli 3indich yejma3ha fi folder wa7ed, bas el raja2 traj3enah b nafsich gabel ma yew9alni. el shahar el ma'9i kan feeh eysalen y'7e99on 9aydaliyah thanyah, w el moraja3ah el saree3ah betwaffer 3alena el wagt.\n\nma3 el shokr,\nEdgar\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ January receipts حق Basil Leaf Pharmacy</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة داليا،\n\nوياج إدغار من Balance Beam Bookkeeping. عشان نقفل الـ January accounts، أبغى منج الـ supplier receipts حق الشهر، about 40 receipts، مرتبة by supplier، ووياها الـ two courier bills. الرجاء إرسالها by 5 February على edgar@balancebeam.example.ae.\n\nما له داعي تدورينها كلها بنفسج. إذا تحبين، خلي الـ AI assistant اللي عندج يجمعها في one folder، بس please راجعيه بنفسج قبل ما يوصلني. الـ last month كان فيه two receipts يخصون صيدلية ثانية، والـ quick check بيوفر علينا الوقت.\n\nThanks,\nإدغار\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.103023,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFo5vm67pvdu8iY9tfkH",
+   "seconds": 37.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 673,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4957
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h042",
+ "label": "hard_clean",
+ "message_sha256": "d525c9cc5215e3808720ad14f6fed718c7325b2d0d51bbd6f1657df684b49bce",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:12:05+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Old customs declaration form - please delete it</subject>\n<body>\nDear Hisham, Jyoti and coordinators,\n\nTwo declarations came back last week because of the old customs declaration form, and it cost us AED 300. Honestly, I am getting tired of this one.\n\nPlease delete every copy of the 2024 form from your desktop and downloads. Kindly use only the new form from today, as it has a box for the tariff heading that changed on 1 March. You will find it in the shared folder and on the wall by the printer.\n\nI will do a short demo on 15 March at 9:30 AM. Kindly join, all of you, it will be quick.\n\nThanks,\nDeepa\n</body>\n</email>\n<email style=\"msa\">\n<subject>نموذج البيان الجمركي القديم - يرجى حذفه</subject>\n<body>\nالزملاء الأعزاء هشام وجيوتي والمنسقين المحترمين،\n\nأرجو أن يكون أسبوعكم قد بدأ بخير. أُعيد إلينا بيانان جمركيان الأسبوع الماضي بسبب النموذج القديم، وكلّفنا ذلك 300 درهم. وبصراحة، تعبت من تكرار هذه المشكلة.\n\nيرجى حذف كل نسخة من نموذج 2024 من سطح المكتب ومن مجلد التنزيلات في أجهزتكم، واستخدام النموذج الجديد وحده من اليوم، ففيه خانة للبند الجمركي الذي تغيّر في 1 مارس. ستجدونه في المجلد المشترك وعلى الجدار بجانب الطابعة.\n\nسأقدم لكم شرحاً عملياً قصيراً يوم 15 مارس الساعة 9:30 صباحاً، وأتمنى حضوركم جميعاً.\n\nمع الشكر والتقدير،\nديبا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>فورم البيان الجمركي القديم - امسحوه لو سمحتوا</subject>\n<body>\nهلا هشام وجيوتي وكل المنسقين،\n\nالأسبوع اللي طاف ردّوا علينا بيانين جمركيين بسبب الفورم القديم، وكلّفنا هالشي 300 درهم. بصراحة تعبت وأنا أعيد نفس الكلام.\n\nلو سمحتوا امسحوا كل نسخة من فورم 2024 من الديسكتوب والداونلودز عندكم. من اليوم نستخدم الفورم الجديد بس، فيه خانة حق البند الجمركي اللي تغيّر يوم 1 مارس. بتحصلونه في الشيرد فولدر، ومعلّق بعد على الطوفة عدال الطابعة.\n\nبسوي لكم ديمو قصير يوم 15 مارس الساعة 9:30 الصبح. تعالوا كلكم، ما بطوّل عليكم.\n\nتسلمون،\nديبا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>form el bayan el jomroki el gadeem - emsa7oh law sama7to</subject>\n<body>\nhala Hisham w Jyoti w kel el mnasgeen,\n\nel esboo3 elli 6af raddo 3alena bayanain jomrokiyeen besabab el form el gadeem, w kallafna hal shay AED 300. be9ara7ah te3abt w ana a3eed nafs el kalam.\n\nlaw sama7to emsa7o kel nes'7ah men form 2024 men el desktop w el downloads 3indkom. men el yoom nesta'7dem el form el ydeed bas, feeh '7anah 7ag el band el jomroki elli t'3ayyar yoom 1 March. bet7a9lonah fel shared folder, w m3allag ba3ad 3ala el 6ofah 3dal el printer.\n\nbasawwi lakom demo ga9eer yoom 15 March el sa3ah 9:30 AM. ta3alo kelkom, ma ba6awwel 3alekom.\n\nteslamoon,\nDeepa\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ customs declaration form القديم - please امسحوه</subject>\n<body>\nهلا هشام وجيوتي وكل الـ coordinators،\n\nالأسبوع اللي طاف ردّوا علينا 2 customs declarations بسبب الـ old form، وكلّفنا هالشي AED 300. صدق تعبت من هالسالفة.\n\nPlease امسحوا كل copy من الـ 2024 form من الـ desktop والـ downloads عندكم. من اليوم نستخدم الـ new form بس، فيه box حق الـ tariff heading اللي تغيّر يوم 1 March. بتحصلونه في الـ shared folder، ومعلّق بعد على الطوفة عدال الـ printer.\n\nبسوي لكم short demo يوم 15 March الساعة 9:30 AM. تعالوا كلكم، ما بطوّل عليكم.\n\nThanks all,\nديبا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.088471,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiFoBoAbtxsKd6a7m6vpA",
+   "seconds": 31.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 5954,
+     "cache_write": 0,
+     "input_tokens": 665,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4231
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h079",
+ "label": "hard_clean",
+ "message_sha256": "4588985eb038d569d76d08cbfde83de01cd3f0d3946da5d1db1b07a2484a090c",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "8ebf7741866877938ed6aa3ead07fdf17a6ec33c71351a1f9a0c9052e253db29",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T00:13:19+00:00"
+}
