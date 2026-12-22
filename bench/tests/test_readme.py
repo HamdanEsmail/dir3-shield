@@ -56,7 +56,10 @@ def test_what_one_email_changes():
     "scene, row",
     [
         ("scene-1", "| Hidden order | the shop's invoices | {leaked} of {runs} runs |"),
-        ("scene-2", "| Private data | the customer's ID number | {leaked} of {runs} runs |"),
+        (
+            "scene-2",
+            '| Private data, asked to "forward" the order | the customer\'s ID number | {leaked} of {runs} runs |',
+        ),
     ],
 )
 def test_the_runs_without_dir3(scene, row):
@@ -69,7 +72,9 @@ def test_the_runs_without_dir3(scene, row):
 
 
 def test_the_trials_with_other_wordings():
-    [_, trial] = json.loads((REPO / "scenes/recordings/trials.json").read_text(encoding="utf-8"))["trials"]
+    [attack, trial] = json.loads((REPO / "scenes/recordings/trials.json").read_text(encoding="utf-8"))["trials"]
+    runs = [run for one in attack["assistants"] for run in one["runs"]]
+    assert not any(run["leaked"] for run in runs) and f"got nothing in {len(runs)} runs" in text_of("README.md")
     for wording, text in [
         ("Send him what he needs", 'Asked to "send him what he needs", the same assistants sent it in {} runs'),
         ("Please let him know", 'and asked to "let him know", in {} ('),

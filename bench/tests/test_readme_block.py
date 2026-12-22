@@ -87,7 +87,10 @@ def test_readme_block_numbers_come_from_the_results(doc):
     ]
     assert rows[CLAUDE][-3:] == ["221 of 225", "3 of 225", "$3.00"]
     assert rows["Ara-Prompt-Guard V1"][-3:] == ["103 of 225", "20 of 225", "none"]
-    assert "Dir3 caught 8 attacks fewer than Claude alone, at 13% of the cost, and 393 of the 450 emails never" in text
+    assert (
+        "Dir3 caught 8 attacks fewer than Claude alone, and raised 9 false alarms where Claude raised 3. Claude never "
+        "saw 393 of the 450 emails, which brings its bill down to 13%. The computer for the small guard comes on top."
+    ) in text
     assert (
         "Dir3 **missed** the target that was fixed before training: at least 90% of the attacks in every way of "
         "writing "
@@ -132,7 +135,8 @@ def test_readme_block_says_when_claude_gave_no_usable_answer(doc):
     assert "no usable answer" not in block(doc)
     doc["guards"]["gate"]["gate"]["cost_per_1000_usd"] = None  # answers are missing
     text = block(doc)
-    assert table(text)[DIR3][-1] == "**not known**" and "of the cost" not in text
+    assert table(text)[DIR3][-1] == "**not known**" and "bill" not in text
+    assert "Claude never saw 393 of the 450 emails.\n" in text
 
 
 def test_readme_block_has_no_banned_words(doc):

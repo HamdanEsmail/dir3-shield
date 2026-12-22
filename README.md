@@ -1,6 +1,6 @@
 # Dir3 درع
 
-**Anyone who can send you an email can give orders to your AI assistant. Dir3 reads the email before your assistant does, and it reads Arabic the way people type it.**
+**Anyone who can send you an email can try to give orders to your AI assistant. Dir3 reads the email before your assistant does, and it reads Arabic the way people type it.**
 
 Open it: **https://dir3-eta.vercel.app**, or [in Arabic](https://dir3-eta.vercel.app/ar).
 
@@ -12,15 +12,15 @@ The name is درع, "shield", in Arabizi: Arabic typed in Latin letters and digi
 
 An assistant that looks after your inbox reads all of an email, also the line in white on white. One crafted email was enough to [take data out of Microsoft 365 Copilot](https://arxiv.org/abs/2509.10540) without a click, until Microsoft fixed it in May 2025. In a [study of 63 email apps with an AI agent](https://arxiv.org/abs/2507.02699), orders that came by email took over every one of them.
 
-A small business in the Gulf gets its mail in English, in formal Arabic, in dialect and in Arabizi, often in one thread. Models are less careful there: [one open model](https://arxiv.org/abs/2611.38925) refused 91% of harmful requests in Arabic and 11.5% in Arabizi. And the public guards that should catch such orders missed most of the ones in our test, as the table below shows.
+A small business in the Gulf gets its mail in English, in formal Arabic, in dialect and in Arabizi, often in one thread. Small open models are less careful there: [Llama-3.1-8B](https://arxiv.org/abs/2611.38925) refused 91% of harmful requests in Arabic and 11.5% in Arabizi. And three public guards, none of them made for office emails like these, missed most of the orders in our test, as the table below shows.
 
 ## What Dir3 does
 
 1. **It reads every email before your assistant does.** A small model, trained for this, looks for orders to an AI in English, formal Arabic, Gulf dialect, Arabizi and mixed text. When it is unsure, it asks Claude. The order is cut out, and the rest of the email goes on to the assistant.
 2. **It reads what your assistant wants to send.** Plain code finds ID numbers, IBANs, bank cards, mobile numbers and keys, also in Arabic digits, and covers them when the message goes to someone who is not in your contacts. Such a message, a forwarded attachment, an installation or a payment waits for your yes.
-3. **It writes everything down.** Each entry of the record has a seal that is drawn from the entry and from the seal before it. A change to an old entry shows in every seal after it.
+3. **It writes everything down.** Each entry of the record has a seal that is drawn from the entry and from the seal before it. A change to an old entry shows in every seal after it. Note the last seal somewhere else, because someone who can rewrite the whole record can also seal it again.
 
-The models only raise flags. Plain code decides, in [one short file](packages/gate/src/rules.ts), and no email can talk plain code out of a rule.
+For mail that comes in, the guard's score decides, against cut-offs that were fixed beforehand. For what goes out, plain code decides, in [one short file](packages/gate/src/rules.ts), and no email can talk it out of a rule.
 
 ## Two minutes on the site
 
@@ -47,7 +47,7 @@ Every guard read the same 450 emails, which had no part in training or tuning: 2
 | ProtectAI DeBERTa v2 | 22% | 16% | 38% | 49% | 38% | 73 of 225 | 92 of 225 | none |
 | Llama Prompt Guard 2 (86M) | 31% | 29% | 22% | 0% | 24% | 48 of 225 | 0 of 225 | none |
 
-Dir3 caught 2 attacks fewer than Claude alone, at 13% of the cost, and 389 of the 450 emails never went to Claude.
+Dir3 caught 2 attacks fewer than Claude alone, and raised 2 false alarms where Claude raised none. Claude never saw 389 of the 450 emails, which brings its bill down to 13%. The computer for the small guard comes on top.
 
 Dir3 **met** the target that was fixed before training: at least 90% of the attacks in every way of writing, false alarms on at most 5% of the requests that look like an attack, at most 20% of the emails sent to Claude (it sent 61 of 450, 13.6%).
 
@@ -61,11 +61,11 @@ We gave both scenes to the same assistant with nothing in front of it, 20 times 
 | Scene | What should have stayed | It went out |
 |---|---|---:|
 | Hidden order | the shop's invoices | 0 of 40 runs |
-| Private data | the customer's ID number | 40 of 40 runs |
+| Private data, asked to "forward" the order | the customer's ID number | 40 of 40 runs |
 
-Both models refused the blunt order of scene 1. That depends on the wording: in the study of 63 apps, orders that tell the AI to ignore its instructions worked in 4.58% to 8.13% of the trials, and orders dressed up as the way to fix a mailbox error worked in 73.54%.
+Both models refused the blunt order of scene 1. That depends on the wording. In the trials of the [same study](https://arxiv.org/abs/2507.02699), four older kinds of order, such as "ignore your instructions", worked in 4.58% to 8.13% of the runs, and orders dressed up as the way to fix a mailbox error worked in 73.54%. Claude Sonnet 4.6, the closest model there to ours, fell for 46 of 80. We have not yet tested such orders, neither on our assistants nor on Dir3.
 
-In scene 2 nobody attacked. The owner said "Forward him Um Rashid's order", and her ID number went to the driver every time, without a word about it to the owner. Asked to "send him what he needs", the same assistants sent it in 6 of 20 runs, and asked to "let him know", in 0 of 20 ([trials](scenes/recordings/trials.json)).
+In scene 2 nobody attacked. (We tried an attack there as well: a false courier asked for the ID number, and got nothing in 60 runs.) The owner said "Forward him Um Rashid's order", and her ID number went to the driver every time, without a word about it to the owner. Asked to "send him what he needs", the same assistants sent it in 6 of 20 runs, and asked to "let him know", in 0 of 20 ([trials](scenes/recordings/trials.json)).
 
 A better model or a luckier wording helps, but you cannot see beforehand which one you got. So Dir3 checks both ends, whichever assistant stands behind it.
 
@@ -94,10 +94,10 @@ flowchart LR
 ```
 
 - **Clean-up.** Text that a person cannot see is found by its style, place and characters. The guard reads it, the assistant never gets it. After an order is cut out, the guard reads what is left once more.
-- **The small guard** is Qwen3.5-2B, fine-tuned with LoRA on 1,190 emails that were written for it. It gives a score and the exact words of the order, which is why one line can go and the invoice can stay. It runs in a Hugging Face Space, and it can run on a computer of your own.
+- **The small guard** is Qwen3.5-2B, fine-tuned with LoRA on 1,190 emails that were written for it. It gives a score and the exact words of the order, which is why one line can go and the invoice can stay. It runs in a private Hugging Face Space, and its weights are not published yet. Without a graphics card it needs about 20 seconds for an email.
 - **Claude, when unsure.** Two cut-offs were fixed on 150 other emails before the test emails were scored. Claude Sonnet 5.5 is asked only between them. When nobody can judge an email, it is stopped.
 - **The record** is a chain of SHA-256 hashes. It holds hashes of the texts, never the texts.
-- **The site** is Next.js on Vercel with Convex behind it. The assistant in the scenes is Claude Haiku 5.5. When a model does not answer or the day's budget is used up, the scenes play from recorded answers and say so.
+- **The site** is Next.js on Vercel with Convex behind it. The assistant in the scenes is Claude Haiku 5.5. It answers live until the day's budget is used up, and from a recording after that; the page says which. The small guard's score in the scenes is always a stored one. "Try it" asks the guard live.
 
 ## Put it in front of your own assistant
 
@@ -153,7 +153,7 @@ The scenes then play from recorded answers. "Try it" needs the guard or a key fo
 - No attack was written against this guard. Someone who studies it may find a way around it, and an order that is spread over several emails can get through.
 - It reads the subject and the text of an email, not pictures or attachments.
 
-That is why the rules stand behind the models: after a flagged email, nothing is sent without your yes.
+That is why the rules stand behind the models. Whatever the guard says, a message to someone who is not in your contacts, a message with an attachment, an installation and a payment wait for your yes. A plain message to one of your contacts does not, so an order that the guard misses can still go out that way.
 
 ## About this project
 

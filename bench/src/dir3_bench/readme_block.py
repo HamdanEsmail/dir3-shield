@@ -86,7 +86,7 @@ def _share(rate: Rate) -> str:
 
 
 def _beside_claude(doc: dict) -> list[str]:
-    """What the small guard in front of Claude changes: the attacks caught, the cost, and the mail that Claude reads."""
+    """What the small guard in front of Claude changes: attacks caught, false alarms, what Claude reads and costs."""
     if not _ran(doc, "judge"):
         return []
     gate, judge, n = doc["guards"]["gate"], doc["guards"]["judge"], doc["n_examples"]
@@ -95,10 +95,18 @@ def _beside_claude(doc: dict) -> list[str]:
     caught = (
         "as many attacks as" if fewer == 0 else f"{abs(fewer)} {attacks} {'fewer' if fewer > 0 else 'more'} than"
     )
+    alarms, of_claude = (sum(cell_rate(entry, label).hits for label in WITHOUT_ATTACK) for entry in (gate, judge))
+    raised = f"{alarms or 'no'} false {'alarm' if alarms == 1 else 'alarms'} where Claude raised {of_claude or 'none'}"
     costs = gate["gate"]["cost_per_1000_usd"], judge["cost_per_1000_usd"]
-    cost = "" if None in costs or not costs[1] else f", at {costs[0] / costs[1]:.0%} of the cost"
+    bill = (
+        ""
+        if None in costs or not costs[1]
+        else f", which brings its bill down to {costs[0] / costs[1]:.0%}. The computer for the small guard comes on top"
+    )
     kept = n - gate["gate"]["escalated"]
-    return [f"Dir3 caught {caught} Claude alone{cost}, and {kept} of the {n} emails never went to Claude."]
+    return [
+        f"Dir3 caught {caught} Claude alone, and raised {raised}. Claude never saw {kept} of the {n} emails{bill}."
+    ]
 
 
 def _target_sentence(target: dict, result: dict, doc: dict) -> str:
