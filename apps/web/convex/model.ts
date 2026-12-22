@@ -40,6 +40,7 @@ async function askClaude(ctx: ActionCtx, who: Asker, request: ModelRequest): Pro
     baseURL,
     maxRetries: 0, // nothing is set aside for a second try, and a visitor is waiting
     timeout: TIMEOUT_MS,
+    logLevel: "off", // else ANTHROPIC_LOG could make it log a visitor's text
     fetch: async (url, init) => {
       const response = await fetch(url, init);
       isRefusedByStatus = response.status >= 400;

@@ -329,8 +329,9 @@ test("a new visitor who can get no session is told how long to wait", async () =
 test("no email text and no key in entries, answers or logs", async () => {
   const said: unknown[] = [];
   for (const level of ["debug", "error", "info", "log", "warn"] as const) {
-    vi.spyOn(console, level).mockImplementation((...words) => void said.push(words.map(String)));
+    vi.spyOn(console, level).mockImplementation((...words) => void said.push(words));
   }
+  vi.stubEnv("ANTHROPIC_LOG", "debug"); // the client's own variable: it would log every request with its text
   const t = backend();
   const secrets = [KEY, GUARD_TOKEN, CLAUDE_KEY];
   // Services that say again what they were told.
@@ -352,8 +353,8 @@ test("no email text and no key in entries, answers or logs", async () => {
   const entries = JSON.stringify(await t.query(api.record.list, { key: KEY }));
   for (const text of [...secrets, ...TEXT.split(" ")]) {
     expect(entries).not.toContain(text);
-    expect(JSON.stringify(said)).not.toContain(text);
   }
+  expect(said).toEqual([]);
   const tables = await t.run(async (ctx) => [
     await ctx.db.query("readings").collect(),
     await ctx.db.query("runs").collect(),
