@@ -1,6 +1,7 @@
 // A run of the scene. It goes on one step at a time and lies in its table in between, so every tab shows the same and
 // nothing is lost when a page is closed. Each run has its session's next revision: an older one can save nothing.
 
+import { MINUTE } from "@convex-dev/rate-limiter";
 import { advance, answerQuestion, startRun } from "@dir3/assistant/run";
 import type { Advance, MailboxItem, RunState } from "@dir3/assistant/types";
 import { cleanEmail } from "@dir3/gate/clean";
@@ -47,9 +48,34 @@ export async function begin(
 
   await ctx.db.insert("readings", { sessionId, revision, ...readingRow(email, null) });
   const state = JSON.stringify(startRun({ runId: `${sessionId}-${revision}`, task }));
-  await ctx.db.insert("runs", { sessionId, revision, mode, notice, state, updatedAt: Date.now() });
-  await ctx.scheduler.runAfter(stepDelayMs(), internal.runs.arrive, { sessionId, revision });
+  const updatedAt = Date.now();
+  await ctx.db.insert("runs", { sessionId, revision, mode, notice, state, updatedAt });
+  await plan(ctx, internal.runs.arrive, { sessionId, revision, updatedAt });
 }
+
+/** More than a step can take: at most it asks the guard and the judge twice each, and then for a translation. */
+const STUCK_AFTER_MS = 3 * MINUTE;
+
+/** Plans the next step, and a look at what became of it. Convex may lose an action, but it never loses a mutation. */
+async function plan(
+  ctx: MutationCtx,
+  next: typeof internal.runs.arrive | typeof internal.runs.step,
+  { updatedAt, ...at }: RunRef & { updatedAt: number },
+): Promise<void> {
+  const delay = stepDelayMs();
+  await ctx.scheduler.runAfter(delay, next, at);
+  await ctx.scheduler.runAfter(delay + STUCK_AFTER_MS, internal.runs.endStuck, { ...at, updatedAt });
+}
+
+/** Ends a run that has not moved since then. */
+export const endStuck = internalMutation({
+  args: { ...runRef, updatedAt: v.number() },
+  handler: async (ctx, { updatedAt, ...at }): Promise<null> => {
+    const run = await findRun(ctx, at);
+    if (run?.updatedAt === updatedAt) await giveUp(ctx, run, "step_failed", "live_failed");
+    return null;
+  },
+});
 
 /** The scene's email has come in and the gate reads it. */
 export const arrive = internalAction({
@@ -156,10 +182,10 @@ export const save = internalMutation({
 /** Stores a run with its new entries and plans its next step. One that waits for the owner or is over has none. */
 async function keep(ctx: MutationCtx, run: Doc<"runs">, { state, events }: Advance): Promise<void> {
   const { _id, sessionId, revision } = run;
-  await ctx.db.patch("runs", _id, { state: JSON.stringify(state), updatedAt: Date.now() });
+  const updatedAt = Date.now();
+  await ctx.db.patch("runs", _id, { state: JSON.stringify(state), updatedAt });
   await addEntries(ctx, sessionId, state.runId, events);
-  if (state.status !== "running") return;
-  await ctx.scheduler.runAfter(stepDelayMs(), internal.runs.step, { sessionId, revision });
+  if (state.status === "running") await plan(ctx, internal.runs.step, { sessionId, revision, updatedAt });
 }
 
 type Answer = { key: string; questionId: string; answer: "yes" | "no" };
@@ -195,8 +221,8 @@ export async function endLiveRun(ctx: MutationCtx, sessionId: Id<"sessions">): P
 }
 
 /**
- * A live run that cannot go on begins again from the recording. Once the owner has answered it does not: the question
- * would come twice, and so would what a yes sends. Then, like a recorded run, it has failed.
+ * A live run that cannot go on begins again from the recording. Once the owner has answered or something has gone out it
+ * does not: the question or the message would come twice. Then, like a recorded run, it has failed.
  */
 async function giveUp(
   ctx: MutationCtx,
@@ -208,8 +234,9 @@ async function giveUp(
   const hasAnswer = (await stepsOfRun(ctx, state.runId)).some(
     ({ kind }) => kind === "owner_yes" || kind === "owner_no",
   );
+  const hasSent = state.done.some(({ kind }) => kind === "send" || kind === "forward");
   const session = await ctx.db.get("sessions", run.sessionId);
-  if (session && run.mode === "live" && !hasAnswer) return begin(ctx, session, "recorded", notice);
+  if (session && run.mode === "live" && !hasAnswer && !hasSent) return begin(ctx, session, "recorded", notice);
   const failed: StoredState = { ...state, status: "failed", failure: reason, question: null };
   await ctx.db.patch("runs", run._id, { state: JSON.stringify(failed), updatedAt: Date.now() });
 }

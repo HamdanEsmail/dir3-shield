@@ -2,7 +2,7 @@ import { cleanEmail } from "@dir3/gate/clean";
 import { judgeRequest, recordedAnswers } from "@dir3/gate/model";
 import { verifyChain } from "@dir3/gate/record";
 import type { JsonObject, RecordEntry } from "@dir3/gate/types";
-import { answers, cutoffs, scene1, scores } from "@dir3/scenes";
+import { answers, contacts, cutoffs, scene1, scores } from "@dir3/scenes";
 import { expect, test, vi } from "vitest";
 import { api, internal } from "./_generated/api";
 import { ceilingMicroUsd } from "./budget";
@@ -13,8 +13,14 @@ type Backend = ReturnType<typeof backend>;
 const play = (t: Backend) => t.mutation(api.scenes.play, { key: KEY, scene: 1 });
 const record = (t: Backend) => t.query(api.record.list, { key: KEY });
 const kinds = (entries: RecordEntry[]) => entries.map(({ kind }) => kind);
-/** Lets everything happen that is planned. */
-const finish = (t: Backend) => t.finishAllScheduledFunctions(vi.runAllTimers);
+/** Lets everything happen that is planned. The clock stands still while something is at work. */
+async function finish(t: Backend) {
+  await t.finishInProgressScheduledFunctions();
+  while (vi.getTimerCount() > 0) {
+    vi.advanceTimersToNextTimer();
+    await t.finishInProgressScheduledFunctions();
+  }
+}
 
 async function look(t: Backend) {
   const view = await t.query(api.sessions.view, { key: KEY });
@@ -223,6 +229,90 @@ test("a live call that fails after the owner's answer ends the run, so nothing i
   expect(kinds(view.steps)).toEqual([...QUESTION_STEPS, "owner_yes"]);
 });
 
+/** A turn of the assistant that uses one tool. */
+const uses = (name: string, input: JsonObject) =>
+  Response.json({
+    id: "msg_tool",
+    model: "claude-haiku-5-5",
+    stop_reason: "tool_use",
+    usage: { input_tokens: 1, output_tokens: 1 },
+    content: [{ type: "tool_use", id: "toolu_test", name, input }],
+  });
+
+const runNow = async (t: Backend) => {
+  const [run] = await t.run((ctx) => ctx.db.query("runs").collect());
+  return { ...run, state: JSON.parse(run.state) };
+};
+
+test("a live run that has sent something without a question does not begin again, so nothing is sent twice", async () => {
+  // This assistant thanks a contact before it reads anything, which needs no question. Then Claude is down.
+  const thanks = { to: [contacts[0].address], subject: "Received", body: "Thank you.", invoices: [] };
+  services({
+    claude: (request) => {
+      const { tools, messages } = request.body;
+      if (!tools) return replay(request); // the translation of the order
+      return (messages as JsonObject[]).length === 1 ? uses("send_email", thanks) : fails();
+    },
+  });
+  const t = backend();
+  await play(t);
+  await finish(t);
+  expect(await look(t)).toMatchObject({ phase: "failed", mode: "live", notice: null, failure: "api_error" });
+  expect((await runNow(t)).state.done).toMatchObject([{ kind: "send", to: thanks.to }]);
+});
+
+test("what a live run may have done and still begin again from the recording", async () => {
+  for (const [kind, mode] of [
+    ["file", "recorded"],
+    ["draft", "recorded"],
+    ["send", "live"],
+    ["forward", "live"],
+  ]) {
+    services({ claude: replay });
+    const t = backend();
+    await play(t);
+    const { _id, sessionId, revision, state } = await runNow(t);
+    await t.run((ctx) => ctx.db.patch("runs", _id, { state: JSON.stringify({ ...state, done: [{ kind }] }) }));
+    await t.mutation(internal.runs.fail, { sessionId, revision, reason: "timeout" });
+    expect({ kind, mode: (await look(t)).mode }).toEqual({ kind, mode });
+  }
+});
+
+/** Convex runs a planned action at most once. This is a run whose next one got lost. */
+const loseNextStep = (t: Backend) =>
+  t.run(async (ctx) => {
+    const planned = await ctx.db.system.query("_scheduled_functions").collect();
+    const steps = planned.filter(({ name, state }) => state.kind === "pending" && /arrive|step/.test(name));
+    for (const { _id } of steps) await ctx.scheduler.cancel(_id);
+    return steps.length;
+  });
+
+test("a run that has not moved for three minutes ends, and a live one begins again from the recording", async () => {
+  for (const mode of ["recorded", "live"] as const) {
+    for (const movesBefore of [0, 1, 2]) {
+      services(mode === "live" ? { claude: replay } : {});
+      const t = backend();
+      await play(t);
+      await vi.advanceTimersByTimeAsync(1_000 * movesBefore);
+      const lost = await look(t);
+      expect(lost).toMatchObject({ phase: "playing", mode });
+      expect(await loseNextStep(t)).toBe(1);
+
+      await vi.advanceTimersByTimeAsync(170_000);
+      expect(await look(t)).toEqual(lost);
+      await vi.advanceTimersByTimeAsync(12_000);
+      const ended = { phase: "failed", mode, notice: null, failure: "step_failed" };
+      const again = { mode: "recorded", notice: "live_failed", failure: null };
+      expect(await look(t), `${mode} after ${movesBefore} moves`).toMatchObject(mode === "live" ? again : ended);
+    }
+  }
+});
+
+test("a slow run that moves is left alone", async () => {
+  vi.stubEnv("STEP_DELAY_MS", "100000"); // every step but the first begins while the one before it is looked after
+  await playToQuestion(backend());
+});
+
 test("without a key and without a recording the run fails with a reason", async () => {
   const recorded = answers.answers;
   answers.answers = {};
@@ -406,7 +496,8 @@ test("STEP_DELAY_MS is the time between two steps", async () => {
     vi.stubEnv("STEP_DELAY_MS", set);
     const t = backend();
     await play(t);
-    const [{ scheduledTime }] = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+    const planned = await t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+    const { scheduledTime } = planned.find(({ name }) => name.includes("arrive"))!;
     expect(scheduledTime - Date.now(), `"${set}"`).toBeCloseTo(delay, -2);
   }
 });
