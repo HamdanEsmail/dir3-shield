@@ -1,8 +1,8 @@
-// The control room as still pictures, in both languages and at three widths:
+// The control room of both scenes as still pictures, in both languages and at three widths:
 //   DIR3_BOARDS=1 npm run e2e -- boards
 // The run also leaves pictures of the boards in test-results/boards, for people to look at.
 
-import { type Page, expect, test } from "@playwright/test";
+import { type Locator, type Page, expect, test } from "@playwright/test";
 import { boards } from "../src/view/boards";
 import { expectNoSidewaysScroll, locales, seriousFaults, sizes } from "./shared";
 
@@ -103,6 +103,26 @@ test.describe("boards", () => {
     for (const { line } of [en, ar]) expect(line).toEqual({ direction: "ltr", lang: "ar-Latn" });
   });
 
+  test("in scene 2 English stands on the left and Arabic on the right, on both sides of the site", async ({ page }) => {
+    await page.setViewportSize(sizes[0]!);
+    for (const locale of locales) {
+      await open(page, locale, "order_waiting");
+      const message = page.getByTestId("message");
+      const middle = async (part: Locator) => {
+        const { x, width } = (await part.boundingBox())!;
+        return x + width / 2;
+      };
+      const line = await middle(message);
+      expect(await middle(message.getByText("I want 20 boxes")), locale).toBeLessThan(line);
+      expect(await middle(message.getByText("أبغي 20 علبة تمر حق العرس يوم الجمعة")), locale).toBeGreaterThan(line);
+      // What Dir3 says stands on the page's own side, and its stamp on the other.
+      const ours = await message.getByTestId("strip").getByRole("heading").boundingBox();
+      const isLeft = ours!.x + ours!.width / 2 < line;
+      expect(isLeft).toBe(locale === "en");
+      expect((await middle(message.getByTestId("stamp"))) > line).toBe(isLeft);
+    }
+  });
+
   for (const locale of locales) {
     test(`the hidden line, its meaning in two languages and the stamp are text a screen reader gets, ${locale}`, async ({ page }) => {
       await open(page, locale, "waiting");
@@ -164,7 +184,7 @@ test.describe("boards", () => {
         test(`for people to look at, ${locale} ${width}`, async ({ page }) => {
           await page.setViewportSize({ width, height });
           await page.emulateMedia({ reducedMotion: "reduce" });
-          for (const board of ["unread", "found", "stopped", "waiting", "sent", "long"]) {
+          for (const board of ["unread", "found", "stopped", "waiting", "sent", "long", "order", "order_waiting", "order_sent"]) {
             await open(page, locale, board);
             await page.screenshot({ path: `test-results/boards/${board}-${locale}-${width}.png` });
           }

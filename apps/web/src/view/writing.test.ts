@@ -32,6 +32,12 @@ test("numbers and amounts are pieces of their own, so that no line breaks inside
   expect(inPieces("Your parcel arrives tomorrow, 10 to 1")).toEqual(["Your parcel arrives tomorrow, 10 to 1"]);
 });
 
+test("an ID number is one piece, in Arabic digits, too", () => {
+  for (const number of ["784-0000-1234567-6", "٧٨٤-٠٠٠٠-١٢٣٤٥٦٧-٦"]) {
+    expect(inPieces(`رقم الهوية ${number}.`)).toEqual(["رقم الهوية ", number, "."]);
+  }
+});
+
 test("a number without an end does not become one piece", () => {
   for (const text of [`AED ${"9".repeat(5000)}`, `MP-${"7".repeat(5000)}`, "A-".repeat(2500)]) {
     expect(inPieces(text).join("")).toBe(text);

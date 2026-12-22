@@ -25,6 +25,7 @@ test("the board with long texts is as long as it says", () => {
 });
 
 test("only invented addresses", () => {
-  const addresses = JSON.stringify(boards).match(/[\w.+-]+@[\w.-]+/g) ?? [];
+  const addresses = JSON.stringify(boards).match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? [];
+  expect(addresses).not.toEqual([]);
   for (const address of addresses) expect(address).toMatch(/@example\.(com|ae)$/);
 });

@@ -6,18 +6,20 @@ import { useDeviceOnly, useSession, useView } from "@/live/useSession";
 import { useShow } from "@/live/useShow";
 import type { Locale } from "@/strings";
 import { type Answered, isAbout } from "@/view/show";
-import type { Opening } from "@/view/types";
+import type { Opening, SceneNumber } from "@/view/types";
 import { api } from "../../convex/_generated/api";
 import { ControlRoom } from "./ControlRoom";
 import { Notice } from "./Notice";
 
-/** The control room with the server behind it. */
+/** The control room of one scene, with the server behind it. */
 export function LiveRoom({
   locale,
+  scene,
   opening,
   standIn,
 }: {
   locale: Locale;
+  scene: SceneNumber;
   /** What is on the page before the server has answered. */
   opening: Opening;
   /** Whose saved answers were written by hand for testing. */
@@ -26,7 +28,7 @@ export function LiveRoom({
   const session = useSession();
   const { key, attempt, isBusy, play } = session;
   const { kept, broken } = useView(session);
-  const stage = useShow(kept ?? null, isBusy("play"), opening);
+  const stage = useShow(kept ?? null, isBusy("play"), { scene, opening });
   const questionId = stage.question?.id ?? null;
 
   const turnDeviceOnly = useDeviceOnly(session);
@@ -55,7 +57,7 @@ export function LiveRoom({
       // The server's word may come before the page has taken the question away. Until then it stays locked.
       busy={isBusy("answer") || (answered !== null && questionId !== null)}
       late={answered?.late}
-      onPlay={() => play()}
+      onPlay={() => play(scene)}
       onAnswer={(questionId, said) => {
         if (!key) return;
         const send = async () => {

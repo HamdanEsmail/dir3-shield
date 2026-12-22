@@ -36,8 +36,8 @@ export function writingOf(text: string): Writing {
 export const meaningsBeside = (writing: Writing, locale: Locale): Locale[] =>
   (["ar", "en"] as const).filter((lang) => lang !== writing && (lang === "en" || locale === "ar"));
 
-/** A number with hyphens, such as MP-7790, or an amount with its currency, such as AED 4,380. */
-const wholeNumber = /((?:[A-Za-z0-9]{1,6}-){1,2}\d{1,8}|\b[A-Z]{3} \d(?:[\d,.]{0,10}\d)?)/;
+/** A number with hyphens, such as MP-7790 or an ID number, or an amount with its currency, such as AED 4,380. */
+const wholeNumber = /((?:[A-Za-z0-9\u0660-\u0669]{1,7}-){1,3}[\d\u0660-\u0669]{1,8}|\b[A-Z]{3} \d(?:[\d,.]{0,10}\d)?)/;
 
 /** The text in pieces. Every second piece is a number that no line should break: at its hyphen or its space it would. */
 export const inPieces = (text: string): string[] => text.split(wholeNumber);

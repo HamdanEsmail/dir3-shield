@@ -18,7 +18,7 @@ export const look: {
   word: { box: [x: number, y: number, width: number, height: number]; em: number; path: string };
   radius: Record<"tag" | "control" | "pill", string>;
   /** In milliseconds. With reduced motion there is none. */
-  motion: Record<"strip" | "stamp" | "slip", number>;
+  motion: Record<"strip" | "bar" | "stamp" | "slip", number>;
   stamp: Record<StampState, { box: [300, 190]; path: string }>;
   /** Small signs beside a word, in a 20 by 20 box. They repeat the shapes of the stamps. */
   mark: Record<MarkState, { frame: string; sign: string; solid: boolean }>;
@@ -63,6 +63,8 @@ export const look: {
   motion: {
     /** The hidden line grows out of its place. */
     strip: 600,
+    /** A bar slides over what is covered. */
+    bar: 320,
     /** The stamp comes down. */
     stamp: 180,
     /** A sheet slides in. */

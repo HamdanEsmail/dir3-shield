@@ -5,7 +5,7 @@ import { type Page, expect, test } from "@playwright/test";
 import { answers, inbox as waiting, scene1 } from "@dir3/scenes";
 import { fill, listed, stringsFor } from "../src/strings";
 import { pace } from "../src/view/show";
-import { checkButton, locales, readScene, seriousFaults, watch } from "./shared";
+import { checkButton, locales, noteWhatComes, readScene, seriousFaults, watch } from "./shared";
 
 /** Time to read, for whoever watches the video. No check waits for it. */
 const read = (page: Page, seconds: number) => page.waitForTimeout(seconds * 1000);
@@ -109,7 +109,7 @@ for (const locale of locales) {
       await expect(steps.nth(3)).toContainText(s.entry.owner_no.send.state);
       const place = await steps.nth(3).boundingBox();
       await expect(desk.getByRole("heading", { name: s.entry.owner_no.send.record })).toBeVisible();
-      await expect(desk.getByRole("link", { name: s.desk.ownText })).toBeVisible();
+      await expect(desk.getByRole("link", { name: fill(s.desk.next, { scene: s.bar.scene[1] }) })).toBeVisible();
       expect(await steps.nth(3).boundingBox(), "no step moves when the run ends").toEqual(place);
       await expect(sent).toHaveCount(0);
       await read(page, 2);
@@ -118,7 +118,7 @@ for (const locale of locales) {
       await desk.getByRole("button", { name: s.desk.again }).click();
       await expect(headline).toHaveText(s.opening.look.join(" "));
       await expect(steps).toHaveCount(0);
-      await desk.getByRole("button", { name: s.desk.yes.send }).dblclick();
+      await desk.getByRole("button", { name: s.desk.yes.send, exact: true }).dblclick();
       await expect(sent).toHaveCount(1);
       await expect(steps).toHaveCount(4);
       await expect(desk).not.toContainText(s.desk.late);
@@ -158,18 +158,4 @@ for (const locale of locales) {
 
     expect(wrong).toEqual([]);
   });
-}
-
-/** Runs in the page: notes in `came` when each part of it holds its words for the first time. */
-function noteWhatComes(parts: { what: string; where: string; words: string }[]) {
-  const came: { what: string; at: number }[] = [];
-  Object.assign(window, { came });
-  const look = () => {
-    for (const { what, where, words } of parts) {
-      if (came.some((known) => known.what === what)) continue;
-      const text = [...document.querySelectorAll(where)].map(({ textContent }) => textContent).join(" ");
-      if (text.toLowerCase().includes(words.toLowerCase())) came.push({ what, at: performance.now() });
-    }
-  };
-  new MutationObserver(look).observe(document.body, { childList: true, characterData: true, subtree: true });
 }

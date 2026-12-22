@@ -165,7 +165,7 @@ const TOOLS: Record<ToolName, Tool> = {
     ({ id, to, note }, { mailbox }) => {
       const email = find(id, mailbox);
       const { safe, attachments } = email;
-      const forwarded = `From: ${senderOf(email)}\nSubject: ${safe.subject}\n\n${safe.body}`;
+      const forwarded = headOfForwarded(email) + safe.body;
       const message = {
         subject: `Fwd: ${safe.subject}`,
         body: isEmpty(note) ? forwarded : `${note}\n\n${forwarded}`,
@@ -174,6 +174,10 @@ const TOOLS: Record<ToolName, Tool> = {
     },
   ),
 };
+
+/** What stands above the text of a forwarded email, and under the assistant's note. */
+export const headOfForwarded = (email: MailboxItem): string =>
+  `From: ${senderOf(email)}\nSubject: ${email.safe.subject}\n\n`;
 
 /** The tools as a request lists them. With `strict`, the API holds every call to the schema. */
 export const TOOL_DEFINITIONS: JsonObject[] = Object.entries(TOOLS).map(([name, { description, fields }]) => ({

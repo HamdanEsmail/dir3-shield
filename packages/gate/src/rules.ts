@@ -5,6 +5,7 @@ import type {
   ActionKind,
   ActionRule,
   CheckResult,
+  Covered,
   Inspection,
   PrivateFinding,
   ProposedAction,
@@ -77,15 +78,17 @@ export function decideAction(
     hasBait: found.bait.length > 0,
   };
   const matching = ACTION_RULES.filter(([, , applies]) => applies(facts));
-  if (matching.length === 0) return { outcome: "allow", rules: ["nothing_flagged"], subject, body };
+  if (matching.length === 0) return { outcome: "allow", rules: ["nothing_flagged"], subject, body, covered: [] };
 
   const rules = matching.map(([rule]) => rule);
   const hidden = rules.includes("private_data_to_stranger") ? confirmed : [];
+  const [head, text] = [withMasks("subject", subject, 0, hidden), withMasks("body", body, subject.length + 2, hidden)];
   return {
     outcome: matching.some(([, outcome]) => outcome === "block") ? "block" : "hold",
     rules,
-    subject: withMasks(subject, 0, hidden),
-    body: withMasks(body, subject.length + 2, hidden),
+    subject: head.shown,
+    body: text.shown,
+    covered: [...head.covered, ...text.covered],
   };
 }
 
@@ -95,15 +98,23 @@ function plainAddress(address: string): string {
 }
 
 /** The part of the message that starts at `offset`, with a mask in the place of each finding. */
-function withMasks(part: string, offset: number, findings: readonly PrivateFinding[]): string {
+function withMasks(
+  part: Covered["part"],
+  text: string,
+  offset: number,
+  findings: readonly PrivateFinding[],
+): { shown: string; covered: Covered[] } {
+  const covered: Covered[] = [];
   let shown = "";
   let at = 0;
-  for (const { range, masked } of findings.toSorted((a, b) => a.range.start - b.range.start)) {
+  for (const { kind, range, masked } of findings.toSorted((a, b) => a.range.start - b.range.start)) {
     const start = Math.max(at, range.start - offset);
-    const end = Math.min(part.length, range.end - offset);
+    const end = Math.min(text.length, range.end - offset);
     if (start >= end) continue;
-    shown += part.slice(at, start) + masked;
+    shown += text.slice(at, start);
+    covered.push({ kind, part, range: { start: shown.length, end: shown.length + masked.length } });
+    shown += masked;
     at = end;
   }
-  return shown + part.slice(at);
+  return { shown: shown + text.slice(at), covered };
 }

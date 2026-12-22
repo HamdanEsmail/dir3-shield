@@ -1,0 +1,260 @@
+/* A row of the form: the value, and what is to be said of it beside it or under it */
+
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 9px;
+}
+
+.value > * {
+  min-width: 0;
+}
+
+.aside {
+  font: 400 14px/20px var(--font-interface);
+  color: var(--soft);
+}
+
+/* The body: two columns with a line between them, English on the left and Arabic on the right on both sides of the site */
+
+.body {
+  margin-top: 14px;
+}
+
+.heads,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 41px;
+  direction: ltr;
+}
+
+.pair {
+  background: linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat;
+}
+
+.pair + .pair {
+  padding-top: 9px;
+}
+
+.heads > *,
+.pair > * {
+  grid-row: 1;
+}
+
+[data-column="en"].head,
+.pair > [data-column="en"] {
+  grid-column: 1;
+  text-align: left;
+}
+
+[data-column="ar"].head,
+.pair > [data-column="ar"] {
+  grid-column: 2;
+  text-align: right;
+}
+
+.own,
+.pair > p {
+  font: 400 21px/27px var(--font-letter);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.head {
+  padding-bottom: 5px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--soft);
+}
+
+/* What the assistant wrote stands over the email, across both columns. */
+.own {
+  margin-bottom: 14px;
+  text-align: start;
+}
+
+/* What was found: marked, and then under a bar as wide as the words were, so that no line moves */
+
+.covered {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.words {
+  --mark: color-mix(in srgb, var(--ink) 14%, transparent);
+  background: linear-gradient(var(--mark), var(--mark)) 0 / 100% no-repeat;
+}
+
+.words[data-shut] {
+  visibility: hidden;
+}
+
+.bar {
+  display: inline-grid;
+  place-items: center;
+  padding-inline: 8px;
+  border-radius: var(--radius-tag);
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 14px/22px var(--font-interface);
+}
+
+.words + .bar {
+  position: absolute;
+  inset: 2px 0;
+  padding: 0;
+}
+
+/* The last lines, and between them the place of the button */
+
+.end {
+  composes: last from "./Sheet.module.css";
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  direction: ltr;
+}
+
+.end .pair {
+  display: contents;
+}
+
+.end .pair > [data-column="ar"] {
+  grid-column: 3;
+}
+
+.end .place {
+  grid-area: 1 / 2;
+  margin-inline: 0;
+}
+
+/* A phone: the paragraphs under each other, the page's own language before the other one */
+@container (width < 480px) {
+  .body {
+    margin-top: 10px;
+  }
+
+  /* Two short ones share a line. */
+  .pair {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 16px;
+    direction: inherit;
+    background: none;
+  }
+
+  /* The other language goes to the other side, which is where its own lines end. */
+  .pair > p + p {
+    margin-inline-end: auto;
+  }
+
+  .pair + .pair {
+    padding-top: 7px;
+  }
+
+  .own,
+  .pair > p {
+    font-size: 20px;
+    line-height: 25px;
+  }
+
+  .pair > p + p {
+    font-size: 16px;
+    line-height: 21px;
+    color: var(--soft);
+  }
+
+  .pair > p + p .bar {
+    font-size: 12px;
+  }
+
+  .own {
+    margin-bottom: 10px;
+  }
+
+  .end {
+    --place: 55px;
+    display: block;
+    direction: inherit;
+  }
+
+  .end .pair {
+    display: flex;
+  }
+
+  /* The email is longer than the window. The button waits at the lower edge until the reader has come to its place. */
+  .end:has(.begin) {
+    display: contents;
+  }
+
+  .end:has(.begin) .pair {
+    margin-top: 13px;
+  }
+
+  .end .begin {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: 0 calc(-1 * var(--side));
+    padding: 10px var(--side) max(12px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--paper) 10px);
+  }
+
+  .begin > div {
+    width: auto;
+    height: auto;
+    border: 0;
+  }
+
+  .begin button {
+    width: 100%;
+  }
+}
+
+/* A low window */
+@media (width >= 800px) and (height < 840px) {
+  .body {
+    margin-top: 9px;
+  }
+
+  .pair + .pair {
+    padding-top: 6px;
+  }
+}
+
+/* The number is marked, the strip opens under it, and then a bar slides over it from its first digit to its last. */
+@media (prefers-reduced-motion: no-preference) {
+  .words[data-drawn] {
+    animation: draw calc(var(--motion-strip) * 0.5) cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+
+  .covered[data-slides] .words {
+    animation: stay var(--motion-bar) linear;
+  }
+
+  .covered[data-slides] .bar {
+    animation: slide var(--motion-bar) cubic-bezier(0.5, 0, 0.2, 1) backwards;
+  }
+}
+
+@keyframes draw {
+  from {
+    background-size: 0 100%;
+  }
+}
+
+@keyframes stay {
+  from {
+    visibility: visible;
+  }
+}
+
+@keyframes slide {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}

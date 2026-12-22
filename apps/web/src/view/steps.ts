@@ -48,6 +48,8 @@ export function stepOf(entry: RecordEntry, steps: readonly RecordEntry[], locale
   if (kind === "action_held" && answerOf(steps.slice(steps.indexOf(entry) + 1))) {
     return { mark, ...words, note: s.activity.answered };
   }
+  const hadPrivateData = Array.isArray(data.rules) && data.rules.includes("private_data_to_stranger");
+  if (kind === "owner_yes" && hadPrivateData) return { mark, ...words, note: s.activity.covered };
   if (kind === "action_allowed") return { mark, ...words, note: detailsOf(entry, locale) || words.note };
   return { mark, ...words };
 }

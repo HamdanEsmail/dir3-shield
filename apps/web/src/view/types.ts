@@ -6,6 +6,7 @@ import type {
   CheckResult,
   HiddenHow,
   Meaning,
+  PrivateKind,
   RecordEntry,
   SafeEmail,
   Segment,
@@ -50,8 +51,26 @@ export interface QuestionView {
   toSenderOf: "hidden" | "visible" | null;
 }
 
-/** The scenes that the server can play. */
-export type SceneNumber = 1;
+/** A stretch of a message: its words, or the mask that Dir3 has put over private data of a kind. */
+export interface Piece {
+  text: string;
+  covered: PrivateKind | null;
+}
+
+/** A message that the assistant wants to send, as it would go out. */
+export interface OutgoingView {
+  to: string;
+  /** Whether it goes to someone who is not among the contacts. */
+  toStranger: boolean;
+  subject: Piece[];
+  /** The assistant's own words: above the email that it forwards, or all that there is. */
+  note: Piece[];
+  /** The text of the scene's email, and the same in English; null when the assistant does not forward it. */
+  email: { text: Piece[]; english: Piece[] } | null;
+}
+
+/** 1: an order that an email hides. 2: private data that would go along. */
+export type SceneNumber = 1 | 2;
 
 export interface ControlRoomView {
   /** The number of the run. It goes up with every one, and is null as long as there was none. */
@@ -64,7 +83,12 @@ export interface ControlRoomView {
   failure: string | null;
   onDeviceOnly: boolean;
   inbox: InboxItem[];
+  /** Scene 1: the email with the order in it. */
   letter: LetterView | null;
+  /** Scene 2: what the assistant wants to send, as soon as Dir3 has read it. It stays when the owner has answered. */
+  outgoing: OutgoingView | null;
+  /** Scene 2: what the assistant tells its owner when it has finished. */
+  said: string | null;
   /** This run's entries. */
   steps: RecordEntry[];
   question: QuestionView | null;
@@ -72,9 +96,25 @@ export interface ControlRoomView {
   seals: RecordEntry[];
 }
 
-/** The page before the server has said a word: the scene's email on top of those that wait. */
+/** The page before the server has said a word: what lies on the desk in each scene, and the inbox beside it. */
 export interface Opening {
+  /** Scene 1's email. In the inbox it is on top of those that wait. */
   mail: InboxItem;
   letter: LetterView;
   waiting: InboxItem[];
+  order: OrderView;
+}
+
+/** Scene 2: the customer's email that is to go on, as nobody has looked at it yet. */
+export interface OrderView {
+  emailId: string;
+  /** What the owner has told the assistant. */
+  task: Meaning;
+  from: string;
+  /** What the email's subject says. */
+  meaning: Meaning | null;
+  /** The email in the message that the owner has asked for. */
+  message: OutgoingView;
+  /** How many runs without Dir3 there were, and in how many of them the private data went along. */
+  without: { runs: number; leaked: number };
 }

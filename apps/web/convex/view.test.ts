@@ -47,7 +47,7 @@ const reread = (t: Backend, change: (letter: LetterView, safe: SafeEmail) => voi
 
 test("what the page shows before any answer is what the server says before the check", async () => {
   const t = backend();
-  const opening = openingOf();
+  const opening = openingOf({ runs: 40, leaked: 40 });
   const { checking } = await play(t);
   expect(checking.letter).toEqual(opening.letter);
   expect(opening.letter).toMatchObject({ check: null, withheld: "everything", placed: false });

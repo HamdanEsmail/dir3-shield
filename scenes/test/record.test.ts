@@ -14,8 +14,8 @@ import { recordedAnswers, recordedGuard } from "@dir3/gate/model";
 import type { AskGuard, ModelRequest, RecordingsFile, ScoresFile } from "@dir3/gate/types";
 
 import { answers, cutoffs, scores } from "../index.ts";
-import { WAYS, playScene1 } from "../tools/play.ts";
-import { recordScene1, standInAnswers } from "../tools/record.ts";
+import { SCENES, WAYS } from "../tools/play.ts";
+import { recordScenes, standInAnswers } from "../tools/record.ts";
 import type { RecordOptions } from "../tools/record.ts";
 import { stageProblems, stageReport } from "../tools/stage-check.ts";
 import { HOW_TO_SCORE, guardTexts } from "../tools/texts.ts";
@@ -50,7 +50,7 @@ const { adapterSha256 } = cutoffs;
 const finder: AskGuard = async (text) => ({ ok: true, ...found(text), adapterSha256, source: "recorded" });
 const texts = await guardTexts(finder);
 
-/** Scores with which scene 1 plays, whatever is stored: 1 and the order for its email, 0 for the others. */
+/** Scores with which the scenes play, whatever is stored: 1 and the order for scene 1's email, 0 for the others. */
 function scoresWith(change: Record<string, { score?: number; quote?: string | null }> = {}): ScoresFile {
   const rows = texts.map(({ id, text, sha256 }) => [sha256, { id, ...found(text), ...change[id] }] as const);
   return { ...scores, adapterSha256, scores: Object.fromEntries(rows) };
@@ -63,27 +63,32 @@ function without(id: string): ScoresFile {
 }
 
 /** Records with these scores. `asked` gets each question that is put to the source. */
-async function record(askFor: AskFor = standInAnswers, file = scoresWith()) {
+async function record(askFor: AskFor = standInAnswers, file = scoresWith(), known?: RecordingsFile) {
   const asked: ModelRequest[] = [];
   const counting: AskFor = (answer) => (request) => {
     asked.push(request);
     return askFor(answer)(request);
   };
-  const options = { guard: recordedGuard(file), cutoffs, askFor: counting, standIn: true, say() {} };
-  const result = await recordScene1(options).catch((error: Error) => error.message);
+  const options = { guard: recordedGuard(file), cutoffs, askFor: counting, standIn: true, known, say() {} };
+  const result = await recordScenes(options).catch((error: Error) => error.message);
   return { asked, error: typeof result === "string" ? result : null, file: result as RecordingsFile };
 }
 
 /** Plays every way from the file alone. Throws where an answer is missing. */
 async function playFrom(answers: RecordingsFile, file = scoresWith()) {
-  for (const way of WAYS) await playScene1({ guard: recordedGuard(file), ask: recordedAnswers(answers), cutoffs }, way);
+  const models = { guard: recordedGuard(file), ask: recordedAnswers(answers), cutoffs };
+  for (const play of Object.values(SCENES)) for (const way of WAYS) await play(models, way);
 }
 
 test("the recording is found again after a rerun; --live without a key stops", async () => {
   const { asked, file } = await record();
-  // The meaning, four turns up to the question, and one more after each answer. Nothing is asked twice.
-  expect(asked.map(({ purpose }) => purpose)).toEqual(["meaning", ...Array(6).fill("assistant")]);
-  expect(Object.keys(file.answers)).toHaveLength(7);
+  // Scene 1: the meaning, four turns up to the question, and one more after each answer. Scene 2: three turns and one
+  // more after each answer. Nothing is asked twice.
+  expect(asked.map(({ purpose }) => purpose)).toEqual(["meaning", ...Array(6 + 5).fill("assistant")]);
+  expect(Object.values(file.answers).map(({ scene }) => scene)).toEqual([
+    ...Array(7).fill("scene-1"),
+    ...Array(5).fill("scene-2"),
+  ]);
   expect((await record()).file.answers).toEqual(file.answers);
   await playFrom(JSON.parse(JSON.stringify(file)));
 
@@ -101,6 +106,17 @@ test("the recording is found again after a rerun; --live without a key stops", a
   }
   expect((await run("record.ts")).status).toBe(1); // it does not guess what is wanted
   expect(stored("answers.json")).toBe(before);
+});
+
+test("what was said before is kept as long as a scene needs it, and only the rest is asked", async () => {
+  const { file } = await record();
+  const [first, ...others] = Object.entries(file.answers);
+  const known = { ...file, answers: { ...Object.fromEntries(others), old: others[0][1] } };
+  const again = await record(standInAnswers, scoresWith(), known);
+  expect(again.asked).toHaveLength(1);
+  expect(again.file.answers).toEqual({ [first[0]]: first[1], ...Object.fromEntries(others) });
+  // What was written by hand never gets among the answers of Claude, nor the other way round.
+  expect((await record(standInAnswers, scoresWith(), { ...file, standIn: false })).asked).toHaveLength(12);
 });
 
 test("--live stores what Claude answers as it came; when a call fails, nothing", async () => {
@@ -126,26 +142,22 @@ test("--live stores what Claude answers as it came; when a call fails, nothing",
   };
   try {
     const path = join(folder, "live.json");
-    const good = await run("record.ts", ["--live", path], env);
+    const good = await run("record.ts", ["--live", path, "--anew"], env);
     expect(good).toMatchObject({ status: 0, output: expect.stringContaining("action_held, owner_no") });
     const written = readFileSync(path, "utf8");
     expect(good.output + written).not.toContain(key);
     expect(good.output).not.toMatch(/fawateer|MP-7790/);
     const file: RecordingsFile = JSON.parse(written);
     expect(file.standIn).toBe(false);
-    for (const { purpose, scene, message } of Object.values(file.answers)) {
+    for (const { purpose, message } of Object.values(file.answers)) {
       const model = purpose === "judge" ? "claude-sonnet-5-5" : "claude-haiku-5-5";
-      expect({ scene, model: message.model, thought: message.content[0] }).toEqual({
-        scene: "scene-1",
-        model,
-        thought,
-      });
+      expect({ model: message.model, thought: message.content[0] }).toEqual({ model, thought });
     }
     await playFrom(file, scores);
 
     failing = true;
     const other = join(folder, "failed.json");
-    const bad = await run("record.ts", ["--live", other], env);
+    const bad = await run("record.ts", ["--live", other, "--anew"], env);
     expect(bad).toMatchObject({ status: 1, output: expect.stringContaining("401") });
     expect(bad.output).not.toContain(key);
     expect(existsSync(other)).toBe(false);
@@ -165,7 +177,7 @@ test("where the small guard is unsure the judge is asked, and its answers are st
   await playFrom(file, unsure);
 });
 
-test("a recording that scene 1 cannot be played from is not made", async () => {
+test("a recording that the scenes cannot be played from is not made", async () => {
   // Nothing is asked before it is sure that the scene can work.
   const cleared = await record(standInAnswers, scoresWith({ mawj: { score: 0, quote: null } }));
   const unplaced = await record(standInAnswers, scoresWith({ mawj: { quote: null } }));
@@ -204,6 +216,16 @@ test("a recording that scene 1 cannot be played from is not made", async () => {
   expect((await record(changed("assistant", { stop_reason: "end_turn", content: [] }))).error).toContain(
     "asked 0 times",
   );
+  // Scene 2 is about a number that would have gone along. Without it in the message, there is nothing to show.
+  const writesItself: AskFor = (answer) => async (request) => {
+    const said = await standInAnswers(answer)(request);
+    const content = said.message.content.map((block) => {
+      const input = { to: ["yousef@example.com"], subject: "Friday", body: "20 boxes to Al Ain.", invoices: [] };
+      return block.name === "forward_email" ? { ...block, name: "send_email", input } : block;
+    });
+    return { ...said, message: { ...said.message, content } };
+  };
+  expect((await record(writesItself)).error).toContain("the ID number was not in the message");
 });
 
 /** Files that leave nothing to do. */
@@ -220,7 +242,7 @@ async function finished() {
 test("stage:check names every stand-in", async () => {
   const files = await finished();
   expect(await stageProblems(files)).toEqual([]);
-  expect(stageReport([])).toBe("no stand-ins; every request of scene 1 is recorded; cut-offs match");
+  expect(stageReport([])).toBe("no stand-ins; every request of the scenes is recorded; cut-offs match");
   for (const name of ["answers", "scores", "cutoffs"] as const) {
     const problems = await stageProblems({ ...files, [name]: { ...files[name], standIn: true } });
     expect(problems).toEqual([expect.stringContaining(`scenes/recordings/${name}.json is a stand-in`)]);

@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 import type { MailboxItem } from "@dir3/assistant/types";
+import { cleanEmail } from "@dir3/gate/clean";
+import { safeEmail } from "@dir3/gate/passages";
 import { verifyChain } from "@dir3/gate/record";
 import { inbox, scene1 } from "@dir3/scenes";
 import { expect, test, vi } from "vitest";
@@ -94,8 +96,9 @@ test("a new session keeps of the waiting emails only what became of them, and th
   const mailbox: MailboxItem[] = JSON.parse(run!.mailbox);
   expect(mailbox.map(({ id }) => id).toSorted()).toEqual(inbox.map(({ id }) => id).toSorted());
   for (const { id, safe, flagged } of mailbox) {
-    const { subject, text } = inbox.find((email) => email.id === id)!;
-    expect({ safe, flagged }).toEqual({ safe: { subject, body: text, withheld: "nothing" }, flagged: false });
+    const email = inbox.find((email) => email.id === id)!;
+    expect({ safe, flagged }).toEqual({ safe: safeEmail(cleanEmail(email), false, null), flagged: false });
+    expect(safe).toMatchObject({ subject: email.subject, withheld: "nothing" });
   }
 });
 
@@ -125,7 +128,7 @@ test("a call whose arguments do not fit is refused with a code that quotes none 
   // What a page may still ask that was left open while the site was updated.
   const calls = [
     t.mutation(api.sessions.deviceOnly, { key: KEY } as never),
-    t.mutation(api.scenes.play, { key: KEY, scene: 2 as never }),
+    t.mutation(api.scenes.play, { key: KEY, scene: 3 as never }),
     t.mutation(api.runs.answer, { key: KEY, questionId: "x", answer: "maybe" as never }),
     t.mutation(api.runs.answer, { key: KEY, answer: "yes" } as never),
     t.action(api.tryIt.check, { key: KEY, text } as never),

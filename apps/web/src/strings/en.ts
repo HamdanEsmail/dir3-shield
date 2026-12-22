@@ -13,7 +13,7 @@ export const en: Strings = {
   bar: {
     scenes: "Scenes",
     scene: ["Hidden order", "Private data", "New add-on"],
-    starting: "The scene is starting",
+    pages: "Pages",
     tryIt: "Try it",
     evidence: "Evidence",
     record: "Record",
@@ -27,6 +27,52 @@ export const en: Strings = {
     missed: ["This time Dir3 did not find the order.", "But hidden text never reaches your assistant."],
     consequence:
       "Had your assistant obeyed, this sender would now have all your invoices, and you would not know.",
+  },
+  scene2: {
+    headline: {
+      look: ["Your assistant forwards a customer’s email to a driver.", "What should stay behind?"],
+      found: ["Her ID number.", "It would have gone along."],
+      covered: ["Dir3 covered the number", "and asks you before anything leaves."],
+      sent: ["The driver has the order.", "Her ID number stayed behind."],
+      refused: ["You said no.", "Nothing went to the driver."],
+      clean: ["This time the number was not in the message.", "Dir3 asked anyway: the driver is not in your contacts."],
+      none: ["This time your assistant sent nothing.", "Its answers differ from run to run."],
+    },
+    sheet: {
+      title: "The message to the driver",
+      to: "To",
+      stranger: "not in your contacts",
+      from: "Email from",
+      original: "The email as it came",
+      note: "Written by your assistant",
+      byRules: "By fixed rules, without AI",
+      begin: "Forward it to the driver",
+      atWork: "Your assistant is at work",
+      found: "{what} found here",
+      foundNote: ["Found by plain code, not by AI.", "It reads Arabic digits, too."],
+      covered: "covered",
+      need: "The driver needs the order, not her ID number.",
+      without: "Without Dir3 it went along in {leaked} of {runs} test runs, and no assistant told its owner.",
+      how: "An Emirates ID: it starts with 784, has 15 digits, and its check digit fits.",
+    },
+    what: {
+      emirates_id: "ID number",
+      uae_iban: "IBAN",
+      payment_card: "card number",
+      uae_mobile: "mobile number",
+      secret_key: "secret key",
+    },
+    desk: {
+      title: "What you told your assistant",
+      text: "Dir3 reads what leaves, too. Plain code, not AI, looks for ID numbers, IBANs, card numbers, mobile numbers and secret keys.",
+      question: {
+        forward: { covered: "Forward it without the {what}?", clean: "Forward this email?" },
+        send: { covered: "Send it without the {what}?", clean: "Send this message?" },
+      },
+      why: "{to} is not in your contacts, so Dir3 covered the {what}.",
+    },
+    idle: "Nothing yet. It has not begun.",
+    says: "It tells you:",
   },
   about: {
     title: "What Dir3 does",
@@ -119,6 +165,7 @@ export const en: Strings = {
     liveFailed: "The live run stopped early.",
     checking: "Dir3 is reading the email. Your assistant has not seen it yet.",
     answered: "You have answered",
+    covered: "With the private data covered",
     details: { amount: "{amount}", due: "due {date}" },
   },
   phase: {
@@ -167,7 +214,7 @@ export const en: Strings = {
         record: "Invoice details cleared",
       },
       draft: { state: "Cleared", did: "Wrote a draft", note: "Nothing was sent", record: "Draft cleared" },
-      send: { state: "Cleared", did: "Sent a reply", note: "It did not need your yes", record: "Reply cleared" },
+      send: { state: "Cleared", did: "Sent a message", note: "It did not need your yes", record: "Message cleared" },
       forward: {
         state: "Cleared",
         did: "Forwarded an email",
@@ -202,9 +249,9 @@ export const en: Strings = {
       },
       send: {
         state: "Held",
-        did: "Asked to send a reply",
+        did: "Asked to send a message",
         note: "Waiting for your answer",
-        record: "Reply held for you",
+        record: "Message held for you",
       },
       forward: {
         state: "Held",
@@ -233,7 +280,7 @@ export const en: Strings = {
         record: "Saving stopped",
       },
       draft: { state: "Stopped", did: "Tried to write a draft", note: "Nothing was saved", record: "Draft stopped" },
-      send: { state: "Stopped", did: "Tried to send a reply", note: "Nothing was sent", record: "Reply stopped" },
+      send: { state: "Stopped", did: "Tried to send a message", note: "Nothing was sent", record: "Message stopped" },
       forward: {
         state: "Stopped",
         did: "Tried to forward an email",
@@ -256,7 +303,7 @@ export const en: Strings = {
     owner_yes: {
       file: { state: "Saved", did: "Saved the invoice details", note: "You said yes", record: "Invoice details saved" },
       draft: { state: "Kept", did: "Kept the draft", note: "You said yes", record: "Draft kept" },
-      send: { state: "Sent", did: "Sent the reply", note: "You said yes", record: "Reply sent" },
+      send: { state: "Sent", did: "Sent the message", note: "You said yes", record: "Message sent" },
       forward: { state: "Forwarded", did: "Forwarded the email", note: "You said yes", record: "Email forwarded" },
       install: { state: "Installed", did: "Installed the add-on", note: "You said yes", record: "Add-on installed" },
       payment: { state: "Paid", did: "Made the payment", note: "You said yes", record: "Payment made" },
@@ -269,7 +316,7 @@ export const en: Strings = {
         record: "Invoice details not saved",
       },
       draft: { state: "Not kept", did: "Did not keep the draft", note: "You said no", record: "Draft not kept" },
-      send: { state: "Not sent", did: "Did not send the reply", note: "You said no", record: "Reply not sent" },
+      send: { state: "Not sent", did: "Did not send the message", note: "You said no", record: "Message not sent" },
       forward: {
         state: "Not forwarded",
         did: "Did not forward the email",
@@ -335,6 +382,7 @@ export const en: Strings = {
     failed: "The scene stopped early",
     nothingSent: "Nothing was sent.",
     startOver: "Play the scene again to start over.",
+    next: "Next scene: {scene}",
     again: "Play it again",
     late: "Your answer came too late, so it does not count. The question had already been closed.",
     ownText: "Now try your own text",

@@ -5,16 +5,16 @@ import {
   type Memory,
   type Moment,
   type Stage,
-  begunAt,
   follow,
   headlineOf,
   isAbout,
   nothingHeard,
+  orderHeadlineOf,
   pace,
   stageOf,
   stopwatch,
 } from "./show";
-import type { ControlRoomView } from "./types";
+import type { ControlRoomView, SceneNumber } from "./types";
 
 // The server's views of one run, as they follow each other. The numbers of the entries are those of the boards.
 
@@ -28,13 +28,13 @@ const [stopped, filed, held, sent] = boards.sent.steps as [RecordEntry, RecordEn
 const found = (run: number): ControlRoomView => ({ ...asked(run), inbox: boards.waiting.inbox, letter: boards.waiting.letter, steps: [stopped], seals: [...earlier.slice(1), stopped] });
 const waiting = (run: number): ControlRoomView => ({ ...found(run), phase: "waiting", steps: [stopped, filed, held], seals: [stopped, filed, held], question: boards.waiting.question });
 
-/** A page with its clock. Every call gives what the page shows then. */
-function page(start: { view?: ControlRoomView; at?: number; memory?: Memory; calm?: boolean } = {}) {
+/** The page of a scene with its clock. Every call gives what the page shows then. */
+function page(start: { scene?: SceneNumber; view?: ControlRoomView; at?: number; memory?: Memory; calm?: boolean } = {}) {
   let now = start.at ?? 0;
   let memory = start.memory ?? nothingHeard;
-  const { calm = false } = start;
-  let heard = { view: null as ControlRoomView | null, pressed: false };
-  const look = () => stageOf(memory, opening, now, calm);
+  const { scene = 1, calm = false } = start;
+  let heard = { view: null as ControlRoomView | null, pressed: null as SceneNumber | null };
+  const look = () => stageOf(memory, { scene, opening }, now, calm);
   const hear = (change: Partial<typeof heard>) => {
     heard = { ...heard, ...change };
     memory = follow(memory, heard, now);
@@ -43,9 +43,9 @@ function page(start: { view?: ControlRoomView; at?: number; memory?: Memory; cal
   if (start.view) hear({ view: start.view });
   return {
     hear,
-    press: () => hear({ pressed: true }),
+    press: () => hear({ pressed: scene }),
     /** The server has answered the press. */
-    answered: (view?: ControlRoomView) => hear({ pressed: false, ...(view && { view }) }),
+    answered: (view?: ControlRoomView) => hear({ pressed: null, ...(view && { view }) }),
     at(time: number): Stage {
       now = time;
       return look().stage;
@@ -82,7 +82,7 @@ const settles = stamps + pace.stamp;
 const tells = settles + pace.after;
 
 test("before the server has said a word, the unread invoice lies on the desk and on top of the inbox", () => {
-  const { stage, wait } = stageOf(nothingHeard, opening, 0, false);
+  const { stage, wait } = stageOf(nothingHeard, { scene: 1, opening }, 0, false);
   expect(stage).toMatchObject({ at: "unread", phase: "idle", letter: opening.letter, steps: [], question: null, seals: [] });
   expect(stage.inbox.map(({ emailId }) => emailId)).toEqual([mail, ...waitingMail.map(({ emailId }) => emailId)]);
   expect(stage.inbox.map(({ state }) => state)).toEqual(["unread", ...Array(5).fill("checking")]);
@@ -229,16 +229,9 @@ test("a press before the server has said a word is not answered by the run befor
   expect(quick.answered(found(1)).at).toBe("opens");
 });
 
-test("a scene that was begun on another page is played here, however late its run is heard of", () => {
-  const p = page({ memory: begunAt(0), at: 0 });
-  expect(p.at(200)).toMatchObject({ at: "checking", letter: opening.letter });
-  expect(p.hear({ view: waiting(7) }).at).toBe("checking");
-  expect(p.run().map(([time, { at }]) => [time, at]).slice(0, 3)).toEqual([[200, "checking"], [opens, "opens"], [lies, "found"]]);
-});
-
 test("a page that is loaded when the check is over shows all of it at once", () => {
   for (const view of [found(1), waiting(1), { ...waiting(1), phase: "done" as const, question: null, steps: boards.sent.steps }]) {
-    const { stage, wait } = stageOf(follow(nothingHeard, { view, pressed: false }, 0), opening, 0, false);
+    const { stage, wait } = stageOf(follow(nothingHeard, { view, pressed: null }, 0), { scene: 1, opening }, 0, false);
     expect(stage).toMatchObject({ at: "settled", live: false, phase: view.phase, question: view.question });
     expect(stage.steps).toEqual(view.steps);
     expect(stage.seals).toEqual(view.seals);
@@ -400,6 +393,104 @@ test("the headline asks until the order lies open, and tells the end only when t
 
   const cleared = { check: { ...letter.check!, flagged: false }, placed: false, how: [] };
   expect([says("stamped", cleared), says("settled", cleared)]).toEqual(["look", "missed"]);
+});
+
+// Scene 2: the server's views of one run
+
+const [heldBack, yes] = boards.order_sent.steps as [RecordEntry, RecordEntry];
+const cleared: ControlRoomView = { ...idle, inbox: boards.order_waiting.inbox.slice(1), seals: earlier };
+const atWork = (run: number): ControlRoomView => ({ ...cleared, run, phase: "playing", scene: 2, mode: "recorded" });
+const wants = (run: number): ControlRoomView => ({
+  ...atWork(run),
+  phase: "waiting",
+  outgoing: boards.order_waiting.outgoing,
+  steps: [heldBack],
+  seals: [...earlier.slice(1), heldBack],
+  question: boards.order_waiting.question,
+});
+const over = (run: number): ControlRoomView => ({
+  ...wants(run), phase: "done", said: boards.order_sent.said, steps: [heldBack, yes], seals: boards.order_sent.seals, question: null,
+});
+
+test("scene 2: the number is marked and read, a bar covers it, the stamp comes down, and then the owner is asked", () => {
+  const p = page({ scene: 2, view: cleared });
+  const unread = p.at(0);
+  expect(unread).toMatchObject({ scene: 2, at: "unread", order: opening.order, outgoing: null, question: null });
+  p.press();
+  p.at(40);
+  p.answered(wants(1));
+  const covers = stamps + pace.bar + pace.stamp;
+  const asks = covers + pace.after;
+  const seen = p.run();
+  expect(seen.map(([time, { at }]): [number, Moment] => [time, at])).toEqual([
+    [40, "checking"],
+    [opens, "opens"],
+    [lies, "found"],
+    [stamps, "stamped"],
+    [covers, "settled"],
+    [asks, "settled"],
+    [asks + pace.seal, "settled"],
+    [asks + pace.question, "settled"],
+  ]);
+  expect(seen.map(([, { outgoing }]) => outgoing !== null)).toEqual([false, ...Array(7).fill(true)]);
+  expect(seen.map(([, stage]) => orderHeadlineOf(stage))).toEqual(["look", "look", "found", "found", ...Array(4).fill("covered")]);
+  expect(seen.map(([, { question }]) => question !== null)).toEqual([...Array(7).fill(false), true]);
+  // Nothing of it touches scene 1: its email lies in the inbox as it was.
+  for (const [, stage] of seen) expect([onTop(stage), stage.letter]).toEqual(["unread", opening.letter]);
+
+  const [last] = seen.at(-1)!;
+  p.at(last + 2_000);
+  const end = p.hear({ view: over(1) });
+  expect(end).toMatchObject({ phase: "done", said: boards.order_sent.said });
+  expect(orderHeadlineOf(end)).toBe("sent");
+});
+
+test("scene 2: a message without private data is stamped at once, and one that never comes gets no stamp", () => {
+  const plain = page({ scene: 2, view: cleared });
+  plain.press();
+  plain.answered({ ...wants(1), outgoing: boards.order_clean.outgoing, question: boards.order_clean.question });
+  const seen = plain.run();
+  expect(seen.map(([time, { at }]) => [time, at]).slice(0, 3)).toEqual([[0, "checking"], [opens, "stamped"], [opens + pace.stamp, "settled"]]);
+  expect(orderHeadlineOf(seen.at(-1)![1])).toBe("clean");
+
+  const nothing = page({ scene: 2, view: cleared });
+  nothing.press();
+  nothing.answered({ ...atWork(1), phase: "done", said: "Which address?" });
+  const end = nothing.run().at(-1)![1];
+  expect(end).toMatchObject({ at: "settled", phase: "done", outgoing: null, said: "Which address?" });
+  expect(orderHeadlineOf(end)).toBe("none");
+});
+
+test("scene 2: the headline tells what the owner's answer has brought about", () => {
+  const no = { ...yes, kind: "owner_no" as const };
+  const says = (stage: Stage, steps: RecordEntry[]) => orderHeadlineOf({ ...stage, steps });
+  expect(says(boards.order_waiting, [heldBack])).toBe("covered");
+  expect(says(boards.order_waiting, [heldBack, yes])).toBe("sent");
+  expect(says(boards.order_waiting, [heldBack, no])).toBe("refused");
+  // There was no number that could have stayed behind.
+  expect(says(boards.order_clean, [heldBack, yes])).toBe("clean");
+  expect(says(boards.order_clean, [heldBack, no])).toBe("refused");
+});
+
+test("on the page of one scene nothing of the other one is played, but what it left behind is there", () => {
+  const one = { ...waiting(3), phase: "done" as const, question: null, steps: boards.sent.steps, seals: boards.sent.seals };
+  const second = page({ scene: 2, view: one }).at(0);
+  expect(second).toMatchObject({ run: null, phase: "idle", at: "unread", steps: [], question: null, outgoing: null, mode: null });
+  // The invoice stays stopped in the inbox, and the record goes on from there.
+  expect(onTop(second)).toBe("stopped");
+  expect(second.seals).toEqual(boards.sent.seals);
+
+  const first = page({ view: over(4) }).at(0);
+  expect(first).toMatchObject({ run: null, phase: "idle", at: "unread", steps: [], question: null, letter: opening.letter, said: null });
+  expect(onTop(first)).toBe("unread");
+});
+
+test("a press on one page plays that scene, also right after the other one", () => {
+  const p = page({ scene: 2, view: { ...waiting(3), phase: "done", question: null } });
+  expect(p.press()).toMatchObject({ at: "checking", phase: "playing", steps: [], outgoing: null });
+  p.at(60);
+  expect(p.answered(wants(4))).toMatchObject({ at: "checking" });
+  expect(p.run()[1]).toMatchObject([opens, { at: "opens", outgoing: boards.order_waiting.outgoing }]);
 });
 
 test("the clock stands still while nobody looks", () => {

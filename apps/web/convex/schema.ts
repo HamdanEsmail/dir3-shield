@@ -25,10 +25,15 @@ export default defineSchema({
     safe: v.string(),
   }).index("by_sessionId", ["sessionId"]),
 
-  /** The session's present run: `state` is the assistant's RunState. */
+  /**
+   * The session's present run: `state` is the assistant's RunState, `outgoing` the OutgoingView of scene 2. The rows from
+   * before there was a second scene have none of the two optional fields.
+   */
   runs: defineTable({
     sessionId: v.id("sessions"),
     revision: v.number(),
+    scene: v.optional(v.union(v.literal(1), v.literal(2))),
+    outgoing: v.optional(v.string()),
     mode: v.union(v.literal("live"), v.literal("recorded")),
     notice: v.union(v.literal("live_failed"), v.null()),
     state: v.string(),

@@ -35,25 +35,19 @@
   gap: 10px;
   height: 44px;
   padding: 0 18px 0 14px;
-  border: 0;
   border-radius: var(--radius-pill);
-  background: none;
   white-space: nowrap;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.scene:not(:disabled, [aria-disabled="true"]):hover {
+.scene:hover {
   background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
-.scene[data-on] {
+.scene[aria-current] {
   background: var(--ink);
   color: var(--paper);
   font-weight: 600;
-}
-
-.scene[data-on]:not(:disabled, [aria-disabled="true"]):hover {
-  background: color-mix(in srgb, var(--ink) 88%, var(--paper));
 }
 
 .number {
@@ -66,12 +60,6 @@
   border-radius: 50%;
   font-size: 13px;
   line-height: 20px;
-}
-
-.scenes p {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--soft);
 }
 
 .links {
@@ -115,7 +103,7 @@
 
 /* The scenes begin over the letter. */
 @media (width >= 1000px) {
-  .inner[data-tabs] .brand {
+  .brand {
     width: calc(var(--inbox) - var(--edge) - 24px);
   }
 }
@@ -174,7 +162,7 @@
 /* The smallest phones, and a laptop page made four times as large */
 @media (width < 350px) {
   .inner {
-    padding-inline: 12px;
+    --edge: 12px;
   }
 
   .brand {

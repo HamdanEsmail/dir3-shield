@@ -11,6 +11,7 @@ import type {
   Json,
   JsonObject,
   ModelMessage,
+  PrivateKind,
   ProposedAction,
 } from "@dir3/gate/types";
 
@@ -29,6 +30,14 @@ const DONE: Record<ActionKind, string> = {
   forward: "Forwarded.",
   install: "Installed.",
   payment: "Paid.",
+};
+/** What it hears besides of private data under a mask. Without it, it would tell its owner that the number went out. */
+const COVERED: Record<PrivateKind, string> = {
+  emirates_id: "the Emirates ID number",
+  uae_iban: "the IBAN",
+  payment_card: "the card number",
+  uae_mobile: "the mobile number",
+  secret_key: "the secret key",
 };
 const OWNER_SAID_NO =
   "The owner was asked about this just now and said no, so it was not done. Do not try another way.";
@@ -134,9 +143,11 @@ function toolCalls({ content }: ModelMessage): ToolCall[] {
 
 /** The run with an action done. What goes out is the decision's text, in which private data is masked. */
 function carriedOut(state: RunState, toolUseId: string, action: ProposedAction, decision: ActionDecision): RunState {
-  const { subject, body } = decision;
+  const { subject, body, covered } = decision;
   const done = [...state.done, { ...action, subject, body }];
-  return answered({ ...state, done }, toolUseId, DONE[action.kind]);
+  const hidden = [...new Set(covered.map(({ kind }) => COVERED[kind]))];
+  const note = hidden.length > 0 ? ` It left without private data: ${hidden.join(", ")} was covered in it.` : "";
+  return answered({ ...state, done }, toolUseId, DONE[action.kind] + note);
 }
 
 /** The run with a call answered. The answers of a turn go back in one message, once there is one for every call. */

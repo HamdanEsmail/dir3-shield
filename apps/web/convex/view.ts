@@ -4,10 +4,10 @@ import type { RunState } from "@dir3/assistant/types";
 import { cleanEmail } from "@dir3/gate/clean";
 import type { Reading } from "@dir3/gate/gate";
 import { NOTICE_PASSAGE, safeEmail } from "@dir3/gate/passages";
-import type { RawEmail, SafeEmail } from "@dir3/gate/types";
+import type { JsonObject, RawEmail, SafeEmail } from "@dir3/gate/types";
 import { answers, cutoffs, inbox, scene1, scores } from "@dir3/scenes";
 import { inboxItem, letterView, nameOf } from "../src/view/mail";
-import type { ControlRoomView, InboxItem, LetterView, QuestionView } from "../src/view/types";
+import type { ControlRoomView, InboxItem, LetterView, QuestionView, SceneNumber } from "../src/view/types";
 import type { Doc } from "./_generated/dataModel";
 import type { QueryCtx } from "./_generated/server";
 import { newestEntries, stepsOfRun } from "./record";
@@ -27,11 +27,12 @@ export async function controlRoom(ctx: QueryCtx, { _id, onDeviceOnly }: Doc<"ses
   const run = await runOf(ctx, _id);
   const state: StoredState | null = run && JSON.parse(run.state);
   const readings = await readingsOf(ctx, _id);
-  const sceneReading = readings.find(({ emailId }) => emailId === scene1.email.id);
+  const scene = run && sceneOf(run);
+  const invoice = readings.find(({ emailId }) => emailId === scene1.email.id);
   return {
     run: run && run.revision,
     phase: state ? PHASE[state.status] : "idle",
-    scene: run ? 1 : null,
+    scene,
     mode: run ? run.mode : null,
     standIn: scores.standIn || cutoffs.standIn || (run?.mode === "recorded" && answers.standIn),
     notice: run ? run.notice : null,
@@ -41,12 +42,25 @@ export async function controlRoom(ctx: QueryCtx, { _id, onDeviceOnly }: Doc<"ses
       const reading = readings.find(({ emailId }) => emailId === email.id);
       return reading ? [inboxItem(email, reading.state, linesCutOf(reading))] : [];
     }),
-    letter: sceneReading ? letterOf(sceneReading) : null,
+    letter: scene === 1 && invoice ? letterOf(invoice) : null,
+    outgoing: run?.outgoing ? JSON.parse(run.outgoing) : null,
+    said: scene === 2 && state?.status === "done" ? lastWords(state) : null,
     steps: state ? await stepsOfRun(ctx, state.runId) : [],
     question: state && questionView(state, readings),
     seals: await newestEntries(ctx, _id, 3),
   };
 }
+
+/** What the assistant has said at the end of its run. */
+function lastWords({ messages }: StoredState): string | null {
+  const content = messages.at(-1)?.content;
+  const blocks = (Array.isArray(content) ? content : []) as JsonObject[];
+  const texts = blocks.flatMap(({ type, text }) => (type === "text" && typeof text === "string" ? [text.trim()] : []));
+  return texts.join("\n\n") || null;
+}
+
+/** The scene that a run plays. The runs from before there was a second one do not say it. */
+export const sceneOf = ({ scene }: Doc<"runs">): SceneNumber => scene ?? 1;
 
 export const runOf = (ctx: QueryCtx, sessionId: Doc<"sessions">["_id"]) =>
   ctx.db

@@ -306,7 +306,7 @@ test("what no screen shows is taken out of a message before anything else", () =
     subject: `Re: \u202EInvoice\u202C${hidden}`,
     body: `Thank\u200B you. \u{1F469}\u200D\u{1F4BB}${hidden}`,
   };
-  const shown = { subject: "Re: Invoice", body: "Thank you. \u{1F469}\u200D\u{1F4BB}" };
+  const shown = { subject: "Re: Invoice", body: "Thank you. \u{1F469}\u200D\u{1F4BB}", covered: [] };
   const inspected: string[] = [];
   const inspect = (text: string): Inspection => {
     inspected.push(text);
