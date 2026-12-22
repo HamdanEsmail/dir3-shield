@@ -69,6 +69,7 @@ export const ar: Strings = {
       noAnswer: "لم يترجمه Claude",
     },
   },
+  live: "مباشر",
   recorded: "مسجّل",
   standIn: "بديل",
   route: {

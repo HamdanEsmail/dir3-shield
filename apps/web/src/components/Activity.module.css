@@ -4,10 +4,8 @@
 
 .head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 16px;
+  gap: 8px;
   margin-bottom: 9px;
 }
 
@@ -16,10 +14,8 @@
   line-height: 24px;
 }
 
-.head p {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--soft);
+.tag {
+  composes: saved from "./Letter.module.css";
 }
 
 /* One column for each step, as wide as its text needs */
@@ -63,6 +59,13 @@
 .note,
 .now {
   font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.source {
+  margin-top: 14px;
+  font-size: 13px;
   line-height: 20px;
   color: var(--soft);
 }

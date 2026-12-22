@@ -33,7 +33,8 @@ export function RecordPage({ locale, names }: { locale: Locale; names: Names }) 
     // On a small screen the button lies on the lower edge, else it stands above the chain.
     const button = dock.current!.getBoundingClientRect().top;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (top < 0 || bottom > (button > top ? button : innerHeight)) entry.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
+    const inSight = top >= 0 && bottom <= (button > top ? button : innerHeight);
+    if (!inSight) entry.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
   }, [changed]);
 
   return (

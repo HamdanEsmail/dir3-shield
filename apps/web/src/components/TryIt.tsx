@@ -162,7 +162,12 @@ export function TryIt({
               <button type="button" className={styles.check} aria-disabled={checking} onClick={press}>
                 {s.check}
               </button>
-              <button type="button" className={styles.empty} disabled={checking || !paste.text} onClick={() => change({ text: "" })}>
+              <button
+                type="button"
+                className={styles.empty}
+                disabled={checking || !paste.text}
+                onClick={() => change({ text: "" })}
+              >
                 {s.empty}
               </button>
               <div className={styles.state} role="status">

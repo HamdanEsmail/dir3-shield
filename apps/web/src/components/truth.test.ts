@@ -8,6 +8,7 @@ import type { ControlRoomView, LetterView } from "@/view/types";
 import { Activity } from "./Activity";
 import { Desk } from "./Desk";
 import { Letter } from "./Letter";
+import { ScoreScale } from "./ScoreScale";
 
 // What the page says has to be true in every state, also in those that no board shows.
 
@@ -122,6 +123,37 @@ test.each(locales)("a score written by hand does not make a real saved answer of
   // The sentence for a run in which everything was written by hand says it all.
   expect(run({ ...boards.waiting, standIn: true }, true)).toContain(activity.standIn);
   expect(run({ ...boards.waiting, standIn: true }, true)).not.toContain(activity.guardStandIn);
+});
+
+test.each(locales)("beside the heading of the steps stands whether the run is live: %s", (locale) => {
+  const { live, recorded, standIn } = stringsFor(locale);
+  const all = [live, recorded, standIn];
+  const run = (change: Partial<ControlRoomView>) => {
+    const html = renderToStaticMarkup(createElement(Activity, { view: { ...boards.waiting, ...change }, locale }));
+    const heading = html.slice(0, html.indexOf("<ol"));
+    return all.filter((tag) => tags(heading, tag) > 0);
+  };
+  expect(run({ mode: "live", standIn: false })).toEqual([live]);
+  expect(run({ mode: "recorded", standIn: false })).toEqual([recorded]);
+  expect(run({ mode: "recorded", standIn: true })).toEqual([standIn]);
+  expect(run({ mode: null, standIn: false })).toEqual([]);
+});
+
+// The gate stops from `high` on, clears up to `low`, and stops when both are the same number.
+test.each([
+  [0.2, 0.2, 0.8, "cleared"],
+  [0.21, 0.2, 0.8, "unsure"],
+  [0.8, 0.2, 0.8, "stopped"],
+  [0.5, 0.5, 0.5, "stopped"],
+  [null, 0.2, 0.8, undefined],
+])("a score of %d between %d and %d is marked as what the gate made of it", (score, low, high, part) => {
+  const scale = createElement(ScoreScale, {
+    check: { ...check, score, low, high }, ms: 100, deviceOnly: false, standIn: false, locale: "en",
+  });
+  const items = renderToStaticMarkup(scale).split("<li").slice(1);
+  expect(items).toHaveLength(low < high ? 3 : 2);
+  const marked = items.filter((item) => item.includes("aria-current")).map((item) => /data-part="(\w+)"/.exec(item)![1]);
+  expect(marked).toEqual(part ? [part] : []);
 });
 
 test.each(locales)("an email that nobody has asked about is not called under way: %s", (locale) => {

@@ -42,6 +42,7 @@ export function LiveRoom({
   const view = kept ?? unanswered(inbox);
   const questionId = view.question?.id ?? null;
 
+  const turnDeviceOnly = useDeviceOnly(session);
   const answer = useMutation(api.runs.answer);
   const [late, setLate] = useState(false);
   // It was said of the question before this one.
@@ -71,7 +72,7 @@ export function LiveRoom({
         if (!key) return;
         attempt(async () => setLate((await answer({ key, questionId, answer: said })) === "late"), "answer");
       }}
-      onDeviceOnly={useDeviceOnly(session)}
+      onDeviceOnly={turnDeviceOnly}
     />
   );
 }

@@ -75,6 +75,15 @@
   padding-top: 5px;
 }
 
+/* Two cut-offs near each other: their numbers stand to both sides. */
+.cutoff[data-near] {
+  justify-content: flex-end;
+}
+
+.cutoff[data-near] + .cutoff {
+  justify-content: flex-start;
+}
+
 .score ul {
   display: grid;
   gap: 4px 18px;

@@ -34,11 +34,15 @@ export async function readScene() {
   };
 }
 
+/** Next loads the pages behind the links ahead of time. Chrome remarks on it when nobody follows a link for a while. */
+const loadedAhead = "was preloaded using link preload but not used";
+
 /** Collects what must not happen on a page: messages in its console, errors, and requests that fail. */
 export function watch(page: Page): string[] {
   const wrong: string[] = [];
   page.on("console", (message) => {
-    if (message.type() === "error" || message.type() === "warning") wrong.push(`console: ${message.text()}`);
+    const counts = message.type() === "error" || message.type() === "warning";
+    if (counts && !message.text().includes(loadedAhead)) wrong.push(`console: ${message.text()}`);
   });
   page.on("pageerror", (error) => wrong.push(`error: ${error.message}`));
   page.on("response", (response) => {
@@ -53,8 +57,9 @@ export function watch(page: Page): string[] {
 
 /** What axe calls serious or critical on the page as it is now. */
 export async function seriousFaults(page: Page): Promise<string[]> {
-  // axe takes its types from a newer Playwright than the one installed here.
-  const { violations } = await new AxeBuilder({ page: page as never }).analyze();
+  // axe takes its types from a newer Playwright than the one installed here. Its other mode opens a tab for every
+  // look, and that tab would leave a video of its own.
+  const { violations } = await new AxeBuilder({ page: page as never }).setLegacyMode().analyze();
   return violations
     .filter(({ impact }) => impact === "serious" || impact === "critical")
     .map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(" ")).join(", ")}`);

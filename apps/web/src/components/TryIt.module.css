@@ -42,7 +42,7 @@
   height: 100%;
   min-height: 44px;
   padding: 8px 14px;
-  border: 1.5px solid color-mix(in srgb, var(--soft) 45%, var(--desk));
+  border: 1.5px solid color-mix(in srgb, var(--soft) 78%, var(--desk));
   border-radius: var(--radius-control);
   background: none;
   text-align: start;

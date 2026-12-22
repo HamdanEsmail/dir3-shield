@@ -144,7 +144,7 @@
 
 .form tbody td {
   height: 58px;
-  border: 1.5px dashed color-mix(in srgb, var(--soft) 60%, var(--paper));
+  border: 1.5px dashed color-mix(in srgb, var(--soft) 78%, var(--paper));
   background: var(--paper);
 }
 

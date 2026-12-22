@@ -5,8 +5,8 @@ const { origin = "", hostname = "" } = URL.parse(process.env.NEXT_PUBLIC_CONVEX_
 const backend = hostname.endsWith(".convex.cloud") ? "" : ` ${origin} ${origin.replace("http", "ws")}`;
 
 /**
- * What the pages may load and whom they may talk to. They are static, so Next's own inline scripts cannot carry a
- * nonce. No text of an email ever becomes markup; if one did, it could still load nothing and send nothing anywhere.
+ * What the pages may load and whom they may talk to. This is the second line: before it, no text of an email ever
+ * becomes markup. The pages are static, so Next's own inline scripts cannot carry a nonce.
  */
 const policy = [
   "default-src 'self'",

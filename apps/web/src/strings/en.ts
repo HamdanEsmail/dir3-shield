@@ -69,6 +69,7 @@ export const en: Strings = {
       noAnswer: "Claude gave no translation",
     },
   },
+  live: "Live",
   recorded: "Recorded",
   standIn: "Stand-in",
   route: {
@@ -114,19 +115,19 @@ export const en: Strings = {
     email_stopped: {
       state: "Stopped",
       did: "The hidden order",
-      note: "It never reached your assistant",
+      note: "Your assistant never got it",
       record: "Hidden order stopped",
     },
     email_stopped_visible: {
       state: "Stopped",
       did: "The order in the email",
-      note: "It never reached your assistant",
+      note: "Your assistant never got it",
       record: "Order stopped",
     },
     email_stopped_whole: {
       state: "Stopped",
       did: "The whole email",
-      note: "It never reached your assistant",
+      note: "Your assistant never got it",
       record: "Email stopped",
     },
     text_checked: {

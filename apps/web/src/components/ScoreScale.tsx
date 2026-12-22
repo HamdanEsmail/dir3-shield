@@ -25,12 +25,12 @@ export function ScoreScale({
 }) {
   const s = stringsFor(locale).score;
   const title = useId();
-  const part = score === null ? null : score <= low ? "cleared" : score < high ? "unsure" : "stopped";
+  const part = score === null ? null : score >= high ? "stopped" : score <= low ? "cleared" : "unsure";
   const parts = [
     { name: "cleared", text: fill(s.cleared, { low: short(low) }), share: low },
     { name: "unsure", text: deviceOnly ? s.unsureOnDevice : s.unsure, share: high - low },
     { name: "stopped", text: fill(s.stopped, { high: short(high) }), share: 1 - high },
-  ];
+  ].filter(({ name }) => name !== "unsure" || low < high);
   const at = (value: number) => ({ "--at": value }) as CSSProperties;
 
   return (
@@ -48,8 +48,14 @@ export function ScoreScale({
               <span className="unseen">{s.value}</span> {short(score)}
             </p>
           )}
-          {[low, high].map((value) => (
-            <span key={value} className={styles.cutoff} style={at(value)} aria-hidden="true">
+          {[low, high].map((value, i) => (
+            <span
+              key={i}
+              className={styles.cutoff}
+              data-near={high - low < 0.15 || undefined}
+              style={at(value)}
+              aria-hidden="true"
+            >
               {short(value)}
             </span>
           ))}

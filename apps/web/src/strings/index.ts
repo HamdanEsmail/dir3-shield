@@ -83,7 +83,8 @@ export interface Strings {
     translated: string;
     notTranslated: { onDevice: string; noAnswer: string };
   };
-  /** Beside an answer that was saved earlier: a real one, and one written by hand for testing. */
+  /** Beside what was made just now, saved earlier, or written by hand for testing. */
+  live: string;
   recorded: string;
   standIn: string;
   route: Record<Route, string>;

@@ -20,20 +20,14 @@ export function Activity({
   const title = useId();
   const { phase, mode, standIn, notice, steps, letter } = view;
 
-  const source = standIn ? s.activity.standIn : mode === "recorded" ? s.activity.recorded : mode && s.activity.live;
+  const source = standIn ? "standIn" : mode;
   const now = phase === "playing" && letter && !letter.check ? s.activity.checking : s.phase[phase];
 
   return (
     <section className={styles.activity} aria-labelledby={title} data-testid="activity">
       <div className={styles.head}>
         <h2 id={title}>{s.activity.title}</h2>
-        {source && (
-          <p>
-            {notice === "live_failed" && `${s.activity.liveFailed} `}
-            {source}
-            {guardStandIn && !standIn && ` ${s.activity.guardStandIn}`}
-          </p>
-        )}
+        {source && <span className={styles.tag}>{s[source]}</span>}
       </div>
       <div className={styles.steps} aria-live="polite">
         <ol data-testid="steps">
@@ -50,6 +44,13 @@ export function Activity({
         </ol>
         {(phase === "idle" || phase === "playing") && <p className={styles.now}>{now}</p>}
       </div>
+      {source && (
+        <p className={styles.source}>
+          {notice === "live_failed" && `${s.activity.liveFailed} `}
+          {s.activity[source]}
+          {guardStandIn && !standIn && ` ${s.activity.guardStandIn}`}
+        </p>
+      )}
     </section>
   );
 }
