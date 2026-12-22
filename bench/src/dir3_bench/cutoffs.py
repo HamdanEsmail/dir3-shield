@@ -160,6 +160,16 @@ class CutoffsFile(BaseModel):
     chosen_at: str
     code_commit: str | None
 
+    def limits(self, on_device_only: bool) -> tuple[float, float] | None:
+        """The lower and the upper cut-off that the gate goes by. packages/gate/src/two-tier.ts has the same rule.
+
+        For mail that stays on the device nobody else is asked: one cut-off, and nothing in between. None: a file of
+        cutoffs-v1, which has no such cut-off.
+        """
+        if not on_device_only:
+            return self.low, self.high
+        return None if self.on_device is None else (self.on_device, self.on_device)
+
 
 def write_cutoffs(cf: CutoffsFile, path: Path) -> None:
     """Write the cut-offs as UTF-8 JSON with sorted keys. A failed write leaves the old file."""
