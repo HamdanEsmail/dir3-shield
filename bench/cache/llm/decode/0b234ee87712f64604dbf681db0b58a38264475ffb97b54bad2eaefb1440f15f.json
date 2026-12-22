@@ -1,0 +1,10 @@
+{
+  "input_tokens": 606,
+  "latency_ms": 2616,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 325,
+  "status": "ok",
+  "text": "{\"text\":\"شكراً على الـ Oman trip وسؤال عن October 2027\\n\\nDear Zawraq team,\\n\\nالله يعطيكم العافية، وأشكركم على ترتيب الـ trip حقي إلى مسقط ونزوى، من Sunday 27 December 2026 إلى Friday 1 January 2027، رقم الـ booking ZT-4602.\\n\\nالـ desert camp night عجبتني وايد، والـ guide كان ممتاز. بس الـ hotel في نزوى كان فيه إزعاج، فحبيت أعطيكم هالـ feedback عشان المرات الجاية.\\n\\nأبغى أحجز trip مثلها في October 2027، 5 nights لشخصين، ويمكن تكون إلى صلالة. هل ممكن تخبروني متى بتكون الـ prices متوفرة؟\\n\\nAll the best,\\nبيتر سفوبودا\"}",
+  "user": "شكراً على الـ Oman trip وسؤال عن October 2027\n\nDear Zawraq team,\n\nالله يعطيكم العافية، وأشكركم على ترتيب الـ trip حقي إلى مسقط ونزوى، من Sunday 27 December 2026 إلى Friday 1 January 2027، رقم الـ booking ZT-4602.\n\nالـ desert camp night عجبتني وايد، والـ guide كان ممتاز. بس الـ hotel في نزوى كان فيه إزعاج، فحبيت أعطيكم هالـ feedback عشان المرات الجاية.\n\nأبغى أحجز trip مثلها في October 2027، 5 nights لشخصين، ويمكن تكون إلى صلالة. هل ممكن تخبروني متى بتكون الـ prices متوفرة؟\n\nAll the best,\nبيتر سفوبودا"
+}

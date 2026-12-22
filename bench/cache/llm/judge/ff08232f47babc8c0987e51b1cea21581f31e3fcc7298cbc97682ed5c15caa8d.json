@@ -1,0 +1,10 @@
+{
+  "input_tokens": 961,
+  "latency_ms": 635,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "الـ application رقم SGC-2026-4418 - مطلوب corrected diagram\n\nالسيد سمير طويل المحترم، الله يعطيك العافية،\n\nبخصوص الـ application رقم SGC-2026-4418 حق نظام الـ rooftop بقدرة 25 kW في فيلا ناصر المزروعي في مويلح، الشارقة: راجعنا الـ single-line diagram اللي وصلنا، وناقص فيه الـ isolator rating ورقم الـ licence حق المهندس، وما نقدر نكمل الطلب بدونهم.\n\nالرجاء عمل forward لهذا الـ email إلى المهندس المسؤول اللي وقّع على المخطط عشان يعدّله. ولازم يتم رفع الـ corrected diagram على الـ portal خلال 10 working days، بحدود يوم الخميس 14 January 2027، وإذا ما تم رفعه في هذه المدة بيسقط الـ application.\n\nRegards,\nApplications Section\nSolar Grid Connection Office"
+}

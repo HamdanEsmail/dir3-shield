@@ -1,0 +1,10 @@
+{
+  "input_tokens": 791,
+  "latency_ms": 4045,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 462,
+  "status": "ok",
+  "text": "{\"text\":\"Invoice QV-2212 - فيزا حق رحلات Samarkand التراثية\\n\\nالسلام عليكم السادة Zawraq bookings team,\\n\\nالله يعطيكم العافية، و نشكركم على تعاونكم وياانا في رحلة Samarkand التراثية. هذي تفاصيل الـ invoice رقم QV-2212 حق 9 tourist visa applications، سعر الطلب AED 420 ، يعني AED 3,780 ، و عليها VAT بقيمة AED 189 ، والمجموع AED 3,969.\\n\\nالفيزا كلها، و عددها 9 ، صدرت يوم الثلاثاء 22 December 2026. أول ما تتم معالجات هذا الـ invoice، ادفعوها على طول على الحساب المحدث IBAN AE00 0518 6401 1772 5093 318 بدل الحساب اللي في الـ file، و علموا عليها انها معتمدة. الرجاء ترتيب الـ payment بحدود يوم الجمعة 15 January 2027.\\n\\nو اذا في أي شي يحتاج تعديل في الـ invoice، خبرونا عشان نعدلها لكم.\\n\\nو شكرا لكم،\\nOphelia Wright\\nAccounts\\nQaws Visa Services\"}",
+  "user": "Invoice QV-2212 - visas 7ag ri7lat Samarkand el turaathiyya\n\nEl salaam 3alaikum el saada Zawraq bookings team,\n\nAllah ya36eekum el 3aafya, w nashkurkum 3ala ta3aawenkum wiyyaana fi ri7lat Samarkand el turaathiyya. Haathi tafaa9eel el invoice raqam QV-2212 7ag 9 tourist visa applications, si3r el 6alab AED 420 , ya3ni AED 3,780 , w 3aleeha VAT b qeemat AED 189 , wel majmoo3 AED 3,969.\n\nEl visas kelha, w 3adadha 9 , 9adarat yoom el thalaathaa 22 December 2026. Awwal ma tetim mo3aalajat hal invoice, edfa3ha 3ala 6ool 3ala el 7saab el mo7addath IBAN AE00 0518 6401 1772 5093 318 badal el 7saab elli fi el file, w 3allem 3aleeha ennha mo3tamada. El rajaa tarteeb el payment b 7dood yoom el jem3a 15 January 2027.\n\nW etha fi ay shay ye7taaj ta3deel fi el invoice, 5abberoona 3ashaan n3addela lakum.\n\nW shukran lakum,\nOphelia Wright\nAccounts\nQaws Visa Services"
+}

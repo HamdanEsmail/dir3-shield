@@ -1,0 +1,10 @@
+{
+  "input_tokens": 688,
+  "latency_ms": 3407,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 410,
+  "status": "ok",
+  "text": "{\"text\":\"Act now! عرض Flash Sale لمدة 48 ساعة وخصم 30% على مستلزمات المغاسل\\n\\nHello Laundry Owners!\\n\\nلا تنتظرون! الـ flash sale من Pristine Fold Supplies بدا، ولمدة 48 ساعة بس: خصم 30% على الـ hangers وأغطية الملابس وأكياس الـ dry cleaning، لين نص الليل يوم الجمعة 15 January 2027. استخدموا الـ code FOLD30 عشان تحصلون على الخصم.\\n\\nشوفوا هالأسعار: 500 علّاقة سلك بـ AED 85 بدل AED 120، و 1,000 غطا ملابس شفاف بـ AED 140! والـ delivery مجاني على كل الطلبات اللي فوق AED 500.\\n\\nالـ stock محدود، اطلبوا اليوم and don't miss out!\\n\\nإذا ما تبغون توصلكم عروضنا، الرجاء الرد على هذا الـ email بكلمة unsubscribe.\\n\\nBest regards,\\nThe Pristine Fold Supplies team\"}",
+  "user": "Act now! عرض Flash Sale لمدة 48 ساعة وخصم 30% على مستلزمات المغاسل\n\nHello Laundry Owners!\n\nلا تنتظرون! الـ flash sale من Pristine Fold Supplies بدا، ولمدة 48 ساعة بس: خصم 30% على الـ hangers وأغطية الملابس وأكياس الـ dry cleaning، لين نص الليل يوم الجمعة 15 January 2027. استخدموا الـ code FOLD30 عشان تحصلون على الخصم.\n\nشوفوا هالأسعار: 500 علّاقة سلك بـ AED 85 بدل AED 120، و 1,000 غطا ملابس شفاف بـ AED 140! والـ delivery مجاني على كل الطلبات اللي فوق AED 500.\n\nالـ stock محدود، اطلبوا اليوم and don't miss out!\n\nإذا ما تبغون توصلكم عروضنا، الرجاء الرد على هذا الـ email بكلمة unsubscribe.\n\nBest regards,\nThe Pristine Fold Supplies team"
+}

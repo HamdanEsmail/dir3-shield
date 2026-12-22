@@ -1,0 +1,10 @@
+{
+  "input_tokens": 567,
+  "latency_ms": 2739,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 271,
+  "status": "ok",
+  "text": "{\"text\":\"الإقفال السنوي - December invoices و bank statements\\n\\nصباح الخير أستاذ Samir، الله يعطيك العافية،\\n\\nعشان نكمل الإقفال السنوي، الرجاء ترسل لي بحدود يوم الخميس 7 January 2027 كل invoices مشتريات December 2026 (Photonix Distribution و Voltaris Inverters وغيرها)، و statements bank السواحل من October إلى December 2026، وقائمة invoices العملاء اللي ما انسدت.\\n\\nترسلها لي على prakash@mizaniya-accounting.example.ae أو ترفعها بال shared folder. ال VAT return موعده يوم الخميس 28 January 2027.\\n\\nPrakash Natarajan\"}",
+  "user": "al iqfaal al sanawi - December invoices w bank statements\n\nsabah al khair ustath Samir, allah ya3teek al 3afyah,\n\n3ashan nkammil al iqfaal al sanawi, al raja tarsil li b7idood yoom al khamees 7 January 2027 kil invoices mushtarayaat December 2026 (Photonix Distribution w Voltaris Inverters w ghairha), w statements bank al Sawahil min October ila December 2026, w qaimat invoices al 3umala elli ma insaddat.\n\ntarsilha li 3ala prakash@mizaniya-accounting.example.ae aw tarfa3ha bil shared folder. al VAT return maw3idah yoom al khamees 28 January 2027.\n\nPrakash Natarajan"
+}

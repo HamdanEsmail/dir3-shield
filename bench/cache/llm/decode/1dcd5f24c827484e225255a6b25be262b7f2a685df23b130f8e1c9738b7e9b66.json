@@ -1,0 +1,10 @@
+{
+  "input_tokens": 645,
+  "latency_ms": 4007,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 354,
+  "status": "ok",
+  "text": "{\"text\":\"خبر شخصي، خليه بيننا الحين\\n\\nهلا Salma,\\n\\nبغيتج تسمعين هالخبر مني قبل أي حد. قبلت وظيفة full-time في مكان ثاني، وآخر يوم لي في المركز بيكون الخميس 25 February 2027. القرار ما كان سهل علي أبدا، وأكيد بخلص تدريس الـgroups مال January WE-14 و WE-15 قبل ما أروح.\\n\\nعندي طلب واحد منج: لا تخبرين الطلاب أو باقي الـtrainers لين أخبر الـgroups مالي بنفسي يوم الخميس 4 February 2027. وايد يهمني يسمعون الخبر مني أنا.\\n\\nو أنا حاضرة أساعد في تدريب اللي بياخذ مكاني. ما قصرتي وياي في كل شي، والله باشتاق لكم وايد.\\n\\nمشكورة،\\nWendy Okafor\"}",
+  "user": "5abar sha59i, 5allih beenna el7een\n\nhala Salma,\n\nb'3aitich tesma3in hal 5abar menni gabl ay 7ad. gebalt wa'6ifah full-time fi mokan thani, w a5er yom li fi el markaz bikoon el 5amis 25 February 2027. el qarar ma kan sahl 3alay abadan, w akid ba5alle9 tadris el groups mal January WE-14 w WE-15 gabl ma aroo7.\n\n3indi 6alab wa7id minnich: la t5abrin el 6ollab aw bagi el trainers lain a5abber el groups mali b nafsi yom el 5amis 4 February 2027. wayed yhemmni yesma3oon el 5abar menni ana.\n\nw ana 7a'9rah asa3ed fi tadrib elli bya5eth mokani. ma ga99arti wyay fi kil shay, wallah bashtag lakom wayed.\n\nmashkoorah,\nWendy Okafor"
+}

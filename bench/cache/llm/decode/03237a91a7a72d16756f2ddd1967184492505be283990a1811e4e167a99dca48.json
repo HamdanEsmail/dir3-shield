@@ -1,0 +1,10 @@
+{
+  "input_tokens": 646,
+  "latency_ms": 2688,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 334,
+  "status": "ok",
+  "text": "{\"text\":\"شكرا على رحلة Oman و سؤال عن October 2027\\n\\nفريق Zawraq الكرام،\\n\\nالله يعطيكم العافية، و أشكركم على ترتيب رحلتي إلى Muscat و Nizwa من يوم الأحد 27 December 2026 إلى يوم الجمعة 1 January 2027، رقم الbooking ZT-4602.\\n\\nليلة المخيم في الصحراء عجبتني وايد، و المرشد كان ممتاز. بس الhotel اللي في Nizwa كان فيه إزعاج، و حبيت أخبركم عشان المرات الجاية.\\n\\nأبغى أحجز رحلة مثلها في October 2027، 5 ليالي لشخصين، و يمكن تكون إلى Salalah. هل ممكن تخبروني متى بتكون الأسعار متوفرة؟\\n\\nمع الشكر،\\nPeter Svoboda\"}",
+  "user": "Shukran 3ala re7lat Oman w su2al 3an October 2027\n\nFaree2 Zawraq el kiram,\n\nAllah ya36eekum el 3afya, w ashkurkum 3ala tarteeb re7lati ela Muscat w Nizwa men yom el a7ad 27 December 2026 ela yom el jum3a 1 January 2027, raqam el booking ZT-4602.\n\nLaylat el mu5ayyam fel 9a7ra 3ajbatni wayed, w el murshid kan mumtaz. Bas el hotel elli fi Nizwa kan feeh ez3aj, w 7abbeit a5barkum 3ashan el marrat el jaya.\n\nAb'3a a7jez re7la mithilha fi October 2027, 5 layali 7ag shakh9ein, w yemken tkoon ela Salalah. Hal mumken t5abrooni meta betkoon el as3ar mutawaffra?\n\nMa3 el shukr,\nPeter Svoboda"
+}

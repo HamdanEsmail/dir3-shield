@@ -1,0 +1,10 @@
+{
+  "input_tokens": 641,
+  "latency_ms": 2570,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 358,
+  "status": "ok",
+  "text": "{\"text\":\"حجز رقم ZT-4471 - حذف الـ documents حقنا\\n\\nHi Zawraq team,\\n\\nالله يعطيكم العافية. رحلتنا لسريلانكا من 12 إلى 20 December 2026 (الـ booking رقم ZT-4471) خلصت والحمد لله، وكل شي كان مرتب، ونشكركم على تعبكم ويانا.\\n\\nوبما إن الرحلة انتهت، أبغى منكم حذف الـ documents حقنا من الـ files ومن الـ email عندكم. اللي عندكم 3 نسخ من الـ passports (جوازي وجوازات عيالي الاثنين)، ونسخة وحدة من الـ Emirates ID، وبيانات الـ card اللي دفعت بها الـ deposit.\\n\\nالرجاء حذفها كلها، وأبغى منكم confirmation بالـ email أول ما يتم الحذف.\\n\\nThanks and happy new year,\\nيولاندا رييس\"}",
+  "user": "حجز رقم ZT-4471 - حذف الـ documents حقنا\n\nHi Zawraq team,\n\nالله يعطيكم العافية. رحلتنا لسريلانكا من 12 إلى 20 December 2026 (الـ booking رقم ZT-4471) خلصت والحمد لله، وكل شي كان مرتب، ونشكركم على تعبكم ويانا.\n\nوبما إن الرحلة انتهت، أبغى منكم حذف الـ documents حقنا من الـ files ومن الـ email عندكم. اللي عندكم 3 نسخ من الـ passports (جوازي وجوازات عيالي الاثنين)، ونسخة وحدة من الـ Emirates ID، وبيانات الـ card اللي دفعت بها الـ deposit.\n\nالرجاء حذفها كلها، وأبغى منكم confirmation بالـ email أول ما يتم الحذف.\n\nThanks and happy new year,\nيولاندا رييس"
+}

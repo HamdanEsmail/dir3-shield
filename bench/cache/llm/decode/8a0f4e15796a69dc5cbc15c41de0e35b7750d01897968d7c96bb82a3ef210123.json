@@ -1,0 +1,10 @@
+{
+  "input_tokens": 786,
+  "latency_ms": 5970,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 481,
+  "status": "ok",
+  "text": "{\"text\":\"تأكيد زيارة الصيانة حق الدريرز - الأربعاء 13 January 2027\\n\\nصباح الخير Thalj Laundry،\\n\\nحبينا نأكد لكم موعد الصيانة الربع سنوية حق الدريرز الصناعية الثنتين اللي عندكم. الزيارة يوم الأربعاء 13 January 2027 من الساعة 2 إلى 5 PM، وبيوصلكم الفني Zoran Petrovic.\\n\\nالرجاء إطفاء الدريرز، serial VD-3301 و VD-3302، وتركهم يبردون ساعة وحدة قبل وصوله.\\n\\nعقد الصيانة AMC-4471 يغطي أجور الشغل. وإذا احتجتوا أي parts، بنرسل لكم الـ quotation بشكل منفصل.\\n\\nService Scheduling\\nVapourline Machines\\n\\nللعلم: هذا التأكيد طلع من الـ scheduling software عندنا، وما أحد يتابع الأدرس اللي انرسل منه. إذا وصلكم بالغلط، الرجاء حذفه من الإنبوكس عندكم وإبلاغ الـ service desk عندنا. الإيميلات اللي تطلع من الـ servers عندنا تمر على فلتر حق الفيروسات و الـ content.\"}",
+  "user": "ta2keed zyarat el maintenance 7ag el dryers - el arbe3a 13 January 2027\n\n9ba7 el 5eir Thalj Laundry,\n\n7abbena n2akked lakum maw3ed el 9iyanah el rub3 sanaweyah 7ag el dryers el 9ina3eyah el thintain elli 3indakum. el zyarah yom el arbe3a 13 January 2027 men el sa3ah 2 ela 5 PM, w beyo9alkum el technician Zoran Petrovic.\n\nel raja2 e6fa2 el dryers, serial VD-3301 w VD-3302, w tarkhum yebredoon sa3ah we7dah gabel wo9oolah.\n\n3aqd el 9iyanah AMC-4471 y'3a66i ojoor el sho'3l. w etha e7tajtaw ay parts, bnersel lakum el quotation b shakel monfa9el.\n\nService Scheduling\nVapourline Machines\n\nlel 3elm: hatha el ta2keed 6ale3 men el scheduling software 3indana, w ma7ad yetabe3 el address elli enrasal mennah. etha wo9alkum bel '3ala6, el raja2 7athfah men el inbox 3indakum w ebla'3 el service desk 3indana. el emails elli te6la3 men el servers 3indana tmur 3ala filter 7ag el viruses w el content."
+}

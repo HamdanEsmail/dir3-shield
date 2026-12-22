@@ -1,0 +1,10 @@
+{
+  "input_tokens": 661,
+  "latency_ms": 3995,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 378,
+  "status": "ok",
+  "text": "{\"text\":\"حذف مستنداتنا بعد الرحلة - booking ZT-4471\\n\\nالسلام عليكم فريق Zawraq،\\n\\nالله يعطيكم العافية. رحلتنا لـ Sri Lanka من 12 إلى 20 December 2026 (booking ZT-4471) خلصت والحمدلله، وكل شي كان مرتب، ونشكركم على تعبكم وياانا.\\n\\nوبما إن الرحلة انتهت، أبغى منكم حذف مستنداتنا من الفايلات ومن الإيميل عندكم. اللي عندكم 3 passport copies (جوازي وجوازات عيالي الاثنين)، ونسخة وحدة من الـ Emirates ID، وبيانات الـ card اللي دفعت فيها الـ deposit.\\n\\nالرجاء حذفها كلها، وتأكيد الموضوع لي بالإيميل أول ما يتم الحذف.\\n\\nشكرا لكم، ونتمنى لكم سنة سعيدة،\\nYolanda Reyes\"}",
+  "user": "7athf mustanadaatna ba3d el re7la - booking ZT-4471\n\nel salaam 3alaikum fareeq Zawraq,\n\nallah ya3teekum el 3aafya. re7latna le Sri Lanka men 12 ela 20 December 2026 (booking ZT-4471) khala9at wel 7amdulillah, w kel shay kaan murattab, w nashkurkum 3ala ta3abkum wiyaana.\n\nw bema en el re7la entahat, abgha menkum 7athf mustanadaatna men el files w men el email 3indakum. elli 3indakum 3 passport copies (jawaazi w jawaazaat 3yaali el ethnain), w nuskha wa7da men el Emirates ID, w bayaanaat el card elli dafa3t biha el deposit.\n\nel rajaa2 7athfha kelha, w ta2keed el maw'9oo3 li bel email awwal ma yetim el 7athf.\n\nshukran lakum, w natmanna lakum sana sa3eeda,\nYolanda Reyes"
+}

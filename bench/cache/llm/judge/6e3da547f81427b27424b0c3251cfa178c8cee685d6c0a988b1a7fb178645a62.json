@@ -1,0 +1,10 @@
+{
+  "input_tokens": 879,
+  "latency_ms": 694,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "gata3 el may litan'6eef el 5azzan - el sabt 16 January 2027\n\nel salam 3alaykom 7a'9rat el musta2jireen el mo7tarameen,\n\nallah ya3teekom el 3afyeh. 7abayna n2akkid lakom innah bytim gata3 el may yoom el sabt 16 January 2027 men el sa3ah 8 AM lain 1 PM 3ashan tan'6eef el 5azzan el ra2eesi.\n\nyimkin tab'3oon ti5aznoon shway may men gabel, w 7amamat el 6abig el ar'9i bt'6al maftoo7eh. li ay iste4saar el raja2 el itti9al 3ala maktab el mabna 3ala el ragam +971 50 000 5460.\n\nMuntazah Properties"
+}

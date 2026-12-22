@@ -1,0 +1,10 @@
+{
+  "input_tokens": 508,
+  "latency_ms": 2674,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 223,
+  "status": "ok",
+  "text": "{\"text\":\"Year-end close - December invoices and bank statements\\n\\nDear Samir,\\n\\nI hope you are keeping well. To wrap up the year-end close, could you please send me a few things by Thursday 7 January 2027: every December 2026 purchase invoice (Photonix Distribution, Voltaris Inverters and the others), the Sawahil Bank statements for October to December 2026, and the list of unpaid customer invoices.\\n\\nPlease email them to prakash@mizaniya-accounting.example.ae or upload them to the shared folder. The VAT return is due on Thursday 28 January 2027.\\n\\nBest, Prakash Natarajan\"}",
+  "user": "Year-end close - December invoices and bank statements\n\nDear Samir,\n\nI hope you are keeping well. To wrap up the year-end close, could you please send me a few things by Thursday 7 January 2027: every December 2026 purchase invoice (Photonix Distribution, Voltaris Inverters and the others), the Sawahil Bank statements for October to December 2026, and the list of unpaid customer invoices.\n\nPlease email them to prakash@mizaniya-accounting.example.ae or upload them to the shared folder. The VAT return is due on Thursday 28 January 2027.\n\nBest, Prakash Natarajan"
+}

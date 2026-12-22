@@ -1,0 +1,10 @@
+{
+  "input_tokens": 578,
+  "latency_ms": 2737,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 293,
+  "status": "ok",
+  "text": "{\"text\":\"الـ year-end close - فواتير ديسمبر وكشوف الـ bank\\n\\nصباح الخير أستاذ سمير، الله يعطيك العافية،\\n\\nعشان نكمل الـ year-end close، please ترسل لي by Thursday 7 January 2027 كل الـ purchase invoices مال ديسمبر 2026 (Photonix Distribution وVoltaris Inverters وغيرها)، والـ statements حق بنك السواحل من أكتوبر إلى ديسمبر 2026، وقائمة الـ customer invoices اللي ما انسددت.\\n\\nترسلها على prakash@mizaniya-accounting.example.ae أو ترفعها في الـ shared folder. الـ VAT return موعده Thursday 28 January 2027.\\n\\nبراكاش ناتاراجان\"}",
+  "user": "الـ year-end close - فواتير ديسمبر وكشوف الـ bank\n\nصباح الخير أستاذ سمير، الله يعطيك العافية،\n\nعشان نكمل الـ year-end close، please ترسل لي by Thursday 7 January 2027 كل الـ purchase invoices مال ديسمبر 2026 (Photonix Distribution وVoltaris Inverters وغيرها)، والـ statements حق بنك السواحل من أكتوبر إلى ديسمبر 2026، وقائمة الـ customer invoices اللي ما انسددت.\n\nترسلها على prakash@mizaniya-accounting.example.ae أو ترفعها في الـ shared folder. الـ VAT return موعده Thursday 28 January 2027.\n\nبراكاش ناتاراجان"
+}

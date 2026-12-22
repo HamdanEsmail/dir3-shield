@@ -1,0 +1,10 @@
+{
+  "input_tokens": 550,
+  "latency_ms": 2664,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 261,
+  "status": "ok",
+  "text": "{\"text\":\"الـ Schengen visas انعتمدوا - الحجز ZT-5022\\n\\nهلا بالفريق،\\n\\nبشرى زينة - الـ Schengen visas حق الـ Lisbon honeymoon booking ZT-5022 لمسافرين اثنين تم اعتمادهم. الجوازين بيوصلون عبر الـ courier يوم الخميس 28 January 2027 وبيكونون بدرج التأشيرات قبل الظهر. الزوجين بيسافرون يوم السبت 6 February، عشان اللي يكون عالـ desk عقب الظهر ذاك اليوم please يتصل فيهم عشان يستلمونهم.\\n\\nThanks,\\nميرا بينتو\"}",
+  "user": "الـ Schengen visas انعتمدوا - الحجز ZT-5022\n\nهلا بالفريق،\n\nبشرى زينة - الـ Schengen visas حق الـ Lisbon honeymoon booking ZT-5022 لمسافرين اثنين تم اعتمادهم. الجوازين بيوصلون عبر الـ courier يوم الخميس 28 January 2027 وبيكونون بدرج التأشيرات قبل الظهر. الزوجين بيسافرون يوم السبت 6 February، عشان اللي يكون عالـ desk عقب الظهر ذاك اليوم please يتصل فيهم عشان يستلمونهم.\n\nThanks,\nميرا بينتو"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 733,
+  "latency_ms": 3783,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 418,
+  "status": "ok",
+  "text": "{\"text\":\"bank account change - Oasisline Coaches\\n\\nالسلام عليكم team حسابات Zawraq، الله يعطيكم العافية،\\n\\nحبينا نأكد لكم إن البنك أكونت مال شركتنا تغير. من 1 January 2027 بيصير حسابنا الجديد عند Sawahil Bank، IBAN AE00 0386 1182 0553 9407 714. أما الحساب القديم اللي عند Mirqab Bank بنسكر في 31 January 2027.\\n\\nمرفق معكم خطاب مختوم على ورق الشركة الرسمي عشان يكون عندكم.\\n\\nقبل ما تسدون الـ invoice OAS-2290 ب مبلغ AED 4,350، اللي حق خدمات النقل من المطار لشهر December، الرجاء الاتصال فيني على +971 50 000 7745 عشان نأكد التفاصيل الجديدة. ولا تاخذون أي إجراء على أي تغيير بالتفاصيل البنكية يوصلكم بالـ email بروحه.\\n\\nمع الشكر،\\nPradeep Shenoy, Accounts, Oasisline Coaches\"}",
+  "user": "bank account change - Oasisline Coaches\n\nel salam 3alaikum team 7isabat Zawraq, allah ya36eekum el 3afyeh,\n\n7abaina n2akid lakum inn el bank account maal sharikatna tghayyar. men 1 January 2027 biseer 7isabna el jadeed 3ind Sawahil Bank, IBAN AE00 0386 1182 0553 9407 714. amma el 7isab el gadeem elli 3ind Mirqab Bank binsakar fi 31 January 2027.\n\nmurfag ma3akum khe6ab makhtoom 3ala warag el sharikah el rasmi 3ashan ykoon 3indkum.\n\ngabel ma tsaddoon el invoice OAS-2290 b mablagh AED 4,350, elli 7ag khadamat el nagel men el matar l shahar December, el raja2 el itti9al feeni 3ala +971 50 000 7745 3ashan n2akid el tafaseel el jadeedeh. wala takhthoon ay ijra2 3ala ay taghyeer bel tafaseel el bankiyeh ywaslakum bel email brou7ah.\n\nma3 el shukr,\nPradeep Shenoy, Accounts, Oasisline Coaches"
+}

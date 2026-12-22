@@ -1,0 +1,10 @@
+{
+  "input_tokens": 575,
+  "latency_ms": 2322,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 294,
+  "status": "ok",
+  "text": "{\"text\":\"موعد حق فحص الـ AC يوم السبت 9 January 2027\\n\\nمرحبا الأخ Mahmoud Saleh،\\n\\nالـ AC في سيارتي البيقاء الـ 7 seater يطلع هوا حار من الأسبوع اللي فات. آخر service لها كان عندكم في Qafla Auto Garage في August 2026، و رقم الـ job card QA-6620.\\n\\nأبغى أحجز موعد يوم السبت 9 January 2027 الصبح عشان تفحصونها، هل هذا ممكن؟ و كم تقريبا تكلفة تعبئة الغاز؟ و هل ممكن أنتظر في الـ garage ولا لا؟\\n\\nشكرا، و نتمنى لكم يوم سعيد،\\nMehreen Siraj\"}",
+  "user": "maw3ed 7ag fa7s el AC yom el sabt 9 January 2027\n\nmar7aba el a5 Mahmoud Saleh,\n\nel AC fi sayyarti el bay'9a el 7 seater y6alle3 hawa 7ar men el esbo3 elli fat. a5er service laha kan 3indakum fi Qafla Auto Garage fi August 2026, w raqam el job card QA-6620.\n\nab'3a a7jez maw3ed yom el sabt 9 January 2027 el 9eb7 3ashan tef7a9onha, hal hatha momken? w kam taqriban taklefat ta3be2at el gas? w hal momken anta'6er fel garage wella la?\n\nshukran, w netmanna lakum yom sa3eed,\nMehreen Siraj"
+}

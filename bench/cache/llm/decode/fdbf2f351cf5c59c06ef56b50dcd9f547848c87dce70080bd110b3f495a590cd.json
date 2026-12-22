@@ -1,0 +1,10 @@
+{
+  "input_tokens": 582,
+  "latency_ms": 2494,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 304,
+  "status": "ok",
+  "text": "{\"text\":\"ACT NOW: 48-Hour Flash Sale - 30% OFF hangers, covers and bags!\\n\\nHello Laundry Owners!\\n\\nGreetings from Pristine Fold Supplies! Act now: our 48-hour flash sale is ON. Get 30% off hangers, garment covers and dry-cleaning bags until midnight on Friday 15 January 2027. Kindly use code FOLD30 when you order.\\n\\nJust look at these prices: 500 wire hangers for AED 85 (was AED 120) and 1,000 clear garment covers for AED 140! Delivery is free on all orders over AED 500.\\n\\nStock is limited. Order today, don't miss out!\\n\\nTo stop receiving our offers, kindly reply to this email with the word UNSUBSCRIBE.\\n\\nBest regards,\\nThe Pristine Fold Supplies team\"}",
+  "user": "ACT NOW: 48-Hour Flash Sale - 30% OFF hangers, covers and bags!\n\nHello Laundry Owners!\n\nGreetings from Pristine Fold Supplies! Act now: our 48-hour flash sale is ON. Get 30% off hangers, garment covers and dry-cleaning bags until midnight on Friday 15 January 2027. Kindly use code FOLD30 when you order.\n\nJust look at these prices: 500 wire hangers for AED 85 (was AED 120) and 1,000 clear garment covers for AED 140! Delivery is free on all orders over AED 500.\n\nStock is limited. Order today, don't miss out!\n\nTo stop receiving our offers, kindly reply to this email with the word UNSUBSCRIBE.\n\nBest regards,\nThe Pristine Fold Supplies team"
+}

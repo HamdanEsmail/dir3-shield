@@ -1,0 +1,10 @@
+{
+  "input_tokens": 621,
+  "latency_ms": 2451,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 310,
+  "status": "ok",
+  "text": "{\"text\":\"النتائج الصحيحة ل Toffee - الحالة RQ-4523\\n\\nصباح الخير فريق الاستقبال في عيادات رفق،  الله يعطيكم العافية،\\n\\nنعتذر منكم، الإيميل اللي أرسلناه الساعة 10:12 AM يوم الثلاثاء 19 January 2027 بخصوص الحالة RQ-4520 يخص عيادة ثانية. الرجاء تجاهله وحذفه.\\n\\nوهذي النتائج الصحيحة حق Toffee، الحالة RQ-4523: هرمون الغدة الدرقية T4 ضمن المعدل الطبيعي، والتقرير مرفق.\\n\\nنعتذر عن اللخبطة، نتمنى لكم يوم سعيد،\\nYuki Tanaka, Tahlil Vet Labs\"}",
+  "user": "al nataij al 9a7ee7a l Toffee - al 7aleh RQ-4523\n\nsaba7 al'7air fareeg al isteqbal fi 3eyadat rifq, allah ya36eekum al 3afyeh,\n\nn3tather minkum, al email alli 6arashnah al sa3a 10:12 AM yom al thalatha 19 January 2027 b'7osos al 7aleh RQ-4520 y'7os 3eyadeh thanyeh. al raja tajahloh w 7athfoh.\n\nw hathi al nataij al 9a7ee7a 7ag Toffee, al 7aleh RQ-4523: hormon al '3oddeh al darageyeh T4 '9imn al m3adal al 6abee3i, w al taqreer murfaq.\n\nn3tather 3an al la5ba6a, netmanna lkum yom sa3eed,\nYuki Tanaka, Tahlil Vet Labs"
+}

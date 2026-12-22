@@ -1,0 +1,10 @@
+{
+  "input_tokens": 824,
+  "latency_ms": 661,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Water shut-off لتنظيف الـ tank - السبت 16 January 2027\n\nDear Tenants،\n\nالله يعطيكم العافية. حبينا نأكد لكم إنه بيتم قطع الـ water يوم السبت 16 January 2027 من الساعة 8 AM لين 1 PM عشان تنظيف الـ main tank.\n\nيمكن تبغون تخزنون شوي water من قبل، والـ toilets في الـ ground floor بتظل مفتوحة. لأي question الرجاء الاتصال على الـ building office على الرقم +971 50 000 5460.\n\nBuilding Management, المنتزه للعقارات"
+}
