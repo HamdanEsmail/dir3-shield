@@ -54,7 +54,7 @@ export interface Request {
 }
 
 /** Answers a request, or never does (null). */
-type Service = (request: Request) => Response | null;
+type Service = (request: Request) => Response | Promise<Response> | null;
 
 /** Sets the services up, with their variables, and gives the list that every request to them goes into. */
 export function services({ guard, claude }: { guard?: Service; claude?: Service }): Request[] {

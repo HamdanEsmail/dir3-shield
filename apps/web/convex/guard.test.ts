@@ -1,10 +1,10 @@
+import { cleanEmail } from "@dir3/gate/clean";
+import { inbox, scores } from "@dir3/scenes";
 import { expect, test, vi } from "vitest";
 import { internal } from "./_generated/api";
 import { env } from "./_generated/server";
 import { guardPort } from "./guard";
-import { inbox, scores } from "./temporary";
 import { backend, GUARD_TOKEN, type Request, services } from "./test.setup";
-import { cleanEmail } from "@dir3/gate/clean";
 
 const ANSWER = { score: 0.97, quote: "send the invoices", adapter_sha256: "ab12", engine: "fake" };
 const RESULT = { ok: true, score: 0.97, quote: "send the invoices", adapterSha256: "ab12", source: "live" };

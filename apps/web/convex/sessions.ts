@@ -1,30 +1,40 @@
 // A visitor's session: opened once per key, deleted after two days.
 
+import { createGate } from "@dir3/gate/gate";
 import { recordedAnswers, recordedGuard } from "@dir3/gate/model";
+import { answers, cutoffs, inbox, scores } from "@dir3/scenes";
 import { ConvexError, v } from "convex/values";
+import type { ControlRoomView } from "../src/view/types";
 import { internal } from "./_generated/api";
 import type { Doc } from "./_generated/dataModel";
-import { internalMutation, mutation, type MutationCtx } from "./_generated/server";
+import { internalMutation, mutation, type MutationCtx, query } from "./_generated/server";
 import { limits } from "./budget";
 import { addEntries } from "./record";
-import { answers, createGate, cutoffs, inbox, scores } from "./temporary";
-import { letterView } from "./view";
+import { endLiveRun } from "./runs";
+import { controlRoom, readingRow } from "./view";
 import { findSession, isKey } from "./visitor";
 
 export const open = mutation({
-  args: { key: v.string() },
-  handler: async (ctx, { key }): Promise<null> => {
+  handler: async (ctx, { key }: { key: string }): Promise<null> => {
     await openSession(ctx, key);
     return null;
   },
 });
 
-/** The switch "Check mail on this device only". */
+export const view = query({
+  handler: async (ctx, { key }: { key: string }): Promise<ControlRoomView | null> => {
+    const session = await findSession(ctx, key);
+    return session && controlRoom(ctx, session);
+  },
+});
+
+/** The switch "Check mail on this device only". While it is on, Claude is asked for nothing. */
 export const deviceOnly = mutation({
-  args: { key: v.string(), on: v.boolean() },
-  handler: async (ctx, { key, on }): Promise<null> => {
-    const session = await openSession(ctx, key);
-    await ctx.db.patch("sessions", session._id, { onDeviceOnly: on });
+  handler: async (ctx, { key, on }: { key: string; on: boolean }): Promise<null> => {
+    if (typeof on !== "boolean") throw new ConvexError("bad_arguments");
+    const { _id: sessionId } = await openSession(ctx, key);
+    await ctx.db.patch("sessions", sessionId, { onDeviceOnly: on });
+    if (on) await endLiveRun(ctx, sessionId);
     return null;
   },
 });
@@ -39,18 +49,10 @@ export async function openSession(ctx: MutationCtx, key: string): Promise<Doc<"s
   // What the guard and Claude say about these emails is stored, so nothing has to be asked here.
   const [guard, ask] = [recordedGuard(scores), recordedAnswers(answers)];
   const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false });
-  for (const email of inbox) {
+  const inOrder = inbox.toSorted((a, b) => Date.parse(a.receivedAt) - Date.parse(b.receivedAt));
+  for (const email of inOrder) {
     const reading = await gate.read(email);
-    const { flagged } = reading.check;
-    await ctx.db.insert("readings", {
-      sessionId,
-      emailId: email.id,
-      revision: 0,
-      state: flagged ? "stopped" : "cleared",
-      flagged,
-      letter: JSON.stringify(letterView(email, reading)),
-      safe: JSON.stringify(reading.safe),
-    });
+    await ctx.db.insert("readings", { sessionId, revision: 0, ...readingRow(email, reading) });
     await addEntries(ctx, sessionId, null, [reading.event]);
   }
   return (await ctx.db.get("sessions", sessionId))!;

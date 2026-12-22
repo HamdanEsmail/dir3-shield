@@ -1,6 +1,7 @@
+import { ConvexError } from "convex/values";
 import { expect, test, vi } from "vitest";
 import { internal } from "./_generated/api";
-import { costMicroUsd } from "./budget";
+import { costMicroUsd, retried } from "./budget";
 import { backend } from "./test.setup";
 
 const spent = (t: ReturnType<typeof backend>) => t.run((ctx) => ctx.db.query("spend").collect());
@@ -57,4 +58,22 @@ test("the cost of a call from the usage that Claude reports", () => {
 
   expect(costMicroUsd("judge", {})).toBeNull();
   expect(costMicroUsd("judge", { ...usage, output_tokens: null })).toBeNull();
+});
+
+test("a mutation that Convex has given up is made again; one that refuses is not", async () => {
+  const busy = new Error("OptimisticConcurrencyControlFailure");
+  const mutate = vi.fn().mockRejectedValueOnce(busy).mockRejectedValueOnce(busy).mockResolvedValue("saved");
+  const saved = retried(mutate);
+  await vi.runAllTimersAsync();
+  expect(await saved).toBe("saved");
+  expect(mutate).toHaveBeenCalledTimes(3);
+
+  const refuse = vi.fn().mockRejectedValue(new ConvexError("bad_key"));
+  await expect(retried(refuse)).rejects.toMatchObject({ data: "bad_key" });
+  expect(refuse).toHaveBeenCalledTimes(1);
+
+  // It does not go on for ever.
+  const never = expect(retried(vi.fn().mockRejectedValue(busy))).rejects.toBe(busy);
+  await vi.advanceTimersByTimeAsync(5_000);
+  await never;
 });

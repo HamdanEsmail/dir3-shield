@@ -2,9 +2,9 @@
 
 import { recordedGuard } from "@dir3/gate/model";
 import type { AskGuard, GuardResult, Json, JsonObject } from "@dir3/gate/types";
+import { scores } from "@dir3/scenes";
 import { internal } from "./_generated/api";
 import { env, internalAction, internalMutation } from "./_generated/server";
-import { scores } from "./temporary";
 
 /** For everything that has to be said to get one answer. */
 const TIMEOUT_MS = 20_000;

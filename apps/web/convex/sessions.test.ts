@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { verifyChain } from "@dir3/gate/record";
 import { expect, test, vi } from "vitest";
 import { api, internal } from "./_generated/api";
@@ -62,4 +63,36 @@ test("old sessions go with all their rows", async () => {
   expect(await rows(t)).toEqual({ sessions: 1, readings: 5, runs: 0, entries: 5 });
   expect(await t.query(api.record.list, { key: KEY })).toEqual([]);
   expect(await t.query(api.record.list, { key: OTHER_KEY })).toHaveLength(5);
+});
+
+test("a call whose arguments do not fit is refused with a code that quotes none of them", async () => {
+  const t = backend();
+  const text = "a private text";
+  await t.mutation(api.scenes.play, { key: KEY, scene: 1 });
+  // What a page may still ask that was left open while the site was updated.
+  const calls = [
+    t.mutation(api.sessions.deviceOnly, { key: KEY } as never),
+    t.mutation(api.scenes.play, { key: KEY, scene: 2 as never }),
+    t.mutation(api.runs.answer, { key: KEY, questionId: "x", answer: "maybe" as never }),
+    t.mutation(api.runs.answer, { key: KEY, answer: "yes" } as never),
+    t.action(api.tryIt.check, { key: KEY, text } as never),
+    t.action(api.tryIt.check, { key: KEY, text: [text] as never, html: false }),
+  ];
+  for (const { status, reason } of (await Promise.allSettled(calls)) as PromiseRejectedResult[]) {
+    expect({ status, code: reason.data }).toEqual({ status: "rejected", code: "bad_arguments" });
+    expect(String(reason)).not.toMatch(new RegExp(`${KEY}|${text}`));
+  }
+  const key = [KEY] as never;
+  await expect(t.mutation(api.sessions.open, { key })).rejects.toMatchObject({ data: "bad_key" });
+  await expect(t.action(api.tryIt.check, { key, text, html: false })).rejects.toMatchObject({ data: "bad_key" });
+  expect(await t.query(api.sessions.view, { key })).toBeNull();
+  expect(await t.query(api.record.list, {} as never)).toEqual([]);
+});
+
+test("no function that a browser calls leaves its arguments to Convex, which would log a call that does not fit", () => {
+  const modules = import.meta.glob<object>(["./*.ts", "!./*.*.ts"], { eager: true });
+  const functions = Object.values(modules).flatMap((module) => Object.entries(module));
+  const isOpen = functions.filter(([, value]) => value.isPublic);
+  expect(isOpen.length).toBeGreaterThan(6);
+  for (const [name, { exportArgs }] of isOpen) expect(JSON.parse(exportArgs()).value ?? {}, name).toEqual({});
 });

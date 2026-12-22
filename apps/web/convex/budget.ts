@@ -2,7 +2,7 @@
 
 import { DAY, MINUTE, RateLimiter } from "@convex-dev/rate-limiter";
 import type { JsonObject, ModelRequest } from "@dir3/gate/types";
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import { components } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { env, internalMutation, type QueryCtx } from "./_generated/server";
@@ -14,6 +14,21 @@ export const limits = new RateLimiter(components.rateLimiter, {
   // For everyone together: the guard's free GPU gives about five minutes a day.
   tryItAll: { kind: "fixed window", rate: 150, period: DAY, start: 0 },
 });
+
+/**
+ * For a mutation that an action needs. What all visitors share is counted in one row, and Convex gives a mutation up
+ * when others keep changing its row. It has done nothing then, so a moment later it is made again.
+ */
+export async function retried<T>(mutate: () => Promise<T>): Promise<T> {
+  for (let left = 4; ; left--) {
+    try {
+      return await mutate();
+    } catch (error) {
+      if (left === 0 || error instanceof ConvexError) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 100 + 400 * Math.random()));
+    }
+  }
+}
 
 type Purpose = ModelRequest["purpose"];
 
@@ -69,6 +84,12 @@ export const settle = internalMutation({
     return null;
   },
 });
+
+/** Whether so much could still be set aside today. */
+export async function hasRoomFor(ctx: QueryCtx, usd: number): Promise<boolean> {
+  const spent = await spentToday(ctx);
+  return (spent?.microUsd ?? 0) + toMicroUsd(usd) <= budgetMicroUsd();
+}
 
 /** A budget that is no number is none. */
 function budgetMicroUsd(): number {

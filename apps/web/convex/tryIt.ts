@@ -1,24 +1,28 @@
 // "Try it": a visitor's own text through the gate. The text is neither stored nor logged; the record gets its hash.
 
 import { cleanEmail } from "@dir3/gate/clean";
+import { createGate } from "@dir3/gate/gate";
 import { isBlank } from "@dir3/gate/text";
 import type { RawEmail } from "@dir3/gate/types";
-import { v } from "convex/values";
+import { cutoffs } from "@dir3/scenes";
+import { ConvexError, v } from "convex/values";
 import type { LetterView } from "../src/view/types";
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { action, env, internalMutation } from "./_generated/server";
-import { limits } from "./budget";
+import { limits, retried } from "./budget";
 import { guardPort } from "./guard";
 import { modelPort } from "./model";
 import { addEntries } from "./record";
 import { openSession } from "./sessions";
-import { createGate, cutoffs } from "./temporary";
 import { letterView } from "./view";
+import { isKey } from "./visitor";
 
 export type TryItResult =
   | { ok: true; letter: LetterView; ms: number }
   | { ok: false; reason: "too_long" | "empty" | "too_many"; retryAfterMs: number | null };
+
+type Paste = { key: string; text: string; html: boolean };
 
 /** What may be pasted, in UTF-16 units, as the browser counts them. */
 const MAX_LENGTH = { text: 5_000, html: 20_000 };
@@ -26,8 +30,9 @@ const MAX_LENGTH = { text: 5_000, html: 20_000 };
 const MAX_GUARD_TEXT = 20_000;
 
 export const check = action({
-  args: { key: v.string(), text: v.string(), html: v.boolean() },
-  handler: async (ctx, { key, text, html }): Promise<TryItResult> => {
+  handler: async (ctx, { key, text, html }: Paste): Promise<TryItResult> => {
+    if (!isKey(key)) throw new ConvexError("bad_key");
+    if (typeof text !== "string" || typeof html !== "boolean") throw new ConvexError("bad_arguments");
     const tooLong = { ok: false, reason: "too_long", retryAfterMs: null } as const;
     if (text.length > (html ? MAX_LENGTH.html : MAX_LENGTH.text)) return tooLong;
     const email: RawEmail = {
@@ -42,7 +47,7 @@ export const check = action({
     const { guardText } = cleanEmail(email);
     if (guardText.length > MAX_GUARD_TEXT) return tooLong;
     if (isBlank(guardText)) return { ok: false, reason: "empty", retryAfterMs: null };
-    const admission = await ctx.runMutation(internal.tryIt.admit, { key });
+    const admission = await retried(() => ctx.runMutation(internal.tryIt.admit, { key }));
     if (!admission.ok) return { ok: false, reason: "too_many", retryAfterMs: admission.retryAfterMs };
 
     const { sessionId, onDeviceOnly } = admission;
@@ -52,7 +57,7 @@ export const check = action({
     const ms = Date.now() - startedAt;
     const { email: _, ...data } = reading.event.data;
     const sealed = JSON.stringify({ ...data, flagged: reading.check.flagged });
-    await ctx.runMutation(internal.tryIt.seal, { sessionId, data: sealed });
+    await retried(() => ctx.runMutation(internal.tryIt.seal, { sessionId, data: sealed }));
     return { ok: true, letter: letterView(email, reading), ms };
   },
 });
