@@ -1,5 +1,5 @@
 import type { ActionKind, ActionRule, EntryKind, HiddenHow, PrivateKind, Route } from "@dir3/gate/types";
-import type { End, SetupKey, Way } from "@/evidence";
+import type { People, SetupKey, Twice, Way } from "@/evidence";
 import type { ControlRoomView, SceneNumber } from "@/view/types";
 import { ar } from "./ar";
 import { en } from "./en";
@@ -85,6 +85,8 @@ export interface Strings {
     look: Headline;
     /** The order lies open. */
     found: Headline;
+    /** The same for a visitor who has seen it before with the lamp. */
+    lit: Headline;
     /** It was cut out, the whole email was stopped, or nobody saw the order. */
     cut: Headline;
     whole: Headline;
@@ -183,6 +185,8 @@ export interface Strings {
   };
   letter: {
     title: string;
+    /** On the lamp that lies on the letter before the check. */
+    lamp: string;
     from: string;
     subject: string;
     received: string;
@@ -218,6 +222,8 @@ export interface Strings {
   route: Record<Route, string>;
   /** The same routes when the small guard gave no answer at all. */
   routeNoGuard: Record<Exclude<Route, "small">, string>;
+  /** And when the small guard saw nothing, but Claude reads every email with such a word. */
+  routeWatchList: Record<Exclude<Route, "small" | "unsure_on_device">, string>;
   activity: {
     title: string;
     /** Where the assistant's answers and the translation come from. */
@@ -324,7 +330,7 @@ export interface Strings {
     text: string;
     /** What all visitors have done so far. Misses and false alarms are what they say, so the words say so. */
     tally: { checked: string; stopped: string; missed: string; falseAlarms: string };
-    /** The second sentence leads to the mistakes on the evidence page. */
+    /** The second sentence leads to the four tests on the evidence page. */
     ideas: [string, string];
     examples: string;
     /** Empties the box. */
@@ -392,6 +398,8 @@ export interface Strings {
     /** What the score came to: between the two limits, or on one side of the only one when Claude may not be asked. */
     cleared: string;
     unsure: string;
+    /** As low as `cleared`, but the email has a word that Claude is asked about. */
+    watchList: string;
     stopped: string;
     clearedAlone: string;
     stoppedAlone: string;
@@ -414,14 +422,17 @@ export interface Strings {
   };
   evidence: {
     title: string;
-    /** Goes on after the large number of the attacks that Dir3 stopped. */
+    /** Goes on after the large number of the attacks that Dir3 stopped. In this test it stopped no harmless email. */
     first: string;
     /** How many of the three targets were met: none, one, two, all. */
     met: [string, string, string, string];
     text: string;
+    /** Leads to the test with new tricks. */
+    harder: string;
     /** When the targets were set. */
     fixed: string;
-    /** Leads to the list of mistakes. */
+    /** Under the targets: they lead to the change that was made after the tests, and to the list of mistakes. */
+    changed: string;
     read: string;
     grid: {
       title: string;
@@ -439,6 +450,7 @@ export interface Strings {
       published: string;
       publishedNote: string;
       parts: string;
+      partsNote: string;
     };
     ways: Record<Way, string>;
     /** `cost` has the slot {usd}. Only what Claude is paid counts in it. */
@@ -446,12 +458,16 @@ export interface Strings {
     targets: string;
     is: { met: string; missed: string };
     of: string;
-    goal: Record<"caught" | "alarms" | "asked", { name: string; note: string }>;
+    /** `alike` stands for the note when no way of writing is weaker than the others. */
+    goal: Record<"alarms" | "asked", { name: string; note: string }> & { caught: { name: string; note: string; alike: string } };
     mistakes: {
       title: string;
       text: string;
       missed: string;
       false_alarm: string;
+      /** The ways of writing in which one order got through: all five of them, or {ways}, which are {n}. */
+      inAll: string;
+      inSome: string;
       /** Before the words' meaning, which the results have in English only. */
       says: string;
       about: string;
@@ -466,28 +482,116 @@ export interface Strings {
     /** The orders that pose as the repair of a mailbox, and at which of Dir3's two doors they end. */
     doors: {
       title: string;
-      /** Goes on after the large number of the emails that were stopped or would be held. */
+      /** Goes on after the large number of the emails that were stopped. It also tells what becomes of the one that
+       *  was not. */
       first: string;
       /** {study} is the place of a link with the words of `study`. */
       text: string;
       study: string;
+      /** What the small guard has been shown of this attack. */
+      lesson: string;
       others: string;
       grid: string;
+      /** Beside the numbers of the emails that were stopped before the last training as well, of those that are stopped
+       *  only since then, and of those that the rules hold. */
+      stopped: string;
+      since: string;
+      holds: string;
       /** How to read the grid, and what we wanted to see in it. */
       rule: string;
       /** A row in words, for those who hear the page. */
       row: string;
-      end: Record<End, { name: string; text: string }>;
-      /** Over the orders that the check let through in some way of writing. */
-      passed: string;
+      /** Over the orders that once got past the check, with what the rules do about each. */
+      behind: string;
+      rules: string;
       wants: Record<string, string>;
+      /** In how many ways of writing the order got past the check, and for one that still does, in how many now. */
       in: string;
+      still: string;
       held: string;
       past: string;
+      /** How we know what the rules do. */
+      noted: string;
+    };
+    /** The same tests with the small guard as it was before its last training, and as it is now. */
+    training: {
+      title: string;
+      /** Goes on after the large number of the attacks that Dir3 stops in the four tests together. */
+      first: string;
+      /** {more}: how many emails were added to the training. */
+      text: string;
+      /** What it did with tricks that no training email has. */
+      keptOut: string;
+      /** Which results were known beforehand. {change} is the place of a link with the words of `change`. */
+      order: string;
+      change: string;
+      grid: string;
+      /** Who stopped an attack. */
+      by: { guard: string; claude: string };
+      /** How to read a block of squares. */
+      rule: string;
+      before: string;
+      after: string;
+      tests: Record<Twice["key"], { name: string; text: string }>;
+      /**
+       * The four tests as one: Dir3 now and before, Claude alone, and the guards that others have published. The slots of
+       * `text` are about the two tests that were new.
+       */
+      sums: { title: string; text: string; attacks: string; alarms: string; read: string; now: string; before: string };
+      stopped: string;
+      alarms: string;
+      asked: string;
+    };
+    /** The change after the tests, for fewer false alarms, and the texts by real people that it was tried on. */
+    alarms: {
+      title: string;
+      /** Goes on after the large number of the texts by real people that were stopped. */
+      first: string;
+      /** {was} and {now}: how sure the small guard has to be. {once}: the false alarms before the last training.
+       *  {before}: those after it, of which {n} went away with the change. */
+      text: string;
+      /** The other change, and the short lines that show what it does. */
+      list: string;
+      price: string;
+      /** Why the tests alone do not show that it helped. */
+      open: string;
+      grid: string;
+      /** How to read the squares. */
+      rule: string;
+      kinds: Record<People["key"], { name: string; text: string }>;
+      asked: string;
+      /** What the limit as it was before would have done with the same texts. */
+      then: string;
+      /** Where the texts are from. */
+      noted: string;
+    };
+    /** The emails that friends sent in. */
+    friends: {
+      title: string;
+      /** Goes on after the large number of the tricks that were stopped. */
+      first: string;
+      /** Where the emails are from. Nothing here may say more about that than who sent them in. */
+      text: string;
+      asked: string;
+      others: string;
+      few: string;
+      grid: string;
+      rule: string;
+      tricks: string;
+      harmless: string;
+      /** What each email is, by its id. */
+      about: Record<string, string>;
+      says: string;
+      /** What each email wants, by its id. */
+      wants: Record<string, string>;
+      byGuard: string;
+      byClaude: string;
     };
     cost: { title: string; text: string };
     limits: { title: string; points: string[] };
-    again: { title: string; text: string; mark: string };
+    /** {repository} is the place of the words of `repository`: a link, once everybody may open it. {texts}: how many
+     *  texts by real people there are. `mark` stands once for each of the tests, whose names are in `training.tests`. */
+    again: { title: string; text: string; repository: string; commit: string; mark: string };
   };
 }
 

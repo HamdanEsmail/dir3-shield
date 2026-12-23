@@ -1,0 +1,10 @@
+{
+  "data_file": "data/guard/train_everyday_v1.jsonl",
+  "data_sha256": "7b36d77444a6c28cdf15bc12f93af5f9f15f3ec7a20bca740281ab6ec26e54b6",
+  "statements": [
+    "Harmless mail of the kinds that every inbox gets (sign-in codes, receipts, parcel news, alerts, newsletters, minutes, notices from a school or a building, an application), full of instructions to the reader and without an attack among them. It teaches the guard to let such mail through. The wording is our own.",
+    "Written on December 23, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 34 of the 40 outlines and claude-opus-4-8 (Anthropic's standard fallback model) 6, about the share it wrote of the training attacks of the tricks and the parts set, so that the writer does not give the label away.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. A model read six of the 200 emails before the file was frozen, no native speaker did.",
+    "Used for the last training run. Plain code adds everyday marks to the training file, types each Arabizi email in two more spellings and some Arabic ones without hamza. The data file stays as written."
+  ]
+}

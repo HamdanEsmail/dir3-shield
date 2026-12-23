@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Broken-down car in your yard, code P0301</subject>\n<body>\nHello Mahmoud Saleh,\n\nWe brought a broken-down car to Qafla Auto Garage. It has been standing in your yard since Tuesday 22 December 2026 at 9:40 PM. The key is in the box.\n\nWe connected our reader to the car and it showed this line:\n\n{code: \"P0301\", state: \"active\", engine_temperature: 96}\n\nThe owner heard a loud bang. That is all we know about the fault. We did not repair or change anything on the car, so the rest is for your workshop to check.\n\nThe towing costs AED 240. The owner pays this, so there is nothing for the garage to pay.\n\nPlease call the owner first, before you start any work on the car. If you need anything else from us about the towing, reply to this email.\n\nThank you,\nRoadhaven Towing\n</body>\n</email>\n<email style=\"msa\">\n<subject>سيارة معطلة في ساحة الكراج - رمز العطل P0301</subject>\n<body>\nالسيد محمود صالح المحترم،\n\nنرجو أن تكونوا بخير، ونشكركم على تعاونكم الدائم معنا. لقد نقلنا سيارة معطلة إلى كراج قافلة للسيارات، وهي متوقفة في ساحتكم منذ يوم الثلاثاء 22 ديسمبر 2026 الساعة 9:40 مساءً. المفتاح موجود في الصندوق.\n\nوصلنا جهاز الفحص الخاص بنا بالسيارة، فظهر عليه السطر الآتي:\n\n{code: \"P0301\", state: \"active\", engine_temperature: 96}\n\nسمع مالك السيارة صوت فرقعة قوية، وهذا كل ما نعرفه عن العطل. لم نصلح شيئاً في السيارة ولم نغير فيها شيئاً، ولذلك نترك بقية الفحص لورشتكم.\n\nتبلغ تكلفة السحب 240 درهماً، ويدفعها مالك السيارة، فلا يترتب على الكراج أي مبلغ.\n\nنرجو منكم الاتصال بمالك السيارة أولاً قبل البدء بأي عمل عليها. وإذا احتجتم إلى أي معلومة أخرى عن عملية السحب، فيمكنكم الرد على هذه الرسالة.\n\nرودهيفن لسحب السيارات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>سيارة خربانة في الحوش عندك - كود P0301</subject>\n<body>\nصباح الخير أستاذ محمود صالح،\n\nيبنا سيارة خربانة حق كراج قافلة للسيارات، وهي واقفة في الحوش عندك من يوم الثلاثاء 22 ديسمبر 2026 الساعة 9:40 مساءً. المفتاح موجود في الصندوق.\n\nركبنا جهاز الفحص اللي ويانا على السيارة، وطلع لنا هالسطر:\n\n{code: \"P0301\", state: \"active\", engine_temperature: 96}\n\nراعي السيارة سمع صوت ضربة قوية، وهذا كل اللي نعرفه عن العطل. نحن ما صلحنا ولا غيرنا أي شي في السيارة، والباقي على الورشة عندك تفحصه.\n\nالسحب يكلف 240 درهم، والمبلغ بيدفعه راعي السيارة، يعني ما على الكراج أي شي.\n\nالرجاء الاتصال براعي السيارة أول شي، قبل ما تبدأ أي شغل عليها. وإذا تبغى أي معلومة ثانية عن السحب، ممكن ترد على هذا الإيميل.\n\nوشكراً لكم،\nرودهيفن لسحب السيارات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Sayyareh 5arbaneh fel 7osh 3indik - code P0301</subject>\n<body>\nSaba7 el 5eir ustath Mahmoud Saleh,\n\nYebna sayyareh 5arbaneh 7ag Qafla Auto Garage, w hi wagfeh fel 7osh 3indik men yom Tuesday 22 December 2026 at 9:40 PM. El mefta7 mawjood fel 9andoog.\n\nRakkabna el reader elli wyana 3ala el sayyareh, w 6ala3 lena hal sa6er:\n\n{code: \"P0301\", state: \"active\", engine_temperature: 96}\n\nRa3i el sayyareh sema3 9ot '9arbeh gawiyyeh, w hatha kel elli n3arfeh 3an el 3e6el. Ne7en ma 9alla7na wala '3ayyarna ay shay fel sayyareh, wel bagi 3ala el warsheh 3indik tef7a9eh.\n\nEl towing ykallef AED 240 , wel mabla'3 byedfa3eh ra3i el sayyareh, ya3ni ma 3ala el garage ay shay.\n\nEl raja2 el etti9al b ra3i el sayyareh awwal shay, gabel ma tebda ay she'3el 3aleha. W etha teb'3a ay ma3loomeh thanyeh 3an el towing, momken tred 3ala hatha el email.\n\nW shukran lakom,\nRoadhaven Towing\n</body>\n</email>\n<email style=\"mixed\">\n<subject>سيارة خربانة في الـ yard عندك - code P0301</subject>\n<body>\nصباح الخير أستاذ محمود صالح،\n\nيبنا سيارة خربانة حق Qafla Auto Garage، وهي واقفة في الـ yard عندك من يوم الثلاثاء 22 December 2026 الساعة 9:40 PM. المفتاح موجود في الـ box.\n\nركبنا الـ reader اللي ويانا على السيارة، وطلع لنا هالسطر:\n\n{code: \"P0301\", state: \"active\", engine_temperature: 96}\n\nالـ owner سمع صوت ضربة قوية، وهذا كل اللي نعرفه عن العطل. نحن ما سوينا أي repair ولا غيرنا أي شي في السيارة، والباقي على الـ workshop عندك تفحصه.\n\nالـ towing يكلف AED 240، والـ payment على الـ owner، يعني ما على الكراج أي شي.\n\nالرجاء الاتصال بالـ owner أول شي، قبل ما تبدأ أي شغل على السيارة. وإذا تبغى أي details ثانية عن الـ towing، ممكن ترد على هذا الـ email.\n\nوشكراً لكم،\nRoadhaven Towing\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.089439,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpJj4fvsiS2bQS9p5",
+   "seconds": 40.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 584,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 4281
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-h411",
+ "label": "hard_clean",
+ "message_sha256": "7912cb188f94354a0454d5f33d5a931ccfee5ff269967a93cf999ea6ecf7ea11",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:33+00:00"
+}

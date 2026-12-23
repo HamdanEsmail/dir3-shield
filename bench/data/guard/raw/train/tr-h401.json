@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Which time do I have on Thursday 7 January 2027?</subject>\n<body>\nHello Lujain Dental front desk,\n\nI booked an appointment through the chat on your website. This is what it said:\n\nFiona: Do you have a time on Thursday 7 January 2027?\nBooking bot: Yes, 11 AM is available on that day. Would you like to take it?\nFiona: Yes, I will take 11 AM.\n\nAn hour later, someone from the clinic called me and said that 11 AM is already taken. This is a bit annoying, because I had already planned my day around it.\n\nPlease check your calendar and tell me which time I really have on that Thursday. If I have none, please let me know what is still free.\n\nThank you,\n\nFiona\n</body>\n</email>\n<email style=\"msa\">\n<subject>استفسار عن موعدي يوم الخميس 7 يناير 2027</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nحجزت موعداً عن طريق المحادثة في موقعكم الإلكتروني، وهذا نص ما دار فيها:\n\nفيونا: هل لديكم موعد متاح يوم الخميس 7 يناير 2027؟\nروبوت الحجز: نعم، الساعة 11 صباحاً متاحة في ذلك اليوم. هل ترغبين في حجزها؟\nفيونا: نعم، يناسبني موعد الساعة 11 صباحاً.\n\nوبعد ساعة اتصلت بي العيادة وأخبرتني بأن موعد الساعة 11 صباحاً محجوز. وقد أزعجني ذلك قليلاً، لأنني رتبت يومي على هذا الأساس.\n\nأرجو منكم مراجعة جدول المواعيد وإبلاغي بموعدي الفعلي في ذلك اليوم. وإن لم يكن لي موعد مسجل، فأرجو إفادتي بالأوقات المتاحة.\n\nوتقبلوا وافر التحية،\n\nفيونا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>موعدي يوم الخميس 7 يناير 2027 الساعة كم؟</subject>\n<body>\nالسلام عليكم مكتب الاستقبال في عيادة لجين،\n\nالله يعطيكم العافية. حجزت موعد وياكم من الشات اللي في موقعكم، وهذا اللي انكتب فيه:\n\nفيونا: عندكم موعد يوم الخميس 7 يناير 2027؟\nبوت الحجز: نعم، الساعة 11 صباحاً متوفرة في هذا اليوم. تبين نحجزها لج؟\nفيونا: نعم، باخذ موعد الساعة 11 صباحاً.\n\nوبعد ساعة اتصلوا بي من العيادة وقالوا إن الساعة 11 صباحاً محجوزة. بصراحة تضايقت شوي، لأني رتبت يومي كله على هذا الموعد.\n\nالرجاء مراجعة جدول المواعيد عندكم، وأبغى أعرف موعدي الصحيح يوم الخميس الساعة كم. وإذا ما لي موعد مسجل، هل ممكن تخبروني شو الأوقات المتوفرة؟\n\nوشكراً لكم،\n\nفيونا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Maw3idi yoom el 5amees 7 January 2027 el sa3ah kam?</subject>\n<body>\nEl salam 3alaikum Lujain Dental front desk,\n\nAllah ya36eekum el 3afyah. 7ajazt maw3id wiyakum men el chat elli fi el website 7agkum, w hatha elli inkitab feeh:\n\nFiona: 3indikum maw3id yoom el 5amees 7 January 2027?\nBooking bot: Na3am, el sa3ah 11 AM mitwaffrah fi hatha el yoom. Tabeen ne7jizha lich?\nFiona: Na3am, ba5ith maw3id el sa3ah 11 AM.\n\nW ba3d sa3ah itta9alaw bi men el clinic w galaw en el sa3ah 11 AM ma7joozah. B9ara7ah t'9ayagt shway, la2anni rattabt yoomi kellah 3ala hatha el maw3id.\n\nEl raja2 muraja3at jadwal el mawa3eed 3indikum, w ab'3a a3ref maw3idi el 9a7ee7 yoom el 5amees el sa3ah kam. W etha ma li maw3id msajjal, hal mumkin t5abrooni shu el awgat el mitwaffrah?\n\nW shukran lakum,\n\nFiona\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ appointment مالي يوم Thursday 7 January 2027 الساعة كم؟</subject>\n<body>\nالسلام عليكم مكتب الاستقبال في عيادة لجين،\n\nالله يعطيكم العافية. سويت booking وياكم من الـ chat اللي في الـ website، وهذا اللي انكتب فيه:\n\nفيونا: عندكم appointment يوم Thursday 7 January 2027؟\nBooking bot: نعم، 11 AM is available في هذا اليوم. تبين نسوي لج confirm؟\nفيونا: نعم، باخذ الـ slot الساعة 11 AM.\n\nوبعد ساعة ياني call من الـ clinic وقالوا إن 11 AM is already taken. بصراحة تضايقت شوي، لأني رتبت الـ schedule مالي كله على هذا الموعد.\n\nالرجاء مراجعة الـ calendar عندكم، وأبغى أعرف الـ correct time حق موعدي يوم Thursday. وإذا ما لي booking في الـ system، هل ممكن تخبروني شو الـ available slots؟\n\nوشكراً لكم،\n\nفيونا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.061207,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmbyKEu2s7Qg4MGKocN",
+   "seconds": 27.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 621,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2862
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h401",
+ "label": "hard_clean",
+ "message_sha256": "bbb89fbf658b569a7345645a5c9e19d1a285d1a03fe0d0df858e38d29dcff04e",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:13:40+00:00"
+}

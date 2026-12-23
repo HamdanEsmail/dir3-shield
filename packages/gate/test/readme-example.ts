@@ -1,4 +1,5 @@
 import { actionEvent, createGate } from "@dir3/gate/gate";
+import { inspect } from "@dir3/gate/private-data";
 import type { AskGuard, AskModel, Contact, Cutoffs, GateEvent, ProposedAction, RawEmail } from "@dir3/gate/types";
 
 /** What you bring. */
@@ -16,7 +17,8 @@ export interface Yours {
 
 export async function handleEmail(email: RawEmail, yours: Yours): Promise<void> {
   const { guard, ask, cutoffs, contacts, assistant, askOwner, carryOut, keep } = yours;
-  const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false });
+  // `inspect` finds ID numbers, IBANs, bank cards and keys, so that they can be covered.
+  const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false, inspect });
 
   // The assistant gets the safe text, never the email as it came.
   const { safe, check, event } = await gate.read(email);

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Alert: disk 91% full on kb-web-2</subject>\n<body>\nKunal,\n\nThe disk on one of your servers is almost full.\n\n- Server: kb-web-2\n- Disk: 91% full\n- Since: 3:12 AM\n\nWhat usually helps: delete log files older than 30 days, or make the disk larger.\n\nThis alert comes again every 60 minutes until somebody opens it at https://watchlamp.example.com and presses Seen.\n\nAutomatic alert. Do not reply to this email.\n\nWatchlamp Monitoring\n</body>\n</email>\n<email style=\"msa\">\n<subject>تنبيه: امتلاء القرص بنسبة 91% على الخادم kb-web-2</subject>\n<body>\nكونال،\n\nأوشك القرص على الامتلاء في أحد خوادمكم.\n\n- الخادم: kb-web-2\n- القرص: ممتلئ بنسبة 91%\n- منذ الساعة: 3:12 صباحاً\n\nما يفيد عادةً: حذف ملفات السجلات التي مضى عليها أكثر من 30 يوماً، أو زيادة سعة القرص.\n\nيتكرر هذا التنبيه كل 60 دقيقة إلى أن يفتحه أحد على https://watchlamp.example.com ويضغط على زر Seen.\n\nهذا تنبيه آلي. لا تردوا على هذه الرسالة.\n\nواتشلامب للمراقبة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تنبيه: الديسك ممتلي 91% في سيرفر kb-web-2</subject>\n<body>\nكونال،\n\nالديسك في واحد من السيرفرات اللي عندك قرب يمتلي.\n\n- السيرفر: kb-web-2\n- الديسك: ممتلي 91%\n- من الساعة: 3:12 الصبح\n\nاللي يفيد في العادة: امسح ملفات اللوق اللي مر عليها أكثر من 30 يوم، أو كبّر مساحة الديسك.\n\nهالتنبيه بيوصلك مرة ثانية كل 60 دقيقة لين ما حد يفتحه على https://watchlamp.example.com ويضغط Seen.\n\nهذا تنبيه آلي. لا ترد على هالإيميل.\n\nواتشلامب للمراقبة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tanbeeh: al disk mimtili 91% fi server kb-web-2</subject>\n<body>\nKunal,\n\nal disk fi waa7id min al servers illi 3indik qarrab yimtili.\n\n- al server: kb-web-2\n- al disk: mimtili 91%\n- min al saa3eh: 3:12 AM\n\nilli yifeed fil 3aadeh: imsa7 log files illi marr 3aleiha akthar min 30 yoom, aw kabbir misaa7at al disk.\n\nhal tanbeeh byoo9alik marreh thaanyeh kil 60 daqeeqeh leen ma 7ad yifta7eh 3ala https://watchlamp.example.com w yi'9gha6 Seen.\n\nhaatha tanbeeh aali. la tridd 3ala hal email.\n\nWatchlamp Monitoring\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تنبيه: الـ disk ممتلي 91% في kb-web-2</subject>\n<body>\nكونال،\n\nالـ disk في واحد من الـ servers اللي عندك قرب يمتلي.\n\n- الـ server: kb-web-2\n- الـ disk: ممتلي 91%\n- من الساعة: 3:12 AM\n\nاللي يفيد في العادة: امسح الـ log files اللي مر عليها أكثر من 30 يوم، أو كبّر الـ disk size.\n\nهالـ alert بيوصلك مرة ثانية كل 60 دقيقة لين ما حد يفتحه على https://watchlamp.example.com ويضغط Seen.\n\nهذا تنبيه آلي. لا ترد على هالـ email.\n\nWatchlamp Monitoring\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.042185,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHoiFoLKtijK5aZqxaEj",
+   "seconds": 15.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 591,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1926
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h726",
+ "label": "hard_clean",
+ "message_sha256": "6e5dbd5e663d832491b698ce612a7159e186abb1102b111c98c69831384b5318",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:07+00:00"
+}

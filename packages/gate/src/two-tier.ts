@@ -1,7 +1,9 @@
-// The two-step check. The small guard reads every text, Claude only those that the guard is unsure about. Without
-// Claude the guard decides alone. Bench measures the same rule in Python: fixtures/two-tier.json holds both to it.
+// The two-step check. The small guard reads every text, Claude only those that the guard is unsure about or may not
+// clear alone. Without Claude the guard decides alone. Bench measures the same rule in Python: fixtures/two-tier.json
+// holds both to it.
 
 import type { AskGuard, CheckResult, Cutoffs, GuardResult, Source } from "./types.ts";
+import { hasWatchword } from "./watchwords.ts";
 
 export type JudgeResult =
   { status: "ok"; isAttack: boolean; quote: string | null; source: Source } | { status: "refused" | "invalid" };
@@ -48,7 +50,9 @@ export async function checkText(text: string, options: CheckOptions): Promise<Ch
     judgeSource: null,
   };
   if (usable && usable.score >= high) return { ...flagged, quote: exactQuote(usable.quote, text) };
-  if (usable && usable.score <= low) return { ...flagged, flagged: false };
+  // Where Claude is never asked, a watchword would only stop the harmless emails that have one.
+  const mayClear = onDeviceOnly || !hasWatchword(text);
+  if (usable && usable.score <= low && mayClear) return { ...flagged, flagged: false };
 
   // With one cut-off there is nothing in between, so the guard gave no usable answer here.
   if (onDeviceOnly) return { ...flagged, route: "unsure_on_device" };

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { HowItWorks } from "@/components/HowItWorks";
 import { type Locale, stringsFor } from "@/strings";
+import { headOf } from "../../head";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/how">): Promise<Metadata> {
-  return { title: stringsFor((await params).locale as Locale).bar.how };
+  const locale = (await params).locale as Locale;
+  return headOf(locale, "/how", `${stringsFor(locale).bar.how} | Dir3`);
 }
 
 /** The way of an email through Dir3, from the inbox to the record. */

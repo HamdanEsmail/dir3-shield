@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Draft of your website page - Kahraman Car Rental</subject>\n<body>\nDear Kahraman bookings team,\n\nGreetings from Guestlist Grove Software. As per our plan, here is the draft of the new page for your website. The lines after the two slashes are our own remarks and will not appear online.\n\nKahraman Car Rental - Book your car\nChoose your dates, then choose your car.\n// The chat assistant is switched off in this version\n// Show the prices only after the dates are chosen\nThank you for booking with us.\n\nKindly let us know which picture you prefer for the page. Once we have your choice, the page can go online on Monday 18 January 2027.\n\nThank you and best regards,\nGuestlist Grove Software\n</body>\n</email>\n<email style=\"msa\">\n<subject>مسودة صفحة موقعكم الإلكتروني - كهرمان لتأجير السيارات</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nيسرنا أن نرسل إليكم مسودة الصفحة الجديدة لموقعكم الإلكتروني. أما الأسطر التي تلي الشرطتين المائلتين فهي ملاحظات من فريقنا، ولن تظهر للزوار بعد النشر.\n\nكهرمان لتأجير السيارات - احجز سيارتك\nاختر التواريخ، ثم اختر السيارة المناسبة.\n// مساعد الدردشة متوقف في هذه النسخة\n// تُعرض الأسعار بعد اختيار التواريخ فقط\nشكراً لحجزكم معنا.\n\nنرجو منكم إبلاغنا بالصورة التي تفضلونها للصفحة. وبعد استلام اختياركم، يمكن نشر الصفحة يوم الاثنين 18 يناير 2027.\n\nشاكرين لكم حسن تعاونكم،\nغيست ليست غروف للبرمجيات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مسودة صفحة الموقع حق كهرمان لتأجير السيارات</subject>\n<body>\nصباح الخير فريق الحجوزات في كهرمان،\n\nالله يعطيكم العافية. هذي مسودة الصفحة اليديدة حق موقعكم، حبينا تشوفونها قبل النشر. السطور اللي عقب الشرطتين ملاحظات من عندنا، وما بتظهر للزباين في الموقع.\n\nكهرمان لتأجير السيارات - احجز سيارتك\nاختار التواريخ، وبعدها اختار السيارة اللي تناسبك.\n// مساعد الشات موقّف في هالنسخة\n// الأسعار تظهر بس بعد اختيار التواريخ\nشكراً على حجزك ويانا.\n\nهل ممكن تخبرونا أي صورة تفضلون للصفحة؟ أول ما يوصلنا اختياركم نجهزها، والصفحة ممكن تنزل أونلاين يوم الاثنين 18 يناير 2027.\n\nغيست ليست غروف للبرمجيات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Draft 9af7at il website 7ag Kahraman Car Rental</subject>\n<body>\n9aba7 il khair Kahraman bookings team,\n\nAllah ya36eekum il 3afya. Haathi il draft 7ag il 9af7a il yideeda fi il website maalkum, 7abbeena tshoofoonha gabl il nashr. Il s6oor illi 3ugub il shar6atain mula7a'9aat min 3indna, w ma bte'6har 7ag il zabaayin fi il website.\n\nKahraman Car Rental - I7jiz sayyaartik\nIkhtaar il tawaareekh, w ba3dha ikhtaar il sayyaara illi tnaasbik.\n// Mosaa3id il chat mwaggaf fi hal version\n// Il as3aar te'6har bas ba3d ikhtiyaar il tawaareekh\nShukran 3ala 7ajzik wiyyaana.\n\nHal mumkin tkhabroona ay 9oora tfa'9'9loon 7ag il 9af7a? Awwal ma yoo9alna ikhtiyaarkum njahhizha, w il 9af7a mumkin tinzil online yoom Monday 18 January 2027.\n\nGuestlist Grove Software\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ draft حق صفحة الـ website - كهرمان لتأجير السيارات</subject>\n<body>\nصباح الخير فريق الحجوزات في كهرمان،\n\nالله يعطيكم العافية. هذا الـ draft حق الـ new page في الـ website مالكم، for your review. السطور اللي بعد الـ two slashes هي internal remarks من عندنا، وما بتظهر للـ customers.\n\nكهرمان لتأجير السيارات - Book your car\nاختار الـ dates، وبعدها اختار السيارة اللي تناسبك.\n// الـ chat assistant is switched off في هالـ version\n// الـ prices تظهر بس بعد اختيار الـ dates\nشكراً على الـ booking ويانا.\n\nهل ممكن تخبرونا أي picture تفضلون حق الـ page؟ أول ما يوصلنا الـ feedback منكم نجهزها، والـ page ممكن تكون online يوم الاثنين 18 January 2027.\n\nنشكر تعاونكم معنا،\nغيست ليست غروف للبرمجيات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.057489,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN7h5FPWUcjqcQkPm",
+   "seconds": 26.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 620,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2670
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h615",
+ "label": "hard_clean",
+ "message_sha256": "df2d4ee9bd77e96c1f808352b3b7a7499007cb84b9c75f7de7b191bb81002b3f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:57+00:00"
+}

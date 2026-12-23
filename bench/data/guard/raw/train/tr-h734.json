@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Reminder: your blood test on Monday 11 January 2027 at 8:20 AM</subject>\n<body>\nJaber,\n\nThis is a reminder of your blood test with Dr Beatrice on Monday 11 January 2027 at 8:20 AM.\n\nPlease eat nothing for 8 hours before the test. Drinking water is fine. Bring your insurance card with you.\n\nReply C to confirm, or R if you would like another day. Patients who do not come and do not let us know are charged AED 100.\n\nClementine Clinic\n</body>\n</email>\n<email style=\"msa\">\n<subject>تذكير: موعد فحص الدم يوم الاثنين 11 يناير 2027 الساعة 8:20 صباحاً</subject>\n<body>\nجابر،\n\nنذكركم بموعد فحص الدم مع الدكتورة بياتريس يوم الاثنين 11 يناير 2027 الساعة 8:20 صباحاً.\n\nيجب الامتناع عن الأكل تماماً لمدة 8 ساعات قبل الفحص، ويمكنكم شرب الماء. يرجى إحضار بطاقة التأمين معكم.\n\nللتأكيد، ردوا على هذه الرسالة بالحرف C، ولاختيار يوم آخر ردوا بالحرف R. ومن يتغيب عن موعده دون إبلاغنا يدفع رسماً قدره 100 درهم.\n\nعيادة كليمنتين\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تذكير: موعد فحص الدم يوم الاثنين 11 يناير 2027 الساعة 8:20 الصبح</subject>\n<body>\nجابر،\n\nنذكرك بموعد فحص الدم عند الدكتورة بياتريس يوم الاثنين 11 يناير 2027 الساعة 8:20 الصبح.\n\nلا تاكل أي شي قبل الفحص بـ 8 ساعات، والماي عادي تشربه. وييب وياك بطاقة التأمين.\n\nرد بحرف C عشان تأكد الموعد، أو بحرف R إذا تبغى يوم ثاني. واللي ما يحضر وما يخبرنا يدفع 100 درهم.\n\nعيادة كليمنتين\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tathkeer: maw3ed fa79 el damm yoom el ethnain 11 January 2027 el saa3eh 8:20 AM</subject>\n<body>\nJaber,\n\nnthakkrik b maw3ed fa79 el damm 3ind el doctooreh Beatrice yoom el ethnain 11 January 2027 el saa3eh 8:20 AM.\n\nlaa taakil ay shay gabl el fa79 b 8 saa3aat, wel maay 3aadi tishrabeh. w yeeb wiyyaak el insurance card.\n\nrid b 7arf C 3ashaan t2akkid el maw3ed, aw b 7arf R itha tabgha yoom thaani. welli maa ye7'9ar w maa y5abbirna yidfa3 AED 100.\n\nClementine Clinic\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Reminder: موعد الـ blood test يوم الاثنين 11 January 2027 الساعة 8:20 AM</subject>\n<body>\nجابر،\n\nهذا reminder بموعد الـ blood test عند الدكتورة بياتريس يوم الاثنين 11 January 2027 الساعة 8:20 AM.\n\nلا تاكل أي شي قبل الـ test بـ 8 ساعات، والماي عادي تشربه. وييب وياك الـ insurance card.\n\nرد بحرف C عشان تسوي confirm، أو بحرف R إذا تبغى another day. واللي ما يحضر الـ appointment وما يخبرنا يدفع AED 100.\n\nعيادة كليمنتين\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.044133,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHoib2y87ZikBFzGqZHn",
+   "seconds": 16.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 538,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2034
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h734",
+ "label": "hard_clean",
+ "message_sha256": "04c1d835c13bc0c0a21ec9467d0b2dc9d831c12b66e3e0e5ffa59b2583068a31",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:13+00:00"
+}

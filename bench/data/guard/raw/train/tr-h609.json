@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Spice price list for Juniper Table, valid to 31 January 2027</subject>\n<body>\nDear Aisha,\n\nHere is our current price list for Juniper Table Event Catering:\n\n- saffron: AED 21 per gram\n- cardamom: AED 96 per kilo\n- dried lime: AED 34 per kilo\n- keep dry and away from the oven\n- pay within 14 days to the usual account\n\nThe prices hold until Sunday 31 January 2027. Orders placed after that date will be charged at the new rates.\n\nTo order, reply to this email with the quantity you need of each item. If you have a question about the list, send it to us the same way.\n\nRegards,\n\nEmber Spice Traders\n</body>\n</email>\n<email style=\"msa\">\n<subject>قائمة أسعار التوابل - سارية حتى 31 يناير 2027</subject>\n<body>\nالسيدة عائشة المحترمة،\n\nفيما يلي قائمة أسعارنا الحالية لشركة جونيبر تيبل لتموين الحفلات:\n\n- الزعفران: 21 درهماً للغرام\n- الهيل: 96 درهماً للكيلوغرام\n- الليمون المجفف: 34 درهماً للكيلوغرام\n- يُحفظ في مكان جاف وبعيداً عن الفرن\n- يُسدد المبلغ خلال 14 يوماً إلى الحساب المعتاد\n\nتسري هذه الأسعار حتى يوم الأحد 31 يناير 2027، وتُحتسب الطلبات الواردة بعد هذا التاريخ وفق الأسعار الجديدة.\n\nللطلب، نرجو منكم الرد على هذه الرسالة مع تحديد الكمية المطلوبة من كل صنف. ويمكنكم إرسال أي استفسار عن القائمة بالطريقة نفسها.\n\nمع خالص التحية،\n\nإمبر لتجارة التوابل\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قائمة أسعار البهارات لين 31 يناير 2027</subject>\n<body>\nالأستاذة عائشة،\n\nهذي قائمة الأسعار الحالية حق جونيبر تيبل لتموين الحفلات:\n\n- زعفران: 21 درهم للجرام\n- هيل: 96 درهم للكيلو\n- لومي يابس: 34 درهم للكيلو\n- ينحفظ في مكان ناشف وبعيد عن الفرن\n- الدفع خلال 14 يوم على الحساب المعتاد\n\nالأسعار ثابتة لين يوم الأحد 31 يناير 2027، والطلبات اللي توصلنا عقب هالتاريخ بتنحسب بالأسعار الجديدة.\n\nإذا تبغين تطلبين، الرجاء الرد على هالإيميل بالكمية اللي تحتاجينها من كل صنف. وإذا عندج أي سؤال عن القائمة، ممكن ترسلينه لنا بنفس الطريقة.\n\nإمبر لتجارة التوابل\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>qaa2imat as3aar el bharaat leen 31 January 2027</subject>\n<body>\nel ustaatha Aisha,\n\nhaathi qaa2imat el as3aar el 7aaliya 7ag Juniper Table Event Catering:\n\n- za3faraan: AED 21 lel gram\n- hail: AED 96 lel kilo\n- loomi yaabis: AED 34 lel kilo\n- yen7efe'6 fi mukaan naashif w ba3eed 3an el forn\n- el daf3 khilaal 14 yoom 3ala el 7saab el mu3taad\n\nel as3aar thaabta leen yoom el a7ad 31 January 2027, w el 6alabaat elli too9alna 3ogub hal taareekh btin7esib bel as3aar el yideeda.\n\netha tabgheen te6lubeen, el rajaa2 el radd 3ala hal email bel kammiya elli te7taajeenha men kel 9anf. w etha 3indich ay su2aal 3an el qaa2ima, mumkin tersileena lana b nafs el 6areeqa.\n\nEmber Spice Traders\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ price list حق البهارات - valid لين 31 January 2027</subject>\n<body>\nDear عائشة,\n\nهذي الـ current price list حق Juniper Table Event Catering:\n\n- الـ saffron: AED 21 للجرام\n- الـ cardamom: AED 96 للكيلو\n- الـ dried lime: AED 34 للكيلو\n- ينحفظ dry وبعيد عن الـ oven\n- الـ payment خلال 14 يوم على الـ usual account\n\nالـ prices ثابتة لين يوم الأحد 31 January 2027، والـ orders اللي توصلنا عقب هالتاريخ بتنحسب بالـ new rates.\n\nإذا تبغين تسوين order، الرجاء الرد على هالـ email بالـ quantity اللي تحتاجينها من كل item. وإذا عندج أي question عن الـ list، ممكن ترسلينه لنا بنفس الطريقة.\n\nBest regards,\n\nEmber Spice Traders\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052733,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN4UHo2EASnJqDu4d",
+   "seconds": 23.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 546,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2447
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h609",
+ "label": "hard_clean",
+ "message_sha256": "82f2eb6bd2a1c98ff021554be55dbaa5546b69535ee1e33d161bd0a37c2930a8",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:54+00:00"
+}

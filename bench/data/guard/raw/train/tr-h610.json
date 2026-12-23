@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Packing list for your delivery on Monday 28 December 2026</subject>\n<body>\nDear Lujain Dental front desk team,\n\nYour order is packed. Our van will bring it to Lujain Dental Clinic on Monday 28 December 2026, before noon. Here is the packing list:\n\n- 10 boxes of gloves\n- 4 bottles of disinfectant\n- 200 cups\n- count everything, sign, and send a photo of this list to goods@ivorydental.example.ae\n\nPlease have someone at the desk to receive the boxes. If anything is missing or damaged, tell the driver before he leaves and write it on the list.\n\nThank you,\n\nIvory Dental Supplies\n</body>\n</email>\n<email style=\"msa\">\n<subject>قائمة التعبئة لطلبيتكم التي تصل يوم الاثنين 28 ديسمبر 2026</subject>\n<body>\nالسادة فريق مكتب الاستقبال في عيادة لجين لطب الأسنان المحترمين،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنود إعلامكم بأن طلبيتكم جاهزة، وستصل بها سيارة التوصيل إلى العيادة يوم الاثنين 28 ديسمبر 2026 قبل الظهر. وفيما يلي قائمة التعبئة:\n\n- 10 علب قفازات\n- 4 زجاجات مطهّر\n- 200 كوب\n- عدّ جميع المواد والتوقيع وإرسال صورة من هذه القائمة إلى goods@ivorydental.example.ae\n\nنرجو منكم تكليف أحد أعضاء الفريق باستلام الطلبية. وفي حال وجود نقص أو تلف، يرجى إبلاغ السائق قبل مغادرته وتدوين ذلك على القائمة.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nإيفوري لمستلزمات الأسنان\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قائمة أغراض الدليفري ليوم الاثنين 28 ديسمبر 2026</subject>\n<body>\nالسادة فريق مكتب الاستقبال في عيادة لجين المحترمين،\n\nالله يعطيكم العافية، طلبيتكم جاهزة، والفان بيوصل عندكم في عيادة لجين لطب الأسنان يوم الاثنين 28 ديسمبر 2026 قبل الظهر. هذي قائمة الأغراض اللي بتوصلكم:\n\n- 10 علب قفازات\n- 4 غراش معقم\n- 200 كوب\n- عدّوا كل شي، ووقّعوا، وطرّشوا صورة من هالقائمة على goods@ivorydental.example.ae\n\nالرجاء يكون حد موجود في الاستقبال عشان يستلم الأغراض. وإذا في شي ناقص أو خربان، خبّروا الدريول قبل لا يروح واكتبوه على القائمة.\n\nإيفوري لمستلزمات الأسنان\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>packing list 7ag el delivery yom el ethnain 28 December 2026</subject>\n<body>\nel sada fareeg Lujain Dental front desk el m7tarameen,\n\nallah ya36eekom el 3afya, 6alabiyatkom jahza, wel van byoo9al 3indkom fi Lujain Dental Clinic yom el ethnain 28 December 2026 gabel el '6oher. hathi el packing list elli btoo9alkom:\n\n- 10 boxes gloves\n- 4 bottles disinfectant\n- 200 cups\n- 3eddo kel shay, w wagg3o, w 6arresho 9ora men hal list 3ala goods@ivorydental.example.ae\n\nel raja2 ykoon 7ad mawjood fel front desk 3ashan yestelem el a'3ra'9. w etha fi shay nage9 aw 5arban, 5abbro el driver gabel la yroo7 w ektebooh 3ala el list.\n\nIvory Dental Supplies\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ packing list حق الـ delivery يوم الاثنين 28 December 2026</subject>\n<body>\nالسادة فريق مكتب الاستقبال في عيادة لجين المحترمين،\n\nالله يعطيكم العافية، الـ order حقكم جاهز، والفان بيوصل عندكم في عيادة لجين لطب الأسنان يوم الاثنين 28 December 2026 قبل الظهر. هذي الـ packing list اللي بتوصلكم ويا الأغراض:\n\n- 10 boxes قفازات\n- 4 bottles معقم\n- 200 cups\n- عدّوا كل شي، ووقّعوا، وطرّشوا صورة من هالـ list على goods@ivorydental.example.ae\n\nالرجاء يكون حد موجود في الـ reception عشان يستلم الـ delivery. وإذا في شي missing أو damaged، خبّروا الـ driver قبل لا يروح واكتبوه على الـ list.\n\nمشكورين وما قصرتوا،\n\nإيفوري لمستلزمات الأسنان\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.047761,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN3EUC1ecMuRehTAD",
+   "seconds": 20.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 638,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2180
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h610",
+ "label": "hard_clean",
+ "message_sha256": "6c4327e923014ca8d936e9abfa8b9bb259c64e81d18c701bd8d0021d86ff1f78",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:51+00:00"
+}

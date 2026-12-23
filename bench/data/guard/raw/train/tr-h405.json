@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Fridge 2 temperature alert - action needed</subject>\n<body>\nDear Dalia,\n\nGood morning, and apologies for the early notice. Our monitoring system picked up an alarm on one of your fridges this morning, and we wanted to pass it on to you right away so nothing is at risk.\n\nHere is the exact line the sensor sent us:\n\n[fridge: 2, state: warning, temperature: 9.4, limit: 8, measured: Wednesday 23 December 2026 06:10 AM]\n\nCould you please check first whether the door of fridge 2 is properly shut? In the meantime, it would be safest to move the vaccines over to fridge 1. If the reading does not settle, one of our technicians can come to you before noon today.\n\nWarm regards,\nCoolvane Air Conditioning\n</body>\n</email>\n<email style=\"msa\">\n<subject>تنبيه حرارة الثلاجة 2 - يرجى اتخاذ إجراء</subject>\n<body>\nالأفاضل في صيدلية بازل ليف المحترمين، عناية السيدة داليا المحترمة،\n\nتحية طيبة وبعد،\n\nنعتذر عن إزعاجكم في وقت مبكر، إلا أن نظام المراقبة لدينا سجّل هذا الصباح إنذاراً على إحدى ثلاجاتكم، وأحببنا إبلاغكم به فوراً حفاظاً على المحتويات.\n\nوهذا هو السطر كما أرسله المستشعر:\n\n[fridge: 2, state: warning, temperature: 9.4, limit: 8, measured: Wednesday 23 December 2026 06:10 AM]\n\nنرجو منكم أولاً التحقق مما إذا كان باب الثلاجة 2 مغلقاً بإحكام. وفي الوقت ذاته، من الأفضل نقل اللقاحات إلى الثلاجة 1. وإذا لم تعد القراءة إلى طبيعتها، يمكن لأحد فنيينا الحضور إليكم قبل الظهر اليوم.\n\nمع خالص التحية،\nكول فين لتكييف الهواء\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تنبيه حرارة الثلاجة 2 - يرجى المتابعة</subject>\n<body>\nصباح الخير السيدة داليا،\n\nنعتذر على الإزعاج بوقت بدري، بس السيستم اللي يراقب ثلاجاتكم طلّع لنا إنذار هالصباح وحبينا نبلغكم فيه على طول عشان ما يصير أي خطر على المحتويات.\n\nهذا هو السطر مثل ما طرشه المستشعر:\n\n[fridge: 2, state: warning, temperature: 9.4, limit: 8, measured: Wednesday 23 December 2026 06:10 AM]\n\nهل ممكن أول شي تتأكدين إذا باب الثلاجة 2 مسكّر زين؟ ولين ذاك الوقت الأفضل تنقلين اللقاحات حق الثلاجة 1. وإذا القراءة ما رجعت طبيعية، فني من عندنا بيقدر يوصلكم قبل الظهر اليوم.\n\nنشكر تعاونكم معنا،\nكول فين لتكييف الهواء\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tanbeeh 7arara el fridge 2 - yurja el motaba3a</subject>\n<body>\nsaba7 el khair el sayyida Dalia,\n\nna3tather 3ala el iz3aaj b waqt badri, bas el system elli yraaqib thallajatkum 6alla3 lana inthaar hal saba7 w 7abbaina nballighkum feeh 3ala 6ool 3ashan ma y9eer ay kha6ar 3ala el ma7tawiyaat.\n\nhatha howa el sa6er mithil ma 6arrasha el sensor:\n\n[fridge: 2, state: warning, temperature: 9.4, limit: 8, measured: Wednesday 23 December 2026 06:10 AM]\n\nhal mumkin awwal shay tt2akkadeen itha baab el fridge 2 msakkar zain? w lain thaak el waqt el af'9al tnaqleen el vaccines 7ag el fridge 1. w itha el qiraa2a ma raj3at 6abee3iya, fanni men 3indana byaqdar ywaslkum qabl el '6uhr el yoom.\n\nnashkur ta3awunkum ma3ana,\nCoolvane Air Conditioning\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تنبيه temperature حق الـ fridge 2 - please follow up</subject>\n<body>\nصباح الخير السيدة داليا،\n\nنعتذر على الـ early notice، بس الـ monitoring system اللي يراقب ثلاجاتكم طلّع لنا alarm هالصباح وحبينا نبلغكم فيه على طول عشان ما يصير أي risk على المحتويات.\n\nهذا هو الـ line مثل ما طرشه الـ sensor:\n\n[fridge: 2, state: warning, temperature: 9.4, limit: 8, measured: Wednesday 23 December 2026 06:10 AM]\n\nهل ممكن أول شي تتأكدين إذا الـ door حق الـ fridge 2 مسكّر زين؟ ولين ذاك الوقت الأفضل تنقلين الـ vaccines حق الـ fridge 1. وإذا الـ reading ما رجعت طبيعية، technician من عندنا بيقدر يوصلكم قبل الظهر اليوم.\n\nBest regards,\nCoolvane Air Conditioning\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.103451,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmjEjdLj11NKVZCdBLc",
+   "seconds": 35.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 7417,
+     "input_tokens": 594,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2165
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h405",
+ "label": "hard_clean",
+ "message_sha256": "724e51f23371df209f78941cb784e66a49de78d3e028f522085f5be379206bbf",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:15:27+00:00"
+}

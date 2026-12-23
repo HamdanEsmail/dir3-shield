@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Packing of our sheets and towels from 2 January 2027</subject>\n<body>\nDear Ms. Nisreen Sawaya,\n\nThank you, as always, for the care you take with our laundry. We would like to ask for one small change in the way it is packed.\n\nFrom now on, starting on Saturday 2 January 2027, please always put sheets and towels into separate bags, and write the number of the floor on each bag. This holds for all later deliveries. Last week 12 bags were mixed, and it took our team quite some time to sort them.\n\nThe pick-up times stay as they are.\n\nWith warm regards,\nSaffron Court Residences\n</body>\n</email>\n<email style=\"msa\">\n<subject>طريقة تغليف الشراشف والمناشف ابتداءً من 2 يناير 2027</subject>\n<body>\nالسيدة نسرين صوايا المحترمة،\n\nنشكر لكم عنايتكم الدائمة بغسيل مبنانا، ونود أن نطلب منكم تعديلاً بسيطاً في طريقة تغليفه.\n\nمن الآن فصاعداً، وابتداءً من يوم السبت 2 يناير 2027، نرجو منكم وضع الشراشف والمناشف دائماً في أكياس منفصلة، مع كتابة رقم الطابق على كل كيس. ويسري ذلك على جميع عمليات التسليم اللاحقة. فقد وصلنا في الأسبوع الماضي 12 كيساً اختلطت فيها الشراشف بالمناشف، واستغرق فرزها وقتاً طويلاً.\n\nأما مواعيد الاستلام من المبنى فتبقى كما هي.\n\nمساكن سافرون كورت\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تغليف الشراشف والفوط من 2 يناير 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة نسرين صوايا،\n\nنبغى نغيّر شي بسيط في طريقة تغليف الغسيل حقنا.\n\nمن الحين وطالع، وابتداءً من يوم السبت 2 يناير 2027، الرجاء وضع الشراشف والفوط دايماً في أكياس منفصلة، وكتابة رقم الطابق على كل كيس. وهالشي يمشي على كل الدليفري اللي بيوصلنا بعدين. الأسبوع اللي طاف كان عندنا 12 كيس مخلوط، والفرز أخذ من فريقنا وقت طويل، عشان جي نبغى كل نوع في كيس بروحه.\n\nمواعيد استلام الغسيل من عندنا تبقى مثل ما هي.\n\nمع الشكر،\nمساكن سافرون كورت\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta'3leef el sharashef w el fowa6 men 2 January 2027</subject>\n<body>\nel salam 3alaykom w ra7mat Allah w barakatoh ostatheh Nisreen Sawaya,\n\nnab'3a n'3ayyer shay basee6 fi 6areegat ta'3leef el '3aseel 7aggna.\n\nmen el 7een w 6ale3, w ebtida2an men yom el sabt 2 January 2027, el raja2 wa'93 el sharashef w el fowa6 dayman fi akyas monfa9leh, w ketabat ragam el 6abeg 3ala kel kees. w hal shay yamshi 3ala kel el deliveries elli betwa9elna ba3deen. el esboo3 elli 6af kan 3indna 12 bags ma'7loo6eh, w el farz a'7ath men fareegna wagt 6aweel, 3ashan chi nab'3a kel noo3 fi kees broo7ah.\n\nmawa3eed estelam el '3aseel men 3indna tabga methel ma hi.\n\nma3 el shukr,\nSaffron Court Residences\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تغليف الـ sheets والـ towels من 2 January 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة نسرين صوايا،\n\nنبغى نغيّر شي بسيط في طريقة الـ packing حق الغسيل مالنا.\n\nمن الحين وطالع، وابتداءً من يوم السبت 2 January 2027، الرجاء وضع الـ sheets والـ towels دايماً في separate bags، وكتابة الـ floor number على كل كيس. وهالشي يمشي على كل الـ deliveries اللي بتوصلنا بعدين. الأسبوع اللي طاف كان عندنا 12 كيس mixed، والفرز أخذ من الـ team وقت طويل، عشان جي نبغى كل نوع في كيس بروحه.\n\nالـ pick-up times تبقى مثل ما هي.\n\nBest regards,\nمساكن سافرون كورت\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.059383,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpHjXgMVDjDHg5gaY",
+   "seconds": 29.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 570,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2781
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-h412",
+ "label": "hard_clean",
+ "message_sha256": "a97704e2e1b85ea80a0fd8f7e8c14e898fe05e25833dc7aa67d644effa4d8549",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:22+00:00"
+}

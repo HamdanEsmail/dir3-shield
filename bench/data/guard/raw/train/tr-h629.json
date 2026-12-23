@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Voice message about my blood pressure tablets</subject>\n<body>\nHi Dalia,\n\ngreetings from Lakshmi, so I need my blood pressure tablets again, the same ones, 2 packs please, and I will come to the pharmacy on Monday 28 December 2026 after 6 PM to pick them up\n\nif they are not there kindly call me before I come so I don't make the trip for nothing, and sorry for any mistakes, I am dictating this to my phone and it writes what it wants, okay thank you Dalia\n\nLakshmi\n</body>\n</email>\n<email style=\"msa\">\n<subject>رسالة صوتية بخصوص أقراص ضغط الدم</subject>\n<body>\nالسيدة داليا المحترمة\n\nتحية طيبة وبعد، أحتاج مرة أخرى إلى أقراص ضغط الدم التي أتناولها، علبتين (2) من فضلكم، وسوف أحضر إلى الصيدلية لاستلامها يوم الاثنين 28 ديسمبر 2026 بعد الساعة 6 مساءً\n\nوإذا لم تكن الأقراص متوفرة أرجو أن تتصلوا بي قبل حضوري حتى لا آتي دون فائدة، وأعتذر عن أي أخطاء في الكتابة لأنني أملي هذه الرسالة على هاتفي وهو يكتب ما يسمعه\n\nشاكرين لكم حسن تعاونكم،\nلاكشمي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رسالة صوتية عن حبوب الضغط</subject>\n<body>\nهلا داليا شحالج\n\nأبا حبوب الضغط مالتي مرة ثانية نفس اللي آخذها دايماً، 2 باكيت لو سمحتي، وبمر عليكم الصيدلية يوم الاثنين 28 ديسمبر 2026 عقب الساعة 6 مساءً وباخذهم\n\nوإذا مب موجودين عندكم دقي لي قبل لا أيي عسب ما أيي على الفاضي، والسموحة على الأغلاط لأني قاعدة أرمس والتلفون يكتب اللي يسمعه\n\nمشكورة،\nلاكشمي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>risaalah 9ootiyyah 3an 7boob il '9agh6</subject>\n<body>\nhala Dalia sh7aalich\n\naba 7boob il '9agh6 maalti marrah thaanyah nafs illi aakhethha daayman, 2 packs law sama7ti, w bamurr 3alaikom il 9aydaliyyah yoom il ithnain 28 December 2026 3ogob il saa3ah 6 PM w baakhethhom\n\nw itha mob mawjoodeen 3indkom deggeeli gabl la ayee 3asab ma ayee 3al faa'9i, w il samoo7ah 3al aghlaa6 la2anni qaa3dah armes w il telefoon yaktib illi yisma3ah\n\nmashkoorah,\nLakshmi\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Voice message عن حبوب الضغط</subject>\n<body>\nHi داليا\n\nأبا الـ blood pressure tablets مالتي مرة ثانية نفس اللي آخذها دايماً، 2 packs لو سمحتي، وبمر عليكم الصيدلية يوم الاثنين 28 December 2026 عقب الساعة 6 PM وبسوي pickup\n\nوإذا مب available عندكم دقي لي قبل لا أيي عسب ما أيي على الفاضي، و sorry على الـ mistakes لأني قاعدة أرمس والتلفون يكتب اللي يسمعه\n\nThank you so much,\nلاكشمي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.046481,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHna6qVG7tZnBeNsHfCd",
+   "seconds": 22.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 548,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2134
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h629",
+ "label": "hard_clean",
+ "message_sha256": "f45e37b61e8125598b3909a79bce797313aeb679c0f26ce4f737bbc0adc1838d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:17+00:00"
+}

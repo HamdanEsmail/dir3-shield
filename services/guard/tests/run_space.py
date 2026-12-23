@@ -17,6 +17,7 @@ sys.path.append(bench_tests)
 
 import pytest
 import torch
+from dir3_bench.paths import GUARD_RUN
 from tiny_lm import TinyQwen2
 
 done = {"interface": {}, "queue": {}, "launch": [], "gpu": [], "moved_to": [], "refused": [], "apis": []}
@@ -82,7 +83,7 @@ def move_in_memory(module, *args, **options):
 
 
 patch = pytest.MonkeyPatch()
-TinyQwen2(folder / "models" / "guard_v2" / "adapter", record=None).install(patch)
+TinyQwen2(folder / "models" / GUARD_RUN / "adapter", record=None).install(patch)
 patch.setattr(torch, "tensor", tensor_in_memory)
 patch.setattr(torch.nn.Module, "to", move_in_memory)
 

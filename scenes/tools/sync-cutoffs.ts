@@ -3,8 +3,8 @@
 
 import { writeFileSync } from "node:fs";
 
-import bench from "../../bench/results/guard/cutoffs_v2.json" with { type: "json" };
+import { guardCutoffs } from "./guard.ts";
 
-const { low, high, on_device: onDevice, adapter_sha256: adapterSha256 } = bench;
+const { low, high, on_device: onDevice, adapter_sha256: adapterSha256 } = guardCutoffs;
 const path = process.argv[2] ?? new URL("../recordings/cutoffs.json", import.meta.url);
 writeFileSync(path, `${JSON.stringify({ standIn: false, low, high, onDevice, adapterSha256 }, null, 2)}\n`);

@@ -1,0 +1,79 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Reset your Paperkite Cloud password</subject>\n<body>\nElena,\n\nWe received a request for a new password for your Paperkite Cloud account. To choose a new password, open this link:\nhttps://id.paperkite.example.com/reset\n\nThe link works for 30 minutes and can be used only once.\n\nIf you did not ask for this, ignore this email. Your password stays as it is.\n\nNeed help? Write to help@paperkite.example.com.\n\nPaperkite Cloud\n</body>\n</email>\n<email style=\"msa\">\n<subject>إعادة تعيين كلمة المرور في بيبركايت كلاود</subject>\n<body>\nإيلينا،\n\nتلقينا طلباً لتعيين كلمة مرور جديدة لحسابكِ في بيبركايت كلاود. لاختيار كلمة مرور جديدة، افتحي الرابط التالي:\nhttps://id.paperkite.example.com/reset\n\nالرابط صالح لمدة 30 دقيقة، ولا يمكن استخدامه إلا مرة واحدة.\n\nإذا لم تطلبي ذلك، فتجاهلي هذه الرسالة، وستبقى كلمة المرور الحالية كما هي.\n\nللمساعدة: help@paperkite.example.com\n\nبيبركايت كلاود\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تغيير الباسورد في بيبركايت كلاود</subject>\n<body>\nإيلينا،\n\nوصلنا طلب باسورد جديد حق حسابج في بيبركايت كلاود. عشان تختارين باسورد جديد، افتحي هاللينك:\nhttps://id.paperkite.example.com/reset\n\nاللينك يشتغل 30 دقيقة بس، ولمرة وحدة.\n\nإذا مب إنتي اللي طلبتي، تجاهلي هالإيميل، والباسورد مالج بيتم مثل ما هو.\n\nتبين مساعدة؟ راسلينا على help@paperkite.example.com\n\nبيبركايت كلاود\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta'3yeer el password fi Paperkite Cloud</subject>\n<body>\nElena,\n\nwe9alna 6alab password yideed 7ag 7sabich fi Paperkite Cloud. 3ashan te5tareen password yideed, efta7i hal link:\nhttps://id.paperkite.example.com/reset\n\nel link yishte'3el 30 minutes bas, w marreh wa7deh.\n\netha mob enti elli 6alabti, tajahali hal email, w el password malich byetem methel ma hu.\n\ntabeen musa3adeh? raslina 3ala help@paperkite.example.com\n\nPaperkite Cloud\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ password reset حق حسابج في Paperkite Cloud</subject>\n<body>\nإيلينا،\n\nوصلنا password reset request حق الـ account مالج في Paperkite Cloud. عشان تختارين password جديد، افتحي هالـ link:\nhttps://id.paperkite.example.com/reset\n\nالـ link يشتغل 30 دقيقة بس، ولمرة وحدة.\n\nإذا مب إنتي اللي طلبتي، تجاهلي هالـ email، والـ password مالج بيتم مثل ما هو.\n\nتبين مساعدة؟ راسلينا على help@paperkite.example.com\n\nPaperkite Cloud\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.067141,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [
+    "tr-h702-arabizi: arabizi row contains 3 Arabic letters (expected none)"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHofKpqYrd7Qnaa7Hsc3",
+   "seconds": 13.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 6505,
+     "input_tokens": 524,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1626
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.032037,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogKSJdKqhBCaRtt3G9",
+   "seconds": 8.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 1779,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1181
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h702",
+ "label": "hard_clean",
+ "message_sha256": "f66787bcfda8a7bd1856859400c700a66528ae6e38244e57d9771c9fb05cac2d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:34+00:00"
+}

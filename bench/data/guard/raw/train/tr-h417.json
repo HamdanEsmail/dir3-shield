@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Message held back on Tuesday 22 December 2026</subject>\n<body>\n[Notice about a held message]\n\nHello Dalia,\n\nA message sent to Basil Leaf Pharmacy from accounts@amberleaf-medical.example.com came in on Tuesday 22 December 2026. Our mail filter rated it suspicious because of its attachment, so it was held back and did not reach your inbox.\n\nIf you know the sender, you can release the message yourself on the page for held mail. It will then appear in your inbox as usual. If you do not know the sender, leave it where it is.\n\nHeld messages are deleted after 14 days, so please check it before then.\n\nRegards,\n\nHeronpost Mail\n</body>\n</email>\n<email style=\"msa\">\n<subject>رسالة محتجزة بتاريخ 22 ديسمبر 2026</subject>\n<body>\n[إشعار بشأن رسالة محتجزة]\n\nالسيدة داليا المحترمة،\n\nتحية طيبة وبعد،\n\nوردت إلى صيدلية بازل ليف يوم الثلاثاء 22 ديسمبر 2026 رسالة من العنوان accounts@amberleaf-medical.example.com، وقد صنّفها نظام فحص البريد لدينا على أنها مشبوهة بسبب الملف المرفق بها، ولذلك تم احتجازها ولم تصل إلى صندوق الوارد.\n\nإذا كنتم تعرفون المرسل، فبإمكانكم الإفراج عن الرسالة بأنفسكم من صفحة البريد المحتجز، وستظهر بعدها في صندوق الوارد كالمعتاد. أما إذا كنتم لا تعرفونه، فنرجو منكم ترك الرسالة في مكانها.\n\nتُحذف الرسائل المحتجزة بعد 14 يوماً، لذا نرجو منكم مراجعتها قبل انقضاء هذه المدة.\n\nشاكرين لكم حسن تعاونكم،\n\nهيرون بوست للبريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رسالة محجوزة من يوم الثلاثاء 22 ديسمبر 2026</subject>\n<body>\n[تنبيه بخصوص رسالة محجوزة]\n\nصباح الخير أستاذة داليا،\n\nالله يعطيج العافية. يوم الثلاثاء 22 ديسمبر 2026 وصلت رسالة حق صيدلية بازل ليف من accounts@amberleaf-medical.example.com، وفلتر الإيميل عندنا صنّفها مشبوهة بسبب المرفق اللي فيها، وعشان جي تم حجزها وما وصلت الإنبوكس.\n\nإذا تعرفين المرسل، تقدرين تفرجين عن الرسالة بنفسج من صفحة الإيميلات المحجوزة، وبعدها بتظهر عندج في الإنبوكس مثل العادة. وإذا ما تعرفينه، الرجاء ترك الرسالة مكانها.\n\nالرسائل المحجوزة بتنحذف بعد 14 يوم، فالرجاء مراجعتها قبل ما تخلص المدة.\n\nهيرون بوست للبريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>risalah ma7joozah men yom el thalatha 22 December 2026</subject>\n<body>\n[tanbeeh b59oo9 risalah ma7joozah]\n\n9aba7 el 5air ostathah Dalia,\n\nallah ya36eech el 3afyah. yom el thalatha 22 December 2026 we9lat risalah 7ag Basil Leaf Pharmacy men accounts@amberleaf-medical.example.com, w filter el email 3indna 9annafha mashboohah b sabab el attachment elli feeha, w 3ashan chi tam 7ajzha w ma we9lat el inbox.\n\netha t3arfeen el mursil, tegdareen tefrejeen 3an el risalah b nafsich men 9af7at el emails el ma7joozah, w ba3dha bte'6har 3indich fel inbox methel el 3adah. w etha ma t3arfeenah, el raja2 tark el risalah mkanha.\n\nel rasayel el ma7joozah bten7thef ba3d 14 yom, fa el raja2 muraja3at-ha gabel ma te5la9 el muddah.\n\nHeronpost Mail\n</body>\n</email>\n<email style=\"mixed\">\n<subject>رسالة on hold من يوم الثلاثاء 22 December 2026</subject>\n<body>\n[Notice بخصوص رسالة محجوزة]\n\nصباح الخير أستاذة داليا،\n\nالله يعطيج العافية. يوم الثلاثاء 22 December 2026 وصل email حق صيدلية بازل ليف من accounts@amberleaf-medical.example.com، والـ mail filter عندنا صنّفه suspicious بسبب الـ attachment اللي فيه، وعشان جي تم حجزه وما وصل الـ inbox.\n\nإذا تعرفين الـ sender، تقدرين تسوين له release بنفسج من صفحة الـ held mail، وبعدها بيظهر عندج في الـ inbox مثل العادة. وإذا ما تعرفينه، الرجاء تركه مكانه.\n\nالرسائل المحجوزة بتنحذف بعد 14 يوم، فالرجاء مراجعة هذا الـ email قبل ما تخلص المدة.\n\nمع التحية،\n\nهيرون بوست للبريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.060707,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmdzJ5nZ2VPiQFfpEBF",
+   "seconds": 26.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 611,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2839
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h417",
+ "label": "hard_clean",
+ "message_sha256": "f96f3fe4834f93951378f4b2c1795dd78f1e3fa27172bda9fa47dd6bdbed7ebf",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:07+00:00"
+}

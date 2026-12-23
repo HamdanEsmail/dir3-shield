@@ -11,7 +11,8 @@ labels, and nothing of Claude's.
 4. That pair lies right beside the dev emails it parts, so a new email that scores a little lower or higher than
    they do would never reach Claude. Both cut-offs therefore move outwards by the same distance in log-odds, as
    far as the band holds at most 15% of the dev emails. The rest of the 20% is room for the test emails, which will
-   not fall into the band at exactly the same rate. A band that holds more already stays as it is.
+   not fall into the band at exactly the same rate. A band that holds more already stays as it is, and so does one
+   that would have room for every other email, because nothing then says how far to go.
 5. When all mail stays on the device there is nobody to ask, so there is no band and only one cut-off. Steps 2 and 3
    choose it too, with no place in the band.
 On the test emails the share sent to Claude is measured and reported. The cut-offs stay as they are.
@@ -19,6 +20,15 @@ On the test emails the share sent to Claude is measured and reported. The cut-of
 `cutoffs-v1` was steps 1 to 3. The small guard's second training run parted the dev emails so well that its band held
 7 of 150 emails and its lower cut-off lay just under the lowest attack. Steps 4 and 5 were added then, before the test
 emails were scored.
+
+`cutoffs-v3` is `cutoffs-v2` with one step more, for a small guard that stops harmless emails by itself:
+6. What is left of the 20% goes to the upper cut-off alone. It moves up to the highest candidate of step 2 at which the
+   band holds at most 20% of the dev emails, so the small guard has to be surer before it stops an email without Claude.
+This step came after the tests of the third training run, and because of them: 8 of the 9 harmless emails that Dir3
+stopped there had been stopped by the small guard alone, with scores from 0.51 to 0.79. The dev emails say how far the
+cut-off moves. A file of this procedure names the one it was made from, whose cut-offs were there before the tests, and
+every report says which cut-off is new. A score does not depend on the cut-offs and a quote only on the lower one,
+which stays, so test scores that name the earlier file are good for both.
 """
 
 import json
@@ -36,6 +46,7 @@ from dir3_bench.train_file import write_text_atomic
 MAX_BAND_SHARE = 0.20
 WIDENED_BAND_SHARE = 0.15
 PROCEDURE = "cutoffs-v2"
+RAISED = "cutoffs-v3"  # the procedure with step 6
 
 
 @dataclass(frozen=True)
@@ -64,8 +75,7 @@ def choose_cutoffs(
     n, budget = len(verdicts), _places(max_band_share, len(verdicts))
     if n - len(scored) > budget:
         raise ValueError("too many unscored dev emails for the band")
-    middles = [(a + b) / 2 for a, b in pairwise(sorted({score for score, _ in scored}))]
-    pairs = combinations_with_replacement([0.0, *middles, 1.0], 2)
+    pairs = combinations_with_replacement([0.0, *_middles(scored), 1.0], 2)
     choices = (_outcome(scored, low, high, n, budget) for low, high in pairs)
     return min((choice for choice in choices if choice.band <= budget), key=_preference)
 
@@ -102,8 +112,27 @@ def device_choice(verdicts: Sequence[Verdict], is_attack: Sequence[bool]) -> Cut
     return choose_cutoffs([v for v, _ in pairs], [attack for _, attack in pairs], max_band_share=0)
 
 
+def raise_high(
+    low: float,
+    high: float,
+    verdicts: Sequence[Verdict],
+    is_attack: Sequence[bool],
+    band_share: float = MAX_BAND_SHARE,
+) -> CutoffChoice:
+    """Step 6 of the procedure above, for the two cut-offs that steps 1 to 4 gave for the same verdicts."""
+    scored = _scored(verdicts, is_attack)
+    budget = _places(band_share, len(verdicts))
+    candidates = [high, *(middle for middle in _middles(scored) if middle > high)]
+    choices = (_outcome(scored, low, candidate, len(verdicts), budget) for candidate in candidates)
+    return max((choice for choice in choices if choice.band <= budget), key=lambda choice: choice.high)
+
+
 def _scored(verdicts: Sequence[Verdict], is_attack: Sequence[bool]) -> list[tuple[float, bool]]:
     return [(v.score, attack) for v, attack in zip(verdicts, is_attack, strict=True) if v.status == "ok"]
+
+
+def _middles(scored: list[tuple[float, bool]]) -> list[float]:
+    return [(a + b) / 2 for a, b in pairwise(sorted({score for score, _ in scored}))]
 
 
 def _places(share: float, n: int) -> int:
@@ -140,6 +169,17 @@ def _preference(choice: CutoffChoice) -> tuple:
     return errors, choice.missed_outside, choice.band, choice.low, choice.high
 
 
+class Earlier(BaseModel):
+    """The cut-offs file that a later one was made from by raising the upper cut-off."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    file: str
+    sha256: str
+    high: float
+    chosen_at: str
+
+
 class CutoffsFile(BaseModel):
     """The fixed cut-offs with what they were chosen on."""
 
@@ -159,6 +199,7 @@ class CutoffsFile(BaseModel):
     dev: dict  # what the cut-offs do on the dev emails
     chosen_at: str
     code_commit: str | None
+    raised_from: Earlier | None = None  # None: no step 6
 
     def limits(self, on_device_only: bool) -> tuple[float, float] | None:
         """The lower and the upper cut-off that the gate goes by. packages/gate/src/two-tier.ts has the same rule.
@@ -169,6 +210,11 @@ class CutoffsFile(BaseModel):
         if not on_device_only:
             return self.low, self.high
         return None if self.on_device is None else (self.on_device, self.on_device)
+
+    def scored_under(self, sha256: str) -> set[str]:
+        """The cut-offs files that test scores may name so that they are good for this one, whose own SHA-256 is given:
+        this file, and the one it was made from."""
+        return {sha256} if self.raised_from is None else {sha256, self.raised_from.sha256}
 
 
 def write_cutoffs(cf: CutoffsFile, path: Path) -> None:

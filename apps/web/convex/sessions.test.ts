@@ -63,8 +63,8 @@ test("thirty new sessions a minute for everyone together; whoever has one is not
   const full = { data: { code: "too_many", retryAfterMs: expect.closeTo(45_000, -2) } };
   await expect(t.mutation(api.sessions.open, { key: KEY })).rejects.toMatchObject(full);
   await expect(t.mutation(api.sessions.deviceOnly, { key: KEY, on: true })).rejects.toMatchObject(full);
-  const wait = { ok: false, retryAfterMs: expect.closeTo(45_000, -2) };
-  expect(await t.mutation(api.scenes.play, { key: KEY, scene: 1 })).toEqual(wait);
+  // Not "too many scenes": this visitor has played none.
+  await expect(t.mutation(api.scenes.play, { key: KEY, scene: 1 })).rejects.toMatchObject(full);
   expect(await t.query(api.sessions.view, { key: KEY })).toBeNull();
   expect((await rows(t)).sessions).toBe(30);
 
@@ -72,6 +72,15 @@ test("thirty new sessions a minute for everyone together; whoever has one is not
   expect(await t.mutation(api.scenes.play, { key: keyOf(3), scene: 1 })).toEqual({ ok: true });
   vi.setSystemTime(Date.parse("2026-12-22T09:42:00Z"));
   await t.mutation(api.sessions.open, { key: KEY });
+});
+
+test("NEW_VISITORS_PER_MINUTE is how many are let in", async () => {
+  for (const [set, rate] of [["600", 600], ["", 30], ["many", 30], [undefined, 30]] as const) {
+    vi.stubEnv("NEW_VISITORS_PER_MINUTE", set);
+    vi.resetModules();
+    const { limits } = await import("./budget");
+    expect(limits.limits!.newSession.rate).toBe(rate);
+  }
 });
 
 test("5,000 new sessions a day for everyone together", async () => {
@@ -82,8 +91,7 @@ test("5,000 new sessions a day for everyone together", async () => {
   const retryAfterMs = expect.closeTo(15 * 60 * 60 * 1000, -2);
   const full = { data: { code: "too_many", retryAfterMs } };
   await expect(t.mutation(api.sessions.open, { key: OTHER_KEY })).rejects.toMatchObject(full);
-  const wait = { ok: false, retryAfterMs };
-  expect(await t.mutation(api.scenes.play, { key: OTHER_KEY, scene: 1 })).toEqual(wait);
+  await expect(t.mutation(api.scenes.play, { key: OTHER_KEY, scene: 1 })).rejects.toMatchObject(full);
   vi.setSystemTime(Date.parse("2026-12-23T00:00:00Z"));
   await t.mutation(api.sessions.open, { key: OTHER_KEY });
 });

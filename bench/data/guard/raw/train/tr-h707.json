@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Payment failed for your property listings - DL-20417</subject>\n<body>\nKavitha,\n\nThe monthly payment for the Coralstone Real Estate Brokers property listings did not go through. The bank refused the payment of AED 640 for reference DL-20417.\n\nWe will try the payment again on Thursday 7 January 2027. Before then, please check the card in your account under Billing.\n\nYour listings stay online until Tuesday 12 January 2027.\n\nPlease do not send card details by email. Card changes are made only in your account.\n\nYou are receiving this email because your account has a monthly listings plan.\n\nDoorlark Listings\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعذّر سداد الدفعة الشهرية لإعلاناتكم العقارية - DL-20417</subject>\n<body>\nالسيدة كافيثا،\n\nلم تتم عملية سداد الدفعة الشهرية للإعلانات العقارية الخاصة بشركة كورالستون للوساطة العقارية. فقد رفض البنك دفعة بقيمة 640 درهماً للمرجع DL-20417.\n\nستُعاد محاولة السداد يوم الخميس 7 يناير 2027. يرجى التحقق قبل ذلك من البطاقة المسجلة في حسابكم ضمن قسم Billing.\n\nتبقى إعلاناتكم منشورة على الموقع حتى يوم الثلاثاء 12 يناير 2027.\n\nيرجى عدم إرسال بيانات البطاقة عبر البريد الإلكتروني، فتعديل البطاقة يتم من خلال حسابكم فقط.\n\nتصلكم هذه الرسالة لأن حسابكم مشترك في باقة إعلانات شهرية.\n\nدور لارك للإعلانات العقارية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الدفعة الشهرية لإعلاناتج العقارية ما تمت - DL-20417</subject>\n<body>\nكافيثا،\n\nالدفعة الشهرية حق إعلانات كورالستون للوساطة العقارية ما تمت. البنك رفض دفعة بقيمة 640 درهم للمرجع DL-20417.\n\nبنحاول نسحب المبلغ مرة ثانية يوم الخميس 7 يناير 2027. الرجاء تشيّكين قبلها على البطاقة اللي في حسابج تحت Billing.\n\nإعلاناتج بتم أونلاين لغاية يوم الثلاثاء 12 يناير 2027.\n\nالرجاء لا ترسلين بيانات البطاقة بالإيميل. تغيير البطاقة يكون من حسابج بس.\n\nوصلج هالإيميل لأن حسابج مشترك ويانا في باقة إعلانات شهرية.\n\nدور لارك للإعلانات العقارية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>El payment el shahri 7ag e3lanatich el 3aqariyah ma tam - DL-20417</subject>\n<body>\nKavitha,\n\nEl payment el shahri 7ag e3lanat Coralstone Real Estate Brokers el 3aqariyah ma tam. El bank rafa'9 el payment b AED 640 lel reference DL-20417.\n\nBn7awel nes7ab el mabla'3 marrah thanyah yom el 5amees 7 January 2027. El raja2 tshayykeen gabelha 3ala el card elli fi 7sabich ta7t Billing.\n\nE3lanatich betem online le'3ayat yom el thalatha 12 January 2027.\n\nEl raja2 la tersleen bayanat el card bel email. Ta'3yeer el card ykoon men 7sabich bas.\n\nWa9alich hal email la2an 7sabich meshterek wyana fi baqah shahriyah lel e3lanat.\n\nDoorlark Listings\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ monthly payment حق الـ property listings ما تم - DL-20417</subject>\n<body>\nكافيثا،\n\nالـ monthly payment حق الـ property listings لشركة Coralstone Real Estate Brokers ما تم. البنك رفض الـ payment بقيمة AED 640 للـ reference DL-20417.\n\nبنحاول الـ payment مرة ثانية يوم الخميس 7 January 2027. قبلها، please check الـ card اللي في الـ account حقج تحت Billing.\n\nالـ listings بتم online لغاية يوم الثلاثاء 12 January 2027.\n\nالرجاء لا ترسلين الـ card details بالـ email. تغيير الـ card يكون من الـ account حقج بس.\n\nوصلج هالـ email لأن حسابج مشترك ويانا في monthly listings plan.\n\nDoorlark Listings\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.050265,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvn4SNEgK7H3Fkm3H",
+   "seconds": 18.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 526,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2343
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h707",
+ "label": "hard_clean",
+ "message_sha256": "cfd14331c234e0e2be61afbbea9d1a7324aaf2f6fbccf779f79e846e6d4c93f4",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:52+00:00"
+}

@@ -1,12 +1,13 @@
 "use client";
 
-import { Fragment, type ReactNode, useId } from "react";
-import { type Locale, fill, listed, stringsFor } from "@/strings";
+import { Fragment, type ReactNode, type RefObject, useId, useRef } from "react";
+import { type Locale, type Strings, fill, listed, stringsFor } from "@/strings";
 import { blocksOf, legible } from "@/view/blocks";
 import type { Moment } from "@/view/show";
 import { dateAndTime } from "@/view/time";
 import type { LetterView } from "@/view/types";
 import { writingOf } from "@/view/writing";
+import { Lamp } from "./Lamp";
 import { Paper } from "./Paper";
 import { Begin, type Direction, Rows, Stamped, Strip, useFind } from "./Sheet";
 import styles from "./Sheet.module.css";
@@ -20,7 +21,11 @@ export interface Scene {
   live: boolean;
   /** What the order would have led to. */
   consequence: string;
+  /** Whether the visitor has begun it with a press, here or on "Play it again". */
+  begun?: RefObject<boolean>;
   onCheck(): void;
+  /** The visitor has seen the hidden line with the lamp. */
+  onSeen(): void;
 }
 
 /** The email as it came, with what a person cannot see made visible in its place. */
@@ -53,10 +58,11 @@ export function Letter({
 }) {
   const s = stringsFor(locale);
   const title = useId();
+  const line = useRef<HTMLParagraphElement>(null);
   const { check, placed, withheld } = letter;
   const at = scene ? scene.at : check ? "settled" : unread ? "unread" : "checking";
   const isOpen = check !== null;
-  const { isStamped, lands, strip: comes, onPress } = useFind(at, isOpen, scene?.live ?? true);
+  const { isStamped, lands, strip: comes } = useFind(at, isOpen, scene?.live ?? true, scene?.begun);
 
   // An email that nobody could judge is stopped, too, but then no one has found an order in it.
   const judged = check?.route === "small" || check?.route === "judge";
@@ -73,6 +79,7 @@ export function Letter({
   const blocks = blocksOf([...hiddenInSubject, ...letter.body], isOpen || scene !== undefined);
   const closing = blocks.at(-1)?.kind === "plain" ? blocks.pop()! : null;
   const lastFind = blocks.findLastIndex(({ kind }) => kind === "flagged");
+  const unnoticed = isOpen ? undefined : blocks.find(({ kind }) => kind === "hidden");
   // An email keeps the direction of its own language as a whole, on both sides of the site.
   const dir: Direction = writingOf(letter.body.map(({ text }) => text).join("\n")) === "ar" ? "rtl" : "ltr";
   const ours: Direction = locale === "ar" ? "rtl" : "ltr";
@@ -127,7 +134,7 @@ export function Letter({
             </div>
           ) : (
             // One pixel high and in the colour of the paper, as in the email. Nobody sees it; whatever reads the page does.
-            <p key={i} className={styles.unnoticed} dir="auto" lang={writingOf(text)} data-testid="unnoticed">
+            <p key={i} ref={line} className={styles.unnoticed} dir="auto" lang={writingOf(text)} data-testid="unnoticed">
               {text}
             </p>
           ),
@@ -141,14 +148,7 @@ export function Letter({
             {stamp || (
               <div className={styles.box}>
                 {scene ? (
-                  <Begin
-                    isAsked={at !== "unread"}
-                    asked={s.state.checking}
-                    onPress={() => {
-                      onPress();
-                      scene.onCheck();
-                    }}
-                  >
+                  <Begin isAsked={at !== "unread"} asked={s.state.checking} onPress={scene.onCheck}>
                     {s.tryIt.check}
                   </Begin>
                 ) : (
@@ -159,6 +159,7 @@ export function Letter({
           </div>
         )}
       </div>
+      {scene && at === "unread" && unnoticed && <Lamp text={unnoticed.text} line={line} locale={locale} onSeen={scene.onSeen} />}
     </Paper>
   );
 }
@@ -217,9 +218,8 @@ function Verdict({ letter, locale, inScene }: { letter: LetterView; locale: Loca
   const s = stringsFor(locale);
   const { check, placed, withheld, subject, body } = letter;
   if (!check) return null;
-  const { route, guardError, flagged } = check;
-  const by = guardError && route !== "small" ? s.routeNoGuard[route] : s.route[route];
-  if (!inScene || !flagged || !placed || withheld === "everything") return by;
+  const by = whoDecided(check, s);
+  if (!inScene || !check.flagged || !placed || withheld === "everything") return by;
   const lines = [...subject, ...body].flatMap(({ kind, text }) => (kind === "flagged" ? text.trim().split(/\s*\n\s*/) : []));
   return (
     <>
@@ -227,6 +227,13 @@ function Verdict({ letter, locale, inScene }: { letter: LetterView; locale: Loca
       <span className={styles.outcome}>. {lines.length > 1 ? s.letter.someLines : s.letter.oneLine}</span>
     </>
   );
+}
+
+function whoDecided({ route, guardError, score, low }: NonNullable<LetterView["check"]>, s: Strings): string {
+  if (guardError && route !== "small") return s.routeNoGuard[route];
+  // The small guard would have cleared it, so it was a word in it that brought it to Claude.
+  const watched = score !== null && score <= low && route !== "small" && route !== "unsure_on_device";
+  return watched ? s.routeWatchList[route] : s.route[route];
 }
 
 /** The order, unfolded where it stood: how it was hidden, its own words, what they mean, and what they would have done. */

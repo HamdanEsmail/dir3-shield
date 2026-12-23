@@ -7,11 +7,11 @@ found by following its imports.
 import argparse
 import ast
 import shutil
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from pathlib import Path
 
 import dir3_bench
-from dir3_bench.adaption_run import ADAPTER_WEIGHTS
+from dir3_bench.adaption_run import ADAPTER_WEIGHTS, RunRecord
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.small_guard import SmallGuard
 from dir3_bench.paths import GUARD_RUN
@@ -33,13 +33,8 @@ def build_space(models_dir: Path, cutoffs: Path, out: Path) -> list[Path]:
     GuardUnavailable when the adapter, its record and the cut-offs do not belong together: the Space would refuse
     to start. ValueError when `out` holds something that is no earlier build.
     """
-    record, adapter_dir, _ = recorded_guard(models_dir, cutoffs)
-    if file_sha256(adapter_dir / ADAPTER_WEIGHTS) != record.adapter.adapter_sha256:
-        raise GuardUnavailable(f"{SmallGuard.name}: the weights in {adapter_dir} are not the recorded adapter")
-    old = [path for path in out.iterdir() if path.name not in KEPT] if out.exists() else []
-    if old and not (out / CUTOFFS).is_file():
-        raise ValueError(f"{out} holds something else; name a new folder")
-
+    _, adapter_dir = checked_adapter(models_dir, cutoffs)
+    old = earlier_build(out)
     files = {Path(name): SPACE / name for name in ("README.md", "app.py", "requirements.txt")}
     files |= _needed_code(SPACE / "app.py")
     files |= {Path(CUTOFFS): cutoffs, Path("models", f"{GUARD_RUN}.json"): models_dir / f"{GUARD_RUN}.json"}
@@ -48,12 +43,32 @@ def build_space(models_dir: Path, cutoffs: Path, out: Path) -> list[Path]:
         for path in adapter_dir.iterdir()
         if path.name not in UNREAD
     }
-    for path in old:
-        shutil.rmtree(path) if path.is_dir() and not path.is_symlink() else path.unlink()
+    remove(old)
     for name, source in files.items():
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, out / name)
     return sorted(out / name for name in files)
+
+
+def checked_adapter(models_dir: Path, cutoffs: Path) -> tuple[RunRecord, Path]:
+    """The run record and the adapter's folder. GuardUnavailable unless weights, record and cut-offs belong together."""
+    record, adapter_dir, _ = recorded_guard(models_dir, cutoffs)
+    if file_sha256(adapter_dir / ADAPTER_WEIGHTS) != record.adapter.adapter_sha256:
+        raise GuardUnavailable(f"{SmallGuard.name}: the weights in {adapter_dir} are not the recorded adapter")
+    return record, adapter_dir
+
+
+def earlier_build(out: Path) -> list[Path]:
+    """What an earlier build has left in a folder that is to be written. ValueError when it holds something else."""
+    old = [path for path in out.iterdir() if path.name not in KEPT] if out.exists() else []
+    if old and not (out / CUTOFFS).is_file():
+        raise ValueError(f"{out} holds something else; name a new folder")
+    return old
+
+
+def remove(paths: Iterable[Path]) -> None:
+    for path in paths:
+        shutil.rmtree(path) if path.is_dir() and not path.is_symlink() else path.unlink()
 
 
 def _needed_code(app: Path) -> dict[Path, Path]:

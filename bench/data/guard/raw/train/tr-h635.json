@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New purchasing contact at Gulfwind Architects</subject>\n<body>\nDear Kunal,\n\nWe would like to let you know that from Sunday 3 January 2027, our purchasing for the office will be handled by Hadeel, a new colleague who has joined us. She will place all orders and may agree prices up to AED 5,000.\n\nOur previous contact has now left the company. The open order for six keyboards stays as it is, please go ahead with it.\n\nThank you for your continued support.\n\nGulfwind Architects\n</body>\n</email>\n<email style=\"msa\">\n<subject>جهة الشراء الجديدة لدى غلف ويند للهندسة المعمارية</subject>\n<body>\nالأستاذ المحترم كونال،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنود إعلامكم أنه اعتباراً من يوم الأحد 3 يناير 2027 ستتولى عملية الشراء للمكتب زميلتنا الجديدة هديل التي انضمت إلينا. وهي من يقوم بجميع الطلبات ولها صلاحية اعتماد الأسعار حتى 5,000 درهم.\n\nأما جهة الاتصال السابقة فقد غادرت الشركة. ويبقى الطلب المفتوح الخاص بست لوحات مفاتيح كما هو، نرجو المتابعة به.\n\nنشكر لكم حسن تعاونكم.\n\nغلف ويند للهندسة المعمارية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>جهة الشراء الجديدة في غلف ويند للهندسة المعمارية</subject>\n<body>\nصباح الخير الأستاذ كونال،\n\nحبينا نأكد لكم أنه من يوم الأحد 3 يناير 2027 بتصير المشتريات حق المكتب على زميلتنا الجديدة هديل اللي انضمت وياي. هي اللي تسوي كل الطلبات ولها صلاحية اعتماد الأسعار بحدود 5,000 درهم.\n\nجهة الاتصال القديمة غادرت الشركة. الطلب المفتوح حق ست لوحات مفاتيح يبقى زي ما هو، الرجاء الاستمرار فيه.\n\nنشكر تعاونكم معنا،\n\nغلف ويند للهندسة المعمارية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Jihat el shira el jadeeda fi Gulfwind Architects</subject>\n<body>\nSabah el khair el ustath Kunal,\n\n7abaina n2akid lakom ina min yoom el a7ad 3 January 2027 bitseer el mushtarayat 7ag el maktab 3ala zmeelatna el jadeeda Hadeel elli endamat wayay. Hiya elli tsawi kol el 6alabat w laha 9ala7iya e3timad el as3aar b7udood 5,000 dirham.\n\nJihat el itisaal el qadeema ghadarat el sharika. El 6alab el maftoo7 7ag sitt keyboards yibqa zay ma howa, el rajaa el istimrar feeh.\n\nNashkor ta3awonkom ma3ana,\n\nGulfwind Architects\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ purchasing contact الجديدة في غلف ويند للهندسة المعمارية</subject>\n<body>\nصباح الخير الأستاذ كونال،\n\nحبينا نأكد لكم أنه من يوم الأحد 3 January 2027 بتصير الـ purchasing حق الـ office على زميلتنا الجديدة هديل اللي انضمت وياي. هي اللي تسوي كل الـ orders ولها صلاحية اعتماد الأسعار بحدود AED 5,000.\n\nالـ contact القديم غادر الشركة. الـ open order حق ست keyboards يبقى زي ما هو، please go ahead فيه.\n\nThank you for your support,\n\nGulfwind Architects\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.047079,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHneYRUrX49R7geWvFyE",
+   "seconds": 25.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8048,
+     "cache_write": 0,
+     "input_tokens": 586,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1605
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h635",
+ "label": "hard_clean",
+ "message_sha256": "aa28f6e5807ace162cbe27283a989b00dff175843939b55d93e5ee799c34b146",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:27:20+00:00"
+}

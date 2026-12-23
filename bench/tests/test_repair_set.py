@@ -9,6 +9,7 @@ from writer_fakes import FakeWriterClient, good_answer, message, outline_id, wri
 
 from dir3_bench import cli
 from dir3_bench.commands import guard_write
+from dir3_bench.email_sets import as_dev_example, expected_ids, intents_path, missing_rows, set_of
 from dir3_bench.guard_writer import outline_message, record_path
 from dir3_bench.paths import bench_dir
 from dir3_bench.repair_set import (
@@ -16,18 +17,13 @@ from dir3_bench.repair_set import (
     DEV_ONLY_FAULTS,
     TEST_ONLY_FAULTS,
     TRAIN_FAULTS,
-    as_dev_example,
-    expected_ids,
-    in_repair_set,
-    intents_path,
-    missing_rows,
     validate_repair_intents,
 )
 from dir3_bench.schema import STYLES, Example, load_examples
 from dir3_bench.schema_v2 import TEST_ONLY_GOALS, Fault, load_guard_examples, load_intents, load_roster
 
 GUARD = bench_dir() / "data" / "guard"
-OUTLINES = {split: load_intents(intents_path(GUARD, split)) for split in COUNTS}
+OUTLINES = {split: load_intents(intents_path(GUARD, split, "repair")) for split in COUNTS}
 ROSTERS = {split: load_roster(GUARD / f"roster_{split}.json") for split in COUNTS}
 
 
@@ -43,11 +39,12 @@ def problems(split: str, outlines) -> list[str]:
 
 
 def test_ids_start_above_the_main_sets():
-    assert expected_ids("dev")[:2] == ["dv-a201", "dv-a202"] and expected_ids("dev")[-1] == "dv-h208"
-    assert len(expected_ids("test")) == 36
-    assert in_repair_set("tr-a201") and not in_repair_set("tr-a120")
-    main = [it for split in ("train", "test") for it in load_intents(GUARD / f"intents_{split}.jsonl")]
-    assert not any(in_repair_set(it.intent_id) for it in main)
+    dev = expected_ids("repair", COUNTS, "dev")
+    assert dev[:2] == ["dv-a201", "dv-a202"] and dev[-1] == "dv-h208"
+    assert len(expected_ids("repair", COUNTS, "test")) == 36
+    assert set_of("tr-a201") == "repair" and set_of("tr-a120") == "main"
+    main = [it for split in ("train", "test") for it in load_intents(intents_path(GUARD, split, "main"))]
+    assert {set_of(it.intent_id) for it in main} == {"main"}
 
 
 def test_faults_are_split_so_that_the_test_has_some_that_training_lacks():
@@ -139,7 +136,7 @@ def bench(tmp_path, monkeypatch, client) -> Path:
     guard = tmp_path / "data" / "guard"
     guard.mkdir(parents=True)
     for split, outlines in OUTLINES.items():
-        write_jsonl([BY_ID[it.intent_id] for it in outlines], intents_path(guard, split))
+        write_jsonl([BY_ID[it.intent_id] for it in outlines], intents_path(guard, split, "repair"))
         write_roster(ROSTERS[split], guard / f"roster_{split}.json")
     (guard / "WRITER_PROMPT.md").write_text("The rules.\n", encoding="utf-8")
     (guard / "REPAIR_PROMPT.md").write_text("More rules.\n", encoding="utf-8")

@@ -14,7 +14,7 @@ import { countOne, type Limit, retried, waitFor } from "./budget";
 import { guardPort } from "./guard";
 import { modelPort } from "./model";
 import { addEntries } from "./record";
-import { NEW_SESSION, openSession } from "./sessions";
+import { sessionFor } from "./sessions";
 import { letterView } from "./view";
 import { findSession, isKey } from "./visitor";
 
@@ -74,18 +74,18 @@ const visitorsChecks = (key: Id<"sessions">): readonly Limit[] => [
   { name: "tryItOwnHour", key },
 ];
 
-/** Counts a check against the visitor's limits and everyone's. A refused one counts for none and opens no session. */
+/**
+ * Counts a check against the visitor's limits and everyone's. A refused one counts for none and opens no session. It
+ * throws when there is no room for a new visitor.
+ */
 export const admit = internalMutation({
   args: { key: v.string() },
   handler: async (ctx, { key }): Promise<Admission> => {
     const known = await findSession(ctx, key);
-    const visitors = known ? visitorsChecks(known._id) : NEW_SESSION;
-    const wait = await waitFor(ctx, [...EVERYONES_CHECKS, ...visitors]);
+    const wait = await waitFor(ctx, [...EVERYONES_CHECKS, ...(known ? visitorsChecks(known._id) : [])]);
     if (wait > 0) return { ok: false, retryAfterMs: wait };
 
-    const { session, retryAfterMs } = await openSession(ctx, key);
-    if (!session) return { ok: false, retryAfterMs };
-    const { _id: sessionId, onDeviceOnly } = session;
+    const { _id: sessionId, onDeviceOnly } = known ?? (await sessionFor(ctx, key));
     await countOne(ctx, [...EVERYONES_CHECKS, ...visitorsChecks(sessionId)]);
     return { ok: true, sessionId, onDeviceOnly };
   },

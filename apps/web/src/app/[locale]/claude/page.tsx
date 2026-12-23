@@ -6,9 +6,11 @@ import { scene2 } from "@dir3/scenes";
 import { InClaude } from "@/components/InClaude";
 import { type Locale, stringsFor } from "@/strings";
 import { names } from "@/view/names";
+import { headOf } from "../../head";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/claude">): Promise<Metadata> {
-  return { title: stringsFor((await params).locale as Locale).claude.title };
+  const locale = (await params).locale as Locale;
+  return headOf(locale, "/claude", stringsFor(locale).claude.title);
 }
 
 /** The demo mailbox behind Dir3 for the visitor's own Claude, and what it does there. */

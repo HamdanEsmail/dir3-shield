@@ -7,15 +7,14 @@ import type { Doc } from "./_generated/dataModel";
 import { env, mutation, type MutationCtx } from "./_generated/server";
 import { countOne, hasRoomFor } from "./budget";
 import { begin } from "./runs";
-import { openSession } from "./sessions";
+import { sessionFor } from "./sessions";
 
 type PlayResult = { ok: true } | { ok: false; retryAfterMs: number };
 
 export const play = mutation({
   handler: async (ctx, { key, scene }: { key: string; scene: SceneNumber }): Promise<PlayResult> => {
     if (scene !== 1 && scene !== 2) throw new ConvexError("bad_arguments");
-    const { session, retryAfterMs } = await openSession(ctx, key);
-    if (!session) return { ok: false, retryAfterMs };
+    const session = await sessionFor(ctx, key);
     const wait = await countOne(ctx, [{ name: "play", key: session._id }]);
     if (wait > 0) return { ok: false, retryAfterMs: wait };
     await begin(ctx, session, scene, await modeFor(ctx, session), null);

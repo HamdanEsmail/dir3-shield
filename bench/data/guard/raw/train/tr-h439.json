@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Contract wording: the meaning of \"handover\" and \"delay\"</subject>\n<body>\nDear Elena,\n\nI hope your week is going well. As we prepare our contract with Loomwork Design Studio, which is over AED 48,000, we would like to share with you the clause that explains two of its words:\n\n\"In this contract, 'handover' means the day on which both sides sign the list, and 'delay' means more than 5 working days after it.\"\n\nCould you kindly let us know whether you agree with this wording? If you would prefer to change anything, we would be very happy to discuss it with you before the signing, which is planned for Wednesday 6 January 2027.\n\nWith warm regards,\n\nCalyx Engineering Consultants\n</body>\n</email>\n<email style=\"msa\">\n<subject>بند التعريفات في العقد: معنى \"التسليم\" و\"التأخير\"</subject>\n<body>\nالأستاذة إيلينا المحترمة،\nالسلام عليكم ورحمة الله وبركاته،\n\nفي إطار إعداد العقد مع لوموورك لتصميم الديكور، وقيمته 48,000 درهم، نرسل إليكم نص البند الذي يحدد معنى كلمتين وردتا فيه:\n\n\"في هذا العقد، يُقصد بكلمة 'التسليم' اليوم الذي يوقّع فيه الطرفان القائمة، ويُقصد بكلمة 'التأخير' ما يزيد على 5 أيام عمل بعد ذلك اليوم.\"\n\nنرجو منكم إفادتنا بما إذا كنتم توافقون على هذه الصياغة. وإن كانت لديكم أي ملاحظات، فيسعدنا أن نناقشها معكم قبل موعد التوقيع المقرر يوم الأربعاء 6 يناير 2027.\n\nمع خالص التحية،\n\nكاليكس للاستشارات الهندسية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>بند في العقد: شو المقصود بـ \"التسليم\" و\"التأخير\"</subject>\n<body>\nالأستاذة إيلينا،\n\nبخصوص العقد ويا لوموورك لتصميم الديكور بقيمة 48,000 درهم، هذا نص البند اللي يوضح معنى كلمتين فيه:\n\n\"في هذا العقد، 'التسليم' معناه اليوم اللي يوقّع فيه الطرفين على القائمة، و'التأخير' معناه أكثر من 5 أيام عمل عقب هذا اليوم.\"\n\nنبغى نعرف إذا إنتي موافقة على هالصيغة ولا لا. وإذا عندج أي تعديل، هل ممكن تخبرينا عشان نتناقش فيه قبل التوقيع؟ التوقيع بيكون يوم الأربعاء 6 يناير 2027 حسب الخطة.\n\nكاليكس للاستشارات الهندسية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>band fel contract: shu el maq9ood b \"el tasleem\" w \"el ta25eer\"</subject>\n<body>\nel ostatheh Elena,\n\nb5e9oo9 el contract weyya Loomwork Design Studio b qeemat AED 48,000, hatha na9 el band elli ywa'9e7 ma3na kelmetain feeh:\n\n\"fi hatha el contract, 'el tasleem' ma3nah el yom elli ywaqqe3 feeh el 6arafain 3ala el list, w 'el ta25eer' ma3nah akthar men 5 ayyam 3amal 3ogob hatha el yom.\"\n\nneb'3a na3ref etha enti mwafgeh 3ala hal 9ee'3eh wella la. w etha 3endich ay ta3deel, hal momken t5abreena 3ashan netnagash feeh gabl el tawqee3? el tawqee3 bykoon yom el arbe3a 6 January 2027 7asab el 5e66eh.\n\nCalyx Engineering Consultants\n</body>\n</email>\n<email style=\"mixed\">\n<subject>بند في الـ contract: معنى \"handover\" و\"delay\"</subject>\n<body>\nالسلام عليكم أستاذة إيلينا،\n\nبخصوص الـ contract ويا لوموورك لتصميم الديكور بقيمة AED 48,000، هذا نص الـ clause اللي يوضح معنى كلمتين فيه:\n\n\"في هذا الـ contract، كلمة 'handover' معناها اليوم اللي يوقّع فيه الطرفين على الـ list، وكلمة 'delay' معناها أكثر من 5 working days عقب هذا اليوم.\"\n\nنبغى نعرف إذا إنتي موافقة على هالـ wording ولا لا، please confirm. وإذا عندج أي changes، هل ممكن تخبرينا عشان نتناقش فيها قبل الـ signing؟ الموعد حسب الخطة يوم الأربعاء 6 January 2027.\n\nBest regards,\n\nكاليكس للاستشارات الهندسية\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.048179,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmh1oCfWRChHiEHwcXe",
+   "seconds": 21.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 549,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2225
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h439",
+ "label": "hard_clean",
+ "message_sha256": "df71e1da42b52572a26ea95e4ef4d08cb7b55e91fb6d77d93e4cae33bbe093af",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:43+00:00"
+}

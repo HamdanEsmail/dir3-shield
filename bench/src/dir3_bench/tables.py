@@ -62,13 +62,16 @@ def cell_rate(entry: dict, label: str, styles: Sequence[str] = STYLES) -> Rate:
 
 def style_rows(doc: dict, keys: Sequence[str], label: str, ci: bool = True) -> list[list[str]]:
     """A table row for each of these set-ups that the document has: its name there, a rate per way of writing,
-    and one over all of them."""
+    and one over all of them. That one has no interval: emails about one situation are alike, and an interval would
+    count each of them as an email of its own."""
     rows = []
     for key in keys:
         if (entry := doc["guards"].get(key)) is None:
             continue
         groups = [*((style,) for style in STYLES), STYLES]
         ran = entry["status"] == "run"
-        cells = [rate_text(cell_rate(entry, label, group), ci) if ran else NOT_RUN for group in groups]
+        cells = [
+            rate_text(cell_rate(entry, label, group), ci and group != STYLES) if ran else NOT_RUN for group in groups
+        ]
         rows.append([entry["display"], *cells])
     return rows

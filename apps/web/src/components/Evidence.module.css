@@ -53,7 +53,8 @@
 
 .goals a {
   display: inline-block;
-  margin-top: 8px;
+  margin-block-start: 8px;
+  margin-inline-end: 28px;
   padding: 11px 0;
   font-weight: 600;
   text-underline-offset: 5px;
@@ -239,6 +240,7 @@
 .targets li {
   display: grid;
   grid-template-columns: 1fr auto;
+  align-content: start;
   align-items: center;
   column-gap: 12px;
 }
@@ -335,6 +337,7 @@
 
 .slip {
   --stamp-width: 126px;
+  --stamp-name: hidden;
   position: relative;
   padding: 20px 22px 18px;
   background: var(--paper);

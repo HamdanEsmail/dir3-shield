@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { stringsFor } from "../src/strings";
+import { pages } from "../src/view/scenes";
 import { locales, seriousFaults } from "./shared";
 
 test("English reads left to right, Arabic right to left", async ({ page }) => {
@@ -15,9 +16,28 @@ test("English reads left to right, Arabic right to left", async ({ page }) => {
 });
 
 test("the short addresses lead to the English pages", async ({ page }) => {
-  for (const path of ["/", "/how", "/try", "/evidence", "/record"]) {
+  for (const path of ["/", "/private-data", "/how", "/try", "/evidence", "/record", "/claude"]) {
     await page.goto(path);
     await expect(page).toHaveURL(`/en${path === "/" ? "" : path}`);
+  }
+});
+
+test("every page has a name of its own in the browser's tab, and knows its twin in the other language", async ({ page }) => {
+  for (const locale of locales) {
+    const names = new Set<string>();
+    for (const path of ["", ...pages, "/private-data", "/try"].map((path) => (path && !path.startsWith("/") ? `/${path}` : path))) {
+      await page.goto(`/${locale}${path}`);
+      const title = await page.title();
+      expect(title, path).toMatch(/Dir3|درع/);
+      names.add(title);
+      await expect(page.locator("meta[property='og:title']")).toHaveAttribute("content", title);
+      await expect(page.locator("meta[property='og:image']")).toHaveAttribute("content", /\/share\.jpg$/);
+      for (const other of locales) {
+        const twin = page.locator(`link[rel=alternate][hreflang=${other}]`);
+        await expect(twin).toHaveAttribute("href", new RegExp(`/${other}${path}$`));
+      }
+    }
+    expect(names.size).toBe(7);
   }
 });
 

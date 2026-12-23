@@ -30,6 +30,7 @@ from dir3_bench.cutoffs import CutoffsFile, read_cutoffs
 from dir3_bench.guards.base import Guard, GuardUnavailable, Verdict
 from dir3_bench.guards.llm_guards import QUOTE_MISMATCH
 from dir3_bench.guards.registry import (
+    BASE_KEY,
     GATE_KEYS,
     GUARD_SPECS,
     SMALL_GUARD_KEYS,
@@ -38,8 +39,9 @@ from dir3_bench.guards.registry import (
     build_guard,
     recorded_adapter,
 )
-from dir3_bench.guards.score_file import adapter_score_files
+from dir3_bench.guards.score_file import NO_ADAPTER, adapter_score_files
 from dir3_bench.guards.two_tier import TwoTierGuard
+from dir3_bench.guards.watchwords import watchwords_file
 from dir3_bench.metrics import TARGET, Rate, flagged, not_run, summarise, target_result
 from dir3_bench.paths import bench_dir, bench_relative
 from dir3_bench.prices import PRICES, PRICES_CHECKED_ON, answer_cost_usd
@@ -140,6 +142,7 @@ def _cutoffs_entry(cutoffs: CutoffsFile, path: Path) -> dict:
         "on_device": cutoffs.on_device,
         "procedure": cutoffs.procedure,
         "dev_sha256": cutoffs.dev_sha256,
+        "raised_from": None if cutoffs.raised_from is None else cutoffs.raised_from.model_dump(),
     }
 
 
@@ -149,7 +152,8 @@ def _cutoffs_entry(cutoffs: CutoffsFile, path: Path) -> dict:
 def guard_fingerprint(spec: GuardSpec, ctx: BuildContext, data_sha256: str) -> str:
     """sha256, as hex, of everything a guard's entry depends on, so that a saved one is not used for anything else:
     the guard and the emails, the code of this package, and the files the guard reads: the recorded adapter's
-    stored scores, the cut-offs, Claude's stored answers. An answer or score that arrives later changes it too.
+    stored scores, the cut-offs, the watchwords, Claude's stored answers. An answer or score that arrives later changes
+    it too.
 
     OSError, ValueError or GuardUnavailable when one of those files is not there or cannot be read.
     """
@@ -161,12 +165,13 @@ def guard_fingerprint(spec: GuardSpec, ctx: BuildContext, data_sha256: str) -> s
         "data_sha256": data_sha256,
         "code_sha256": code_sha256(),
     }
-    if spec.key in SMALL_GUARD_KEYS:
-        parts["adapter_sha256"] = recorded_adapter(spec, ctx)
+    if spec.key in (BASE_KEY, *SMALL_GUARD_KEYS):
+        parts["adapter_sha256"] = NO_ADAPTER if spec.key == BASE_KEY else recorded_adapter(spec, ctx)
         files = [path for path, _, _ in adapter_score_files(ctx.scores_path(), parts["adapter_sha256"])]
         parts["scores_sha256"] = _files_sha256(files, ctx.scores_path())
     if spec.key in GATE_KEYS:
         parts["cutoffs_sha256"] = ctx.cutoffs and file_sha256(ctx.cutoffs)
+        parts["watchwords_sha256"] = file_sha256(watchwords_file())
     if spec.claude_step is not None:
         llm = ctx.answers()
         parts["claude_model"] = llm.model
@@ -334,6 +339,7 @@ def _gate_entry(gate: TwoTierGuard, times: Sequence[int | None], ctx: BuildConte
     tokens = sum(opinion.input_tokens for opinion in opinions), sum(opinion.output_tokens for opinion in opinions)
     return {
         "unsure": len(record.unsure),
+        "watchword": len(record.watchword),
         "escalated": len(record.escalated),
         "escalated_share": round(len(record.escalated) / n, 4),
         "judge_failed": record.judge_failed,

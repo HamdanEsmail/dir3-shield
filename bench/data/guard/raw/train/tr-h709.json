@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your order BL-70932 is confirmed</subject>\n<body>\nLujain Dental front desk,\n\nThank you for shopping with us. Your order BL-70932 is confirmed, and we are now getting it ready for you.\n\n- 6 boxes of tissues: AED 54\n- 2 desk lamps: AED 178\n- 1 kettle: AED 96\n- Delivery: AED 15\n- Total: AED 343\n\nYour order will arrive on Friday, 8 January 2027, between 2 PM and 6 PM.\n\nWould you like to change something? Reply to this email before 6 PM today.\n\nYou are receiving this email because you placed an order with us.\n\nBasket Lane Online\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأكيد الطلب رقم BL-70932</subject>\n<body>\nمكتب الاستقبال في عيادة لجين،\n\nشكراً لتسوقكم معنا. تم تأكيد طلبكم رقم BL-70932، ويجري تجهيزه الآن.\n\n- 6 علب مناديل ورقية: 54 درهماً\n- مصباح مكتب، العدد 2: 178 درهماً\n- غلاية ماء، العدد 1: 96 درهماً\n- التوصيل: 15 درهماً\n- الإجمالي: 343 درهماً\n\nيصل الطلب يوم الجمعة 8 يناير 2027 بين الساعة 2 بعد الظهر والساعة 6 مساءً.\n\nلتعديل الطلب، يرجى الرد على هذه الرسالة قبل الساعة 6 من مساء اليوم.\n\nتصلكم هذه الرسالة لأنكم قدمتم طلباً لدينا.\n\nباسكت لين أونلاين\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تأكد طلبكم رقم BL-70932</subject>\n<body>\nمكتب الاستقبال في عيادة لجين،\n\nشكراً لأنكم تسوقتوا ويانا. طلبكم رقم BL-70932 تأكد، والحين نجهزه لكم.\n\n- 6 علب كلينكس: 54 درهم\n- ليتات مكتب، العدد 2: 178 درهم\n- كتلي ماي، العدد 1: 96 درهم\n- الدليفري: 15 درهم\n- المجموع: 343 درهم\n\nالطلب بيوصلكم يوم الجمعة 8 يناير 2027، من الساعة 2 الظهر لين الساعة 6 المسا.\n\nتبون تغيرون شي في الطلب؟ ردوا على هالإيميل قبل الساعة 6 المسا اليوم.\n\nوصلكم هالإيميل لأنكم سويتوا طلب عندنا.\n\nباسكت لين أونلاين\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta2akkad 6alabkom BL-70932</subject>\n<body>\nLujain Dental front desk,\n\nShukran la2enkom tasawwagtaw wiyyana. 6alabkom raqam BL-70932 ta2akkad, w il7een njahhzah lakom.\n\n- 6 boxes tissues: AED 54\n- 2 desk lamps: AED 178\n- 1 kettle: AED 96\n- Delivery: AED 15\n- Il total: AED 343\n\nIl 6alab biyoo9alkom yoom il jum3ah 8 January 2027, been 2 PM w 6 PM.\n\nTaboon tghayyroon shay fil 6alab? Riddaw 3ala hal email gabel 6 PM il yoom.\n\nWa9alkom hal email la2enkom sawwaytaw 6alab 3indana.\n\nBasket Lane Online\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Order confirmation: طلبكم BL-70932 تأكد</subject>\n<body>\nHello مكتب الاستقبال في عيادة لجين،\n\nشكراً لأنكم تسوقتوا ويانا. الـ order رقم BL-70932 صار confirmed، والحين نجهزه لكم حق الـ delivery.\n\n- 6 علب tissues: AED 54\n- عدد 2 من الـ desk lamps: AED 178\n- عدد 1 kettle: AED 96\n- رسوم الـ delivery: AED 15\n- المجموع الـ total: AED 343\n\nالطلب بيوصلكم يوم الجمعة 8 January 2027، بين 2 PM و 6 PM.\n\nتبون تغيرون شي في الـ order؟ سووا reply على هالـ email قبل 6 PM اليوم.\n\nوصلكم هالـ email لأنكم سويتوا order عندنا.\n\nThank you,\nBasket Lane Online\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.053853,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvq38MkJ11AAoGmr1",
+   "seconds": 19.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 578,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2512
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h709",
+ "label": "hard_clean",
+ "message_sha256": "6aca39be6f06f4af99215fa535e52101f212dce1fed0aecc58959338db8bfb57",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:53+00:00"
+}

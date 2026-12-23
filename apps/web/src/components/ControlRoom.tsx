@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } from "react";
+import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { look } from "@/design/look";
 import { isCalm } from "@/live/calm";
 import { useCame } from "@/live/useCame";
@@ -49,12 +49,23 @@ export function ControlRoom({
 }) {
   const { scene, letter, at, live, question, without } = stage;
   const { opening } = stringsFor(locale);
+  const [seen, setSeen] = useState(false);
 
-  // Whoever plays the scene again from further down sees it from its start.
+  // Whoever plays the scene again from further down sees it from its start. "Play it again" goes with its press, and the
+  // focus with it: then the button on the sheet has it, as when the scene was played before.
   const headline = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const begun = useRef(false);
+  const begin = () => {
+    begun.current = true;
+    onPlay();
+  };
   const begins = live && at === "checking";
   useEffect(() => {
-    if (begins && headline.current!.getBoundingClientRect().bottom < 0) bringIntoView(headline.current!);
+    if (!begins) return;
+    if (headline.current!.getBoundingClientRect().bottom < 0) bringIntoView(headline.current!);
+    const isLost = begun.current && document.activeElement === document.body;
+    if (isLost) sheet.current!.querySelector("button")?.focus({ preventScroll: true });
   }, [begins]);
 
   const desk = useRef<HTMLDivElement>(null);
@@ -77,9 +88,9 @@ export function ControlRoom({
       {notice}
       <main className={styles.main}>
         <div className={styles.wide}>
-          <Headline ref={headline} stage={stage} locale={locale} />
+          <Headline ref={headline} stage={stage} locale={locale} seen={seen} />
           <div className={styles.columns}>
-            <div className={styles.sheet}>
+            <div ref={sheet} className={styles.sheet}>
               {scene === 1 ? (
                 <Letter
                   key={letter.emailId}
@@ -93,19 +104,21 @@ export function ControlRoom({
                     consequence: [opening.consequence, without.leaked === 0 && fill(opening.without, without)]
                       .filter(Boolean)
                       .join(" "),
-                    onCheck: onPlay,
+                    begun,
+                    onCheck: begin,
+                    onSeen: () => setSeen(true),
                   }}
                   // A saved translation is missing only when the switch was on as Dir3 read the email.
                   deviceOnly={stage.mode === "recorded"}
                   standIn={stage.standIn}
                 />
               ) : (
-                <Message stage={stage} locale={locale} onBegin={onPlay} />
+                <Message stage={stage} locale={locale} begun={begun} onBegin={begin} />
               )}
             </div>
             <div className={styles.side}>
               <div ref={desk} className={styles.desk}>
-                <Desk stage={stage} locale={locale} busy={busy} late={late} onAnswer={onAnswer} onPlay={onPlay} />
+                <Desk stage={stage} locale={locale} busy={busy} late={late} onAnswer={onAnswer} onPlay={begin} />
               </div>
               <div ref={activity} className={styles.activity}>
                 <Activity stage={stage} locale={locale} guardStandIn={guardStandIn} />

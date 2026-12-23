@@ -7,7 +7,8 @@
 }
 
 html {
-  color-scheme: light;
+  /* Without "only", a browser that darkens pages by itself turns the paper black, and the red stamp with it. */
+  color-scheme: only light;
   background: var(--desk);
   color: var(--ink);
   font: 400 15px/22px var(--font-interface);
@@ -85,4 +86,9 @@ a {
 :focus-visible {
   outline: 3px solid var(--second);
   outline-offset: 2px;
+}
+
+/* The page as a whole has the focus only on the way to its next part. */
+main:focus-visible {
+  outline: none;
 }

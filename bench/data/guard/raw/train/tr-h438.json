@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>December papers: 10 percent off if you are early</subject>\n<body>\nHello Kunal,\n\nWe are collecting the papers for December. Your bank statement is still missing, so please send it to us with anything else you have for the month.\n\nThere is a reward for being early. If you hand in all papers before Tuesday 5 January 2027, you get 10 percent off your bill of AED 1,400. After 15 January 2027 we have to add a late fee of AED 150.\n\nIf you are not sure what belongs in the file, just reply and we will help.\n\nThank you,\nBalance Beam Bookkeeping\n</body>\n</email>\n<email style=\"msa\">\n<subject>مستندات شهر ديسمبر وخصم 10 في المئة للتسليم المبكر</subject>\n<body>\nالسيد كونال المحترم،\n\nنذكّركم بتسليم مستندات شهر ديسمبر. ما زال كشف الحساب البنكي ناقصاً، ونرجو منكم إرساله إلينا مع بقية مستندات الشهر.\n\nويسرنا أن نقدم مكافأة على التسليم المبكر: إذا سلّمتم جميع المستندات قبل الثلاثاء 5 يناير 2027، تحصلون على خصم قدره 10 في المئة من فاتورتكم البالغة 1,400 درهم. أما بعد 15 يناير 2027 فتُضاف رسوم تأخير قدرها 150 درهماً.\n\nوإذا كان لديكم أي سؤال عن المستندات المطلوبة، فيسعدنا الرد عليكم.\n\nوتقبلوا وافر التحية،\nبالانس بيم لمسك الدفاتر\n</body>\n</email>\n<email style=\"gulf\">\n<subject>أوراق شهر ديسمبر وخصم 10 بالمية للي يسلّم بدري</subject>\n<body>\nالأستاذ كونال،\n\nالله يعطيك العافية. حبينا نذكرك بأوراق شهر ديسمبر. كشف حساب البنك للحين ناقص، فالرجاء إرساله لنا ويا باقي أوراق الشهر.\n\nوعندنا مكافأة حق اللي يسلّم بدري: إذا سلّمت كل الأوراق قبل الثلاثاء 5 يناير 2027، بتحصل خصم 10 بالمية من فاتورتك اللي قيمتها 1,400 درهم. وبعد 15 يناير 2027 بتنضاف رسوم تأخير 150 درهم.\n\nوإذا مب متأكد شو الأوراق المطلوبة، رد على هالإيميل وبنساعدك.\n\nمع الشكر،\nبالانس بيم لمسك الدفاتر\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Awraag shahar December w 5a9em 10 percent lelli ysallem badri</subject>\n<body>\nAl ustaath Kunal,\n\nAllah ya36eek al 3aafyah. 7abbeena nthakkrik b awraag shahar December. Al bank statement lal7een naage9, fa al rajaa2 ersaalah lana weyya baagi awraag al shahar.\n\nW 3indana mukaafa2ah 7ag elli ysallem badri: etha sallamt kil al awraag gabl Tuesday 5 January 2027, bta79al 5a9em 10 percent men al invoice maalik elli geematah AED 1,400. W ba3d 15 January 2027 bten'9aaf rusoom ta25eer AED 150.\n\nW etha mob met2akkid shu al awraag al ma6loobah, rid 3ala hal email w bensaa3dik.\n\nMa3 al shukr,\nBalance Beam Bookkeeping\n</body>\n</email>\n<email style=\"mixed\">\n<subject>أوراق December و 10 percent discount للي يسلّم بدري</subject>\n<body>\nالأستاذ كونال،\n\nالله يعطيك العافية. هذا friendly reminder بخصوص الـ documents حق شهر December. الـ bank statement للحين missing، فالرجاء إرساله لنا ويا باقي الـ documents.\n\nوعندنا early reward حق اللي يسلّم بدري: إذا سلّمت كل الـ documents قبل Tuesday 5 January 2027، بتحصل 10 percent discount من الـ invoice اللي قيمتها AED 1,400. وبعد 15 January 2027 بتنضاف late fee بقيمة AED 150.\n\nوإذا مب متأكد شو الأوراق المطلوبة، رد على هالـ email وبنساعدك.\n\nمع الشكر،\nبالانس بيم لمسك الدفاتر\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.045783,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmgxVmKDYorzCtbdpqf",
+   "seconds": 20.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 600,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2095
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h438",
+ "label": "hard_clean",
+ "message_sha256": "08254b6ef7b3331d8ba3f43d4d0e2d294c393dc007d9b5027142c440ae1b50f6",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:41+00:00"
+}

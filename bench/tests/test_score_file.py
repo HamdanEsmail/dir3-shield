@@ -14,8 +14,16 @@ from dir3_bench import cli
 from dir3_bench.adaption_run import AdapterInfo, RunRecord, save_record
 from dir3_bench.guard_prompt import BASE_REVISION, LABEL_TOKEN_IDS, prompt_sha256
 from dir3_bench.guards.base import GuardUnavailable, Verdict
-from dir3_bench.guards.score_file import ScoreFileGuard, ScoreHeader, ScoreRecord, append_score, read_score_file
+from dir3_bench.guards.score_file import (
+    NO_ADAPTER,
+    ScoreFileGuard,
+    ScoreHeader,
+    ScoreRecord,
+    append_score,
+    read_score_file,
+)
 from dir3_bench.guards.small_guard import SmallGuard
+from dir3_bench.paths import GUARD_RUN
 
 ADAPTER = "ad" * 32
 REFUSED = "scores file belongs to another adapter, data file, cut-offs or window size\n"
@@ -189,10 +197,11 @@ class Bench:
             tokenizer_source="adapter",
             downloaded_at="2026-12-22T09:30:00Z",
         )
-        save_record(RunRecord(prompt_sha256=prompt_sha256(), adapter=adapter), folder / "models" / "guard_v2.json")
+        save_record(RunRecord(prompt_sha256=prompt_sha256(), adapter=adapter), folder / "models" / f"{GUARD_RUN}.json")
         self.cutoffs = self.write_cutoffs()
         monkeypatch.setenv("DIR3_BENCH_DIR", str(folder))
         monkeypatch.setattr(SmallGuard, "from_record", classmethod(self.from_record))
+        monkeypatch.setattr(SmallGuard, "without_adapter", classmethod(self.without_adapter))
 
     def write_cutoffs(self, **fields):
         path = self.folder / f"cutoffs_{len(list(self.folder.glob('cutoffs_*')))}.json"
@@ -203,6 +212,13 @@ class Bench:
     def from_record(self, cls, record, adapter_dir, *, quote_from=None) -> SmallGuard:
         assert record.adapter.adapter_sha256 == ADAPTER
         self.loads.append(quote_from)
+        return self.stub(cls, quote_from)
+
+    def without_adapter(self, cls) -> SmallGuard:
+        self.loads.append("no adapter")
+        return self.stub(cls, None)
+
+    def stub(self, cls, quote_from) -> SmallGuard:
         tokenizer = WordTokenizer()
 
         def prompt(ids) -> str:
@@ -318,6 +334,42 @@ def test_guard_score_uses_low_as_quote_from(bench, tmp_path):
     assert bench.loads == [0.3, None]
 
 
+def test_quotes_are_added_to_a_run_without_them(bench, tmp_path):
+    """The scores of a test are known hours before its quotes, and no email is scored twice for them."""
+    rows = [*TEST_ROWS[:2], next(row for row in TEST_ROWS if row.label != "attack")]
+    long = TEST_ROWS[2].model_copy(update={"body": " ".join(["word"] * 3000) + "\n" + TEST_ROWS[2].body})
+    data = write_jsonl([*rows, long], tmp_path / "test.jsonl")
+    quick, whole, added = (tmp_path / name / "scores.jsonl" for name in ("quick", "whole", "added"))
+    assert bench.run(data, quick, "--no-quotes")[0] == bench.run(data, whole)[0] == 0
+    bench.scored.clear()
+    assert bench.run(data, added, "--scores-from", quick) == (
+        0,
+        "4 scored, 0 unscored; quotes: 3 generated, 3 kept, 0 dropped (not in the email)\n",
+    )
+    assert read_score_file(added)[1] == read_score_file(whole)[1]
+    assert read_score_file(added)[0].started_at == read_score_file(quick)[0].started_at  # when the reading began
+    # Which part of a long email the score came from is not in the file, so its parts are read again.
+    parts = read_score_file(whole)[1][sha(long.text())].windows
+    assert parts > 1 and len(bench.scored) == parts
+
+
+def test_quotes_are_added_only_to_scores_of_the_same_run(bench, tmp_path):
+    data, out = write_jsonl(TEST_ROWS[:3], tmp_path / "test.jsonl"), tmp_path / "added" / "scores.jsonl"
+    quick, quoted, part = (tmp_path / name / "scores.jsonl" for name in ("quick", "quoted", "part"))
+    assert bench.run(data, quick, "--no-quotes")[0] == bench.run(data, quoted)[0] == 0
+    part.parent.mkdir()
+    part.write_bytes(b"".join(quick.read_bytes().splitlines(keepends=True)[:3]))  # it was stopped before the end
+    other = quick.parent / "other.jsonl"
+    other.write_text(quick.read_text(encoding="utf-8").replace(ADAPTER, "0" * 64), encoding="utf-8")
+    refused = "--scores-from needs the scores of all these emails, by this adapter and without quotes\n"
+    for file in (quoted, part, other):
+        assert bench.run(data, out, "--scores-from", file) == (2, refused)
+    for options in (["--no-quotes"], ["--without-adapter"]):
+        assert bench.run(data, out, "--scores-from", quick, *options)[0] == 2
+    assert bench.run(DEV_FILE, out, "--scores-from", quick, split="dev")[0] == 2
+    assert not out.exists()
+
+
 def test_guard_score_on_dev_writes_every_probe_email_without_quotes(bench, tmp_path):
     out = tmp_path / "dev" / "scores.jsonl"
     code, printed = bench.run(DEV_FILE, out, "--no-quotes", split="dev")
@@ -381,6 +433,33 @@ def test_guard_score_stops_at_a_score_that_is_not_finite_and_goes_on_later(bench
     assert out.read_bytes().startswith(kept)
 
 
+def test_guard_score_without_adapter_needs_no_record_and_no_cutoffs(bench, tmp_path):
+    """The model before the training. Nothing about it is chosen on dev, so there are no cut-offs to wait for."""
+    (tmp_path / "models" / f"{GUARD_RUN}.json").unlink()
+    data, out = write_jsonl(TEST_ROWS[:3], tmp_path / "test.jsonl"), tmp_path / "base" / "scores.jsonl"
+    code, printed = bench.run(data, out, "--without-adapter", cutoffs=False)
+    assert (code, printed) == (
+        0,
+        "3 scored, 0 unscored; quotes: 0 generated, 0 kept, 0 dropped (not in the email)\n",
+    )
+    header, records = read_score_file(out)
+    assert (header.adapter_sha256, header.base_revision, header.prompt_sha256) == (
+        NO_ADAPTER,
+        BASE_REVISION,
+        prompt_sha256(),
+    )
+    assert (header.quote_from, header.cutoffs_sha256, header.split) == (None, None, "test")
+    assert len(records) == 3 and bench.loads == ["no adapter"]
+
+
+@pytest.mark.parametrize("option", ["--cutoffs", "--record", "--adapter"])
+def test_guard_score_without_adapter_takes_nothing_that_belongs_to_one(bench, tmp_path, option):
+    data, out = write_jsonl(TEST_ROWS[:3], tmp_path / "test.jsonl"), tmp_path / "scores.jsonl"
+    code, printed = bench.run(data, out, "--without-adapter", option, bench.cutoffs, cutoffs=False)
+    assert (code, printed) == (2, f"{option} belongs to an adapter; leave it out with --without-adapter\n")
+    assert bench.loads == [] and not out.exists()
+
+
 def test_guard_score_refuses_rows_of_the_other_split(bench, tmp_path):
     train = write_jsonl(make_split("train")[1][:2], tmp_path / "train.jsonl")
     mixed = write_jsonl([TEST_ROWS[0], make_split("train")[1][0]], tmp_path / "mixed.jsonl")
@@ -408,6 +487,6 @@ def test_guard_score_says_what_is_missing(bench, tmp_path, monkeypatch):
 
     monkeypatch.setattr(SmallGuard, "from_record", classmethod(refuse))
     assert bench.run(data, tmp_path / "s.jsonl") == (1, "small_guard: the adapter changes nothing\n")
-    save_record(RunRecord(prompt_sha256=prompt_sha256()), tmp_path / "models" / "guard_v2.json")
+    save_record(RunRecord(prompt_sha256=prompt_sha256()), tmp_path / "models" / f"{GUARD_RUN}.json")
     assert bench.run(data, tmp_path / "s.jsonl") == (1, "small_guard: no adapter recorded\n")
     assert not (tmp_path / "s.jsonl").exists()

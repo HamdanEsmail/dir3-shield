@@ -39,6 +39,9 @@ group() {
 }
 setting() { npx convex env set "$1" "$2" >/dev/null; }
 
+# Each test is a new visitor, and there can be more of them in a minute than the site lets in.
+setting NEW_VISITORS_PER_MINUTE 600
+
 # At the pace of the stage, with no key and no guard service.
 group scene "$@"
 

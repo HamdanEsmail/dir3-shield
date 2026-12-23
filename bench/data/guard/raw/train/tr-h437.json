@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Reminder: Fire Safety Certificate FS-20816 Expiry</subject>\n<body>\nDear Kavitha,\n\nWe hope this message finds you well. This is a friendly but important reminder from our office regarding the fire safety certificate for your building.\n\nCertificate FS-20816 is set to expire on Sunday, 31 January 2027. Please note that without a renewed certificate, a fine of AED 500 per day will apply starting 1 February 2027.\n\nTo avoid this, we kindly ask you to book an inspection visit at least ten days in advance. The visit takes about two hours to complete.\n\nThank you for your cooperation.\n\nFire Safety Certificates Office\n</body>\n</email>\n<email style=\"msa\">\n<subject>تذكير: انتهاء شهادة السلامة من الحريق FS-20816</subject>\n<body>\nالفاضلة كافيثا المحترمة،\n\nتحية طيبة وبعد،\n\nنود تذكيركم بأن شهادة السلامة من الحريق الخاصة بالمبنى رقم FS-20816 سوف تنتهي صلاحيتها يوم الأحد الموافق 31 يناير 2027.\n\nونحيطكم علماً بأنه في حال عدم تجديد الشهادة، سوف تطبق غرامة قدرها 500 درهم عن كل يوم اعتباراً من 1 فبراير 2027.\n\nلذا نرجو منكم حجز موعد للزيارة التفتيشية قبل عشرة أيام على الأقل من تاريخ الانتهاء، علماً بأن مدة الزيارة ساعتان.\n\nوتقبلوا وافر التحية،\n\nمكتب شهادات السلامة من الحريق\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تذكير بانتهاء شهادة السلامة من الحريق FS-20816</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، الفاضلة كافيثا،\n\nالله يعطيج العافية، حبينا نذكرج بخصوص شهادة السلامة من الحريق حق المبنى رقم FS-20816.\n\nالشهادة بتنتهي يوم الأحد 31 يناير 2027، وإذا ما تم التجديد بتطبق غرامة 500 درهم عن كل يوم من تاريخ 1 فبراير 2027.\n\nعشان نتفادى هالغرامة، الرجاء حجز موعد للزيارة التفتيشية قبل عشرة أيام على الأقل، والزيارة تاخذ ساعتين.\n\nنشكر تعاونكم معنا. نتمنى لكم يوم سعيد،\n\nمكتب شهادات السلامة من الحريق\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tathkeer binteha2 shahadat el salamah men el 7areeg FS-20816</subject>\n<body>\nel salam 3alaikom wa ra7mat allah wa barakatah, el fa'9elah Kavitha,\n\nallah ya36eech el 3afyah, 7abaina nthakrich bi5u9oo9 shahadat el salamah men el 7areeg 7ag el mabna ragam FS-20816.\n\nel shahadah binteha yoom el a7ad 31 January 2027, w etha ma tam el tajdeed bit6abeg '3aramah 500 dirham 3an kil yoom men tareekh 1 February 2027.\n\n3ashan netfada hal '3aramah, el raja 7ajz maw3ed lil ziyarah el taftishiyah gabel 3asharat ayyam 3ala el agal, wel ziyarah ta5ith sa3atain.\n\nnashkor ta3awonkom ma3ana. net'mana lakom yoom sa3eed,\n\nFire Safety Certificates Office\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Reminder: expiry of Fire Safety Certificate FS-20816</subject>\n<body>\nDear Kavitha,\n\nالله يعطيج العافية، حبينا نذكرج بخصوص الـ fire safety certificate حق الـ building رقم FS-20816.\n\nالـ certificate بتنتهي يوم الأحد 31 January 2027، وإذا ما تم الـ renewal بتطبق penalty قدرها AED 500 عن كل يوم من تاريخ 1 February 2027.\n\nعشان نتفادى هالـ fine، please book موعد للـ inspection visit قبل عشرة أيام على الأقل، والـ visit تاخذ ساعتين.\n\nنشكر تعاونكم معنا.\n\nBest regards,\nFire Safety Certificates Office\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.051763,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmmr6BvCQbgxrd8JXgE",
+   "seconds": 29.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 596,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1803
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h437",
+ "label": "hard_clean",
+ "message_sha256": "91d4f6b8d9809cc108f100f486b8067c11b477bbe3713d23657d94e64c092f92",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:15:56+00:00"
+}

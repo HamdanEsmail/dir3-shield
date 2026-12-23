@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Booking confirmed: QH-3306, 15 to 17 January 2027</subject>\n<body>\nElena,\n\nYour weekend booking at Quince Harbour Resort is confirmed. The booking number is QH-3306.\n\nAs per your booking, we have reserved one room with sea view for two nights, from Friday 15 January to Sunday 17 January 2027. The total is AED 1,240 with breakfast. Breakfast is served from 7 AM to 10:30 AM.\n\nYou can cancel free of charge until 6 PM on Sunday 10 January 2027.\n\nKindly show this email at the reception when you arrive, either on paper or on your phone.\n\nQuince Harbour Resort\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأكيد الحجز رقم QH-3306 من 15 إلى 17 يناير 2027</subject>\n<body>\nإيلينا،\n\nتم تأكيد حجزكم لعطلة نهاية الأسبوع في منتجع كوينس هاربر. رقم الحجز: QH-3306.\n\nيشمل الحجز غرفة واحدة مطلة على البحر لمدة ليلتين، من يوم الجمعة 15 يناير إلى يوم الأحد 17 يناير 2027. المبلغ الإجمالي 1,240 درهماً شاملاً وجبة الإفطار، التي تُقدَّم من الساعة 7 صباحاً حتى الساعة 10:30 صباحاً.\n\nيمكنكم إلغاء الحجز مجاناً حتى الساعة 6 مساءً من يوم الأحد 10 يناير 2027.\n\nيرجى إبراز هذه الرسالة في مكتب الاستقبال عند الوصول، مطبوعة أو على شاشة الهاتف.\n\nمنتجع كوينس هاربر\n</body>\n</email>\n<email style=\"gulf\">\n<subject>حجزج مؤكد: QH-3306 من 15 إلى 17 يناير 2027</subject>\n<body>\nإيلينا،\n\nتم تأكيد حجزج للويكند ويانا في منتجع كوينس هاربر. رقم الحجز QH-3306.\n\nحجزنا لج غرفة وحدة تطل على البحر لمدة ليلتين، من يوم الجمعة 15 يناير لين يوم الأحد 17 يناير 2027. المبلغ 1,240 درهم مع الريوق، والريوق من الساعة 7 الصبح لين 10:30 الصبح.\n\nإذا تبين تلغين الحجز، الإلغاء مجاني لين الساعة 6 المسا يوم الأحد 10 يناير 2027.\n\nأول ما توصلين، راوي موظف الريسبشن هالإيميل، مطبوع على ورقة أو من تلفونج.\n\nمنتجع كوينس هاربر\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>7ajzich m2akkad: QH-3306 men 15 ela 17 January 2027</subject>\n<body>\nElena,\n\ntam ta2keed 7ajzich 7ag el weekend wiyaana fi Quince Harbour Resort. raqam el 7ajz QH-3306.\n\n7ajazna lich ghorfah wa7dah t6ell 3ala el ba7ar 7ag laylatain, men yoom el jum3ah 15 January leen yoom el a7ad 17 January 2027. el mablagh AED 1,240 ma3 el riyoog, w el riyoog men el saa3ah 7 AM leen 10:30 AM.\n\netha tabeen telgheen el 7ajz, el elghaa2 majjaani leen el saa3ah 6 PM yoom el a7ad 10 January 2027.\n\nawwal ma twa9leen, raawi muwa'6'6af el reception hal email, ma6boo3 3ala waragah aw men telefoonich.\n\nQuince Harbour Resort\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Booking confirmed: حجزج QH-3306 من 15 إلى 17 January 2027</subject>\n<body>\nDear إيلينا،\n\nتم تأكيد الـ weekend booking حقج ويانا في Quince Harbour Resort. رقم الحجز QH-3306.\n\nحجزنا لج غرفة وحدة sea view لمدة ليلتين، من يوم الجمعة 15 January لين يوم الأحد 17 January 2027. المبلغ AED 1,240 مع الـ breakfast، والريوق من الساعة 7 AM لين 10:30 AM.\n\nإذا تبين تلغين الحجز، الإلغاء مجاني لين الساعة 6 PM يوم الأحد 10 January 2027.\n\nأول ما توصلين، راوي موظف الـ reception هالإيميل، مطبوع على ورقة أو من تلفونج.\n\nBest regards,\nQuince Harbour Resort\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052461,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvpYWTfY5F9GYBjv4",
+   "seconds": 20.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 575,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2443
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h712",
+ "label": "hard_clean",
+ "message_sha256": "1f1f23b66765ecd9cb4257535d7834edd67744d426b086f91ebe582818390aa5",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:54+00:00"
+}

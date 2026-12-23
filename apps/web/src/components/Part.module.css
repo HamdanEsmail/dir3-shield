@@ -1,0 +1,57 @@
+.part {
+  display: grid;
+  grid-template-columns: minmax(316px, 1fr) minmax(0, 972px);
+  gap: 20px 48px;
+  align-items: start;
+  margin-top: 64px;
+}
+
+/* They stay in view while a long sheet goes by. */
+.words {
+  position: sticky;
+  top: 24px;
+}
+
+.words h2 {
+  font-size: calc(24px - var(--heading-less));
+  line-height: 34px;
+}
+
+.words p {
+  margin-top: 12px;
+  line-height: 23px;
+}
+
+.words .first {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.first b {
+  display: block;
+  font: 600 calc(64px - 3 * var(--heading-less)) / 72px var(--font-heading);
+  word-spacing: var(--heading-gap);
+}
+
+.words a {
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.part h3 {
+  font-size: calc(20px - var(--heading-less));
+  line-height: 30px;
+}
+
+@media (width < 1240px) {
+  .part {
+    display: block;
+  }
+
+  .words {
+    position: static;
+    max-width: 680px;
+    margin-bottom: 24px;
+  }
+}

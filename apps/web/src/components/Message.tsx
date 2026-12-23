@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useId } from "react";
+import { Fragment, type RefObject, useId } from "react";
 import { type Locale, fill, listed, stringsFor } from "@/strings";
 import { type Passage, type Stretch, coveredIn, passagesOf } from "@/view/pieces";
 import type { Stage } from "@/view/show";
@@ -15,11 +15,22 @@ import { Words, wholeNumbers } from "./Words";
  * Scene 2: the message that the assistant wants to send. The email in it stands there in two languages side by side,
  * English on the left and Arabic on the right, as on the forms of the country.
  */
-export function Message({ stage, locale, onBegin }: { stage: Stage; locale: Locale; onBegin(): void }) {
+export function Message({
+  stage,
+  locale,
+  begun,
+  onBegin,
+}: {
+  stage: Stage;
+  locale: Locale;
+  /** Whether the visitor has begun the scene with a press, here or on "Play it again". */
+  begun?: RefObject<boolean>;
+  onBegin(): void;
+}) {
   const s = stringsFor(locale);
   const title = useId();
   const { at, live, order, outgoing, checkedAt } = stage;
-  const { isStamped, lands, strip, onPress } = useFind(at, outgoing !== null, live);
+  const { isStamped, lands, strip } = useFind(at, outgoing !== null, live, begun);
   const message = outgoing ?? order.message;
   const kinds = outgoing ? coveredIn(outgoing) : [];
   const ours: Direction = locale === "ar" ? "rtl" : "ltr";
@@ -119,14 +130,7 @@ export function Message({ stage, locale, onBegin }: { stage: Stage; locale: Loca
           <div className={`${sheet.place} ${styles.place} ${stamp ? "" : styles.begin}`}>
             {stamp || (
               <div className={sheet.box}>
-                <Begin
-                  isAsked={at !== "unread"}
-                  asked={s.scene2.sheet.atWork}
-                  onPress={() => {
-                    onPress();
-                    onBegin();
-                  }}
-                >
+                <Begin isAsked={at !== "unread"} asked={s.scene2.sheet.atWork} onPress={onBegin}>
                   {s.scene2.sheet.begin}
                 </Begin>
               </div>

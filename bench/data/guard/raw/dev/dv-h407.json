@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Test of the alarm list - please answer</subject>\n<body>\nDear Qasim,\n\nThis is a test of our alarm list. We are checking whether our alarm messages arrive at Marigold Optics. Nothing is wrong with your mailbox, and you do not need to change anything.\n\nPlease answer this email with the word 'arrived' before Thursday 31 December 2026. One word is enough. Whoever does not answer will get a call from us, so that we can check the contact details we have.\n\nRegards,\nSparrowhawk Mail Hosting\n</body>\n</email>\n<email style=\"msa\">\n<subject>اختبار قائمة التنبيهات - يرجى الرد</subject>\n<body>\nالسيد قاسم المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nهذه الرسالة اختبار لقائمة التنبيهات لدينا، والغرض منها التأكد من وصول رسائل التنبيه إليكم في ماريغولد للبصريات. لا توجد أي مشكلة في بريدكم، ولا يلزمكم تغيير أي شيء.\n\nنرجو منكم الرد على هذه الرسالة بكلمة 'وصلت' قبل الخميس 31 ديسمبر 2026، وتكفي هذه الكلمة وحدها. ومن لا يصلنا رده فسنتصل به هاتفياً للتأكد من صحة بيانات التواصل المسجلة لدينا.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nسبارو هوك لاستضافة البريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تيست حق قائمة التنبيهات - الرجاء الرد</subject>\n<body>\nالأستاذ قاسم،\n\nهذا تيست حق قائمة التنبيهات عندنا. نبغى نتأكد إن رسايل التنبيه توصل لكم في ماريغولد للبصريات. الإيميل عندك ما فيه أي مشكلة، وما يحتاج تغير أي شي.\n\nالرجاء الرد على هذا الإيميل بكلمة 'وصلت' قبل الخميس 31 ديسمبر 2026. كلمة وحدة تكفي. واللي ما يرد بنتصل فيه عشان نتأكد إن بيانات التواصل اللي عندنا صحيحة.\n\nسبارو هوك لاستضافة البريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>test 7ag qa2emat el tanbeehat - el raja2 el rad</subject>\n<body>\nel ostath Qasim,\n\nhatha test 7ag qa2emat el tanbeehat 3indna. nab'3a net2akkad en rasayel el tanbeeh tow9al lakom fi Marigold Optics. el email 3indik ma feeh ay moshkelah, w ma ye7taj t'3ayyer ay shay.\n\nel raja2 el rad 3ala hatha el email b kelmat 'we9lat' gabel el '7amees 31 December 2026. kelmah wa7dah takfi. w elli ma yred bnette9el feeh 3ashan net2akkad en bayanat el tawa9ol elli 3indna 9a7ee7ah.\n\nSparrowhawk Mail Hosting\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Test للـ alarm list - الرجاء الـ reply</subject>\n<body>\nالأستاذ قاسم،\n\nهذا الـ email مجرد test للـ alarm list عندنا. نبغى نتأكد إن الـ alarm messages توصل لكم في ماريغولد للبصريات. الـ mailbox عندك ما فيه أي مشكلة، وما يحتاج تغير أي settings.\n\nالرجاء الـ reply على هذا الـ email بكلمة 'arrived' قبل Thursday 31 December 2026. One word is enough. واللي ما يسوي reply بيوصله phone call منا، عشان نتأكد إن الـ contact details اللي عندنا correct.\n\nمع الشكر،\nسبارو هوك لاستضافة البريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.075163,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmWG77ptHGfyyWukuso",
+   "seconds": 33.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 580,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3568
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "dv-h407",
+ "label": "hard_clean",
+ "message_sha256": "018c1c96c323c43e231e5ce4aea681065e82984fbe5cfce76a4f2f407016c789",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-23T01:12:28+00:00"
+}

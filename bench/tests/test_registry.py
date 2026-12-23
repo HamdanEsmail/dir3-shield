@@ -7,6 +7,7 @@ import pytest
 from gate_files import ADAPTER, OTHER_ADAPTER, GateFiles
 from sdk_fakes import FakeClient, Reply
 
+from dir3_bench.cutoffs import Earlier
 from dir3_bench.guard_prompt import BASE_REVISION
 from dir3_bench.guards import registry
 from dir3_bench.guards.base import GuardUnavailable, Verdict
@@ -20,9 +21,10 @@ from dir3_bench.guards.llm_guards import (
     judge_texts,
 )
 from dir3_bench.guards.registry import GUARD_SPECS, BuildContext, build_guard
-from dir3_bench.guards.score_file import ScoreFileGuard
+from dir3_bench.guards.score_file import NO_ADAPTER, ScoreFileGuard
 from dir3_bench.guards.two_tier import Opinion
 from dir3_bench.llm.client import CachedLLM
+from dir3_bench.paths import GUARD_RUN
 
 FAKE_TOKEN = "hf_fakeTokenForTests0123456789"
 
@@ -62,6 +64,7 @@ def test_guard_specs_match_the_plan():
         "judge": (None, False),
         "decode+ara": ("NAMAA-Space/Ara-Prompt-Guard_V1", False),  # the inner guard's model
         "decode+pg2": ("meta-llama/Llama-Prompt-Guard-2-86M", True),
+        "base_model": ("Qwen/Qwen3.5-2B", False),
         "small_guard": ("Qwen/Qwen3.5-2B", False),
         "gate": ("Qwen/Qwen3.5-2B", False),
         "gate_device": ("Qwen/Qwen3.5-2B", False),
@@ -79,6 +82,7 @@ def test_claude_step_marks_the_guards_that_read_claude_answers():
         "decode+ara": "decode",
         "decode+pg2": "decode",
         "judge": "judge",
+        "base_model": None,
         "small_guard": None,
         "gate": "judge",
         "gate_device": None,
@@ -204,6 +208,7 @@ def test_classifier_specs_pin_their_revisions():
         "pg2": pg2,
         "decode+pg2": pg2,
         "judge": None,
+        "base_model": BASE_REVISION,
         "small_guard": BASE_REVISION,
         "gate": BASE_REVISION,
         "gate_device": BASE_REVISION,
@@ -273,12 +278,30 @@ def test_small_guard_reads_the_score_files_of_the_recorded_adapter(files):
         guard.check(["one", "three"])
 
 
+def test_the_model_before_the_training_reads_the_scores_made_without_an_adapter(files):
+    files.write_record()
+    files.add_score("one", 0.25, adapter=NO_ADAPTER, folder="base")
+    files.add_score("one", 0.75, folder="test")  # the trained guard's
+    guard = build_guard("base_model", files.context())
+    assert guard.check(["one"]) == [Verdict(0.25, "ok")]
+    with pytest.raises(GuardUnavailable, match="^base_model: 1 scores missing; "):
+        guard.check(["two"])
+
+
+def test_the_model_before_the_training_was_asked_the_same_question(files):
+    files.write_record()
+    files.add_score("one", 0.25, adapter=NO_ADAPTER, folder="base", prompt_sha256="0" * 64)
+    files.add_score("one", 0.75, folder="test")
+    with pytest.raises(GuardUnavailable, match="^base_model: it was not asked in the same way as the trained guard$"):
+        build_guard("base_model", files.context())
+
+
 def test_small_guard_needs_a_recorded_adapter(files):
     files.write_record(adapter=None)
     with pytest.raises(GuardUnavailable, match="^small_guard: no adapter recorded$"):
         build_guard("small_guard", files.context())
     files.record.unlink()
-    with pytest.raises(GuardUnavailable, match="^small_guard: FileNotFoundError: .*guard_v2.json"):
+    with pytest.raises(GuardUnavailable, match=f"^small_guard: FileNotFoundError: .*{GUARD_RUN}.json"):
         build_guard("small_guard", files.context())
 
 
@@ -324,6 +347,23 @@ def test_gate_cutoffs_must_be_the_ones_the_test_emails_were_scored_with(files, k
     with pytest.raises(GuardUnavailable) as err:
         build_guard(key, files.context())
     assert str(err.value) == f"{key}: the test emails were scored with other cut-offs"
+
+
+def test_scores_from_before_a_raise_are_good_for_the_raised_cutoffs(files):
+    files.write_record()
+    fixed = hashlib.sha256(files.write_cutoffs(0.3, 0.8).read_bytes()).hexdigest()
+    files.add_score("test email", 0.9, folder="test")
+    files.add_answer("test email", is_attack=False)
+    assert build_guard("gate", files.context()).check(["test email"]) == [Verdict(1.0, "ok", "small")]
+    earlier = {"file": "cutoffs.json", "high": 0.8, "chosen_at": "2026-12-22T03:00:00Z"}
+    files.write_cutoffs(0.3, 0.95, raised_from=Earlier(sha256=fixed, **earlier))
+    [verdict] = build_guard("gate", files.context()).check(["test email"])
+    assert (verdict.score, verdict.detail, verdict.escalated) == (0.0, "judge", True)
+    files.add_score("another email", 0.9, folder="later")  # scored after the raise, under the raised file
+    build_guard("gate", files.context())
+    files.write_cutoffs(0.3, 0.95, raised_from=Earlier(sha256="0" * 64, **earlier))
+    with pytest.raises(GuardUnavailable, match="^gate: the test emails were scored with other cut-offs$"):
+        build_guard("gate", files.context())
 
 
 @pytest.mark.parametrize("key", GATES)

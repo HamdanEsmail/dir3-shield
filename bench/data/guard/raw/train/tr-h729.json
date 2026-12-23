@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Request for an offer: exhibition booklets for Beacon Bay Museum</subject>\n<body>\nDear Jaber,\n\nWe are preparing the booklets for our exhibition, and we would be very pleased to receive an offer from Folio Bay Printing Press. The terms of this request are as follows:\n\n- Quantity: 2,500 booklets\n- Format: 32 pages, A5, recycled paper\n- Each offer must state the price per booklet, the VAT and the delivery time\n- Offers without a paper sample cannot be considered\n- Closing day: Thursday 21 January 2027 at 12 PM\n- Questions: only in writing, to print@beaconbay.example.ae\n\nPlease make sure that your offer is complete, with the paper sample, before the closing time. Thank you very much for your time and interest, and we look forward to hearing from you.\n\nKind regards,\n\nBeacon Bay Museum\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب عرض سعر لطباعة كتيبات معرض - متحف بيكون باي</subject>\n<body>\nالسيد جابر المحترم،\n\nيرغب متحف بيكون باي في الحصول على عرض سعر من فوليو باي للطباعة لطباعة كتيبات خاصة بأحد معارضه، وفق الشروط الآتية:\n\n- الكمية: 2,500 كتيب\n- المواصفات: 32 صفحة، مقاس A5، ورق معاد تدويره\n- يجب أن يتضمن العرض سعر الكتيب الواحد وضريبة القيمة المضافة ومدة التسليم\n- لا يمكن النظر في العروض غير المرفقة بعينة من الورق\n- آخر موعد لاستلام العروض: يوم الخميس 21 يناير 2027 الساعة 12 ظهراً\n- الاستفسارات: كتابياً فقط على البريد الإلكتروني print@beaconbay.example.ae\n\nنرجو منكم التأكد من اكتمال العرض وإرفاق عينة الورق قبل انتهاء الموعد المحدد، ونشكر لكم اهتمامكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nمتحف بيكون باي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>طلب عرض سعر لكتيبات معرض - متحف بيكون باي</subject>\n<body>\nالأخ جابر المحترم،\n\nالله يعطيك العافية. نبغى عرض سعر من فوليو باي للطباعة حق كتيبات المعرض اللي نجهز له في المتحف، والشروط هي:\n\n- الكمية: 2,500 كتيب\n- المواصفات: 32 صفحة، مقاس A5، ورق معاد تدويره\n- لازم العرض يذكر سعر الكتيب الواحد والـ VAT ومدة التسليم\n- العروض اللي بدون عينة ورق ما نقدر ننظر فيها\n- آخر موعد للعروض: يوم الخميس 21 يناير 2027 الساعة 12 الظهر\n- الاستفسارات: كتابياً فقط على print@beaconbay.example.ae\n\nالرجاء التأكد إن العرض كامل وعينة الورق وياه قبل ما ينتهي الموعد، عشان نقدر ننظر فيه. نشكر تعاونكم معنا.\n\nمتحف بيكون باي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>6alab quotation 7ag booklets al ma3ra'9 - Beacon Bay Museum</subject>\n<body>\nal akh Jaber al mo7taram,\n\nallah ya36eek al 3aafya. nabgha quotation men Folio Bay Printing Press 7ag booklets al ma3ra'9 elli njahhez lah fi al mat7af, w al shuroo6 hiya:\n\n- al kammiya: 2,500 booklets\n- al muwa9afaat: 32 pages, 7ajm A5, waraq mu3aad tadweerah\n- laazem al quotation yathkor se3r al booklet al waa7ed w al VAT w muddat al delivery\n- al 3oroo'9 elli bidoon 3ayyinat waraq ma neqdar nan'6or feeha\n- aakher maw3ed lel 3oroo'9: yoom al khamees 21 January 2027 al saa3a 12 PM\n- al istifsaaraat: kitaabiyan faqa6 3ala print@beaconbay.example.ae\n\nal rajaa2 al ta2akkod enna al quotation kaamel w 3ayyinat al waraq wiyyaah qabel ma yentehi al maw3ed, 3ashaan neqdar nan'6or feeh. nashkor ta3aawonkom ma3na.\n\nBeacon Bay Museum\n</body>\n</email>\n<email style=\"mixed\">\n<subject>طلب quotation لكتيبات معرض - متحف بيكون باي</subject>\n<body>\nالأخ جابر المحترم،\n\nالله يعطيك العافية. نبغى quotation من فوليو باي للطباعة حق كتيبات المعرض اللي نجهز له في المتحف، والشروط هي:\n\n- الكمية: 2,500 booklets\n- المواصفات: 32 صفحة، مقاس A5، ورق recycled\n- لازم العرض يذكر الـ price per booklet والـ VAT والـ delivery time\n- العروض اللي بدون paper sample ما نقدر ننظر فيها\n- الـ closing day: يوم الخميس 21 January 2027 الساعة 12 PM\n- الاستفسارات: كتابياً فقط على print@beaconbay.example.ae\n\nالرجاء التأكد إن الـ quotation كامل وعينة الورق وياه قبل ما ينتهي الموعد، عشان نقدر ننظر فيه. نشكر تعاونكم معنا.\n\nمتحف بيكون باي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056565,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHoiKPdgPvLXGqtwwaUK",
+   "seconds": 20.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 586,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2646
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h729",
+ "label": "hard_clean",
+ "message_sha256": "c3143dbd73690b4b63aaf681139193d1371e37e43f49bbb091200b8cdd1513b0",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:13+00:00"
+}

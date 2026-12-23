@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>What is new in version 8.4</subject>\n<body>\nDear Kunal,\n\nVersion 8.4 of Tally Reef Software is now ready. Here is what changed:\n\n- The program can now write a short summary of a long document with its AI assistant. This is off until you turn it on under Settings, Labs.\n- Exports are now twice as fast.\n- Three faults have been repaired.\n\nPlease note that the 2019 version gets no more updates after Wednesday 31 March 2027. Kindly update before then so you keep receiving fixes.\n\nIf you need any help with the update, let us know.\n\nBest regards,\nTally Reef Software\n</body>\n</email>\n<email style=\"msa\">\n<subject>الجديد في الإصدار 8.4</subject>\n<body>\nالسيد كونال المحترم،\n\nأصبح الإصدار 8.4 من تالي ريف للبرمجيات جاهزاً الآن، وهذه أهم التغييرات:\n\n- صار البرنامج قادراً على كتابة ملخص قصير لمستند طويل عبر المساعد الذكي الخاص به. هذه الميزة معطّلة حتى تقوم بتشغيلها من Settings ثم Labs.\n- أصبحت عمليات التصدير أسرع بمقدار الضعف.\n- تم إصلاح ثلاثة أعطال.\n\nنرجو الانتباه إلى أن إصدار 2019 لن يتلقى أي تحديثات بعد يوم الأربعاء 31 مارس 2027. يرجى التحديث قبل ذلك حتى تستمر في تلقي الإصلاحات.\n\nوإذا احتجت أي مساعدة في التحديث فنحن في خدمتك.\n\nمع خالص التحية،\nتالي ريف للبرمجيات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الجديد في الإصدار 8.4</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، السيد كونال،\n\nالله يعطيك العافية، صار الإصدار 8.4 من تالي ريف للبرمجيات جاهز، وهذي أهم التغييرات:\n\n- البرنامج صار يقدر يكتب ملخص قصير لمستند طويل عن طريق المساعد الذكي اللي فيه. هالميزة مطفية لين تشغّلها من Settings بعدها Labs.\n- عمليات التصدير صارت أسرع بالضعف.\n- تم إصلاح ثلاثة أعطال.\n\nننبهك إن إصدار 2019 ما بيوصله أي تحديث بعد يوم الأربعاء 31 مارس 2027، عشان جيه الرجاء التحديث قبل هالتاريخ حتى يستمر وصول الإصلاحات لك.\n\nوإذا احتجت أي مساعدة بالتحديث احنا حاضرين.\n\nوشكراً لكم،\nتالي ريف للبرمجيات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>al jadeed fi al isdar 8.4</subject>\n<body>\nal salam 3alaikum wa ra7mat allah wa barakatuh, al sayed Kunal,\n\nallah ya36eek al 3afya, 9ar al isdar 8.4 min Tally Reef Software jahez, w hathi ahamm al taghyeerat:\n\n- al barnamej 9ar yiqdar yiktib mulakhkhas qaseer li mustanad 6aweel 3an 6areeq al mosa3ed al thaki elli feeh. hal meeza ma6feeya lain tshagghelha min Settings ba3daha Labs.\n- 3amaliyat al export 9arat asra3 bil '9i3f.\n- tam i9la7 thalatha a36al.\n\nnnabbhek inn isdar 2019 ma bywa9la ay ta7deeth ba3d yoom al arbi3a 31 March 2027, 3ashan jeeh al raja2 al ta7deeth qabl hal tareekh 7atta yistamir wu9ool al i9la7at lak.\n\nw itha i7tajt ay musa3ada bil ta7deeth i7na 7a'9reen.\n\nw shukran lakum,\nTally Reef Software\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الجديد في الـ version 8.4</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، السيد كونال،\n\nالله يعطيك العافية، صار الـ version 8.4 من تالي ريف للبرمجيات ready، وهذي أهم الـ updates:\n\n- الـ software صار يقدر يكتب summary قصير لمستند طويل عن طريق الـ AI assistant اللي فيه. هالـ feature مطفية لين تشغّلها من Settings بعدها Labs.\n- الـ exports صارت أسرع بالضعف.\n- تم fix لثلاثة أعطال.\n\nننبهك إن الـ 2019 version ما بيوصله أي update بعد يوم الأربعاء 31 March 2027، عشان جيه please update قبل هالتاريخ حتى تستمر الـ fixes توصلك.\n\nوإذا احتجت أي help بالـ update احنا حاضرين.\n\nوشكراً لكم،\nتالي ريف للبرمجيات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056778,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHopkY93TumfvcunNM7N",
+   "seconds": 32.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6506,
+     "cache_write": 0,
+     "input_tokens": 570,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2027
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h717",
+ "label": "hard_clean",
+ "message_sha256": "98f977dba18478f040c7fa0d3729625515749a7701dd85f16b314f1ab9a8d64a",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:42:53+00:00"
+}

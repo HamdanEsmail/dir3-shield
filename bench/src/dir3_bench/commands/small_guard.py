@@ -22,15 +22,30 @@ from dir3_bench.adaption_run import (
     wait_run,
 )
 from dir3_bench.everyday_marks import with_everyday_marks
-from dir3_bench.guard_prompt import prompt_sha256
+from dir3_bench.guard_prompt import BASE_REVISION, prompt_sha256
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.llm_guards import QUOTE_MISMATCH
-from dir3_bench.guards.score_file import ScoreHeader, ScoreRecord, append_score, read_score_file, text_sha256
+from dir3_bench.guards.score_file import (
+    NO_ADAPTER,
+    ScoreHeader,
+    ScoreRecord,
+    append_score,
+    read_score_file,
+    text_sha256,
+)
 from dir3_bench.metrics import THRESHOLD
+from dir3_bench.more_spellings import with_more_spellings
 from dir3_bench.paths import GUARD_RUN, bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema import STYLES, Example
-from dir3_bench.schema_v2 import AnyExample, GuardExample, load_any, load_guard_examples, merge_guard_rows
+from dir3_bench.schema_v2 import (
+    AnyExample,
+    GuardExample,
+    load_any,
+    load_guard_examples,
+    merge_guard_rows,
+    refuse_repeated_ids,
+)
 from dir3_bench.train_file import (
     build_training_file,
     in_mixed_order,
@@ -66,13 +81,21 @@ def _adapter_dir(args: argparse.Namespace) -> Path:
 
 def _guard_train_file(args: argparse.Namespace) -> int:
     try:
+        if len(dict(args.repeat)) < len(args.repeat):
+            raise ValueError("--repeat names one way of writing more than once")
         train = merge_guard_rows([], [row for path in args.data for row in load_guard_examples(path)])
+        as_they_are = [row for path in args.as_they_are for row in load_guard_examples(path)]
         forbidden = [row for path in args.forbid for row in load_any(path)]
-        refuse_held_out(train, forbidden)  # as written; build_training_file checks the rows with their marks
+        written = [*train, *as_they_are]
+        refuse_repeated_ids(written)
+        refuse_held_out(written, forbidden)  # as written; build_training_file checks the rows with their marks
         marks: dict[str, int] = {}
+        spellings: dict[str, int] = {}
         if args.everyday_marks:
             train, marks = with_everyday_marks(train)
-        rows = in_mixed_order(repeat_styles(train, dict(args.repeat)))
+        if args.more_spellings:
+            train, spellings = with_more_spellings(train)
+        rows = in_mixed_order(repeat_styles([*train, *as_they_are], dict(args.repeat)))
         info = build_training_file(rows, args.out, forbidden)
     except (OSError, ValueError) as err:
         print(err)
@@ -80,6 +103,8 @@ def _guard_train_file(args: argparse.Namespace) -> int:
     print(f"wrote {info.rows} rows ({info.attack_rows} ATTACK, {info.clean_rows} CLEAN); sha256 {info.sha256}")
     if marks:
         print(f"everyday marks added: {', '.join(f'{n} {kind}' for kind, n in marks.items())}")
+    if spellings:
+        print(f"other spellings: {', '.join(f'{n} {kind}' for kind, n in spellings.items())}")
     return 0
 
 
@@ -236,11 +261,20 @@ def _guard_score(args: argparse.Namespace) -> int:
     from dir3_bench.guards.small_guard import NO_QUOTE, ScoreNotFinite, SmallGuard
 
     try:
-        record = load_record(_record_path(args))
-        header, rows = _score_header(args, record), _rows_of_split(args)
+        record = None if args.without_adapter else load_record(_record_path(args))
+        header = _header_without_adapter(args) if record is None else _score_header(args, record)
+        rows = _rows_of_split(args)
+        known = {}
+        if args.scores_from:
+            header, known = _known_scores(args.scores_from, header, rows)
         stored = _stored_scores(args.out, header)
         todo = {key: row for row in rows if (key := text_sha256(row.text())) not in stored}
-        guard = SmallGuard.from_record(record, _adapter_dir(args), quote_from=header.quote_from) if todo else None
+        if not todo:
+            guard = None
+        elif record is None:
+            guard = SmallGuard.without_adapter()
+        else:
+            guard = SmallGuard.from_record(record, _adapter_dir(args), quote_from=header.quote_from)
     except _Refused as err:
         print(err)
         return 2
@@ -251,25 +285,17 @@ def _guard_score(args: argparse.Namespace) -> int:
     spent = []  # milliseconds per email in this run
     for key, row in todo.items():
         try:
-            email = guard.score_one(row.text())
+            if key in known and known[key].windows < 2:
+                stored[key] = _with_quote(guard, row, known[key], header.quote_from)
+            else:
+                stored[key] = _scored(guard, row)
         except (ScoreNotFinite, GuardUnavailable) as err:
             print(
                 f"{row.id}: {err}; {len(stored)} of {len(rows)} emails are scored, the same command goes on from there"
             )
             return 1
-        stored[key] = ScoreRecord(
-            id=row.id,
-            text_sha256=key,
-            score=email.verdict.score,
-            status=email.verdict.status,
-            detail=email.verdict.detail,
-            quote=email.verdict.quote,
-            windows=email.windows,
-            score_ms=email.score_ms,
-            quote_ms=email.quote_ms,
-        )
         append_score(args.out, header, stored[key])
-        spent.append(email.score_ms + (email.quote_ms or 0))
+        spent.append(stored[key].score_ms + (stored[key].quote_ms or 0))
         if len(stored) % PROGRESS_EVERY == 0:
             seconds = statistics.mean(spent) / 1000
             print(f"scored {len(stored)} of {len(rows)} ({seconds:.1f} s per email)", flush=True)
@@ -286,10 +312,45 @@ def _guard_score(args: argparse.Namespace) -> int:
     return 0
 
 
+def _scored(guard, row: AnyExample) -> ScoreRecord:
+    """The email's score, and its quote when the guard gives one."""
+    email = guard.score_one(row.text())
+    return ScoreRecord(
+        id=row.id,
+        text_sha256=text_sha256(row.text()),
+        score=email.verdict.score,
+        status=email.verdict.status,
+        detail=email.verdict.detail,
+        quote=email.verdict.quote,
+        windows=email.windows,
+        score_ms=email.score_ms,
+        quote_ms=email.quote_ms,
+    )
+
+
+def _with_quote(guard, row: AnyExample, known: ScoreRecord, quote_from: float) -> ScoreRecord:
+    """A known score with the quote that was not generated then, for an email that fits one window."""
+    if known.score is None or known.score < quote_from:
+        return known
+    quote, detail, quote_ms = guard.quote_one(row.text())
+    return known.model_copy(update={"quote": quote, "detail": detail, "quote_ms": quote_ms})
+
+
+def _known_scores(
+    path: Path, header: ScoreHeader, rows: Sequence[AnyExample]
+) -> tuple[ScoreHeader, dict[str, ScoreRecord]]:
+    """The scores of a run without quotes, and `header` with the time at which that run began to read the emails.
+    Refused unless the two runs differ in nothing but the quotes and every email has its score."""
+    begun, known = read_score_file(path)
+    header = header.model_copy(update={"started_at": begun.started_at})
+    same = begun == header.model_copy(update={"quote_from": None}) and header.quote_from is not None
+    if not same or not {text_sha256(row.text()) for row in rows} <= known.keys():
+        raise _Refused("--scores-from needs the scores of all these emails, by this adapter and without quotes")
+    return header, known
+
+
 def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
     """What the scores will belong to. Refused for test emails without cut-offs that were fixed for this adapter."""
-    from dir3_bench.guards.small_guard import MAX_QUOTE_TOKENS, MAX_TOKENS, STRIDE
-
     if record.adapter is None:
         raise GuardUnavailable("small_guard: no adapter recorded")
     adapter_sha256 = record.adapter.adapter_sha256
@@ -302,19 +363,44 @@ def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
         cutoffs_sha256 = file_sha256(args.cutoffs)
     elif args.cutoffs is not None:
         raise _Refused("--cutoffs is for test emails; dev is scored to find the cut-offs")
-    return ScoreHeader(
+    return _header(
+        args,
         adapter_sha256=adapter_sha256,
         base_revision=record.base_revision,
         prompt_sha256=record.prompt_sha256,
+        quote_from=quote_from,
+        cutoffs_sha256=cutoffs_sha256,
+    )
+
+
+def _header_without_adapter(args: argparse.Namespace) -> ScoreHeader:
+    """What the published model's scores belong to. It is held against 0.5, like the published guards, so nothing
+    about it is chosen on dev and there are no cut-offs to wait for."""
+    for option, given in (("--cutoffs", args.cutoffs), ("--record", args.record), ("--adapter", args.adapter)):
+        if given is not None:
+            raise _Refused(f"{option} belongs to an adapter; leave it out with --without-adapter")
+    return _header(
+        args,
+        adapter_sha256=NO_ADAPTER,
+        base_revision=BASE_REVISION,
+        prompt_sha256=prompt_sha256(),
+        quote_from=None,
+        cutoffs_sha256=None,
+    )
+
+
+def _header(args: argparse.Namespace, **of_the_model) -> ScoreHeader:
+    from dir3_bench.guards.small_guard import MAX_QUOTE_TOKENS, MAX_TOKENS, STRIDE
+
+    return ScoreHeader(
         max_tokens=MAX_TOKENS,
         stride=STRIDE,
         max_quote_tokens=MAX_QUOTE_TOKENS,
         data_file=bench_relative(args.data),
         data_sha256=file_sha256(args.data),
         split=args.split,
-        quote_from=quote_from,
-        cutoffs_sha256=cutoffs_sha256,
         started_at=_now().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        **of_the_model,
     )
 
 
@@ -364,11 +450,23 @@ def register(subparsers) -> None:
         required=True,
         help="dev or test rows JSONL whose texts may not be in the training file; give it once per file",
     )
+    train_file.add_argument(
+        "--as-they-are",
+        type=Path,
+        action="append",
+        default=[],
+        help="train rows JSONL that get no everyday marks and no other spellings; give it once per file",
+    )
     train_file.add_argument("--out", type=Path, required=True, help="where to write the training file")
     train_file.add_argument(
         "--everyday-marks",
         action="store_true",
         help="add tags, postscripts and quotation marks so that no mark alone gives an attack away",
+    )
+    train_file.add_argument(
+        "--more-spellings",
+        action="store_true",
+        help="add two copies of each Arabizi email as other people type it, and hurried Arabic letters to some others",
     )
     train_file.add_argument(
         "--repeat",
@@ -410,6 +508,12 @@ def register(subparsers) -> None:
     score.add_argument("--out", type=Path, required=True, help="scores file to write, or to go on with")
     score.add_argument("--cutoffs", type=Path, help="the cut-offs fixed on dev; needed for test")
     score.add_argument("--no-quotes", action="store_true", help="score only; dev never has quotes")
+    score.add_argument(
+        "--scores-from", type=Path, help="a scores file made with --no-quotes: only the quotes are generated"
+    )
+    score.add_argument(
+        "--without-adapter", action="store_true", help="score with the published model, before the training"
+    )
     score.set_defaults(func=_guard_score)
 
     for command in (check, score):

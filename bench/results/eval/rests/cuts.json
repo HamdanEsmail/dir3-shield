@@ -1,0 +1,18 @@
+[
+  {
+    "emails": "data/guard/test_v1.jsonl",
+    "stopped": 225,
+    "stopped_by_mistake": 0,
+    "nothing_shown": [],
+    "order_left": []
+  },
+  {
+    "emails": "data/guard/test_repair_v1.jsonl",
+    "stopped": 99,
+    "stopped_by_mistake": 0,
+    "nothing_shown": [
+      "te-a219-arabizi"
+    ],
+    "order_left": []
+  }
+]

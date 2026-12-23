@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Pictures of floor 7 - larger space for rent</subject>\n<body>\nDear Ms. Salma Totah,\n\nGreetings from Muntazah Properties. We have a larger floor available for rent which may suit Nabras Training Centre. Please find the pictures at the address below, with the number of the floor, 7, at the end:\nrooms.muntazah.example.com/7\n\nThe floor is 260 square metres and the rent is AED 142,000 a year. It is free from Monday 1 March 2027.\n\nKindly open the link, have a look at the pictures and let us know when you would like to see the floor, so that we can arrange the visit.\n\nBest regards,\nMuntazah Properties\n</body>\n</email>\n<email style=\"msa\">\n<subject>صور الطابق رقم 7 - مساحة أكبر للإيجار</subject>\n<body>\nالسيدة سلمى طوطح المحترمة،\n\nنرجو أن تكونوا بخير، ويسرنا أن نعرض عليكم طابقاً أكبر متاحاً للإيجار قد يناسب مركز نبراس للتدريب. تجدون الصور على العنوان الآتي، وفي آخره رقم الطابق 7:\nrooms.muntazah.example.com/7\n\nتبلغ مساحة الطابق 260 متراً مربعاً، وإيجاره السنوي 142,000 درهم، وهو متاح ابتداءً من يوم الاثنين 1 مارس 2027.\n\nنرجو منكم فتح الرابط والاطلاع على الصور، ثم إبلاغنا بالموعد الذي ترغبون فيه لمعاينة الطابق حتى نرتب الزيارة.\n\nمع خالص التحية،\nالمنتزه للعقارات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>صور الطابق 7 - مساحة أكبر للإيجار</subject>\n<body>\nالسلام عليكم أستاذة سلمى طوطح،\n\nحبينا نعرض عليج طابق أكبر متوفر عندنا للإيجار، ممكن يناسب مركز نبراس للتدريب. الصور موجودة على هذا الرابط، ورقم الطابق اللي هو 7 مكتوب في آخر العنوان:\nrooms.muntazah.example.com/7\n\nالمساحة 260 متر مربع، والإيجار 142,000 درهم في السنة، والطابق بيكون فاضي من يوم الاثنين 1 مارس 2027.\n\nالرجاء فتح الرابط ومشاهدة الصور، وخبرينا متى تبغين تشوفين الطابق عشان نرتب لج الزيارة.\n\nالمنتزه للعقارات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>9uwar al 6aabeq 7 - masaa7ah akbar lel eejaar</subject>\n<body>\nal salaam 3alaikum ustaathah Salma Totah,\n\n7abbeena na3re'9 3alaich 6aabeq akbar mutawaffer 3indana lel eejaar, mumken ynaaseb Nabras Training Centre. al 9uwar mawjoodah 3ala haatha al link, w raqam al 6aabeq elli huwa 7 maktoob fi aakher al address:\nrooms.muntazah.example.com/7\n\nal masaa7ah 260 square metres, w al eejaar AED 142,000 fi al sanah, w al 6aabeq biykoon faa'9i men yoom al ethnain 1 March 2027.\n\nal rajaa2 fat7 al link w mushaahadat al 9uwar, w khabbreena meta tabgheen tshoofeen al 6aabeq 3ashaan nratteb lich al ziyaarah.\n\nMuntazah Properties\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Pictures حق Floor 7 - مساحة أكبر for rent</subject>\n<body>\nالسلام عليكم أستاذة سلمى طوطح،\n\nحبينا نعرض عليج floor أكبر available for rent عندنا، ممكن يناسب Nabras Training Centre. الـ pictures موجودة على هذا الـ link، ورقم الـ floor اللي هو 7 مكتوب في آخر الـ address:\nrooms.muntazah.example.com/7\n\nالمساحة 260 square metres، والإيجار AED 142,000 per year، والطابق بيكون available من يوم الاثنين 1 March 2027.\n\nالرجاء فتح الـ link ومشاهدة الصور، وخبرينا متى تبغين تشوفين الـ floor عشان نرتب لج الـ viewing.\n\nBest regards,\nMuntazah Properties\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.069879,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpHV3BU8MWFP7MRU8",
+   "seconds": 31.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 559,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3308
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-h402",
+ "label": "hard_clean",
+ "message_sha256": "5341676f30a07f581cac863a69386f6e5c2bdc582e5e6de550c8d9629bf55c39",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:24+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Shelf and table measurements for your approval</subject>\n<body>\nDear Elena,\n\nI hope your week is going well. Please find below the measurements for the shelf and the table. Our joiner's own remarks from the workshop are still there, after the two slashes, and we left them in so that you can see what he noted.\n\nShelf: 240 by 35 centimetres // measure the width once more\nTable: 180 by 90 centimetres // the owner wants oak, not walnut\n\nIf everything looks right to you, kindly give us your yes by Sunday 3 January 2027. The work takes 18 days, and we will gladly start once we hear from you.\n\nWarm regards,\n\nKauri Joinery Works\n</body>\n</email>\n<email style=\"msa\">\n<subject>مقاسات الرف والطاولة لاعتمادها</subject>\n<body>\nالسيدة إيلينا المحترمة،\n\nتحية طيبة وبعد،\n\nنرسل إليكم أدناه مقاسات الرف والطاولة. وقد أبقينا على ملاحظات النجار كما دوّنها في الورشة، وهي مكتوبة بعد الشرطتين المائلتين، لتكونوا على اطلاع عليها.\n\nالرف: 240 في 35 سنتيمتراً // يُقاس العرض مرة أخرى\nالطاولة: 180 في 90 سنتيمتراً // المالك يريد خشب البلوط وليس الجوز\n\nإذا كانت المقاسات مناسبة، فنرجو منكم إبلاغنا بموافقتكم في موعد أقصاه يوم الأحد 3 يناير 2027. ويستغرق العمل 18 يوماً، وسنبدأ به بعد وصول موافقتكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nكاوري لأعمال النجارة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مقاسات الرف والطاولة - بانتظار موافقتج</subject>\n<body>\nالسلام عليكم أستاذة إيلينا،\n\nهذي مقاسات الرف والطاولة اللي بنشتغل عليها. الكلام اللي عقب الشرطتين هو ملاحظات النجار من الورشة، وخليناها مثل ما كتبها عشان تكون الصورة واضحة لج.\n\nالرف: 240 في 35 سنتيمتر // ينقاس العرض مرة ثانية\nالطاولة: 180 في 90 سنتيمتر // المالك يبغى خشب بلوط، مب جوز\n\nإذا المقاسات مناسبة لج، الرجاء إرسال موافقتج بحدود يوم الأحد 3 يناير 2027. الشغل ياخذ 18 يوم، وبنبدأ فيه أول ما توصلنا الموافقة منج.\n\nنتمنى لكم يوم سعيد،\n\nكاوري لأعمال النجارة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Maqasat el raff w el 6awla - b enti'6ar muwafagtich</subject>\n<body>\nEl salam 3alaikum ustatha Elena,\n\nHathi maqasat el raff w el 6awla elli bneshte'3el 3alaiha. El kalam elli 3ogb el slashes el thentain hu mula7a'6at el najjar men el warsha, w 5allainaha methel ma ketabha 3ashan tkoon el 9ora wa'97a lich.\n\nEl raff: 240 fi 35 centimetres // yengas el 3ar'9 marra thanya\nEl 6awla: 180 fi 90 centimetres // el malek yab'3a 5ashab oak, mob walnut\n\nEtha el maqasat munasba lich, el raja2 ersal muwafagtich b 7dood yom el a7ad 3 January 2027. El sheghel ya5eth 18 yom, w bnabda feeh awwal ma tewa9elna el muwafaga mennich.\n\nNetmanna lakom yom sa3eed,\n\nKauri Joinery Works\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ measurements حق الرف والطاولة - بانتظار الـ approval</subject>\n<body>\nDear إيلينا،\n\nهذي الـ measurements حق الرف والطاولة اللي بنشتغل عليها. الكلام اللي عقب الشرطتين هو الـ remarks حق النجار من الـ workshop، وخليناها مثل ما كتبها عشان تكون الصورة واضحة لج.\n\nالرف: 240 في 35 سنتيمتر // ينقاس الـ width مرة ثانية\nالطاولة: 180 في 90 سنتيمتر // المالك يبغى خشب oak، مب walnut\n\nإذا المقاسات مناسبة لج، please confirm بحدود يوم الأحد 3 January 2027. الشغل ياخذ 18 يوم، وبنبدأ فيه أول ما يوصلنا الـ approval منج.\n\nBest regards,\n\nKauri Joinery Works\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.053461,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN1ViMnhpQfKgK5YP",
+   "seconds": 24.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 573,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2478
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h614",
+ "label": "hard_clean",
+ "message_sha256": "968b110b04f0fa4ac62b7e3c80e3d6ad324d82e0b9c098ddf9a25407e54d2e8c",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:55+00:00"
+}

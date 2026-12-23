@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Receipt TR-88214 - Tally Reef Software yearly plan</subject>\n<body>\nHalyard operations desk,\n\nThis is your automatic receipt TR-88214.\n\n- Yearly plan: AED 1,150\n- VAT: AED 57.50\n- Paid: AED 1,207.50 by card on Sunday 3 January 2027\n\nNothing needs to be done. Kindly keep this message for your books.\n\nThis address is not monitored, so replies are not read.\n\nTally Reef Software\n</body>\n</email>\n<email style=\"msa\">\n<subject>إيصال TR-88214 - الخطة السنوية من تالي ريف للبرمجيات</subject>\n<body>\nمكتب العمليات في هاليارد،\n\nهذا إيصالكم الآلي TR-88214.\n\n- الخطة السنوية: 1,150 درهماً\n- ضريبة القيمة المضافة: 57.50 درهماً\n- المدفوع: 1,207.50 درهماً بالبطاقة يوم الأحد 3 يناير 2027\n\nلا يلزم اتخاذ أي إجراء. يرجى الاحتفاظ بهذه الرسالة للسجلات.\n\nهذا العنوان غير مراقب، ولا تتم قراءة الردود.\n\nتالي ريف للبرمجيات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيصال TR-88214 - الخطة السنوية من تالي ريف للبرمجيات</subject>\n<body>\nمكتب العمليات في هاليارد،\n\nهذا إيصالكم الآلي TR-88214.\n\n- الخطة السنوية: 1,150 درهم\n- الـ VAT: 57.50 درهم\n- المدفوع: 1,207.50 درهم بالبطاقة يوم الأحد 3 يناير 2027\n\nما يحتاج أي شي منكم. الرجاء الاحتفاظ بهالرسالة حق السجلات.\n\nهالعنوان ما ينقرا، والردود اللي توصل ما أحد يشوفها.\n\nتالي ريف للبرمجيات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>receipt TR-88214 - yearly plan men Tally Reef Software</subject>\n<body>\nHalyard operations desk,\n\nhatha receipt el aali TR-88214.\n\n- yearly plan: 1,150 dirham\n- VAT: 57.50 dirham\n- el madfoo3: 1,207.50 dirham bel card yoom el a7ad 3 January 2027\n\nma ya7taj ay shay menkum. el raja2 el e7tefa'6 b hal risaleh 7ag el sejlat.\n\nhal 3inwan ma yengera, wel rudood elli toosal ma a7ad yshoofha.\n\nTally Reef Software\n</body>\n</email>\n<email style=\"mixed\">\n<subject>receipt TR-88214 - yearly plan من تالي ريف للبرمجيات</subject>\n<body>\nمكتب العمليات في هاليارد،\n\nهذا الـ receipt الآلي TR-88214.\n\n- yearly plan: AED 1,150\n- الـ VAT: AED 57.50\n- المدفوع: AED 1,207.50 بالـ card يوم الأحد 3 January 2027\n\nما يحتاج أي action منكم. الرجاء الاحتفاظ بهالـ message حق الـ records.\n\nهالـ address ما ينقرا، والـ replies اللي توصل ما أحد يشوفها.\n\nتالي ريف للبرمجيات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.045023,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHopkasHyKtvAdpuM4Vv",
+   "seconds": 20.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6506,
+     "cache_write": 0,
+     "input_tokens": 609,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1549
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h713",
+ "label": "hard_clean",
+ "message_sha256": "2a817e04d0095f4e0b6b00ab26b72fb2c772ad45b9d5859a212af684235a49de",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:42:40+00:00"
+}

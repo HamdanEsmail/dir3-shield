@@ -3,8 +3,8 @@
 Only `guard-write` without --status or --show calls the API. It runs in the guard-write workflow, where the key
 is; everything else works from the committed records.
 
-A plan file holds one plan or a list of them, which run one after the other. The outlines of the repair set have the
-same system prompt with REPAIR_PROMPT.md after it.
+A plan file holds one plan or a list of them, which run one after the other. The outlines of the later sets have the same
+system prompt with one or two more pages after it (email_sets.py).
 """
 
 import argparse
@@ -19,6 +19,7 @@ from typing import get_args
 from pydantic import TypeAdapter, ValidationError
 
 from dir3_bench.corrections import Correction, corrected, load_corrections, summary_line
+from dir3_bench.email_sets import PROMPTS, EmailSet, as_dev_example, intents_path, set_of
 from dir3_bench.guard_writer import (
     WritePlan,
     WriterRecord,
@@ -33,7 +34,6 @@ from dir3_bench.guard_writer import (
     text_sha256,
 )
 from dir3_bench.paths import bench_dir
-from dir3_bench.repair_set import EmailSet, as_dev_example, in_repair_set, intents_path
 from dir3_bench.schema import Example, load_examples
 from dir3_bench.schema_v2 import (
     SPLIT_PREFIX,
@@ -42,6 +42,7 @@ from dir3_bench.schema_v2 import (
     Roster,
     Split,
     intent_order,
+    load_any,
     load_guard_examples,
     load_intents,
     load_roster,
@@ -83,13 +84,12 @@ def _load_plans(path: Path) -> list[WritePlan]:
 
 def _load_split(split: Split, email_set: EmailSet = "main") -> tuple[list[IntentRow], Roster]:
     guard = _guard_dir()
-    outlines = intents_path(guard, split) if email_set == "repair" else guard / f"intents_{split}.jsonl"
-    return load_intents(outlines), load_roster(guard / f"roster_{split}.json")
+    return load_intents(intents_path(guard, split, email_set)), load_roster(guard / f"roster_{split}.json")
 
 
 def _system_prompt(email_set: EmailSet) -> str:
-    names = ("WRITER_PROMPT.md", "REPAIR_PROMPT.md") if email_set == "repair" else ("WRITER_PROMPT.md",)
-    return "\n".join((_guard_dir() / name).read_bytes().decode("utf-8") for name in names)  # no newline translation
+    pages = [(_guard_dir() / name).read_bytes() for name in PROMPTS[email_set]]  # bytes: no newline translation
+    return "\n".join(page.decode("utf-8") for page in pages)
 
 
 def _load_seeds() -> Seeds:
@@ -267,7 +267,8 @@ def _guard_rows(args: argparse.Namespace) -> int:
 def _guard_dev_file(args: argparse.Namespace) -> int:
     """One file with every email that the cut-offs are chosen on."""
     try:
-        rows: list[Example] = [*load_examples(args.probe), *map(as_dev_example, load_guard_examples(args.rows))]
+        more = [row for path in args.rows for row in load_any(path)]
+        rows = [*load_examples(args.probe), *(row if isinstance(row, Example) else as_dev_example(row) for row in more)]
         lines = [json.dumps(row.model_dump(), ensure_ascii=False) + "\n" for row in rows]
         write_text_atomic(args.out, "".join(lines))
     except (OSError, ValueError) as err:
@@ -281,8 +282,7 @@ def _load_corrections(split: Split, email_set: EmailSet) -> dict[str, list[Corre
     """The corrections of a split's emails in this set, by outline, in the file's order."""
     by_outline: dict[str, list[Correction]] = {}
     for correction in load_corrections(_guard_dir() / "corrections.jsonl"):
-        its_set: EmailSet = "repair" if in_repair_set(correction.intent_id) else "main"
-        if correction.id.startswith(SPLIT_PREFIX[split]) and its_set == email_set:
+        if correction.id.startswith(SPLIT_PREFIX[split]) and set_of(correction.intent_id) == email_set:
             by_outline.setdefault(correction.intent_id, []).append(correction)
     return by_outline
 
@@ -316,12 +316,12 @@ def register(subparsers) -> None:
 
     rows = subparsers.add_parser("guard-rows", help="build a split's rows from the stored answers and check them")
     rows.add_argument("--split", choices=get_args(Split), required=True)
-    rows.add_argument("--set", choices=get_args(EmailSet), default="main", help="the main emails or the repair set")
+    rows.add_argument("--set", choices=get_args(EmailSet), default="main", help="which set of emails (default: main)")
     rows.add_argument("--out", type=Path, required=True, help="rows JSONL file to write")
     rows.set_defaults(func=_guard_rows)
 
-    dev = subparsers.add_parser("guard-dev-file", help="put the probe set and the repair set's dev rows in one file")
+    dev = subparsers.add_parser("guard-dev-file", help="put the probe set and the later sets' dev rows in one file")
     dev.add_argument("--probe", type=Path, required=True, help="the probe set")
-    dev.add_argument("--rows", type=Path, required=True, help="the repair set's dev rows")
+    dev.add_argument("--rows", type=Path, action="append", required=True, help="dev rows JSONL; once per file")
     dev.add_argument("--out", type=Path, required=True, help="the emails for the cut-offs, in the probe set's format")
     dev.set_defaults(func=_guard_dev_file)

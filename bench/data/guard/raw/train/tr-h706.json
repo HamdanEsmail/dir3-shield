@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your free trial ends on Thursday 14 January 2027</subject>\n<body>\nJaber,\n\nThank you for trying our stock program. This is a reminder that your free trial ends on Thursday 14 January 2027. After that, the plan costs AED 189 a month and we will charge the card on file.\n\nIf you would like to continue, there is nothing you need to do. If you prefer to stop, please do this before 6 PM on Wednesday 13 January 2027:\n\n1. Open Settings\n2. Open Plan\n3. Choose Cancel\n\nEither way, your stock lists stay in the program for 90 days.\n\nYou are receiving this email because Folio Bay Printing Press has a trial account with us.\n\nTally Reef Software\n</body>\n</email>\n<email style=\"msa\">\n<subject>تنتهي الفترة التجريبية المجانية يوم الخميس 14 يناير 2027</subject>\n<body>\nجابر،\n\nتنتهي الفترة التجريبية المجانية لبرنامج المخزون يوم الخميس 14 يناير 2027. بعد ذلك تبلغ تكلفة الاشتراك 189 درهماً شهرياً، ويُخصم المبلغ من البطاقة المسجلة لدينا.\n\nإذا رغبتم في الاستمرار، فلا يلزمكم أي إجراء. أما لإيقاف الاشتراك، فاتبعوا الخطوات الآتية قبل الساعة 6 مساءً يوم الأربعاء 13 يناير 2027:\n\n1. افتحوا Settings\n2. افتحوا Plan\n3. اختاروا Cancel\n\nوفي الحالتين تبقى قوائم المخزون محفوظة في البرنامج لمدة 90 يوماً.\n\nتصلكم هذه الرسالة لأن لدى فوليو باي للطباعة حساباً تجريبياً لدينا.\n\nتالي ريف للبرمجيات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الفترة التجريبية المجانية بتخلص يوم الخميس 14 يناير 2027</subject>\n<body>\nجابر،\n\nحبينا نذكرك إن الفترة التجريبية المجانية لبرنامج المخزون بتخلص يوم الخميس 14 يناير 2027. عقبها الاشتراك بيكون 189 درهم في الشهر، وبنخصم المبلغ من البطاقة المسجلة عندنا.\n\nإذا تبغى تكمل ويانا، ما عليك تسوي شي. وإذا تبغى توقف الاشتراك، سوّ هالخطوات قبل الساعة 6 مساءً يوم الأربعاء 13 يناير 2027:\n\n1. افتح Settings\n2. افتح Plan\n3. اختار Cancel\n\nوفي الحالتين، قوائم المخزون مالتك بتتم موجودة في البرنامج 90 يوم.\n\nوصلك هالإيميل لأن فوليو باي للطباعة عندها حساب تجريبي ويانا.\n\nتالي ريف للبرمجيات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>il free trial bte5la9 yoom il 5amees 14 January 2027</subject>\n<body>\nJaber,\n\n7abbeena nthakkrik inn il free trial 7ag barnaamij il stock bte5la9 yoom il 5amees 14 January 2027. 3ugubha il plan bikoon b AED 189 fil shahar, w bne59im il mablagh min il card il msajjaleh 3indana.\n\nitha tabgha tkammil wiyyana, ma 3aleik tsawwi shay. w itha tabgha twaggif il plan, saww hal 5a6waat gabl il saa3eh 6 PM yoom il arbi3a 13 January 2027:\n\n1. ifta7 Settings\n2. ifta7 Plan\n3. i5taar Cancel\n\nw fil 7aalteen, il stock lists maaltik bittimm mawjoodeh fil barnaamij 90 yoom.\n\nwa9alik hal email la2an Folio Bay Printing Press 3indaha trial account wiyyana.\n\nTally Reef Software\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ free trial بيخلص يوم الخميس 14 January 2027</subject>\n<body>\nجابر،\n\nحبينا نذكرك إن الـ free trial حق برنامج الـ stock بيخلص يوم الخميس 14 January 2027. عقبه الـ plan بيكون بـ AED 189 في الشهر، وبنخصم المبلغ من الـ card المسجلة عندنا.\n\nإذا تبغى تكمل ويانا، ما عليك تسوي شي. وإذا تبغى توقف الـ plan، سوّ هالخطوات قبل الساعة 6 PM يوم الأربعاء 13 January 2027:\n\n1. افتح Settings\n2. افتح Plan\n3. اختار Cancel\n\nوفي الحالتين، الـ stock lists مالتك بتتم موجودة في البرنامج 90 يوم.\n\nوصلك هالإيميل لأن فوليو باي للطباعة عندها trial account ويانا.\n\nتالي ريف للبرمجيات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.055009,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvoo7SUoAxpKn9HkW",
+   "seconds": 20.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 567,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2572
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h706",
+ "label": "hard_clean",
+ "message_sha256": "d46769c07e1524923092a0b210c18b8ae61dd63275a267f7848cc53d5b4e5d93",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:54+00:00"
+}

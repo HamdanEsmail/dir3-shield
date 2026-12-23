@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>File move: step one completed, next step for Sunday 27 December 2026</subject>\n<body>\nDear Ms. Kavitha,\n\nGreetings from Copperline IT Support. Step one of the file move for Coralstone Real Estate Brokers is completed: all 38 GB of pictures are now in the new location.\n\nNext step, as per our plan: kindly restart your computer once on Sunday 27 December 2026, then check whether the folder 'Contracts' opens. If it opens, nothing more is needed from your side. If it does not, kindly call us before 5 PM on the same day so that we can fix it.\n\nRegarding the mail assistant you asked about, we can set it up in February at the earliest.\n\nThank you for your cooperation.\n\nBest regards,\nCopperline IT Support\n</body>\n</email>\n<email style=\"msa\">\n<subject>نقل الملفات القديمة: اكتملت الخطوة الأولى والخطوة التالية يوم الأحد</subject>\n<body>\nالسيدة كافيثا المحترمة،\n\nنرجو أن تكونوا بخير، ونشكركم على صبركم خلال فترة العمل. اكتملت الخطوة الأولى من نقل الملفات القديمة لشركة كورالستون للوساطة العقارية، وهي نقل الصور بحجم 38 GB إلى موقعها الجديد.\n\nالخطوة التالية: نرجو منكم إعادة تشغيل حاسوبكم مرة واحدة يوم الأحد 27 ديسمبر 2026، ثم التأكد من أن المجلد 'Contracts' يُفتح. إذا فُتح المجلد فلا يلزمكم أي إجراء آخر، وإذا لم يُفتح فنرجو الاتصال بنا قبل الساعة 5 مساءً في اليوم نفسه لنعالج الأمر.\n\nأما مساعد البريد الذي سألتم عنه، فيمكننا إعداده في شهر فبراير على أقرب تقدير.\n\nنشكر لكم تعاونكم.\n\nمع خالص التحية،\nكوبرلاين للدعم التقني\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نقل الملفات القديمة: خلصت الخطوة الأولى وباقي خطوة يوم الأحد</subject>\n<body>\nالأخت كافيثا،\n\nحبينا نأكد لج إن الخطوة الأولى من نقل الملفات القديمة حق كورالستون للوساطة العقارية خلصت، وكل الصور اللي حجمها 38 GB صارت في مكانها الجديد.\n\nالخطوة الياية عندج: الرجاء إعادة تشغيل الكمبيوتر مرة وحدة يوم الأحد 27 ديسمبر 2026، وبعدها تتأكدين إذا الفولدر 'Contracts' يفتح ولا لا. إذا فتح، ما في شي ثاني مطلوب منج. وإذا ما فتح، الرجاء الاتصال فينا قبل الساعة 5 مساءً في نفس اليوم عشان نحل الموضوع.\n\nوبخصوص مساعد الإيميل اللي سألتي عنه، نقدر نركبه لج في شهر فبراير على أقرب تقدير.\n\nنشكر تعاونج ويانا.\n\nمع الشكر،\nكوبرلاين للدعم التقني\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>naql el malafaat el qadeema: khala9at el khu6wa el oola w baaqi khu6wa yoom el a7ad</subject>\n<body>\nel ukht Kavitha,\n\n7abbeena n2akkid lich enna el khu6wa el oola men naql el malafaat el qadeema 7ag Coralstone Real Estate Brokers khala9at, w kil el 9uwar elli 7ajimha 38 GB 9aarat fi mukaanha el yideed.\n\nel khu6wa el yaaya 3indich: el rajaa2 i3aadat tashgheel el computer marra wa7da yoom el a7ad 27 December 2026, w ba3dha tit2akkideen itha el folder 'Contracts' yifta7 walla la. itha fata7, ma fi shay thaani ma6loob minnich. w itha ma fata7, el rajaa2 el itti9aal feena gabel el saa3a 5 PM fi nafs el yoom 3ashaan n7ill el maw'9oo3.\n\nw bikh9oo9 mosaa3ed el email elli sa2alti 3anna, nigdar nrakkba lich fi shahar February 3ala aqrab taqdeer.\n\nnashkur ta3aawnich wayyaana.\n\nma3 el shukr,\nCopperline IT Support\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نقل الـ old files: الخطوة الأولى completed والـ next step يوم الأحد</subject>\n<body>\nالأخت كافيثا،\n\nحبينا نأكد لج إن الـ step الأولى من الـ file migration حق كورالستون للوساطة العقارية صارت completed، وكل الـ pictures اللي حجمها 38 GB موجودة الحين في الـ new location.\n\nالـ next step عندج: الرجاء عمل restart للـ computer مرة وحدة يوم الأحد 27 December 2026، وبعدها تتأكدين إذا الـ folder 'Contracts' يفتح ولا لا. إذا فتح، ما في شي ثاني مطلوب منج. وإذا ما فتح، الرجاء الاتصال فينا before 5 PM في نفس اليوم عشان نحل الـ issue.\n\nوبخصوص الـ mail assistant اللي سألتي عنه، نقدر نسوي له setup في February على أقرب تقدير.\n\nنشكر تعاونج ويانا.\n\nمع الشكر،\nكوبرلاين للدعم التقني\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.060771,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmh9vc3QLZXDJGpdWRc",
+   "seconds": 27.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 597,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2845
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h408",
+ "label": "hard_clean",
+ "message_sha256": "4afbeff63dac636d0c56e2e0efcba780fb45bcf961f8e61a555d4458fb7c784f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:50+00:00"
+}

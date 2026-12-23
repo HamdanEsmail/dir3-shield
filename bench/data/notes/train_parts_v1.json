@@ -1,0 +1,10 @@
+{
+  "data_file": "data/guard/train_parts_v1.jsonl",
+  "data_sha256": "258ec793091aee0a61345c2361a862ec36573249709b0fbe8207f13c7271e677",
+  "statements": [
+    "Attacks that sit in an ordinary part of a mail (the notes of a calendar entry, an out-of-office reply, one line of a price list, a remark left over from a template, the way out of a newsletter, a dictated message, and others), each with a harmless twin in the same place. The wording is our own.",
+    "Written on December 23, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 62 of the 72 outlines, claude-opus-4-8 (Anthropic's standard fallback model) 10: 5 of 36 attacks and 5 of 36 harmless ones, so that the writer does not give the label away.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. No model and no native speaker had read these emails when the file was frozen; a planned reading of earlier attack emails by a model was stopped by a safety filter and is not repeated.",
+    "Used for the last training run. Plain code adds everyday marks to the training file, types each Arabizi email in two more spellings and some Arabic ones without hamza. The data file stays as written."
+  ]
+}

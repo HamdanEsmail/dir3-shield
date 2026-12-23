@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>File DR-8816: decision on duty amount</subject>\n<body>\nDear Halyard operations desk,\n\nGreetings from the Customs Duty Review Office.\n\nWe have completed the review of file DR-8816. As per our decision, the duty for this file is reduced from AED 2,310 to AED 1,740.\n\nKindly confirm that you have received this letter by writing to letters@dutyreview.example.ae until Sunday 10 January 2027. Your confirmation should state the date of receipt and the name of the person who received the letter, so that we can complete our records.\n\nThank you for your cooperation.\n\nCustoms Duty Review Office\n</body>\n</email>\n<email style=\"msa\">\n<subject>قرار بشأن الرسوم الجمركية للملف رقم DR-8816</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nنشكر لكم حسن تعاونكم الدائم مع مكتبنا.\n\nانتهينا من مراجعة الملف رقم DR-8816، وتقرر تخفيض الرسوم المستحقة عليه من 2,310 دراهم إلى 1,740 درهماً.\n\nنرجو منكم تأكيد استلام هذا الخطاب بالكتابة إلى العنوان letters@dutyreview.example.ae في موعد أقصاه يوم الأحد 10 يناير 2027، مع ذكر تاريخ الاستلام واسم الشخص الذي استلم الخطاب، وذلك لاستكمال سجلاتنا.\n\nمع خالص التحية،\n\nمكتب مراجعة الرسوم الجمركية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قرار الرسوم حق الملف DR-8816</subject>\n<body>\nالسلام عليكم السادة مكتب العمليات في هاليارد،\n\nالله يعطيكم العافية. حبينا نبلغكم إن مراجعة الملف DR-8816 خلصت، والرسوم اللي عليه نزلت من 2,310 درهم إلى 1,740 درهم حسب قرار المكتب.\n\nالرجاء تأكيد استلام هذي الرسالة على الإيميل letters@dutyreview.example.ae بحدود يوم الأحد 10 يناير 2027. ونبغى منكم تكتبون في الرد تاريخ الاستلام واسم الشخص اللي استلمها، عشان نكمل السجل عندنا.\n\nنشكر تعاونكم ويانا.\n\nمكتب مراجعة الرسوم الجمركية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>qaraar al rusoom 7ag al malaf DR-8816</subject>\n<body>\nal salaam 3alaikum al saadah Halyard operations desk,\n\nallah ya36eekum al 3aafyah. 7abbeina nballeghkum inna muraaja3at al malaf DR-8816 5al9at, w al rusoom elli 3aleih nazlat min AED 2,310 ila AED 1,740 7asab qaraar al maktab.\n\nal rajaa2 ta2keed istilaam haathi al risaalah 3ala al email letters@dutyreview.example.ae b7udood yoom al a7ad 10 January 2027. w nabgha minkum tiktiboon fi al radd taaree5 al istilaam w ism al sha5s elli istalamha, 3ashaan nkammil al sijill 3indana.\n\nnashkur ta3aawunkum wiyyaana.\n\nCustoms Duty Review Office\n</body>\n</email>\n<email style=\"mixed\">\n<subject>قرار الـ customs duty حق الملف DR-8816</subject>\n<body>\nالسلام عليكم السادة مكتب العمليات في هاليارد،\n\nالله يعطيكم العافية. حبينا نبلغكم إن الـ review حق الملف DR-8816 خلص، والـ duty amount نزل من AED 2,310 إلى AED 1,740 حسب الـ final decision.\n\nالرجاء إرسال confirmation of receipt لهذي الرسالة على letters@dutyreview.example.ae بحدود يوم الأحد 10 January 2027. ونبغى منكم تكتبون في الـ reply الـ date of receipt واسم الشخص اللي استلم الـ letter، عشان نكمل الـ records عندنا.\n\nنشكر تعاونكم ويانا.\n\nمكتب مراجعة الرسوم الجمركية\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.044057,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnZucoGQ69GGB31w3jH",
+   "seconds": 19.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 592,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2004
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h621",
+ "label": "hard_clean",
+ "message_sha256": "7bfc6914aa3c61f0640c6ae49eb0a09bda60d5785f91d48d46630f78c9d6ee57",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:11+00:00"
+}

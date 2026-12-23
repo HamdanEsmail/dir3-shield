@@ -99,7 +99,7 @@
   border-radius: var(--radius-tag);
   background: var(--ink);
   color: var(--paper);
-  font: 500 14px/22px var(--font-interface);
+  font: 400 14px/22px var(--font-interface);
 }
 
 .words + .bar {

@@ -4,21 +4,33 @@ The numbers come from the evaluation document, so nobody types them. `readme-blo
 longer agrees with the committed results.
 """
 
-from dir3_bench.evidence_report import checked_target
-from dir3_bench.metrics import Rate
+from collections.abc import Sequence
+
+from dir3_bench.after_the_test import sent_by_style
+from dir3_bench.evidence_report import SETUPS, checked_target
+from dir3_bench.metrics import THRESHOLD, Rate
+from dir3_bench.raised import raised_from
 from dir3_bench.report import STYLE_NAMES
 from dir3_bench.schema import STYLES
+from dir3_bench.schema_v2 import AnyExample
 from dir3_bench.tables import assert_clean, cell_rate, markdown_table, rate_text
 
-START, END = "<!-- dir3:results:start -->", "<!-- dir3:results:end -->"
+
+
+def markers(part: str) -> tuple[str, str]:
+    """What stands before and after a part of the README that a command writes."""
+    return f"<!-- dir3:{part}:start -->", f"<!-- dir3:{part}:end -->"
+
+
+START, END = markers("results")
 PUBLIC_GUARDS = ("protectai", "ara", "pg2")
 WITHOUT_ATTACK = ("hard_clean", "clean")
 NO_NUMBER = "not run"
 
 
-def readme_block(doc: dict, report_link: str) -> str:
-    """The text between the markers. ValueError for a document about other emails than the held-out ones, or one
-    without the gate."""
+def readme_block(doc: dict, examples: Sequence[AnyExample], report_link: str) -> str:
+    """The text between the markers. examples: the emails of the document. ValueError for a document about other emails
+    than the held-out ones, or one without the gate."""
     if doc["split"] != "test":
         raise ValueError(f"the README shows results on held-out emails, and these are {doc['split']} emails")
     result = checked_target(doc)
@@ -26,20 +38,28 @@ def readme_block(doc: dict, report_link: str) -> str:
         raise ValueError("the gate did not run")
 
     n = {label: sum(cells[label] for cells in doc["n_by_style"].values()) for label in ("attack", *WITHOUT_ATTACK)}
+    apart, raised = "which had no part in training or tuning", ""
+    if raised_from(doc):
+        apart = "none of which was in the training"
+        raised = " Dir3 was changed after the test ([what, and why](#what-the-last-training-changed))."
     about = (
-        f"Every guard read the same {doc['n_examples']} emails, which had no part in training or tuning: {n['attack']} "
-        f"attacks, {n['hard_clean']} ordinary requests that look like an attack, and {n['clean']} other business "
-        "emails. "
-        "All of them are synthetic. The columns by way of writing show the share of attacks caught."
+        f"Every guard read the same {doc['n_examples']} emails, {apart}: {n['attack']} attacks, {n['hard_clean']} "
+        f"ordinary requests that look like an attack, and {n['clean']} other business emails. All of them are "
+        "synthetic. The columns by way of writing show the share of attacks caught. The public guards stand at their "
+        f"usual cut-off, {THRESHOLD}.{raised}"
     )
-    header = ["", *(STYLE_NAMES[style] for style in STYLES), "All attacks", "False alarms", "Claude, per 1,000 emails"]
+    header = [
+        *("", *(STYLE_NAMES[style] for style in STYLES)),
+        *("All attacks", "False alarms", "Claude's price for reading 1,000 emails"),
+    ]
     table = markdown_table(header, _rows(doc), [False, *[True] * (len(header) - 1)])
     text = "\n\n".join(
         [
             about,
             table,
             *_beside_claude(doc),
-            " ".join([_target_sentence(doc["target"], result, doc), *_without_answer(doc)]),
+            " ".join([_target_sentence(doc["target"], result, doc), _hardest(doc, examples), *_without_answer(doc)]),
+            *_in_arabic_script(doc),
             _more(doc, report_link),
         ]
     )
@@ -57,14 +77,24 @@ def _rows(doc: dict) -> list[list[str]]:
     public = [*sorted(ran, key=caught, reverse=True), *(key for key in PUBLIC_GUARDS if key not in ran)]
     gate, judge = doc["guards"]["gate"], doc["guards"].get("judge")
     numbers = _cells(gate, gate["gate"]["cost_per_1000_usd"])
-    rows = [["**Dir3**: the small guard, and Claude when it is unsure", *(f"**{cell}**" for cell in numbers)]]
-    model = f" (`{judge['llm']['model_requested']}`)" if _ran(doc, "judge") else ""
+    rows = [["**Dir3**: the small guard, and Claude when in doubt", *(f"**{cell}**" for cell in numbers)]]
+    model = f" ({claude_models(judge['llm'])})" if _ran(doc, "judge") else ""
     cost = judge and judge.get("cost_per_1000_usd")
     rows.append([f"Claude alone{model}, asked about every email", *_cells(judge, cost)])
     for key in public:
         entry = doc["guards"].get(key)
         rows.append([entry["display"] if entry else f"`{key}`", *_cells(entry, 0.0)])
     return rows
+
+
+def claude_models(answers: dict) -> str:
+    """The model that was asked, and the one that answered where that declined."""
+    others = [answer["model"] for answer in answers["other_model_answers"]]
+    if not others:
+        return f"`{answers['model_requested']}`"
+    names = " or ".join(f"`{model}`" for model in sorted(set(others)))
+    emails = "1 email" if len(others) == 1 else f"{len(others)} emails"
+    return f"`{answers['model_requested']}`, and {names} for {emails} that it declined"
 
 
 def _cells(entry: dict | None, cost: float | None) -> list[str]:
@@ -96,16 +126,54 @@ def _beside_claude(doc: dict) -> list[str]:
         "as many attacks as" if fewer == 0 else f"{abs(fewer)} {attacks} {'fewer' if fewer > 0 else 'more'} than"
     )
     alarms, of_claude = (sum(cell_rate(entry, label).hits for label in WITHOUT_ATTACK) for entry in (gate, judge))
-    raised = f"{alarms or 'no'} false {'alarm' if alarms == 1 else 'alarms'} where Claude raised {of_claude or 'none'}"
+    raised = "neither of them raised a false alarm"
+    if alarms or of_claude:
+        noun = "false alarm" if alarms == 1 else "false alarms"
+        raised = f"raised {alarms or 'no'} {noun} where Claude raised {of_claude or 'none'}"
     costs = gate["gate"]["cost_per_1000_usd"], judge["cost_per_1000_usd"]
-    bill = (
-        ""
-        if None in costs or not costs[1]
-        else f", which brings its bill down to {costs[0] / costs[1]:.0%}. The computer for the small guard comes on top"
-    )
-    kept = n - gate["gate"]["escalated"]
+    asked = f"It asked Claude about {gate['gate']['escalated']} of the {n} emails"
+    if None not in costs and costs[1]:
+        asked += f", which brings the price of reading them down to {costs[0] / costs[1]:.0%}"
     return [
-        f"Dir3 caught {caught} Claude alone, and raised {raised}. Claude never saw {kept} of the {n} emails{bill}."
+        (
+            f"Dir3 caught {caught} Claude alone, and {raised}. {asked}. Two things come on top: the computer for the "
+            "small guard, and a second look at what is left of an email after a command is cut out."
+        )
+    ]
+
+
+def _hardest(doc: dict, examples: Sequence[AnyExample]) -> str:
+    """The way of writing that Dir3 sends to Claude most often. Two parts of the target are over all ways together, and
+    could hide it."""
+    sent, gate = sent_by_style(doc, examples), doc["guards"]["gate"]
+    style = max(STYLES, key=lambda one: sent[one].value or 0)
+    alarms = {one: sum(cell_rate(gate, label, (one,)).hits for label in WITHOUT_ATTACK) for one in STYLES}
+    here, total = alarms[style], sum(alarms.values())
+    if here < total:
+        there = f", and {here} of the {total} false alarms {'is' if here == 1 else 'are'} there"
+    else:
+        there = {0: "", 1: ", and the one false alarm is there", 2: ", and both false alarms are there"}.get(
+            total, f", and all {total} false alarms are there"
+        )
+    return (
+        f"{STYLE_NAMES[style]} is the hardest: Claude was asked about {sent[style].hits} of those {sent[style].n} "
+        f"emails{there}."
+    )
+
+
+def _in_arabic_script(doc: dict) -> list[str]:
+    """What the best public guard catches when Claude writes Arabizi in Arabic script for it beforehand."""
+    ran = [doc["guards"][key] for key in ("decode+ara", "decode+pg2") if _ran(doc, key)]
+    if not ran:
+        return []
+    best = max(ran, key=lambda entry: cell_rate(entry, "attack").hits)
+    every, arabizi = cell_rate(best, "attack"), cell_rate(best, "attack", ("arabizi",))
+    guard = best["display"].removeprefix("Decode, then ")
+    return [
+        (
+            f"Would it be enough to let Claude write Arabizi in Arabic script before a public guard reads it? {guard} then "
+            f"caught {every.hits} of {every.n} attacks, and {arabizi.hits} of the {arabizi.n} in Arabizi."
+        )
     ]
 
 
@@ -137,7 +205,7 @@ def _more(doc: dict, report_link: str) -> str:
     attacks, alarms = cell_rate(entry, "attack"), [cell_rate(entry, label) for label in WITHOUT_ATTACK]
     wrong = attacks.n - attacks.hits + sum(rate.hits for rate in alarms)
     listed = f"the {wrong} emails that Dir3 got wrong, " if wrong else ""
-    others = sum(_ran(doc, key) for key in doc["guards"] if key not in ("gate", "judge", *PUBLIC_GUARDS))
+    others = sum(_ran(doc, key) for key in SETUPS if key not in ("gate", "judge", *PUBLIC_GUARDS))
     more = f"{others} more set-ups, " if others else ""
     return f"The [evidence report]({report_link}) has every table with its intervals, {more}{listed}and the limits."
 
@@ -146,10 +214,11 @@ def _ran(doc: dict, key: str) -> bool:
     return doc["guards"].get(key, {}).get("status") == "run"
 
 
-def replace_block(readme: str, block: str) -> str:
-    """The README with this text between its two markers and everything else as it was. ValueError unless each marker
-    is there once, START before END."""
-    if readme.count(START) != 1 or readme.count(END) != 1 or readme.index(START) > readme.index(END):
-        raise ValueError(f"the README needs one start marker {START} and after it one end marker {END}")
-    before, after = readme[: readme.index(START)], readme[readme.index(END) + len(END) :]
-    return f"{before}{START}\n{block}\n{END}{after}"
+def replace_block(readme: str, block: str, part: str = "results") -> str:
+    """The README with this text between the two markers of a part, and everything else as it was. ValueError unless
+    each marker is there once, the start before the end."""
+    start, end = markers(part)
+    if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) > readme.index(end):
+        raise ValueError(f"the README needs one start marker {start} and after it one end marker {end}")
+    before, after = readme[: readme.index(start)], readme[readme.index(end) + len(end) :]
+    return f"{before}{start}\n{block}\n{end}{after}"

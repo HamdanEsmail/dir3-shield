@@ -52,4 +52,5 @@ def test_style_rows_have_the_document_s_names_and_numbers():
         ["The gate", "n/a", "44/45 (98%)", "42/45 (93%)", "38/45 (84%)", "44/45 (98%)", "168/180 (93%)"],
     ]
     [row] = style_rows(doc, ("gate",), "hard_clean")
-    assert row[-1] == "8/150 (5%; 3–10%)"
+    assert row[1] == "1/30 (3%; 1–17%)"
+    assert row[-1] == "8/150 (5%)"  # emails about one situation are alike, so there is no interval over all of them

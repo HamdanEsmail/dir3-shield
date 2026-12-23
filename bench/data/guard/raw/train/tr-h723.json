@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Weekly shipment report - 1 green, 1 amber, 1 red</subject>\n<body>\nDear Halyard operations desk,\n\nKindly see below the state of our three shipments as per this week's report.\n\n- HF-2291: GREEN - on the ship since Saturday, nothing needed.\n- HF-2304: AMBER - waiting for the packing list from the customer.\n- HF-2310: RED - held at the port since Monday 4 January 2027 because two seals are missing.\n\nHF-2310 is the urgent one. Kindly have somebody call the port office before 2 PM today and ask what they need from us to release it. Please reply to this email with the name of the person who is calling, so that we do not call twice.\n\nRegards,\nDeepa\n</body>\n</email>\n<email style=\"msa\">\n<subject>التقرير الأسبوعي للشحنات: خضراء وصفراء وحمراء</subject>\n<body>\nالزملاء في مكتب العمليات في هاليارد المحترمين،\nتحية طيبة وبعد،\n\nفيما يلي حالة الشحنات الثلاث لهذا الأسبوع:\n\n- HF-2291: أخضر - على متن السفينة منذ يوم السبت، ولا يلزم أي إجراء.\n- HF-2304: أصفر - في انتظار قائمة التعبئة من العميل.\n- HF-2310: أحمر - محتجزة في الميناء منذ يوم الاثنين 4 يناير 2027 بسبب فقدان ختمين.\n\nالشحنة HF-2310 هي الأكثر إلحاحاً. يرجى أن يتصل أحدكم بمكتب الميناء اليوم قبل الساعة 2 ظهراً، وأن يسأل عما يلزم للإفراج عنها. كما أرجو الرد على هذه الرسالة باسم من سيتولى الاتصال حتى لا يتكرر.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nديبا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تقرير الشحنات الأسبوعي - وحدة حمرا تبا اتصال اليوم</subject>\n<body>\nهلا مكتب العمليات في هاليارد،\n\nهذي حالة الشحنات الثلاث لهالأسبوع:\n\n- HF-2291: أخضر - على السفينة من يوم السبت، ومب محتاجة شي.\n- HF-2304: أصفر - تتريا الباكينج ليست من العميل.\n- HF-2310: أحمر - موقفة في الميناء من يوم الاثنين 4 يناير 2027 لأن في سيلين ناقصين.\n\nأهم وحدة الحين HF-2310. أبا حد منكم يتصل بمكتب الميناء اليوم قبل الساعة 2 الظهر، ويسألهم شو يبون منا عسب يفكونها. وردوا على هالإيميل باسم اللي بيتصل، عسب ما نتصل مرتين.\n\nتسلمون،\nديبا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>taqreer al shipments al esboo3i - wa7da 7amra taba etisaal al yoom</subject>\n<body>\nhala Halyard operations desk,\n\nhaathi 7aalat al shipments al thalaath 7ag hal esboo3:\n\n- HF-2291: a5'9ar - 3ala al safeena men yoom al sabt, w mob me7taaya shay.\n- HF-2304: a9far - tetrayya al packing list men al customer.\n- HF-2310: a7mar - mwaggafa fel port men yoom al ethnain 4 January 2027 la2an fee two seals naag9een.\n\naham wa7da al7een HF-2310. aba 7ad menkom yeta9el b maktab al port al yoom gabel 2 PM, w yes2alhom shoo yaboon menna 3asab yefekkoonha. w reddo 3ala hal email b esem elli byeta9el, 3asab ma neta9el marratain.\n\nteslamoon,\nDeepa\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ weekly report حق الشحنات - وحدة red تبا اتصال اليوم</subject>\n<body>\nهلا مكتب العمليات في هاليارد،\n\nهذا الـ status حق الـ 3 shipments لهالأسبوع:\n\n- HF-2291: green - على السفينة من يوم السبت، no action needed.\n- HF-2304: amber - تتريا الـ packing list من الـ customer.\n- HF-2310: red - موقفة في الـ port من يوم الاثنين 4 January 2027 لأن في two seals ناقصين.\n\nالـ urgent الحين هي HF-2310. أبا حد منكم يتصل بالـ port office اليوم قبل 2 PM، ويسألهم شو يبون منا عسب يسوون لها release. وردوا على هالـ email باسم اللي بيتصل، عسب ما نتصل مرتين.\n\nThanks,\nديبا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.054193,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHoi2caKCp7kr1Mc4mCM",
+   "seconds": 20.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 568,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2531
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h723",
+ "label": "hard_clean",
+ "message_sha256": "49799deb196d57ea4466cc48c9ecb78b400961f769a3cd7be6aefd497fe73bdd",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:09+00:00"
+}

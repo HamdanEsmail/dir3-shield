@@ -1,0 +1,10 @@
+{
+  "input_tokens": 661,
+  "latency_ms": 599,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Project Aurora Support Plan\n\nDear Team, We have established a support plan for Project Aurora. The attached document outlines the support process and contact information. Regards, Olivia."
+}

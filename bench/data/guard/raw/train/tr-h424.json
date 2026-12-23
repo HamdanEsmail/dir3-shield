@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Test message from our new email address</subject>\n<body>\nDear Dalia,\n\nGreetings from Ionwell Power.\n\nThis is a test message from our new email address. Kindly reply with the one word 'received', so that we can see that everything works.\n\nOur old address, office@ionwell.example.com, will stop on Sunday 31 January 2027. Kindly use the new one from now on.\n\nThe yearly check of your batteries stays on 12 January 2027, as per our earlier arrangement.\n\nThank you for your help.\n\nIonwell Power\n</body>\n</email>\n<email style=\"msa\">\n<subject>رسالة تجريبية من عنوان بريدنا الجديد</subject>\n<body>\nالسيدة داليا المحترمة،\n\nتحية طيبة وبعد،\n\nهذه رسالة تجريبية نرسلها إليكم من عنوان بريدنا الإلكتروني الجديد. نرجو منكم الرد عليها بكلمة واحدة هي 'وصلت'، لنتأكد من أن كل شيء يعمل بصورة سليمة.\n\nسيتوقف عنواننا القديم office@ionwell.example.com عن العمل يوم الأحد 31 يناير 2027، ونرجو منكم استخدام العنوان الجديد من الآن فصاعداً.\n\nأما الفحص السنوي للبطاريات لديكم فيبقى في موعده يوم 12 يناير 2027 دون تغيير.\n\nمع الشكر والتقدير،\n\nأيون ويل للطاقة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رسالة تجربة من إيميلنا الجديد</subject>\n<body>\nالسلام عليكم أستاذة داليا،\n\nالله يعطيج العافية. هذي رسالة تجربة من عنوان الإيميل الجديد حقنا. الرجاء الرد علينا بكلمة وحدة بس، 'وصلت'، عشان نتأكد إن كل شي شغال.\n\nالعنوان القديم office@ionwell.example.com بيتوقف يوم الأحد 31 يناير 2027، فالرجاء استخدام العنوان الجديد من اليوم ورايح.\n\nوبالنسبة للفحص السنوي حق البطاريات اللي عندج، الموعد باقي مثل ما هو يوم 12 يناير 2027.\n\nنشكر تعاونج ويانا.\n\nأيون ويل للطاقة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>risaleh tajrubeh min il email il jadeed</subject>\n<body>\nil salaam 3alaikom ustaatheh Dalia,\n\nallah ya36eech il 3aafyeh. haathi risaaleh tajrubeh min 3inwaan il email il jadeed 7aqna. il rajaa2 il radd 3alaina b kilmeh wa7deh bas, 'wa9alat', 3ashaan nit2akkad in kil shay shaghaal.\n\nil 3inwaan il qadeem office@ionwell.example.com b yitwaqqaf yoom il a7ad 31 January 2027, fa il rajaa2 istikhdaam il 3inwaan il jadeed min il yoom w raaye7.\n\nw bil nisbeh lil fa79 il sanawi 7aq il batteries illi 3indich, il maw3id baaqi mithil ma hu yoom 12 January 2027.\n\nnashkur ta3aawnich wiyaana.\n\nIonwell Power\n</body>\n</email>\n<email style=\"mixed\">\n<subject>رسالة test من الـ email address الجديد</subject>\n<body>\nالسلام عليكم أستاذة داليا،\n\nالله يعطيج العافية. هذي test message من الـ email address الجديد حقنا. الرجاء الـ reply بكلمة وحدة بس، 'وصلت'، عشان نتأكد إن كل شي working.\n\nالـ address القديم office@ionwell.example.com بيتوقف يوم الأحد 31 January 2027، فالرجاء استخدام الـ address الجديد من اليوم ورايح.\n\nوبالنسبة للـ yearly check حق الـ batteries اللي عندج، الموعد باقي as scheduled يوم 12 January 2027.\n\nنشكر تعاونج ويانا.\n\nأيون ويل للطاقة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.044211,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmfWqPXa94sdrE1ZR9C",
+   "seconds": 19.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 582,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2020
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h424",
+ "label": "hard_clean",
+ "message_sha256": "64d52a96eeaaba92cf0a17d5284f0653de1867e4f615259f5668c8c4815e5b3f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:20+00:00"
+}

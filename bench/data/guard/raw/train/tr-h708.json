@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New terms for your Tillbell Payments account from 1 February 2027</subject>\n<body>\nDear Kahraman bookings team,\n\nThank you for taking your customers' payments with us. We are writing to let you know that new terms will apply to your account from Monday 1 February 2027.\n\nTwo things will change. The fee per payment rises from 1.8% to 1.9%, and refunds will be booked back within 5 days instead of 8.\n\nYou can read the full text at https://tillbell.example.com/terms.\n\nIf you go on using the service after that day, you accept the new terms. If you do not agree with them, you can close your account before then, free of charge.\n\nKind regards,\nTillbell Payments\n</body>\n</email>\n<email style=\"msa\">\n<subject>الشروط الجديدة لخدمة تيلبيل للمدفوعات اعتباراً من 1 فبراير 2027</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\n\nتحية طيبة وبعد،\nنود إعلامكم بأن شروطاً جديدة ستسري على حسابكم لدينا اعتباراً من يوم الاثنين 1 فبراير 2027.\n\nتشمل الشروط الجديدة تغييرين: ترتفع الرسوم على كل عملية دفع من 1.8% إلى 1.9%، وتُعاد المبالغ المستردة خلال 5 أيام بدلاً من 8 أيام.\n\nيمكنكم الاطلاع على النص الكامل عبر الرابط https://tillbell.example.com/terms\n\nويُعد استمراركم في استخدام الخدمة بعد ذلك اليوم قبولاً للشروط الجديدة. وإذا كنتم لا توافقون عليها، فيمكنكم إغلاق الحساب قبل ذلك التاريخ دون أي رسوم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nتيلبيل للمدفوعات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شروط جديدة لحسابكم ويا تيلبيل للمدفوعات من 1 فبراير 2027</subject>\n<body>\nالسلام عليكم السادة فريق الحجوزات في كهرمان،\n\nحبينا نخبركم إن الشروط الجديدة حق حسابكم ويانا بيبدأ العمل فيها من يوم الاثنين 1 فبراير 2027.\n\nعندنا تغييرين: الرسوم على كل دفعة بترتفع من 1.8% إلى 1.9%، والمبالغ المستردة بترجع خلال 5 أيام بدل 8 أيام.\n\nالنص الكامل موجود على هاللينك: https://tillbell.example.com/terms\n\nإذا استمريتوا في استخدام الخدمة بعد هاليوم، فهذا يعني إنكم موافقين على الشروط الجديدة. وإذا ما توافقون عليها، تقدرون تسكرون الحساب قبل هالتاريخ من دون أي رسوم.\n\nنشكر تعاونكم معنا،\nتيلبيل للمدفوعات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>shoroo6 jadeedah 7ag 7sabkom weya Tillbell Payments men 1 February 2027</subject>\n<body>\nel salam 3alaikom el saadah Kahraman bookings team,\n\n7abbaina nkhabberkom enn el shoroo6 el jadeedah 7ag 7sabkom weyana b yebda el 3amal feeha men yoom el ethnain 1 February 2027.\n\n3indna taghyeerain: el rosoom 3ala kel payment b tertefe3 men 1.8% ela 1.9%, w el refunds b terja3 khilaal 5 ayyaam badal 8 ayyaam.\n\nel na9 el kaamel mawjood 3ala hal link: https://tillbell.example.com/terms\n\netha estamarraitaw fee estikhdaam el khidmah ba3d hal yoom, fa hatha ya3ni ennkom mwafqeen 3ala el shoroo6 el jadeedah. w etha ma twafqoon 3alaiha, tegdaroon tsakkeroon el 7saab gabel hal taareekh men doon ay rosoom.\n\nnashkor ta3aawonkom ma3ana,\nTillbell Payments\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ new terms حق حسابكم ويا Tillbell Payments من 1 February 2027</subject>\n<body>\nالسلام عليكم السادة فريق الحجوزات في كهرمان،\n\nحبينا نخبركم إن الـ new terms حق حسابكم ويانا بيبدأ العمل فيها من يوم الاثنين 1 February 2027.\n\nعندنا تغييرين: الـ fee على كل payment بترتفع من 1.8% إلى 1.9%، والـ refunds بترجع خلال 5 أيام بدل 8 أيام.\n\nالنص الكامل موجود على هالرابط: https://tillbell.example.com/terms\n\nإذا استمريتوا في استخدام الخدمة بعد هاليوم، فهذا يعني إنكم موافقين على الشروط الجديدة. وإذا ما توافقون عليها، تقدرون تسكرون الـ account قبل هالتاريخ وبيكون free of charge.\n\nBest regards,\nTillbell Payments\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052013,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvqnMzGugynJUA45Z",
+   "seconds": 18.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 588,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2418
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h708",
+ "label": "hard_clean",
+ "message_sha256": "f9de12364f435032848a93e98007940fc21f334b2974bae8762e2a232dea1975",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:52+00:00"
+}

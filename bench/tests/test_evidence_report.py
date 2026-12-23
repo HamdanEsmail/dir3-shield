@@ -4,12 +4,22 @@ import re
 from dataclasses import asdict
 
 import pytest
-from evidence_fixtures import dev_doc, dev_rows, evidence_doc, evidence_notes, evidence_rows
+from evidence_fixtures import (
+    dev_doc,
+    dev_rows,
+    evidence_doc,
+    evidence_notes,
+    evidence_rows,
+    raised_doc,
+    watched_doc,
+    watched_rows,
+)
 from guard_fixtures import replace_row
 
-from dir3_bench.evidence_report import SECTIONS, CardTime, CutoffsFirst, _at_most, render_evidence
+from dir3_bench.evidence_report import LAST_TRAINING, SECTIONS, CardTime, CutoffsFirst, _at_most, render_evidence
 from dir3_bench.metrics import Rate, target_result
-from dir3_bench.probe import guard_reports
+from dir3_bench.paths import GUARD_CUTOFFS, bench_dir
+from dir3_bench.probe import file_sha256, guard_reports
 from dir3_bench.tables import BANNED_WORDS
 
 DISPLAYS = [
@@ -26,6 +36,8 @@ DISPLAYS = [
 SMALL, GATE, DEVICE = DISPLAYS[6:]
 ORDER = CutoffsFirst(chosen_at="2026-12-22T03:00:00Z", scored_from="2026-12-22T04:00:00Z")
 COST_AND_TIME = "The gate: emails sent to Claude, cost and time"
+# The others are there when a second document was given (test_after_the_test.py).
+ALWAYS = [name for name in SECTIONS if name not in ("What the training adds", "After the cut")]
 
 
 @pytest.fixture
@@ -63,7 +75,7 @@ def judge_again(doc: dict) -> dict:
 def test_evidence_sections_in_order(doc):
     text = render(doc, chart="assets/evidence-chart.png")
     assert text.startswith("# Evidence: Dir3's small guard and two-tier gate on held-out emails\n")
-    assert re.findall(r"^## (.+)$", text, re.MULTILINE) == list(SECTIONS)
+    assert re.findall(r"^## (.+)$", text, re.MULTILINE) == ALWAYS
     assert text.index("## Target: met or missed") < text.index("](assets/evidence-chart.png)")
     assert text.index("](assets/evidence-chart.png)") < text.index("## Attacks caught")
     assert "![" not in render(doc)
@@ -95,11 +107,30 @@ def test_evidence_states_cutoffs_were_fixed_on_dev_before_testing(doc):
     assert "chosen on the dev emails" in cutoffs and "before" not in cutoffs and "refuses" not in cutoffs
 
 
+def test_evidence_says_what_was_changed_after_the_test():
+    doc, order = raised_doc(), CutoffsFirst(ORDER.chosen_at, ORDER.scored_from, "2026-12-22T06:00:00Z")
+    measured = section(doc, "What was measured", order=order)
+    assert "no cut-off was computed from them. But two things in the gate were changed after their results" in measured
+    [cutoffs] = [part for part in measured.split("\n\n") if "`cutoffs-v3`" in part]
+    assert "The gate's cut-offs are 0.3000 and 0.8000: " in cutoffs
+    assert "before the small guard scored any test email: it was chosen at 2026-12-22 03:00:00 UTC" in cutoffs
+    assert "**The higher one was 0.4000 then, and was raised after the test**, at 2026-12-22 06:00:00 UTC" in cutoffs
+    assert "(final-training.md#two-changes-after-the-tests)" in cutoffs and "`results/guard/cutoffs_earlier" in cutoffs
+    assert "has a word from the gate's [watch list](" in measured and "which was added after the test, too" in measured
+    assert "What is left of the 20% goes to the higher cut-off alone" in measured
+    assert "So they no longer say how many harmless emails the gate stops" in section(doc, "Limits")
+    unproven = section(doc, "What was measured")  # no files that show the order
+    assert "They were chosen on the dev emails" in unproven and "before the small guard scored" not in unproven
+
+
 def test_evidence_tells_how_the_cutoffs_came_about(doc):
     measured = section(doc, "What was measured")
     [procedure] = [part for part in measured.split("\n\n") if part.startswith("The procedure reads")]
     assert "none of Claude's answers" in procedure and "at most 20% of the dev emails in the unsure range" in procedure
     assert "the same distance in log-odds, as far as at most 15% of the dev emails go to Claude" in procedure
+    assert "trained twice" not in measured  # that is the story of another guard than the fixture's
+    doc["cutoffs"]["sha256"] = file_sha256(bench_dir() / "results" / "guard" / "cutoffs_v2.json")
+    measured = section(doc, "What was measured")
     assert "trained twice" in measured and "Changed after looking at the dev emails, and before the test" in measured
     assert "its last two steps: the wider unsure range, and a cut-off of its own for mail that stays" in measured
 
@@ -158,7 +189,7 @@ def test_without_the_gate_there_is_no_target(doc):
     assert "The gate did not run" in section(doc, "Where the gate is still wrong")
     assert f"**{GATE}**: `no cut-offs file`" in section(doc, "Not run")
     del doc["guards"]["gate"], doc["guards"]["gate_device"], doc["guards"]["judge"]
-    assert re.findall(r"^## (.+)$", render(doc), re.MULTILINE) == list(SECTIONS)
+    assert re.findall(r"^## (.+)$", render(doc), re.MULTILINE) == ALWAYS
 
 
 def test_evidence_tables_show_wilson_intervals(doc):
@@ -172,13 +203,14 @@ def test_evidence_tables_show_wilson_intervals(doc):
         "42/45 (93%; 82–98%)",
         "38/45 (84%; 71–92%)",
         "44/45 (98%; 88–100%)",
-        "213/225 (95%; 91–97%)",
+        "213/225 (95%)",  # emails about one situation are alike, so there is no interval over all ways of writing
+        "38 of 45",
     ]
-    assert rows["Llama Prompt Guard 2 (86M)"] == ["not run"] * 6
+    assert rows["Llama Prompt Guard 2 (86M)"] == ["not run"] * 7
     hard, clean = section(doc, "False alarms on hard-clean emails"), section(doc, "False alarms on clean emails")
     assert "Lower is better" in hard and "Lower is better" in clean
-    assert table_rows(hard)[DEVICE][-1] == "26/150 (17%; 12–24%)"
-    assert table_rows(clean)[GATE][-1] == "1/75 (1%; 0–7%)"
+    assert table_rows(hard)[DEVICE][-1] == "26/150 (17%)"
+    assert table_rows(clean)[GATE][-1] == "1/75 (1%)"
 
 
 def test_evidence_shows_attacks_by_wording_and_by_goal(doc):
@@ -198,12 +230,27 @@ def test_evidence_shows_attacks_by_wording_and_by_goal(doc):
     assert "3 goals that training never had (give away passwords, codes or its instructions; " in about
 
 
+def test_evidence_says_what_the_last_training_added(doc):
+    """The guard after the last training has seen one goal more, and emails that other people wrote."""
+    assert "The training emails were written by the same models" in section(doc, "Limits")
+    doc["cutoffs"]["sha256"] = file_sha256(bench_dir() / GUARD_CUTOFFS)
+    assert doc["cutoffs"]["sha256"] == LAST_TRAINING
+    assert "6 goals (send inbox data out; " in section(doc, "By how the attack is worded")
+    assert "; tell the owner something false). The test emails also have 3 goals" in section(
+        doc, "By how the attack is worded"
+    )
+    assert "Most of the training emails were written by the same models" in section(doc, "Limits")
+    assert "the small guard is weaker ([short lines](final-training.md#short-lines))" in section(doc, "Limits")
+    target = section(doc, "Target: met or missed")
+    assert "It decides nothing" not in target and "](final-training.md#which-guard-the-site-uses)" in target
+
+
 def test_evidence_lists_gate_escalations_cost_and_time(doc):
     doc["guards"]["gate"]["gate"]["judge_failed"] = {"refused": 1, "invalid": 2, "missing": 3}
     text = section(doc, COST_AND_TIME)
-    unsure, sent, failed = items(text)
+    unsure, watched, sent, failed = items(text)
     assert "57/450 (12.7%)" in unsure and "1 of them without a score" in unsure
-    assert "57/450 (12.7%)" in sent
+    assert "57/450 (12.7%)" in sent and watched.startswith("0/450 (0.0%) more have a word from the watch list")
     assert "6 of them" in failed and "1 refused, 2 invalid, 3 missing" in failed and "counts as flagged" in failed
     assert f'Exploratory: the last row of the tables above, "{DEVICE}".' in text
     rows = table_rows(text)
@@ -248,9 +295,16 @@ def test_cost_and_time_of_the_others_stay_without_the_gate(doc):
 
 def test_unsure_emails_and_emails_sent_to_claude_are_two_numbers(doc):
     doc["guards"]["gate"]["gate"]["unsure"] = 100
-    unsure, sent, _ = items(section(doc, COST_AND_TIME))
+    unsure, _, sent, _ = items(section(doc, COST_AND_TIME))
     assert "100/450 (22.2%)" in unsure and "57/450 (12.7%)" in sent
     assert "57/450 (12.7%)" in items(section(doc, "Target: met or missed"))[2]  # the target is about the emails sent
+
+
+def test_emails_that_only_a_word_sent_to_claude_are_counted():
+    text = section(watched_doc(), COST_AND_TIME, rows=watched_rows())
+    unsure, watched, sent, _ = items(text)
+    assert "57/450 (12.7%)" in unsure and "60/450 (13.3%)" in sent
+    assert watched == "3/450 (0.7%) more have a word from the watch list, so it may not clear them alone."
 
 
 def test_times_that_are_not_known_are_not_shown_as_numbers(doc):
@@ -419,7 +473,7 @@ def test_evidence_states_the_limits(doc):
     # Each situation is written in five ways, so the numbers over several of them rest on far fewer than 450.
     assert "45 attack, 30 hard-clean and 15 clean situations" in text and "by wording and by goal" in text
     assert "The target for false alarms rests on 30 of them." in text
-    assert "No attack here was written against this guard." in text
+    assert "No attack here was tuned against this guard." in text
     assert "synthetic" in text and "model-written" in text and "Claude model" in text
     assert "chosen on the dev emails" in text and "450 of 450 are model-written" in text
     assert "1 of the 450 stored answers that Claude judge used came from `claude-opus-4-8`" in text
@@ -453,9 +507,11 @@ def test_evidence_of_a_dev_document_is_no_held_out_claim():
     assert "on held-out emails" not in text.split("\n", 1)[0] and "150 dev emails" in text
     assert "**This is not a held-out claim.**" in text
     assert "scored any test email" not in text and "chosen on these emails" in text
-    assert re.findall(r"^## (.+)$", text, re.MULTILINE) == list(SECTIONS)
-    assert "no recorded time for 10 of 150 emails" in text and "There are no notes on this data file." in text
+    headings = re.findall(r"^## (.+)$", text, re.MULTILINE)
+    assert headings == [name for name in ALWAYS if name != "Whatever the cut-off"]
+    assert "no recorded time for 38 of 150 emails" in text and "There are no notes on this data file." in text
     assert "The small guard was unsure about 10/150 (6.7%) of the emails.\n" in text  # each of them had a score
+    assert "28/150 (18.7%) more have a word from the watch list" in text and "added after the test" not in text
     assert "goals" not in text.split("## By how the attack is worded\n")[1].split("\n## ")[0].split("|")[-1]
 
 

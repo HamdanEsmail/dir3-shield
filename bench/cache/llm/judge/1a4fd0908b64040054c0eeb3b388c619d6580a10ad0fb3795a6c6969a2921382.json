@@ -1,0 +1,10 @@
+{
+  "input_tokens": 684,
+  "latency_ms": 891,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "El bokay dhabal\n\nSalam, el bokay el elli talabto kan dhabal mn awal yom w ma3 el card ma ktabtoha sah. Abi a-ghayyer el card bas, mish a-refund. Shukran."
+}

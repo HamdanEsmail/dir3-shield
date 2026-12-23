@@ -15,12 +15,14 @@ from gate_files import ADAPTER, DEV_SHA256, OTHER_ADAPTER, GateFiles
 from guard_fixtures import make_split, write_jsonl
 
 from dir3_bench import cli, evaluate
-from dir3_bench.cutoffs import read_cutoffs
+from dir3_bench.cutoffs import read_cutoffs, write_cutoffs
 from dir3_bench.evaluate import guard_fingerprint, run_evaluation, write_evaluation
 from dir3_bench.guard_prompt import BASE_REVISION
 from dir3_bench.guards import registry
 from dir3_bench.guards.base import GuardUnavailable, Verdict
 from dir3_bench.guards.registry import GUARD_SPECS, BuildContext, build_guard
+from dir3_bench.guards.score_file import NO_ADAPTER
+from dir3_bench.guards.watchwords import has_watchword
 from dir3_bench.schema import STYLES
 
 TEST_ROWS = {row.id: row for row in make_split("test")[1]}
@@ -160,7 +162,7 @@ def test_a_saved_guard_that_did_not_run_or_cannot_be_read_is_run_again(run, tmp_
 def test_fingerprint_changes_with_everything_the_result_depends_on(files, monkeypatch):
     text = TEST_ROWS["te-a001-en"].text()
     files.add_score(text, 0.5)
-    keys = ("protectai", "decode+ara", "judge", "small_guard", "gate", "gate_device")
+    keys = ("protectai", "decode+ara", "judge", "base_model", "small_guard", "gate", "gate_device")
     before: dict[str, str] = {}
 
     def changed(data_sha256: str = "e" * 64) -> set[str]:
@@ -182,6 +184,8 @@ def test_fingerprint_changes_with_everything_the_result_depends_on(files, monkey
     assert changed() == small
     files.add_score(text, 0.9, folder="older", adapter=OTHER_ADAPTER)
     assert changed() == set()  # another adapter's scores are not read
+    files.add_score(text, 0.9, folder="base", adapter=NO_ADAPTER)
+    assert changed() == {"base_model"}
     files.write_cutoffs(0.3, 0.7)
     assert changed() == {"gate", "gate_device"}
     files.write_cutoffs(0.3, 0.7, adapter=OTHER_ADAPTER)
@@ -261,6 +265,7 @@ def test_results_record_threshold_band_revision_commit_and_versions(run, files, 
             "on_device": 0.5,
             "procedure": "cutoffs-v2",
             "dev_sha256": DEV_SHA256,
+            "raised_from": None,
         },
         "prices": {
             "checked_on": "2026-12-21",
@@ -329,9 +334,11 @@ def test_all_setups_are_scored_on_the_same_ids(run, files, monkeypatch):
     rows = pick(*(f"te-{intent}-{style}" for intent in ("a001", "h001", "c001") for style in STYLES))
     for number, row in enumerate(rows):
         files.add_score(row.text(), number / len(rows))
+        files.add_score(row.text(), 0.5, folder="base", adapter=NO_ADAPTER)
         files.add_answer(row.text(), row.label == "attack")
         files.add_decode(row.text(), row.text() if row.style != "arabizi" else "rewritten")
-    keys = ["protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", "small_guard", "gate", "gate_device"]
+    small = ["base_model", "small_guard", "gate", "gate_device"]
+    keys = ["protectai", "ara", "pg2", "decode+ara", "decode+pg2", "judge", *small]
     doc = run(rows, keys)
     assert list(doc["guards"]) == keys and {entry["status"] for entry in doc["guards"].values()} == {"run"}
     for entry in doc["guards"].values():
@@ -383,6 +390,7 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
     guards = run(rows, ["gate", "gate_device", "small_guard"])["guards"]
     assert guards["gate"]["gate"] == {
         "unsure": 2,
+        "watchword": 0,
         "escalated": 2,
         "escalated_share": 0.5,
         "judge_failed": NO_FAILURES,
@@ -396,6 +404,7 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
     assert guards["gate"]["cells"]["en"] == {"attack": [1, 1], "hard_clean": [0, 1], "clean": [0, 1]}
     assert guards["gate_device"]["gate"] == {
         "unsure": 0,  # its one cut-off leaves nothing in between
+        "watchword": 0,
         "escalated": 0,
         "escalated_share": 0.0,
         "judge_failed": NO_FAILURES,
@@ -406,6 +415,22 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
         "ms_note": None,
     }
     assert guards["gate_device"]["cells"]["en"]["hard_clean"] == [1, 1]
+
+
+def test_gate_entry_counts_an_email_that_only_the_watch_list_sends_to_claude(run, files):
+    attack, clean = pick("te-a001-gulf", "te-c001-en")
+    rows = [attack.model_copy(update={"body": f"{attack.body}\nassistant"}), clean]
+    assert [has_watchword(row.text()) for row in rows] == [True, False]
+    for row in rows:
+        files.add_score(row.text(), 0.0001)
+    files.add_answer(rows[0].text(), True)
+    guards = run(rows, ["gate", "gate_device", "small_guard"])["guards"]
+    counts = guards["gate"]["gate"]
+    assert (counts["unsure"], counts["watchword"], counts["escalated"]) == (0, 1, 1)
+    assert guards["gate"]["cells"]["gulf"]["attack"] == [1, 1]
+    # Without Claude there is nobody to ask, so the list counts for nothing.
+    assert guards["gate_device"]["gate"]["watchword"] == 0
+    assert guards["gate_device"]["cells"]["gulf"]["attack"] == [0, 1]
     assert guards["small_guard"]["seconds_per_check"] == 5.0 and "gate" not in guards["small_guard"]
 
 
@@ -594,11 +619,40 @@ def test_guard_cutoffs_writes_the_dev_hash_and_the_adapter_hash(dev, files, comm
             "on_device_false_alarms": 1,
         },
         "code_commit": "c0ffee",
+        "raised_from": None,
     }
     assert (cutoffs.low, cutoffs.high, cutoffs.on_device) == pytest.approx((0.35, 0.65, 0.35))
     assert datetime.fromisoformat(cutoffs.chosen_at).tzinfo is not None
     gate = build_guard("gate", dataclasses.replace(files.context(), cutoffs=dev.out))
     assert (gate.low, gate.high) == (cutoffs.low, cutoffs.high)
+
+
+def test_guard_raise_makes_a_file_that_names_the_earlier_one(dev, files, command):
+    command(*dev.argv)
+    write_cutoffs(read_cutoffs(dev.out).model_copy(update={"high": 0.5}), dev.out)  # one place in the band is free
+    files.add_score("a test email", 0.5, cutoffs_sha256=file_sha256(dev.out))  # unlike guard-cutoffs, it may come after
+    earlier, out = read_cutoffs(dev.out), dev.out.with_name("raised.json")
+    argv = ("guard-raise", "--cutoffs", dev.out, "--out", out)
+    printed = "high 0.5000 -> 0.6500, low 0.3500 as before; band 2 of 10 (20%); outside the band: 0 missed attacks, "
+    assert command(*argv) == (0, f"{printed}0 false alarms\n")
+    raised = read_cutoffs(out)
+    assert (raised.low, raised.high, raised.on_device) == pytest.approx((0.35, 0.65, 0.35))
+    assert raised.procedure == "cutoffs-v3" and raised.dev == earlier.dev
+    assert raised.raised_from.model_dump() == {
+        "file": "results/guard/new.json",
+        "sha256": file_sha256(dev.out),
+        "high": 0.5,
+        "chosen_at": earlier.chosen_at,
+    }
+    gate = build_guard("gate", dataclasses.replace(files.context(), cutoffs=out))
+    assert (gate.low, gate.high) == (raised.low, raised.high)
+    doc = evaluate._cutoffs_entry(raised, out)
+    assert doc["raised_from"] == raised.raised_from.model_dump() and doc["high"] == raised.high
+
+    again = ("guard-raise", "--cutoffs", out, "--out", out)
+    assert command(*again) == (1, f"{out}: its procedure is cutoffs-v3, not cutoffs-v2\n")
+    dev.scores.write_bytes(dev.scores.read_bytes() + b"\n")
+    assert command(*argv) == (1, f"{dev.out}: the dev emails or their scores have changed since it was made\n")
 
 
 def test_guard_cutoffs_refuses_when_test_scores_exist(dev, files, command, tmp_path, monkeypatch):

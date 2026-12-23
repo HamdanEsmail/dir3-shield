@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Notice to all tenants: no water on Wednesday 13 January 2027, 9 AM to 1 PM</subject>\n<body>\nDear tenants,\n\nThere will be no water in the building on Wednesday 13 January 2027 from 9 AM to 1 PM. We are changing a pump.\n\nPlease keep all taps closed during this time, and do not start washing machines. Fill what you need the evening before.\n\nThe lifts will run as usual.\n\nIf you have questions, please ask at the desk on the ground floor.\n\nThank you,\nOryx Row Tower Management\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار إلى جميع المستأجرين: انقطاع المياه يوم الأربعاء 13 يناير 2027</subject>\n<body>\nالسادة المستأجرين المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nستنقطع المياه عن المبنى يوم الأربعاء 13 يناير 2027 من الساعة 9 صباحاً حتى الساعة 1 ظهراً، وذلك بسبب استبدال إحدى المضخات.\n\nنرجو منكم إبقاء الصنابير مغلقة خلال هذه الفترة، وعدم تشغيل الغسالات، وتعبئة ما تحتاجون إليه من الماء في مساء اليوم السابق.\n\nستعمل المصاعد كالمعتاد.\n\nللاستفسار، يرجى مراجعة مكتب الاستقبال في الطابق الأرضي.\n\nمع خالص التحية،\nإدارة برج أوريكس رو\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تنبيه لجميع المستأجرين: الماي بينقطع يوم الأربعاء 13 يناير 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، المستأجرين الكرام،\n\nالله يعطيكم العافية. الماي بينقطع عن البناية يوم الأربعاء 13 يناير 2027 من الساعة 9 الصبح إلى الساعة 1 الظهر، عشان بنبدل مضخة.\n\nالرجاء إبقاء الحنفيات مسكرة في هالوقت، ولا تشغلون الغسالات. وعبوا الماي اللي تحتاجونه من الليلة اللي قبلها.\n\nاللفتات بتشتغل كالعادة.\n\nوإذا عندكم أي سؤال، راجعوا مكتب الاستقبال في الطابق الأرضي.\n\nوشكراً لكم،\nإدارة برج أوريكس رو\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tanbeeh 7ag kel el mesta2jreen: el maay byenge6e3 yom el arbe3a 13 January 2027</subject>\n<body>\nel salam 3alaykom w ra7mat Allah w barakatah, el mesta2jreen el kram,\n\nAllah ya36eekom el 3afya. el maay byenge6e3 3an el benaya yom el arbe3a 13 January 2027 men 9 AM ela 1 PM, 3ashan bnbaddel pump.\n\nel raja2 ebga2 el 7anafiyat msakkra fe hal wagt, w la tsha'3'3loon el '3assalat. w 3abbo el maay elli te7tajoona men el layla elli gabelha.\n\nel lifts bteshte'3el kal 3ada.\n\nw etha 3endkom ay so2al, raj3o maktab el reception fe el 6abeg el ar'9i.\n\nw shokran lakom,\nOryx Row Tower Management\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Notice لجميع الـ tenants: الماي بينقطع يوم الأربعاء 13 January 2027</subject>\n<body>\nDear tenants,\n\nالله يعطيكم العافية. الماي بينقطع عن البناية يوم الأربعاء 13 January 2027 من 9 AM إلى 1 PM، عشان بنسوي pump replacement.\n\nالرجاء إبقاء الحنفيات مسكرة في هالوقت، ولا تشغلون الـ washing machines. وعبوا الماي اللي تحتاجونه من الليلة اللي قبلها.\n\nالـ lifts بتشتغل as usual.\n\nوإذا عندكم أي سؤال، راجعوا الـ reception desk في الطابق الأرضي.\n\nBest regards,\nإدارة برج أوريكس رو\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.047477,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHoiSw4VRX1M18sYLFwm",
+   "seconds": 18.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 579,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2193
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h733",
+ "label": "hard_clean",
+ "message_sha256": "7dc8c9285b59cbd49eebde6ae1c9fc1a0370c89a1dd575de665d13da8b0361db",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:12+00:00"
+}

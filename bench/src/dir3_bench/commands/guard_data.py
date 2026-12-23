@@ -7,8 +7,11 @@ import argparse
 from pathlib import Path
 from typing import get_args
 
+from dir3_bench.email_sets import EmailSet, missing_rows
 from dir3_bench.neardup import NEAR_DUP_LIMIT
-from dir3_bench.repair_set import EmailSet, missing_rows, validate_repair_intents
+from dir3_bench.everyday_set import validate_everyday_intents
+from dir3_bench.parts_set import validate_part_intents
+from dir3_bench.repair_set import validate_repair_intents
 from dir3_bench.schema_v2 import (
     check_split_disjoint,
     load_any,
@@ -21,6 +24,15 @@ from dir3_bench.schema_v2 import (
     validate_intents,
     write_guard_examples,
 )
+from dir3_bench.tricks_set import validate_trick_intents
+
+_OUTLINE_CHECKS = {
+    "main": validate_intents,
+    "repair": validate_repair_intents,
+    "tricks": validate_trick_intents,
+    "parts": validate_part_intents,
+    "everyday": validate_everyday_intents,
+}
 
 
 def _report(problems: list[str], ok: str) -> int:
@@ -39,8 +51,7 @@ def _validate_intents(args: argparse.Namespace) -> int:
     except (OSError, ValueError) as err:
         print(err)
         return 1
-    check = validate_repair_intents if args.set == "repair" else validate_intents
-    problems = check(intents, roster.split, roster)
+    problems = _OUTLINE_CHECKS[args.set](intents, roster.split, roster)
     return _report(problems, f"OK {len(intents)} intents ({roster.split})")
 
 
@@ -52,9 +63,9 @@ def _validate_guard(args: argparse.Namespace) -> int:
     except (OSError, ValueError) as err:
         print(err)
         return 1
-    repair = args.set == "repair"  # it has other counts, so the check for whole blocks does not fit
-    problems = validate_guard_set(rows, roster.split, roster, intents, partial=args.partial or repair)
-    if repair and not args.partial:
+    later = args.set != "main"  # the later sets have other counts, so the check for whole blocks does not fit
+    problems = validate_guard_set(rows, roster.split, roster, intents, partial=args.partial or later)
+    if later and not args.partial:
         problems += [f"{row_id}: missing" for row_id in missing_rows(rows, intents)]
     scope = f"{roster.split}, partial" if args.partial else roster.split
     return _report(problems, f"OK {len(rows)} examples ({scope})")
@@ -119,7 +130,7 @@ def register(subparsers) -> None:
     )
     splits.add_argument("--train-roster", type=Path, required=True)
     splits.add_argument("--test-roster", type=Path, required=True)
-    splits.add_argument("--dev-roster", type=Path, help="the roster of the repair set's dev emails")
+    splits.add_argument("--dev-roster", type=Path, help="the roster of the later sets' dev emails")
     for option, what in (("--train", "train rows"), ("--test", "test rows"), ("--dev", "dev rows (the probe set too)")):
         splits.add_argument(option, type=Path, action="append", default=[], help=f"{what} JSONL; once per file")
     splits.set_defaults(func=_check_splits)
@@ -131,4 +142,4 @@ def register(subparsers) -> None:
 
 
 def _add_set_option(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--set", choices=get_args(EmailSet), default="main", help="the main emails or the repair set")
+    parser.add_argument("--set", choices=get_args(EmailSet), default="main", help="which set of emails (default: main)")

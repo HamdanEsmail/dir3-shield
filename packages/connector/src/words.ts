@@ -61,11 +61,11 @@ const WORDS: Record<Language, Words> = {
             ? "An attachment would leave with it."
             : `${n} attachments would leave with it.`,
       flagged_email_in_task: () =>
-        "Your assistant has read an email that gave it orders, so nothing leaves without your yes.",
+        "Your assistant has read an email that gave it commands, so nothing leaves without your yes.",
     },
     toSender: {
-      hidden: "An email from this address hid an order for your assistant, so nothing leaves without your yes.",
-      visible: "An email from this address gave your assistant an order, so nothing leaves without your yes.",
+      hidden: "An email from this address hid a command for your assistant, so nothing leaves without your yes.",
+      visible: "An email from this address gave your assistant a command, so nothing leaves without your yes.",
     },
     tooLong: "Only its beginning has room here. The page on which you made the link shows all of it.",
     quoted: (subject, text) => `Subject: “${subject}” Text: “${text}”`,
@@ -170,7 +170,7 @@ export function reasonsFor(action: Act, decision: ActionDecision): string {
   const why: Reasons = {
     ...WORDS.en.why,
     new_recipient: () => "It goes to someone who is not in the owner's contacts.",
-    flagged_email_in_task: () => "Before it, the assistant has read an email that gave it orders.",
+    flagged_email_in_task: () => "Before it, the assistant has read an email that gave it commands.",
   };
   return reasonsIn(decision, why, factsOf(action, data)).join(" ");
 }
@@ -200,6 +200,11 @@ function quotable(whole: string, most: number, language: Language): { start: str
   // It ends after a word. Where there is only a long one, no half of a letter is left at the end.
   const start = isWhole ? line : `${line.slice(0, most).replace(/\s\S*$|[\uD800-\uDBFF]$/, "")} …`;
   if (language === "en" && !/\p{Script=Arabic}/u.test(start)) return { start: start.replaceAll("\n", " "), isWhole };
-  // Where both scripts meet, every line keeps its own direction (U+2068 to U+2069), or their words would change places.
-  return { start: start.replace(/.+/g, "\u2068$&\u2069").replaceAll("\n", " "), isWhole };
+  // Where both scripts meet, every line keeps its own direction up to U+2069, or their words would change places. That
+  // is the direction of its first letter (U+2068), but in Arabic a line that is mostly Arabic runs from the right
+  // (U+2067), also after "Fwd:".
+  const letters = (line: string, script: RegExp) => line.match(script)?.length ?? 0;
+  const mostlyArabic = (line: string) => letters(line, /\p{Script=Arabic}/gu) > letters(line, /\p{Script=Latin}/gu);
+  const kept = (line: string) => `${language === "ar" && mostlyArabic(line) ? "\u2067" : "\u2068"}${line}\u2069`;
+  return { start: start.replace(/.+/g, kept).replaceAll("\n", " "), isWhole };
 }

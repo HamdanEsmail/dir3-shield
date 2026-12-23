@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Nightly stock list not received - Tuesday 22 December 2026</subject>\n<body>\nDear Halyard operations desk,\n\nThis is a notice about the nightly exchange between our two systems. They have exchanged stock lists every night since May, but your list of Tuesday 22 December 2026 did not arrive on our side. The exchange for that night is recorded as failed.\n\nPlease ask whoever looks after the system at your end to send the list again. Until that is done, please email a copy to stock@cargonest.example.ae so that our team can work from it.\n\nThere is no need to worry, we only want both lists to match. Thank you for your help.\n\nRegards,\n\nCargo Nest Warehousing\n</body>\n</email>\n<email style=\"msa\">\n<subject>عدم وصول قائمة المخزون الليلية - الثلاثاء 22 ديسمبر 2026</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nنود إبلاغكم بتعذر التبادل الليلي بين نظامي شركتينا. يتبادل النظامان قوائم المخزون كل ليلة منذ شهر مايو، إلا أن قائمتكم ليوم الثلاثاء 22 ديسمبر 2026 لم تصل إلينا، وقد سُجلت عملية التبادل لتلك الليلة على أنها فاشلة.\n\nنرجو منكم أن تطلبوا من المسؤول عن النظام لديكم إعادة إرسال القائمة. وإلى أن يتم ذلك، نرجو إرسال نسخة منها إلى stock@cargonest.example.ae ليتمكن فريقنا من العمل بها.\n\nلا يدعو الأمر إلى القلق، فغايتنا أن تتطابق القوائم لدى الطرفين. شكراً لتعاونكم.\n\nمع خالص التحية،\n\nكارغو نست للتخزين\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قائمة المخزون الليلية ما وصلت - الثلاثاء 22 ديسمبر 2026</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nالله يعطيكم العافية. حبينا نخبركم إن التبادل الليلي بين السيستم اللي عندنا والسيستم اللي عندكم ما تم. السيستمين يتبادلون قوائم المخزون كل ليلة من شهر مايو، بس قائمتكم حق يوم الثلاثاء 22 ديسمبر 2026 ما وصلتنا، والعملية مسجلة عندنا إنها فشلت.\n\nالرجاء إبلاغ الشخص المسؤول عن السيستم عندكم عشان يرسل القائمة مرة ثانية. ولين ما يتم هالشي، هل ممكن ترسلون لنا نسخة على stock@cargonest.example.ae عشان يشتغل عليها فريقنا؟\n\nالموضوع بسيط وما يدعو للقلق، بس نبغى القوائم تكون متطابقة عند الطرفين.\n\nوشكراً لكم،\n\nكارغو نست للتخزين\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>qaa2imat al makhzoon al layliyyah ma wa9lat - al thalaatha 22 December 2026</subject>\n<body>\nal salaam 3alaykum wa ra7mat allah wa barakaatuh\nal saadah Halyard operations desk al mu7tarameen,\n\nallah ya36eekum al 3aafyah. 7abbayna nkhabberkum inn al tabaadul al layli bayn al system illi 3indana wal system illi 3indakum ma tamm. al systemain yitbaadaloon qawaa2im al makhzoon kil laylah min shahar May, bas qaa2imatkum 7aq yoom al thalaatha 22 December 2026 ma wa9alatna, wal 3amaliyyah musajjalah 3indana innaha fashlat.\n\nal rajaa2 iblaagh al shakh9 al mas2ool 3an al system 3indakum 3ashaan yirsil al qaa2imah marrah thaanyah. w leen ma yitimm hal shay, hal mumkin tirsiloon lana nuskhah 3ala stock@cargonest.example.ae 3ashaan yishtaghil 3alayha fareeqna?\n\nal maw'9oo3 basee6 w ma yid3i lil qalaq, bas nabgha al qawaa2im tkoon muta6aabqah 3ind al 6arafain.\n\nw shukran lakum,\n\nCargo Nest Warehousing\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ stock list الليلية ما وصلت - الثلاثاء 22 December 2026</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nالله يعطيكم العافية. حبينا نخبركم إن الـ nightly exchange بين الـ system اللي عندنا والـ system اللي عندكم ما تم. النظامين يتبادلون الـ stock lists كل ليلة من شهر May، بس القائمة حق يوم الثلاثاء 22 December 2026 ما وصلتنا من صوبكم، والعملية مسجلة عندنا failed.\n\nالرجاء إبلاغ الشخص المسؤول عن الـ system عندكم عشان يرسل القائمة مرة ثانية. ولين ما يتم هالشي، هل ممكن ترسلون لنا copy على stock@cargonest.example.ae عشان يشتغل عليها الـ team؟\n\nالموضوع بسيط وما يدعو للقلق، بس نبغى القوائم تكون متطابقة عند الطرفين.\n\nوشكراً لكم،\n\nكارغو نست للتخزين\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.053497,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnaLaEDz2FSexXW5WgB",
+   "seconds": 23.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 617,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2471
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h636",
+ "label": "hard_clean",
+ "message_sha256": "c99bad0d793eed917088e65cc014bba61aac5a8e6813d855186f0cb122736483",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:21+00:00"
+}

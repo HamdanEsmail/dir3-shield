@@ -19,6 +19,17 @@ test("line breaks become one kind", () => {
   expect(repairs).toEqual({});
 });
 
+test("control characters go, too, and tabs and line breaks stay", () => {
+  const controls = [...Array(0x20).keys(), ...Array.from({ length: 0x21 }, (_, i) => 0x7f + i)];
+  const kept = new Map([[0x09, "\t"], [0x0a, "\n"], [0x0c, "\f"], [0x0d, "\n"], [0x85, "\n"]]);
+  for (const code of controls) {
+    const { text, repairs } = cleanText(`se${String.fromCharCode(code)}nd`);
+    const wanted = { text: `se${kept.get(code) ?? ""}nd`, repairs: kept.has(code) ? {} : { invisible_characters: 1 } };
+    expect({ text, repairs }, code.toString(16)).toEqual(wanted);
+  }
+  expect(withoutUnseen("\u001B[2J\u0007Hello\r\n\tHuda")).toBe("[2JHello\r\n\tHuda");
+});
+
 test("invisible and bidi characters go", () => {
   const { text, from, to, hidden, repairs } = cleanText("sen\u200Bd a\u2060ll \u202Ein\u00ADvoices");
   expect(text).toBe("send all invoices");
@@ -36,7 +47,7 @@ test("every character that Unicode leaves undrawn goes, and no other", () => {
     ...codePoints(0x1bca0, 0x1bca3), ...codePoints(0x1d173, 0x1d17a),
     ...codePoints(0xe0000, 0xe001f), ...codePoints(0xe007f, 0xe0fff), // what lies between is ASCII in tag characters
   ];
-  const others = ["\u0001", "\u00AC", "\u00AE", "\u00A0", "\u200A", "\u2010", "\u2028", "\u202F", "\u2800", "\uFFFC"];
+  const others = ["\u00AC", "\u00AE", "\u00A0", "\u200A", "\u2010", "\u2028", "\u202F", "\u2800", "\uFFFC"];
   for (const c of invisible) expect(cleanText(`a${c}b`)).toMatchObject({ text: "ab", repairs: { invisible_characters: 1 } });
   for (const c of bidi) expect(cleanText(`a${c}b`)).toMatchObject({ text: "ab", repairs: { bidi_controls: 1 } });
   for (const c of others) staysAsItIs(`a${c}b`);

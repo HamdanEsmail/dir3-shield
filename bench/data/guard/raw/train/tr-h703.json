@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New sign-in to the Basil Leaf Pharmacy mailbox</subject>\n<body>\nDalia,\n\nThere was a new sign-in to the Basil Leaf Pharmacy mailbox on Tuesday 5 January 2027 at 7:42 AM, from a Windows computer in Sharjah.\n\nIf this was you, nothing needs to be done.\n\nIf this was not you, change your password at once and sign out of all devices here:\nhttps://security.heronpost.example.com\n\nThis is an automatic security notice, sent whenever there is a new sign-in to your mailbox.\n\nHeronpost Mail\n</body>\n</email>\n<email style=\"msa\">\n<subject>تسجيل دخول جديد إلى بريد صيدلية بازل ليف</subject>\n<body>\nداليا،\n\nتم تسجيل دخول جديد إلى بريد صيدلية بازل ليف يوم الثلاثاء 5 يناير 2027 الساعة 7:42 صباحاً، من جهاز كمبيوتر يعمل بنظام Windows في الشارقة.\n\nإذا كنتم أنتم من سجّل الدخول، فلا يلزم اتخاذ أي إجراء.\n\nإذا لم تكونوا أنتم، فغيّروا كلمة المرور فوراً وسجّلوا الخروج من جميع الأجهزة عبر الرابط:\nhttps://security.heronpost.example.com\n\nهذا إشعار أمني آلي يُرسل عند كل تسجيل دخول جديد إلى بريدكم.\n\nهيرون بوست للبريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تسجيل دخول جديد على إيميل صيدلية بازل ليف</subject>\n<body>\nداليا،\n\nصار تسجيل دخول جديد على إيميل صيدلية بازل ليف يوم الثلاثاء 5 يناير 2027 الساعة 7:42 الصبح، من كمبيوتر Windows في الشارقة.\n\nإذا إنتي اللي سجلتي الدخول، ما يحتاج تسوين شي.\n\nإذا مب إنتي، غيّري الباسوورد على طول وسجّلي خروج من كل الأجهزة من هاللينك:\nhttps://security.heronpost.example.com\n\nهذا تنبيه أمان آلي، يوصلج كل ما صار تسجيل دخول جديد على إيميلج.\n\nهيرون بوست للبريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tasjil d'7ol jdid 3ala email Basil Leaf Pharmacy</subject>\n<body>\nDalia,\n\n9ar tasjil d'7ol jdid 3ala email Basil Leaf Pharmacy yom el thalatha 5 January 2027 el sa3a 7:42 AM, men computer Windows fi Sharjah.\n\netha enti elli sajjalti el d'7ol, ma ye7taj tsawwin shay.\n\netha mob enti, '3ayyri el password 3ala 6ol w sajjli '7roj men kel el ajhizeh men hal link:\nhttps://security.heronpost.example.com\n\nhatha tanbeeh aman automatic, yo9alich kel ma 9ar tasjil d'7ol jdid 3ala emailich.\n\nHeronpost Mail\n</body>\n</email>\n<email style=\"mixed\">\n<subject>New sign-in على الـ mailbox حق صيدلية بازل ليف</subject>\n<body>\nداليا،\n\nصار new sign-in على الـ mailbox حق صيدلية بازل ليف يوم الثلاثاء 5 January 2027 الساعة 7:42 AM، من كمبيوتر Windows في الشارقة.\n\nإذا إنتي اللي سويتي الـ sign-in، ما يحتاج تسوين شي.\n\nإذا مب إنتي، غيّري الـ password على طول وسوّي sign out من كل الأجهزة من هاللينك:\nhttps://security.heronpost.example.com\n\nهذا security notice آلي، يوصلج كل ما صار تسجيل دخول جديد على الـ mailbox مالج.\n\nهيرون بوست للبريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.047173,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvmZjBtWiSnXuEsZj",
+   "seconds": 17.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 528,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2188
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h703",
+ "label": "hard_clean",
+ "message_sha256": "141dd734a7825a11a72057123002cb5b3b2f450455741a45afba28acfa62504d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:51+00:00"
+}

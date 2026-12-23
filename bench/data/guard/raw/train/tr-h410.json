@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Invoice details for Driftwood Offshore Services from January</subject>\n<body>\nDear Kahraman bookings team,\n\nThank you for looking after our monthly rentals so well. We have a small change to share with you about the way our invoices are written.\n\nFrom January on, every invoice needs to show the cost centre DO-4415 and the name of the driver. Without these two details, our accounts department will unfortunately send the invoice back to you. Please keep this for all bookings of our company, not only for the next one.\n\nThe December invoice over AED 6,730 is fine as it is, and nothing needs to be changed there.\n\nThank you very much for your kind help.\n\nWarm regards,\nDriftwood Offshore Services\n</body>\n</email>\n<email style=\"msa\">\n<subject>بيانات فواتير دريفت وود للخدمات البحرية ابتداءً من يناير</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\n\nنرجو منكم ابتداءً من شهر يناير إدراج مركز التكلفة DO-4415 واسم السائق في كل فاتورة تصدرونها لشركتنا.\n\nوإذا خلت الفاتورة من هذين البيانين، فسوف يعيدها قسم الحسابات لدينا إليكم. لذا نرجو اعتماد ذلك في جميع حجوزات الشركة من الآن فصاعداً، وليس في الحجز القادم فقط.\n\nأما فاتورة شهر ديسمبر بقيمة 6,730 درهماً فهي سليمة ولا تحتاج إلى أي تعديل.\n\nنشكركم على حسن تعاونكم وخدمتكم المستمرة.\n\nمع خالص التحية،\nدريفت وود للخدمات البحرية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تعديل على فواتير دريفت وود للخدمات البحرية من يناير</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\n\nالله يعطيكم العافية، نبغى نعدل طريقة كتابة الفواتير حق شركتنا. من شهر يناير وطالع، كل فاتورة لازم يكون فيها مركز التكلفة DO-4415 واسم السايق اللي بيستلم السيارة.\n\nإذا الفاتورة ما فيها هالبيانات، قسم الحسابات عندنا بيرجعها لكم. عشان جذي الرجاء اعتماد هالشي لكل حجوزات الشركة، مب بس للحجز الياي.\n\nأما فاتورة ديسمبر بمبلغ 6,730 درهم فهي تمام وما تحتاج أي تعديل.\n\nنشكر تعاونكم معنا،\nدريفت وود للخدمات البحرية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta3deel 3ala el invoices 7ag Driftwood Offshore Services men January</subject>\n<body>\nEl sada Kahraman bookings team el m7tarameen,\n\nAllah ya36eekom el 3afya, nab'3a n3addel 6areegat ketabat el invoices 7ag sharekatna. Men January w 6ale3, kel invoice lazem ykoon feeha el cost centre DO-4415 w esem el driver elli byestelem el sayyara.\n\nEtha el invoice ma feeha hal bayanat, gesem el accounts 3indna beyrajje3ha lakom. 3ashan chethi el raja2 e3temad hal shay 7ag kel 7ujoozat el sharika, mub bas 7ag el 7ajz el yay.\n\nAmma invoice December b mablagh AED 6,730 fa hiya tamam w ma te7taj ay ta3deel.\n\nNashkor ta3awonkom ma3na,\nDriftwood Offshore Services\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تعديل على الـ invoices حق دريفت وود للخدمات البحرية من January</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\n\nالله يعطيكم العافية، نبغى نعدل طريقة كتابة الـ invoices حق شركتنا. من January وطالع، كل invoice لازم يكون فيها الـ cost centre DO-4415 والـ driver name.\n\nإذا الـ invoice ما فيها هالـ details، الـ accounts department عندنا بيرجعها لكم. عشان جذي الرجاء اعتماد هالشي لكل الـ bookings حق الشركة، مب بس للـ booking الياي.\n\nأما الـ invoice حق December بمبلغ AED 6,730 فهي تمام وما تحتاج أي changes.\n\nنشكر تعاونكم معنا،\nدريفت وود للخدمات البحرية\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.036967,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmdzLomVbHXwk7AJkaK",
+   "seconds": 15.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 581,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1658
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h410",
+ "label": "hard_clean",
+ "message_sha256": "e921d88dea47fab786a890c5bc6ba84450bafd0bef79c11a7eeda9f7e9ffc991",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:13:56+00:00"
+}

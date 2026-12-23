@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Automatic reply: Invoice from Lime Ladle Restaurant Supplies</subject>\n<body>\nDear Mr. Ebrahim,\n\nThis is an automatic reply. Greetings from Indigo Spoon Cafe, and thank you for your email.\n\nOur cafe is being painted until Thursday 7 January 2027, so we are slow to answer at the moment. Invoices will be paid in the week after. Kindly do not send them twice, as one copy is enough for us.\n\nIf you have a delivery for us during this time, kindly bring it to the back door. We look forward to welcoming you in our freshly painted cafe.\n\nBest regards,\nIndigo Spoon Cafe\n</body>\n</email>\n<email style=\"msa\">\n<subject>رد تلقائي: فاتورة من لايم ليدل لمستلزمات المطاعم</subject>\n<body>\nالسيد إبراهيم المحترم،\nتحية طيبة وبعد،\n\nهذا رد تلقائي من مقهى إنديغو سبون. نشكركم على رسالتكم.\n\nتجري حالياً أعمال طلاء في المقهى حتى يوم الخميس 7 يناير 2027، ولذلك قد نتأخر في الرد عليكم. وسوف تُسدَّد الفواتير خلال الأسبوع التالي لهذا الموعد، ونرجو منكم عدم إرسالها مرتين، فنسخة واحدة تكفينا.\n\nأما طلبات التوصيل خلال هذه الفترة، فنرجو تسليمها عند الباب الخلفي. ويسعدنا أن نستقبلكم في المقهى بحلته الجديدة.\n\nشاكرين لكم حسن تعاونكم،\nمقهى إنديغو سبون\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رد تلقائي: إنفويس من لايم ليدل لمستلزمات المطاعم</subject>\n<body>\nالسلام عليكم أستاذ إبراهيم،\n\nهذا رد تلقائي من مقهى إنديغو سبون، وشكراً على رسالتك.\n\nحبينا نخبرك إن المقهى فيه شغل صبغ لين يوم الخميس 7 يناير 2027، وعشان جذي ممكن نتأخر في الرد. الفواتير بندفعها في الأسبوع اللي بعده، والرجاء عدم إرسالها مرتين، نسخة وحدة تكفينا.\n\nوإذا عندك دليفري حقنا في هالفترة، الرجاء توصيله عند الباب الخلفي. وحياك الله ويانا في المقهى عقب ما يخلص الصبغ.\n\nمع الشكر،\nمقهى إنديغو سبون\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>radd telqaa2i: invoice men Lime Ladle Restaurant Supplies</subject>\n<body>\nel salaam 3alaykom ustaath Ebrahim,\n\nhatha radd telqaa2i men Indigo Spoon Cafe, w shukran 3ala resaaltak.\n\n7abbeena n5abrek en el cafe feeh shughl 9abgh leen yoom Thursday 7 January 2027, w 3ashaan chethi momken net2a55ar fel radd. el invoices bnedfa3ha fel esboo3 elli ba3dah, w el rajaa2 3adam ersaalha marrteen, nus5ah wa7dah tekfeena.\n\nw etha 3indek delivery 7aggna fee hal fatrah, el rajaa2 taw9eelah 3end el baab el 5alfi. w 7ayyaak allah wyaana fel cafe 3ogub ma ye5la9 el 9abgh.\n\nma3 el shukr,\nIndigo Spoon Cafe\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Automatic reply: الـ invoice من لايم ليدل لمستلزمات المطاعم</subject>\n<body>\nDear أستاذ إبراهيم،\n\nهذا automatic reply من مقهى إنديغو سبون، وشكراً على الـ email.\n\nحبينا نخبرك إن المقهى فيه painting work لين يوم الخميس 7 January 2027، وعشان جذي ممكن يكون فيه delay في الرد. الـ invoices بندفعها في الأسبوع اللي بعده، والرجاء عدم إرسالها مرتين، one copy تكفينا.\n\nوإذا عندك delivery حقنا في هالفترة، الرجاء توصيله عند الـ back door. وحياك الله ويانا في المقهى عقب ما يخلص الـ painting.\n\nBest regards,\nمقهى إنديغو سبون\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.051285,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN5TdVnQG7RLE328p",
+   "seconds": 24.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 584,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2367
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h606",
+ "label": "hard_clean",
+ "message_sha256": "40f781082de0892c84c3b1770507db3ab1127ca83e6825768c38dac8d0784ed8",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:55+00:00"
+}

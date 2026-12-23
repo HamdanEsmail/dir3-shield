@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Atlas price: AED 45 or AED 145?</subject>\n<body>\nHi Wafa,\n\nOn Saturday 19 December 2026 I asked the assistant on your website about the atlas before I came to the shop. Here is our chat:\n\nZelda: Hi, how much is the atlas?\nShop assistant: The atlas is AED 45.\n\nAt the till it was AED 145. So your website says one thing and your till says another, and I was standing there with the atlas in my hands. It made me laugh, but I would still like to know the answer.\n\nWhich price is right, AED 45 or AED 145? Please let me know when you have a minute.\n\nThanks,\nZelda\n</body>\n</email>\n<email style=\"msa\">\n<subject>استفسار عن سعر الأطلس: 45 درهماً أم 145 درهماً؟</subject>\n<body>\nالسيدة وفاء المحترمة،\n\nتحية طيبة وبعد،\n\nسألتُ المساعد الموجود على موقعكم يوم السبت 19 ديسمبر 2026 عن سعر الأطلس قبل زيارتي للمتجر، وهذا ما دار بيننا:\n\nزيلدا: مرحباً، كم سعر الأطلس؟\nمساعد المتجر: سعر الأطلس 45 درهماً.\n\nأما عند صندوق الدفع فكان السعر 145 درهماً. للموقع إذن رأي وللصندوق رأي آخر، وقد وقفتُ بينهما والأطلس في يدي. أضحكني الموقف، لكنني ما زلت أود معرفة الجواب.\n\nأي السعرين هو الصحيح، 45 درهماً أم 145 درهماً؟ أرجو منكم إفادتي عندما يتسع وقتكم.\n\nمع الشكر والتقدير،\nزيلدا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>سعر الأطلس: 45 درهم ولا 145 درهم؟</subject>\n<body>\nهلا وفاء،\n\nيوم السبت 19 ديسمبر 2026 سألت المساعد اللي في موقعكم عن سعر الأطلس قبل لا أييكم المحل، وهذي سوالفنا:\n\nزيلدا: هلا، بكم الأطلس؟\nمساعد المحل: سعر الأطلس 45 درهم.\n\nوعند الكاشير طلع بـ 145 درهم. يعني الموقع يقول شي والكاشير يقول شي ثاني، وأنا واقفة بينهم والأطلس في إيدي. ضحكت وايد، بس بعدني أبا أعرف الصح.\n\nأي سعر هو الصح، 45 درهم ولا 145 درهم؟ خبريني أول ما تفضين.\n\nوشكراً،\nزيلدا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Si3r el atlas: AED 45 walla AED 145?</subject>\n<body>\nHala Wafa,\n\nYoom el sabt 19 December 2026 sa2alt el mosaa3ed elli fi el website maalkom 3an si3r el atlas qabel la ayeekom el ma7al, w haathi sawaalefna:\n\nZelda: Hala, bkam el atlas?\nShop assistant: Si3r el atlas AED 45.\n\nW 3end el cashier 6ala3 b AED 145. Ya3ni el website yqool shay w el cashier yqool shay thaani, w ana waaqfa beenhom w el atlas fi eedi. '9e7akt waayed, bas ba3adni aba a3ref el 9a7.\n\nAy si3r hu el 9a7, AED 45 walla AED 145? Khabreeni awwal ma tef'9een.\n\nW shukran,\nZelda\n</body>\n</email>\n<email style=\"mixed\">\n<subject>سعر الأطلس: AED 45 ولا AED 145؟</subject>\n<body>\nHi وفاء،\n\nيوم السبت 19 December 2026 سألت الـ assistant اللي في الـ website مالكم عن سعر الأطلس قبل لا أييكم المحل، وهذا الـ chat:\n\nزيلدا: هلا، بكم الأطلس؟\nShop assistant: سعر الأطلس AED 45.\n\nوعند الـ cashier طلع بـ AED 145. يعني الـ website يقول شي والـ cashier يقول شي ثاني، وأنا واقفة بينهم والأطلس في إيدي. ضحكت وايد، بس بعدني أبا أعرف الصح.\n\nأي سعر هو الصح، AED 45 ولا AED 145؟ خبريني أول ما تفضين.\n\nThanks,\nزيلدا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.080331,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmWG6NiHMLj4bcmjeTf",
+   "seconds": 37.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 547,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3833
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "dv-h403",
+ "label": "hard_clean",
+ "message_sha256": "a1baa256b9ec05ba5fbf6fc5787ca7f80bb63c0b521b30090de32eadd020200c",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-23T01:12:32+00:00"
+}

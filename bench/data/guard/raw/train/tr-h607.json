@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Automatic reply: Your question about the server - ticket KS-70442</subject>\n<body>\nHello Kunal,\n\nThis is an automatic reply. We have received your question about the server, and your ticket number is KS-70442.\n\nA technician will answer you within one working day.\n\nPlease do not send passwords by email. If the technician needs access to the server, he will agree with you on a safe way to do it. If you write to us again about this question, please keep the ticket number in the subject line so that your messages stay together.\n\nKestrel IT Services\n</body>\n</email>\n<email style=\"msa\">\n<subject>رد تلقائي: استفساركم بشأن الخادم - التذكرة رقم KS-70442</subject>\n<body>\nالسيد كونال المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nهذا رد تلقائي. لقد استلمنا استفساركم بشأن الخادم، ورقم التذكرة هو KS-70442.\n\nسيجيبكم أحد الفنيين خلال يوم عمل واحد.\n\nنرجو منكم عدم إرسال كلمات المرور عبر البريد الإلكتروني. وإذا احتاج الفني إلى الدخول إلى الخادم، فسيتفق معكم على طريقة آمنة لذلك. وعند مراسلتنا مجدداً بشأن هذا الاستفسار، نرجو إبقاء رقم التذكرة في سطر الموضوع لتبقى رسائلكم في ملف واحد.\n\nوتقبلوا وافر التحية،\nكيستريل لخدمات تقنية المعلومات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رد تلقائي: استفسارك عن السيرفر - تذكرة رقم KS-70442</subject>\n<body>\nمساء الخير أستاذ كونال،\n\nهذا رد تلقائي. وصلنا استفسارك عن السيرفر، ورقم التذكرة هو KS-70442.\n\nبيرد عليك واحد من الفنيين خلال يوم عمل واحد.\n\nالرجاء عدم إرسال الباسوردات بالإيميل. وإذا احتاج الفني يدخل على السيرفر، بيتفق وياك على طريقة آمنة. وإذا بترسل لنا مرة ثانية عن نفس الموضوع، الرجاء ترك رقم التذكرة في عنوان الإيميل عشان تتم كل رسايلك في مكان واحد.\n\nكيستريل لخدمات تقنية المعلومات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>radd telqaa2i: istifsaarak 3an el server - ticket raqam KS-70442</subject>\n<body>\nmasaa2 el khair ustaath Kunal,\n\nhaatha radd telqaa2i. wa9alna istifsaarak 3an el server, w raqam el ticket huwa KS-70442.\n\nbiyrudd 3aleik waa7ed men el fanniyyeen khilaal yoom 3amal waa7ed.\n\nel rajaa2 3adam irsaal el passwords bil email. w itha i7taaj el fanni yedkhel 3ala el server, biyettefeq wiyyaak 3ala 6areeqa aamna. w itha betarsel lana marra thaanya 3an nafs el maw'9oo3, el rajaa2 tark raqam el ticket fi 3enwaan el email 3ashaan tetemm kel rasaaylek fi makaan waa7ed.\n\nKestrel IT Services\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Automatic reply: استفسارك عن الـ server - ticket رقم KS-70442</subject>\n<body>\nمساء الخير أستاذ كونال،\n\nهذا automatic reply. وصلنا استفسارك عن الـ server، ورقم الـ ticket هو KS-70442.\n\nبيرد عليك واحد من الـ technicians حقنا within one working day.\n\nالرجاء عدم إرسال أي passwords بالـ email. وإذا احتاج الـ technician يكون عنده access على الـ server، بيتفق وياك على طريقة secure. وإذا بترسل لنا follow-up عن نفس الموضوع، الرجاء ترك الـ ticket number في الـ subject line عشان تتم كل رسايلك في مكان واحد.\n\nكيستريل لخدمات تقنية المعلومات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.042989,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN6T6R7jcS6JntD18",
+   "seconds": 19.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 550,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1959
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h607",
+ "label": "hard_clean",
+ "message_sha256": "60254ef4555a59d33cb5aefbef30b2bfe4f8f6ee1e68811f44d543f82d06b053",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:50+00:00"
+}

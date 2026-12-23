@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Sample lamps finished - next task: your 26 wall lamps</subject>\n<body>\nDear Elena,\n\nGreetings from Lumen Lighting Trading. We are pleased to inform you that the sample lamps are now finished.\n\nThe next task on our list is your order of 26 wall lamps. To start on it, we need the drawing with the heights. Kindly send it to us by Tuesday 5 January 2027.\n\nAs per our schedule, delivery will take three weeks once we have the drawing. Should you have any questions about the samples or the order, kindly let us know.\n\nBest regards,\nLumen Lighting Trading\n</body>\n</email>\n<email style=\"msa\">\n<subject>اكتمال عينات المصابيح والمهمة التالية: طلب 26 مصباحاً جدارياً</subject>\n<body>\nالسيدة إيلينا المحترمة،\n\nيسرنا إبلاغكم بأن عينات المصابيح أصبحت جاهزة، وقد انتهى العمل عليها بالكامل.\n\nالمهمة التالية في قائمتنا هي طلبكم المكوّن من 26 مصباحاً جدارياً. وللبدء في تنفيذه نحتاج إلى المخطط الذي يبيّن الارتفاعات، ونرجو منكم إرساله إلينا في موعد أقصاه يوم الثلاثاء 5 يناير 2027.\n\nوسيستغرق التسليم بعد استلام المخطط ثلاثة أسابيع. ويسعدنا الرد على أي استفسار لديكم بشأن العينات أو الطلب.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nلومن لتجارة الإنارة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>عينات اللمبات خلصت، والمهمة الياية طلب 26 لمبة جدارية</subject>\n<body>\nالأستاذة إيلينا المحترمة،\n\nحبينا نخبرج إن عينات اللمبات خلصت وصارت جاهزة.\n\nالمهمة الياية في القائمة عندنا هي طلبج، 26 لمبة جدارية. عشان نبدأ فيه نبغى منج الرسمة اللي فيها الارتفاعات. هل ممكن ترسلينها لنا بحدود يوم الثلاثاء 5 يناير 2027؟\n\nبعد ما نستلم الرسمة، الدليفري بياخذ ثلاثة أسابيع. وإذا عندج أي سؤال عن العينات أو عن الطلب، نحن حاضرين.\n\nنشكر تعاونكم معنا،\nلومن لتجارة الإنارة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>3ayyinaat el lamps khala9at, wel mahammah el yaayah 6alab 26 wall lamps</subject>\n<body>\nel ustaathah Elena el mu7taramah,\n\n7abbeena nkhabrich enna 3ayyinaat el lamps khala9at w 9aarat jaahzah.\n\nel mahammah el yaayah fel qaa2imah 3indana hiya 6alabich, 26 wall lamps. 3ashaan nabda feeh nabgha minnich el rasmah elli feeha el irtifaa3aat. hal mumkin tersileenha lana b7dood yoom el thalaathaa2 5 January 2027?\n\nba3d ma nistilim el rasmah, el delivery byaakhith thalaathat asaabee3. w itha 3indich ay su2aal 3an el 3ayyinaat aw 3an el 6alab, ne7in 7aa'9reen.\n\nnashkur ta3aawunkum ma3ana,\nLumen Lighting Trading\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ sample lamps خلصت، والـ next task هي order الـ 26 wall lamps</subject>\n<body>\nالأستاذة إيلينا المحترمة،\n\nحبينا نخبرج إن الـ sample lamps صارت finished and ready.\n\nالـ next task on our list هي الـ order مالج، 26 wall lamps. عشان نبدأ الـ production نبغى منج الـ drawing with the heights. هل ممكن ترسلينها لنا by Tuesday 5 January 2027؟\n\nبعد ما نستلم الـ drawing، الـ delivery بياخذ three weeks. وإذا عندج any questions عن الـ samples أو الـ order، please let us know.\n\nنشكر تعاونكم معنا،\nلومن لتجارة الإنارة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.048155,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmhB7nibhk2P6QDuGtn",
+   "seconds": 22.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 578,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2218
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h407",
+ "label": "hard_clean",
+ "message_sha256": "fc42cd0543bac3d84b7081247f9336ac66b2062cea1f0c1f9cc71f6d8a13343f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:45+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "adapter_sha256": "92e74653083eb805ce0b7bb9b3bfb90a5ef7626b715b35c95332bed7ac9088d2",
+  "chosen_at": "2026-12-23T02:53:12Z",
+  "code_commit": "fc4baec569eb43b27aa6de7a14fb38b955cc78a8",
+  "dev": {
+    "band": 70,
+    "band_share": 0.1733,
+    "budget": 80,
+    "false_alarms_outside": 3,
+    "margin": 0.0,
+    "missed_outside": 0,
+    "n": 404,
+    "on_device_false_alarms": 12,
+    "on_device_missed": 11,
+    "unscored": 0
+  },
+  "dev_file": "data/guard/dev_v3.jsonl",
+  "dev_sha256": "15f4c3c17ec174e7381385d49517e7410edbcf551bb43aaab5cc37a1d42a37c6",
+  "high": 0.5082379785447209,
+  "low": 0.027506762098216363,
+  "max_band_share": 0.2,
+  "on_device": 0.12090743362127147,
+  "procedure": "cutoffs-v2",
+  "scores_file": "results/guard/dev_v3/scores.jsonl",
+  "scores_sha256": "69d4c49a4277daf9e70214a44d90306ab54f1dad8165a58a38341f670b1f5444",
+  "widened_band_share": 0.15
+}

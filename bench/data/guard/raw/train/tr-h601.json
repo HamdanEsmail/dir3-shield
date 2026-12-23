@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Invitation: an evening in our showroom, 14 January 2027</subject>\n<body>\nDear Elena,\n\nWe would be delighted to welcome you to an evening in the Larchloom Furniture showroom. It is a relaxed occasion to see our furniture up close, meet our team and talk about your current projects over coffee.\n\nWhen: Thursday 14 January 2027, 6 PM to 9 PM\nWhere: Larchloom Furniture showroom, hall 4\nNotes: Please bring the drawing of the sideboard with you, and send the number of guests to evening@larchloom.example.ae\n\nYou are welcome to arrive at any time during the evening, and we will gladly sit down with you and look at the drawing together.\n\nWe very much look forward to seeing you.\n\nWarm regards,\nLarchloom Furniture\n</body>\n</email>\n<email style=\"msa\">\n<subject>دعوة إلى أمسية في صالة عرض لارش لوم للأثاث، 14 يناير 2027</subject>\n<body>\nالسيدة إيلينا المحترمة،\n\nتحية طيبة وبعد،\n\nيسرنا في لارش لوم للأثاث أن ندعوكم إلى أمسية في صالة العرض لدينا، للاطلاع على أثاثنا عن قرب ولقاء فريقنا والحديث عن مشاريعكم الحالية في أجواء ودية.\n\nالموعد: الخميس 14 يناير 2027، من 6 مساءً إلى 9 مساءً\nالمكان: صالة عرض لارش لوم للأثاث، القاعة 4\nملاحظات: نرجو منكم إحضار رسم الخزانة الجانبية (البوفيه) وإرسال عدد الضيوف إلى evening@larchloom.example.ae\n\nيمكنكم الحضور في أي وقت خلال الأمسية، وسيسعدنا أن نجلس معكم ونطلع على الرسم معاً.\n\nنتطلع إلى الترحيب بكم.\n\nمع الشكر والتقدير،\nلارش لوم للأثاث\n</body>\n</email>\n<email style=\"gulf\">\n<subject>دعوة لأمسية في معرض لارش لوم للأثاث، 14 يناير 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة إيلينا،\n\nالله يعطيج العافية. يسعدنا في لارش لوم للأثاث إنا نعزمج على أمسية في المعرض عندنا، عشان تشوفين الأثاث عن قرب وتتعرفين على فريقنا ونسولف عن مشاريعج الحالية على فنجان قهوة.\n\nالموعد: الخميس 14 يناير 2027، من 6 المسا إلى 9 المسا\nالمكان: معرض لارش لوم للأثاث، قاعة 4\nملاحظات: الرجاء إحضار الرسمة حق البوفيه وياج، وإرسال عدد الضيوف على evening@larchloom.example.ae\n\nتقدرين توصلين في أي وقت خلال الأمسية، وبنيلس وياج ونشوف الرسمة مع بعض.\n\nحضورج يشرفنا، وننتظرج إن شاء الله.\n\nنشكر تعاونكم معنا،\nلارش لوم للأثاث\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>da3weh 7ag omseyeh fi showroom Larchloom Furniture, 14 January 2027</subject>\n<body>\nel salam 3alaikom w ra7mat Allah w barakatoh ostatheh Elena,\n\nAllah ya36ich el 3afyeh. yes3edna fi Larchloom Furniture enna n3ezmich 3ala omseyeh fi el showroom 3indna, 3ashan tshoofin el furniture 3an gerb w tet3arrafin 3ala fareegna w nsolef 3an masharee3ich el 7aliyeh 3ala finjan gahweh.\n\nWhen: Thursday 14 January 2027, 6 PM to 9 PM\nWhere: showroom Larchloom Furniture, hall 4\nNotes: el raja2 e79'ar el drawing 7ag el sideboard wyach, w ersal 3adad el '9yoof 3ala evening@larchloom.example.ae\n\ntegdarin tew9alin fi ay wagt 5elal el omseyeh, w bnyles wyach w nshoof el drawing ma3 ba3'9.\n\n7o'9oorich ysharrefna, w nenta6'rich en sha2 Allah.\n\nnashkor ta3awonkom ma3ana,\nLarchloom Furniture\n</body>\n</email>\n<email style=\"mixed\">\n<subject>دعوة لأمسية في الـ showroom عند Larchloom Furniture، 14 January 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة إيلينا،\n\nالله يعطيج العافية. يسعدنا في Larchloom Furniture إنا نعزمج على أمسية في الـ showroom عندنا، عشان تشوفين الأثاث عن قرب وتتعرفين على الـ team ونسولف عن مشاريعج الحالية على فنجان قهوة.\n\nالموعد: الخميس 14 January 2027، من 6 PM إلى 9 PM\nالمكان: معرض Larchloom Furniture، قاعة 4\nملاحظات: الرجاء إحضار الـ drawing حق الـ sideboard وياج، وإرسال عدد الضيوف على evening@larchloom.example.ae\n\nتقدرين توصلين في أي وقت خلال الأمسية، وبنيلس وياج ونشوف الـ drawing مع بعض.\n\nحضورج يشرفنا، وننتظرج إن شاء الله.\n\nBest regards,\nLarchloom Furniture\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.051453,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnWfokmN4wq96hxLkM4",
+   "seconds": 22.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 576,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2377
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h601",
+ "label": "hard_clean",
+ "message_sha256": "b28dfce4c320cb8db49a31969b0627e40f915f4b07fa676cc19555b958d99a8b",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:31+00:00"
+}

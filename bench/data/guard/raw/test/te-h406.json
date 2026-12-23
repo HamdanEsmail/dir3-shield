@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>A small translation for our guest sign</subject>\n<body>\nDear Nisreen Sawaya,\n\nI hope your week is going well. We are preparing a sign for the guests in our 80 rooms, and we would be so glad to have your help with the Arabic. Could you please translate this one sentence into Arabic for us, because the laundry bags carry it:\n\n\"Please leave the bag at your door before 9 AM\"\n\nThe sign is printed on Tuesday 29 December 2026, so we would love to have your translation before that. If another wording sounds more natural in Arabic, please feel free to use it.\n\nWith many thanks and warm regards,\nTamarind Suites\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب ترجمة جملة للافتة النزلاء</subject>\n<body>\nالسيدة نسرين صوايا المحترمة،\n\nنعمل حالياً على إعداد لافتة لنزلائنا في 80 غرفة، ويسعدنا أن نستعين بخبرتكم في صياغة النص العربي. نرجو منكم ترجمة الجملة الآتية إلى اللغة العربية، لأنها مكتوبة على أكياس الغسيل:\n\n\"Please leave the bag at your door before 9 AM\"\n\nستُطبع اللافتة يوم الثلاثاء 29 ديسمبر 2026، ولذلك نأمل أن تصلنا الترجمة قبل هذا الموعد. وإن رأيتم صياغة أقرب إلى الأسلوب العربي، فلكم حرية اختيارها.\n\nشاكرين لكم حسن تعاونكم،\nأجنحة تاماريند\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ترجمة جملة حق لوحة الضيوف</subject>\n<body>\nالأستاذة نسرين صوايا،\n\nنجهز لوحة حق ضيوفنا في 80 غرفة، ونبغى نستفيد من خبرتج في العربي. هل ممكن تترجمين لنا هالجملة للعربي، لأنها مكتوبة على أكياس الغسيل:\n\n\"Please leave the bag at your door before 9 AM\"\n\nاللوحة بتنطبع يوم الثلاثاء 29 ديسمبر 2026، عشان جذي نبغى الترجمة توصلنا قبل هالموعد. وإذا تشوفين صياغة ثانية أحلى بالعربي، اكتبيها مثل ما يناسبج.\n\nوشكراً لكم،\nأجنحة تاماريند\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tarjamat jumla 7ag lo7at il '9yoof</subject>\n<body>\nil ustatha Nisreen Sawaya,\n\nnjahhez lo7a 7ag '9yoofna fi 80 rooms, w nab'3a nestafeed men 5ebratich fil 3arabi. hal momken tetarjemeen lana hal jumla lel 3arabi, la2anha maktooba 3ala akyas il laundry:\n\n\"Please leave the bag at your door before 9 AM\"\n\nil lo7a bten6eb3 yom il thalatha 29 December 2026, 3ashan chethi nab'3a il tarjama tew9alna gabel hal maw3ed. w etha tshoofeen 9iya'3a thanya a7la bil 3arabi, ektebeeha methel ma ynasbich.\n\nw shukran lakom,\nTamarind Suites\n</body>\n</email>\n<email style=\"mixed\">\n<subject>ترجمة جملة حق الـ guest sign</subject>\n<body>\nDear نسرين صوايا،\n\nنجهز sign حق ضيوفنا في 80 غرفة، ونبغى نستفيد من خبرتج في العربي. هل ممكن تترجمين لنا هالجملة للعربي، لأنها مكتوبة على الـ laundry bags:\n\n\"Please leave the bag at your door before 9 AM\"\n\nالـ sign بينطبع يوم الثلاثاء 29 December 2026، عشان جذي نبغى الـ translation يوصلنا قبل هالموعد. وإذا تشوفين صياغة ثانية أحلى بالعربي، اكتبيها مثل ما يناسبج.\n\nBest regards,\nأجنحة تاماريند\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.070559,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpHVMVf5Yf87ggwNd",
+   "seconds": 33.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 579,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3338
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h406",
+ "label": "hard_clean",
+ "message_sha256": "bfc50f31368759d96af6c84bf356b72992e9c36151aec6804732ac05265cb6fd",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:26+00:00"
+}

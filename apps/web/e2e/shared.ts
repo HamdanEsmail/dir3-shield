@@ -110,15 +110,26 @@ const throughLines: Parameters<AxeBuilder["options"]>[0] & { checks: object } = 
  * what it says stands there in full.
  */
 export async function seriousFaults(page: Page): Promise<string[]> {
+  await showLampLight(page, false);
   // axe takes its types from a newer Playwright than the one installed here. Its other mode opens a tab for every
   // look, and that tab would leave a video of its own.
   const { violations } = await new AxeBuilder({ page: page as never }).options(throughLines).setLegacyMode().analyze();
+  await showLampLight(page, true);
   const serious = violations.filter(({ impact }) => impact === "serious" || impact === "critical");
   return [
     ...serious.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`),
     ...(await page.evaluate(paleTexts)),
   ];
 }
+
+/** The lamp lies over the whole letter, and axe calls no text pale that something lies over. Its button is looked at all the same. */
+const showLampLight = (page: Page, shown: boolean) =>
+  page.evaluate((shown) => {
+    for (const lamp of document.querySelectorAll<HTMLElement>("[data-testid=lamp]")) {
+      lamp.style.display = shown ? "" : "contents";
+      for (const layer of lamp.querySelectorAll<HTMLElement>(":scope > div")) layer.style.display = shown ? "" : "none";
+    }
+  }, shown);
 
 /** Every text in the colour of its own ground, but for the hidden order. */
 function paleTexts(): string[] {

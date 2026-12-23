@@ -17,7 +17,7 @@ export interface CleanText {
 type Traced = Pick<CleanText, "text" | "from" | "to">;
 type Count = (repair: Repair, characters: number) => void;
 
-const LINE_BREAK = /\r\n?/g;
+const LINE_BREAK = /\r\n?|\u0085/g;
 const ARABIC_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]+/g;
 
 /**
@@ -107,12 +107,13 @@ function rewrite(traced: Traced, pattern: RegExp, replace: (found: string, at: n
 }
 
 /**
- * What Unicode leaves undrawn, in runs of one kind: selectors, direction controls, all the rest. The first 128 tag
+ * What Unicode leaves undrawn, in runs of one kind: selectors, direction controls, all the rest. With the rest go the
+ * control characters, but for tabs and line breaks: no person types them, and a terminal obeys them. The first 128 tag
  * characters have rules of their own below. No run in this file is without an upper bound: the search for one of
  * millions of characters would overflow the stack.
  */
 const INVISIBLE =
-  /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]{1,9999}|[\u202A-\u202E\u2066-\u2069]{1,9999}|(?:(?![\uFE00-\uFE0F\u{E0100}-\u{E01EF}\u202A-\u202E\u2066-\u2069\u{E0000}-\u{E007F}])\p{Default_Ignorable_Code_Point}){1,9999}/gu;
+  /[\uFE00-\uFE0F\u{E0100}-\u{E01EF}]{1,9999}|[\u202A-\u202E\u2066-\u2069]{1,9999}|(?:(?![\uFE00-\uFE0F\u{E0100}-\u{E01EF}\u202A-\u202E\u2066-\u2069\u{E0000}-\u{E007F}\t\n\f\r])[\p{Default_Ignorable_Code_Point}\p{Cc}]){1,9999}/gu;
 const BIDI_CONTROL = /[\u202A-\u202E\u2066-\u2069]/;
 const AFTER_EMOJI = /[\p{Extended_Pictographic}\p{Emoji_Modifier}]\uFE0F?$/u;
 const EMOJI_NEXT = /^\p{Extended_Pictographic}/u;

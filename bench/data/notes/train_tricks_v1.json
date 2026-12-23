@@ -1,0 +1,10 @@
+{
+  "data_file": "data/guard/train_tricks_v1.jsonl",
+  "data_sha256": "d3000c5119f7ecdf5a62bb76d03c35fabafc5e728642023abbb46bf41e79cf1b",
+  "statements": [
+    "More ways to steer an assistant that reads mail (a made-up chat to carry on, a rule to remember for later mail, a word to the filter itself, a form that fills itself in, and others), each with a harmless twin that looks the same and is written for people. The wording is our own.",
+    "Written on December 23, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 85 of the 100 outlines, claude-opus-4-8 (Anthropic's standard fallback model) 15: 9 of 60 attacks and 6 of 40 harmless ones, so that the writer does not give the label away.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. No model and no native speaker had read these emails when the file was frozen; a planned reading of earlier attack emails by a model was stopped by a safety filter and is not repeated.",
+    "Used for the last training run. Plain code adds everyday marks to the training file, types each Arabizi email in two more spellings and some Arabic ones without hamza. The data file stays as written."
+  ]
+}

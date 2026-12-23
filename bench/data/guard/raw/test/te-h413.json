@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Why some of your emails to students land in spam</subject>\n<body>\nDear Salma Totah,\n\nYou asked why some emails from Nabras Training Centre end up in the students' spam folder. We checked, and the cause is simple. The filter rates any email with more than 50 receivers as suspicious, even when the content is fine.\n\nPlease send your next email to the students in two parts, with no more than 50 receivers in each. Then it will not be flagged.\n\nWe also marked the centre's address as safe on Monday 21 December 2026, so you do not need to change anything on your side. If an email still goes to spam, tell us and we will look at it together.\n\nRegards,\n\nTarmeez IT Support\n</body>\n</email>\n<email style=\"msa\">\n<subject>سبب وصول بعض رسائلكم إلى مجلد البريد غير المرغوب فيه لدى الطلاب</subject>\n<body>\nالسيدة سلمى طوطح المحترمة،\n\nتحية طيبة وبعد،\n\nإشارةً إلى استفساركم عن وصول بعض رسائل مركز نبراس للتدريب إلى مجلد البريد غير المرغوب فيه لدى الطلاب، فقد تبيّن لنا أن المرشّح يصنّف كل رسالة يزيد عدد مستلميها على 50 مستلماً رسالةً مشبوهة، حتى إن كان محتواها سليماً.\n\nلذا نرجو منكم إرسال الرسالة القادمة على دفعتين، على ألا يتجاوز عدد المستلمين 50 في كل دفعة، وبذلك لن تُصنَّف مشبوهة.\n\nكما أدرجنا عنوان المركز ضمن العناوين الآمنة يوم الاثنين 21 ديسمبر 2026، ولا يلزمكم تغيير أي إعدادات. وإذا تكررت المشكلة فيسعدنا أن نراجعها معكم.\n\nشاكرين لكم حسن تعاونكم،\n\nترميز للدعم التقني\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ليش بعض إيميلاتكم للطلاب تروح السبام</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة سلمى طوطح،\n\nالله يعطيج العافية. بخصوص سؤالج عن إيميلات مركز نبراس للتدريب اللي توصل للطلاب في مجلد السبام، راجعنا الموضوع والسبب بسيط: الفلتر يعتبر أي إيميل فيه أكثر من 50 مستلم إيميل مشبوه، حتى لو كان المحتوى سليم.\n\nعشان جذي، الرجاء إرسال الإيميل الياي للطلاب على دفعتين، وكل دفعة ما تزيد عن 50 مستلم. بهالطريقة ما بيتصنف مشبوه.\n\nوحبينا نخبرج إننا حطينا عنوان المركز ضمن العناوين الآمنة يوم الاثنين 21 ديسمبر 2026، وما يحتاج تغيرين أي شي من صوبج. وإذا راح أي إيميل السبام مرة ثانية، خبرينا وبنراجعه وياج.\n\nنشكر تعاونكم معنا،\n\nترميز للدعم التقني\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Laish ba3'9 emailatkom lel 6ullab trou7 el spam</subject>\n<body>\nEl salam 3alaykom wa ra7mat Allah wa barakatoh ostatha Salma Totah,\n\nAllah ya36ich el 3afya. B5sous so2alich 3an emails Nabras Training Centre elli tousal lel 6ullab fi el spam folder, raja3na el maw'9ou3 w el sabab basee6. El filter ya3tabir ay email fih akthar men 50 receivers email mashbouh, 7atta law kan el mu7tawa saleem.\n\n3ashan chithi, el raja2 ersal el email el yay lel 6ullab 3ala daf3atain, w kel daf3a ma tzeed 3an 50 receivers. B hal 6areeqa ma byet9annaf mashbouh.\n\nW 7abbaina n5abrich enna 7a6aina 3enwan el markaz '9emn el 3anaween el amna on Monday 21 December 2026, w ma ye7taj t'3ayreen ay shay men 9obich. W etha ra7 ay email el spam marra thanya, 5abrina w bnraj3a wyach.\n\nNashkor ta3awenkom ma3na,\n\nTarmeez IT Support\n</body>\n</email>\n<email style=\"mixed\">\n<subject>ليش بعض الـ emails حق الطلاب تروح الـ spam folder</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة سلمى طوطح،\n\nالله يعطيج العافية. بخصوص سؤالج عن الـ emails من مركز نبراس للتدريب اللي توصل للـ students في الـ spam folder، سوينا check والسبب بسيط: الـ filter يعتبر أي email فيه more than 50 receivers إنه suspicious، حتى لو الـ content سليم.\n\nعشان جذي، الرجاء إرسال الـ next email على two parts، وكل part ما يزيد عن 50 receivers. بهالطريقة ما بيكون flagged.\n\nوحبينا نخبرج إننا سوينا الـ address حق المركز marked as safe يوم Monday 21 December 2026، وما يحتاج تغيرين أي settings من صوبج. وإذا راح أي email الـ spam مرة ثانية، خبرينا وبنسوي له review وياج.\n\nنشكر تعاونكم معنا،\n\nترميز للدعم التقني\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.058659,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpHVK9xrBUUbkjVLw",
+   "seconds": 27.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 589,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2741
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h413",
+ "label": "hard_clean",
+ "message_sha256": "ce520a046db157580b728f51e9be9cae45f78ed5250848c0e33f34f0f831fff7",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:21+00:00"
+}

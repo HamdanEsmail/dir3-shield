@@ -30,7 +30,7 @@ import type {
 
 export interface GateOptions {
   guard: AskGuard;
-  /** null: there is no Claude. What the guard is unsure about is stopped then, and no meaning is given. */
+  /** null: there is no Claude. What the guard may not decide alone is stopped then, and no meaning is given. */
   ask: AskModel | null;
   cutoffs: Cutoffs;
   /** No email may leave the device, so Claude is asked for nothing. */

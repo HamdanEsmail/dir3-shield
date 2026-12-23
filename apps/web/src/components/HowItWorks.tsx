@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { count, results, setupOf, stoppedInAll } from "@/evidence";
-import { useSession } from "@/live/useSession";
 import { type Locale, type Station, fill, stations, stringsFor } from "@/strings";
 import styles from "./HowItWorks.module.css";
 import { Page } from "./Page";
@@ -40,12 +39,11 @@ function figures(): Partial<Record<Station, { n: number; all: number }>> {
 export function HowItWorks({ locale }: { locale: Locale }) {
   const s = stringsFor(locale);
   const { title, kinds, station, figure, carries, unread, idNumber } = s.how;
-  const session = useSession();
   const numbers = figures();
   const [before, after] = title;
 
   return (
-    <Page session={session} locale={locale}>
+    <Page locale={locale}>
       <h1 className={styles.title}>
         <span>{before}</span> <span>{after}</span>
       </h1>

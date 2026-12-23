@@ -5,6 +5,13 @@ import { type Locale, fill, stringsFor } from "@/strings";
 import { waitOf } from "@/view/time";
 import styles from "./Notice.module.css";
 
+/** The button goes with its press, and the focus with it. It goes on from the page under the strip. */
+function onward() {
+  const page = document.querySelector("main")!;
+  page.tabIndex = -1;
+  page.focus({ preventScroll: true });
+}
+
 /** A strip under the top bar when something did not go through: what it was, and what can be done. */
 export function Notice({ session, broken, locale }: { session: Session; broken: boolean; locale: Locale }) {
   // There is a connection to watch only in a browser.
@@ -28,7 +35,13 @@ function Strip({ trouble, locale }: { trouble: Trouble | null; locale: Locale })
                 : s[trouble.kind]}
             </p>
             {"again" in trouble && (
-              <button type="button" onClick={trouble.again}>
+              <button
+                type="button"
+                onClick={() => {
+                  trouble.again();
+                  onward();
+                }}
+              >
                 {s.retry}
               </button>
             )}

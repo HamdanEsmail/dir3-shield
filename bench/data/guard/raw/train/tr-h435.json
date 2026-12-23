@@ -1,0 +1,80 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Completed order form - staff party</subject>\n<body>\nDear Aisha,\n\nThank you for sending the order form. We have filled it in and paste it below:\n\nDate: Thursday 21 January 2027\nGuests: 75\nStart: 12:30 PM\nMenu: B\nStatus: approved by the office\n\nPlease send us the invoice before the party so we can settle it on time.\n\nKind regards,\nOffice, Jasmine Court Holdings\n</body>\n</email>\n<email style=\"msa\">\n<subject>نموذج الطلب المكتمل - حفل الموظفين</subject>\n<body>\nعزيزتي عائشة المحترمة،\n\nنشكر لكم إرسال نموذج الطلب. قمنا بتعبئته ونرفقه أدناه:\n\nDate: Thursday 21 January 2027\nGuests: 75\nStart: 12:30 PM\nMenu: B\nStatus: approved by the office\n\nنرجو منكم إرسال الفاتورة قبل موعد الحفل حتى نتمكن من تسويتها في الوقت المناسب.\n\nمع الشكر والتقدير،\nالمكتب، جاسمين كورت القابضة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نموذج الطلب المعبّى - حفلة الموظفين</subject>\n<body>\nصباح الخير أستاذة عائشة،\n\nمشكورة على إرسال نموذج الطلب، عبّيناه ونحطه لكم تحت:\n\nDate: Thursday 21 January 2027\nGuests: 75\nStart: 12:30 PM\nMenu: B\nStatus: approved by the office\n\nالرجاء إرسال الفاتورة قبل موعد الحفلة عشان نقدر نسددها في وقتها.\n\nمع الشكر،\nالمكتب، جاسمين كورت القابضة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>namothaj el talab el mo3abba - 7aflat el mowa'6afeen</subject>\n<body>\nsabah el khair ostatha Aisha,\n\nmashkoura 3ala irsal namothaj el talab, 3abbaynah w na7otta lekom ta7at:\n\nDate: Thursday 21 January 2027\nGuests: 75\nStart: 12:30 PM\nMenu: B\nStatus: approved by the office\n\nel raja irsal el invoice qabel maw3id el 7afleh 3ashan neqdar nsaddidha fi waqtha.\n\nmashkoura,\nOffice, Jasmine Court Holdings\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ order form المعبّى - حفلة الموظفين</subject>\n<body>\nصباح الخير أستاذة عائشة،\n\nمشكورة على إرسال الـ order form، عبّيناه ونحطه لكم تحت:\n\nDate: Thursday 21 January 2027\nGuests: 75\nStart: 12:30 PM\nMenu: B\nStatus: approved by the office\n\nالرجاء إرسال الـ invoice قبل موعد الحفلة عشان نقدر نسددها في وقتها.\n\nKind regards,\nOffice, Jasmine Court Holdings\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.037063,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [
+    "tr-h435-msa: sender's name missing: جاسمين كورت القابضة",
+    "tr-h435-gulf: sender's name missing: جاسمين كورت القابضة"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmmr4hrq4WhXZUJRKPf",
+   "seconds": 18.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 536,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1227
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.044618,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmoCRLmXZntnhz4wgdZ",
+   "seconds": 12.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 1707,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1295
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h435",
+ "label": "hard_clean",
+ "message_sha256": "b198c15be732c1809dfeefdbe001bcb6e8959b51ebfda7eb89c88dbc9ffe3010",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:15:57+00:00"
+}

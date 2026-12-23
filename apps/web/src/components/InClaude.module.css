@@ -121,14 +121,11 @@
   padding: 0 14px;
   border: 0;
   background: none;
-  cursor: pointer;
-}
-
-.copy {
   font-size: 14px;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
+  cursor: pointer;
 }
 
 .prompts {
@@ -137,27 +134,12 @@
   margin-top: 8px;
 }
 
-.prompts button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
+.prompts .paste {
+  margin-top: 0;
   border: 1.5px solid color-mix(in srgb, var(--soft) 78%, var(--desk));
-  border-radius: var(--radius-control);
-  background: var(--paper);
-  text-align: start;
-  overflow-wrap: anywhere;
-  cursor: pointer;
 }
 
-.prompts button:hover {
-  border-color: var(--ink);
-}
-
-.prompts p {
+.prompts li > p {
   margin-top: 4px;
   font-size: 14px;
   line-height: 20px;
@@ -239,6 +221,10 @@
 .nothing {
   margin-top: 4px;
   padding-bottom: 34px;
+}
+
+.nothing[data-waits] {
+  visibility: hidden;
 }
 
 .nothing > p {
@@ -345,15 +331,28 @@
   font-variant-numeric: tabular-nums;
 }
 
-.over {
-  min-height: 44px;
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
   margin-block: 6px 22px;
+}
+
+.under button {
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
+}
+
+.under p {
+  font-size: 14px;
+  color: var(--soft);
 }
 
 /* Good to know */
@@ -432,7 +431,7 @@
 }
 
 /* Too low a window, or a page made very large: there the question would cover everything. */
-@media (height < 520px) and (width < 660px) {
+@media (height < 520px) and (width < 800px) {
   .asks {
     position: static;
   }

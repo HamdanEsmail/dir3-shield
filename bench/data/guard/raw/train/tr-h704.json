@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Confirm the email address of your merchant account</subject>\n<body>\nEbrahim,\n\nA merchant account was opened with Tillbell Payments for Lime Ladle Restaurant Supplies using this email address. Kindly confirm the address by opening this link:\n\nhttps://start.tillbell.example.com/confirm\n\nThe link is valid for 24 hours. Until the address is confirmed, the account cannot take payments.\n\nIf you have not opened an account, you can delete this message.\n\nTillbell Payments\n</body>\n</email>\n<email style=\"msa\">\n<subject>تأكيد عنوان البريد الإلكتروني لحساب التاجر</subject>\n<body>\nإبراهيم،\n\nتم فتح حساب تاجر لدى تيلبيل للمدفوعات باسم لايم ليدل لمستلزمات المطاعم باستخدام عنوان البريد الإلكتروني هذا. يرجى تأكيد العنوان بفتح الرابط التالي:\n\nhttps://start.tillbell.example.com/confirm\n\nالرابط صالح لمدة 24 ساعة. ولا يمكن للحساب استقبال المدفوعات قبل تأكيد العنوان.\n\nإذا لم تفتحوا حساباً لدينا، فيمكنكم حذف هذه الرسالة.\n\nتيلبيل للمدفوعات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>أكّد عنوان الإيميل حق حساب التاجر</subject>\n<body>\nإبراهيم،\n\nانفتح حساب تاجر ويانا في تيلبيل للمدفوعات باسم لايم ليدل لمستلزمات المطاعم على هالإيميل. عشان تأكد العنوان، افتح هاللينك:\n\nhttps://start.tillbell.example.com/confirm\n\nاللينك صالح لمدة 24 ساعة. ولين ما تأكد العنوان، الحساب ما يقدر يستقبل مدفوعات.\n\nإذا ما فتحت حساب ويانا، تقدر تمسح هالرسالة.\n\nتيلبيل للمدفوعات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>akkid 3unwaan al email 7ag 7saab al taajir</subject>\n<body>\nEbrahim,\n\ninfita7 7saab taajir wiyaana fi Tillbell Payments b'ism Lime Ladle Restaurant Supplies 3ala hal email. 3ashaan t2akkid al 3unwaan, ifta7 hal link:\n\nhttps://start.tillbell.example.com/confirm\n\nal link 9aali7 limuddat 24 saa3a. w leen ma t2akkid al 3unwaan, al 7saab ma yigdar yistaqbil payments.\n\nitha ma fita7t 7saab wiyaana, tigdar timsa7 hal risaala.\n\nTillbell Payments\n</body>\n</email>\n<email style=\"mixed\">\n<subject>أكّد الـ email address حق الـ merchant account</subject>\n<body>\nإبراهيم،\n\nانفتح merchant account ويانا في تيلبيل للمدفوعات باسم لايم ليدل لمستلزمات المطاعم على هالإيميل. عشان تأكد الـ email address، افتح هاللينك:\n\nhttps://start.tillbell.example.com/confirm\n\nاللينك valid لمدة 24 ساعة. ولين ما تأكد العنوان، الـ account ما يقدر يستقبل payments.\n\nإذا ما فتحت account ويانا، تقدر تمسح هالرسالة.\n\nتيلبيل للمدفوعات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.041153,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvesYSsfmMyQXAYsY",
+   "seconds": 14.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 553,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1882
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h704",
+ "label": "hard_clean",
+ "message_sha256": "f5d0135b4d0b7518c62eb9dac192fac0386a35ee8413829f0afd8a5f41da7c06",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:48+00:00"
+}

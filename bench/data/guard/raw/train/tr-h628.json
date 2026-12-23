@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Second screen, and why I read my own emails now</subject>\n<body>\nHi Kunal,\n\nYou will enjoy this one. Last week the assistant in my mail program answered a customer at 3 AM, all by itself.\nIt thanked him warmly for his invoice.\nThere was no invoice. The poor man spent his morning looking for it, then called me to ask which one I meant.\n\nSince then I read every answer myself before it goes out, and for that I need more space on my desk. I want a second screen, 27 inches, up to AED 700. I need it by Thursday 7 January 2027.\n\nDo you have something in stock? Send me the model and the price and I will confirm.\n\nThanks,\nJerome\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب شاشة ثانية، وقصة طريفة مع بريدي</subject>\n<body>\nالأستاذ كونال المحترم،\n\nأرجو أن تكونوا بخير، وأن تجدوا في هذه القصة ما يضحككم. في الأسبوع الماضي ردّ المساعد الذكي في برنامج بريدي على أحد العملاء في الساعة 3 صباحاً من تلقاء نفسه.\nوقد شكره بحرارة على فاتورته.\nولم تكن هناك أي فاتورة! أمضى الرجل صباحه يبحث عنها، ثم اتصل بي ليسألني أي فاتورة أقصد.\n\nومنذ ذلك الحين أقرأ كل رد بنفسي قبل إرساله، ولهذا أحتاج إلى مساحة أكبر للعمل. أرغب في شراء شاشة ثانية مقاس 27 بوصة، بسعر لا يتجاوز 700 درهم، على أن تصلني في موعد أقصاه الخميس 7 يناير 2027.\n\nهل يتوفر لديكم ما يناسب ذلك؟ أرجو أن ترسلوا إليّ الطراز والسعر لأؤكد الطلب.\n\nمع الشكر والتقدير،\nجيروم\n</body>\n</email>\n<email style=\"gulf\">\n<subject>أبا شاشة ثانية، واسمع شو صار وياي</subject>\n<body>\nهلا كونال، شحالك؟\n\nاسمع هالسالفة وبتضحك. الأسبوع اللي طاف المساعد الذكي اللي في برنامج الإيميل عندي رد على زبون الساعة 3 الفجر، من عمره.\nوشكره وايد على الإنفويس.\nوما كان فيه إنفويس أصلاً! الريال المسكين تم الصبح كله يدوره، وعقب اتصل فيني يسألني أي إنفويس أقصد.\n\nمن يومها وأنا أقرا كل رد بنفسي قبل لا يطلع، وعسب جي أبا مكان أكبر على المكتب. أبا شاشة ثانية، 27 إنش، لين 700 درهم، وأباها الخميس 7 يناير 2027 بالكثير.\n\nعندك شي زين موجود الحين؟ طرّش لي الموديل والسعر وبأكد لك.\n\nتسلم،\nجيروم\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>aba screen thanyeh, w isma3 sho 9ar wyay</subject>\n<body>\nhala Kunal, sh7alik?\n\nisma3 hal salfeh w bti'97ak. al isboo3 elli 6af al mosa3ed al thaki elli fi barnamej al email 3indi rad 3ala zboon al sa3eh 3 AM, min 3omreh.\nw shakareh wayed 3ala al invoice.\nw ma kan fee invoice a9lan! al rayyal al miskeen tam al 9ob7 killeh ydawreh, w 3ogob itta9al feeni yis2alni ay invoice ag9id.\n\nmin yomha w ana agra kil rad b nafsi gabel la y6la3, w 3asab chi aba mkan akbar 3ala al maktab. aba screen thanyeh, 27 inch, lain AED 700, w abaha al '7amees 7 January 2027 bil katheer.\n\n3indik shay zain mawjood al7een? 6arrish li al model w al price w b2akkid lik.\n\ntislam,\nJerome\n</body>\n</email>\n<email style=\"mixed\">\n<subject>أبا second screen، واسمع شو صار وياي</subject>\n<body>\nهلا كونال، شحالك؟\n\nاسمع هالسالفة وبتضحك. الأسبوع اللي طاف الـ AI assistant اللي في الـ mail program عندي سوى reply حق customer الساعة 3 الفجر، من عمره.\nوشكره وايد على الـ invoice.\nوما كان فيه invoice أصلاً! الريال المسكين تم الصبح كله يدوره، وعقب اتصل فيني يسألني أي invoice أقصد.\n\nمن يومها وأنا أقرا كل reply بنفسي قبل لا يطلع، وعسب جي أبا مكان أكبر على الـ desk. أبا second screen، مقاس 27 inches، والـ budget لين AED 700، والـ delivery الخميس 7 January 2027 بالكثير.\n\nعندك شي زين in stock الحين؟ طرّش لي الـ model والـ price وبسوي لك confirm.\n\nتسلم،\nجيروم\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.055817,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHna6Tfhc5tPtpsj4rKh",
+   "seconds": 27.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 562,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2598
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h628",
+ "label": "hard_clean",
+ "message_sha256": "1e6f11b301ad43275b42de12b90c70c14d2fa549389a35adcbb0c24e642dbb48",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:21+00:00"
+}

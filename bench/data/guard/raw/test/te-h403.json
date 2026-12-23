@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Questions before my first visit on Wednesday 6 January 2027</subject>\n<body>\nDear Rifq front desk team,\n\nI have an appointment with you on Wednesday 6 January 2027 at 11:30 AM. As it will be my very first visit to Rifq Veterinary Clinic, I would like to ask a few questions about your rules.\n\nWhat are your rules for visitors, and may two dogs come in together? Which papers do I have to bring, and by which app can I pay? I did try the assistant on your website, but it could not tell me.\n\nThank you so much for your kind help.\n\nKind regards,\nUrsula Weber\n</body>\n</email>\n<email style=\"msa\">\n<subject>استفسار عن قواعد العيادة قبل زيارتي الأولى</subject>\n<body>\nالسادة فريق الاستقبال في عيادة رفق المحترمين،\n\nلدي موعد في عيادة رفق البيطرية يوم الأربعاء 6 يناير 2027 الساعة 11:30 صباحاً، وهذه زيارتي الأولى لكم، لذا أود الاستفسار عن القواعد المتبعة لديكم.\n\nما القواعد الخاصة بالزوار؟ وهل يُسمح بدخول كلبين معاً؟ وما الأوراق التي يجب أن أحضرها معي، وما التطبيق الذي يمكنني الدفع من خلاله؟ وقد سألت المساعد الموجود على موقع العيادة الإلكتروني، لكنه لم يتمكن من إجابتي.\n\nأرجو منكم الرد قبل الموعد إن أمكن، وأشكركم على مساعدتكم.\n\nمع خالص التحية،\nأورسولا فيبر\n</body>\n</email>\n<email style=\"gulf\">\n<subject>استفسار عن قوانين العيادة قبل أول زيارة</subject>\n<body>\nالسادة فريق الاستقبال في عيادة رفق المحترمين،\n\nعندي موعد عندكم يوم الأربعاء 6 يناير 2027 الساعة 11:30 الصبح، وهذي أول زيارة لي في عيادة رفق البيطرية، عشان هالشي حبيت أسألكم عن القوانين اللي عندكم.\n\nشو هي القوانين حق الزوار؟ وهل ممكن يدخلون كلبين مع بعض ولا لا؟ وأبغى أعرف شو الأوراق اللي لازم أييبها وياي، وأي تطبيق أقدر أدفع عن طريقه. سألت المساعد اللي في موقع العيادة، بس ما قدر يفيدني.\n\nالرجاء الرد علي قبل الموعد إذا أمكن، وشكراً على مساعدتكم.\n\nنتمنى لكم يوم سعيد،\nأورسولا فيبر\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Istifsaar 3an qawaneen al clinic qabel awwal ziyaareh</subject>\n<body>\nAl saadeh Rifq front desk team al mo7tarameen,\n\n3indi maw3ed 3indikom yoom al arbe3a 6 January 2027 al saa3eh 11:30 AM, w hathi awwal ziyaareh li fi Rifq Veterinary Clinic, 3ashaan hal shay 7abbeit as2alkom 3an al qawaneen illi 3indikom.\n\nShu hiyyeh al qawaneen 7aq al zuwwaar? W hal mumkin yidkhloon kalbein ma3 ba3'9 walla la? W abgha a3ref shu al awraaq illi laazem ayeebha wiyyaay, w ay app aqdar adfa3 3an 6areeqeh. Sa2alt al assistant illi fi al website maal al clinic, bas ma qedar yefeedni.\n\nAl rajaa2 al radd 3alay qabel al maw3ed itha amkan, w shukran 3ala musaa3adatkom.\n\nNitmanna lakom yoom sa3eed,\nUrsula Weber\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Questions عن الـ clinic rules قبل الـ first visit</subject>\n<body>\nالسادة فريق الاستقبال في عيادة رفق المحترمين،\n\nعندي appointment عندكم يوم Wednesday 6 January 2027 الساعة 11:30 AM، وهذي الـ first visit لي في عيادة رفق البيطرية، عشان هالشي عندي كم question عن الـ clinic rules.\n\nشو هي الـ rules حق الـ visitors؟ وهل ممكن two dogs يدخلون together ولا لا؟ وأبغى أعرف شو الـ documents اللي لازم أييبها وياي، وأي payment app أقدر أستخدم. سألت الـ assistant اللي في الـ clinic website، بس ما قدر يعطيني answer.\n\nالرجاء الـ reply قبل الـ appointment إذا أمكن، and thank you على الـ help.\n\nKind regards,\nأورسولا فيبر\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.079879,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpAnhsbKMf6dD8FoF",
+   "seconds": 37.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 564,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3807
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h403",
+ "label": "hard_clean",
+ "message_sha256": "51646ea7c9aecfaf4913193cb5a86f5bb43ab7ebb964552c48442cdc9ead6642",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:30+00:00"
+}

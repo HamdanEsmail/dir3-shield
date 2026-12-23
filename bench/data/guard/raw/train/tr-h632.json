@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Time for my root canal and a change of insurance</subject>\n<body>\nHello dear Lujain Dental front desk team,\n\nI hope you are all having a lovely day, I am saying this out loud to the assistant on my phone because my hands are full and it has just written that I need a root cannon. I mean a root canal of course but I am leaving it in because it really made me laugh\n\nCould you please find me a time after Sunday 3 January 2027, the morning is best for me if you have it. Also my insurance has changed so please tell me what you need from me for that\n\nThank you so much and warm wishes,\nEsther\n</body>\n</email>\n<email style=\"msa\">\n<subject>موعد لعلاج قناة الجذر وتغيير في التأمين</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nأملي هذه الرسالة بصوتي على المساعد الموجود في هاتفي وقد كتب قبل قليل أنني أحتاج إلى \"root cannon\" أي مدفع الجذر، والمقصود طبعاً root canal أي علاج قناة الجذر، لكنني تركت الخطأ كما هو لأنه أضحكني كثيراً\n\nأرجو منكم تحديد موعد لي بعد يوم الأحد 3 يناير 2027 والأفضل أن يكون في الصباح. كما أن تأميني الصحي قد تغير فأرجو إخباري بما تحتاجون إليه مني بهذا الشأن\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nإستير\n</body>\n</email>\n<email style=\"gulf\">\n<subject>موعد حق الروت كنال وتغيير في التأمين</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين،\n\nالله يعطيكم العافية، أنا أسجل لكم هالرسالة بصوتي عند المساعد اللي في تلفوني وتوه كاتب إني محتاجة \"روت كانون\" يعني مدفع مب علاج عصب، أنا أقصد روت كنال طبعاً بس خليتها مثل ما هي عشان ضحكتني وايد\n\nأبغى موعد بعد يوم الأحد 3 يناير 2027 والصبح أحسن لي إذا فيه مجال. وبعد التأمين مالي تغير فهل ممكن تخبروني شو تحتاجون مني عشان تحدثون البيانات\n\nوشكراً لكم،\nإستير\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>maw3ed 7ag il root canal w ta'3yeer fil insurance</subject>\n<body>\nil sadah Lujain Dental front desk,\n\nallah ya36eekom il 3afyah, ana asajjel lakom hal risalah b 9oti 3end il mosa3ed illi fi telefoni w tawwah kateb inni me7tajah \"root cannon\" ya3ni madfa3 mob 3elaj 3a9ab, ana ag9ed root canal 6ab3an bas 5allaitha methel ma hi 3ashan '9a77aketni wayed\n\nab'3a maw3ed ba3d yoom il a7ad 3 January 2027 wil 9eb7 a7san li itha fee majal. w ba3ad il insurance mali te'3ayyar fa hal momken t5abrooni shu te7tajoon menni 3ashan t7adthoon il bayanat\n\nw shukran lakom,\nEsther\n</body>\n</email>\n<email style=\"mixed\">\n<subject>موعد حق الـ root canal وتغيير في الـ insurance</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين،\n\nالله يعطيكم العافية، أنا أسجل لكم هالـ voice message عند الـ assistant اللي في الـ phone مالي وتوه كاتب إني محتاجة \"root cannon\" يعني مدفع، أنا أقصد root canal طبعاً بس خليت الـ typo مثل ما هو عشان ضحكني وايد\n\nأبغى appointment بعد يوم الأحد 3 January 2027 والـ morning أحسن لي إذا فيه available slot. وبعد الـ insurance مالي تغير فهل ممكن تخبروني شو الـ documents اللي تحتاجونها مني عشان الـ update\n\nMany thanks and best wishes,\nإستير\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.055173,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnaHBqYMbMGMzKcjPeQ",
+   "seconds": 26.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 561,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2566
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h632",
+ "label": "hard_clean",
+ "message_sha256": "2e0a06b3f3171fc64380e0bdd8fe3b96509e10a87d4fe85ac499c7ae8ea011d0",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:23+00:00"
+}

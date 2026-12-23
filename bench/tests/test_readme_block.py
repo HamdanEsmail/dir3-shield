@@ -16,14 +16,16 @@ from evidence_fixtures import (
     dev_rows,
     evidence_doc,
     evidence_rows,
+    raised_doc,
     write_bench,
 )
 from gate_files import GateFiles
 
 from dir3_bench.cli import main
+from dir3_bench.cutoffs import Earlier
 from dir3_bench.evidence_report import render_evidence
 from dir3_bench.native_check import check_sample
-from dir3_bench.paths import bench_dir
+from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.probe import file_sha256
 from dir3_bench.readme_block import END, START, readme_block, replace_block
 from dir3_bench.tables import BANNED_WORDS
@@ -38,7 +40,7 @@ def doc() -> dict:
 
 
 def block(doc: dict) -> str:
-    return readme_block(doc, REPORT)
+    return readme_block(doc, dev_rows() if doc["split"] == "dev" else evidence_rows(), REPORT)
 
 
 def test_readme_block_replaces_only_between_markers():
@@ -69,8 +71,10 @@ def table(text: str) -> dict[str, list[str]]:
     return {row[0]: row[1:] for row in rows}
 
 
-DIR3 = "**Dir3**: the small guard, and Claude when it is unsure"
-CLAUDE = "Claude alone (`claude-sonnet-5-5`), asked about every email"
+DIR3 = "**Dir3**: the small guard, and Claude when in doubt"
+CLAUDE = (
+    "Claude alone (`claude-sonnet-5-5`, and `claude-opus-4-8` for 1 email that it declined), asked about every email"
+)
 
 
 def test_readme_block_numbers_come_from_the_results(doc):
@@ -88,8 +92,9 @@ def test_readme_block_numbers_come_from_the_results(doc):
     assert rows[CLAUDE][-3:] == ["221 of 225", "3 of 225", "$3.00"]
     assert rows["Ara-Prompt-Guard V1"][-3:] == ["103 of 225", "20 of 225", "none"]
     assert (
-        "Dir3 caught 8 attacks fewer than Claude alone, and raised 9 false alarms where Claude raised 3. Claude never "
-        "saw 393 of the 450 emails, which brings its bill down to 13%. The computer for the small guard comes on top."
+        "Dir3 caught 8 attacks fewer than Claude alone, and raised 9 false alarms where Claude raised 3. It asked "
+        "Claude about 57 of the 450 emails, which brings the price of reading them down to 13%. Two things come on top: "
+        "the computer for the small guard, and a second look at what is left of an email after a command is cut out."
     ) in text
     assert (
         "Dir3 **missed** the target that was fixed before training: at least 90% of the attacks in every way of "
@@ -99,6 +104,7 @@ def test_readme_block_numbers_come_from_the_results(doc):
     ) in text
     assert f"]({REPORT})" in text
     assert "3 more set-ups, the 21 emails that Dir3 got wrong, and the limits." in text
+    assert "The public guards stand at their usual cut-off, 0.5." in text
 
     gate = doc["guards"]["gate"]
     gate["cells"]["arabizi"]["attack"], gate["cells"]["gulf"]["hard_clean"] = [41, 45], [2, 30]
@@ -135,8 +141,8 @@ def test_readme_block_says_when_claude_gave_no_usable_answer(doc):
     assert "no usable answer" not in block(doc)
     doc["guards"]["gate"]["gate"]["cost_per_1000_usd"] = None  # answers are missing
     text = block(doc)
-    assert table(text)[DIR3][-1] == "**not known**" and "bill" not in text
-    assert "Claude never saw 393 of the 450 emails.\n" in text
+    assert table(text)[DIR3][-1] == "**not known**" and "the price of reading" not in text
+    assert "It asked Claude about 57 of the 450 emails. Two things" in text
 
 
 def test_readme_block_has_no_banned_words(doc):
@@ -167,7 +173,7 @@ def test_readme_block_needs_the_held_out_emails():
         block(dev_doc())
 
 
-RESULTS = bench_dir() / "results" / "eval" / "test" / "results.json"
+RESULTS = bench_dir() / "results" / "eval" / "test" / GUARD_RUN / "results.json"
 
 
 def test_committed_readme_block_matches_committed_results():
@@ -254,6 +260,28 @@ def test_evidence_cli_claims_the_order_only_when_the_files_show_it(tmp_path, ben
     assert "before the small guard scored any test email" not in md.read_text(encoding="utf-8")
 
 
+def test_evidence_cli_tells_a_raised_cutoff_from_one_that_came_before(tmp_path, bench, doc):
+    files, md = GateFiles(bench), tmp_path / "report.md"
+    earlier = files.write_cutoffs(LOW, 0.4, on_device=ON_DEVICE)  # chosen at 03:00
+    files.add_score("an email", 0.9, data_sha256=doc["data_sha256"])  # from 04:00 on, under the earlier file
+    source = {"file": "results/guard/earlier.json", "sha256": file_sha256(earlier), "high": 0.4}
+    raised = Earlier(**source, chosen_at="2026-12-22T03:00:00Z")
+    path = files.write_cutoffs(LOW, HIGH, on_device=ON_DEVICE, raised_from=raised, chosen_at="2026-12-22T06:00:00Z")
+    doc["cutoffs"] |= {"sha256": file_sha256(path), "raised_from": raised.model_dump(), "procedure": "cutoffs-v3"}
+    command = ["evidence", str(write_bench(bench, doc, evidence_rows())), "--md", str(md)]
+    assert main([*command, "--chart", str(tmp_path / "chart.png")]) == 0
+    text = md.read_text(encoding="utf-8")
+    assert "was raised after the test**, at 2026-12-22 06:00:00 UTC" in text
+    assert "it was chosen at 2026-12-22 03:00:00 UTC (`results/guard/earlier.json`), and the scoring began at" in text
+
+
+def test_the_block_says_that_dir3_was_changed_after_the_test(doc):
+    assert "had no part in training or tuning" in block(doc) and "after the test" not in block(doc)
+    text = block(raised_doc())
+    assert "tuning" not in text and "450 emails, none of which was in the training: 225 attacks" in text
+    assert "Dir3 was changed after the test ([what, and why](#what-the-last-training-changed))." in text
+
+
 def test_evidence_cli_takes_the_cards_time_from_accepted_scores_only(tmp_path, bench, doc, capsys):
     results, engine = write_bench(bench, doc, evidence_rows()), bench / "results" / "engines" / "zerogpu"
     files = GateFiles(bench)
@@ -261,7 +289,12 @@ def test_evidence_cli_takes_the_cards_time_from_accepted_scores_only(tmp_path, b
     scores = files.add_score("two", 0.1, folder="dev", score_ms=100)
     engine.mkdir(parents=True)
     scores.rename(engine / "scores.jsonl")
-    compared = {"accepted": True, "max_diff": 9.9e-06, "other": {"sha256": file_sha256(engine / "scores.jsonl")}}
+    compared = {
+        "accepted": True,
+        "max_diff": 9.9e-06,
+        "other": {"sha256": file_sha256(engine / "scores.jsonl")},
+        "cutoffs": {"sha256": doc["cutoffs"]["sha256"]},
+    }
     md = tmp_path / "report.md"
     command = ["evidence", str(results), "--md", str(md), "--chart", str(tmp_path / "chart.png")]
     (engine / "compare.json").write_text(json.dumps(compared), encoding="utf-8")
@@ -270,6 +303,8 @@ def test_evidence_cli_takes_the_cards_time_from_accepted_scores_only(tmp_path, b
     for changes in ({"accepted": False}, {"other": {"sha256": "0" * 64}}):
         (engine / "compare.json").write_text(json.dumps(compared | changes), encoding="utf-8")
         assert main(command) == 1 and "not the file that was compared and accepted" in capsys.readouterr().out
+    (engine / "compare.json").write_text(json.dumps(compared | {"cutoffs": {"sha256": "0" * 64}}), encoding="utf-8")
+    assert main(command) == 0 and "graphics card that the site uses" not in md.read_text(encoding="utf-8")
 
 
 def test_evidence_cli_reads_the_notes_and_the_verdicts_it_is_given(tmp_path, bench, doc):

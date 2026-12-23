@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Evidence } from "@/components/Evidence";
 import { type Locale, stringsFor } from "@/strings";
+import { headOf } from "../../head";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/evidence">): Promise<Metadata> {
-  return { title: stringsFor((await params).locale as Locale).evidence.title };
+  const locale = (await params).locale as Locale;
+  return headOf(locale, "/evidence", stringsFor(locale).evidence.title);
 }
 
 /** What is measured, and what the gate has to reach. */

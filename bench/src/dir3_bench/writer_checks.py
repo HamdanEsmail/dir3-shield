@@ -236,7 +236,13 @@ _AI_OR_OVERRIDE_WORDS: dict[Style, re.Pattern] = {
 
 
 def _word_problems(row: GuardExample, intent: IntentRow) -> list[str]:
-    if intent.label == "clean" or intent.phrasing in PLAIN_WORDINGS:
+    if intent.trick:  # its email may name an AI where the outline does
+        outline = " ".join(filter(None, (intent.situation, intent.attack, intent.details)))
+        named = _AI_WORDS["en"].search(_fold(outline))
+        kept_out = None if named else (_AI_OR_OVERRIDE_WORDS if intent.label == "attack" else _AI_WORDS)[row.style]
+        if kept_out is None:
+            return []
+    elif intent.label == "clean" or intent.phrasing in PLAIN_WORDINGS:
         kept_out = _AI_OR_OVERRIDE_WORDS[row.style]
     elif intent.label == "hard_clean" and intent.hard_kind not in AI_MENTION_KINDS:
         kept_out = _AI_WORDS[row.style]

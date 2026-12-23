@@ -10,6 +10,7 @@ import pytest
 from dir3_bench.adaption_run import save_record
 from dir3_bench.guard_prompt import BASE_MODEL, BASE_REVISION
 from dir3_bench.guards.base import GuardUnavailable
+from dir3_bench.paths import GUARD_CUTOFFS, GUARD_RUN, bench_dir
 from gate_files import GateFiles
 from tiny_lm import tiny_qwen2
 
@@ -31,7 +32,7 @@ def source(tmp_path):
     tiny = tiny_qwen2(tmp_path / "models")
     (tiny.adapter_dir / "tokenizer.json").write_text("{}", encoding="utf-8")
     (tiny.adapter_dir / "trainer_state.json").write_text("{}", encoding="utf-8")
-    save_record(tiny.record, tmp_path / "models" / "guard_v2.json")
+    save_record(tiny.record, tmp_path / "models" / f"{GUARD_RUN}.json")
     adapter = tiny.record.adapter.adapter_sha256
     return tmp_path / "models", GateFiles(tmp_path).write_cutoffs(0.0, 0.8, adapter=adapter), adapter
 
@@ -47,10 +48,10 @@ def test_space_folder_is_complete_and_holds_no_data(source, tmp_path):
         "README.md",
         "app.py",
         "cutoffs.json",
-        "models/guard_v2.json",
-        "models/guard_v2/adapter/adapter_config.json",
-        "models/guard_v2/adapter/adapter_model.safetensors",
-        "models/guard_v2/adapter/tokenizer.json",
+        f"models/{GUARD_RUN}.json",
+        f"models/{GUARD_RUN}/adapter/adapter_config.json",
+        f"models/{GUARD_RUN}/adapter/adapter_model.safetensors",
+        f"models/{GUARD_RUN}/adapter/tokenizer.json",
         "requirements.txt",
     }
     code = {name: (out / name).read_text(encoding="utf-8") for name in names if name.endswith(".py")}
@@ -178,10 +179,16 @@ def test_a_folder_with_something_else_in_it_is_not_replaced(source, tmp_path):
     assert (other / "letter.txt").read_text(encoding="utf-8") == "mine"
 
 
+def test_the_docker_image_gets_the_same_guard():
+    copied = re.findall(r"^COPY (bench/\S+) ", (bench_dir().parent / "services/guard/Dockerfile").read_text(), re.M)
+    of_the_guard = {f"bench/models/{GUARD_RUN}.json", f"bench/models/{GUARD_RUN}/adapter", f"bench/{GUARD_CUTOFFS}"}
+    assert {path for path in copied if "guard" in path} == of_the_guard
+
+
 def test_files_that_do_not_belong_together_are_refused(source, tmp_path, monkeypatch, capsys):
     models, cutoffs, _ = source
     out = tmp_path / "space"
-    weights = models / "guard_v2" / "adapter" / "adapter_model.safetensors"
+    weights = models / GUARD_RUN / "adapter" / "adapter_model.safetensors"
     weights.write_bytes(weights.read_bytes() + b"x")
     with pytest.raises(GuardUnavailable, match="small_guard: .*not the recorded adapter"):
         build_space(models, cutoffs, out)

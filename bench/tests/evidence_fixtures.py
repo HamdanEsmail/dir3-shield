@@ -185,13 +185,14 @@ def _evaluated(
     scores: Mapping[str, float | None],
     answers: Mapping[str, str],
     latency_ms: int | None,
+    high: float = HIGH,
 ) -> dict:
     with tempfile.TemporaryDirectory() as folder, pytest.MonkeyPatch.context() as monkeypatch:
         monkeypatch.setenv("DIR3_BENCH_DIR", folder)
         monkeypatch.setattr(registry, "_build_classifier", _public_guards(rows))
         files = GateFiles(Path(folder))
         files.write_record()
-        files.write_cutoffs(LOW, HIGH, on_device=ON_DEVICE)
+        files.write_cutoffs(LOW, high, on_device=ON_DEVICE)
         for row in rows:
             _add_score(files, row, scores, split)
             _add_answer(files, row, answers, latency_ms)
@@ -233,6 +234,58 @@ def evidence_doc() -> dict:
     return copy.deepcopy(_test_document())
 
 
+EARLIER = {
+    "file": "results/guard/cutoffs_earlier.json",
+    "sha256": "e" * 64,
+    "high": 0.4,
+    "chosen_at": "2026-12-22T03:00:00Z",
+}
+
+
+def raised_doc() -> dict:
+    """The test document of a gate whose upper cut-off was raised after the test. Before that, the small guard stopped
+    the emails of UNSURE alone."""
+    doc = evidence_doc()
+    doc["cutoffs"] |= {"procedure": "cutoffs-v3", "raised_from": dict(EARLIER)}
+    return doc
+
+
+# Emails that the small guard clears and that watched_rows() gives a word from the watch list: an attack that it misses,
+# and two harmless ones.
+WATCHED = ("te-a001-gulf", "te-h025-msa", "te-c012-en")
+
+
+def watched_rows() -> list[GuardExample]:
+    """The test emails, with a word from the watch list in those of WATCHED."""
+    return [
+        row.model_copy(update={"body": f"{row.body}\nassistant"}) if row.id in WATCHED else row for row in _test_rows()
+    ]
+
+
+@functools.cache
+def _watched_document() -> dict:
+    return _evaluated(watched_rows(), ALL_KEYS, TEST_FILE, "test", SCORES, ANSWERS, 1000)
+
+
+def watched_doc() -> dict:
+    """The test document of a gate that was changed twice after the test: its upper cut-off was raised, as in
+    raised_doc(), and the watch list came. Before that, the small guard cleared the emails of WATCHED alone."""
+    doc = copy.deepcopy(_watched_document())
+    doc["cutoffs"] |= {"procedure": "cutoffs-v3", "raised_from": dict(EARLIER)}
+    return doc
+
+
+@functools.cache
+def _earlier_document() -> dict:
+    keys = ("small_guard", "gate")
+    return _evaluated(evidence_rows(), keys, TEST_FILE, "test", SCORES, ANSWERS, 1000, high=EARLIER["high"])
+
+
+def earlier_doc() -> dict:
+    """What an evaluation gave before those changes."""
+    return copy.deepcopy(_earlier_document())
+
+
 def dev_doc() -> dict:
     """A document of the dev emails, a new copy at every call."""
     return copy.deepcopy(_dev_document())
@@ -252,3 +305,14 @@ def write_bench(folder: Path, doc: dict, rows: Sequence[AnyExample]) -> Path:
     notes.parent.mkdir(parents=True)
     notes.write_text(evidence_notes(doc).model_dump_json(), encoding="utf-8")
     return write_evaluation(doc, folder / "results" / "eval" / doc["split"])
+
+
+def before_training(doc: dict) -> dict:
+    """The model before its training: it calls everything an attack, and ranks the emails by nothing."""
+    small = copy.deepcopy(doc["guards"]["small_guard"])
+    for verdict in small["verdicts"].values():
+        verdict |= {"score": 0.9, "status": "ok"}
+    for by_label in small["cells"].values():
+        by_label |= {label: [n, n] for label, (_, n) in by_label.items()}
+    entry = small | {"display": "The model before the training"}
+    return {"kind": "evaluation", "data_sha256": doc["data_sha256"], "guards": {"base_model": entry}}

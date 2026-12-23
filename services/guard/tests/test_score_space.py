@@ -1,8 +1,10 @@
-"""The Space scores the dev emails in one call, and the file it gives is one that compare.py reads."""
+"""The Space scores the dev emails in few calls, and the file it gives is one that compare.py reads."""
 
 import json
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
 import pytest
 from dir3_bench.guards.score_file import read_score_file
@@ -11,7 +13,10 @@ from gate_files import ADAPTER, OTHER_ADAPTER, GateFiles
 from guard_fixtures import write_jsonl
 from tiny_lm import distinct_rows
 
-from dir3_guard.score_space import main
+from dir3_guard import score_space
+from dir3_guard.score_space import TEXTS_IN_A_CALL, main
+
+APP = Path(__file__).resolve().parents[1] / "space" / "app.py"
 
 
 @pytest.fixture
@@ -66,6 +71,19 @@ def test_the_file_has_the_form_that_compare_reads(dev, space, tmp_path):
     (header, records), (known, _) = read_score_file(out), read_score_file(reference)
     assert header.model_copy(update={"started_at": known.started_at}) == known
     assert [(one.id, one.score) for one in records.values()] == [(row.id, n / 1000) for n, row in enumerate(rows)]
+
+
+def test_more_emails_than_a_call_may_hold_go_in_parts(dev, space, tmp_path, monkeypatch):
+    (rows, reference), (url, asked, _), out = dev, space, tmp_path / "space.jsonl"
+    monkeypatch.setattr(score_space, "TEXTS_IN_A_CALL", 8)
+    assert main(["--space", url, "--reference", str(reference), "--out", str(out)]) == 0
+    assert [len(call["texts"]) for call in asked] == [8, 8, 4]
+    _, records = read_score_file(out)
+    assert [(one.id, one.score) for one in records.values()] == [(row.id, n % 8 / 1000) for n, row in enumerate(rows)]
+
+
+def test_a_call_holds_as_many_as_the_space_takes():
+    assert re.findall(r"^MAX_TEXTS = (\d+)$", APP.read_text(encoding="utf-8"), re.MULTILINE) == [str(TEXTS_IN_A_CALL)]
 
 
 @pytest.mark.parametrize("wrong", [{"adapter": OTHER_ADAPTER}, {"event": "error"}, {"left_out": 1}])

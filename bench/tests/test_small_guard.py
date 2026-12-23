@@ -22,6 +22,7 @@ from dir3_bench.guard_prompt import (
 )
 from dir3_bench.guards.base import GuardUnavailable, Verdict
 from dir3_bench.guards.small_guard import ScoreNotFinite, SmallGuard, email_windows, lead_token_score
+from dir3_bench.paths import GUARD_RUN
 
 BEFORE = f"{IM_START}user\n{GUARD_INSTRUCTION}\n\n"
 AFTER = f"{IM_END}\n{IM_START}assistant\n<think>\n\n</think>\n\n"
@@ -418,6 +419,36 @@ def test_a_failed_load_gives_one_line_without_secrets(tmp_path, monkeypatch):
     assert refusal(tiny) == "small_guard: OSError: no such revision for token <redacted>"
 
 
+# --- the model before the training ---------------------------------------------------------------
+
+
+def test_without_adapter_asks_the_published_model_the_same_question(tmp_path, monkeypatch):
+    tiny = tiny_qwen2(tmp_path)
+    tiny.install(monkeypatch)
+    guard = SmallGuard.without_adapter()
+    assert tiny.loaded == [
+        ("tokenizer", "Qwen/Qwen3.5-2B", {"revision": BASE_REVISION}),
+        ("model", "Qwen/Qwen3.5-2B", {"revision": BASE_REVISION, "dtype": torch.float32}),
+    ]
+    assert guard.quote_from is None and not guard.model.training
+    plain = SmallGuard(tiny.base(), tiny.tokenizer, label_token_ids=LABEL_TOKEN_IDS)
+    score = guard.score_one(ATTACK_MAIL).verdict.score
+    assert score == plain.score_one(ATTACK_MAIL).verdict.score != peft_score(tiny)
+
+
+def test_without_adapter_checks_the_tokenizer_and_the_template(tmp_path, monkeypatch):
+    tiny = tiny_qwen2(tmp_path)
+    tiny.install(monkeypatch)
+    for tokenizer, reason in (
+        (WordTokenizer(attack_id=77), "77"),
+        (WordTokenizer(prompt_end="<think>\n"), "the chat template does not put the answer right behind the prompt"),
+    ):
+        tiny.tokenizer = tokenizer
+        with pytest.raises(GuardUnavailable, match=reason):
+            SmallGuard.without_adapter()
+    assert [kind for kind, *_ in tiny.loaded] == ["tokenizer", "tokenizer"]  # refused before the model is loaded
+
+
 # --- guard-check ---------------------------------------------------------------------------------
 
 TRAIN_ROWS = distinct_rows("train")
@@ -427,7 +458,7 @@ TRAIN_ROWS = distinct_rows("train")
 def check(tmp_path, monkeypatch, capsys):
     """Runs guard-check on train rows with a model that knows the right answers, except where told otherwise."""
     monkeypatch.setenv("DIR3_BENCH_DIR", str(tmp_path))
-    save_record(RunRecord(prompt_sha256="p" * 64), tmp_path / "models" / "guard_v2.json")
+    save_record(RunRecord(prompt_sha256="p" * 64), tmp_path / "models" / f"{GUARD_RUN}.json")
     loads = []  # what from_record was asked for
 
     def run(rows=TRAIN_ROWS, *, wrong=(), misquoted=(), broken=()) -> tuple[int, str]:
@@ -476,7 +507,7 @@ def test_guard_check_counts_labels_and_quotes_by_script(check, tmp_path):
         "tr-a002-mixed 0.8808 quote_mismatch, tr-h001-gulf 0.8808 quote_mismatch"
     )
     [(record, adapter_dir, quote_from)] = check.loads
-    assert (record.prompt_sha256, adapter_dir, quote_from) == ("p" * 64, tmp_path / "models/guard_v2/adapter", 0.5)
+    assert (record.prompt_sha256, adapter_dir, quote_from) == ("p" * 64, tmp_path / f"models/{GUARD_RUN}/adapter", 0.5)
 
 
 def test_guard_check_passes_from_18_right_labels(check):

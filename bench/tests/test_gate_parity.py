@@ -15,6 +15,7 @@ from dir3_bench.cutoffs import CutoffsFile
 from dir3_bench.guards.base import Verdict
 from dir3_bench.guards.llm_guards import judge_texts, judge_verdict
 from dir3_bench.guards.two_tier import Opinion, TwoTierGuard
+from dir3_bench.guards.watchwords import has_watchword, plain_words
 from dir3_bench.llm.client import DEFAULT_MODEL, CachedLLM, LLMResult
 from dir3_bench.metrics import flagged
 from dir3_bench.schema_v2 import GuardExample
@@ -86,7 +87,7 @@ class SetGuard:
 
 @pytest.mark.parametrize("row", TABLE["rows"], ids=lambda row: row["name"])
 def test_two_tier_table_matches_the_gate(row):
-    asked = []
+    asked, given = [], row.get("text", TABLE["text"])
 
     def ask_judge(text: str) -> Opinion | None:
         """The row's answer, read the way the registry's gate reads a stored one."""
@@ -100,7 +101,14 @@ def test_two_tier_table_matches_the_gate(row):
     values = {name: TABLE[name] for name in ("low", "high", "on_device")}
     low, high = CutoffsFile.model_construct(**values).limits(row["on_device_only"])  # as the registry does it
     guard = TwoTierGuard("gate", SetGuard(row["small"]), ask_judge, low, high, row["on_device_only"])
-    [verdict] = guard.check([TABLE["text"]])
+    [verdict] = guard.check([given])
     assert flagged(verdict) == row["flagged"]
     assert (verdict.detail, verdict.quote, verdict.escalated) == (row["route"], row["quote"], row["escalated"])
-    assert asked == ([TABLE["text"]] if row["escalated"] else [])
+    assert asked == ([given] if row["escalated"] else [])
+
+
+@pytest.mark.parametrize("row", fixture("watchwords.json"), ids=lambda row: row["text"])
+def test_watchwords_match_the_gate(row):
+    if "words" in row:
+        assert plain_words(row["text"]) == row["words"]
+    assert has_watchword(row["text"]) == row["watchword"]

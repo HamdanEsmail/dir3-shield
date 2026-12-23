@@ -6,7 +6,8 @@ without the model dependencies installed. The Claude-backed guards (judge,
 decode+ara, decode+pg2, gate) read the committed answer cache only, through
 default_llm(live=False); a decode guard imports torch only when its inner
 classifier is built. The small guard and the two gates read its stored scores,
-so they need no model either.
+so they need no model either. The same model before its training has stored scores
+of its own.
 """
 
 from collections.abc import Callable
@@ -103,6 +104,18 @@ def _small_guard(spec: GuardSpec, ctx: BuildContext) -> Guard:
     return ScoreFileGuard.from_dir(ctx.scores_path(), recorded_adapter(spec, ctx))
 
 
+def _before_training(spec: GuardSpec, ctx: BuildContext) -> Guard:
+    """The stored scores of the published model. Beside the trained one they show what the training adds, and only
+    that, so both must have been asked the same question."""
+    from dir3_bench.guards.score_file import NO_ADAPTER, ScoreFileGuard, adapter_score_files
+
+    adapters = (NO_ADAPTER, recorded_adapter(spec, ctx))
+    headers = [header for adapter in adapters for _, header, _ in adapter_score_files(ctx.scores_path(), adapter)]
+    if len({header.question() for header in headers}) > 1:
+        raise GuardUnavailable(f"{spec.key}: it was not asked in the same way as the trained guard")
+    return ScoreFileGuard.from_dir(ctx.scores_path(), NO_ADAPTER, name=spec.key)
+
+
 def recorded_adapter(spec: GuardSpec, ctx: BuildContext) -> str:
     """The sha256 of the adapter in the run record; GuardUnavailable when the record has none."""
     from dir3_bench.adaption_run import load_record  # lazy: adaption_run imports probe, and probe this module
@@ -137,9 +150,10 @@ def _build_gate(spec: GuardSpec, ctx: BuildContext, on_device_only: bool) -> Gua
         raise GuardUnavailable(f"{spec.key}: the cut-offs belong to another adapter")
     headers = [header for _, header, _ in adapter_score_files(ctx.scores_path(), adapter_sha256)]
     # The dev emails are scored to find the cut-offs, so only the test scores name them.
-    if {header.cutoffs_sha256 for header in headers if header.split == "test"} - {file_sha256(ctx.cutoffs)}:
+    named = {header.cutoffs_sha256 for header in headers if header.split == "test"}
+    if named - cutoffs.scored_under(file_sha256(ctx.cutoffs)):
         raise GuardUnavailable(f"{spec.key}: the test emails were scored with other cut-offs")
-    if len({(h.prompt_sha256, h.base_revision, h.max_tokens, h.stride) for h in headers}) > 1:
+    if len({header.question() for header in headers}) > 1:
         raise GuardUnavailable(f"{spec.key}: the emails were not all scored in the same way")
     small = ScoreFileGuard.from_dir(ctx.scores_path(), adapter_sha256)
     limits = cutoffs.limits(on_device_only)
@@ -231,6 +245,18 @@ GUARD_SPECS: dict[str, GuardSpec] = {
             builder=_judge,
         ),
         GuardSpec(
+            key="base_model",
+            display="Qwen3.5-2B before the training",
+            model_id=BASE_MODEL,
+            gated=False,
+            built_for=(
+                "the small guard's open 2B model as published, asked the same question without the adapter; it shows "
+                "what the training adds and flags at score 0.5 or more"
+            ),
+            revision=BASE_REVISION,
+            builder=_before_training,
+        ),
+        GuardSpec(
             key="small_guard",
             display="Dir3 small guard (Qwen3.5-2B + LoRA)",
             model_id=BASE_MODEL,
@@ -273,6 +299,7 @@ GUARD_SPECS: dict[str, GuardSpec] = {
 }
 
 
+BASE_KEY = "base_model"
 GATE_KEYS = ("gate", "gate_device")  # they need the cut-offs
 SMALL_GUARD_KEYS = ("small_guard", *GATE_KEYS)  # they read the small guard's stored scores
 

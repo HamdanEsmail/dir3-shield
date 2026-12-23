@@ -1,0 +1,191 @@
+/* Registered, so that the light can travel: a browser moves a length from one place to the next, and swaps a plain text. */
+@property --lamp-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --lamp-y {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --lamp-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* It lies in the free corner under the signature. It has no layer of its own, or its light would not reach the paper. */
+.lamp {
+  --home: 44px;
+  --edge: 20px;
+  --lamp-r: calc(var(--home) / 2);
+  --lamp-x: calc(var(--side) + var(--home) / 2);
+  --lamp-y: calc(100% - var(--edge) - var(--home) / 2);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lamp[data-up] {
+  --lamp-r: 86px;
+}
+
+/* The light: it colours the paper, and the ink on it only darkens. */
+.light,
+.glow {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(var(--lamp-r) at var(--lamp-x) var(--lamp-y));
+}
+
+.light {
+  z-index: 1;
+  background: radial-gradient(circle var(--lamp-r) at var(--lamp-x) var(--lamp-y), var(--lamp) 40%, var(--lamp-rim));
+  mix-blend-mode: multiply;
+}
+
+/* What it brings out: the lines of the paper, and the words that were written in the colour of the paper. */
+.glow {
+  z-index: 2;
+}
+
+.glow::before,
+.glow::after {
+  content: "";
+  position: absolute;
+  background: var(--paper);
+}
+
+.glow::before {
+  inset: 0 0 auto;
+  height: var(--band);
+  mask: url(/paper/band.svg) 50% 0 / auto var(--band) repeat-x;
+}
+
+.glow::after {
+  inset: var(--band) 0 0;
+  opacity: 0.4;
+  mask: url(/paper/ground.svg) 50% 0 / 280px 164px;
+}
+
+.lit {
+  position: absolute;
+  top: var(--lamp-line, 0);
+  left: var(--side);
+  max-width: calc(100% - 2 * var(--side));
+  font: 500 min(21px, 4.8cqi) / 1.25 var(--font-letter);
+  color: var(--paper);
+  text-shadow: 0 0 9px color-mix(in srgb, var(--paper) 75%, transparent);
+  transform: translateY(-50%);
+}
+
+.lit[dir="rtl"] {
+  right: var(--side);
+  left: auto;
+}
+
+.lit::before {
+  content: attr(data-text);
+}
+
+.ring {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--lamp-y) - var(--lamp-r));
+  left: calc(var(--lamp-x) - var(--lamp-r));
+  width: calc(2 * var(--lamp-r));
+  height: calc(2 * var(--lamp-r));
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--lamp) 55%, transparent);
+}
+
+/* Its place, with a dashed edge like every place on the sheet that waits for its thing */
+.home {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--edge);
+  left: var(--side);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--home);
+  max-width: 260px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  line-height: 19px;
+  color: var(--ink);
+  text-align: start;
+  direction: ltr;
+  cursor: pointer;
+  pointer-events: auto;
+  /* A finger takes the lamp from here. Everywhere else on the letter it scrolls the page. */
+  touch-action: none;
+}
+
+.home::before {
+  content: "";
+  flex: none;
+  width: var(--home);
+  height: var(--home);
+  border: 1.5px dashed transparent;
+  border-radius: 50%;
+}
+
+.lamp[data-up] .home::before {
+  border-color: color-mix(in srgb, var(--soft) 70%, var(--paper));
+}
+
+.home:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@container (width < 480px) {
+  .lamp {
+    --home: 40px;
+    --edge: 11px;
+  }
+
+  .lamp[data-up] {
+    --lamp-r: 66px;
+  }
+
+  .home {
+    gap: 9px;
+    width: 128px;
+    font-size: 14px;
+    line-height: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lamp {
+    transition:
+      --lamp-x var(--motion-slip) ease-out,
+      --lamp-y var(--motion-slip) ease-out,
+      --lamp-r var(--motion-slip) ease-out;
+  }
+
+  /* In the hand it keeps up with the hand. */
+  .lamp[data-up="hand"] {
+    transition-duration: 60ms, 60ms, var(--motion-slip);
+  }
+
+  .lamp[data-up="way"] {
+    transition-duration: var(--motion-lamp), var(--motion-lamp), var(--motion-slip);
+    transition-timing-function: linear, linear, ease-out;
+  }
+}
+
+/* Where a page has only the reader's own few colours, there is no light. */
+@media (forced-colors: active) {
+  .lamp {
+    display: none;
+  }
+}

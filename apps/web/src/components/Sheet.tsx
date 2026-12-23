@@ -18,28 +18,26 @@ export type Direction = "ltr" | "rtl";
 
 /**
  * How a find and its stamp come up. What the page has brought with it stands there without moving, and so does what is
- * not `live`, in a scene that is over.
+ * not `live`, in a scene that is over. `begun` says that the visitor has begun the scene with a press.
  */
-export function useFind(at: Moment, isOpen: boolean, live: boolean) {
+export function useFind(at: Moment, isOpen: boolean, live: boolean, begun?: RefObject<boolean>) {
   const isStamped = isOpen && at !== "opens" && at !== "found";
   const came = useCame(isOpen, at === "checking");
   const cameStamped = useCame(isStamped, at !== "unread" && !isStamped);
 
   // The button goes when the find opens. Whoever pressed it with the keyboard goes on from there.
   const heading = useRef<HTMLHeadingElement>(null);
-  const pressed = useRef(false);
   useEffect(() => {
-    if (!isOpen || !pressed.current) return;
-    pressed.current = false;
+    if (!isOpen || !begun?.current) return;
+    begun.current = false;
     if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
-  }, [isOpen]);
+  }, [isOpen, begun]);
 
   return {
     isStamped,
     /** Whether the stamp is to be seen coming down. */
     lands: cameStamped && live,
     strip: { came, unfolds: came && live, heading },
-    onPress: () => void (pressed.current = true),
   };
 }
 

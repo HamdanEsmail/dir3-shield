@@ -8,6 +8,13 @@
   padding: 34px var(--edge) 64px;
 }
 
+/* Room under the foot for a bar that stays at the lower edge (RecordPage.module.css) */
+@media (width < 1200px) or (height < 860px) {
+  .page:has([data-docked]) {
+    padding-bottom: 76px;
+  }
+}
+
 @media (width < 800px) {
   .main {
     padding-top: 18px;
