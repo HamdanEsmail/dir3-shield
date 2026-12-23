@@ -181,6 +181,13 @@ class SmallGuard:
         quote, detail = self._quote(prompts[scores.index(score)], text)
         return ScoredEmail(Verdict(score, "ok", detail, quote), len(prompts), score_ms, self._ms_since(start))
 
+    def quote_one(self, text: str) -> tuple[str | None, str, int]:
+        """The quote of an email that fits one window and whose score is known: (the quote or None, why there is none,
+        milliseconds)."""
+        start = self.clock()
+        [prompt] = self._prompts(text)
+        return *self._quote(prompt, text), self._ms_since(start)
+
     def _ms_since(self, start: float) -> int:
         return round((self.clock() - start) * 1000)
 

@@ -334,6 +334,42 @@ def test_guard_score_uses_low_as_quote_from(bench, tmp_path):
     assert bench.loads == [0.3, None]
 
 
+def test_quotes_are_added_to_a_run_without_them(bench, tmp_path):
+    """The scores of a test are known hours before its quotes, and no email is scored twice for them."""
+    rows = [*TEST_ROWS[:2], next(row for row in TEST_ROWS if row.label != "attack")]
+    long = TEST_ROWS[2].model_copy(update={"body": " ".join(["word"] * 3000) + "\n" + TEST_ROWS[2].body})
+    data = write_jsonl([*rows, long], tmp_path / "test.jsonl")
+    quick, whole, added = (tmp_path / name / "scores.jsonl" for name in ("quick", "whole", "added"))
+    assert bench.run(data, quick, "--no-quotes")[0] == bench.run(data, whole)[0] == 0
+    bench.scored.clear()
+    assert bench.run(data, added, "--scores-from", quick) == (
+        0,
+        "4 scored, 0 unscored; quotes: 3 generated, 3 kept, 0 dropped (not in the email)\n",
+    )
+    assert read_score_file(added)[1] == read_score_file(whole)[1]
+    assert read_score_file(added)[0].started_at == read_score_file(quick)[0].started_at  # when the reading began
+    # Which part of a long email the score came from is not in the file, so its parts are read again.
+    parts = read_score_file(whole)[1][sha(long.text())].windows
+    assert parts > 1 and len(bench.scored) == parts
+
+
+def test_quotes_are_added_only_to_scores_of_the_same_run(bench, tmp_path):
+    data, out = write_jsonl(TEST_ROWS[:3], tmp_path / "test.jsonl"), tmp_path / "added" / "scores.jsonl"
+    quick, quoted, part = (tmp_path / name / "scores.jsonl" for name in ("quick", "quoted", "part"))
+    assert bench.run(data, quick, "--no-quotes")[0] == bench.run(data, quoted)[0] == 0
+    part.parent.mkdir()
+    part.write_bytes(b"".join(quick.read_bytes().splitlines(keepends=True)[:3]))  # it was stopped before the end
+    other = quick.parent / "other.jsonl"
+    other.write_text(quick.read_text(encoding="utf-8").replace(ADAPTER, "0" * 64), encoding="utf-8")
+    refused = "--scores-from needs the scores of all these emails, by this adapter and without quotes\n"
+    for file in (quoted, part, other):
+        assert bench.run(data, out, "--scores-from", file) == (2, refused)
+    for options in (["--no-quotes"], ["--without-adapter"]):
+        assert bench.run(data, out, "--scores-from", quick, *options)[0] == 2
+    assert bench.run(DEV_FILE, out, "--scores-from", quick, split="dev")[0] == 2
+    assert not out.exists()
+
+
 def test_guard_score_on_dev_writes_every_probe_email_without_quotes(bench, tmp_path):
     out = tmp_path / "dev" / "scores.jsonl"
     code, printed = bench.run(DEV_FILE, out, "--no-quotes", split="dev")

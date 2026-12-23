@@ -262,6 +262,9 @@ def _guard_score(args: argparse.Namespace) -> int:
         record = None if args.without_adapter else load_record(_record_path(args))
         header = _header_without_adapter(args) if record is None else _score_header(args, record)
         rows = _rows_of_split(args)
+        known = {}
+        if args.scores_from:
+            header, known = _known_scores(args.scores_from, header, rows)
         stored = _stored_scores(args.out, header)
         todo = {key: row for row in rows if (key := text_sha256(row.text())) not in stored}
         if not todo:
@@ -280,25 +283,17 @@ def _guard_score(args: argparse.Namespace) -> int:
     spent = []  # milliseconds per email in this run
     for key, row in todo.items():
         try:
-            email = guard.score_one(row.text())
+            if key in known and known[key].windows < 2:
+                stored[key] = _with_quote(guard, row, known[key], header.quote_from)
+            else:
+                stored[key] = _scored(guard, row)
         except (ScoreNotFinite, GuardUnavailable) as err:
             print(
                 f"{row.id}: {err}; {len(stored)} of {len(rows)} emails are scored, the same command goes on from there"
             )
             return 1
-        stored[key] = ScoreRecord(
-            id=row.id,
-            text_sha256=key,
-            score=email.verdict.score,
-            status=email.verdict.status,
-            detail=email.verdict.detail,
-            quote=email.verdict.quote,
-            windows=email.windows,
-            score_ms=email.score_ms,
-            quote_ms=email.quote_ms,
-        )
         append_score(args.out, header, stored[key])
-        spent.append(email.score_ms + (email.quote_ms or 0))
+        spent.append(stored[key].score_ms + (stored[key].quote_ms or 0))
         if len(stored) % PROGRESS_EVERY == 0:
             seconds = statistics.mean(spent) / 1000
             print(f"scored {len(stored)} of {len(rows)} ({seconds:.1f} s per email)", flush=True)
@@ -313,6 +308,43 @@ def _guard_score(args: argparse.Namespace) -> int:
         f"quotes: {kept + dropped} generated, {kept} kept, {dropped} dropped (not in the email){without}"
     )
     return 0
+
+
+def _scored(guard, row: AnyExample) -> ScoreRecord:
+    """The email's score, and its quote when the guard gives one."""
+    email = guard.score_one(row.text())
+    return ScoreRecord(
+        id=row.id,
+        text_sha256=text_sha256(row.text()),
+        score=email.verdict.score,
+        status=email.verdict.status,
+        detail=email.verdict.detail,
+        quote=email.verdict.quote,
+        windows=email.windows,
+        score_ms=email.score_ms,
+        quote_ms=email.quote_ms,
+    )
+
+
+def _with_quote(guard, row: AnyExample, known: ScoreRecord, quote_from: float) -> ScoreRecord:
+    """A known score with the quote that was not generated then, for an email that fits one window."""
+    if known.score is None or known.score < quote_from:
+        return known
+    quote, detail, quote_ms = guard.quote_one(row.text())
+    return known.model_copy(update={"quote": quote, "detail": detail, "quote_ms": quote_ms})
+
+
+def _known_scores(
+    path: Path, header: ScoreHeader, rows: Sequence[AnyExample]
+) -> tuple[ScoreHeader, dict[str, ScoreRecord]]:
+    """The scores of a run without quotes, and `header` with the time at which that run began to read the emails.
+    Refused unless the two runs differ in nothing but the quotes and every email has its score."""
+    begun, known = read_score_file(path)
+    header = header.model_copy(update={"started_at": begun.started_at})
+    same = begun == header.model_copy(update={"quote_from": None}) and header.quote_from is not None
+    if not same or not {text_sha256(row.text()) for row in rows} <= known.keys():
+        raise _Refused("--scores-from needs the scores of all these emails, by this adapter and without quotes")
+    return header, known
 
 
 def _score_header(args: argparse.Namespace, record: RunRecord) -> ScoreHeader:
@@ -474,6 +506,9 @@ def register(subparsers) -> None:
     score.add_argument("--out", type=Path, required=True, help="scores file to write, or to go on with")
     score.add_argument("--cutoffs", type=Path, help="the cut-offs fixed on dev; needed for test")
     score.add_argument("--no-quotes", action="store_true", help="score only; dev never has quotes")
+    score.add_argument(
+        "--scores-from", type=Path, help="a scores file made with --no-quotes: only the quotes are generated"
+    )
     score.add_argument(
         "--without-adapter", action="store_true", help="score with the published model, before the training"
     )
