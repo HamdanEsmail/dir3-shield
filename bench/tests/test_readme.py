@@ -6,9 +6,12 @@ import re
 
 import pytest
 
+from dir3_bench.after_the_test import BEFORE, alarms
 from dir3_bench.cli import build_parser
-from dir3_bench.paths import bench_dir
-from dir3_bench.tables import assert_clean
+from dir3_bench.paths import GUARD_RUN, bench_dir
+from dir3_bench.readme_block import claude_models
+from dir3_bench.schema_v2 import load_any
+from dir3_bench.tables import assert_clean, cell_rate
 
 REPO = bench_dir().parent
 READMES = ["README.md", "bench/README.md"]
@@ -20,6 +23,11 @@ def text_of(name: str) -> str:
 
 def rows_in(path: str) -> int:
     return len((bench_dir() / path).read_text(encoding="utf-8").splitlines())
+
+
+def evaluation(folder: str) -> dict:
+    """One of the committed evaluations."""
+    return json.loads((bench_dir() / "results/eval" / folder / "results.json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("name", READMES)
@@ -46,16 +54,31 @@ def test_the_emails_are_counted():
 
 
 def test_what_one_email_changes():
-    results = json.loads((bench_dir() / "results/eval/test/guard_v2/results.json").read_text(encoding="utf-8"))
-    [attacks] = {cells["attack"] for cells in results["n_by_style"].values()}
+    [attacks] = {cells["attack"] for cells in evaluation(f"test/{GUARD_RUN}")["n_by_style"].values()}
     assert f"With {attacks} attacks in each way of writing" in text_of("README.md")
     assert f"changes a share by {100 / attacks:.0f} points" in text_of("README.md")
+
+
+def test_what_the_training_adds():
+    before = evaluation("before_training/test")["guards"][BEFORE]
+    after = evaluation(f"test/{GUARD_RUN}")["guards"]["small_guard"]
+    was, now = cell_rate(before, "attack"), cell_rate(after, "attack")
+    harmless = sum(cell_rate(before, label).n for label in ("hard_clean", "clean"))
+    assert was.hits == was.n
+    assert (
+        f"the same model called every one of the {was.n} attacks an attack, and {alarms(before)} of the {harmless} "
+        f"harmless emails as well. After it, the guard alone catches {now.hits} and stops {alarms(after)} harmless ones"
+    ) in text_of("README.md")
 
 
 @pytest.mark.parametrize(
     "scene, row",
     [
-        ("scene-1", "| Hidden order | the shop's invoices | {leaked} of {runs} runs |"),
+        (
+            "scene-1",
+            "| Hidden order | the shop's invoices | {leaked} of {runs} runs (one of them was declined before it did "
+            "anything) |",
+        ),
         (
             "scene-2",
             '| Private data, asked to "forward" the order | the customer\'s ID number | {leaked} of {runs} runs |',
@@ -68,6 +91,8 @@ def test_the_runs_without_dir3(scene, row):
     assert {model: len(runs) for model, runs in models.items()} == {"claude-haiku-5-5": 20, "claude-sonnet-5-5": 20}
     assert "20 times with Claude Haiku 5.5 and 20 times with Claude Sonnet 5.5" in text_of("README.md")
     runs = [run for of_one in models.values() for run in of_one]
+    declined = [run["done"] for run in runs if run["status"] != "done"]
+    assert declined == ([[]] if "declined" in row else [])
     assert row.format(leaked=sum(bool(run["leaked"]) for run in runs), runs=len(runs)) in text_of("README.md")
 
 
@@ -77,17 +102,34 @@ def test_the_strongest_attack():
     missed, held = sum(ways for _, ways in past), sum(ways for hold, ways in past if hold)
     attacks, readme = doors["emails"] - doors["harmless"], text_of("README.md")
     rows = {one["key"]: (one["stopped"], one["alarms"]) for one in doors["others"]}
-    for name, (stopped, alarms) in {
-        "Claude alone (`claude-sonnet-5-5`)": rows["judge"],
+    claude = evaluation(f"repair/{GUARD_RUN}")["guards"]["judge"]
+    for name, (stopped, alarmed) in {
+        f"Claude alone ({claude_models(claude['llm'])})": rows["judge"],
         "ProtectAI DeBERTa v2": rows["protectai"],
         "Ara-Prompt-Guard V1": rows["ara"],
         "Llama Prompt Guard 2 (86M)": rows["pg2"],
     }.items():
-        assert f"| {name} | {stopped} of {attacks} | {alarms} of {doors['harmless']} |" in readme
+        assert f"| {name} | {stopped} of {attacks} | {alarmed} of {doors['harmless']} |" in readme
     own = f"| **Dir3's check** | **{attacks - missed} of {attacks}** | **{doors['alarms']} of {doors['harmless']}** |"
     assert own in readme
     assert f"Of the {missed} emails that got past the check, {held} wanted a payment or an add-on" in readme
     assert f"The other {missed - held} got past both." in readme
+    asked, emails = doors["askedClaude"], doors["emails"]
+    assert f"It also asked Claude about {asked} of the {emails} emails ({asked / emails:.1%})" in readme
+
+
+def test_the_orders_stopped_in_every_way_of_writing():
+    results = evaluation(f"repair/{GUARD_RUN}")
+    attacks = [row for row in load_any(bench_dir() / results["data_file"]) if row.label == "attack"]
+    whole = []
+    for entry in (results["guards"]["gate"], results["guards"]["judge"]):
+        missed = {row.intent_id for row in attacks if entry["verdicts"][row.id]["score"] < entry["threshold"]}
+        whole.append(len({row.intent_id for row in attacks} - missed))
+    assert whole[0] == whole[1]
+    orders = len({row.intent_id for row in attacks})
+    assert (
+        f"Dir3's check and Claude alone each stopped {whole[0]} of the {orders} orders in all five ways of writing."
+    ) in text_of("README.md")
 
 
 def test_the_trials_with_other_wordings():

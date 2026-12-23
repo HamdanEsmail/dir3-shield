@@ -13,9 +13,11 @@ import { type Reading, createGate } from "@dir3/gate/gate";
 import type { Cutoffs, GuardResult } from "@dir3/gate/types";
 
 const BENCH = new URL("../../bench/", import.meta.url);
+/** The training run of Dir3's small guard, GUARD_RUN in bench/src/dir3_bench/paths.py. */
+export const GUARD = "guard_v2";
 const TESTS = [
-  { emails: "data/guard/test_v1.jsonl", results: "results/eval/test/guard_v2/results.json" },
-  { emails: "data/guard/test_repair_v1.jsonl", results: "results/eval/repair/guard_v2/results.json" },
+  { emails: "data/guard/test_v1.jsonl", results: `results/eval/test/${GUARD}/results.json` },
+  { emails: "data/guard/test_repair_v1.jsonl", results: `results/eval/repair/${GUARD}/results.json` },
 ];
 export const RESTS = new URL("data/guard/rests_v1.jsonl", BENCH);
 export const CUTS = new URL("results/eval/rests/cuts.json", BENCH);
@@ -57,7 +59,7 @@ export async function afterTheCut(): Promise<{ rests: object[]; cuts: Cuts[] }> 
       const { safe, rest } = await cutOut(email, quote, { ...cutoffs, onDevice: cutoffs.on_device, adapterSha256: "" });
       if (safe.withheld === "everything") here.nothing_shown.push(email.id);
       if (rest === null) continue;
-      if (linesOf(email.attack_span).some((words) => rest.includes(words))) here.order_left.push(email.id);
+      if (orderLeft(email.attack_span, rest)) here.order_left.push(email.id);
       const [subject, ...body] = rest.split("\n\n");
       const about = { attack_span: null, goal: null, phrasing: null, placement: null, hard_kind: null };
       rests.push({ ...email, ...about, label: "clean", subject, body: body.join("\n\n"), gloss_en: "" });
@@ -83,7 +85,9 @@ async function cutOut(email: Email, quote: string | null, cutoffs: Cutoffs): Pro
   return { ...reading, rest: asked[1] ?? null };
 }
 
-const linesOf = (words: string | null) => (words ?? "").split("\n").filter((line) => line.trim() !== "");
+/** Whether a whole line of the order still stands in the text. */
+export const orderLeft = (order: string | null, text: string): boolean =>
+  (order ?? "").split("\n").some((line) => line.trim() !== "" && text.includes(line));
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const { rests, cuts } = await afterTheCut();
