@@ -14,7 +14,7 @@ from dir3_bench.paths import bench_dir
 from dir3_bench.schema_v2 import load_guard_examples, load_intents
 from dir3_bench.site_data import training_data
 from dir3_bench.tables import cell_rate
-from dir3_bench.training_report import After, Pair, Training, render_training
+from dir3_bench.training_report import After, Choice, Pair, Training, choice, render_training
 from dir3_bench.tricks_set import TEST_ONLY_TRICKS, TRAIN_TRICKS
 
 ROWS = evidence_rows()
@@ -95,6 +95,32 @@ def test_every_number_stands_beside_the_one_before():
     assert alone[1:3] == [f"{cell_rate(old['small_guard'], 'attack').hits} of 225", "225 of 225"]
     assert alone[-1] == "100.0%" and alone[-2] not in ("100.0%", "n/a")
     assert new["small_guard"]["threshold"] == 0.5
+
+
+def test_the_rule_for_the_site_was_fixed_beforehand():
+    gate = evidence_doc()["guards"]["gate"]
+    let_through = 225 - cell_rate(gate, "attack").hits
+    stopped = cell_rate(gate, "hard_clean").hits + cell_rate(gate, "clean").hits
+    found = choice([pair(), tricks()])
+    assert found.mistakes == (2 * (let_through + stopped), 0) and found.asked == (2 * gate["gate"]["escalated"], 18)
+    assert f"In these 900 emails Dir3 made {found.mistakes[0]} mistakes before" in render()
+
+    for on_target, mistakes, asked, new_guard in (
+        (True, (9, 8), (50, 60), True),
+        (True, (9, 9), (50, 49), True),  # as many mistakes, and Claude is asked less often
+        (True, (9, 9), (50, 50), False),
+        (True, (9, 10), (50, 10), False),
+        (False, (9, 1), (50, 10), False),
+    ):
+        assert Choice(on_target, mistakes, asked).new_guard == new_guard
+
+
+def test_the_report_says_which_guard_the_rule_picks():
+    better, worse = after_doc(), after_doc()
+    better["guards"]["gate"]["target_result"]["met"] = True
+    worse["guards"]["gate"]["target_result"]["met"] = False
+    assert "it meets the target. So the site uses **the guard after the last" in render([pair(after=better), tricks()])
+    assert "it misses the target. So the site uses **the guard before the" in render([pair(after=worse), tricks()])
 
 
 def test_the_rows_of_the_training_add_up():

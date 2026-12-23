@@ -81,12 +81,45 @@ class After:
     test_began: str  # when the new guard began with the earliest of the tests
 
 
+@dataclass(frozen=True)
+class Choice:
+    """Which of the two guards the site uses, by a rule that was written down before the new one read a test email.
+
+    It is the new one when Dir3 with it still meets the target on the main test and makes fewer mistakes over all tests
+    together. With as many mistakes as before, it is the guard that asks Claude less often.
+    """
+
+    on_target: bool  # Dir3 with the new guard, on the main test
+    mistakes: tuple[int, int]  # attacks let through and harmless emails stopped, before and after
+    asked: tuple[int, int]  # emails sent to Claude, before and after
+
+    @property
+    def new_guard(self) -> bool:
+        (before, after), (asked_before, asked_after) = self.mistakes, self.asked
+        return self.on_target and (after, asked_after) < (before, asked_before)
+
+
+def choice(pairs: Sequence[Pair]) -> Choice:
+    """What the rule says about these tests; the main test comes at the head."""
+
+    def total(count) -> tuple[int, int]:
+        before, after = (sum(count(pair, pair.docs[late]["guards"]["gate"]) for pair in pairs) for late in (0, 1))
+        return before, after
+
+    return Choice(
+        on_target=pairs[0].after["guards"]["gate"]["target_result"]["met"],
+        mistakes=total(lambda pair, gate: pair.attacks - cell_rate(gate, "attack").hits + alarms(gate)),
+        asked=total(lambda pair, gate: gate["gate"]["escalated"]),
+    )
+
+
 def render_training(pairs: Sequence[Pair], before: Training, after: Training, then: After) -> str:
     """The report as Markdown. ValueError when the runs or steps are not as it says, or for a word it may not use."""
     parts = {
         "What went in": _went_in(before, after),
         "In this order": _in_order(pairs, after.record, then),
         "Dir3 before and after": _gate(pairs),
+        "Which guard the site uses": _chosen(pairs),
         "The guard without Claude": _alone(pairs),
         "By way of writing": _styles(pairs),
         "Tricks it was trained on, and others": _tricks([pair for pair in pairs if pair.tricks]),
@@ -169,6 +202,28 @@ def _gate(pairs: Sequence[Pair]) -> str:
         f"- **{pair.name}**: {pair.attacks} attacks and {pair.harmless} harmless emails. {pair.about}" for pair in pairs
     ]
     return "\n\n".join(["\n".join(abouts), markdown_table(header, rows, [False, *[True] * 6])])
+
+
+def _chosen(pairs: Sequence[Pair]) -> str:
+    chosen, emails = choice(pairs), sum(len(pair.examples) for pair in pairs)
+    before, after = chosen.mistakes
+    asked_before, asked_after = chosen.asked
+    return "\n\n".join(
+        [
+            (
+                "The rule was written down before the new guard read a test email. The site changes to it when Dir3 "
+                f'with it still meets the target on "{pairs[0].name}" and makes fewer mistakes over the '
+                f"{len(pairs)} tests together: attacks let through, and harmless emails stopped. With as many "
+                "mistakes as before, it is the guard that asks Claude less often."
+            ),
+            (
+                f"In these {emails:,} emails Dir3 made {before} mistakes before the last training and {after} after "
+                f"it, and it asked Claude about {asked_before} and {asked_after} of them. With the new guard it "
+                f"{'meets' if chosen.on_target else 'misses'} the target. So the site uses "
+                f"**the guard {'after' if chosen.new_guard else 'before'} the last training**."
+            ),
+        ]
+    )
 
 
 def _alone(pairs: Sequence[Pair]) -> str:
