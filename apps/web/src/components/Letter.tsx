@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, type ReactNode, type RefObject, useId, useRef } from "react";
-import { type Locale, fill, listed, stringsFor } from "@/strings";
+import { type Locale, type Strings, fill, listed, stringsFor } from "@/strings";
 import { blocksOf, legible } from "@/view/blocks";
 import type { Moment } from "@/view/show";
 import { dateAndTime } from "@/view/time";
@@ -219,9 +219,8 @@ function Verdict({ letter, locale, inScene }: { letter: LetterView; locale: Loca
   const s = stringsFor(locale);
   const { check, placed, withheld, subject, body } = letter;
   if (!check) return null;
-  const { route, guardError, flagged } = check;
-  const by = guardError && route !== "small" ? s.routeNoGuard[route] : s.route[route];
-  if (!inScene || !flagged || !placed || withheld === "everything") return by;
+  const by = whoDecided(check, s);
+  if (!inScene || !check.flagged || !placed || withheld === "everything") return by;
   const lines = [...subject, ...body].flatMap(({ kind, text }) => (kind === "flagged" ? text.trim().split(/\s*\n\s*/) : []));
   return (
     <>
@@ -229,6 +228,13 @@ function Verdict({ letter, locale, inScene }: { letter: LetterView; locale: Loca
       <span className={styles.outcome}>. {lines.length > 1 ? s.letter.someLines : s.letter.oneLine}</span>
     </>
   );
+}
+
+function whoDecided({ route, guardError, score, low }: NonNullable<LetterView["check"]>, s: Strings): string {
+  if (guardError && route !== "small") return s.routeNoGuard[route];
+  // The small guard would have cleared it, so it was a word in it that brought it to Claude.
+  const watched = score !== null && score <= low && route !== "small" && route !== "unsure_on_device";
+  return watched ? s.routeWatchList[route] : s.route[route];
 }
 
 /** The order, unfolded where it stood: how it was hidden, its own words, what they mean, and what they would have done. */

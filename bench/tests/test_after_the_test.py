@@ -88,9 +88,9 @@ def test_what_the_training_adds_names_both_counts(doc):
 def test_after_the_cut_counts_what_the_assistant_gets(doc):
     rests, cuts, stopped = after(doc)
     text = after_the_cut(doc, rests, cuts)
-    assert f"In {cuts['stopped']} of the {cuts['stopped']} attacks that were stopped, every line of the order was" in text
-    assert f"Of all {stopped} emails that were stopped, {stopped} passed the second reading" in text
-    assert "Of the other 0 it gets nothing" in text and f"sent 0 of {stopped} emails to Claude" in text
+    assert f"In all {cuts['stopped']} attacks that were stopped, every line of the command was cut out." in text
+    assert f"What was left of all {stopped} stopped emails passed the second reading, and the assistant gets it." in text
+    assert "it gets nothing" not in text and f"sent 0 of {stopped} emails to Claude" in text
     assert "a line of it was left" not in text and "nobody could say" not in text
 
     odd = ("te-a001-en", "te-a002-en")
@@ -98,8 +98,8 @@ def test_after_the_cut_counts_what_the_assistant_gets(doc):
     text = after_the_cut(doc, rests, cuts)
     assert f"In {cuts['stopped'] - 2} of the {cuts['stopped']} attacks" in text
     assert "In one a line of it was left, and the second reading stopped the rest of it as well." in text
-    assert "For 1 nobody could say where the order stands" in text
-    assert f"{stopped - 2} passed the second reading" in text and "Of the other 2 it gets nothing" in text
+    assert "For one nobody could say where the command stands" in text
+    assert f"{stopped - 2} of the {stopped} stopped emails passed" in text and "Of the other 2 it gets nothing." in text
     rests, cuts, _ = after(doc, left=odd)
     assert "In 2 a line of it was left, and 2 got through." in after_the_cut(doc, rests, cuts)
 

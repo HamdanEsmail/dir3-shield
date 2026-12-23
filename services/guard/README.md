@@ -114,7 +114,8 @@ git history stays. How to call the Space is written in `space/README.md`.
     --reference ../../bench/results/guard/dev_v3/scores.jsonl --out ../../bench/results/engines/zerogpu/scores.jsonl
   ```
 
-  The Space that the site uses was compared on December 22, 2026, and accepted: `bench/results/engines/zerogpu/compare.json`.
+  The Space that the site uses was compared on December 23, 2026, with the guard after its last training, and accepted: of
+  404 emails none would go another way (`bench/results/engines/zerogpu/compare.json`).
 
 ## The weights on Hugging Face
 

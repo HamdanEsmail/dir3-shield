@@ -434,6 +434,7 @@ def test_workflow_asks_about_the_texts_by_real_people_once_and_keeps_the_key_fro
     looked = _step(doc, "GITHUB_OUTPUT")
     assert looked["id"] == "real" and make["if"] == ask["if"] == "steps.real.outputs.ask"
     assert "real_v3/scores.jsonl" in looked["run"] and "! -f real_v3/claude.jsonl" in looked["run"]
+    assert looked["env"] == {"WANTED": "${{ inputs.real_texts }}"}, "or when the person who starts the run asks for it"
     assert "secrets." not in str(make) and "github.token" not in str([make, ask])
     assert ask["env"]["ANTHROPIC_API_KEY"] == "${{ secrets.ANTHROPIC_API_KEY }}"
     steps = doc["jobs"]["fill"]["steps"]

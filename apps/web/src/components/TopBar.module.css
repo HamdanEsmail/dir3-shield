@@ -119,10 +119,27 @@
   }
 }
 
-/* The steps begin over the letter. */
+/* One row. The steps begin over the letter; where letters come out wider, the empty room beside the name gives way. */
 @media (width >= 1100px) {
+  .inner {
+    flex-wrap: nowrap;
+  }
+
   .brand {
-    width: calc(var(--inbox) - var(--edge) - 24px);
+    flex: 0 1 calc(var(--inbox) - var(--edge) - 24px);
+    min-width: max-content;
+  }
+
+  .steps,
+  .links {
+    flex: none;
+  }
+}
+
+/* The English names are the longer ones. */
+@media (1100px <= width < 1180px) {
+  .step:lang(en) {
+    padding-inline: 10px 12px;
   }
 }
 
@@ -182,9 +199,27 @@
   }
 }
 
-/* All three steps fit without a swipe. */
+/* All three steps fit without a swipe. In English they need smaller letters for it. */
+@media (width < 430px) {
+  .step:lang(en) {
+    gap: 5px;
+    padding-inline: 6px 7px;
+    font-size: 13px;
+  }
+
+  .step:lang(en) .number {
+    width: 20px;
+    height: 20px;
+    line-height: 18px;
+  }
+}
+
 @media (width < 375px) {
-  .step {
+  .step:lang(en) {
+    padding-inline: 5px;
+  }
+
+  .step:lang(ar) {
     padding-inline: 7px 8px;
   }
 }

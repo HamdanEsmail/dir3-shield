@@ -41,7 +41,7 @@ def readme_block(doc: dict, examples: Sequence[AnyExample], report_link: str) ->
     apart, raised = "which had no part in training or tuning", ""
     if raised_from(doc):
         apart = "none of which was in the training"
-        raised = " One of Dir3's two was raised after the test ([why](#what-the-last-training-changed))."
+        raised = " Dir3 was changed after the test ([what, and why](#what-the-last-training-changed))."
     about = (
         f"Every guard read the same {doc['n_examples']} emails, {apart}: {n['attack']} attacks, {n['hard_clean']} "
         f"ordinary requests that look like an attack, and {n['clean']} other business emails. All of them are "
@@ -77,7 +77,7 @@ def _rows(doc: dict) -> list[list[str]]:
     public = [*sorted(ran, key=caught, reverse=True), *(key for key in PUBLIC_GUARDS if key not in ran)]
     gate, judge = doc["guards"]["gate"], doc["guards"].get("judge")
     numbers = _cells(gate, gate["gate"]["cost_per_1000_usd"])
-    rows = [["**Dir3**: the small guard, and Claude when it is unsure", *(f"**{cell}**" for cell in numbers)]]
+    rows = [["**Dir3**: the small guard, and Claude when in doubt", *(f"**{cell}**" for cell in numbers)]]
     model = f" ({claude_models(judge['llm'])})" if _ran(doc, "judge") else ""
     cost = judge and judge.get("cost_per_1000_usd")
     rows.append([f"Claude alone{model}, asked about every email", *_cells(judge, cost)])
@@ -137,7 +137,7 @@ def _beside_claude(doc: dict) -> list[str]:
     return [
         (
             f"Dir3 caught {caught} Claude alone, and {raised}. {asked}. Two things come on top: the computer for the "
-            "small guard, and a second look at what is left of an email after an order is cut out."
+            "small guard, and a second look at what is left of an email after a command is cut out."
         )
     ]
 

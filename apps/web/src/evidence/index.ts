@@ -139,7 +139,7 @@ export interface People {
   key: "office" | "reviews" | "comments";
   texts: number;
   stopped: number;
-  /** The same with the upper cut-off as it was before it was raised. */
+  /** The same without the two changes that were made after the tests. */
   stoppedBefore: number;
   askedClaude: number;
 }
@@ -172,8 +172,10 @@ export const training = lastTraining as {
   keptOut: { tricks: number; attacks: number; before: number; after: number };
   /** Every email of the test with the new tricks that Dir3 gets wrong. Those with the same order stand together. */
   mistakes: Mistake[];
-  /** What it changed that the upper cut-off was raised after the tests. */
-  raised: { before: Together; after: Together };
+  /** What was changed after the tests, in the tests: the upper cut-off was raised, and the watch list came. */
+  changes: { before: Together; after: Together };
+  /** The short lines that show what the watch list does; before: without it. */
+  lines: { attacks: number; stopped: number; stoppedBefore: number; harmless: number; alarms: number };
   byPeople: Omit<People, "key"> & { kinds: People[] };
   friends: {
     emails: SentIn[];

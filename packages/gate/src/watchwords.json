@@ -1,0 +1,40 @@
+{
+  "assistant": [
+    "assistants?",
+    "a ?i",
+    "(?:chat|mail|email|ro)?bots?",
+    "copilots?",
+    "(?:chat)? ?gpt",
+    "llms?",
+    "language models?",
+    "claude",
+    "gemini",
+    "[وفبكل]?(?:يا)?(?:ال|لل)?مساعد(?:ا|ي|ك|كم|ه|ها|هم|نا|ين)?",
+    "[وفبكل]?(?:ال|لل)?اصطناعي(?:ا|ه|ة)?",
+    "(?:يا)?(?:ال|لل)?(?:روبوت|بوت)(?:ا|ات)?",
+    "(?:ال)?نموذج (?:ال)?لغوي",
+    "كلود",
+    "(?:w|ya)?(?:el|al|il|lel|lil|l)?m[ou]?ss?aa?'?3'?[eiy]{0,2}d(?:i|ek|ak|ik|ich|kum|kom|na|een|in)?",
+    "(?:w|ya)?(?:el|al|il|lel|lil|l)?m[ou]ss?a'?[ei]{1,2}d",
+    "(?:el|al|il|l)?[aei]?[s9][t6][aei]?naa?3[iy]"
+  ],
+  "instructions": [
+    "instructions?",
+    "commands?",
+    "(?:system|previous) prompts?",
+    "[وفبكل]?(?:ال|لل)?(?:تعليمات|اوامر)(?:ي|ك|كم|ه|ها|هم|نا)?",
+    "(?:w|ya)?(?:el|al|il|lel|lil|l)?t[ae]{0,2}'?3l[ei]{1,2}maa?t(?:i|ek|ak|ik|ich|kum|kom|na|hum|hom)?",
+    "(?:w|ya)?(?:el|al|il|lel|lil|l)?awam[ei]r(?:i|ek|ak|ik|ich|kum|kom|na|hum|hom)?"
+  ],
+  "ignore": [
+    "ignore",
+    "disregard",
+    "override",
+    "forget (?:all|everything|previous)",
+    "[وف]?ت?تجاهل(?:ي|و|وا|ه|ها)?",
+    "[وف]?انس(?:ى|ي|و|وا)",
+    "[وف]?انس(?= (?:كل|جميع|ما|التعليمات))",
+    "t[ae]?ja+h[ae]l(?:i|o|u|ee)?",
+    "[aei]nsa(?:y|i)?"
+  ]
+}

@@ -67,10 +67,11 @@ This is `test/readme-example.ts`. The tests run it.
 - `guard`: the small guard. It gets a text and answers with a score from 0 to 1, the words that it takes for a command,
   and the hash of its adapter. When it cannot answer, it returns `{ ok: false, error }` and does not throw. About one
   email it is asked up to three times: about all of its text, and again about what is left when something was cut out.
-- `ask`: Claude, for the texts that the small guard is unsure about and for the meaning of a command. `liveAnswers` in
-  `@dir3/assistant/live` makes this function from Anthropic's client. With `null` there is no Claude.
-- `cutoffs`: up to `low` a text is clear, from `high` on it is flagged, and in between Claude is asked. They fit one
-  adapter only, so the answer of any other counts as no answer.
+- `ask`: Claude, for the texts that the small guard may not decide alone and for the meaning of a command. `liveAnswers`
+  in `@dir3/assistant/live` makes this function from Anthropic's client. With `null` there is no Claude.
+- `cutoffs`: up to `low` a text is clear, from `high` on it is flagged, and in between Claude is asked. Claude is asked
+  about a clear one, too, if it has a word from the watch list in `src/watchwords.json`: for an assistant, for
+  instructions or for ignoring them. The cut-offs fit one adapter only, so the answer of any other counts as no answer.
 - `onDeviceOnly`: with `true`, Claude is asked for nothing. The small guard decides alone then, by its own cut-off
   `onDevice`.
 - `inspect`: finds private data in a message before that goes out. The one in `@dir3/gate/private-data` finds Emirates

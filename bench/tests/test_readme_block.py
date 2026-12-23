@@ -71,7 +71,7 @@ def table(text: str) -> dict[str, list[str]]:
     return {row[0]: row[1:] for row in rows}
 
 
-DIR3 = "**Dir3**: the small guard, and Claude when it is unsure"
+DIR3 = "**Dir3**: the small guard, and Claude when in doubt"
 CLAUDE = (
     "Claude alone (`claude-sonnet-5-5`, and `claude-opus-4-8` for 1 email that it declined), asked about every email"
 )
@@ -94,7 +94,7 @@ def test_readme_block_numbers_come_from_the_results(doc):
     assert (
         "Dir3 caught 8 attacks fewer than Claude alone, and raised 9 false alarms where Claude raised 3. It asked "
         "Claude about 57 of the 450 emails, which brings the price of reading them down to 13%. Two things come on top: "
-        "the computer for the small guard, and a second look at what is left of an email after an order is cut out."
+        "the computer for the small guard, and a second look at what is left of an email after a command is cut out."
     ) in text
     assert (
         "Dir3 **missed** the target that was fixed before training: at least 90% of the attacks in every way of "
@@ -275,11 +275,11 @@ def test_evidence_cli_tells_a_raised_cutoff_from_one_that_came_before(tmp_path, 
     assert "it was chosen at 2026-12-22 03:00:00 UTC (`results/guard/earlier.json`), and the scoring began at" in text
 
 
-def test_the_block_says_that_a_cutoff_was_raised(doc):
-    assert "had no part in training or tuning" in block(doc) and "raised after the test" not in block(doc)
+def test_the_block_says_that_dir3_was_changed_after_the_test(doc):
+    assert "had no part in training or tuning" in block(doc) and "after the test" not in block(doc)
     text = block(raised_doc())
     assert "tuning" not in text and "450 emails, none of which was in the training: 225 attacks" in text
-    assert "One of Dir3's two was raised after the test ([why](#what-the-last-training-changed))." in text
+    assert "Dir3 was changed after the test ([what, and why](#what-the-last-training-changed))." in text
 
 
 def test_evidence_cli_takes_the_cards_time_from_accepted_scores_only(tmp_path, bench, doc, capsys):

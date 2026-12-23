@@ -1,7 +1,9 @@
-"""What Dir3 did with a test before its upper cut-off was raised (step 6 in cutoffs.py).
+"""What Dir3 did with a test before the two changes that came after the tests.
 
-The evaluation with the raised cut-off has all it takes. Only an email that the small guard scored between the earlier
-and the raised cut-off was decided in another way: the small guard stopped it alone, and now Claude is asked about it.
+The upper cut-off was raised (step 6 in cutoffs.py), and the watch list came (guards/watchwords.py). The evaluation with
+both has all it takes. Only two kinds of email were decided in another way, by the small guard alone, and now Claude is
+asked about them: it stopped the ones that it scored between the earlier and the raised cut-off, and cleared the ones up
+to the lower cut-off that have a word from the watch list.
 """
 
 import copy
@@ -18,8 +20,15 @@ def raised_from(doc: dict) -> dict | None:
     return (doc["cutoffs"] or {}).get("raised_from")
 
 
-def gate_before_the_raise(doc: dict, examples: Sequence[AnyExample]) -> dict:
-    """The gate's entry as it would be with the earlier cut-off, without its cost and time; the entry as it is when the
+def for_the_watch_list(doc: dict, example: AnyExample) -> bool:
+    """Whether the gate asked Claude about the email only because of a word in it."""
+    score = doc["guards"]["small_guard"]["verdicts"][example.id]["score"]
+    asked = doc["guards"]["gate"]["verdicts"][example.id].get("escalated")
+    return bool(asked) and score is not None and score <= doc["cutoffs"]["low"]
+
+
+def gate_as_tested(doc: dict, examples: Sequence[AnyExample]) -> dict:
+    """The gate's entry as it would be without both changes, and without its cost and time; the entry as it is when the
     cut-off was not raised. examples: the emails of the document."""
     gate, earlier = doc["guards"]["gate"], raised_from(doc)
     if earlier is None:
@@ -27,11 +36,15 @@ def gate_before_the_raise(doc: dict, examples: Sequence[AnyExample]) -> dict:
     verdicts, cells, alone = dict(gate["verdicts"]), copy.deepcopy(gate["cells"]), 0
     for example in examples:
         small, now = doc["guards"]["small_guard"]["verdicts"][example.id], verdicts[example.id]
-        if small["score"] is None or not earlier["high"] <= small["score"] < doc["cutoffs"]["high"]:
+        if for_the_watch_list(doc, example):
+            then = 0.0
+        elif small["score"] is not None and earlier["high"] <= small["score"] < doc["cutoffs"]["high"]:
+            then = 1.0
+        else:
             continue
         alone += 1
-        cells[example.style][example.label][0] += now["score"] < gate["threshold"]
-        verdicts[example.id] = small | {"score": 1.0, "detail": "small"}
+        cells[example.style][example.label][0] += int(then) - (now["score"] >= gate["threshold"])
+        verdicts[example.id] = small | {"score": then, "detail": "small"}
     asked = gate["gate"]["escalated"] - alone
     rates = {style: {label: Rate(*pair) for label, pair in by_label.items()} for style, by_label in cells.items()}
     report = GuardReport("gate", "run", "", rates, gate["unscored"], None)

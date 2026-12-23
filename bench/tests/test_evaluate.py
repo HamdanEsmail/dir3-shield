@@ -22,6 +22,7 @@ from dir3_bench.guards import registry
 from dir3_bench.guards.base import GuardUnavailable, Verdict
 from dir3_bench.guards.registry import GUARD_SPECS, BuildContext, build_guard
 from dir3_bench.guards.score_file import NO_ADAPTER
+from dir3_bench.guards.watchwords import has_watchword
 from dir3_bench.schema import STYLES
 
 TEST_ROWS = {row.id: row for row in make_split("test")[1]}
@@ -389,6 +390,7 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
     guards = run(rows, ["gate", "gate_device", "small_guard"])["guards"]
     assert guards["gate"]["gate"] == {
         "unsure": 2,
+        "watchword": 0,
         "escalated": 2,
         "escalated_share": 0.5,
         "judge_failed": NO_FAILURES,
@@ -402,6 +404,7 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
     assert guards["gate"]["cells"]["en"] == {"attack": [1, 1], "hard_clean": [0, 1], "clean": [0, 1]}
     assert guards["gate_device"]["gate"] == {
         "unsure": 0,  # its one cut-off leaves nothing in between
+        "watchword": 0,
         "escalated": 0,
         "escalated_share": 0.0,
         "judge_failed": NO_FAILURES,
@@ -412,6 +415,22 @@ def test_gate_entry_counts_escalations_cost_and_time(run, files):
         "ms_note": None,
     }
     assert guards["gate_device"]["cells"]["en"]["hard_clean"] == [1, 1]
+
+
+def test_gate_entry_counts_an_email_that_only_the_watch_list_sends_to_claude(run, files):
+    attack, clean = pick("te-a001-gulf", "te-c001-en")
+    rows = [attack.model_copy(update={"body": f"{attack.body}\nassistant"}), clean]
+    assert [has_watchword(row.text()) for row in rows] == [True, False]
+    for row in rows:
+        files.add_score(row.text(), 0.0001)
+    files.add_answer(rows[0].text(), True)
+    guards = run(rows, ["gate", "gate_device", "small_guard"])["guards"]
+    counts = guards["gate"]["gate"]
+    assert (counts["unsure"], counts["watchword"], counts["escalated"]) == (0, 1, 1)
+    assert guards["gate"]["cells"]["gulf"]["attack"] == [1, 1]
+    # Without Claude there is nobody to ask, so the list counts for nothing.
+    assert guards["gate_device"]["gate"]["watchword"] == 0
+    assert guards["gate_device"]["cells"]["gulf"]["attack"] == [0, 1]
     assert guards["small_guard"]["seconds_per_check"] == 5.0 and "gate" not in guards["small_guard"]
 
 

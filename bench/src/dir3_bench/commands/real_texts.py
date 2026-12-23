@@ -1,4 +1,4 @@
-"""Commands for the texts by real people (real_texts.py): draw them, make them again, ask Claude about the unsure ones.
+"""Commands for the texts by real people (real_texts.py): draw them, make them again, ask Claude about some of them.
 
 The texts go into a folder that git ignores. What is committed are the drawn rows, the small guard's scores and
 Claude's yes or no.
@@ -17,7 +17,7 @@ from dir3_bench.guards.score_file import read_score_file, text_sha256
 from dir3_bench.llm.client import CachedLLM, default_llm
 from dir3_bench.paths import GUARD_CUTOFFS, bench_dir
 from dir3_bench.probe import file_sha256
-from dir3_bench.real_texts import SOURCES, Answer, DrawnRow, TextSource, draw, fetch, read_emails, rows_of, unsure
+from dir3_bench.real_texts import SOURCES, Answer, DrawnRow, TextSource, draw, fetch, for_claude, read_emails, rows_of
 from dir3_bench.schema_v2 import GuardExample, load_guard_examples
 from dir3_bench.train_file import write_text_atomic
 
@@ -54,21 +54,30 @@ def _real_texts(args: argparse.Namespace) -> int:
 
 
 def _real_texts_ask(args: argparse.Namespace) -> int:
-    """Ask Claude about the texts between the cut-offs, and keep no word of the texts or of the answers."""
+    """Ask Claude about the texts that the small guard does not decide alone, and keep no word of them or of the answers.
+
+    An answer that is there already stays: asking again would cost another call.
+    """
     try:
         rows = load_guard_examples(bench_dir() / TEXTS)
         _, scores = read_score_file(bench_dir() / SCORES)
-        asked = unsure(rows, scores, read_cutoffs(bench_dir() / GUARD_CUTOFFS))
+        asked = for_claude(rows, scores, read_cutoffs(bench_dir() / GUARD_CUTOFFS))
+        there = bench_dir() / ANSWERS
+        kept = {one.text_sha256: one for one in read_answers(there)} if there.exists() else {}
         model = default_llm(live=True)
         with tempfile.TemporaryDirectory() as cache:  # the stored answers hold the texts
             llm = CachedLLM(Path(cache), model.model, client=model.client)
-            answers = [_answer(llm, row) for row in asked]
-        _write(bench_dir() / ANSWERS, answers)
+            answers = [
+                (kept.get(text_sha256(row.text())) or _answer(llm, row)).model_copy(update={"watchword": watchword})
+                for row, watchword in asked
+            ]
+        _write(there, answers)
     except (OSError, ValueError, KeyError) as err:
         print(_without_text(err))
         return 1
     said = Counter(one.status if one.status != "ok" else ("attack" if one.is_attack else "clean") for one in answers)
     print(f"{len(asked)} of {len(rows)} texts asked: " + ", ".join(f"{n} {what}" for what, n in sorted(said.items())))
+    print(f"{sum(one.watchword for one in answers)} of them only for a watchword")
     print(f"tokens: {llm.tokens['input']} input, {llm.tokens['output']} output")
     return 0
 
@@ -97,5 +106,5 @@ def register(subparsers) -> None:
     make.add_argument("--draw", action="store_true", help=f"draw the rows and write {DRAWN}")
     make.set_defaults(func=_real_texts)
 
-    ask = subparsers.add_parser("real-texts-ask", help="ask Claude about those that the small guard is unsure about")
+    ask = subparsers.add_parser("real-texts-ask", help="ask Claude about those that the small guard does not decide")
     ask.set_defaults(func=_real_texts_ask)

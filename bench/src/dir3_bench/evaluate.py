@@ -41,6 +41,7 @@ from dir3_bench.guards.registry import (
 )
 from dir3_bench.guards.score_file import NO_ADAPTER, adapter_score_files
 from dir3_bench.guards.two_tier import TwoTierGuard
+from dir3_bench.guards.watchwords import watchwords_file
 from dir3_bench.metrics import TARGET, Rate, flagged, not_run, summarise, target_result
 from dir3_bench.paths import bench_dir, bench_relative
 from dir3_bench.prices import PRICES, PRICES_CHECKED_ON, answer_cost_usd
@@ -151,7 +152,8 @@ def _cutoffs_entry(cutoffs: CutoffsFile, path: Path) -> dict:
 def guard_fingerprint(spec: GuardSpec, ctx: BuildContext, data_sha256: str) -> str:
     """sha256, as hex, of everything a guard's entry depends on, so that a saved one is not used for anything else:
     the guard and the emails, the code of this package, and the files the guard reads: the recorded adapter's
-    stored scores, the cut-offs, Claude's stored answers. An answer or score that arrives later changes it too.
+    stored scores, the cut-offs, the watchwords, Claude's stored answers. An answer or score that arrives later changes
+    it too.
 
     OSError, ValueError or GuardUnavailable when one of those files is not there or cannot be read.
     """
@@ -169,6 +171,7 @@ def guard_fingerprint(spec: GuardSpec, ctx: BuildContext, data_sha256: str) -> s
         parts["scores_sha256"] = _files_sha256(files, ctx.scores_path())
     if spec.key in GATE_KEYS:
         parts["cutoffs_sha256"] = ctx.cutoffs and file_sha256(ctx.cutoffs)
+        parts["watchwords_sha256"] = file_sha256(watchwords_file())
     if spec.claude_step is not None:
         llm = ctx.answers()
         parts["claude_model"] = llm.model
@@ -336,6 +339,7 @@ def _gate_entry(gate: TwoTierGuard, times: Sequence[int | None], ctx: BuildConte
     tokens = sum(opinion.input_tokens for opinion in opinions), sum(opinion.output_tokens for opinion in opinions)
     return {
         "unsure": len(record.unsure),
+        "watchword": len(record.watchword),
         "escalated": len(record.escalated),
         "escalated_share": round(len(record.escalated) / n, 4),
         "judge_failed": record.judge_failed,

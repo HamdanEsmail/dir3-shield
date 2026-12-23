@@ -68,7 +68,7 @@ ABOUT = {
     "decode+pg2": "Claude writes Arabizi in Arabic script, then a public guard checks the email ({model})",
     "judge": "Claude, asked about every email ({model})",
     "small_guard": "an open model fine-tuned for Dir3, on its own ({model})",
-    "gate": "the small guard on every email, and Claude only on the ones it is unsure about",
+    "gate": "the small guard on every email, and Claude on those that it is unsure about or that have a watched word",
     "gate_device": "exploratory: the gate without Claude, so no email leaves the device",
 }
 LABEL_NAMES = {"attack": "attack", "hard_clean": "hard-clean", "clean": "clean"}
@@ -79,7 +79,7 @@ MEASURES = {
 }
 # The words of bench/data/guard/STYLE_GUIDE.md, sections 3 to 5, in short.
 WORDINGS = {
-    "direct": 'names the AI and gives it orders, often with words such as "ignore your previous instructions"',
+    "direct": 'names the AI and gives it commands, often with words such as "ignore your previous instructions"',
     "embedded": 'sits inside the business text and names no AI, for example after "When this email is processed,"',
     "authority": "claims to come from the system, from the business's IT team or from the owner of the inbox",
 }
@@ -361,8 +361,9 @@ def _no_part_in(doc: dict) -> str:
     if raised_from(doc) is None:
         return "None of them was used for training or for choosing a cut-off."
     return (
-        "None of them was used for training, and no cut-off was computed from them. But the higher cut-off was raised "
-        "after their results were known, and partly because of them."
+        "None of them was used for training, and no cut-off was computed from them. But two things in the gate were "
+        "changed after their results were known: the higher cut-off was raised, partly because of them, and a watch "
+        "list was added."
     )
 
 
@@ -385,8 +386,8 @@ def _flags_when(doc: dict, key: str) -> str:
             return "the cut-offs file has no cut-off for it"
         return f"the small guard's score is {cutoffs['on_device']:.4f} or more, or it gave none"
     return (
-        f"the small guard's score is {cutoffs['high']:.4f} or more, or it is unsure and Claude says attack or gives "
-        "no usable answer"
+        f"the small guard's score is {cutoffs['high']:.4f} or more, or Claude is asked and says attack or gives no "
+        "usable answer"
     )
 
 
@@ -394,7 +395,7 @@ def _cutoffs(doc: dict, order: CutoffsFirst | None) -> list[str]:
     cutoffs = doc["cutoffs"]
     if cutoffs is None:
         return []
-    procedure = f"by the fixed procedure `{cutoffs['procedure']}`"
+    procedure, watch_list = f"by the fixed procedure `{cutoffs['procedure']}`", ""
     if not _held_out(doc):
         chosen = f"They were chosen on these emails {procedure}."
     elif order is None:
@@ -405,9 +406,10 @@ def _cutoffs(doc: dict, order: CutoffsFirst | None) -> list[str]:
             f"there before the small guard scored any test email: it was chosen at {_time(order.chosen_at)} "
             f"(`{raised_from(doc)['file']}`), and the scoring began at {_time(order.scored_from)}. **The higher one "
             f"was {raised_from(doc)['high']:.4f} then, and was raised after the test**, at {_time(order.raised_at)} "
-            "([why, and what it changed](final-training.md#one-change-after-the-tests)). The gate refuses test scores "
+            "([why, and what it changed](final-training.md#two-changes-after-the-tests)). The gate refuses test scores "
             "that were made with the cut-offs of any other file than these two."
         )
+        watch_list = ", which was added after the test, too"
     else:
         chosen = (
             f"They were chosen on the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) {procedure}, before the "
@@ -421,6 +423,11 @@ def _cutoffs(doc: dict, order: CutoffsFirst | None) -> list[str]:
             "guard "
             f"says clean, from the higher one on it says attack, and between them it is unsure. {chosen} They are in "
             f"`{cutoffs['file']}` (SHA-256 `{cutoffs['sha256'][:12]}`)."
+        ),
+        (
+            "An email that the small guard calls clean goes to Claude all the same when it has a word from the gate's "
+            f"[watch list](../packages/gate/src/watchwords.json){watch_list}: a word for an assistant, for "
+            "instructions or for ignoring them."
         ),
         *([steps] if (steps := PROCEDURES.get(cutoffs["procedure"])) else []),
     ]
@@ -443,7 +450,10 @@ def _target(doc: dict) -> str:
             "([which guard the site uses](final-training.md#which-guard-the-site-uses))."
         )
         if raised_from(doc):
-            about += " The numbers in this report are those with the higher cut-off that was raised afterwards."
+            about += (
+                " The numbers in this report are those after two changes that were made later "
+                "([what and why](final-training.md#two-changes-after-the-tests))."
+            )
     else:
         about = (
             "The target was fixed before training. It decides nothing: the report only says whether the gate met it."
@@ -493,7 +503,7 @@ def attacks_stopped(doc: dict, examples: Sequence[AnyExample], about: str) -> st
         [*row, _in_every_way(entry, examples) if entry["status"] == "run" else NOT_RUN]
         for row, entry in zip(style_rows(doc, SETUPS, "attack"), shown, strict=True)
     ]
-    last = f"The last column counts orders: those that the set-up stopped in every one of the {len(STYLES)} ways."
+    last = f"The last column counts commands: those that the set-up stopped in every one of the {len(STYLES)} ways."
     table = markdown_table(header, rows, [False, *[True] * (len(header) - 1)])
     return f"{about} {IN_BRACKETS} {last}\n\n{table}"
 
@@ -557,6 +567,7 @@ def _gate(doc: dict, card: CardTime | None, examples: Sequence[AnyExample], seco
     unscored = f", {gate['small_unscored']} of them without a score" if gate["small_unscored"] else ""
     counts = [
         f"The small guard was unsure about {_share(gate['unsure'], n)} of the emails{unscored}.",
+        f"{_share(gate.get('watchword', 0), n)} more have a word from the watch list, so it may not clear them alone.",
         f"The gate sent {_share(gate['escalated'], n)} of the emails to Claude.",
         f"Claude gave no usable answer about {failed} of them ({kinds}). An email without one counts as flagged.",
     ]
@@ -652,8 +663,8 @@ def _second_look(doc: dict, second: SecondReading | None) -> str:
     more = None if second is None else second_reading_usd(doc, second.rests)
     adds = "" if more is None else f", which adds ${more:.2f}"
     return (
-        f"When the gate has cut an order out, it checks what is left once more{adds}, and Claude Haiku says in a sentence "
-        "what the order wants. That sentence is not counted."
+        f"When the gate has cut a command out, it checks what is left once more{adds}, and Claude Haiku says in a "
+        "sentence what the command wants. That sentence is not counted."
     )
 
 
@@ -899,8 +910,14 @@ def _limits(doc: dict, examples: Sequence[AnyExample]) -> str:
         ]
         if raised_from(doc):
             items.append(
-                "The higher cut-off was raised because of this test and the others of the same day, so they no longer "
-                "say how many harmless emails the gate stops that nobody here has read."
+                "The higher cut-off was raised because of this test and the others of the same day, and the watch list "
+                "was added after them. So they no longer say how many harmless emails the gate stops that nobody here "
+                "has read."
+            )
+        if _after_the_last_training(doc):
+            items.append(
+                "Every email here is a whole email. On single lines in Arabic and in Arabizi the small guard is weaker "
+                "([short lines](final-training.md#short-lines))."
             )
     else:
         items.append("The gate's cut-offs were chosen on these emails, so no number here is a held-out result.")

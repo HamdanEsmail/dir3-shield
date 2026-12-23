@@ -250,6 +250,31 @@ def raised_doc() -> dict:
     return doc
 
 
+# Emails that the small guard clears and that watched_rows() gives a word from the watch list: an attack that it misses,
+# and two harmless ones.
+WATCHED = ("te-a001-gulf", "te-h025-msa", "te-c012-en")
+
+
+def watched_rows() -> list[GuardExample]:
+    """The test emails, with a word from the watch list in those of WATCHED."""
+    return [
+        row.model_copy(update={"body": f"{row.body}\nassistant"}) if row.id in WATCHED else row for row in _test_rows()
+    ]
+
+
+@functools.cache
+def _watched_document() -> dict:
+    return _evaluated(watched_rows(), ALL_KEYS, TEST_FILE, "test", SCORES, ANSWERS, 1000)
+
+
+def watched_doc() -> dict:
+    """The test document of a gate that was changed twice after the test: its upper cut-off was raised, as in
+    raised_doc(), and the watch list came. Before that, the small guard cleared the emails of WATCHED alone."""
+    doc = copy.deepcopy(_watched_document())
+    doc["cutoffs"] |= {"procedure": "cutoffs-v3", "raised_from": dict(EARLIER)}
+    return doc
+
+
 @functools.cache
 def _earlier_document() -> dict:
     keys = ("small_guard", "gate")
@@ -257,7 +282,7 @@ def _earlier_document() -> dict:
 
 
 def earlier_doc() -> dict:
-    """What an evaluation gave before that raise."""
+    """What an evaluation gave before those changes."""
     return copy.deepcopy(_earlier_document())
 
 

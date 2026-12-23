@@ -18,7 +18,7 @@ const known = { attacks: lines(results.scores.attacks), harmless: lines(results.
 
 /** How sure the small guard was: the visitor's email on one bar with the test emails, whose answer is known. */
 export function ScoreBar({
-  check: { score, low, high },
+  check: { score, low, high, route },
   ms,
   locale,
 }: {
@@ -32,7 +32,8 @@ export function ScoreBar({
   // When Claude may not be asked there is one limit, and nothing between two.
   const alone = low === high;
   const part = score === null ? "none" : score >= high ? "stopped" : score <= low ? "cleared" : "unsure";
-  const said = alone && (part === "stopped" || part === "cleared") ? s[`${part}Alone`] : s[part];
+  const watched = part === "cleared" && route !== "small";
+  const said = alone && (part === "stopped" || part === "cleared") ? s[`${part}Alone`] : s[watched ? "watchList" : part];
   const fields = [
     { name: "cleared", text: state.cleared, width: place(low) },
     { name: "unsure", text: s.between, width: place(high) - place(low) },

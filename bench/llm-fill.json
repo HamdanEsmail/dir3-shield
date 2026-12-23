@@ -6,7 +6,8 @@
     "data/guard/test_repair_v1.jsonl",
     "data/guard/test_tricks_v1.jsonl",
     "data/outside/llmail_test_v1.jsonl",
-    "data/friends/friends_v1.jsonl"
+    "data/friends/friends_v1.jsonl",
+    "data/lines/lines_v1.jsonl"
   ],
   "tasks": [
     "judge"

@@ -12,11 +12,11 @@ const COLUMNS = 40;
 const number = (n: number) => n.toLocaleString("en-US");
 const percent = (share: number) => `${Math.round(100 * share)}%`;
 
-/** The harmless emails that Dir3 stops: what was changed for them after the tests, and if it holds for other texts. */
+/** The harmless emails that Dir3 stops: what was changed after the tests, and if it holds for other texts. */
 export function Alarms({ locale }: { locale: Locale }) {
   const { alarms: s, training: words, grid, of: outOf } = stringsFor(locale).evidence;
-  const { byPeople } = training;
-  const { before, after } = training.raised;
+  const { byPeople, lines } = training;
+  const { before, after } = training.changes;
   const { alarms: once, attacks, emails, harmless } = inAll("before");
 
   const sheet = (
@@ -66,6 +66,7 @@ export function Alarms({ locale }: { locale: Locale }) {
           once,
         })}
       </p>
+      <p>{fill(s.list, { lines: lines.attacks, caught: lines.stopped, without: lines.stoppedBefore })}</p>
       <p>
         {fill(s.price, {
           asked: after.askedClaude,

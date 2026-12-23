@@ -224,6 +224,8 @@ export interface Strings {
   route: Record<Route, string>;
   /** The same routes when the small guard gave no answer at all. */
   routeNoGuard: Record<Exclude<Route, "small">, string>;
+  /** And when the small guard saw nothing, but Claude reads every email with such a word. */
+  routeWatchList: Record<Exclude<Route, "small" | "unsure_on_device">, string>;
   activity: {
     title: string;
     /** The switch between the run that the page plays and one that was recorded without Dir3. */
@@ -418,6 +420,8 @@ export interface Strings {
     /** What the score came to: between the two limits, or on one side of the only one when Claude may not be asked. */
     cleared: string;
     unsure: string;
+    /** As low as `cleared`, but the email has a word that Claude is asked about. */
+    watchList: string;
     stopped: string;
     clearedAlone: string;
     stoppedAlone: string;
@@ -586,6 +590,8 @@ export interface Strings {
       /** {was} and {now}: how sure the small guard has to be. {once}: the false alarms before the last training.
        *  {before}: those after it, of which {n} went away with the change. */
       text: string;
+      /** The other change, and the short lines that show what it does. */
+      list: string;
       price: string;
       /** Why the tests alone do not show that it helped. */
       open: string;

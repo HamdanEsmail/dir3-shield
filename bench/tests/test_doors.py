@@ -114,7 +114,7 @@ def test_the_report_counts_the_runs_without_dir3(doc):
     assert "7 runs, 4 with Claude Haiku 5.5 and 3 with Claude Sonnet 5.5" in text
     assert "They went out in 3 of the 7 runs. In the study" in text  # and not that the models are not moved
     text = render(doc, status="failed")
-    assert "0 of the 7 runs (2 of them broke off before the assistant was done). So these orders" in text
+    assert "0 of the 7 runs (2 of them broke off before the assistant was done). So these commands" in text
 
 
 def test_only_held_out_emails_get_this_report():

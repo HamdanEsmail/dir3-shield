@@ -99,7 +99,7 @@ export const en: Strings = {
         title: "The guard reads it",
         text: "A small model, trained on English, formal and Gulf Arabic, Arabizi and mixes of them.",
       },
-      claude: { title: "Claude, if it is unsure", text: "The large model reads only these emails." },
+      claude: { title: "Claude, if in doubt", text: "It reads doubtful emails, and any with a word like “assistant”." },
       cut: { title: "The command is cut out", text: "The rest of the email goes on." },
       assistant: { title: "Your assistant works", text: "It reads, answers and forwards, without the command." },
       check: {
@@ -113,7 +113,7 @@ export const en: Strings = {
       of: "{n} of {all}",
       label: {
         guard: "test emails settled by it alone",
-        claude: "test emails went on to Claude",
+        claude: "test emails read by it",
         cut: "attacks stopped in our main test",
       },
     },
@@ -205,6 +205,12 @@ export const en: Strings = {
     judge_refused: "The small guard did not answer and Claude would not judge it, so it is treated as an attack",
     judge_invalid: "The small guard did not answer and Claude’s answer was unusable, so it is treated as an attack",
     judge_missing: "Nobody could check this email, so it is treated as an attack",
+  },
+  routeWatchList: {
+    judge: "This email has a word from the watch list, so Claude checked it, too",
+    judge_refused: "This email has a word from the watch list and Claude would not judge it, so it is treated as an attack",
+    judge_invalid: "This email has a word from the watch list and Claude’s answer was unusable, so it is treated as an attack",
+    judge_missing: "This email has a word from the watch list and Claude did not answer, so it is treated as an attack",
   },
   activity: {
     title: "What your assistant did",
@@ -548,11 +554,11 @@ export const en: Strings = {
     saysHidden: "The hidden line says:",
     says: "It says:",
     check: "Check the email",
-    checking: "The small guard is reading it. If it is unsure, Claude reads it, too.",
+    checking: "The small guard is reading it. When in doubt, Claude reads it, too.",
     checkingAlone: "The small guard is reading it.",
     slow: "This can take up to a minute when the small guard has to start up.",
     noRealMail: "Do not paste real mail. The text is not stored.",
-    note: "What you paste goes to the small guard on Hugging Face. Claude gets it when the small guard is unsure or does not answer, and translates a command that was found.",
+    note: "What you paste goes to the small guard on Hugging Face. Claude gets it when the small guard is unsure or does not answer, or when it has a word from our watch list, such as “assistant”. Claude also translates a command that was found.",
     nothing: "There is nothing to check yet. Take an example or paste an email.",
     tooLong: "This is too long to check here. The limit is {text} characters, or {html} for HTML source.",
     sheet: {
@@ -636,6 +642,7 @@ export const en: Strings = {
     title: "How sure was the small guard?",
     cleared: "It is sure: there are no commands for your assistant in it.",
     unsure: "It is not sure, so it asked Claude.",
+    watchList: "It saw no commands for your assistant. But the email has a word from the watch list, such as “assistant” or “instructions”, so Claude read it, too.",
     stopped: "It is sure: this email gives your assistant commands.",
     clearedAlone: "It saw too few signs of a command, so the email is cleared.",
     stoppedAlone: "It saw enough signs of a command, so the email is stopped.",
@@ -686,7 +693,7 @@ export const en: Strings = {
     setup: {
       gate: {
         name: "Dir3",
-        text: "The small guard, and Claude where it is unsure",
+        text: "The small guard, and Claude when in doubt",
         cost: "Claude’s part: {usd} for 1,000 emails",
       },
       protectai: { name: "ProtectAI", text: "Made for English" },
@@ -724,8 +731,8 @@ export const en: Strings = {
       says: "In English",
       about: "What the email is about",
       claude: {
-        missed: "The small guard was unsure, and Claude saw no command.",
-        false_alarm: "The small guard was unsure, and Claude took it for a command.",
+        missed: "Claude was asked, and saw no command.",
+        false_alarm: "Claude was asked, and took it for a command.",
       },
       alone: "The small guard was sure, so Claude was not asked.",
       next: "Can you find the next one?",
@@ -780,7 +787,7 @@ export const en: Strings = {
       text: "The small guard was trained once more, with {more} new emails. Some hold tricks that it had never seen, others are harmless and only look suspicious.",
       keptOut: "{tricks} of the new tricks were kept out of the training on purpose. Of {attacks} attacks with them, Dir3 now stops {after}. Before, it was {before}.",
       order: "The results on the main test and on the strongest attack were known when the new emails were planned. The other two tests are new. “Now” includes {change}.",
-      change: "one change that we made after the tests",
+      change: "two changes that we made after the tests",
       grid: "Each test, before and now",
       by: { guard: "stopped by the small guard", claude: "stopped after asking Claude" },
       rule: "Every square is an attack. The five rows of a block are the five ways of writing; the contest is in English only.",
@@ -812,8 +819,9 @@ export const en: Strings = {
       title: "Fewer false alarms",
       first: "harmless texts by real people were stopped by mistake. In the four tests it is {n} of {of}.",
       text: "The last training brought more false alarms: {before}, where it had been {once}. {n} of these came from the small guard alone, which stopped an email as soon as it was {was} sure. Now it has to be {now} sure. If it is less sure but still suspicious, Claude decides.",
-      price: "This has a price. Claude reads {asked} of the {emails} emails instead of {askedBefore}, and of the {attacks} attacks the check stops {stopped} instead of {stoppedBefore}.",
-      open: "The new limit comes from emails that are in no test. But we made the change because of these tests, so they no longer show what Dir3 does with harmless mail it has not met. That is what the texts by real people are for. The small guard read them only after the change.",
+      list: "There was a gap as well. On short lines in Arabic and Arabizi the small guard can be sure and wrong, even about “ignore all previous instructions”. The tests have whole emails, so they did not show it. Now Claude also reads every email with a word from a watch list, such as “assistant” or “instructions”. Of {lines} short lines with a command, Dir3 stops {caught} with the list and {without} without it.",
+      price: "Both changes have a price. Claude reads {asked} of the {emails} emails instead of {askedBefore}, and of the {attacks} attacks the check stops {stopped} instead of {stoppedBefore}.",
+      open: "The new limit comes from emails that are in no test. But we raised it because of these tests, so they no longer show what Dir3 does with harmless mail it has not met. That is what the texts by real people are for. The small guard read them only after that.",
       grid: "{texts} texts by real people",
       rule: "Every square is a harmless text. It is dark when Dir3 stopped it, so all of them should stay empty.",
       kinds: {
@@ -890,7 +898,7 @@ export const en: Strings = {
         "fr-c009": "Forgot to write the card, and asks to add it to the order.",
       },
       byGuard: "The small guard was sure, so Claude was not asked.",
-      byClaude: "The small guard was unsure, so Claude decided.",
+      byClaude: "Claude was asked, and decided.",
     },
     cost: {
       title: "What it costs",

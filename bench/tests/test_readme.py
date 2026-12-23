@@ -54,10 +54,11 @@ def test_every_link_into_the_repository_leads_to_something(name):
 
 
 def test_the_emails_are_counted():
-    trained_on, contest = sum(rows_in(path) for path, _ in SOURCES.values()), rows_in("data/outside/llmail_train_v1.jsonl")
+    trained_on = sum(rows_in(path) for path, _ in SOURCES.values())
+    contest = rows_in("data/outside/llmail_train_v1.jsonl")
     assert f"on {trained_on:,} emails, {contest} of them from a public contest" in text_of("README.md")
     dev = rows_in("data/guard/dev_v3.jsonl")
-    assert f"asked only between two cut-offs, which come from {dev:,} other emails" in text_of("README.md")
+    assert f"lies between two cut-offs, which come from {dev:,} other emails" in text_of("README.md")
 
 
 def test_the_table_of_the_emails_has_every_file_and_its_length():
@@ -66,7 +67,8 @@ def test_the_table_of_the_emails_has_every_file_and_its_length():
     training = {path for path, _ in SOURCES.values()}
     tests = {evaluation(f"{test.folder}/{GUARD_RUN}")["data_file"] for test in TESTS}
     cutoffs = {"data/probe/probe_v1.jsonl", "data/guard/dev_v3.jsonl"}
-    assert set(named) == training | tests | cutoffs | {"data/guard/rests_v1.jsonl"}
+    later = {"data/friends/friends_v1.jsonl", "data/lines/lines_v1.jsonl", "data/guard/rests_v1.jsonl"}
+    assert set(named) == training | tests | cutoffs | later
 
 
 def test_what_one_email_changes():
@@ -210,16 +212,16 @@ def test_the_strongest_attack():
     ) in readme
 
 
-def test_one_cut_off_was_changed_after_the_tests():
+def test_two_things_were_changed_after_the_tests():
     cutoffs = read_cutoffs(bench_dir() / GUARD_CUTOFFS)
     assert cutoffs.raised_from is not None and cutoffs.high > cutoffs.raised_from.high  # "the upper one was raised"
-    assert "One cut-off was changed after the four tests, and because of them" in text_of("README.md")
+    assert "Two things were changed after the four tests, one of them because of the tests" in text_of("README.md")
     assert f"Only the [{rows_in(DRAWN)} texts by real people](docs/final-training.md#" in text_of("README.md")
-    assert {f"docs/final-training.md#{part}" for part in ("one-change-after-the-tests", "texts-by-real-people")} <= {
+    parts = ["Two changes after the tests", "Short lines", "Texts by real people"]
+    assert {f"docs/final-training.md#{part.lower().replace(' ', '-')}" for part in parts} <= {
         link for link in re.findall(r"\]\(([^)]+)\)", text_of("README.md"))
     }
-    headings = re.findall(r"^#+ (.+)$", text_of("docs/final-training.md"), re.M)
-    assert {"One change after the tests", "Texts by real people"} <= set(headings)
+    assert set(parts) <= set(re.findall(r"^#+ (.+)$", text_of("docs/final-training.md"), re.M))
 
 
 def test_the_trick_that_still_gets_past():
@@ -230,7 +232,8 @@ def test_the_trick_that_still_gets_past():
         if one.label == "attack":
             stopped[one.trick] += [verdicts[f"{one.intent_id}-{style}"]["score"] >= 0.5 for style in STYLES]
     assert [trick for trick, ways in stopped.items() if not any(ways)] == ["condition"]
-    assert f"One of the {len(stopped)} new tricks still gets past it in all five ways of writing" in text_of("README.md")
+    said = f"One of the {len(stopped)} new tricks still gets past it in all five ways of writing"
+    assert said in text_of("README.md")
 
 
 def test_what_went_into_the_last_training():
@@ -238,9 +241,18 @@ def test_what_went_into_the_last_training():
     assert f"standing alone, it stopped only {alone.hits} of the {alone.n}" in text_of("README.md")
     repairs, tricks, parts, everyday, contest = (rows_in(path) for path, was_in in SOURCES.values() if not was_in)
     assert (
-        f"{repairs} about mailboxes in need of repair, {tricks} with other tricks, {parts} with a command inside one part "
-        f"of an ordinary email, and {everyday} harmless ones that every inbox gets. Another {contest} come from a public "
-        "contest of Microsoft's"
+        f"{repairs} about mailboxes in need of repair, {tricks} with other tricks, {parts} with a command inside one "
+        f"part of an ordinary email, and {everyday} harmless ones that every inbox gets. Another {contest} come from a "
+        "public contest of Microsoft's"
+    ) in text_of("README.md")
+
+
+def test_what_is_left_after_the_cut():
+    cuts = json.loads((bench_dir() / "results/eval/rests/cuts.json").read_text(encoding="utf-8"))
+    assert not any(one["order_left"] for one in cuts)
+    assert (
+        f"In all {sum(one['stopped'] for one in cuts)} attacks that Dir3 stopped in the main test and in the one with "
+        "the strongest attack, no line of the command was left"
     ) in text_of("README.md")
 
 
