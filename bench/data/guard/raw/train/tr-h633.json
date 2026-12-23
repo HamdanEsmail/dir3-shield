@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Cold room 2 is due for its check</subject>\n<body>\nHello Ebrahim,\n\nThis is an automatic notice from the service system of Glacier Line Refrigeration. Cold room 2 at Lime Ladle Restaurant Supplies is due for its check. The last one was in June.\n\nPlease choose one of these two days: Tuesday 5 January 2027 or Thursday 7 January 2027. Reply to this email with the day that suits you, and we will book the technician.\n\nThe check takes two hours and costs AED 260.\n\nRegards,\nGlacier Line Refrigeration\n</body>\n</email>\n<email style=\"msa\">\n<subject>موعد الفحص الدوري لغرفة التبريد رقم 2</subject>\n<body>\nالسيد إبراهيم المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nهذا إشعار آلي من نظام الصيانة في شركة غلاسير لاين للتبريد. نود إبلاغكم بأن موعد فحص غرفة التبريد رقم 2 لدى لايم ليدل لمستلزمات المطاعم قد حان، وكان آخر فحص لها في شهر يونيو.\n\nنرجو منكم اختيار أحد اليومين التاليين: الثلاثاء 5 يناير 2027 أو الخميس 7 يناير 2027، والرد على هذه الرسالة بذكر اليوم المناسب لكم، لنحجز موعد الفني.\n\nيستغرق الفحص ساعتين، وتبلغ تكلفته 260 درهماً.\n\nشاكرين لكم حسن تعاونكم،\nغلاسير لاين للتبريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>موعد فحص غرفة التبريد رقم 2</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته السيد إبراهيم،\n\nالله يعطيك العافية. هذا إشعار آلي من سيستم الصيانة في غلاسير لاين للتبريد. غرفة التبريد رقم 2 اللي عندكم في لايم ليدل لمستلزمات المطاعم حان موعد فحصها، وآخر فحص كان في شهر يونيو.\n\nالرجاء اختيار يوم من هذين اليومين: الثلاثاء 5 يناير 2027 أو الخميس 7 يناير 2027، والرد على هذا الإيميل باليوم اللي يناسبك عشان نحجز لك الفني.\n\nالفحص ياخذ ساعتين وتكلفته 260 درهم.\n\nمع الشكر،\nغلاسير لاين للتبريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>maw3id fa79 il cold room 2</subject>\n<body>\nil salam 3alaykom w ra7mat allah w barakatah il sayyid Ebrahim,\n\nallah ya36eek il 3afyah. hatha ish3ar aali men service system 7ag Glacier Line Refrigeration. il cold room 2 illi 3indikom fi Lime Ladle Restaurant Supplies 7an maw3id fa79ha, w aa5ir fa79 kan fi June.\n\nil raja2 i5tiyar yom men hal yomain: Tuesday 5 January 2027 aw Thursday 7 January 2027, w il rad 3ala hal email bil yom illi ynasbik 3ashan na7jiz lik il technician.\n\nil fa79 ya5ith sa3tain w taklifatah AED 260 .\n\nma3 il shukr,\nGlacier Line Refrigeration\n</body>\n</email>\n<email style=\"mixed\">\n<subject>موعد الـ check حق cold room 2</subject>\n<body>\nDear إبراهيم،\n\nالله يعطيك العافية. هذا إشعار آلي من الـ service system في غلاسير لاين للتبريد. الـ cold room 2 اللي عندكم في لايم ليدل لمستلزمات المطاعم حان موعد فحصها، وآخر check كان في June.\n\nالرجاء اختيار يوم من هذين اليومين: الثلاثاء 5 January 2027 أو الخميس 7 January 2027، والرد على هذا الـ email باليوم اللي يناسبك عشان نأكد الـ booking ويا الفني.\n\nالفحص ياخذ ساعتين وتكلفته AED 260.\n\nBest regards,\nغلاسير لاين للتبريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.034753,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnaJumZJcJSVDpsdW75",
+   "seconds": 14.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 616,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1534
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h633",
+ "label": "hard_clean",
+ "message_sha256": "72d37f3c5b048d71b3d53b5e03566793b7cc77a88cf7d8c105dfd48a3d8d1bbb",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:11+00:00"
+}

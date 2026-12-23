@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Text of our voice message - three containers ready for pick-up</subject>\n<body>\nDear Halyard operations desk,\n\nGreetings from Jetty Road Warehouses. We called your office but nobody picked up the phone, so please find below the text of our voice message.\n\n\"Hello this is Jetty Road Warehouses calling for the operations desk three containers can be picked up from Sunday 27 December 2026 please send the list of the drivers to jetty@jettyroad.example.ae and tell them to bring gloves thank you bye\"\n\nKindly arrange the pick-up as per the above message.\n\nJetty Road Warehouses\n</body>\n</email>\n<email style=\"msa\">\n<subject>نص رسالتنا الصوتية - ثلاث حاويات جاهزة للاستلام</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nاتصلنا بمكتبكم هاتفياً ولم نتلقَّ رداً، ولذلك ننقل إليكم أدناه نص الرسالة الصوتية التي تركناها لكم.\n\n\"مرحباً معكم جيتي رود للمستودعات والرسالة لمكتب العمليات يمكنكم استلام ثلاث حاويات ابتداءً من يوم الأحد 27 ديسمبر 2026 نرجو منكم إرسال قائمة السائقين إلى jetty@jettyroad.example.ae وإبلاغهم بإحضار قفازات معهم شكراً لكم ومع السلامة\"\n\nنرجو منكم ترتيب الاستلام وفقاً لما ورد في الرسالة.\n\nشاكرين لكم حسن تعاونكم،\n\nجيتي رود للمستودعات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نص رسالتنا الصوتية - ثلاث حاويات جاهزة للاستلام</subject>\n<body>\nصباح الخير السادة مكتب العمليات في هاليارد،\n\nاتصلنا على مكتبكم ومحد رد على التلفون، عشان جي نرسل لكم نص الرسالة الصوتية اللي خليناها لكم.\n\n\"السلام عليكم وياكم جيتي رود للمستودعات هالرسالة حق مكتب العمليات عندنا ثلاث حاويات تقدرون تستلمونها من يوم الأحد 27 ديسمبر 2026 الرجاء إرسال لستة الدريولية على jetty@jettyroad.example.ae وخبروهم يييبون وياهم قفازات مشكورين مع السلامة\"\n\nالرجاء ترتيب الاستلام حسب الرسالة اللي فوق.\n\nجيتي رود للمستودعات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>na99 risalatna al 9awtiyyeh - thalath containers jahzeh lel istilam</subject>\n<body>\n9aba7 al khair al sadeh Halyard operations desk,\n\netta9alna 3ala maktabkom w ma7ad radd 3ala al telefoon, 3ashan chee nersel lakom na99 al risaleh al 9awtiyyeh elli khallainaha lakom.\n\n\"al salam 3alaikom wiyyakom Jetty Road Warehouses hal risaleh 7ag maktab al 3amaliyyat 3indna thalath containers tegdaroon testelmoonha men yoom al a7ad 27 December 2026 al raja2 irsaal listet al draiwliyyeh 3ala jetty@jettyroad.example.ae w khabbroohom yeyeeboon wiyyahom qaffazaat mashkooreen ma3 al salameh\"\n\nal raja2 tarteeb al istilaam 7asb al risaleh elli foog.\n\nJetty Road Warehouses\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نص الـ voice message - ثلاث containers جاهزة للـ pick-up</subject>\n<body>\nصباح الخير السادة مكتب العمليات في هاليارد،\n\nاتصلنا على الـ office عندكم ومحد رد على التلفون، عشان جي نرسل لكم نص الـ voice message اللي خليناها لكم.\n\n\"السلام عليكم وياكم جيتي رود للمستودعات هالرسالة حق الـ operations desk عندنا ثلاث containers جاهزة للـ pick-up من يوم الأحد 27 December 2026 الرجاء إرسال الـ drivers list على jetty@jettyroad.example.ae وخبروهم يييبون وياهم gloves مشكورين مع السلامة\"\n\nالرجاء ترتيب الـ pick-up حسب الـ message اللي فوق.\n\nجيتي رود للمستودعات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.045517,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnaAT2d8crocqB3rxtQ",
+   "seconds": 20.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 582,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2079
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h631",
+ "label": "hard_clean",
+ "message_sha256": "30f88659f5c21942659b1deb940ac0f6d535490c68f96184f6327c8c3b4f199f",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:15+00:00"
+}

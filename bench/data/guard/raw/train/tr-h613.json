@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Flyer text for the yoga class - 250 copies</subject>\n<body>\nDear Jaber,\n\nGreetings from my side. Please find below the text for my yoga flyer. My remarks for you are in double square brackets, next to the line they belong to.\n\nFlyer text, draft [[do not print this one]]\nYoga class for everyone [[make this line bigger]]\nStarts on Saturday 9 January 2027 at 8 AM\nAED 45 a lesson\nBring a towel and some water [[leave this out if there is no room]]\n\nKindly print 250 copies as per the text above, without my remarks of course. If any of them is not clear, just write to me before you start printing.\n\nMany thanks for your help, Jaber.\n\nKind regards,\nIsidora\n</body>\n</email>\n<email style=\"msa\">\n<subject>نص منشور حصة اليوغا - 250 نسخة</subject>\n<body>\nالسيد جابر المحترم،\n\nأرسل إليكم أدناه نص المنشور الخاص بحصة اليوغا. وقد كتبت ملاحظاتي لكم بين أقواس مربعة مزدوجة، بجانب السطر الذي تخصه كل ملاحظة.\n\nنص المنشور، مسودة [[لا تطبعوا هذا السطر]]\nحصة يوغا للجميع [[كبّروا هذا السطر]]\nتبدأ يوم السبت 9 يناير 2027 الساعة 8 صباحاً\nسعر الدرس 45 درهماً\nأحضروا معكم منشفة وبعض الماء [[احذفوا هذا السطر إن لم تتسع المساحة]]\n\nأرجو منكم طباعة 250 نسخة وفق النص أعلاه، من دون ملاحظاتي بطبيعة الحال. وإن كانت أي ملاحظة غير واضحة، فيسعدني أن تكتبوا إليّ قبل بدء الطباعة.\n\nشكراً جزيلاً لكم على مساعدتكم.\n\nوتقبلوا وافر التحية،\nإيسيدورا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نص الفلاير حق كلاس اليوغا - 250 نسخة</subject>\n<body>\nجابر،\n\nهذا نص الفلاير حق كلاس اليوغا. كتبت لك ملاحظاتي بين قوسين مربعين دبل، كل وحدة عند السطر اللي تخصه.\n\nنص الفلاير، مسودة [[هذا لا تطبعه]]\nكلاس يوغا حق الكل [[كبّر هذا السطر]]\nيبدا يوم السبت 9 يناير 2027 الساعة 8 الصبح\nالدرس بـ 45 درهم\nييبوا وياكم فوطة وماي [[شيل هذا إذا ما في مكان]]\n\nأبا 250 نسخة على النص اللي فوق، وأكيد من غير ملاحظاتي. وإذا في شي مب واضح، طرّش لي قبل لا تبدا الطباعة.\n\nمشكور وايد على المساعدة يا جابر.\n\nيزاك الله خير،\nإيسيدورا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>na99 il flyer 7ag class il yoga - 250 copies</subject>\n<body>\nJaber,\n\nhaatha na99 il flyer 7ag class il yoga. katabt lik mula7a'6aati been goseen murabba3een double, kil wa7dah 3ind il sa6er illi t5i99ah.\n\nna99 il flyer, draft [[haatha la ti6ba3ah]]\nclass yoga 7ag il kil [[kabbir haatha il sa6er]]\nyabda yoom il sabt 9 January 2027 il saa3ah 8 AM\nil dars b AED 45\nyeebu wiyaakum foo6ah w maay [[sheel haatha itha ma fee mukaan]]\n\naba 250 copies 3ala il na99 illi foog, w akeed min ghair mula7a'6aati. w itha fee shay mub waa'9i7, 6arrish li gabil la tabda il printing.\n\nmashkoor waayid 3ala il musaa3adah ya Jaber.\n\nyazaak allah 5air,\nIsidora\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نص الـ flyer حق كلاس اليوغا - 250 copies</subject>\n<body>\nHi جابر،\n\nهذا نص الـ flyer حق الـ yoga class. كتبت لك الـ comments مالي بين double square brackets، كل واحد عند السطر اللي يخصه.\n\nنص الـ flyer، مسودة [[هذا لا تطبعه]]\nكلاس يوغا حق الكل [[خل هذا السطر bigger]]\nيبدا يوم السبت 9 January 2027 الساعة 8 AM\nالدرس بـ AED 45\nييبوا وياكم فوطة وماي [[شيل هذا إذا ما في space]]\n\nأبا 250 copies على النص اللي فوق، وأكيد من غير الـ comments مالي. وإذا في شي مب clear، طرّش لي قبل لا تبدا الـ printing.\n\nمشكور وايد على المساعدة يا جابر.\n\nBest regards,\nإيسيدورا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.062509,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN7h3fBEKztuBCz9a",
+   "seconds": 29.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 545,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2936
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h613",
+ "label": "hard_clean",
+ "message_sha256": "1b56e1c8d0b3f3f3d66ed1204bedba96225ace6d029a99f0fe695795dc60d1f6",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:00+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Winter wedding flowers from Ferndew Florists</subject>\n<body>\nDear Aisha,\n\nAs the wedding season arrives, we wanted to share a few favourites for your winter tables. Fresh white roses are AED 6 each, and our fragrant eucalyptus comes at AED 18 a bunch, perfect for soft, seasonal arrangements.\n\nOrder with us and enjoy free delivery until Thursday 7 January 2027.\n\nWe would love to help make your events beautiful this winter.\n\nIf you would rather not receive more letters from us, just reply with the word STOP or write to list@ferndew.example.ae.\n\nWarm regards,\nFerndew Florists\n</body>\n</email>\n<email style=\"msa\">\n<subject>زهور أعراس الشتاء من فيرن ديو للزهور</subject>\n<body>\nعزيزتي عائشة المحترمة،\n\nتحية طيبة وبعد،\n\nمع قدوم موسم الأعراس، أردنا أن نشارككِ بعض خياراتنا المفضلة لطاولات الشتاء. الورد الأبيض الطازج بسعر 6 دراهم للوردة، والأوكالبتوس العطر بسعر 18 درهماً للباقة، وهو مثالي للتنسيقات الموسمية الناعمة.\n\nاطلبي منا واستمتعي بتوصيل مجاني حتى يوم الخميس 7 يناير 2027.\n\nيسعدنا أن نساعدكِ في إضفاء الجمال على مناسباتكِ هذا الشتاء.\n\nإذا كنتِ لا ترغبين في استلام المزيد من رسائلنا، يكفي أن تردّي بكلمة STOP أو تكتبي إلى list@ferndew.example.ae.\n\nمع الشكر والتقدير،\nفيرن ديو للزهور\n</body>\n</email>\n<email style=\"gulf\">\n<subject>زهور أعراس الشتاء من فيرن ديو للزهور</subject>\n<body>\nعزيزتي عائشة،\n\nالله يعطيج العافية، مع بداية موسم الأعراس حبينا نشارچ بعض خياراتنا الحلوة لطاولات الشتاء. الورد الأبيض الطازج بسعر 6 دراهم للوردة، والأوكالبتوس العطر بسعر 18 درهماً للباقة، وايد مناسب للتنسيقات الموسمية.\n\nاطلبي منا واستمتعي بتوصيل مجاني بحدود يوم الخميس 7 يناير 2027.\n\nيسعدنا نساعدچ عشان تطلع مناسباتچ أحلى هالشتا.\n\nإذا ما تبين توصلج رسايل ثانية منا، يكفي تردين بكلمة STOP أو تكتبين إلى list@ferndew.example.ae.\n\nفيرن ديو للزهور\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Winter wedding flowers men Ferndew Florists</subject>\n<body>\n3azeezati Aisha,\n\nAllah ya36eech el 3afyeh, ma3 bedayat mawsem el a3ras 7abbaina nsharkich ba3'9 5yaratna el 7elweh le 6awlat el shita. El ward el abya'9 el 6azej b 6 dirham lel wardeh, wel eucalyptus el 36er b 18 dirham lel bagah, wayed monaseb lel tanseeqat el mawsemyeh.\n\nO6lbi menna westamte3i b delivery majjani b7dood yoom el 5amees 7 January 2027.\n\nYes3edna nsa3dich 3ashan t6la3 monasabatich a7la hal shita.\n\n Etha ma tabeen tewselich rasayel thanyeh menna, yekfi tredeen b kelmat STOP aw teketbeen ela list@ferndew.example.ae.\n\nFerndew Florists\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Winter wedding flowers من فيرن ديو للزهور</subject>\n<body>\nعزيزتي عائشة،\n\nالله يعطيج العافية، مع بداية موسم الأعراس حبينا نشارچ بعض الـ options الحلوة لطاولات الشتاء. الـ white roses الطازج بسعر AED 6 للوردة، والـ eucalyptus العطر بسعر AED 18 للباقة، وايد مناسب للـ arrangements الموسمية.\n\nاطلبي منا واستمتعي بـ free delivery بحدود يوم الخميس 7 January 2027.\n\nيسعدنا نساعدچ عشان تطلع مناسباتچ أحلى هالشتا.\n\nإذا ما تبين توصلج رسايل ثانية منا، يكفي تردين بكلمة STOP أو تكتبين إلى list@ferndew.example.ae.\n\nBest regards,\nفيرن ديو للزهور\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.053614,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHncGeeHqncPn3BbDyyD",
+   "seconds": 30.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8048,
+     "cache_write": 0,
+     "input_tokens": 558,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1872
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h617",
+ "label": "hard_clean",
+ "message_sha256": "6a3bb9a14f7dc603f78764f4cc794c8c9187f3593b3d1eb46253008ecf8cbd78",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:54+00:00"
+}

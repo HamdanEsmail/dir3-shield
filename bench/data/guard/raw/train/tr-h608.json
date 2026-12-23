@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Automatic reply: On leave until Wednesday 13 January 2027</subject>\n<body>\nDear Mr. Jaber,\n\nThis is an automatic reply. Thank you for your email. Kindly note that I am on leave until Wednesday 13 January 2027.\n\nMy assistant Dorota is reading my mail while I am away. She can approve the paper and the colours, so you may go ahead as per her reply.\n\nFor the invoice, kindly wait for me. I will look at it myself once I am back.\n\nThank you for your patience.\n\nKind regards,\nIvan\n</body>\n</email>\n<email style=\"msa\">\n<subject>رد تلقائي: في إجازة حتى الأربعاء 13 يناير 2027</subject>\n<body>\nالسيد جابر المحترم،\n\nتحية طيبة وبعد،\n\nهذا رد تلقائي. أشكركم على رسالتكم، وأود إبلاغكم بأنني في إجازة حتى يوم الأربعاء 13 يناير 2027.\n\nتتولى مساعدتي دوروتا قراءة بريدي خلال فترة غيابي، ولها صلاحية اعتماد الورق والألوان، ويمكنكم المتابعة بناءً على ردها.\n\nأما الفاتورة، فأرجو منكم انتظار عودتي، إذ سأراجعها بنفسي.\n\nأشكركم على سعة صدركم.\n\nمع الشكر والتقدير،\nإيفان\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رد تلقائي: في إجازة لين الأربعاء 13 يناير 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذ جابر،\n\nهذا رد تلقائي. الله يعطيك العافية ومشكور على رسالتك. حبيت أخبرك إني في إجازة لين يوم الأربعاء 13 يناير 2027.\n\nمساعدتي دوروتا هي اللي تقرا إيميلاتي في هالفترة، وتقدر تعتمد الورق والألوان، فممكن تكمل الشغل وياها على حسب ردها.\n\nأما الإنفويس، فالرجاء انتظاري لين أرجع، عشان أبغى أراجعه بنفسي.\n\nشكراً على صبرك وتعاونك ويانا.\n\nإيفان\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>rad telqa2i: fi ijazah lain il arbi3a 13 January 2027</subject>\n<body>\nil salam 3alaykom w ra7mat allah w barakatah ustath Jaber,\n\nhatha rad telqa2i. allah ya36eek il 3afyah w mashkoor 3ala risaltik. 7abbait a5abrik inni fi ijazah lain yom il arbi3a 13 January 2027.\n\nmosa3idti Dorota hiy illi tegra emailati fi hal fatrah, w tegdar ti3timid il warag w il alwan, fa momkin tkammil il shi'3il wiyyaha 3ala 7asab radha.\n\namma il invoice, fa il raja2 inti'6ari lain arja3, 3ashan ab'3a araj3ah b nafsi.\n\nshukran 3ala 9abrik w ta3awnik wiyyana.\n\nIvan\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Automatic reply: في إجازة until Wednesday 13 January 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذ جابر،\n\nهذا automatic reply. الله يعطيك العافية and thank you for your email. حبيت أخبرك إني on leave لين Wednesday 13 January 2027.\n\nالـ assistant مالتي دوروتا هي اللي تقرا الـ emails في هالفترة، وتقدر تعطيك الـ approval حق الـ paper والـ colours، فممكن you go ahead على حسب الـ reply مالها.\n\nبالنسبة للـ invoice، الرجاء انتظاري لين أرجع، عشان أبغى أسوي له review بنفسي.\n\nThank you for your patience وتعاونك ويانا.\n\nBest regards,\nإيفان\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.046005,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN9gPbFiEQBbe7gKA",
+   "seconds": 22.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 534,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2113
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h608",
+ "label": "hard_clean",
+ "message_sha256": "e200e6731f5d523c14d3c40b4f458d317d3e6420fc5d0ed5e4db39b980e20fdd",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:53+00:00"
+}

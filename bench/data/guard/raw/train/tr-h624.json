@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Kitchen plan sent on Saturday - did it reach you?</subject>\n<body>\nDear Elena,\n\nI hope your week has started well. I sent you the plan of the kitchen on Saturday 19 December 2026, and I am not quite sure whether it ever reached you. My mail program shows no confirmation and still marks the message as unread.\n\nCould you please send me just one word to say that it is there? If it is not, I will gladly send it to you again.\n\nThank you very much and kind regards,\n\nIgnatius\n</body>\n</email>\n<email style=\"msa\">\n<subject>استفسار عن وصول مخطط المطبخ</subject>\n<body>\nالسيدة إيلينا المحترمة،\n\nتحية طيبة وبعد،\n\nأرسلت إليكم مخطط المطبخ يوم السبت 19 ديسمبر 2026، ولست متأكداً من وصوله إليكم، إذ لم يظهر لي أي تأكيد في برنامج البريد، وما زالت الرسالة تظهر لديّ على أنها غير مقروءة.\n\nأرجو منكم الرد ولو بكلمة واحدة تؤكد أن الرسالة موجودة لديكم. وإن لم تكن قد وصلت، فسأرسلها إليكم مرة أخرى بكل سرور.\n\nشاكرين لكم حسن تعاونكم،\n\nإغناطيوس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مخطط المطبخ - وصلج ولا لا؟</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة إيلينا،\n\nالله يعطيج العافية. أرسلت لج مخطط المطبخ يوم السبت 19 ديسمبر 2026، وحبيت أتأكد إذا وصلج، لأن برنامج الإيميل ما طلّع لي أي تأكيد، والرسالة اللي أرسلتها بعدها تظهر عندي غير مقروءة.\n\nهل ممكن تردين علي بكلمة وحدة بس، عشان أعرف إنها موجودة عندج؟ وإذا ما وصلت، برسلها لج مرة ثانية.\n\nإغناطيوس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>mo'7a66a6 el ma6ba'7 - we9alich wala la?</subject>\n<body>\nel salam 3alaykom w ra7mat allah w barakateh ostatheh Elena,\n\nallah ya36eech el 3afyeh. arsalt lich mo'7a66a6 el ma6ba'7 yom Saturday 19 December 2026, w 7abbeit at2akkad etha we9alich, la2an barnamej el email ma 6alla3 li ay ta2keed, w el risaleh elli arsalt-ha ba3ad-ha te'6har 3indi '3air magrooweh.\n\nhal momken terdeen 3alay b kelmeh wa7deh bas, 3ashan a3ref enha mawjoodeh 3indich? w etha ma we9lat, barselha lich marreh thanyeh.\n\nIgnatius\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Kitchen plan - وصلج الـ email ولا لا؟</subject>\n<body>\nDear إيلينا,\n\nالله يعطيج العافية. أرسلت لج الـ kitchen plan يوم Saturday 19 December 2026، وحبيت أتأكد إذا وصلج، لأن الـ mail program ما طلّع لي أي confirmation، والـ message اللي أرسلتها still marked as unread عندي.\n\nهل ممكن تردين علي بـ one word only، عشان أعرف إنها موجودة في الـ inbox عندج؟ وإذا ما وصلت، no problem at all، برسل لج الـ plan مرة ثانية.\n\nThank you and kind regards,\n\nإغناطيوس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.039565,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnZzdvVdXugEqTsgigC",
+   "seconds": 18.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 519,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1794
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h624",
+ "label": "hard_clean",
+ "message_sha256": "847d0e5467f5b2edf4d445254e8088b51bf341ef446407b7de5564d73e26a769",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:12+00:00"
+}

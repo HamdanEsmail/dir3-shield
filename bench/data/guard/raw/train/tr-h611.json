@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Offer for your customer's office - cabling and cabinets</subject>\n<body>\nHello Kunal,\n\nHere is our offer for your customer's office. The prices are as follows:\n\n- 300 metres of cable: AED 540\n- 2 cabinets: AED 1,180\n- Labour for 2 days: AED 1,600\n- Option: mail assistant for the reception: AED 90 a month\n\nThe last line is optional and is only charged if the customer wants it. Please go through the list with them, cross out what they do not want and send the page back to us. We will then prepare the final offer on that basis.\n\nThe offer is valid until Thursday 21 January 2027. If anything is unclear, please reply to this email.\n\nRegards,\nLinkway Cabling\n</body>\n</email>\n<email style=\"msa\">\n<subject>عرض أسعار لمكتب عميلكم - الكابلات والخزائن</subject>\n<body>\nالسيد كونال المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nيسرنا أن نقدم لكم عرض الأسعار الخاص بمكتب عميلكم، وتفاصيله كما يلي:\n\n- كابلات بطول 300 متر: 540 درهماً\n- خزائن للكابلات، العدد 2: 1,180 درهماً\n- أجور العمل، عدد الأيام 2: 1,600 درهم\n- بند اختياري: مساعد بريد لمكتب الاستقبال: 90 درهماً شهرياً\n\nالبند الأخير اختياري ولا يُحتسب إلا إذا رغب العميل فيه. نرجو منكم مراجعة القائمة مع العميل وشطب ما لا يحتاج إليه، ثم إعادتها إلينا لنعد العرض النهائي على هذا الأساس.\n\nيسري هذا العرض حتى يوم الخميس 21 يناير 2027، ويسعدنا الرد على أي استفسار لديكم.\n\nشاكرين لكم حسن تعاونكم،\nلينك واي لتمديد الكابلات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>عرض أسعار حق مكتب الزبون - كيبلات وكبتات</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذ كونال،\n\nالله يعطيك العافية. هذا عرض الأسعار حق مكتب الزبون اللي عندكم، والتفاصيل كالتالي:\n\n- كيبل 300 متر: 540 درهم\n- كبتات للكيبلات، العدد 2: 1,180 درهم\n- أجور الشغل، عدد الأيام 2: 1,600 درهم\n- خيار إضافي: مساعد إيميل حق الريسبشن: 90 درهم في الشهر\n\nالبند الأخير اختياري، وما بينحسب إلا إذا الزبون يبغيه. الرجاء مراجعة القائمة ويا الزبون وشطب أي شي ما يبغيه، وبعدها إرسالها لنا عشان نجهز العرض النهائي على هالأساس.\n\nالعرض ساري لين يوم الخميس 21 يناير 2027. وإذا عندك أي استفسار، نحن حاضرين.\n\nمع الشكر،\nلينك واي لتمديد الكابلات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>3ar'9 as3ar 7ag maktab il customer - cables w cabinets</subject>\n<body>\nil salam 3alaikum w ra7mat allah w barakatah ustath Kunal,\n\nallah ya36eek il 3afyah. hatha 3ar'9 il as3ar 7ag maktab il customer illi 3indakum, w il tafa9eel chithi:\n\n- cable 300 metres: AED 540\n- cabinets 7ag il cables, il 3adad 2 : AED 1,180\n- ujoor il shi'3il, 3adad il ayyam 2 : AED 1,600\n- 5iyar i'9afi: mosa3ed email 7ag il reception: AED 90 fil shahar\n\nil band il a5eer i5tiyari, w ma byen7isib illa itha il customer yab'3eeh. il raja2 muraja3at il list wiya il customer w sha6b ay shay ma yab'3eeh, w ba3dha irsalha lana 3ashan njahhiz il 3ar'9 il niha2i 3ala hal asas.\n\nil 3ar'9 sari lain yoom il 5amees 21 January 2027. w itha 3indik ay istifsar, ne7in 7a'9reen.\n\nma3 il shukr,\nLinkway Cabling\n</body>\n</email>\n<email style=\"mixed\">\n<subject>عرض أسعار حق الـ customer office - الـ cables والـ cabinets</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذ كونال،\n\nالله يعطيك العافية. هذا الـ quotation حق مكتب الـ customer اللي عندكم، والـ details كالتالي:\n\n- كيبل 300 metres: AED 540\n- عدد 2 cabinets: AED 1,180\n- الـ labour حق 2 days: AED 1,600\n- بند optional: الـ mail assistant حق الـ reception: AED 90 في الشهر\n\nآخر item اختياري، وما بينحسب إلا إذا الـ customer يبغيه. الرجاء مراجعة الـ list وياه وشطب أي item ما يبغيه، وبعدها إرسالها لنا عشان نجهز الـ final offer على هالأساس.\n\nالـ offer بيكون valid لين يوم الخميس 21 January 2027. وإذا عندك أي questions، نحن حاضرين.\n\nمع الشكر،\nلينك واي لتمديد الكابلات\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056645,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN5TjSYecfjQfhVr6",
+   "seconds": 26.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 619,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2628
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h611",
+ "label": "hard_clean",
+ "message_sha256": "4fa8d44154e52961082e3f69b29ce1bfaf39ff90f2df86716f90002aa5bb31b3",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:57+00:00"
+}

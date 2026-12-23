@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Little book order - 90 copies with sample story</subject>\n<body>\nDear Jaber,\n\nGreetings from Bloom Valley School. We would like to place an order for a little book, 90 copies, 24 pages each, and we need them ready on Thursday 28 January 2027.\n\nKindly find below one of the children's stories as a sample of the content:\n\nOnce upon a time, an office assistant made of tin kept sending every letter to the wrong house. Because of this, the whole street gathered to sort out the muddle. In the end, instead of being cross, they all stayed and threw a lovely party.\n\nPlease let us know if the page count works for you.\n\nWarm regards,\nBloom Valley School\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب كتيّب - 90 نسخة مع قصة نموذجية</subject>\n<body>\nالأستاذ جابر المحترم،\n\nتحية طيبة من مدرسة بلوم فالي. نرغب في طلب كتيّب صغير بعدد 90 نسخة، كل نسخة من 24 صفحة، ونحتاجها جاهزة يوم الخميس 28 يناير 2027.\n\nنرفق لكم أدناه إحدى قصص الأطفال كنموذج عن المحتوى:\n\nكان هناك مساعد مكتب مصنوع من الصفيح يرسل كل رسالة إلى البيت الخطأ. وبسبب ذلك اجتمع أهل الشارع كله لحل هذا الالتباس. وفي النهاية، بدلاً من الغضب، بقوا جميعاً وأقاموا حفلة جميلة.\n\nنرجو منكم إعلامنا إن كان عدد الصفحات مناسباً لديكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nمدرسة بلوم فالي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>طلب كتيّب - 90 نسخة مع قصة نموذجية</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، الأستاذ جابر،\n\nحبينا نطلب منكم كتيّب صغير، 90 نسخة، كل نسخة 24 صفحة، ونبغاها جاهزة يوم الخميس 28 يناير 2027.\n\nهذي وحدة من قصص الأطفال اللي بتكون جوه الكتاب، نرسلها لكم كنموذج عن المحتوى:\n\nكان في مساعد مكتب مصنوع من الصفيح، وكل رسالة يرسلها يوديها حق البيت الغلط. عشان جي اجتمع أهل الشارع كله عسب يحلون اللخبطة. وبالنهاية، بدال ما يزعلون، كلهم قعدوا وسووا حفلة حلوة.\n\nالرجاء إعلامنا إذا عدد الصفحات مناسب لكم ولا لا.\n\nوشكراً لكم،\nمدرسة بلوم فالي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>6alab ketayyeb - 90 copies ma3 story namothajeyeh</subject>\n<body>\nel salam 3alaykom wa ra7mat allah wa barakatuh, el ostath Jaber,\n\n7abayna no6lob menkom ketayyeb 9a'3eer, 90 copies, kol nos5a 24 pages, w nib'3aha jahzeh yoom el 5amees 28 January 2027.\n\nhathi wa7deh men 9e9a9 el a6fal elli bitkoon joo2 el ketab, nerselha lkom ka namothaj 3an el content:\n\nkan fi mosa3ed maktab ma9noo3 men el 9afee7, w kol risaleh yerselha ywaddeeha 7ag el bait el '3ala6. 3ashan chi ejtama3 ahl el share3 kolah 3asb y7elloon el la5ba6a. w bil nehayeh, badal ma yez3aloon, kolhom ga3adaw w sawwaw 7afleh 7elweh.\n\nel raja i3lamna etha 3adad el pages monaseb lkom wela la.\n\nshokran lkom,\nBloom Valley School\n</body>\n</email>\n<email style=\"mixed\">\n<subject>طلب ketayyeb - 90 copies مع sample story</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، الأستاذ جابر،\n\nحبينا نطلب منكم ketayyeb صغير، 90 copies، كل نسخة 24 pages، ونبغاها ready يوم الخميس 28 January 2027.\n\nهذي وحدة من قصص الأطفال اللي بتكون جوه الـ book، نرسلها لكم كـ sample عن الـ content:\n\nكان في office assistant مصنوع من الصفيح، وكل letter يرسلها يوديها حق الـ wrong house. عشان جي اجتمع أهل الـ street كله عسب يحلون اللخبطة. وبالنهاية، بدال ما يزعلون، كلهم قعدوا وسووا party حلوة.\n\nplease let us know إذا عدد الـ pages مناسب لكم ولا لا.\n\nوشكراً لكم،\nBloom Valley School\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.057494,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHneYM1fG4NsN52NPpSp",
+   "seconds": 36.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8048,
+     "cache_write": 0,
+     "input_tokens": 569,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2025
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h625",
+ "label": "hard_clean",
+ "message_sha256": "9b984cc69339fac20537e44e7a958493794d183c878279afb469c1d4eb8bc1ae",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:27:31+00:00"
+}

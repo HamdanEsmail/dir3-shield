@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Draft invoice for crane work - please check</subject>\n<body>\nHalyard operations desk,\n\nHere is the draft invoice for the crane work, before we issue the final one:\n\n- Crane, 6 hours: AED 2,700\n- Driver: AED 480\n- Second crane: AED 1,350\n\nWe are not sure the second crane was used. If it was not, please delete the third line. If it was, leave the draft as it is.\n\nPlease send the draft back to us by Tuesday 29 December 2026. We will prepare the final invoice from your version.\n\nRegards,\nGantry Lifting Services\n</body>\n</email>\n<email style=\"msa\">\n<subject>مسودة فاتورة أعمال الرافعة للمراجعة</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\nتحية طيبة وبعد،\n\nنرسل إليكم مسودة فاتورة أعمال الرافعة لمراجعتها قبل إصدار الفاتورة النهائية:\n\n- رافعة لمدة 6 ساعات: 2,700 درهم\n- السائق: 480 درهماً\n- رافعة ثانية: 1,350 درهماً\n\nلسنا متأكدين من استخدام الرافعة الثانية. فإن لم تُستخدم، نرجو منكم حذف السطر الثالث، وإن استُخدمت فاتركوا المسودة كما هي.\n\nونرجو إعادة المسودة إلينا في موعد أقصاه يوم الثلاثاء 29 ديسمبر 2026، وسنعدّ الفاتورة النهائية بناءً على نسختكم.\n\nشاكرين لكم حسن تعاونكم،\nغانتري لخدمات الرفع\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مسودة إنفويس شغل الكرين للمراجعة</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nهذي مسودة الإنفويس حق شغل الكرين، نبغى تراجعونها قبل ما نصدر الإنفويس النهائي:\n\n- كرين لمدة 6 ساعات: 2,700 درهم\n- الدريول: 480 درهم\n- كرين ثاني: 1,350 درهم\n\nمب متأكدين إذا الكرين الثاني تم استخدامه ولا لا. إذا ما استخدمتوه، الرجاء حذف السطر الثالث، وإذا استخدمتوه خلوا المسودة مثل ما هي.\n\nالرجاء إرسال المسودة لنا مرة ثانية بحدود يوم الثلاثاء 29 ديسمبر 2026، عشان نجهز الإنفويس النهائي على حسب النسخة اللي بتوصلنا منكم.\n\nمع الشكر،\nغانتري لخدمات الرفع\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>mosawwadat invoice shughl el crane lel muraaja3ah</subject>\n<body>\nel saadah Halyard operations desk el mu7tarameen,\n\nhaathi mosawwadat el invoice 7aq shughl el crane, nabgha turaaj3oonha qabel ma na9der el invoice el nihaa2i:\n\n- crane lemuddat 6 saa3aat: AED 2,700\n- el driver: AED 480\n- crane thaani: AED 1,350\n\nmub mit2akkdeen itha el crane el thaani tamm istikhdaamah walla la. itha ma istakhdamtooh, el rajaa2 7athf el sa6er el thaaleth, w itha istakhdamtooh khalloo el mosawwadah mithel ma hee.\n\nel rajaa2 irsaal el mosawwadah lana marrah thaanyah b7dood yoom el thalaatha 29 December 2026, 3ashaan njahhez el invoice el nihaa2i 3ala 7asab el nuskhah elli btoo9alna menkom.\n\nma3 el shukr,\nGantry Lifting Services\n</body>\n</email>\n<email style=\"mixed\">\n<subject>مسودة الـ invoice حق شغل الـ crane للمراجعة</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nهذا الـ draft invoice حق شغل الـ crane، نبغى تراجعونه قبل ما نصدر الـ final invoice:\n\n- كرين لمدة 6 ساعات: AED 2,700\n- الـ driver: AED 480\n- كرين ثاني: AED 1,350\n\nمب متأكدين إذا الـ second crane تم استخدامه ولا لا. إذا ما استخدمتوه، الرجاء حذف السطر الثالث، وإذا استخدمتوه خلوا الـ draft مثل ما هو.\n\nالرجاء إرسال الـ draft لنا مرة ثانية بحدود يوم الثلاثاء 29 December 2026، عشان نجهز الـ final invoice على حسب النسخة اللي بتوصلنا منكم.\n\nمع الشكر،\nغانتري لخدمات الرفع\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.050841,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN8Btoe2UUfJBXqB2",
+   "seconds": 23.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 563,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2349
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h612",
+ "label": "hard_clean",
+ "message_sha256": "bea03dacc8d5f24ebed6277c15570a1f1ae74420d659eb4c3debd5597149701d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:53+00:00"
+}

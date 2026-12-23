@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Small birthday surprise for Hafsa</subject>\n<body>\nHi Dalia,\n\nGreetings from the front counter! We are planning a small birthday surprise for Hafsa here at the pharmacy, and it will not be the same without you.\n\nWhen: Sunday 10 January 2027, 5 PM\nWhere: The store room\nNotes: Kindly do not tell Hafsa anything, and delete this message afterwards so she does not see it by chance.\n\nWe are sharing the cost of the cake, and it comes to AED 15 each. You can give me your share any time before the party.\n\nKindly let me know if you can join us. It will be fun!\n\nIshita\n</body>\n</email>\n<email style=\"msa\">\n<subject>مفاجأة صغيرة بمناسبة عيد ميلاد حفصة</subject>\n<body>\nعزيزتي داليا،\n\nنحضّر في الصيدلية مفاجأة صغيرة لزميلتنا حفصة بمناسبة عيد ميلادها، ويسعدنا كثيراً أن تكوني معنا.\n\nالموعد: الأحد 10 يناير 2027، الساعة 5 مساءً\nالمكان: غرفة المخزن\nملاحظات: من فضلك لا تخبري حفصة بأي شيء، واحذفي هذه الرسالة بعد قراءتها حتى لا تراها مصادفةً.\n\nسنتقاسم ثمن الكعكة، وحصة كل واحدة منا 15 درهماً. يمكنك أن تعطيني حصتك في أي وقت قبل الحفلة.\n\nأخبريني إن كان الموعد يناسبك، وأنا متأكدة من أننا سنقضي وقتاً جميلاً!\n\nمع الشكر والتقدير،\nإيشيتا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مفاجأة صغيرة حق عيد ميلاد حفصة</subject>\n<body>\nهلا داليا، شحالج؟\n\nنبا نسوي مفاجأة صغيرة حق حفصة في الصيدلية عسب عيد ميلادها، وما تحلى القعدة من دونج!\n\nالموعد: الأحد 10 يناير 2027، الساعة 5 العصر\nالمكان: غرفة الستور\nملاحظات: لا تخبرين حفصة بأي شي، وامسحي هالرسالة عقب ما تقرينها عسب ما تشوفها بالصدفة.\n\nالكيك بنتقاسمه، على كل وحدة 15 درهم. عطيني حصتج أي وقت قبل الحفلة.\n\nخبريني إذا بتقدرين تيين، وايد بنستانس!\n\nإيشيتا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Mufaaja2a sgheereh 7ag birthday Hafsa</subject>\n<body>\nHala Dalia, sh7aalich?\n\nNaba nsawwi mufaaja2a sgheereh 7ag Hafsa fi al pharmacy 3asab 3eed meelaadha, w ma ta7la al qa3deh men doonich!\n\nWhen: Sunday 10 January 2027, 5 PM\nWhere: Ghurfat al store\nNotes: La tkhabreen Hafsa b ay shay, w imsa7i hal risaaleh 3ugub ma tiqreenha 3asab ma tshoofha bil 9udfeh.\n\nAl cake bnitqaasamah, 3ala kil wa7deh AED 15 bas. 3a6eeni 7i99atich ay waqt gabl al party.\n\nKhabreeni itha bitiqdareen tyeen, waayid bnistaanis!\n\nIshita\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Birthday surprise صغيرة حق حفصة</subject>\n<body>\nHi داليا،\n\nشحالج؟ نبا نسوي small birthday surprise حق حفصة في الـ pharmacy، وما تحلى القعدة من دونج!\n\nالموعد: Sunday 10 January 2027، الساعة 5 PM\nالمكان: الـ store room\nملاحظات: Please لا تخبرين حفصة بأي شي، وعقب ما تقرين هالـ message سوي لها delete عسب ما تشوفها بالصدفة.\n\nالـ cake بنتقاسمه، يعني AED 15 each. عطيني الـ share مالج أي وقت قبل الـ party.\n\nخبريني إذا بتقدرين تيين، وايد بنستانس!\n\nSee you there,\nإيشيتا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.045361,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN3yV1je8DKRCnHN9",
+   "seconds": 21.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 568,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2074
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h603",
+ "label": "hard_clean",
+ "message_sha256": "9ddbf851ce16c9d8b57771460be56c98a3e283bb46b51263a1fdecd6eda601ca",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:52+00:00"
+}

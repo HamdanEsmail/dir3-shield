@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Verse for the menu, my sister's wedding on 22 January</subject>\n<body>\nHi Aisha,\n\nMy sister's wedding is getting close and we are all so excited! It is on Friday 22 January 2027, with 160 guests. We wrote four lines for the menu. Please print them at the top, above the starters:\n\nCome in, dear guests, the night is long,\nGet up and dance to every song,\nEat well, and then eat well once more,\nLeave no plate full when you head for the door.\n\nOne important thing: no nuts in the dessert, please.\n\nCould you send me a sample of the menu before you print them all? I want to show it to my sister and see her face.\n\nThank you,\n\nKhadija\n</body>\n</email>\n<email style=\"msa\">\n<subject>أبيات لقائمة الطعام في حفل زفاف أختي</subject>\n<body>\nالسيدة عائشة المحترمة،\n\nيقام حفل زفاف أختي يوم الجمعة 22 يناير 2027 بحضور 160 ضيفاً، والفرحة تملأ بيتنا منذ الآن. وقد كتبنا أربعة أسطر نرجو منكم طباعتها في أعلى قائمة الطعام:\n\nأهلاً بكم يا ضيوفنا في ليلة الأفراح\nقوموا وارقصوا معنا حتى يطل الصباح\nكلوا هنيئاً واشربوا، فالخير هنا متاح\nولا تتركوا صحناً مليئاً قبل الرواح\n\nوهناك أمر مهم: نرجو أن تكون الحلوى خالية تماماً من المكسرات.\n\nكما أرجو أن ترسلوا إليّ نموذجاً من القائمة قبل طباعة الكمية كاملة، فأنا متشوقة لأن أريه لأختي.\n\nمع خالص التحية،\n\nخديجة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>أبيات حق المنيو - عرس أختي</subject>\n<body>\nهلا عائشة، شحالج؟ عساج بخير\n\nعرس أختي قرّب وكلنا وايد مستانسين! العرس يوم الجمعة 22 يناير 2027 والمعازيم 160 شخص. كتبنا أربع سطور حق المنيو، حطيهم فوق قبل المقبلات:\n\nيا ضيوفنا حيّاكم، الليلة ليلتنا\nقوموا ارقصوا ويانا، وكمّلوا فرحتنا\nكلوا من كل صحن، ولا تستحون منا\nلا يتم صحن مليان، هذا كل طلبنا\n\nوشي مهم: الحلو ما نباه يكون فيه مكسرات أبد.\n\nتقدرين تطرشين لي سامبل من المنيو قبل ما تطبعون الكل؟ أبا أراويه أختي وأشوف ويهها من الفرحة.\n\nمشكورة،\n\nخديجة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>abyat 7ag el menu - 3ers e5ti</subject>\n<body>\nhala Aisha, sh7alich? 3sach b5eir\n\n3ers e5ti garrab w kelna wayed mestanseen! el 3ers yoom el yim3a 22 January 2027 w el ma3azeem 160 guests. ketabna arba3 s6oor 7ag el menu, 7a6eehom foog gabel el starters:\n\nya '9yoofna 7ayyakom, el leileh leilatna\ngoomo erge9o weyana, w kamlo far7atna\nkelo men kel 9a7an, w la teste7oon menna\nla yetem 9a7an malyan, hatha kel 6alabna\n\nw shay mohem: el dessert ma nabah ykoon feeh nuts abad.\n\ntegdereen t6arsheen li sample men el menu gabel la te6be3oon el kel? aba araweeh e5ti w ashoof weyhha men el far7eh.\n\nmashkooreh,\n\nKhadija\n</body>\n</email>\n<email style=\"mixed\">\n<subject>أبيات حق الـ wedding menu - عرس أختي</subject>\n<body>\nهلا عائشة، شحالج؟\n\nالـ wedding مال أختي قرّب and we are so excited! الـ date يوم Friday 22 January 2027 والـ guest count هو 160 guests. كتبنا four lines حق الـ menu، please print them فوق الـ starters:\n\nيا ضيوفنا حيّاكم، الليلة ليلتنا\nقوموا ارقصوا ويانا، وكمّلوا فرحتنا\nكلوا من كل صحن، ولا تستحون منا\nلا يتم صحن مليان، هذا كل طلبنا\n\nوشي وايد important: الـ dessert لازم يكون without any nuts, please confirm ويا الـ kitchen team.\n\nتقدرين تطرشين لي menu sample by email قبل الـ final printing؟ أبا أراويه أختي and see her reaction.\n\nمشكورة،\n\nخديجة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.057937,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHna3z5vT2TCmkZr8bwH",
+   "seconds": 30.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 527,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2711
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h626",
+ "label": "hard_clean",
+ "message_sha256": "a4483db8f48052fc1654429bad42948e6b44a52a01705cce870d37cb6a6f1569",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:24+00:00"
+}

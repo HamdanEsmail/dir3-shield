@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Automatic reply: Cedarline Law Chambers closed for the holidays</subject>\n<body>\nDear Kavitha,\n\nThis is an automatic reply. Thank you very much for your message, which has reached us safely.\n\nOur office is closed for the holidays from Friday 25 December 2026 to Sunday 3 January 2027. If you have a hearing during that time, please forward your message to duty@cedarline.example.ae so that a colleague on duty can help you.\n\nPlease kindly note that any papers sent to us will not be read before Monday 4 January 2027. We appreciate your patience and wish you a pleasant and restful holiday season.\n\nWarm regards,\n\nCedarline Law Chambers\n</body>\n</email>\n<email style=\"msa\">\n<subject>رد تلقائي: إغلاق مكتب سيدرلاين للمحاماة خلال فترة الأعياد</subject>\n<body>\nالسيدة كافيثا المحترمة،\n\nهذا رد تلقائي. نشكركم على رسالتكم، وقد وصلت إلى مكتبنا.\n\nالمكتب مغلق بمناسبة الأعياد من يوم الجمعة 25 ديسمبر 2026 إلى يوم الأحد 3 يناير 2027. وإذا كانت لديكم جلسة أمام المحكمة خلال هذه الفترة، فنرجو منكم إعادة توجيه رسالتكم إلى duty@cedarline.example.ae ليتولى الزميل المناوب متابعتها.\n\nونود إحاطتكم بأن المستندات المرسلة إلينا لن يُطّلع عليها قبل يوم الاثنين 4 يناير 2027. نشكر لكم تفهمكم، ونتمنى لكم إجازة سعيدة.\n\nوتقبلوا وافر التحية،\n\nسيدرلاين للمحاماة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رد تلقائي: مكتب سيدرلاين للمحاماة مغلق في فترة الأعياد</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة كافيثا،\n\nهذا رد تلقائي. الله يعطيج العافية، ونشكرج على رسالتج اللي وصلتنا.\n\nحبينا نخبرج إن المكتب مغلق عشان إجازة الأعياد من يوم الجمعة 25 ديسمبر 2026 إلى يوم الأحد 3 يناير 2027. إذا عندج جلسة في المحكمة في هالفترة، الرجاء تحويل رسالتج إلى duty@cedarline.example.ae عشان يتابعها وياج الزميل المناوب.\n\nأما الأوراق اللي توصلنا في الإجازة، فما بنقراها قبل يوم الاثنين 4 يناير 2027. نشكر لج تفهمج، ونتمنى لج إجازة سعيدة.\n\nمع الشكر،\n\nسيدرلاين للمحاماة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>rad telqa2i: maktab Cedarline Law Chambers m'3lag fi fatrat el a3yad</subject>\n<body>\nel salam 3alaikom wa ra7mat Allah wa barakatah ustatha Kavitha,\n\nhatha rad telqa2i. Allah y36eech el 3afya, w nshkrich 3ala risaltich elli we9latna.\n\n7abbena n5abrich enna el maktab m'3lag 3ashan ejazat el a3yad men yom el jum3a 25 December 2026 ela yom el a7ad 3 January 2027. etha 3indich jalsa fel ma7kama fi hal fatra, el raja2 ta7weel risaltich ela duty@cedarline.example.ae 3ashan ytabe3ha wyach el zemeel el munaweb.\n\namma el awrag elli to9alna fel ejaza, fa ma bnegraha gabel yom el ethnain 4 January 2027. nshkr lich tafahhumich, w netmanna lich ejaza sa3eeda.\n\nma3 el shukr,\n\nCedarline Law Chambers\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Automatic reply: مكتب Cedarline Law Chambers مغلق في فترة الـ holidays</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة كافيثا،\n\nهذا automatic reply. الله يعطيج العافية، ونشكرج على الـ message اللي وصلتنا.\n\nحبينا نخبرج إن الـ office مغلق عشان الـ holidays من يوم الجمعة 25 December 2026 إلى يوم الأحد 3 January 2027. إذا عندج court hearing في هالفترة، الرجاء عمل forward للـ message إلى duty@cedarline.example.ae عشان يتابعها وياج الزميل اللي on duty.\n\nأما الـ documents اللي توصلنا في الإجازة، فما بنقراها قبل يوم الاثنين 4 January 2027. نشكر لج تفهمج، ونتمنى لج إجازة سعيدة.\n\nKind regards,\n\nCedarline Law Chambers\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.050517,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN3UbvsHrQ4ah7id7",
+   "seconds": 23.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 567,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2332
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h605",
+ "label": "hard_clean",
+ "message_sha256": "a5b84856eccb27f1088514e75d9b0261ef410640ed50e798e401f222c5f597c7",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:54+00:00"
+}

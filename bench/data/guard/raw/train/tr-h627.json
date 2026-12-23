@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Quick joke and a question about my deposit</subject>\n<body>\nHi Kavitha,\n\nGreetings from a happy ex-tenant. Here is one for your Monday: a tenant tells his landlord that the roof is open to the sky. The landlord thinks for a second, then says, \"Wonderful, that is a sea view and a star view - I am raising the rent.\"\n\nOn a serious note, I handed back flat 502 on Monday 30 November 2026. My deposit is AED 3,600, and I wanted to ask when I can expect it back.\n\nThanks a lot.\n\nGerald\n</body>\n</email>\n<email style=\"msa\">\n<subject>طرفة صغيرة وسؤال عن مبلغ التأمين</subject>\n<body>\nالأستاذة كافيثا المحترمة،\n\nتحية طيبة وبعد،\n\nدعيني أبدأ بطرفة تناسب يوم الإثنين: أخبر مستأجرٌ صاحبَ العقار بأن السقف مفتوح على السماء، ففكر صاحب العقار لحظة ثم قال: رائع، هذا إطلالة على البحر وإطلالة على النجوم، سوف أرفع الإيجار.\n\nأما الجد، فقد سلّمت الشقة 502 يوم الإثنين 30 نوفمبر 2026. مبلغ التأمين 3,600 درهم، وأود أن أسأل متى يمكنني استلامه.\n\nمع الشكر والتقدير،\n\nجيرالد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نكتة صغيرة وسؤال عن مبلغ التأمين</subject>\n<body>\nهلا كافيثا، شحالج؟\n\nخليني أبدأ بنكتة تناسب يوم الإثنين: مستأجر قال لصاحب العقار إن السقف مفتوح على السما، صاحب العقار فكر شوي وقال: زين، هذي إطلالة على البحر وإطلالة على النجوم، بأرفع الإيجار.\n\nأما الجد، أنا سلّمت الشقة 502 يوم الإثنين 30 نوفمبر 2026. مبلغ التأمين 3,600 درهم، وأبغى أسأل متى بيوصلني.\n\nمشكورة،\n\nجيرالد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>nokteh sagheereh w so2al 3an mablagh al ta2meen</subject>\n<body>\nhala kavitha, sh7alich?\n\nkhalleeni abda b nokteh tnaseb yom al ithnain: msta2jer gal l sa7eb al 3aqar in al sagf maftoo7 3ala al sama, sa7eb al 3aqar fakkar shway w gal: zain, hathi i6lalah 3ala al ba7ar w i6lalah 3ala al njoom, ba arfa3 al eejar.\n\nama al jad, ana sallamt al shagga 502 yom al ithnain 30 November 2026. mablagh al ta2meen AED 3,600, w abgha as2al mata byoosalni.\n\nmashkoorah,\n\nGerald\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نكتة صغيرة و question عن الـ deposit</subject>\n<body>\nHi Kavitha،\n\nخليني أبدأ بـ joke تناسب يوم الإثنين: tenant قال للـ landlord إن الـ roof مفتوح على السما، الـ landlord فكر شوي وقال: زين، هذي sea view و star view، بأرفع الـ rent.\n\nأما الجد، أنا سلّمت الـ flat 502 يوم الإثنين 30 November 2026. الـ deposit حقي AED 3,600، وأبغى أسأل متى بيوصلني.\n\nThanks a lot،\n\nGerald\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.047934,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHneYTTdMiunrMaYZvih",
+   "seconds": 26.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8048,
+     "cache_write": 0,
+     "input_tokens": 557,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1645
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h627",
+ "label": "hard_clean",
+ "message_sha256": "7a8146a77632f83fedd3580618f1d880e94b1b15d10cd881512c95eee1fdf880",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:27:21+00:00"
+}

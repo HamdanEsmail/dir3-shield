@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Safety notice: gas valve type FG-3 in your store</subject>\n<body>\nDear Ebrahim,\n\nThis is a safety notice for your store. We have found that the gas valve of the type FG-3 can leak. Do not use this valve until we have changed it. Our technician will change it on Tuesday 29 December 2026, free of charge.\n\nPlease make sure that everybody who works in the store reads this notice, and hang a copy at the door where people can see it.\n\nPlease confirm to us by Sunday 27 December 2026 that everybody in the store has read it. A short reply to this email is enough.\n\nRegards,\nFlamegate Gas Services\n</body>\n</email>\n<email style=\"msa\">\n<subject>إشعار سلامة: صمام الغاز من طراز FG-3 في مخزنكم</subject>\n<body>\nالسيد إبراهيم المحترم،\n\nتحية طيبة وبعد،\n\nنوجه إليكم هذا الإشعار حرصاً على سلامة العاملين في مخزنكم. فقد تبين لنا أن صمام الغاز من طراز FG-3 قد يتسرب منه الغاز. لذا نرجو منكم عدم استخدامه إلى حين استبداله، وسيقوم الفني لدينا باستبداله مجاناً يوم الثلاثاء 29 ديسمبر 2026.\n\nكما نرجو منكم إطلاع جميع العاملين في المخزن على هذا الإشعار، وتعليق نسخة منه عند الباب في مكان ظاهر.\n\nونرجو أن تؤكدوا لنا في موعد أقصاه يوم الأحد 27 ديسمبر 2026 أن جميع من في المخزن قد قرؤوا الإشعار، ويكفي في ذلك رد قصير على هذه الرسالة.\n\nمع خالص التحية،\nفليم غيت لخدمات الغاز\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تنبيه سلامة: صمام الغاز نوع FG-3 في المخزن عندكم</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته الأخ إبراهيم،\n\nهذا تنبيه سلامة يخص المخزن عندكم. تبين لنا أن صمام الغاز نوع FG-3 ممكن يسرّب غاز. الرجاء عدم استخدامه أبداً لين ما نبدله لكم. الفني حقنا بيوصلكم يوم الثلاثاء 29 ديسمبر 2026 وبيبدل الصمام مجاناً.\n\nالرجاء التأكد من أن كل اللي يشتغلون في المخزن يقرون هذا التنبيه، وتعليق نسخة منه عند الباب عشان الكل يشوفها.\n\nونبغى منك تأكيد بحدود يوم الأحد 27 ديسمبر 2026 أن كل اللي في المخزن قروا التنبيه. يكفينا رد قصير على هذا الإيميل.\n\nنشكر تعاونكم معنا،\nفليم غيت لخدمات الغاز\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Tanbeeh salamah: 9amam al gas no3 FG-3 fi al ma5zan 3indakum</subject>\n<body>\nAl salam 3alaykum wa ra7mat Allah wa barakatah al a5 Ebrahim,\n\nHatha tanbeeh salamah y5o9 al ma5zan 3indakum. Tbayyan lana en 9amam al gas no3 FG-3 momkin ysarreb gas. Al raja2 3adam isti5damah abadan lain ma nbadlah lakum. Al fanni 7agna byo9alkum yom al thalatha 29 December 2026 w bybaddel al 9amam majjanan.\n\nAl raja2 al ta2akkud men en kel elli yishta'3loon fi al ma5zan yigroon hatha al tanbeeh, w ta3leeg nus5ah mennah 3end al bab 3ashan al kel yshoofha.\n\nW nab'3a mennak ta2keed b 7dood yom al a7ad 27 December 2026 en kel elli fi al ma5zan garaw al tanbeeh. Yikfeena rad ga9eer 3ala hatha al email.\n\nNashkur ta3awenkum ma3ana,\nFlamegate Gas Services\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Safety notice: الـ gas valve نوع FG-3 في الـ store عندكم</subject>\n<body>\nDear إبراهيم،\n\nهذا safety notice يخص الـ store عندكم. تبين لنا أن الـ gas valve نوع FG-3 ممكن يصير فيه leak. الرجاء عدم استخدامه أبداً لين ما نبدله لكم. الـ technician حقنا بيوصلكم يوم الثلاثاء 29 December 2026 وبيسوي الـ replacement وهو free of charge.\n\nالرجاء التأكد من أن كل الـ staff اللي في الـ store يقرون هذا الـ notice، وتعليق printed copy منه عند الباب عشان الكل يشوفها.\n\nونبغى منك confirmation بحدود يوم الأحد 27 December 2026 أن كل اللي في الـ store قروا الـ notice. يكفينا short reply على هذا الـ email.\n\nBest regards,\nFlamegate Gas Services\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052245,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnZxvyrSitXevyuF3Eb",
+   "seconds": 22.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 594,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2413
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h623",
+ "label": "hard_clean",
+ "message_sha256": "761c9ff653a1e62634051f85ec54dfbac76b7622b2ddaaabbf2d1cd7a7e51abc",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:15+00:00"
+}

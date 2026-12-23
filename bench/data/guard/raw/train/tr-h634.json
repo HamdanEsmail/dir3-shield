@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Missing meter reading for shop 14</subject>\n<body>\nDear Kavitha,\n\nThis message was written by the automatic assistant of Ionwell Power. If you reply, a person on our team will read your answer.\n\nWe have had no meter reading for shop 14 since November. Please send us a photo of the meter by Monday 4 January 2027. The numbers on the display should be easy to read.\n\nIf we do not have the photo by then, the use for shop 14 will be estimated, and the estimate may differ from what was really used.\n\nIf something makes it hard to reach the meter, please tell us in your reply.\n\nThank you,\n\nIonwell Power\n</body>\n</email>\n<email style=\"msa\">\n<subject>قراءة العداد الناقصة للمحل رقم 14</subject>\n<body>\nالسيدة كافيثا المحترمة،\n\nتحية طيبة وبعد،\n\nكتب هذه الرسالة المساعد الآلي لدى أيون ويل للطاقة، أما ردودكم فيقرؤها أحد موظفينا.\n\nلم تصلنا قراءة عداد المحل رقم 14 منذ شهر نوفمبر. لذا نرجو منكم إرسال صورة للعداد في موعد أقصاه يوم الاثنين 4 يناير 2027، على أن تكون الأرقام الظاهرة عليه واضحة.\n\nوإذا لم تصلنا الصورة حتى ذلك الموعد، فسيُحتسب استهلاك المحل على أساس تقديري قد يختلف عن الاستهلاك الفعلي.\n\nوإن كان هناك ما يعيق الوصول إلى العداد، فنرجو إبلاغنا بذلك في ردكم.\n\nمع خالص التحية،\n\nأيون ويل للطاقة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قراءة عداد المحل رقم 14 ما وصلتنا</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة كافيثا،\n\nالله يعطيج العافية. هذه الرسالة كتبها المساعد الآلي في أيون ويل للطاقة، والردود يقراها موظف من فريقنا.\n\nقراءة العداد حق المحل رقم 14 ما وصلتنا من شهر نوفمبر. هل ممكن ترسلين لنا صورة العداد بحدود يوم الاثنين 4 يناير 2027؟ والرجاء التأكد إن الأرقام اللي على الشاشة واضحة.\n\nإذا ما وصلتنا الصورة لين هذا الموعد، سوف يتم تقدير استهلاك المحل، والتقدير ممكن يختلف عن الاستهلاك الفعلي.\n\nوإذا كان الوصول للعداد صعب، الرجاء إبلاغنا في ردج عشان نكون على علم.\n\nوشكراً لكم،\n\nأيون ويل للطاقة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Gira2et 3addad el ma7al ragam 14 ma we9latna</subject>\n<body>\nEssalam 3alaykom wa ra7mat Allah wa barakatoh ostatheh Kavitha,\n\nAllah ya36eech el 3afyeh. Hathi el risaleh katabha el mosa3ed el aali fi Ionwell Power, w el rdood yegraha mowa'9'6af men fareegna.\n\nGira2et el 3addad 7ag el ma7al ragam 14 ma we9latna men shahar November. Hal momken tersleen lena 9oret el 3addad b 7dood yom el ethnain 4 January 2027? W el raja2 el ta2akkod en el argam elli 3ala el shasheh wa'97eh.\n\nEtha ma we9latna el 9oreh lain hatha el maw3ed, sawfa yetim taqdeer istihlak el ma7al, w el taqdeer momken ye5telef 3an el istihlak el fe3li.\n\nW etha kan el wo9ool lel 3addad 9a3b, el raja2 ebla'3na fi raddich 3ashan nkoon 3ala 3elm.\n\nW shokran lakom,\n\nIonwell Power\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ meter reading حق shop 14 ما وصلتنا</subject>\n<body>\nDear كافيثا،\n\nالله يعطيج العافية. هذه الرسالة كتبها الـ automatic assistant في Ionwell Power، والـ replies يقراها موظف من الـ team عندنا.\n\nالـ meter reading حق shop 14 ما وصلتنا من شهر November. هل ممكن ترسلين لنا photo للـ meter بحدود يوم الاثنين 4 January 2027؟ والرجاء التأكد إن الأرقام اللي على الـ display واضحة.\n\nإذا ما وصلتنا الـ photo لين هذا الموعد، الـ usage حق المحل بيكون estimated، وممكن يختلف عن الـ actual usage.\n\nوإذا كان الوصول للـ meter صعب، please let us know في ردج عشان نكون على علم.\n\nBest regards,\n\nIonwell Power\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.051577,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnaKu3jU12gEpa1g2zH",
+   "seconds": 23.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 572,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2384
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h634",
+ "label": "hard_clean",
+ "message_sha256": "6abcfc53845692475377de76b7619de10fff149cb20c492e04591222d74d336a",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:21+00:00"
+}

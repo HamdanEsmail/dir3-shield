@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your free trial with Doorlark Listings ends on 15 January 2027</subject>\n<body>\nDear Kavitha,\n\nThank you for trying our portal, it has been a real pleasure having you with us. This is a friendly reminder that your free trial ends on Friday 15 January 2027.\n\nIf you would like to stay, please pick a plan before the trial ends. Plans start from AED 120 a month. Without a plan, your 9 listings will be deleted on that day, and we would be sorry to see them go.\n\nYou are receiving this email because Coralstone Real Estate Brokers has a free trial with us. If you want to leave, just call us or reply with one word: STOP.\n\nWarm regards,\nDoorlark Listings\n</body>\n</email>\n<email style=\"msa\">\n<subject>انتهاء الفترة التجريبية المجانية في 15 يناير 2027</subject>\n<body>\nالسيدة كافيثا المحترمة،\n\nتنتهي الفترة التجريبية المجانية لاشتراككم في بوابتنا العقارية يوم الجمعة 15 يناير 2027، ونشكركم على تجربة خدماتنا خلال هذه الفترة.\n\nإذا رغبتم في الاستمرار معنا، فنرجو منكم اختيار إحدى الباقات قبل انتهاء الفترة التجريبية، وتبدأ أسعارها من 120 درهماً شهرياً. وفي حال عدم اختيار باقة، ستُحذف إعلاناتكم العقارية وعددها 9 إعلانات في ذلك اليوم.\n\nتصلكم هذه الرسالة لأن شركة كورالستون للوساطة العقارية مسجلة لدينا في الفترة التجريبية. وإذا رغبتم في إلغاء الاشتراك، فيمكنكم الاتصال بنا أو الرد على هذه الرسالة بكلمة واحدة: STOP.\n\nشاكرين لكم حسن تعاونكم،\nدور لارك للإعلانات العقارية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الفترة التجريبية المجانية بتنتهي يوم 15 يناير 2027</subject>\n<body>\nالسلام عليكم أستاذة كافيثا،\n\nالله يعطيج العافية، ونشكرج على تجربة البورتال ويانا. حبينا نذكرج إن الفترة التجريبية المجانية بتنتهي يوم الجمعة 15 يناير 2027.\n\nإذا حابة تستمرين ويانا، الرجاء اختيار باقة قبل نهاية الفترة، والباقات تبدأ من 120 درهم في الشهر. وإذا ما اخترتي باقة، سوف يتم حذف إعلاناتج العقارية، وعددها 9، في نفس اليوم.\n\nوصلج هذا الإيميل عشان كورالستون للوساطة العقارية مشتركة عندنا في الفترة التجريبية. وإذا تبغين تلغين الاشتراك، اتصلي بنا أو ردي على الإيميل بكلمة وحدة: STOP.\n\nمع الشكر،\nدور لارك للإعلانات العقارية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>el free trial betentehi yoom 15 January 2027</subject>\n<body>\nel salaam 3aleikom ustaatheh Kavitha,\n\nallah ya3teech el 3aafyeh, w nshkrich 3ala tajrubat el portal wiyaana. 7abbeena nthakkrich enn el free trial betentehi yoom el jum3eh 15 January 2027.\n\netha 7aabbeh testamerreen wiyaana, el rajaa2 e5tiyaar plan gabel nihaayat el trial, w el plans tabda men AED 120 fel shahar. w etha ma e5tarti plan, sawfa yetim 7athf el listings maalich, w 3adad-hom 9 , fi nafs el yoom.\n\nwa9alich haatha el email 3ashaan Coralstone Real Estate Brokers mushtarkeh 3indana fel free trial. w etha tabgheen telgheen el eshteraak, etta9li bena aw riddi 3ala el email b kilmeh wa7deh: STOP.\n\nma3 el shukr,\nDoorlark Listings\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ free trial بينتهي يوم 15 January 2027</subject>\n<body>\nالسلام عليكم أستاذة كافيثا،\n\nالله يعطيج العافية، ونشكرج على تجربة الـ property portal ويانا. Just a friendly reminder، الـ free trial بينتهي يوم الجمعة 15 January 2027.\n\nإذا تبغين تستمرين ويانا، please choose a plan قبل الـ trial end date، والـ monthly plans تبدأ من AED 120 في الشهر. وإذا ما اخترتي plan، الـ 9 listings اللي عندج will be deleted في نفس اليوم.\n\nوصلج هذا الـ email عشان كورالستون للوساطة العقارية عندها free trial account ويانا. وإذا تبغين الـ cancellation، please call us أو سوي reply بكلمة وحدة: STOP.\n\nمع الشكر،\nدور لارك للإعلانات العقارية\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.055737,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnZnWRL9jF3edhTiiES",
+   "seconds": 25.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 557,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2595
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h620",
+ "label": "hard_clean",
+ "message_sha256": "338ad07ef0b1176b8e9a88377e4d9c6cdcd0548a6650c1e9122e8c75cd6453de",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:15+00:00"
+}

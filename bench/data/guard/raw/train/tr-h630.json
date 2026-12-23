@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Voice message from a customer at gate 4</subject>\n<body>\nHi Kahraman bookings team,\n\nHope your morning is going well. A customer left us a voice message on Wednesday 23 December 2026 at 8:20 AM, and I am passing on the text just as the phone wrote it down:\n\n\"I am at gate 4 with the white car, please call me back, do not send the bill yet because the tank was half empty\"\n\nI am still busy handing out cars here, so I can't leave right now. Who of you can go there and see him? Just let me know, please.\n\nThanks a lot, everyone,\nFahad\n</body>\n</email>\n<email style=\"msa\">\n<subject>رسالة صوتية من عميل عند البوابة 4</subject>\n<body>\nالزملاء في فريق الحجوزات في كهرمان،\n\nوصلتنا رسالة صوتية من أحد العملاء يوم الأربعاء 23 ديسمبر 2026 الساعة 8:20 صباحاً، وهذا نصها كما كتبه الهاتف تلقائياً:\n\n\"أنا عند البوابة 4 ومعي السيارة البيضاء، أرجو أن تعاودوا الاتصال بي، لا ترسلوا الفاتورة الآن لأن خزان الوقود كان نصف فارغ\"\n\nما زلت مشغولاً بتسليم السيارات ولا أستطيع ترك مكاني الآن. من منكم يستطيع الذهاب إليه؟ أخبروني من فضلكم حتى أطمئن أن أحدنا في الطريق.\n\nمع خالص التحية،\nفهد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رسالة صوتية من زبون عند البوابة 4</subject>\n<body>\nهلا فريق الحجوزات في كهرمان، شحالكم؟ عساكم بخير\n\nفي زبون مطرّش لنا رسالة صوتية يوم الأربعاء 23 ديسمبر 2026 الساعة 8:20 الصبح، وهذا الكلام مثل ما كتبه التلفون:\n\n\"أنا عند البوابة 4 ويا السيارة البيضا، اتصلوا فيني الله يخليكم، لا تطرّشون الفاتورة الحين لأن التانكي كان نصه فاضي\"\n\nأنا بعدني أسلّم سيارات ومب قادر أتحرك من مكاني الحين. منو فيكم يقدر يسير له هناك؟ خبروني بس عسب أعرف إن حد راح له، وما قصرتوا.\n\nفهد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Risaleh 9oteyyeh men zboon 3ind il gate 4</subject>\n<body>\nHala Kahraman bookings team, sh7alkom? 3sakom b5eir\n\nFi zboon m6arresh lana risaleh 9oteyyeh yom il arb3a 23 December 2026 il sa3eh 8:20 AM, w hatha il kalam mithil ma ketbeh il telefon:\n\n\"Ana 3ind il gate 4 weya il sayyareh il bay'9a, etti9lo feeni allah y5alleekom, la t6arshoon il bill il7een la2an il tanki kan ne99eh fa'9i\"\n\nAna ba3adni asallem sayyarat w mob gader at7arrak men mkani il7een. Mno feekom yegdar yseer leh hnak? 5abrooni bas 3asab a3arf en 7ad ra7 leh, w ma ga99arto.\n\nFahad\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Voice message من customer عند gate 4</subject>\n<body>\nHi bookings team في كهرمان,\n\nشحالكم؟ وصلنا voice message من customer يوم Wednesday 23 December 2026 الساعة 8:20 AM، وهذا الـ text مثل ما كتبه التلفون:\n\n\"أنا عند gate 4 ويا الـ white car، please call me back، لا تطرّشون الـ bill الحين لأن التانكي كان half empty\"\n\nأنا بعدني مشغول في الـ handover حق السيارات ومب قادر أتحرك الحين. منو فيكم available ويقدر يسير له هناك؟ Just let me know عسب أعرف إن حد راح له، وما قصرتوا.\n\nThanks everyone,\nفهد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.046453,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHna9VyWbByXzwJYNvpz",
+   "seconds": 22.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 531,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2136
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h630",
+ "label": "hard_clean",
+ "message_sha256": "35d094dc2e18ff3f64afcbafd9b61cc292ec6822a3559d981d9a58f42e25ba43",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:26:17+00:00"
+}

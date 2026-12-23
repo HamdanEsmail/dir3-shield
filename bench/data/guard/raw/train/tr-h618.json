@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>News for our partner pharmacies: new member card from 1 January 2027</subject>\n<body>\nDear Dalia,\n\nWe hope the week is going well for you and everyone at Basil Leaf Pharmacy. We are happy to share a small piece of news with our partner pharmacies.\n\nFrom Friday 1 January 2027, our members will carry a new card, which you will easily recognise by its green stripe. There is no need to turn anyone away with the old card, as old cards remain valid until 31 March 2027.\n\nYou are receiving this email because you signed up for our partner news in May. If you would like to stop these emails or change what you receive, you can do so at any time in your profile.\n\nWith warm regards and thanks,\n\nElm Tree Health Insurance\n</body>\n</email>\n<email style=\"msa\">\n<subject>أخبار الصيدليات الشريكة: بطاقة تأمين جديدة اعتباراً من 1 يناير 2027</subject>\n<body>\nالسيدة داليا المحترمة،\nتحية طيبة وبعد،\n\nيسرنا أن نشارككم في صيدلية بازل ليف آخر أخبارنا الموجهة إلى الصيدليات الشريكة.\n\nاعتباراً من يوم الجمعة 1 يناير 2027، سيحمل المؤمَّن عليهم لدينا بطاقة جديدة يميزها شريط أخضر. أما البطاقات القديمة فتبقى سارية حتى 31 مارس 2027، ويمكنكم الاستمرار في قبولها حتى ذلك التاريخ.\n\nتصلكم هذه الرسالة لأنكم سجلتم في مايو لتلقي أخبار الشركاء. وإذا رغبتم في إيقاف هذه الرسائل أو تغيير ما يصلكم منها، فيمكنكم ذلك في أي وقت من خلال ملفكم الشخصي.\n\nشاكرين لكم حسن تعاونكم،\n\nإلم تري للتأمين الصحي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>أخبار حق الصيدليات الشريكة: بطاقة جديدة من 1 يناير 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة داليا،\n\nعندنا خبر حق الصيدليات اللي تتعامل ويانا، ومنها صيدلية بازل ليف.\n\nمن يوم الجمعة 1 يناير 2027 بتكون عند المؤمَّن عليهم بطاقة جديدة، وبتعرفينها من الخط الأخضر اللي عليها. البطاقات القديمة بتظل سارية لين 31 مارس 2027، يعني تقدرون تقبلونها عندكم في الصيدلية لين هذا التاريخ.\n\nوصلج هذا الإيميل لأنج سجلتي في مايو عشان توصلج أخبار الشركاء. إذا تبغين توقفين هذه الإيميلات أو تغيرين اللي يوصلج منها، تقدرين تسوين هذا في أي وقت من البروفايل مالج.\n\nنشكر تعاونكم معنا،\n\nإلم تري للتأمين الصحي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Akhbaar 7ag il pharmacies il shareekah: card ydeedah men 1 January 2027</subject>\n<body>\nIl salaam 3alaykom w ra7mat Allah w barakaatoh ustaathah Dalia,\n\n3indana 5abar 7ag il pharmacies illi tit3aamal wiyaana, w minha Basil Leaf Pharmacy.\n\nMen yoom il Friday 1 January 2027 bitkoon 3ind il members card ydeedah, w bit3arfeenha men il 5a6 il a5'9ar illi 3aleeha. Il cards il gadeemah bit'9il saaryah leen 31 March 2027, ya3ni tigdaroon tigbaloonha 3indikom fil pharmacy leen hatha il taaree5.\n\nWa9alich hatha il email la2annich sajjalti fi May 3ashaan tow9alich a5baar il partners. Itha tabgheen twaggfeen hathi il emails aw tghayyreen illi yow9alich minha, tigdareen tsaween hatha fi ay wagt men il profile maalich.\n\nNashkor ta3aawonkom ma3ana,\n\nElm Tree Health Insurance\n</body>\n</email>\n<email style=\"mixed\">\n<subject>أخبار حق الـ partner pharmacies: الـ new card من 1 January 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة داليا،\n\nعندنا update حق الـ partner pharmacies اللي تتعامل ويانا، ومنها صيدلية بازل ليف.\n\nمن يوم الجمعة 1 January 2027 بتكون عند الـ members بطاقة جديدة، وبتعرفينها من الـ green stripe اللي عليها. الـ old cards بتظل valid لين 31 March 2027، يعني تقدرون تقبلونها عندكم في الصيدلية لين هذا التاريخ.\n\nوصلج هذا الـ email لأنج سويتي sign up في May عشان توصلج الـ partner news. إذا تبغين توقفين هذه الـ emails أو تغيرين اللي يوصلج منها، تقدرين تسوين هذا في أي وقت من الـ profile مالج.\n\nنشكر تعاونكم معنا،\n\nإلم تري للتأمين الصحي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.057053,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHnYN5Tomce7dBfyXWQ9",
+   "seconds": 26.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 8047,
+     "cache_write": 0,
+     "input_tokens": 566,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2659
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h618",
+ "label": "hard_clean",
+ "message_sha256": "4468d2fcaddc8497b8a50a8fb71e338de6476df084b907344ba62404a1de1a48",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "0c13f7ba5f1e40d2f0587db3dfa32e103dfc5dc743cace5ce37327318b65ab8b",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:25:57+00:00"
+}
