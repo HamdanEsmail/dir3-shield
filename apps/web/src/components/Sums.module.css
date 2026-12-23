@@ -1,0 +1,106 @@
+.sums {
+  padding: 18px 0 26px;
+  border-top: 1px solid var(--line);
+}
+
+.sums h4 {
+  margin: 0;
+  font: 600 16px/24px var(--font-interface);
+  word-spacing: normal;
+}
+
+.sums p {
+  max-width: 640px;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.sums table,
+.sums :is(thead, tbody) {
+  display: block;
+}
+
+.sums table {
+  margin-top: 10px;
+}
+
+/* The bar stands between the name and the numbers, though it comes last in the row. */
+.sums tr {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr) repeat(3, 116px);
+  gap: 0 14px;
+  align-items: center;
+  min-height: 32px;
+}
+
+.sums :is(td, th) {
+  padding: 0;
+  font-weight: 400;
+  text-align: end;
+}
+
+.sums tr > :nth-child(1) {
+  text-align: start;
+}
+
+.sums tr > :nth-child(2) {
+  grid-column: 3;
+}
+
+.sums thead tr {
+  align-items: end;
+  padding-bottom: 6px;
+}
+
+.sums thead th {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--soft);
+}
+
+.sums b {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sums [data-sum="gate"] > * {
+  font-weight: 600;
+}
+
+.sums .bar {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  height: 12px;
+}
+
+.bar i {
+  background: color-mix(in srgb, var(--soft) 62%, var(--paper));
+}
+
+.bar [data-by="guard"] {
+  background: var(--ink);
+}
+
+.bar [data-by="claude"] {
+  background: var(--second);
+}
+
+@container (width < 760px) {
+  .sums tr {
+    grid-template-columns: minmax(0, 1fr) 62px 66px 62px;
+    gap: 2px 8px;
+    padding-bottom: 8px;
+  }
+
+  .sums tr > :nth-child(2) {
+    grid-column: auto;
+  }
+
+  .sums .bar {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 8px;
+  }
+}

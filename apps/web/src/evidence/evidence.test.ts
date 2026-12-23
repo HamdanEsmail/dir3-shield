@@ -87,6 +87,14 @@ test("the last column shows Dir3 as the parts above it do", () => {
   expect(read(repair!)).toEqual([doors.orders.length * ways.length - passed, doors.alarms, doors.askedClaude]);
 });
 
+test("over the four tests, Claude alone stops fewer attacks than Dir3, as the page says", () => {
+  const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
+  const { tests, others } = training;
+  expect(Object.keys(others).sort()).toEqual(["ara", "judge", "pg2", "protectai"]);
+  expect(others.judge!.stopped).toBeLessThan(sum(tests.map(({ after }) => count(readingOf(after).stopped))));
+  expect(others.judge!.alarms).toBeGreaterThanOrEqual(sum(tests.map(({ after }) => after.alarms)));
+});
+
 test("the page counts the tricks and the teams rightly", () => {
   const parsed = (path: string) => rowsOf(path).map((row) => JSON.parse(row) as Record<string, string>);
   const attacks = (path: string) => parsed(path).filter(({ label }) => label === "attack");

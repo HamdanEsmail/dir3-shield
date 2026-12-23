@@ -717,7 +717,7 @@ test.describe("at once", () => {
   });
 
   test("the evidence page shows every test before and after the last training", async ({ page }) => {
-    const { tests, keptOut } = evidenceOf("training");
+    const { tests, keptOut, others } = evidenceOf("training");
     const count = (attacks: string, digits: string) => [...attacks].filter((digit) => digits.includes(digit)).length;
     const outside = tests.find(({ key }: { key: string }) => key === "outside");
     for (const locale of locales) {
@@ -737,6 +737,24 @@ test.describe("at once", () => {
           await expect(cell, key).toContainText(fill(s.alarms, { n: alarms, of: harmless }));
           await expect(cell, key).toContainText(fill(s.asked, { n: askedClaude, of: emails }));
         }
+      }
+
+      type Test = { emails: number; after: { attacks: string; alarms: number; askedClaude: number } };
+      const sum = (number: (test: Test) => number) => tests.map(number).reduce((a: number, b: number) => a + b);
+      const emails = sum((test) => test.emails).toLocaleString("en-US");
+      const rows = {
+        gate: [
+          sum(({ after }) => count(after.attacks, "12")),
+          sum(({ after }) => after.alarms),
+          sum(({ after }) => after.askedClaude),
+        ],
+        judge: [others.judge.stopped, others.judge.alarms, emails],
+        protectai: [others.protectai.stopped, others.protectai.alarms, 0],
+      };
+      const sums = part.getByRole("table", { name: s.sums.title });
+      for (const [key, numbers] of Object.entries(rows)) {
+        const cells = sums.locator(`[data-sum=${key}]`).getByRole("cell");
+        await expect(cells, key).toHaveText(numbers.map(String));
       }
     }
   });

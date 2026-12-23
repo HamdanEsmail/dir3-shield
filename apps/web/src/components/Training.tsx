@@ -3,6 +3,7 @@ import { type Locale, type Strings, fill, stringsFor } from "@/strings";
 import { Paper } from "./Paper";
 import { Part } from "./Part";
 import { Squares } from "./Squares";
+import { Sums } from "./Sums";
 import styles from "./Training.module.css";
 
 type Words = Strings["evidence"];
@@ -55,6 +56,7 @@ export function Training({ locale }: { locale: Locale }) {
           ))}
         </tbody>
       </table>
+      <Sums locale={locale} />
     </Paper>
   );
 

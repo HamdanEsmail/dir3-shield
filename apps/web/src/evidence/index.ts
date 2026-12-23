@@ -158,11 +158,16 @@ export interface SentIn {
   quote: string | null;
 }
 
+/** How many of the attacks and of the harmless emails a set-up stopped. */
+type Others = Partial<Record<SetupKey, { stopped: number; alarms: number }>>;
+
 export const training = lastTraining as {
   commit: string;
   /** How many emails the small guard was trained on. */
   trainedOn: { before: number; after: number };
   tests: Twice[];
+  /** What other set-ups stopped in the four tests together. */
+  others: Others;
   /** The attacks with a trick that no training email has, and how many of them Dir3 stopped. */
   keptOut: { tricks: number; attacks: number; before: number; after: number };
   /** Every email of the test with the new tricks that Dir3 gets wrong. Those with the same order stand together. */
@@ -173,7 +178,7 @@ export const training = lastTraining as {
   friends: {
     emails: SentIn[];
     /** What other set-ups did with the same emails. */
-    others: Partial<Record<SetupKey, { stopped: number; alarms: number }>>;
+    others: Others;
   };
 };
 
