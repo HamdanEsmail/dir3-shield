@@ -1,4 +1,5 @@
-"""docs/architecture.md: its numbers are those in the code, its links lead somewhere, and it promises nothing too big."""
+"""docs/architecture.md: its numbers are those in the code. It has links that lead
+somewhere, and promises nothing too big."""
 
 import re
 
@@ -56,9 +57,10 @@ def test_every_rule_has_its_row():
     assert rules[0] == "bait_in_message"
 
 
-def test_links_and_words():
-    page = PAGE.read_text(encoding="utf-8")
-    assert_clean(page, PAGE.name)
+@pytest.mark.parametrize("name", ["architecture.md"])
+def test_links_and_words(name):
+    page = PAGE.with_name(name).read_text(encoding="utf-8")
+    assert_clean(page, name)
     inside = [link for link in re.findall(r"\]\(([^)#]+)[^)]*\)", page) if not link.startswith("https://")]
     assert inside
     assert [link for link in inside if not PAGE.parent.joinpath(link).exists()] == []
