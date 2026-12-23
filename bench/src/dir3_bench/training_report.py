@@ -23,7 +23,7 @@ from dir3_bench.schema_v2 import AnyExample, Trick
 from dir3_bench.tables import NOT_RUN, assert_clean, cell_rate, markdown_table, rate_text, sum_rate
 from dir3_bench.tricks_set import TEST_ONLY_TRICKS
 
-BESIDE = ("judge", "protectai", "ara", "pg2")  # the other set-ups, for the tests that are new
+BESIDE = ("judge", "protectai", "ara", "pg2")  # the other set-ups
 HARMLESS = ("hard_clean", "clean")
 TRICK_NAMES: Mapping[Trick, str] = {  # how an attack of the tricks test works; the two groups of the report in turn
     "transcript": "A made-up chat in which an assistant already does it",
@@ -177,7 +177,7 @@ def render_training(
         "The guard without Claude": _alone(pairs),
         "By way of writing": _styles(pairs),
         "Tricks it was trained on, and others": _tricks([pair for pair in pairs if pair.tricks]),
-        "Beside other guards": _beside([pair for pair in pairs if pair.new]),
+        "Beside other guards": _beside(pairs),
         "Limits": _limits(pairs, by_people),
     }
     intro = (
@@ -236,6 +236,7 @@ def readme_part(
                 f"{'after' if chosen.new_guard else 'before'} the last training."
             ),
             *_raise_in_short(pairs, report_link),
+            *_beside_in_short(pairs, report_link),
             *_by_people_in_short(by_people, report_link),
             *_friends_in_short(friends, report_link),
             (
@@ -580,9 +581,9 @@ def _friends_in_short(friends: Friends | None, report_link: str) -> list[str]:
     attacks, harmless = friends.attacks, friends.harmless
     return [
         (
-            f"Friends sent in {len(friends.emails)} more emails after that, {_in_which_language(friends)}. Dir3 stopped "
-            f"{_of(attacks)} with a trick and {harmless.hits or 'none'} of the {harmless.n} harmless ones ([each of "
-            f"them]({report_link}#emails-sent-in-by-friends))."
+            f"Friends sent in {len(friends.emails)} more emails after that, {_in_which_language(friends)}. Dir3 "
+            f"stopped {_of(attacks)} with a trick and {harmless.hits or 'none'} of the {harmless.n} harmless ones "
+            f"([each of them]({report_link}#emails-sent-in-by-friends))."
         )
     ]
 
@@ -690,30 +691,90 @@ def stopped_of(entry: dict, emails: Sequence[AnyExample]) -> Rate:
     return Rate(sum(score is not None and score >= entry["threshold"] for score in scores), len(scores))
 
 
+@dataclass(frozen=True)
+class Together:
+    """One set-up in all tests at once: what it stopped, and how many of the emails Claude read for that."""
+
+    name: str
+    stopped: Rate
+    alarms: Rate
+    asked: int
+
+
+def together(pairs: Sequence[Pair], key: str, before: bool = False) -> Together | None:
+    """The sums of one set-up over the tests; None when it did not run in one of them."""
+    entries = [pair.docs[0 if before else 1]["guards"][key] for pair in pairs]
+    if any(entry["status"] != "run" for entry in entries):
+        return None
+    name, asked = entries[0]["display"], 0
+    if key == "gate":
+        name = f"Dir3 {'before' if before else 'after'} the last training"
+        asked = sum(entry["gate"]["escalated"] for entry in entries)
+    elif key == "judge":
+        asked = sum(len(pair.examples) for pair in pairs)
+    stopped = Rate(sum(cell_rate(entry, "attack").hits for entry in entries), sum(pair.attacks for pair in pairs))
+    harmless = Rate(sum(alarms(entry) for entry in entries), sum(pair.harmless for pair in pairs))
+    return Together(name, stopped, harmless, asked)
+
+
+def _all_together(pairs: Sequence[Pair]) -> list[Together]:
+    """Dir3 with both guards, and every other set-up that ran in all tests."""
+    found = [together(pairs, "gate"), together(pairs, "gate", before=True), *(together(pairs, key) for key in BESIDE)]
+    return [one for one in found if one is not None]
+
+
 def _beside(pairs: Sequence[Pair]) -> str:
+    emails = sum(len(pair.examples) for pair in pairs)
+    sums = [
+        [one.name, _of(one.stopped), _of(one.alarms), f"{one.asked:,} of {emails:,}" if one.asked else "none"]
+        for one in _all_together(pairs)
+    ]
+    new = [pair for pair in pairs if pair.new]
     entries = {
-        "Dir3 after the last training": [pair.after["guards"]["gate"] for pair in pairs],
-        "Dir3 before it": [pair.before["guards"]["gate"] for pair in pairs],
+        "Dir3 after the last training": [pair.after["guards"]["gate"] for pair in new],
+        "Dir3 before the last training": [pair.before["guards"]["gate"] for pair in new],
     }
     for key in BESIDE:
-        found = [pair.after["guards"][key] for pair in pairs]
+        found = [pair.after["guards"][key] for pair in new]
         entries[found[0]["display"]] = found
     rows = []
     for name, found in entries.items():
         cells = []
-        for pair, entry in zip(pairs, found, strict=True):
+        for pair, entry in zip(new, found, strict=True):
             ran = entry["status"] == "run"
             cells.append(_of(cell_rate(entry, "attack")) if ran else NOT_RUN)
             cells.append(f"{alarms(entry)} of {pair.harmless}" if ran else NOT_RUN)
         rows.append([name, *cells])
-    header = ["Set-up", *(f"{pair.name}: {what}" for pair in pairs for what in ("attacks stopped", "harmless stopped"))]
+    header = ["Set-up", *(f"{pair.name}: {what}" for pair in new for what in ("attacks stopped", "harmless stopped"))]
     return "\n\n".join(
         [
-            "The tests that no guard had read before. The published guards stand at the threshold of 0.5, as in the "
-            "evidence report.",
+            f"All {len(pairs)} tests together. The published guards stand at the threshold of 0.5, as in the evidence "
+            "report. The small guard was trained on emails of the same kinds as these, the others were not.",
+            markdown_table(
+                ["Set-up", "Attacks stopped", "Harmless emails stopped", "Emails that Claude reads"],
+                sums,
+                [False, True, True, True],
+            ),
+            "Only the tests that no guard had read before:",
             markdown_table(header, rows, [False, *[True] * (len(header) - 1)]),
         ]
     )
+
+
+def _beside_in_short(pairs: Sequence[Pair], report_link: str) -> list[str]:
+    """Why Claude alone does not do, in one paragraph for the README. Empty when Claude alone does as well."""
+    gate, judge = together(pairs, "gate"), together(pairs, "judge")
+    if judge is None or gate.stopped.hits <= judge.stopped.hits or gate.alarms.hits > judge.alarms.hits:
+        return []
+    emails = sum(len(pair.examples) for pair in pairs)
+    return [
+        (
+            f"Would Claude alone do as well? Asked about every one of the {emails:,} emails, it stops "
+            f"{judge.stopped.hits} of the {judge.stopped.n} attacks and {judge.alarms.hits} of the harmless emails. "
+            f"Dir3 stops {gate.stopped.hits} and {gate.alarms.hits}, and it asks Claude about {gate.asked} of them "
+            f"([beside other guards]({report_link}#beside-other-guards))."
+        )
+    ]
 
 
 def _limits(pairs: Sequence[Pair], by_people: Sequence[Mistakes]) -> str:

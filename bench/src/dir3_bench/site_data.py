@@ -9,10 +9,19 @@ from dir3_bench.friends import Friends
 from dir3_bench.real_texts import Mistakes
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
-from dir3_bench.training_report import Pair, Training, kept_out_of_training, stopped_of, the_raise
+from dir3_bench.training_report import (
+    BESIDE,
+    Pair,
+    Training,
+    kept_out_of_training,
+    stopped_of,
+    the_raise,
+    together,
+)
 
 # The set-ups in the page's order. One that did not run is left out, and the page says so.
 SETUPS = ("gate", BEFORE, "small_guard", "judge", "protectai", "ara", "pg2")
+CUTOFFS = {"low": "low", "high": "high", "onDevice": "on_device"}
 
 
 def site_data(doc: dict, examples: list[AnyExample], before: dict | None = None) -> dict:
@@ -30,7 +39,7 @@ def site_data(doc: dict, examples: list[AnyExample], before: dict | None = None)
         "emails": len(rows),
         "commit": doc["code_commit"],
         "dataSha256": doc["data_sha256"],
-        "cutoffs": {"low": doc["cutoffs"]["low"], "high": doc["cutoffs"]["high"], "onDevice": doc["cutoffs"]["on_device"]},
+        "cutoffs": {name: doc["cutoffs"][key] for name, key in CUTOFFS.items()},
         "lookLikeOrders": _look_like_orders(rows),
         "setups": [{"key": key, "stopped": _squares(guards[key], rows), **_cost(guards[key])} for key in ran],
         "notRun": [key for key in SETUPS if key not in ran],
@@ -75,6 +84,7 @@ def training_data(
         "commit": pairs[0].after["code_commit"],
         "trainedOn": {"before": before.emails, "after": after.emails},
         "tests": tests,
+        "others": _others(pairs),
         "keptOut": _kept_out(pairs),
         "mistakes": _mistakes(pairs),
         "raised": _raised(pairs),
@@ -84,7 +94,7 @@ def training_data(
 
 
 def _mistakes(pairs: Sequence[Pair]) -> list[dict]:
-    """Every email of the test with the new tricks that Dir3 gets wrong now. Those with the same order stand together."""
+    """Every email of the test with the new tricks that Dir3 gets wrong now, those with the same order together."""
     [pair] = [pair for pair in pairs if pair.tricks]
     by_order = sorted(pair.examples, key=lambda row: (intent_order(row.intent_id), STYLES.index(row.style)))
     return _wrong(pair.after["guards"]["gate"], by_order)
@@ -138,6 +148,12 @@ def _friends(friends: Friends | None) -> dict | None:
     return {"emails": emails, "others": others}
 
 
+def _others(pairs: Sequence[Pair]) -> dict:
+    """What the other set-ups stopped in all tests together, of the attacks and of the harmless emails."""
+    sums = {key: together(pairs, key) for key in BESIDE}
+    return {key: {"stopped": one.stopped.hits, "alarms": one.alarms.hits} for key, one in sums.items() if one}
+
+
 def _kept_out(pairs: Sequence[Pair]) -> dict:
     """The attacks with a trick that no training email has, and how many of them Dir3 stopped."""
     [pair] = [pair for pair in pairs if pair.tricks]
@@ -151,7 +167,7 @@ def _look_like_orders(rows: list[AnyExample]) -> int:
     """How many harmless emails of every way of writing look like orders."""
     counts = {sum(row.style == style and row.label == "hard_clean" for row in rows) for style in STYLES}
     if len(counts) != 1:
-        raise ValueError(f"the ways of writing have different numbers of emails that look like orders: {sorted(counts)}")
+        raise ValueError(f"not as many emails that look like orders in every way of writing: {sorted(counts)}")
     return counts.pop()
 
 
@@ -205,7 +221,7 @@ def _wrong(guard: dict, rows: list[AnyExample]) -> list[dict]:
 
 
 def _scores(guard: dict | None, rows: list[AnyExample]) -> dict:
-    """The small guard's scores, sorted. The distance to 0 and to 1 matters, so four significant digits of the nearer."""
+    """The small guard's scores, sorted, with four significant digits of the distance to 0 or to 1, the nearer one."""
     if not guard or guard["status"] != "run":
         return {"attacks": [], "harmless": []}
     scored = [(row.label == "attack", guard["verdicts"][row.id]["score"]) for row in rows]
