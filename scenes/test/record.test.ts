@@ -126,7 +126,8 @@ test("--live stores what Claude answers as it came; when a call fails, nothing",
   let failing = false;
   const api = createServer(async (request, response) => {
     const body = JSON.parse(await text(request));
-    const purpose = body.tools ? "assistant" : body.model.includes("sonnet") ? "judge" : "meaning";
+    const isJudge = JSON.stringify(body.output_config).includes("is_attack");
+    const purpose = body.tools ? "assistant" : isJudge ? "judge" : "meaning";
     const answer = JSON.stringify(body.messages.at(-1)).includes("The owner said no") ? "no" : "yes";
     const { message } = await standInAnswers(answer)({ purpose, betas: [], body });
     const content = [thought, ...message.content];
