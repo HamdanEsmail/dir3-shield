@@ -21,11 +21,13 @@ import {
 } from "@/evidence";
 import { type Locale, type Strings, fill, listed, stringsFor } from "@/strings";
 import { repository } from "@/view/repository";
+import type { OlderView } from "@/view/types";
 import { writingOf } from "@/view/writing";
 import { Alarms } from "./Alarms";
 import { Doors } from "./Doors";
 import styles from "./Evidence.module.css";
 import { Friends } from "./Friends";
+import { Older } from "./Older";
 import { Page } from "./Page";
 import { Paper } from "./Paper";
 import { Squares } from "./Squares";
@@ -42,7 +44,7 @@ const percent = (share: number) => `${(100 * share).toFixed(1)}%`;
 const dollars = (usd: number) => `\u2066$${usd.toFixed(2)}\u2069`;
 
 /** What Dir3 did with the test emails, beside other guards, and every mistake it made in the harder test. */
-export function Evidence({ locale }: { locale: Locale }) {
+export function Evidence({ locale, older }: { locale: Locale; older: OlderView }) {
   const { evidence: s, letter } = stringsFor(locale);
   const goals = targets(results);
   const rows = (keys: SetupKey[]) => keys.map((key) => setupOf(results, key)!);
@@ -143,6 +145,7 @@ export function Evidence({ locale }: { locale: Locale }) {
         </section>
       </div>
 
+      <Older older={older} locale={locale} />
       <Doors locale={locale} />
       <Training locale={locale} />
 

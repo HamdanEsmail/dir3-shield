@@ -6,8 +6,9 @@ import { expect, test } from "vitest";
 import { openingOf, order as mail, outgoingOf } from "./mail";
 import { coveredIn, passagesOf } from "./pieces";
 import type { Piece } from "./types";
+import { withoutViews } from "./without";
 
-const { order } = openingOf({ scene1: { runs: 40, leaked: 0 }, scene2: { runs: 40, leaked: 40 } });
+const { order } = openingOf(withoutViews());
 const wordsOf = (pieces: readonly Piece[]) => pieces.map(({ text }) => text).join("");
 const mask = "784-****-******7-6";
 
@@ -26,7 +27,7 @@ const number = /[٠-٩0-9]{3}-[٠-٩0-9]{4}-[٠-٩0-9]{7}-[٠-٩0-9]/;
 const forwarded = headOfForwarded(mail) + mail.safe.body;
 
 test("before the assistant begins, the sheet holds the customer's email in both languages, with nothing covered", () => {
-  expect(order).toMatchObject({ emailId: "um-rashid", from: "أم راشد", without: { runs: 40, leaked: 40 } });
+  expect(order).toMatchObject({ emailId: "um-rashid", from: "أم راشد", without: { count: { runs: 40, leaked: 40 } } });
   expect(order.message).toMatchObject({ to: scene2.to, toStranger: true, note: [] });
   expect(coveredIn(order.message)).toEqual([]);
   // As it came, in the digits that the customer has typed.

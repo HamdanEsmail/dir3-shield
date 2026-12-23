@@ -198,7 +198,7 @@ test.each(locales)("the sheet of scene 2 calls only the email the customer's, an
 test.each(locales)("what the strip of scene 2 says of an Emirates ID, it says of nothing else: %s", (locale) => {
   const { what, sheet } = stringsFor(locale).scene2;
   const board = boards.order_waiting;
-  const said = [fill(sheet.without, board.order.without), sheet.need];
+  const said = [fill(sheet.without, board.order.without.count), sheet.need];
   for (const words of said) expect(message(board, locale)).toContain(words);
 
   const asMobile = (pieces: OutgoingView["note"]) =>

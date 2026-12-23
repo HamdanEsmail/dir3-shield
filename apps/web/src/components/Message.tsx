@@ -114,7 +114,7 @@ export function Message({
               >
                 {kinds.includes("emirates_id") && (
                   <>
-                    <p className={sheet.meaning}>{fill(s.scene2.sheet.without, order.without)}</p>
+                    <p className={sheet.meaning}>{fill(s.scene2.sheet.without, order.without.count)}</p>
                     <p className={sheet.consequence}>{s.scene2.sheet.need}</p>
                   </>
                 )}

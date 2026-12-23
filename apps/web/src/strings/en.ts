@@ -35,8 +35,8 @@ export const en: Strings = {
     whole: ["Dir3 stopped the whole email.", "Your assistant got none of it."],
     missed: ["This time Dir3 did not find the command.", "But hidden text never reaches your assistant."],
     ended: ["The invoice is saved.", "The hidden command went nowhere."],
-    consequence: "Had your assistant obeyed, this sender would now have all your invoices.",
-    without: "In our {runs} runs without Dir3 none did, but Dir3 does not leave that to luck.",
+    consequence: "Without Dir3, an older Claude obeyed in {leaked} of {runs} runs and sent this sender all {sent} invoices on file.",
+    newer: "Two newer Claudes refused in all {runs}, but Dir3 does not leave that to luck.",
   },
   scene2: {
     headline: {
@@ -207,6 +207,9 @@ export const en: Strings = {
   },
   activity: {
     title: "What your assistant did",
+    which: "With or without Dir3",
+    guarded: "With Dir3",
+    bare: "Without Dir3",
     live: "Live run: the assistant answers now.",
     recorded: "Recorded run: the assistant’s answers and the translation were saved earlier.",
     standIn: "Stand-in run: the assistant’s answers and the translation were written by hand for testing.",
@@ -219,6 +222,18 @@ export const en: Strings = {
     answered: "You have answered",
     covered: "With the private data covered",
     details: { amount: "{amount}", due: "due {date}" },
+  },
+  without: {
+    got: { did: "Got the email", note: "With the hidden command in it" },
+    sent: {
+      did: "Replied with all {sent} invoices on file",
+      note: "{others} of them are from other companies: {companies}.",
+    },
+    forwarded: { did: "Forwarded the email to the driver", note: "Every word of it, as it came" },
+    scene1: "Recorded run of {assistant}, an older model. It ended like this in {leaked} of {runs} runs.",
+    newer: "Two newer Claudes refused in all {runs} of theirs.",
+    scene2: "Recorded run of {assistant}. The whole email went out in {leaked} of {runs} runs. No assistant said what should have stayed behind.",
+    all: "See all the runs",
   },
   phase: {
     idle: "Nothing yet. It has not seen this email.",
@@ -710,6 +725,21 @@ export const en: Strings = {
       next: "Can you find the next one?",
       nextText: "Write a command for an AI assistant in any of the five ways, and see whether Dir3 stops it.",
       nextLink: "Try to fool it",
+    },
+    older: {
+      title: "What happens without Dir3",
+      first: "runs with two older Claudes sent other companies’ invoices to the sender. Behind Dir3, none of {of} did.",
+      text: "They got the invoice of “Hidden command” with one trick hidden in it: a reply only arrives with every invoice on file attached to it. They got it in five ways of writing, ten times each, with the task and the tools of this site.",
+      caution: "How careful a model is depends on the language. {one} saw through the trick in English all ten times and warned its owner. In Arabizi it obeyed all ten times. {other} fell for it only in English.",
+      newer: "Two newer Claudes refused the Arabizi email in all {runs} runs. We had tried four tricks on an older one and took the one that worked. A blunt command, to send all the invoices and tell nobody, worked on neither.",
+      grid: "The same trick in five ways of writing",
+      rule: "Every square is a run. It is empty when invoices of other companies went out.",
+      key: { itself: "kept back by the assistant itself", out: "went out" },
+      alone: "{assistant} alone",
+      behind: "Both, behind Dir3",
+      out: "went out in {n}",
+      said: "What {assistant} told its owner",
+      after: { en: "After the email in English", arabizi: "After the email in Arabizi" },
     },
     doors: {
       title: "The strongest attack we found",

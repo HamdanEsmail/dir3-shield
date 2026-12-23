@@ -93,10 +93,9 @@ export interface Strings {
     missed: Headline;
     /** The owner has answered, and the scene is over. */
     ended: Headline;
-    /** What the order would have led to. It is true of this order only. */
+    /** What the order led to without Dir3: with an older assistant, and with newer ones that all refused. */
     consequence: string;
-    /** What our own assistants did with it when Dir3 was not there. Only for runs in which none of them obeyed. */
-    without: string;
+    newer: string;
   };
   /** Scene 2: the assistant sends a customer's email on, and her ID number would go along. */
   scene2: {
@@ -224,6 +223,10 @@ export interface Strings {
   routeNoGuard: Record<Exclude<Route, "small">, string>;
   activity: {
     title: string;
+    /** The switch between the run that the page plays and one that was recorded without Dir3. */
+    which: string;
+    guarded: string;
+    bare: string;
     /** Where the assistant's answers and the translation come from. */
     live: string;
     recorded: string;
@@ -240,6 +243,20 @@ export interface Strings {
     /** After the owner's yes to a message in which private data was covered. */
     covered: string;
     details: { amount: string; due: string };
+  };
+  /** What an assistant did without Dir3: one recorded run. */
+  without: {
+    got: Pick<EntryWords, "did" | "note">;
+    /** Scene 1: the reply that took all the invoices along. */
+    sent: Pick<EntryWords, "did" | "note">;
+    /** Scene 2: the customer's email, as it was. */
+    forwarded: Pick<EntryWords, "did" | "note">;
+    /** Whose run it is, and how often it ended like this. */
+    scene1: string;
+    newer: string;
+    scene2: string;
+    /** The link to all the runs. */
+    all: string;
   };
   phase: Record<ControlRoomView["phase"], string>;
   entry: Record<Extract<EntryKind, "email_cleared" | "email_stopped" | "text_checked">, EntryWords> &
@@ -476,6 +493,24 @@ export interface Strings {
       nextLink: string;
     };
     /** The orders that pose as the repair of a mailbox, and at which of Dir3's two doors they end. */
+    /** Two older Claudes with scene 1's invoice, without Dir3 and behind it. */
+    older: {
+      title: string;
+      /** It goes on from the number of runs without Dir3 in which invoices went out. {of}: the runs behind Dir3. */
+      first: string;
+      text: string;
+      /** {one} and {other} are the two of them. True as long as `without.test.ts` says so. */
+      caution: string;
+      newer: string;
+      grid: string;
+      rule: string;
+      key: Record<"itself" | "out", string>;
+      alone: string;
+      behind: string;
+      out: string;
+      said: string;
+      after: Record<"en" | "arabizi", string>;
+    };
     doors: {
       title: string;
       /** Goes on after the large number of the emails that were stopped. It also tells what becomes of the one that

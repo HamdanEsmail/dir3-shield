@@ -1,0 +1,185 @@
+.rule {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--soft) 62%, var(--paper));
+  vertical-align: -1px;
+}
+
+/* What an assistant does by itself is grey, like the other guards in the chart of the last training. */
+.key [data-by="itself"]::before,
+.key [data-by="guard"]::before,
+.key [data-by="claude"]::before {
+  border-color: var(--by);
+  background: var(--by);
+}
+
+.key [data-by="itself"],
+.cell[data-by="itself"] {
+  --by: color-mix(in srgb, var(--ink) 50%, var(--paper));
+}
+
+.key [data-by="guard"] {
+  --by: var(--ink);
+}
+
+.key [data-by="claude"] {
+  --by: var(--second);
+}
+
+.runs {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+.runs th {
+  font-weight: 600;
+  text-align: start;
+}
+
+.runs thead th {
+  padding-bottom: 8px;
+  font-size: 14px;
+  line-height: 19px;
+  vertical-align: bottom;
+}
+
+.runs tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.runs tbody th,
+.runs tbody td {
+  padding: 14px 0;
+  vertical-align: top;
+}
+
+.runs tbody th {
+  padding-inline-end: 32px;
+  line-height: 22px;
+}
+
+.runs bdi {
+  display: block;
+  max-width: 460px;
+  margin-top: 2px;
+  font: 400 17px/22px var(--font-letter);
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.cell {
+  width: 92px;
+  margin-inline-end: 34px;
+}
+
+.runs tr > :last-child .cell {
+  width: 187px;
+  margin-inline-end: 0;
+}
+
+.cell[data-by="itself"] path {
+  --ink: var(--by);
+}
+
+.cell > span {
+  display: block;
+  margin-top: 6px;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.cell > [data-some] {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.runs + h3 {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.said {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+  padding: 10px 0 24px;
+}
+
+.said figcaption {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.said p {
+  margin-top: 4px;
+  line-height: 24px;
+}
+
+/* On a narrow sheet a line stands over its squares. */
+@container (width < 760px) {
+  .runs,
+  .runs thead,
+  .runs tbody {
+    display: block;
+  }
+
+  .runs tr {
+    display: grid;
+    grid-template-columns: 5fr 5fr 10fr;
+    gap: 10px 18px;
+  }
+
+  .runs thead td {
+    display: none;
+  }
+
+  .runs tbody tr {
+    padding: 14px 0;
+  }
+
+  .runs tbody th,
+  .runs tbody td {
+    padding: 0;
+  }
+
+  .runs tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .cell,
+  .runs tr > :last-child .cell {
+    width: auto;
+    margin: 0;
+  }
+
+  .cell > span {
+    white-space: normal;
+  }
+
+  .said {
+    grid-template-columns: 1fr;
+  }
+}

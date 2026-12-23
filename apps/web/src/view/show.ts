@@ -6,7 +6,7 @@ import type { RecordEntry } from "@dir3/gate/types";
 import { look } from "@/design/look";
 import { covers } from "./pieces";
 import { answerOf, isAnswer } from "./steps";
-import type { ControlRoomView, InboxItem, LetterView, Opening, OrderView, Runs, SceneNumber } from "./types";
+import type { ControlRoomView, InboxItem, LetterView, Opening, OrderView, SceneNumber, WithoutView } from "./types";
 
 /** In milliseconds, one after the other. */
 export const pace = {
@@ -41,7 +41,7 @@ export interface Stage extends Omit<ControlRoomView, "scene" | "letter" | "onDev
   /** What lies on the desk in scene 1. */
   letter: LetterView;
   /** What came of scene 1 without Dir3. */
-  without: Runs;
+  without: WithoutView;
   /** What lies on the desk in scene 2. `outgoing` takes the place of its message, once that is known. */
   order: OrderView;
   /** Null until the server has said how the switch stands. */

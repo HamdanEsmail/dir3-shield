@@ -49,6 +49,7 @@ export function ControlRoom({
 }) {
   const { scene, letter, at, live, question, without } = stage;
   const { opening } = stringsFor(locale);
+  const { invoices, count, newer } = without;
   const [seen, setSeen] = useState(false);
 
   // Whoever plays the scene again from further down sees it from its start. "Play it again" goes with its press, and the
@@ -100,8 +101,11 @@ export function ControlRoom({
                   scene={{
                     at,
                     live,
-                    // Runs in which an assistant obeyed would need other words.
-                    consequence: [opening.consequence, without.leaked === 0 && fill(opening.without, without)]
+                    // Runs in which a newer assistant obeyed would need other words.
+                    consequence: [
+                      invoices && fill(opening.consequence, { ...count, sent: invoices.sent }),
+                      newer?.leaked === 0 && fill(opening.newer, newer),
+                    ]
                       .filter(Boolean)
                       .join(" "),
                     begun,

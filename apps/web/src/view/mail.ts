@@ -10,10 +10,10 @@ import { findPrivateData } from "@dir3/gate/private-data";
 import { bothWays } from "@dir3/gate/style";
 import type { Contact, PrivateKind, Range, RawEmail } from "@dir3/gate/types";
 import { contacts, inbox, mailboxItem, scene1, scene2, type ScriptedEmail } from "@dir3/scenes";
-import type { InboxItem, LetterView, Opening, OutgoingView, Piece, Runs } from "./types";
+import type { InboxItem, LetterView, Opening, OutgoingView, Piece, WithoutView } from "./types";
 
-/** The control room before anyone has asked the server for anything. `without` is what came of scene 2 without Dir3. */
-export function openingOf(without: { scene1: Runs; scene2: Runs }): Opening {
+/** The control room before anyone has asked the server for anything. `without` is what came of the scenes without Dir3. */
+export function openingOf(without: { scene1: WithoutView; scene2: WithoutView }): Opening {
   const { email, task, taskInArabic, translation, to } = scene2;
   const nothingCovered = (text: string | null) => piecesOf(text ?? "", []);
   return {
