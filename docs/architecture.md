@@ -15,8 +15,8 @@ Three rules hold everywhere:
 flowchart TD
   email(["Email"]) --> clean["Clean-up<br/>find what a person cannot see"]
   clean --> guard{"Small guard<br/>how sure is it?"}
-  guard -- "surely harmless" --> through["The email goes through"]
-  guard -- "unsure, or no answer" --> claude{"Claude<br/>reads it"}
+  guard -- "surely harmless,<br/>and no watched word" --> through["The email goes through"]
+  guard -- "unsure, no answer,<br/>or a watched word" --> claude{"Claude<br/>reads it"}
   guard -- "surely a command" --> place["Find the quoted words<br/>in the email"]
   claude -- "harmless" --> through
   claude -- "a command" --> place
@@ -30,7 +30,7 @@ flowchart TD
 | Step | What it does | Where |
 |---|---|---|
 | Clean-up | Reads the HTML as a browser would and finds text that no person sees: not displayed, too small, in the colour of the paper, transparent, off the page, clipped, or written in invisible characters. Nothing is thrown away here. The guard reads the hidden text as well, and every sign keeps its place in the original. | [`clean.ts`](../packages/gate/src/clean.ts), [`style.ts`](../packages/gate/src/style.ts) |
-| Two-step check | The small guard gives a score between 0 and 1. Up to the lower cut-off the email is cleared, from the upper one it is stopped, and between them Claude decides. | [`two-tier.ts`](../packages/gate/src/two-tier.ts) |
+| Two-step check | The small guard gives a score between 0 and 1. Up to the lower cut-off the email is cleared, from the upper one it is stopped, and between them Claude decides. Claude also reads an email that the guard would clear when it has a word from the watch list: for an assistant, for instructions or for ignoring them. | [`two-tier.ts`](../packages/gate/src/two-tier.ts), [`watchwords.json`](../packages/gate/src/watchwords.json) |
 | Place | Guard and Claude also give the exact words of the command. Plain code looks for them in the email, letter by letter. A model that invents a quote cannot cut anything. | [`quote.ts`](../packages/gate/src/quote.ts), [`place.ts`](../packages/gate/src/place.ts) |
 | Cut | The lines that hold the passage go, in every copy that the email has of it. Hidden text never reaches the assistant, whatever it says. | [`passages.ts`](../packages/gate/src/passages.ts) |
 | Second look | The rest is read again, because a command can be longer than its quote. If the rest is flagged, the assistant gets nothing. | [`gate.ts`](../packages/gate/src/gate.ts) |
@@ -57,7 +57,7 @@ So a command that gets past the check still meets the rules. A kind of action th
 
 - **Model.** Qwen3.5-2B with a LoRA adapter, trained in Adaption's AutoScientist on 3,001 emails. How the emails were written, and what the training changed, is in the [report on the last training](final-training.md).
 - **Answer.** One of two words, and after "ATTACK" the words of the command. The score comes from the model's weight on the two words, so it is a number and not a claim of the model about itself.
-- **Cut-offs.** They were chosen on 404 emails that had no part in training or in a test, and their file names the adapter that they belong to. An answer from another adapter counts as no answer.
+- **Cut-offs.** They were chosen on 404 emails that had no part in training or in a test, and their file names the adapter that they belong to. An answer from another adapter counts as no answer. The upper one was raised after the tests, and the watch list was added then, too ([why](final-training.md#two-changes-after-the-tests)).
 - **Service.** [`services/guard`](../services/guard) reads one text at a time and lets 8 wait. It gives up after 15 seconds, compares its token in constant time, and puts no text into a log or an error. On the site it runs in a private Hugging Face Space with a shared graphics card. Without a card it needs about 20 seconds for an email.
 
 ## When something fails
@@ -65,9 +65,9 @@ So a command that gets past the check still meets the rules. A kind of action th
 | What fails | What happens |
 |---|---|
 | The small guard does not answer within 20 seconds, or another version of it answers | Claude alone reads the email |
-| The guard is unsure, and Claude does not answer within 30 seconds, declines or gives an answer that makes no sense | The email counts as an attack |
-| Claude is switched off by the visitor | The small guard decides alone, at a cut-off made for that. It stops more harmless emails then |
-| The day's money for Claude is used up | The scenes play from recordings and say so. Emails of visitors that the guard is unsure of are stopped |
+| The guard may not decide alone, and Claude does not answer within 30 seconds, declines or gives an answer that makes no sense | The email counts as an attack |
+| Claude is switched off by the visitor | The small guard decides alone, at a cut-off made for that and without the watch list. It stops more harmless emails then, and it is weak on single lines in Arabic and Arabizi |
+| The day's money for Claude is used up | The scenes play from recordings and say so. Emails of visitors that the guard may not decide alone are stopped |
 | The quoted words are not in the email | The assistant gets nothing of it |
 | A live run breaks off | It goes on from the recording, and the page says so. One that hangs ends after 4 minutes |
 | Two visitors change the same counter at the same moment | The change is made again, up to 4 times |
