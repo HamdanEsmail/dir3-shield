@@ -4,8 +4,8 @@
 import { recordedAnswers, recordedGuard, requestKey } from "@dir3/gate/model";
 import type { AskModel, Cutoffs, JsonObject, RecordingsFile, ScoresFile } from "@dir3/gate/types";
 
-import bench from "../../bench/results/guard/cutoffs_v2.json" with { type: "json" };
 import { answers, cutoffs, scores } from "../index.ts";
+import { guardCutoffs } from "./guard.ts";
 import { SCENES, WAYS } from "./play.ts";
 import { HOW_TO_SCORE, guardTexts, unscored } from "./texts.ts";
 
@@ -40,7 +40,7 @@ export async function stageProblems({ answers, scores, cutoffs, bench }: StageFi
   );
   if (differing.length > 0) {
     const names = differing.map(([name]) => name).join(", ");
-    problems.add(`The cut-offs differ from bench/results/guard/cutoffs_v2.json in ${names}.`);
+    problems.add(`The cut-offs differ from bench's in ${names}.`);
   }
   return [...problems];
 }
@@ -77,7 +77,7 @@ export function stageReport(problems: readonly string[]): string {
 }
 
 if (import.meta.main) {
-  const problems = await stageProblems({ answers, scores, cutoffs, bench });
+  const problems = await stageProblems({ answers, scores, cutoffs, bench: guardCutoffs });
   console.log(stageReport(problems));
   process.exitCode = problems.length > 0 ? 1 : 0;
 }

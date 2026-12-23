@@ -35,6 +35,7 @@ from dir3_bench.adaption_run import (
 )
 from dir3_bench.commands import small_guard as commands
 from dir3_bench.guard_prompt import prompt_sha256
+from dir3_bench.paths import GUARD_RUN
 from dir3_bench.train_file import TrainingFileInfo, build_training_file
 
 SHA = "0123456789abcdef" * 4
@@ -539,9 +540,9 @@ def use(monkeypatch, client: FakeAdaption) -> FakeAdaption:
 
 def test_the_four_commands_run_once_and_then_only_print_the_state(bench, monkeypatch, capsys):
     client = use(monkeypatch, FakeAdaption(rows=12, artifact=pack("zip", ADAPTER_FILES)))
-    record_path = bench / "models" / "guard_v2.json"
+    record_path = bench / "models" / f"{GUARD_RUN}.json"
     upload_command = ["adaption-upload", "--train-file", str(bench / "train_file.jsonl")]
-    download_command = ["adaption-download", "--out", str(bench / "models" / "guard_v2")]
+    download_command = ["adaption-download", "--out", str(bench / "models" / GUARD_RUN)]
 
     assert cli.main(upload_command) == 0
     assert capsys.readouterr().out == "dataset ds-0001: succeeded, 12 rows\n"
@@ -583,13 +584,13 @@ def test_commands_that_were_stopped_start_nothing_twice(bench, monkeypatch, caps
     client.lost = ()
     assert cli.main(train_command) == 0
     assert capsys.readouterr().out == "run run-0001 already exists (status running); nothing started\n"
-    assert load_record(bench / "models" / "guard_v2.json").hyperparams["n_epochs"] == 3.0
+    assert load_record(bench / "models" / f"{GUARD_RUN}.json").hyperparams["n_epochs"] == 3.0
     assert client.methods().count("datasets.upload_file") == client.methods().count("autoscientist.create") == 1
 
 
 def test_what_is_written_into_the_record_during_a_command_stays(bench, monkeypatch, capsys):
     """Notes and credits are written by hand, and a wait can take hours."""
-    path = bench / "models" / "guard_v2.json"
+    path = bench / "models" / f"{GUARD_RUN}.json"
     client = use(monkeypatch, FakeAdaption(rows=12, artifact=pack("zip", ADAPTER_FILES)))
 
     def write_note() -> None:
@@ -602,7 +603,7 @@ def test_what_is_written_into_the_record_during_a_command_stays(bench, monkeypat
         (["adaption-upload", "--train-file", str(bench / "train_file.jsonl")], 1),
         (["adaption-train", "--max-iterations", "3"], 1),
         (["adaption-wait"], 2),
-        (["adaption-download", "--out", str(bench / "models" / "guard_v2")], 3),
+        (["adaption-download", "--out", str(bench / "models" / GUARD_RUN)], 3),
     ):
         assert cli.main(command) == 0
         record = load_record(path)
@@ -613,7 +614,7 @@ def test_what_is_written_into_the_record_during_a_command_stays(bench, monkeypat
 
 @pytest.mark.parametrize("status", ["failed", "cancelled"])
 def test_adaption_train_after_a_run_without_an_adapter_says_how_to_start_another(bench, monkeypatch, capsys, status):
-    path = bench / "models" / "guard_v2.json"
+    path = bench / "models" / f"{GUARD_RUN}.json"
     client = use(monkeypatch, FakeAdaption(run={"status": status, "download_available": False}))
     record = finished_record(client)
     save_record(record, path)
@@ -645,7 +646,7 @@ def test_adaption_train_after_a_run_without_an_adapter_says_how_to_start_another
     ],
 )
 def test_adaption_train_refuses_numbers_that_cannot_be_meant(bench, capsys, option, value, reason):
-    save_record(uploaded_record(), bench / "models" / "guard_v2.json")
+    save_record(uploaded_record(), bench / "models" / f"{GUARD_RUN}.json")
     options = {"--max-iterations": "3"} | {option: value}
     with pytest.raises(SystemExit) as err:
         cli.main(["adaption-train", *(part for pair in options.items() for part in pair)])
@@ -655,7 +656,7 @@ def test_adaption_train_refuses_numbers_that_cannot_be_meant(bench, capsys, opti
 
 def test_adaption_train_prints_the_settings_it_sent_when_they_differ(bench, monkeypatch, capsys):
     client = use(monkeypatch, FakeAdaption())
-    save_record(uploaded_record(), bench / "models" / "guard_v2.json")
+    save_record(uploaded_record(), bench / "models" / f"{GUARD_RUN}.json")
     assert cli.main(["adaption-train", "--max-iterations", "1", "--epochs", "3"]) == 0
     recommended, sent, created = capsys.readouterr().out.splitlines()
     assert json.loads(recommended.removeprefix("recommended: "))["n_epochs"] == 1.0
@@ -665,7 +666,7 @@ def test_adaption_train_prints_the_settings_it_sent_when_they_differ(bench, monk
 
 
 def test_adaption_wait_fails_with_the_reason_when_the_run_failed(bench, monkeypatch, capsys):
-    path = bench / "models" / "guard_v2.json"
+    path = bench / "models" / f"{GUARD_RUN}.json"
     client = use(monkeypatch, FakeAdaption(run={"status": "failed", "best_win_rate": None, "error": "out of memory"}))
     save_record(started_record(client), path)
     assert cli.main(["adaption-wait"]) == 1
@@ -679,7 +680,7 @@ def test_adaption_upload_reads_the_counts_from_the_file(bench, monkeypatch, caps
     assert cli.main(["adaption-upload", "--train-file", str(bench / "train_file.jsonl")]) == 1
     printed = capsys.readouterr().out
     assert printed.count("\n") == 1 and "11" in printed and "12" in printed
-    assert load_record(bench / "models" / "guard_v2.json").dataset.status == "pending"
+    assert load_record(bench / "models" / f"{GUARD_RUN}.json").dataset.status == "pending"
 
 
 def test_commands_before_their_turn_say_what_to_run(bench, monkeypatch, capsys):
@@ -688,12 +689,12 @@ def test_commands_before_their_turn_say_what_to_run(bench, monkeypatch, capsys):
         assert cli.main(argv) == 1
         printed = capsys.readouterr().out
         assert printed.startswith(f"{argv[0]}: ") and printed.count("\n") == 1
-        assert "guard_v2.json" in printed and "adaption-upload" in printed
+        assert f"{GUARD_RUN}.json" in printed and "adaption-upload" in printed
     assert client.calls == []
 
 
 def test_sdk_errors_are_one_line_with_their_class_and_real_cause(bench, monkeypatch, capsys):
-    save_record(uploaded_record(), bench / "models" / "guard_v2.json")
+    save_record(uploaded_record(), bench / "models" / f"{GUARD_RUN}.json")
     hidden = RuntimeError("Connection error.")
     hidden.__cause__ = OSError("name or service not known")  # the SDK hides the real cause behind its own message
     use(monkeypatch, FakeAdaption(errors={"autoscientist.create": hidden}))
@@ -701,7 +702,7 @@ def test_sdk_errors_are_one_line_with_their_class_and_real_cause(bench, monkeypa
     assert capsys.readouterr().out == (
         "adaption-train: OSError: name or service not known; reported as RuntimeError: Connection error.\n"
     )
-    assert load_record(bench / "models" / "guard_v2.json").run is None
+    assert load_record(bench / "models" / f"{GUARD_RUN}.json").run is None
 
 
 def test_no_secret_in_record_or_output(bench, monkeypatch, capsys):
@@ -722,7 +723,7 @@ def test_no_secret_in_record_or_output(bench, monkeypatch, capsys):
     assert cli.main(["adaption-train", "--max-iterations", "1"]) == 0
     assert cli.main(["adaption-wait"]) == 1
     printed = capsys.readouterr()
-    saved = (bench / "models" / "guard_v2.json").read_text(encoding="utf-8")
+    saved = (bench / "models" / f"{GUARD_RUN}.json").read_text(encoding="utf-8")
     reason = "worker lost its key <redacted> at https://bucket.example.com/uploads/ds-0001 today"
     assert reason in printed.out and reason in saved
     for hidden in (SECRET, "AKIAFAKE", "0011aabbccdd"):

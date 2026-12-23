@@ -16,7 +16,7 @@ from dir3_bench.adaption_run import RunRecord, load_record
 from dir3_bench.cutoffs import CutoffsFile, read_cutoffs
 from dir3_bench.guards.base import GuardUnavailable
 from dir3_bench.guards.small_guard import ScoredEmail, ScoreNotFinite, SmallGuard
-from dir3_bench.paths import GUARD_RUN, bench_dir
+from dir3_bench.paths import GUARD_CUTOFFS, GUARD_RUN, bench_dir
 
 MAX_CHARS = 20_000  # the longest text that anyone may ask about
 
@@ -139,8 +139,5 @@ def add_guard_options(parser: argparse.ArgumentParser) -> None:
         "--models", type=Path, default=bench / "models", help="folder with the run record and the adapter"
     )
     parser.add_argument(
-        "--cutoffs",
-        type=Path,
-        default=bench / "results" / "guard" / "cutoffs_v2.json",
-        help="the cut-offs that were fixed on dev",
+        "--cutoffs", type=Path, default=bench / GUARD_CUTOFFS, help="the cut-offs that were fixed on dev"
     )

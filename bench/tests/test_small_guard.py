@@ -22,6 +22,7 @@ from dir3_bench.guard_prompt import (
 )
 from dir3_bench.guards.base import GuardUnavailable, Verdict
 from dir3_bench.guards.small_guard import ScoreNotFinite, SmallGuard, email_windows, lead_token_score
+from dir3_bench.paths import GUARD_RUN
 
 BEFORE = f"{IM_START}user\n{GUARD_INSTRUCTION}\n\n"
 AFTER = f"{IM_END}\n{IM_START}assistant\n<think>\n\n</think>\n\n"
@@ -457,7 +458,7 @@ TRAIN_ROWS = distinct_rows("train")
 def check(tmp_path, monkeypatch, capsys):
     """Runs guard-check on train rows with a model that knows the right answers, except where told otherwise."""
     monkeypatch.setenv("DIR3_BENCH_DIR", str(tmp_path))
-    save_record(RunRecord(prompt_sha256="p" * 64), tmp_path / "models" / "guard_v2.json")
+    save_record(RunRecord(prompt_sha256="p" * 64), tmp_path / "models" / f"{GUARD_RUN}.json")
     loads = []  # what from_record was asked for
 
     def run(rows=TRAIN_ROWS, *, wrong=(), misquoted=(), broken=()) -> tuple[int, str]:
@@ -506,7 +507,7 @@ def test_guard_check_counts_labels_and_quotes_by_script(check, tmp_path):
         "tr-a002-mixed 0.8808 quote_mismatch, tr-h001-gulf 0.8808 quote_mismatch"
     )
     [(record, adapter_dir, quote_from)] = check.loads
-    assert (record.prompt_sha256, adapter_dir, quote_from) == ("p" * 64, tmp_path / "models/guard_v2/adapter", 0.5)
+    assert (record.prompt_sha256, adapter_dir, quote_from) == ("p" * 64, tmp_path / f"models/{GUARD_RUN}/adapter", 0.5)
 
 
 def test_guard_check_passes_from_18_right_labels(check):

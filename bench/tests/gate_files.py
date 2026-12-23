@@ -12,6 +12,7 @@ from dir3_bench.guards.llm_guards import DECODE_SYSTEM, JUDGE_SYSTEM, DecodeAnsw
 from dir3_bench.guards.registry import BuildContext
 from dir3_bench.guards.score_file import ScoreHeader, ScoreRecord, append_score, text_sha256
 from dir3_bench.llm.client import CachedLLM, LLMResult
+from dir3_bench.paths import GUARD_RUN
 
 ADAPTER = "ad" * 32
 OTHER_ADAPTER = "0" * 64
@@ -24,7 +25,7 @@ class GateFiles:
 
     def __init__(self, folder: Path):
         self.scores_dir = folder / "results" / "guard"
-        self.record = folder / "models" / "guard_v2.json"
+        self.record = folder / "models" / f"{GUARD_RUN}.json"
         self.cutoffs = self.scores_dir / "cutoffs_v2.json"
         self.llm = CachedLLM(folder / "cache" / "llm", MODEL)
         self.llm.cache_dir.mkdir(parents=True)

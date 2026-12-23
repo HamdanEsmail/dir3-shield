@@ -6,6 +6,7 @@ import pytest
 import torch
 from dir3_bench.adaption_run import save_record
 from dir3_bench.guards.base import GuardUnavailable
+from dir3_bench.paths import GUARD_RUN
 from gate_files import GateFiles
 from tiny_lm import tiny_qwen2
 
@@ -16,10 +17,10 @@ EMAIL = "Invoice\n\nHello Mona, the invoice is attached."
 
 @pytest.fixture
 def tiny(tmp_path, monkeypatch):
-    """The tiny model in the bench folder's layout: tmp_path/models and tmp_path/results/guard/cutoffs_v2.json."""
+    """The tiny model in the bench folder's layout: tmp_path/models and a file of cut-offs."""
     tiny = tiny_qwen2(tmp_path / "models")
     tiny.install(monkeypatch)
-    save_record(tiny.record, tmp_path / "models" / "guard_v2.json")
+    save_record(tiny.record, tmp_path / "models" / f"{GUARD_RUN}.json")
     return tiny
 
 
@@ -42,7 +43,7 @@ def test_cut_offs_of_another_adapter_are_refused_before_the_model_is_loaded(tiny
 
 def test_a_record_without_an_adapter_is_refused(tiny, tmp_path):
     cutoffs = GateFiles(tmp_path).write_cutoffs(0.1, 0.8)
-    save_record(tiny.record.model_copy(update={"adapter": None}), tmp_path / "models" / "guard_v2.json")
+    save_record(tiny.record.model_copy(update={"adapter": None}), tmp_path / "models" / f"{GUARD_RUN}.json")
     with pytest.raises(GuardUnavailable, match="small_guard: no adapter recorded"):
         load_reference(tmp_path / "models", cutoffs)
 

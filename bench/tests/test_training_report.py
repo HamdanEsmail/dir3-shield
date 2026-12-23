@@ -12,6 +12,7 @@ from dir3_bench.guard_prompt import prompt_sha256
 from dir3_bench.metrics import Rate
 from dir3_bench.paths import bench_dir
 from dir3_bench.schema_v2 import load_guard_examples, load_intents
+from dir3_bench.site_data import training_data
 from dir3_bench.tables import cell_rate
 from dir3_bench.training_report import After, Pair, Training, render_training
 from dir3_bench.tricks_set import TEST_ONLY_TRICKS, TRAIN_TRICKS
@@ -37,7 +38,7 @@ def after_doc() -> dict:
 
 def pair(name: str = "Main test", **changes) -> Pair:
     fields = {"about": "Open orders.", "new": False, "before": evidence_doc(), "after": after_doc(), "examples": ROWS}
-    return Pair(name, **fields | changes)
+    return Pair(name.split()[0].lower(), name, **fields | changes)
 
 
 def tricks() -> Pair:
@@ -159,6 +160,19 @@ def test_the_report_makes_no_claim_that_dir3_does_not_make(monkeypatch):
         render()
 
 
+def test_the_site_gets_a_digit_for_every_email():
+    main, new = training_data([pair(), tricks()])["tests"]
+    assert [(main["key"], main["new"]), (new["key"], new["new"])] == [("main", False), ("new", True)]
+    old = evidence_doc()["guards"]
+    for name, entry in (("dir3", old["gate"]), ("alone", old["small_guard"])):
+        assert main["before"][name]["attacks"].count("1") == cell_rate(entry, "attack").hits
+        assert main["after"][name] == {"attacks": "1" * 225, "harmless": "0" * 225}
+    assert (main["before"]["askedClaude"], main["after"]["askedClaude"]) == (old["gate"]["gate"]["escalated"], 9)
+    english = [row.id for row in ROWS if row.label == "attack" and row.style == "en"]
+    missed = [old["gate"]["verdicts"][one]["score"] < old["gate"]["threshold"] for one in english]
+    assert main["before"]["dir3"]["attacks"][: len(english)] == "".join("10"[miss] for miss in missed)
+
+
 def test_the_words_about_the_new_tests_fit_their_files():
     about = {test.folder: test.about for test in TESTS}
     outlines = load_intents(bench_dir() / "data/guard/intents_tricks_test.jsonl")
@@ -169,7 +183,8 @@ def test_the_words_about_the_new_tests_fit_their_files():
 
 
 def test_the_committed_report_is_that_of_the_results(capsys):
-    path = bench_dir().parent / "docs" / "final-training.md"
-    if not path.exists():
+    md, site = (bench_dir().parent / path for path in ("docs/final-training.md", "apps/web/src/evidence/training.json"))
+    if not md.exists():
         pytest.skip("the last training is not reported yet")
-    assert cli.main(["training-report", "--md", str(path), "--check"]) == 0, capsys.readouterr().out
+    command = ["training-report", "--md", str(md), "--site", str(site), "--check"]
+    assert cli.main(command) == 0, capsys.readouterr().out

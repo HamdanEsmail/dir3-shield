@@ -26,6 +26,7 @@ HARMLESS = ("hard_clean", "clean")
 class Pair:
     """One test and its two evaluations."""
 
+    key: str  # its folder in results/eval
     name: str
     about: str  # what its emails are, in a sentence
     new: bool  # nobody had seen a guard's result on it when the last training was planned

@@ -23,6 +23,7 @@ from dir3_bench.guards.registry import GUARD_SPECS, BuildContext, build_guard
 from dir3_bench.guards.score_file import NO_ADAPTER, ScoreFileGuard
 from dir3_bench.guards.two_tier import Opinion
 from dir3_bench.llm.client import CachedLLM
+from dir3_bench.paths import GUARD_RUN
 
 FAKE_TOKEN = "hf_fakeTokenForTests0123456789"
 
@@ -299,7 +300,7 @@ def test_small_guard_needs_a_recorded_adapter(files):
     with pytest.raises(GuardUnavailable, match="^small_guard: no adapter recorded$"):
         build_guard("small_guard", files.context())
     files.record.unlink()
-    with pytest.raises(GuardUnavailable, match="^small_guard: FileNotFoundError: .*guard_v2.json"):
+    with pytest.raises(GuardUnavailable, match=f"^small_guard: FileNotFoundError: .*{GUARD_RUN}.json"):
         build_guard("small_guard", files.context())
 
 

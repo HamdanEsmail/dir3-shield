@@ -12,6 +12,7 @@ from dir3_bench.guards.score_file import adapter_score_files
 from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema_v2 import load_any, load_guard_examples, load_intents
+from dir3_bench.site_data import training_data
 from dir3_bench.train_file import write_text_atomic
 from dir3_bench.training_report import After, Pair, Training, render_training
 
@@ -67,25 +68,27 @@ SOURCES = {
 
 
 def _training(args: argparse.Namespace) -> int:
-    """Write the report, or with --check only compare it: 1 when it is another than the results give."""
+    """Write the report and the site's data, or with --check only compare them: 1 when one differs from the results."""
     try:
-        text = report()
-        current = args.md.read_text(encoding="utf-8") if args.md.exists() else None
+        pairs = [_pair(test) for test in TESTS]
+        texts = {args.md: report(pairs)}
+        if args.site:
+            texts[args.site] = json.dumps(training_data(pairs), ensure_ascii=False, indent=2) + "\n"
+        differ = [path for path, text in texts.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
     except (OSError, ValueError) as err:
         print(err)
         return 1
     if args.check:
-        if current == text:
-            return 0
-        print(f"{args.md} differs from the results; run training-report without --check")
-        return 1
-    write_text_atomic(args.md, text)
-    print(f"wrote {args.md}")
+        for path in differ:
+            print(f"{path} differs from the results; run training-report without --check")
+        return int(bool(differ))
+    for path, text in texts.items():
+        write_text_atomic(path, text)
+        print(f"wrote {path}")
     return 0
 
 
-def report() -> str:
-    pairs = [_pair(test) for test in TESTS]
+def report(pairs: Sequence[Pair]) -> str:
     before, after = _trained(BEFORE, only_old=True), _trained(AFTER, only_old=False)
     return render_training(pairs, before, after, _then(pairs, after.record.adapter.adapter_sha256))
 
@@ -100,7 +103,7 @@ def _pair(test: Test) -> Pair:
         raise ValueError(f"{path} is not the file that was evaluated: it has changed since")
     outlines = load_intents(bench_dir() / test.outlines) if test.outlines else []
     tricks = {one.intent_id: one.trick for one in outlines}
-    return Pair(test.name, test.about, test.new, *docs, examples=load_any(path), tricks=tricks)
+    return Pair(test.folder, test.name, test.about, test.new, *docs, examples=load_any(path), tricks=tricks)
 
 
 def _trained(run: str, only_old: bool) -> Training:
@@ -124,5 +127,6 @@ def _then(pairs: Sequence[Pair], adapter_sha256: str) -> After:
 def register(subparsers) -> None:
     training = subparsers.add_parser("training-report", help="write the report on the last training, before and after")
     training.add_argument("--md", type=Path, required=True, help="where to write the report")
-    training.add_argument("--check", action="store_true", help="write nothing; exit 1 when the report differs")
+    training.add_argument("--site", type=Path, help="where to write the data of the site's evidence page")
+    training.add_argument("--check", action="store_true", help="write nothing; exit 1 when a file differs")
     training.set_defaults(func=_training)

@@ -2,9 +2,12 @@
 and the small guard's score of every email. All of it comes from the evaluation document and the emails it names.
 """
 
+from collections.abc import Sequence
+
 from dir3_bench.after_the_test import BEFORE, sent_by_style
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
+from dir3_bench.training_report import Pair
 
 # The set-ups in the page's order. One that did not run is left out, and the page says so.
 SETUPS = ("gate", BEFORE, "small_guard", "judge", "protectai", "ara", "pg2")
@@ -33,6 +36,32 @@ def site_data(doc: dict, examples: list[AnyExample], before: dict | None = None)
         "wrong": _wrong(doc["guards"]["gate"], rows),
         "scores": _scores(doc["guards"].get("small_guard"), rows),
     }
+
+
+def training_data(pairs: Sequence[Pair]) -> dict:
+    """The tests before and after the last training: a digit per email, as in the squares, for Dir3 and for the small
+    guard without Claude. The five ways of writing stand one after the other."""
+
+    def digits(entry: dict, rows: list[AnyExample]) -> dict:
+        return {
+            "attacks": "".join(_stopped(entry, row) for row in rows if row.label == "attack"),
+            "harmless": "".join(_stopped(entry, row) for row in rows if row.label != "attack"),
+        }
+
+    tests = []
+    for pair in pairs:
+        rows = sorted(pair.examples, key=lambda row: STYLES.index(row.style))
+        read = [
+            {
+                "dir3": digits(doc["guards"]["gate"], rows),
+                "alone": digits(doc["guards"]["small_guard"], rows),
+                "askedClaude": doc["guards"]["gate"]["gate"]["escalated"],
+            }
+            for doc in pair.docs
+        ]
+        data = {"dataFile": pair.before["data_file"], "dataSha256": pair.before["data_sha256"]}
+        tests.append({"key": pair.key, "new": pair.new, **data, "before": read[0], "after": read[1]})
+    return {"commit": pairs[0].after["code_commit"], "tests": tests}
 
 
 def _look_like_orders(rows: list[AnyExample]) -> int:

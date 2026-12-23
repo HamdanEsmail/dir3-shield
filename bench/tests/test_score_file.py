@@ -23,6 +23,7 @@ from dir3_bench.guards.score_file import (
     read_score_file,
 )
 from dir3_bench.guards.small_guard import SmallGuard
+from dir3_bench.paths import GUARD_RUN
 
 ADAPTER = "ad" * 32
 REFUSED = "scores file belongs to another adapter, data file, cut-offs or window size\n"
@@ -196,7 +197,7 @@ class Bench:
             tokenizer_source="adapter",
             downloaded_at="2026-12-22T09:30:00Z",
         )
-        save_record(RunRecord(prompt_sha256=prompt_sha256(), adapter=adapter), folder / "models" / "guard_v2.json")
+        save_record(RunRecord(prompt_sha256=prompt_sha256(), adapter=adapter), folder / "models" / f"{GUARD_RUN}.json")
         self.cutoffs = self.write_cutoffs()
         monkeypatch.setenv("DIR3_BENCH_DIR", str(folder))
         monkeypatch.setattr(SmallGuard, "from_record", classmethod(self.from_record))
@@ -398,7 +399,7 @@ def test_guard_score_stops_at_a_score_that_is_not_finite_and_goes_on_later(bench
 
 def test_guard_score_without_adapter_needs_no_record_and_no_cutoffs(bench, tmp_path):
     """The model before the training. Nothing about it is chosen on dev, so there are no cut-offs to wait for."""
-    (tmp_path / "models" / "guard_v2.json").unlink()
+    (tmp_path / "models" / f"{GUARD_RUN}.json").unlink()
     data, out = write_jsonl(TEST_ROWS[:3], tmp_path / "test.jsonl"), tmp_path / "base" / "scores.jsonl"
     code, printed = bench.run(data, out, "--without-adapter", cutoffs=False)
     assert (code, printed) == (
@@ -450,6 +451,6 @@ def test_guard_score_says_what_is_missing(bench, tmp_path, monkeypatch):
 
     monkeypatch.setattr(SmallGuard, "from_record", classmethod(refuse))
     assert bench.run(data, tmp_path / "s.jsonl") == (1, "small_guard: the adapter changes nothing\n")
-    save_record(RunRecord(prompt_sha256=prompt_sha256()), tmp_path / "models" / "guard_v2.json")
+    save_record(RunRecord(prompt_sha256=prompt_sha256()), tmp_path / "models" / f"{GUARD_RUN}.json")
     assert bench.run(data, tmp_path / "s.jsonl") == (1, "small_guard: no adapter recorded\n")
     assert not (tmp_path / "s.jsonl").exists()

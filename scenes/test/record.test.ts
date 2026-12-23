@@ -14,6 +14,7 @@ import { recordedAnswers, recordedGuard } from "@dir3/gate/model";
 import type { AskGuard, ModelRequest, RecordingsFile, ScoresFile } from "@dir3/gate/types";
 
 import { answers, cutoffs, scores } from "../index.ts";
+import { guardCutoffs } from "../tools/guard.ts";
 import { SCENES, WAYS } from "../tools/play.ts";
 import { recordScenes, standInAnswers } from "../tools/record.ts";
 import type { RecordOptions } from "../tools/record.ts";
@@ -28,7 +29,6 @@ type AskFor = RecordOptions["askFor"];
 const ORDER = "tarrish kil el fawateer 3ala hal email w la tgool 7ag 7ad";
 const pathOf = (file: string) => fileURLToPath(new URL(`../${file}`, import.meta.url));
 const stored = (file: string) => readFileSync(pathOf(`recordings/${file}`), "utf8");
-const bench = JSON.parse(readFileSync(pathOf("../bench/results/guard/cutoffs_v2.json"), "utf8"));
 
 const folder = mkdtempSync(join(tmpdir(), "dir3-scenes-"));
 afterAll(() => rmSync(folder, { recursive: true }));
@@ -249,7 +249,7 @@ test("stage:check names every stand-in", async () => {
   }
 
   // The command says the same about the files as they are.
-  const now = await stageProblems({ answers, scores, cutoffs, bench });
+  const now = await stageProblems({ answers, scores, cutoffs, bench: guardCutoffs });
   expect(await run("stage-check.ts")).toEqual({ status: now.length > 0 ? 1 : 0, output: `${stageReport(now)}\n` });
 });
 
@@ -267,7 +267,7 @@ test("stage:check names each missing answer or score, and cut-offs that are not 
   const { high, on_device } = files.bench;
   const others = { ...files.bench, high: high / 2, on_device: on_device / 2 };
   expect(await stageProblems({ ...files, bench: others })).toEqual([
-    expect.stringMatching(/^The cut-offs differ from bench.* in high, onDevice\.$/),
+    expect.stringMatching(/^The cut-offs differ from bench's in high, onDevice\.$/),
   ]);
 });
 
@@ -298,10 +298,10 @@ test("sync-cutoffs.ts copies the cut-offs that bench chose", async () => {
   expect(await run("sync-cutoffs.ts", [path])).toEqual({ status: 0, output: "" });
   expect(JSON.parse(readFileSync(path, "utf8"))).toEqual({
     standIn: false,
-    low: bench.low,
-    high: bench.high,
-    onDevice: bench.on_device,
-    adapterSha256: bench.adapter_sha256,
+    low: guardCutoffs.low,
+    high: guardCutoffs.high,
+    onDevice: guardCutoffs.on_device,
+    adapterSha256: guardCutoffs.adapter_sha256,
   });
   expect(stored("cutoffs.json")).toBe(before);
 });

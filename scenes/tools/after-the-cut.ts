@@ -12,9 +12,9 @@ import { pathToFileURL } from "node:url";
 import { type Reading, createGate } from "@dir3/gate/gate";
 import type { Cutoffs, GuardResult } from "@dir3/gate/types";
 
+import { GUARD } from "./guard.ts";
+
 const BENCH = new URL("../../bench/", import.meta.url);
-/** The training run of Dir3's small guard, GUARD_RUN in bench/src/dir3_bench/paths.py. */
-export const GUARD = "guard_v2";
 const TESTS = [
   { emails: "data/guard/test_v1.jsonl", results: `results/eval/test/${GUARD}/results.json` },
   { emails: "data/guard/test_repair_v1.jsonl", results: `results/eval/repair/${GUARD}/results.json` },

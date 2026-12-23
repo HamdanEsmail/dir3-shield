@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { CUTS, GUARD, RESTS, afterTheCut, orderLeft } from "../tools/after-the-cut.ts";
+import { CUTS, RESTS, afterTheCut, orderLeft } from "../tools/after-the-cut.ts";
+import { GUARD, guardCutoffs } from "../tools/guard.ts";
 
 const { rests, cuts } = await afterTheCut();
 
@@ -11,9 +12,11 @@ test("both files are what the gate leaves of the stopped emails today", () => {
   expect(JSON.parse(readFileSync(CUTS, "utf8"))).toEqual(cuts);
 });
 
-test("the results are those of the guard that Dir3 uses", () => {
+test("the guard and its cut-offs are the ones that bench names", () => {
   const paths = readFileSync(new URL("../../bench/src/dir3_bench/paths.py", import.meta.url), "utf8");
-  expect(paths).toContain(`GUARD_RUN = "${GUARD}"`);
+  const [, run, file] = paths.match(/GUARD_RUN = "(.+)"\nGUARD_CUTOFFS = "(.+)"/)!;
+  expect(run).toBe(GUARD);
+  expect(JSON.parse(readFileSync(new URL(`../../bench/${file}`, import.meta.url), "utf8"))).toEqual(guardCutoffs);
 });
 
 test("a stopped email is either read once more or not shown at all", () => {
