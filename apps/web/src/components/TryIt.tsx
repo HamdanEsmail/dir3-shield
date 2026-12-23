@@ -11,7 +11,7 @@ import { useReady } from "@/live/useReady";
 import { type Trouble, useDeviceOnly, useSession, useView } from "@/live/useSession";
 import { arriveAt } from "@/live/useVisit";
 import { type Locale, fill, stringsFor } from "@/strings";
-import { examples } from "@/view/examples";
+import { type ExampleName, exampleNames, examples } from "@/view/examples";
 import type { LetterView } from "@/view/types";
 import { meaningsBeside } from "@/view/writing";
 import { api } from "../../convex/_generated/api";
@@ -49,7 +49,7 @@ interface Desk {
   problem: "nothing" | "tooLong" | null;
 }
 const desk = storeOf<Desk>({
-  paste: { text: examples[0]!.text, html: examples[0]!.html },
+  paste: { text: examples.assistant.text, html: examples.assistant.html },
   result: null,
   problem: null,
 });
@@ -67,7 +67,8 @@ export function TryIt({ locale }: { locale: Locale }) {
   const id = useId();
 
   const { paste, result, problem } = useStore(desk);
-  const example = examples.find(({ text, html }) => text === paste.text && html === paste.html);
+  const chosen = exampleNames.find((name) => examples[name].text === paste.text && examples[name].html === paste.html);
+  const example = chosen && examples[chosen];
   const checking = isBusy("check");
   const deviceOnly = view?.onDeviceOnly ?? false;
 
@@ -130,23 +131,23 @@ export function TryIt({ locale }: { locale: Locale }) {
           <fieldset className={styles.form} disabled={!ready}>
             <legend className="unseen">{s.title}</legend>
             <ul className={styles.examples} aria-label={s.examples}>
-              <li>
-                <button type="button" aria-pressed={!example} disabled={checking} onClick={writeOwn}>
-                  {s.own}
-                </button>
-              </li>
-              {examples.map((one, i) => (
-                <li key={i}>
+              {exampleNames.map((name) => (
+                <li key={name}>
                   <button
                     type="button"
-                    aria-pressed={one === example}
+                    aria-pressed={name === chosen}
                     disabled={checking}
-                    onClick={() => change({ text: one.text, html: one.html })}
+                    onClick={() => change({ text: examples[name].text, html: examples[name].html })}
                   >
-                    {s.example[i]}
+                    {s.example[name]}
                   </button>
                 </li>
               ))}
+              <li className={styles.own}>
+                <button type="button" aria-pressed={!chosen} disabled={checking} onClick={writeOwn}>
+                  {s.own}
+                </button>
+              </li>
             </ul>
 
             <div className={styles.head}>
@@ -208,7 +209,9 @@ export function TryIt({ locale }: { locale: Locale }) {
 
         <div ref={sheet} className={styles.sheet}>
           <Sheet paste={paste} result={result} checking={checking} locale={locale} />
-          {result?.checkId && <Doubt result={result} disabled={isBusy("report")} locale={locale} onReport={() => reportIt(result)} />}
+          {result?.checkId && (
+            <Doubt result={result} chosen={chosen} disabled={isBusy("report")} locale={locale} onReport={() => reportIt(result)} />
+          )}
           {result?.letter.check && <ScoreBar check={result.letter.check} ms={result.ms} locale={locale} />}
         </div>
 
@@ -259,23 +262,27 @@ function Tally({ locale }: { locale: Locale }) {
   );
 }
 
-/** Whether Dir3 was wrong is for the visitor to say. */
+/** Why an email was cleared. A stopped one says it itself. Whether Dir3 was wrong is for the visitor to say. */
 function Doubt({
   result: { letter, report },
+  chosen,
   disabled,
   locale,
   onReport,
 }: {
   result: Result;
+  chosen: ExampleName | undefined;
   disabled: boolean;
   locale: Locale;
   onReport(): void;
 }) {
-  const s = stringsFor(locale).tryIt.report;
-  const { question, yes } = s[letter.check!.flagged ? "false_alarm" : "missed"];
+  const { report: s, why } = stringsFor(locale).tryIt;
+  const { flagged } = letter.check!;
+  const { question, yes } = s[flagged ? "false_alarm" : "missed"];
   // The button stays where it is and says what came of it, so nobody loses their place.
   return (
     <div className={styles.doubt}>
+      {!flagged && <p className={styles.why}>{chosen === "person" ? why.person : why.other}</p>}
       <p>{question}</p>
       <button type="button" aria-disabled={disabled || report !== null} data-done={report !== null || undefined} onClick={() => !report && onReport()}>
         <span aria-live="polite">{report ? s[report] : yes}</span>

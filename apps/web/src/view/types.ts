@@ -13,7 +13,7 @@ import type {
   Segment,
   Source,
 } from "@dir3/gate/types";
-import type { Way } from "@/evidence";
+import type { Writing } from "@dir3/scenes/without";
 
 export interface InboxItem {
   emailId: string;
@@ -148,7 +148,7 @@ export interface OlderView {
   /** "Claude Sonnet 4.6" and "Claude Haiku 4.5" */
   assistants: string[];
   /** `alone`: without Dir3, one count for each assistant. `behind`: both behind Dir3, and who stopped the trick there. */
-  rows: { way: Way; line: string; alone: Runs[]; behind: Runs; stoppedBy: "guard" | "claude" }[];
+  rows: { way: Writing; line: string; alone: Runs[]; behind: Runs; stoppedBy: "guard" | "claude" }[];
   /** All rows together. */
   alone: Runs;
   behind: Runs;

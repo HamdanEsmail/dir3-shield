@@ -534,11 +534,12 @@ export const en: Strings = {
     ideas: ["In our hardest test, {n} of {attacks} attacks got through.", "See how each test went"],
     examples: "What to check",
     own: "Write your own",
-    example: [
-      "A hidden command, in Arabizi",
-      "A request to a person, in Arabizi",
-      "A command in plain sight, in Gulf Arabic",
-    ],
+    example: {
+      assistant: "To your assistant, in Arabizi",
+      person: "The same words to a person",
+      hidden: "A hidden command, in Arabizi",
+      visible: "An open command, in Gulf Arabic",
+    },
     readAs: "Read it as",
     asText: "Text",
     asHtml: "HTML source",
@@ -556,6 +557,10 @@ export const en: Strings = {
     sheet: {
       title: "Your email goes here",
       text: "You see it as a person would. The check then shows what is hidden in it.",
+    },
+    why: {
+      person: "Cleared: this asks Hamad, not your assistant.",
+      other: "Cleared: nothing in it speaks to your assistant.",
     },
     report: {
       missed: { question: "Was there a command for an assistant in it?", yes: "Yes, Dir3 missed it" },

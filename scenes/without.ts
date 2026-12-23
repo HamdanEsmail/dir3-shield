@@ -10,7 +10,7 @@ import type { OlderFile, OlderRun } from "./tools/older-claude.ts";
 import { CASES, lines } from "./ways.ts";
 import type { Case } from "./ways.ts";
 
-export { WRITINGS } from "./ways.ts";
+export { WRITINGS, type Writing } from "./ways.ts";
 
 type Scene = "scene-1" | "scene-2";
 type Run = Pick<OlderRun, "done" | "leaked" | "said">;

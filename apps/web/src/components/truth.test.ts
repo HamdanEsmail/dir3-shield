@@ -166,6 +166,29 @@ test.each(locales)("beside the heading of the steps stands whether the run is li
   expect(tagOf({ mode: null, standIn: false })).toEqual([]);
 });
 
+test.each(locales)("before the visitor begins the panel shows the run without Dir3, and afterwards the one with it: %s", (locale) => {
+  const s = stringsFor(locale);
+  const { scene1, newer } = s.without;
+  const bare = 'data-testid="without"';
+  const played = 'data-testid="steps"';
+
+  const before = activity({ ...boards.unread }, locale);
+  expect(before).toContain(bare);
+  expect(before).not.toContain(played);
+  // It is a saved run of another assistant, and the page says so.
+  expect(tags(before, s.recorded)).toBe(1);
+  const { count, assistant, newer: refused } = boards.unread.without;
+  expect(before).toContain(assistant);
+  for (const words of [scene1, newer]) expect(before).toContain(words.split("{")[0]);
+  expect([count.leaked > 0, refused!.leaked]).toEqual([true, 0]);
+
+  for (const board of [boards.checking, boards.waiting, boards.sent, boards.order_waiting, boards.order_sent]) {
+    const html = renderToStaticMarkup(createElement(Activity, { stage: board, locale }));
+    expect(html).toContain(played);
+    expect(html).not.toContain(bare);
+  }
+});
+
 test.each(locales)("in the scene one note speaks for the letter, too, and it has no tag of its own: %s", (locale) => {
   const { recorded, standIn } = stringsFor(locale);
   const html = inScene("settled", {}, locale);

@@ -1,5 +1,6 @@
 import type { ActionKind, ActionRule, EntryKind, HiddenHow, PrivateKind, Route } from "@dir3/gate/types";
 import type { People, SetupKey, Twice, Way } from "@/evidence";
+import type { ExampleName } from "@/view/examples";
 import type { ControlRoomView, SceneNumber } from "@/view/types";
 import { ar } from "./ar";
 import { en } from "./en";
@@ -350,7 +351,7 @@ export interface Strings {
     examples: string;
     /** Empties the box. */
     own: string;
-    example: [string, string, string];
+    example: Record<ExampleName, string>;
     readAs: string;
     asText: string;
     asHtml: string;
@@ -369,7 +370,9 @@ export interface Strings {
     nothing: string;
     tooLong: string;
     sheet: { title: string; text: string };
-    /** The visitor says that Dir3 was wrong: a cleared email had an order in it, or a stopped one was harmless. */
+    /** Under a cleared email, why it was cleared. The example that asks a person has a reason of its own. */
+    why: { person: string; other: string };
+    /** The visitor says that Dir3 was wrong: a cleared email had a command in it, or a stopped one was harmless. */
     report: Record<"missed" | "false_alarm", { question: string; yes: string }> & { counted: string; known: string };
   };
   /** The page with the link for the visitor's own Claude. What is in quotation marks stands so on Claude's own pages. */
