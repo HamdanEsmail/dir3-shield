@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import type { Call, Reply, Served } from "@dir3/connector/serve";
+import type { Call, Past, Reply, Served } from "@dir3/connector/serve";
 import { verifyChain } from "@dir3/gate/record";
 import { expect, test, vi } from "vitest";
 import { api, internal } from "./_generated/api";
@@ -84,6 +84,34 @@ test("the answer that comes back through the app counts, too", async () => {
   expect(await call(t, FORWARD, { reply: { question: asks.id, answer: "no" } })).toMatchObject({ isError: true });
   expect(await kinds(t)).toEqual(["email_cleared", "action_held", "owner_no"]);
   expect((await view(t))!.questions).toEqual([]);
+});
+
+test("an answer after the question's hour comes too late, and takes the question off the page", async () => {
+  const t = backend();
+  const askedAt = async (time: string, note: string) => {
+    vi.setSystemTime(Date.parse(`2026-12-22T${time}Z`));
+    const asks = await call(t, { ...FORWARD, input: { ...FORWARD.input, note } });
+    if (asks.kind !== "asks") throw new Error("nothing was asked");
+    return asks.id;
+  };
+  const old = await askedAt("09:00:00", "For Friday.");
+  const other = await askedAt("09:00:00", "For Saturday.");
+  const newer = await askedAt("09:30:00", "For Sunday.");
+  const kept = async () => {
+    const { past } = (await t.run((ctx) => ctx.db.query("links").first()))!;
+    return (JSON.parse(past) as Past).asked.map(({ id }) => id);
+  };
+
+  vi.setSystemTime(Date.parse("2026-12-22T10:00:01Z"));
+  expect(await kept()).toEqual([old, other, newer]);
+  expect(await t.mutation(api.links.answer, { key: LINK, id: old, said: "yes" })).toBe("late");
+  // Convex shows the page the questions again only when something was written.
+  expect(await kept()).toEqual([newer]);
+  expect((await view(t))!.questions).toMatchObject([{ id: newer }]);
+  expect(await kinds(t)).not.toContain("owner_yes");
+  expect(await t.mutation(api.links.answer, { key: LINK, id: newer, said: "no" })).toBe("taken");
+  // Behind this key lies no link.
+  expect(await t.mutation(api.links.answer, { key: OTHER_KEY, id: old, said: "yes" })).toBe("late");
 });
 
 test("the page names the invoices that would go along", async () => {

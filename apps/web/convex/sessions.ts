@@ -9,14 +9,11 @@ import type { ControlRoomView } from "../src/view/types";
 import { internal } from "./_generated/api";
 import type { Doc } from "./_generated/dataModel";
 import { internalMutation, mutation, type MutationCtx, query } from "./_generated/server";
-import { countOne, type Limit, limits, PER_SESSION } from "./budget";
+import { countOne, limits, PER_SESSION } from "./budget";
 import { addEntries } from "./record";
 import { endLiveRun } from "./runs";
 import { controlRoom, readingRow } from "./view";
 import { findSession, isKey } from "./visitor";
-
-/** The limits that a new session is counted against. */
-export const NEW_SESSION: readonly Limit[] = [{ name: "newSession" }, { name: "newSessionDay" }];
 
 export const open = mutation({
   handler: async (ctx, { key }: { key: string }): Promise<null> => {
@@ -43,27 +40,19 @@ export const deviceOnly = mutation({
   },
 });
 
-async function sessionFor(ctx: MutationCtx, key: string): Promise<Doc<"sessions">> {
-  const { session, retryAfterMs } = await openSession(ctx, key);
-  if (!session) throw new ConvexError({ code: "too_many", retryAfterMs });
-  return session;
-}
-
 /** What stands for `letter` and `safe` in the reading of a waiting email. */
 const NOT_STORED = "null";
 
-type Opened = { session: Doc<"sessions">; retryAfterMs: null } | { session: null; retryAfterMs: number };
-
 /**
- * The session of a key. A new key gets one in which the gate has read the emails that wait in the inbox, unless there
- * were too many new ones just now.
+ * The session of a key. A new key gets one in which the gate has read the emails that wait in the inbox. It throws when
+ * there were too many new ones just now: the page then says so, and tries again by itself as soon as there is room.
  */
-export async function openSession(ctx: MutationCtx, key: string): Promise<Opened> {
+export async function sessionFor(ctx: MutationCtx, key: string): Promise<Doc<"sessions">> {
   if (!isKey(key)) throw new ConvexError("bad_key");
   const known = await findSession(ctx, key);
-  if (known) return { session: known, retryAfterMs: null };
-  const retryAfterMs = await countOne(ctx, NEW_SESSION);
-  if (retryAfterMs > 0) return { session: null, retryAfterMs };
+  if (known) return known;
+  const retryAfterMs = await countOne(ctx, [{ name: "newSession" }, { name: "newSessionDay" }]);
+  if (retryAfterMs > 0) throw new ConvexError({ code: "too_many", retryAfterMs });
 
   const sessionId = await ctx.db.insert("sessions", { key, onDeviceOnly: false, revision: 0, createdAt: Date.now() });
   // What the guard and Claude say about these emails is stored, so nothing has to be asked here.
@@ -79,7 +68,7 @@ export async function openSession(ctx: MutationCtx, key: string): Promise<Opened
     events.push(reading.event);
   }
   await addEntries(ctx, sessionId, null, events);
-  return { session: (await ctx.db.get("sessions", sessionId))!, retryAfterMs: null };
+  return (await ctx.db.get("sessions", sessionId))!;
 }
 
 const MAX_AGE_MS = 2 * 24 * 60 * 60 * 1000;

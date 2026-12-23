@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import type { Question as Asked } from "@dir3/connector/words";
 import { useCopy } from "@/live/useCopy";
 import { useLink } from "@/live/useLink";
@@ -11,6 +11,7 @@ import type { Names } from "@/view/chain";
 import { type Row, rowsOf } from "@/view/link";
 import { isAnswer } from "@/view/steps";
 import { clockWithSeconds } from "@/view/time";
+import type { LinkView } from "@/view/types";
 import styles from "./InClaude.module.css";
 import { Sign } from "./Mark";
 import { Page } from "./Page";
@@ -37,19 +38,27 @@ export function InClaude({ locale, names, example }: { locale: Locale; names: Na
   const address = key ? `${location.origin}/${locale}/mcp/${key}` : undefined;
 
   const rows = view ? rowsOf(view, names, locale) : [];
+  const isFresh = rows.length === 0;
+  const newest = rows[0]?.entry.n ?? 0;
   const question = view?.questions[0] ?? null;
-  // What became of the answer that was given on this page, until something else happens.
-  const [came, setCame] = useState<"taken" | "late" | null>(null);
-  const word = came === "late" ? all.desk.late : came && rows[0] && isAnswer(rows[0].entry) ? s.again : null;
 
-  // A question that is answered here takes its buttons with it, and the focus.
+  // What became of the answer that was given on this page, and the newest step at that time. It is said until something
+  // else happens: another step, or another question.
+  const [came, setCame] = useState<{ how: "taken" | "late"; to: string; at: number | null } | null>(null);
+  if (came?.at === null) setCame({ ...came, at: newest });
+  const isNews = came?.at === newest && (question === null || question.id === came.to);
+  const word = isNews && (came.how === "late" ? all.desk.late : s.again);
+
+  // An answer takes its buttons with it, "Start over" goes with its press, and the focus with them. It goes on from the
+  // next question, or from the list.
   const heading = useRef<HTMLHeadingElement>(null);
-  const isAnswered = useRef(false);
+  const pressed = useRef(false);
   useEffect(() => {
-    if (question || !isAnswered.current) return;
-    isAnswered.current = false;
-    if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
-  }, [question]);
+    if (!pressed.current) return;
+    pressed.current = false;
+    if (document.activeElement !== document.body) return;
+    (document.getElementById("question") ?? heading.current)?.focus({ preventScroll: true });
+  }, [question?.id, isFresh]);
 
   return (
     <Page session={session} broken={broken} locale={locale}>
@@ -67,7 +76,7 @@ export function InClaude({ locale, names, example }: { locale: Locale; names: Na
               <p className={styles.byHand}>{s.add.byHand}</p>
               <ToPaste text={address} locale={locale} data-testid="address" />
             </Step>
-            <Step n={2} isDone={rows.length > 0} title={s.ask.title} locale={locale}>
+            <Step n={2} isDone={!isFresh} title={s.ask.title} locale={locale}>
               <ul className={styles.prompts}>
                 {s.ask.prompts.map((prompt) => (
                   <Prompt key={prompt.say} {...prompt} locale={locale} />
@@ -91,40 +100,44 @@ export function InClaude({ locale, names, example }: { locale: Locale; names: Na
                 locale={locale}
                 busy={session.isBusy("answer")}
                 onAnswer={(id, said) => {
-                  isAnswered.current = true;
-                  answer(id, said, setCame);
+                  pressed.current = true;
+                  answer(id, said, (how) => setCame({ how, to: id, at: null }));
                 }}
               />
             </section>
           )}
           <div className={styles.sheet}>
             <Paper data-testid="sheet">
-              <Line isConnected={Boolean(view)} locale={locale} />
+              <Line view={view} locale={locale} />
               <h2 ref={heading} tabIndex={-1} className={styles.heading}>
                 {s.sheet.title}
               </h2>
               <p role="status" className={styles.word}>
                 {word}
               </p>
-              {rows.length === 0 && (
-                <div className={styles.nothing}>
+              {isFresh && (
+                // Before the server has answered, nobody knows whether an app has come. So the page says neither.
+                <div className={styles.nothing} data-waits={view === undefined || undefined}>
                   <p>{view ? s.sheet.ready : s.sheet.nothing}</p>
                   <Example question={example} text={s.sheet.example} />
                 </div>
               )}
               <Rows rows={rows} isHere={view !== undefined} locale={locale} />
-              {rows.length > 0 && (
-                <button
-                  type="button"
-                  className={styles.over}
-                  disabled={session.isBusy("startOver")}
-                  onClick={() => {
-                    setCame(null);
-                    startOver();
-                  }}
-                >
-                  {s.sheet.startOver}
-                </button>
+              {!isFresh && (
+                <div className={styles.under}>
+                  <button
+                    type="button"
+                    disabled={session.isBusy("startOver")}
+                    onClick={() => {
+                      pressed.current = true;
+                      setCame(null);
+                      startOver();
+                    }}
+                  >
+                    {s.sheet.startOver}
+                  </button>
+                  <p>{all.recordPage.times}</p>
+                </div>
               )}
             </Paper>
           </div>
@@ -181,68 +194,82 @@ function Step({
   );
 }
 
-/** Something to tell Claude. The whole of it is the button that copies it. */
+/** Something to tell Claude. */
 function Prompt({ say, what, locale }: { say: string; what: string; locale: Locale }) {
-  const { page } = stringsFor(locale);
-  const { came, copy } = useCopy(say);
   return (
     <li>
-      <button type="button" onClick={copy}>
-        <span>{say}</span>
-        <span className={styles.copy} aria-live="polite">
-          {came === "copied" ? page.copied : page.copy}
-        </span>
-      </button>
-      <p>{came === "byHand" ? page.byHand : what}</p>
+      <ToCopy text={say} locale={locale}>
+        {say}
+      </ToCopy>
+      <p>{what}</p>
     </li>
   );
 }
 
-/** One line to paste somewhere else. A press on it marks all of it, for a browser that copies nothing. */
+/** One line to paste somewhere else. */
 function ToPaste({ text, locale, ...rest }: { text: string | undefined; locale: Locale; "data-testid"?: string }) {
+  return (
+    <ToCopy text={text} dir="ltr" locale={locale} {...rest}>
+      {/* A line may end after the site, not at the hyphen in its name. */}
+      {text?.split(/(https?:\/\/[^/]+)/).map((part, at) =>
+        at === 1 ? (
+          <Fragment key="site">
+            <span className={styles.site}>{part}</span>
+            <wbr />
+          </Fragment>
+        ) : (
+          part
+        ),
+      )}
+    </ToCopy>
+  );
+}
+
+/** A text and the button that copies it. A press on the text marks all of it, for a browser that copies nothing. */
+function ToCopy({
+  text,
+  locale,
+  children,
+  ...rest
+}: {
+  text: string | undefined;
+  dir?: "ltr";
+  locale: Locale;
+  children: ReactNode;
+  "data-testid"?: string;
+}) {
   const { page } = stringsFor(locale);
   const { came, copy } = useCopy(text);
+  const id = useId();
   return (
     <>
       <div className={styles.paste}>
-        <p dir="ltr" {...rest}>
-          {/* A line may end after the site, not at the hyphen in its name. */}
-          {text?.split(/(https?:\/\/[^/]+)/).map((part, at) =>
-            at === 1 ? (
-              <Fragment key="site">
-                <span className={styles.site}>{part}</span>
-                <wbr />
-              </Fragment>
-            ) : (
-              part
-            ),
-          )}
+        <p id={id} {...rest}>
+          {children}
         </p>
-        <button type="button" className={styles.copy} disabled={!text} onClick={copy}>
-          <span aria-live="polite">{came === "copied" ? page.copied : page.copy}</span>
+        <button type="button" disabled={!text} aria-describedby={id} onClick={copy}>
+          {came === "copied" ? page.copied : page.copy}
         </button>
       </div>
-      {came === "byHand" && (
-        <p role="status" className={styles.aside}>
-          {page.byHand}
-        </p>
-      )}
+      <p role="status" className={came === "byHand" ? styles.aside : "unseen"}>
+        {came && page[came]}
+      </p>
     </>
   );
 }
 
 /** From the mailbox through Dir3 to the visitor's Claude. The last part of the line closes when the app has come. */
-function Line({ isConnected, locale }: { isConnected: boolean; locale: Locale }) {
+function Line({ view, locale }: { view: LinkView | null | undefined; locale: Locale }) {
   const { mailbox, own, waiting, connected } = stringsFor(locale).claude.sheet;
   return (
-    <div className={styles.line} data-connected={isConnected || undefined}>
+    <div className={styles.line} data-connected={view ? "" : undefined}>
       <span>{mailbox}</span>
       <span className={styles.rail} />
       <Word />
       <span className={styles.rail} data-own="" />
       <span className={styles.own}>
         {own}
-        <span role="status">{isConnected ? connected : waiting}</span>
+        <span role="status">{view === undefined ? "\u00a0" : view ? connected : waiting}</span>
       </span>
     </div>
   );

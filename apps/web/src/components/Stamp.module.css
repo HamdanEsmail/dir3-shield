@@ -42,6 +42,11 @@
   text-anchor: middle;
 }
 
+/* On a small stamp nobody could read the name, and Dir3 stands over the sheet anyway. */
+.stamp :is(.name, path[role]) {
+  visibility: var(--stamp-name, visible);
+}
+
 /* It ends where the Arabic name begins; the two together stand in the middle. */
 .stamp .name {
   font-size: 14px;
@@ -61,7 +66,7 @@
 }
 
 .stamp .date {
-  font-size: 14px;
+  font-size: var(--stamp-date, 14px);
   font-weight: 500;
   letter-spacing: 0.6px;
 }

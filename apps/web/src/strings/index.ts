@@ -439,6 +439,7 @@ export interface Strings {
       published: string;
       publishedNote: string;
       parts: string;
+      partsNote: string;
     };
     ways: Record<Way, string>;
     /** `cost` has the slot {usd}. Only what Claude is paid counts in it. */
@@ -484,10 +485,13 @@ export interface Strings {
       in: string;
       held: string;
       past: string;
+      /** How we know what the rules do. */
+      noted: string;
     };
     cost: { title: string; text: string };
     limits: { title: string; points: string[] };
-    again: { title: string; text: string; mark: string };
+    /** {repository} is the place of the words of `repository`: a link, once everybody may open it. */
+    again: { title: string; text: string; repository: string; mark: string };
   };
 }
 

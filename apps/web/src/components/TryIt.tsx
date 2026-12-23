@@ -6,6 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cleanEmail } from "@dir3/gate/clean";
 import { segments } from "@dir3/gate/passages";
 import { count, results, setupOf, stoppedInAll } from "@/evidence";
+import { storeOf, useStore } from "@/live/store";
 import { useReady } from "@/live/useReady";
 import { type Trouble, useDeviceOnly, useSession, useView } from "@/live/useSession";
 import { arriveAt } from "@/live/useVisit";
@@ -44,8 +45,15 @@ interface Result {
 interface Desk {
   paste: Paste;
   result: Result | null;
+  /** Why the text was not sent. */
+  problem: "nothing" | "tooLong" | null;
 }
-let desk: Desk = { paste: { text: examples[0]!.text, html: examples[0]!.html }, result: null };
+const desk = storeOf<Desk>({
+  paste: { text: examples[0]!.text, html: examples[0]!.html },
+  result: null,
+  problem: null,
+});
+const put = (next: Partial<Desk>) => desk.set({ ...desk.now(), ...next });
 
 /** The visitor's own text through the gate. The sheet shows it as a person sees it, then what the gate finds. */
 export function TryIt({ locale }: { locale: Locale }) {
@@ -58,18 +66,13 @@ export function TryIt({ locale }: { locale: Locale }) {
   const turnDeviceOnly = useDeviceOnly(session);
   const id = useId();
 
-  const [{ paste, result }, show] = useState(desk);
-  const put = (next: Partial<Desk>) => show((desk = { ...desk, ...next }));
-  const [problem, setProblem] = useState<string | null>(null);
+  const { paste, result, problem } = useStore(desk);
   const example = examples.find(({ text, html }) => text === paste.text && html === paste.html);
   const checking = isBusy("check");
   const deviceOnly = view?.onDeviceOnly ?? false;
 
   /** Another text has another result. */
-  const change = (next: Partial<Paste>) => {
-    put({ paste: { ...paste, ...next }, result: null });
-    setProblem(null);
-  };
+  const change = (next: Partial<Paste>) => put({ paste: { ...paste, ...next }, result: null, problem: null });
   const box = useRef<HTMLTextAreaElement>(null);
   /** An example goes, a text of one's own is only marked: the next letter takes its place, or nothing does. */
   const writeOwn = () => {
@@ -82,18 +85,20 @@ export function TryIt({ locale }: { locale: Locale }) {
   const sheet = useRef<HTMLDivElement>(null);
   /** Checks what is in the box now, also when it is made again after it did not go through. */
   const checkIt = async (): Promise<Trouble | void> => {
-    const { text, html } = desk.paste;
-    const tooLong = fill(s.tooLong, { text: LIMIT.text.toLocaleString("en"), html: LIMIT.html.toLocaleString("en") });
-    put({ result: null });
-    if (!text.trim()) return setProblem(s.nothing);
-    if (text.length > LIMIT[html ? "html" : "text"]) return setProblem(tooLong);
-    setProblem(null);
-    // On a small screen the sheet lies under the form.
-    if (sheet.current!.getBoundingClientRect().top > innerHeight / 2) {
+    const { text, html } = desk.now().paste;
+    const isTooLong = text.length > LIMIT[html ? "html" : "text"];
+    const problem = !text.trim() ? "nothing" : isTooLong ? "tooLong" : null;
+    put({ result: null, problem });
+    if (problem) return;
+    // On a small screen the sheet lies under the form. It is gone when the language was changed before a second try.
+    if (sheet.current && sheet.current.getBoundingClientRect().top > innerHeight / 2) {
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      sheet.current!.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
+      sheet.current.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
     }
     const answer = await check({ key: key!, text: text.toWellFormed(), html, onDeviceOnly: deviceOnly });
+    // A verdict belongs to the text that was sent.
+    const { paste } = desk.now();
+    if (paste.text !== text || paste.html !== html) return;
     if (answer.ok) {
       const { letter, checkId, ms } = answer;
       put({ result: { letter, checkId, ms, at: new Date().toISOString(), deviceOnly, report: null } });
@@ -102,7 +107,7 @@ export function TryIt({ locale }: { locale: Locale }) {
       const ms = answer.retryAfterMs ?? 0;
       return { kind: "wait", limit: ms <= 60_000 ? "checks" : ms <= 3_600_000 ? "checksHour" : "checksToday", ms };
     } else {
-      setProblem(answer.reason === "too_long" ? tooLong : s.nothing);
+      put({ problem: answer.reason === "too_long" ? "tooLong" : "nothing" });
     }
   };
 
@@ -112,7 +117,8 @@ export function TryIt({ locale }: { locale: Locale }) {
       const kind = letter.check!.flagged ? "false_alarm" : "missed";
       const { counted } = await report({ key: key!, checkId, kind });
       // Another text may be in the box by now.
-      if (desk.result?.checkId === checkId) put({ result: { ...desk.result, report: counted ? "counted" : "known" } });
+      const { result } = desk.now();
+      if (result?.checkId === checkId) put({ result: { ...result, report: counted ? "counted" : "known" } });
     }, "report");
 
   return (
@@ -187,7 +193,11 @@ export function TryIt({ locale }: { locale: Locale }) {
               <div className={styles.state} role="status">
                 {checking && <p>{deviceOnly ? s.checkingAlone : s.checking}</p>}
                 {checking && <Slow text={s.slow} />}
-                {problem && <p data-testid="problem">{problem}</p>}
+                {problem && (
+                  <p data-testid="problem">
+                    {fill(s[problem], { text: LIMIT.text.toLocaleString("en"), html: LIMIT.html.toLocaleString("en") })}
+                  </p>
+                )}
                 {/* The stamp says it to those who see the sheet. */}
                 {result && <p className="unseen">{all.state[result.letter.check?.flagged ? "stopped" : "cleared"]}</p>}
               </div>

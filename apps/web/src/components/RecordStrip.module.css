@@ -59,6 +59,12 @@
   color: var(--soft);
 }
 
+.times {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--soft);
+}
+
 /* In a wide place the chain lies on its side. */
 @container (width > 640px) {
   .record ol {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, type ReactNode, useId } from "react";
+import { Fragment, type ReactNode, type RefObject, useId } from "react";
 import { type Locale, fill, listed, stringsFor } from "@/strings";
 import { blocksOf, legible } from "@/view/blocks";
 import type { Moment } from "@/view/show";
@@ -20,6 +20,8 @@ export interface Scene {
   live: boolean;
   /** What the order would have led to. */
   consequence: string;
+  /** Whether the visitor has begun it with a press, here or on "Play it again". */
+  begun?: RefObject<boolean>;
   onCheck(): void;
 }
 
@@ -56,7 +58,7 @@ export function Letter({
   const { check, placed, withheld } = letter;
   const at = scene ? scene.at : check ? "settled" : unread ? "unread" : "checking";
   const isOpen = check !== null;
-  const { isStamped, lands, strip: comes, onPress } = useFind(at, isOpen, scene?.live ?? true);
+  const { isStamped, lands, strip: comes } = useFind(at, isOpen, scene?.live ?? true, scene?.begun);
 
   // An email that nobody could judge is stopped, too, but then no one has found an order in it.
   const judged = check?.route === "small" || check?.route === "judge";
@@ -141,14 +143,7 @@ export function Letter({
             {stamp || (
               <div className={styles.box}>
                 {scene ? (
-                  <Begin
-                    isAsked={at !== "unread"}
-                    asked={s.state.checking}
-                    onPress={() => {
-                      onPress();
-                      scene.onCheck();
-                    }}
-                  >
+                  <Begin isAsked={at !== "unread"} asked={s.state.checking} onPress={scene.onCheck}>
                     {s.tryIt.check}
                   </Begin>
                 ) : (

@@ -3,10 +3,12 @@
 import { useConvexConnectionState, useMutation, useQuery_experimental } from "convex/react";
 import type { FunctionReference } from "convex/server";
 import { ConvexError } from "convex/values";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RecordEntry } from "@dir3/gate/types";
 import type { ControlRoomView, SceneNumber } from "@/view/types";
 import { api } from "../../convex/_generated/api";
+import { storeOf, useStore } from "./store";
 
 /** Why something did not happen. The notice under the top bar says it. */
 export type Trouble =
@@ -33,55 +35,59 @@ export interface Session {
   play(scene: SceneNumber): void;
 }
 
+// What is under way, and what did not go through on which page. A check that runs while the visitor changes the language
+// goes on, and the other page says so.
+const underWay = storeOf<readonly string[]>([]);
+const troubles = storeOf<{ on: string; what: Trouble | null }>({ on: "", what: null });
+
+/** The page behind an address, the same one in both languages. */
+const pageAt = (pathname: string) => pathname.replace(/^\/[^/]*/, "");
+
+let waiting: ReturnType<typeof setTimeout> | undefined;
+
+function setTrouble(on: string, what: Trouble | null) {
+  troubles.set({ on, what });
+  // "In 20 seconds" is true for 20 seconds. Then a visitor for whom there was no room is let in without a press.
+  clearTimeout(waiting);
+  if (what?.kind !== "wait" && what?.kind !== "crowded") return;
+  const next = what.kind === "crowded" ? what.again : () => setTrouble(on, null);
+  waiting = setTimeout(next, Math.min(what.ms, 2 ** 31 - 1));
+}
+
+async function attempt(flow: Flow, name?: string): Promise<void> {
+  if (name && underWay.now().includes(name)) return;
+  if (name) underWay.set([...underWay.now(), name]);
+  const page = pageAt(location.pathname);
+  setTrouble(page, null);
+  // Two flows can be under way at once. One that goes through takes back its own words, not those of the other.
+  let said: Trouble | null = null;
+  const say = (next: Trouble | null) => {
+    if (next || troubles.now().what === said) setTrouble(page, next);
+    said = next;
+  };
+  // A check of the visitor's own text may take its time, and its page says so.
+  const timer = name === "check" ? undefined : setTimeout(() => say({ kind: "silent" }), SILENCE_MS);
+  try {
+    say((await flow()) ?? null);
+  } catch (error) {
+    const again = () => void attempt(flow, name);
+    const ms = error instanceof ConvexError && error.data.code === "too_many" ? error.data.retryAfterMs : null;
+    say(ms === null ? { kind: "failed", again } : { kind: "crowded", ms, again });
+  }
+  clearTimeout(timer);
+  if (name) underWay.set(underWay.now().filter((one) => one !== name));
+}
+
 export function useSession(): Session {
   const key = useKey("dir3.key");
-  const [trouble, setTrouble] = useState<Trouble | null>(null);
-  const [busy, setBusy] = useState<readonly string[]>([]);
+  const busy = useStore(underWay);
+  const { on, what } = useStore(troubles);
+  const page = pageAt(usePathname());
   const begin = useMutation(api.scenes.play);
-
-  const underWay = useRef(new Set<string>());
-  const attempt = useCallback(async (flow: Flow, name?: string) => {
-    const { current } = underWay;
-    if (name && current.has(name)) return;
-    const mark = (on: boolean) => {
-      if (!name) return;
-      if (on) current.add(name);
-      else current.delete(name);
-      setBusy([...current]);
-    };
-    mark(true);
-    setTrouble(null);
-    // Two flows can be under way at once. One that goes through takes back its own words, not those of the other.
-    let said: Trouble | null = null;
-    const say = (next: Trouble | null) => {
-      const before = said;
-      said = next;
-      setTrouble((now) => (next || now === before ? next : now));
-    };
-    // A check of the visitor's own text may take its time, and its page says so.
-    const timer = name === "check" ? undefined : setTimeout(() => say({ kind: "silent" }), SILENCE_MS);
-    try {
-      say((await flow()) ?? null);
-    } catch (error) {
-      const again = () => void attempt(flow, name);
-      const ms = error instanceof ConvexError && error.data.code === "too_many" ? error.data.retryAfterMs : null;
-      say(ms === null ? { kind: "failed", again } : { kind: "crowded", ms, again });
-    }
-    clearTimeout(timer);
-    mark(false);
-  }, []);
-
-  // "In 20 seconds" is true for 20 seconds. Then a visitor for whom there was no room is let in without a press.
-  useEffect(() => {
-    if (trouble?.kind !== "wait" && trouble?.kind !== "crowded") return;
-    const next = trouble.kind === "crowded" ? trouble.again : () => setTrouble(null);
-    const timer = setTimeout(next, Math.min(trouble.ms, 2 ** 31 - 1));
-    return () => clearTimeout(timer);
-  }, [trouble]);
 
   return {
     key,
-    trouble,
+    trouble: on === page ? what : null,
     isBusy: (name) => busy.includes(name),
     attempt,
     play(scene) {

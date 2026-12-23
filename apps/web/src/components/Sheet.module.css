@@ -343,6 +343,8 @@
 
   .strip {
     --stamp-width: 200px;
+    --stamp-name: hidden;
+    --stamp-date: 20px;
   }
 }
 
@@ -429,6 +431,8 @@
 
   .place > .stamp {
     --stamp-width: 196px;
+    --stamp-name: hidden;
+    --stamp-date: 20px;
     margin-block: -10px;
   }
 

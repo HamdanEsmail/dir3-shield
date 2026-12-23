@@ -156,7 +156,7 @@
 }
 
 /* The map: five columns and three rows. In along the top, down through the assistant, and out along the bottom. */
-@media (width >= 1160px) {
+@media (width >= 1240px) {
   .title {
     margin-bottom: 16px;
   }
@@ -338,6 +338,15 @@
   }
 }
 
+/* Narrower columns, so more lines under each sign */
+@media (1240px <= width < 1440px) {
+  .map {
+    --row-1: 206px;
+    --row-2: 188px;
+    --row-3: 164px;
+  }
+}
+
 .sheet {
   fill: var(--paper);
   stroke: var(--ink);
@@ -364,7 +373,7 @@
 }
 
 /* One trip, when the page opens. Behind a sign it stops for a moment. */
-@media (width >= 1160px) and (prefers-reduced-motion: no-preference) {
+@media (width >= 1240px) and (prefers-reduced-motion: no-preference) {
   .traveller {
     animation: trip var(--motion-trip) linear;
   }

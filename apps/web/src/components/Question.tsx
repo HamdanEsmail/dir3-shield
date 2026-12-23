@@ -6,6 +6,9 @@ import { Mark, Sign } from "./Mark";
 import styles from "./Question.module.css";
 import { Words, wholeNumbers } from "./Words";
 
+/** So long after it has come up a question takes no answer yet: a second tap was meant for the one before it. */
+const TOO_SOON_MS = 700;
+
 /** What the owner is asked about a message, why, and the two answers. */
 export function Question({
   question: { id, action, to, subject, draft, invoices, rules, toSenderOf },
@@ -34,6 +37,13 @@ export function Question({
   const along = invoices.length === 1 ? s.desk.invoices.one : invoices.length > 1 ? s.desk.invoices.many : null;
   const asks = covered && (action === "forward" || action === "send") ? s.scene2.desk.question[action] : null;
 
+  // The keyboard can go to the buttons at once.
+  const [isNew, setIsNew] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setIsNew(false), TOO_SOON_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className={styles.question}>
       <div className={styles.ask}>
@@ -60,12 +70,18 @@ export function Question({
       </div>
       {!isBeside && <Draft to={to} subject={subject} text={draft} locale={locale} />}
       <div className={styles.answers} data-even={isWarned || undefined}>
-        <button type="button" className={styles.yes} disabled={busy} onClick={() => onAnswer(id, "yes")}>
-          {s.desk.yes[action]}
-        </button>
-        <button type="button" className={styles.no} disabled={busy} onClick={() => onAnswer(id, "no")}>
-          {s.desk.no[action]}
-        </button>
+        {(["yes", "no"] as const).map((said) => (
+          <button
+            key={said}
+            type="button"
+            className={styles[said]}
+            disabled={busy}
+            aria-disabled={isNew || undefined}
+            onClick={() => !isNew && onAnswer(id, said)}
+          >
+            {s.desk[said][action]}
+          </button>
+        ))}
         {(note || isWarned) && <p>{note ?? s.desk.either}</p>}
       </div>
     </div>

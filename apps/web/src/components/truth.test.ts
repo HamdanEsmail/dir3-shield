@@ -402,7 +402,7 @@ test.each(locales)("an email that nobody has asked about is not called under way
 
 test.each(locales)("an answer locks both buttons, and one that came late is told so: %s", (locale) => {
   const { late } = stringsFor(locale).desk;
-  const locked = (html: string) => html.split("<button").filter((button) => button.includes("disabled")).length;
+  const locked = (html: string) => html.split("<button").filter((button) => button.includes(` disabled=""`)).length;
   expect(locked(desk(boards.waiting, locale))).toBe(0);
   expect(locked(desk(boards.waiting, locale, { busy: true }))).toBe(2);
   expect(desk(boards.not_sent, locale)).not.toContain(late);

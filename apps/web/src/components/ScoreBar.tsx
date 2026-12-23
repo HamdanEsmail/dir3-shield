@@ -27,7 +27,7 @@ export function ScoreBar({
   ms: number;
   locale: Locale;
 }) {
-  const { score: s, state } = stringsFor(locale);
+  const { score: s, state, recordPage } = stringsFor(locale);
   const title = useId();
   // When Claude may not be asked there is one limit, and nothing between two.
   const alone = low === high;
@@ -80,7 +80,10 @@ export function ScoreBar({
           </p>
         </>
       )}
-      <p>{fill(s.took, { seconds: (ms / 1000).toFixed(ms < 1000 ? 2 : 1) })}</p>
+      <p>
+        {/* The stamp over it bears the time, which may be tomorrow's for a visitor from far away. */}
+        {fill(s.took, { seconds: (ms / 1000).toFixed(ms < 1000 ? 2 : 1) })} {recordPage.times}
+      </p>
     </section>
   );
 }

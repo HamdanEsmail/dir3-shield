@@ -31,6 +31,8 @@
 }
 
 .why p {
+  min-width: 0;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
@@ -132,6 +134,11 @@
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* It takes no answer in its first moment. Nobody is to see it flash for that. */
+.answers button[aria-disabled="true"] {
+  opacity: 1;
 }
 
 .answers button:not(:disabled):hover {

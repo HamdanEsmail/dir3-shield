@@ -57,7 +57,7 @@ export function RecordPage({ locale, names }: { locale: Locale; names: Names }) 
             </p>
             <Changed link={links.find(({ kept }) => kept.n === (changed ?? old?.n))} on={changed !== null} locale={locale} />
           </div>
-          <div ref={dock} className={styles.dock}>
+          <div ref={dock} className={styles.dock} data-docked="">
             <button type="button" disabled={!old} onClick={() => setChanged(changed === null ? old!.n : null)}>
               {changed === null ? s.change : s.restore}
             </button>

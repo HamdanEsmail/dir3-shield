@@ -1,26 +1,15 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { type Memory, type Stage, follow, nothingHeard, stageOf, stopwatch } from "@/view/show";
 import type { ControlRoomView, Opening, SceneNumber } from "@/view/types";
 import { useCalm } from "./calm";
+import { storeOf, useStore } from "./store";
 
 // The memory of the show (view/show.ts) lasts as long as the page is open, not as long as the control room is on it: a
 // change of language in the middle goes on in the middle, and a scene that was over does not play again, also when the
 // visitor has looked at the other one in between.
-let memory: Memory = nothingHeard;
-const watchers = new Set<() => void>();
-
-function remember(next: Memory) {
-  if (next === memory) return;
-  memory = next;
-  for (const tell of watchers) tell();
-}
-
-function onMemory(tell: () => void) {
-  watchers.add(tell);
-  return () => void watchers.delete(tell);
-}
+const memory = storeOf<Memory>(nothingHeard);
 
 let clock: ReturnType<typeof stopwatch> | undefined;
 
@@ -41,14 +30,14 @@ export function useShow(
   isPressed: boolean,
   { scene, opening }: { scene: SceneNumber; opening: Opening },
 ): Stage {
-  const known = useSyncExternalStore(onMemory, () => memory, () => nothingHeard);
+  const known = useStore(memory);
   const calm = useCalm();
   // An object, so that a look at the clock counts even when the clock has stood still.
   const [look, setLook] = useState(() => ({ now: time() }));
 
   useEffect(() => {
     const now = time();
-    remember(follow(memory, { view, pressed: isPressed ? scene : null }, now));
+    memory.set(follow(memory.now(), { view, pressed: isPressed ? scene : null }, now));
     setLook({ now });
   }, [view, isPressed, scene]);
 

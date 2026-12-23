@@ -216,10 +216,6 @@
     border-top: 1.5px solid var(--ink);
     background: var(--paper);
   }
-
-  .times {
-    margin-bottom: 60px;
-  }
 }
 
 @media (width < 1200px) {
@@ -284,5 +280,12 @@
     inset-inline: 59px auto;
     width: 1.5px;
     height: auto;
+  }
+}
+
+/* The groups of eight keep a gap between them. */
+@media (width < 390px) {
+  .characters {
+    font-size: 14px;
   }
 }

@@ -148,6 +148,12 @@ export function serve(call: Call, { office, past, reply, now, language, page }: 
 export const openQuestions = ({ asked }: Past, now: number): Asked[] =>
   asked.filter((one) => one.answer === null && !isOver(one, now));
 
+/** The same without the questions that are over. Time alone tells nobody who only watches what is stored. */
+export function withoutOver(past: Past, now: number): Past {
+  const asked = past.asked.filter((one) => !isOver(one, now));
+  return asked.length === past.asked.length ? past : { ...past, asked };
+}
+
 /** Takes the owner's answer to a question. The first one counts: null when there is one already, or no such question. */
 export function answer(past: Past, id: string, said: "yes" | "no", now: number): Omit<Step, "served"> | null {
   const question = openQuestions(past, now).find((one) => one.id === id);

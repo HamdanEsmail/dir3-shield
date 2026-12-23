@@ -327,11 +327,14 @@ test("300 checks a day for everyone; the wait is the one after which nothing sta
   expect(await admit(t, 24)).toEqual({ ok: false, retryAfterMs: expect.closeTo(60 * MINUTE, -2) });
 });
 
-test("a new visitor who can get no session is told how long to wait", async () => {
+test("a new visitor for whom there is no room hears that, and not of too many checks", async () => {
   vi.setSystemTime(Date.parse("2026-12-22T09:41:15Z"));
   const t = backend();
   for (let i = 0; i < 30; i++) await t.mutation(api.sessions.open, { key: keyOf(i) });
-  expect(await admit(t, 30)).toEqual({ ok: false, retryAfterMs: expect.closeTo(45_000, -2) });
+  const full = { data: { code: "too_many", retryAfterMs: expect.closeTo(45_000, -2) } };
+  const newcomer = { key: keyOf(30), text: TEXT, html: false };
+  await expect(t.action(api.tryIt.check, newcomer)).rejects.toMatchObject(full);
+  expect(await sessions(t)).toHaveLength(30);
   expect(await admit(t, 29)).toMatchObject({ ok: true });
 });
 

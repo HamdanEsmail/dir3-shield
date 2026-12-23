@@ -8,14 +8,14 @@ import { Notice } from "./Notice";
 import styles from "./Page.module.css";
 import { TopBar } from "./TopBar";
 
-/** The frame of the pages beside the control room. */
+/** The frame of the pages beside the control room. A page without a session asks the server for nothing. */
 export function Page({
   session,
   broken = false,
   locale,
   children,
 }: {
-  session: Session;
+  session?: Session;
   broken?: boolean;
   locale: Locale;
   children: ReactNode;
@@ -23,7 +23,7 @@ export function Page({
   return (
     <div className={styles.page}>
       <TopBar locale={locale} />
-      <Notice session={session} broken={broken} locale={locale} />
+      {session && <Notice session={session} broken={broken} locale={locale} />}
       <main className={styles.main}>{children}</main>
       <Foot locale={locale} />
     </div>

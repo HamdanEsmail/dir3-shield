@@ -4,7 +4,7 @@
 
 import { invoicesIn } from "@dir3/assistant/tools";
 import { demoOffice } from "@dir3/connector/demo";
-import { answer as answered, NOTHING_YET, openQuestions, serve as step } from "@dir3/connector/serve";
+import { answer as answered, NOTHING_YET, openQuestions, serve as step, withoutOver } from "@dir3/connector/serve";
 import type { Asked, Call, Past, Reply, Step } from "@dir3/connector/serve";
 import type { Language } from "@dir3/connector/words";
 import { actionEvent } from "@dir3/gate/gate";
@@ -74,10 +74,12 @@ export const answer = mutation({
   handler: async (ctx, { key, id, said }: { key: string; id: string; said: "yes" | "no" }): Promise<"taken" | "late"> => {
     if (typeof id !== "string" || (said !== "yes" && said !== "no")) throw new ConvexError("bad_arguments");
     const link = await findLink(ctx, key);
-    const next = link && answered(pastOf(link), id, said, Date.now());
-    if (!next) return "late";
-    await keep(ctx, link, next);
-    return "taken";
+    if (!link) return "late";
+    const [past, now] = [pastOf(link), Date.now()];
+    const next = answered(past, id, said, now);
+    // The page still shows a question that was open for too long: nothing has told it that the hour is over.
+    await keep(ctx, link, next ?? { past: withoutOver(past, now), events: [] });
+    return next ? "taken" : "late";
   },
 });
 

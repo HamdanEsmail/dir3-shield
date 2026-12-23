@@ -43,6 +43,7 @@ export function RecordStrip({ seals, live, locale }: { seals: RecordEntry[]; liv
           );
         })}
       </ol>
+      {seals.length > 0 && <p className={styles.times}>{s.recordPage.times}</p>}
     </section>
   );
 }
