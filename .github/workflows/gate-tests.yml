@@ -35,7 +35,8 @@ permissions:
 jobs:
   test:
     if: github.event_name != 'schedule'
-    runs-on: ubuntu-latest
+    # The next Ubuntu brings Dovecot 2.4, whose settings are written in another way.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       NEXT_TELEMETRY_DISABLED: "1"
@@ -53,6 +54,9 @@ jobs:
 
       - name: Install the packages
         run: npm ci
+
+      - name: Install a mail server for the tests of packages/inbox
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends dovecot-imapd
 
       - name: Type check
         run: npm run typecheck

@@ -47,6 +47,16 @@ For mail that comes in, the guard's score decides, against cut-offs that were fi
 
 An app that cannot show such a question is told to wait, and you answer on the page. Nothing is really sent: the mailbox is invented, and the small guard's scores for its emails are stored ones. [Browser tests](apps/web/e2e/claude.spec.ts) with the official MCP client go through all of it in the protocol's version 2026-07-28, and once with an app of the older version 2025-11-25, which shows no questions.
 
+## Put it in front of your own inbox
+
+[`packages/inbox`](packages/inbox/README.md) is a small program for your own computer. It opens a real mailbox through IMAP and gives Claude Desktop, or any other app that speaks MCP, three tools: list the newest emails, read one, save a reply as a draft.
+
+- **Dir3 reads every email before your assistant does**, its subject in the list included. What nobody could check is not shown.
+- **No tool sends anything.** You read a draft in your mail app and send it there. Nothing in the inbox changes.
+- **You can look by yourself**: `node packages/inbox/src/main.ts look` lists your newest emails and what Dir3 has found in them.
+
+Its [tests](packages/inbox/test/main.test.ts) let an app talk to the program, with a real mail server behind it.
+
 ## Results
 
 [![The evidence page: a grid of small squares, one for each test email, for Dir3, three public guards and Claude. Dir3's squares are dark for the attacks and empty for the harmless emails.](docs/assets/evidence.png)](https://dir3-eta.vercel.app/en/evidence)
@@ -200,6 +210,7 @@ The scenes then play from recorded answers. "Fool Dir3" needs the guard or a key
 | [`packages/gate`](packages/gate/README.md) | clean-up, two-step check, rules, record |
 | `packages/assistant` | the inbox assistant of the scenes |
 | `packages/connector` | the MCP server for the visitor's own Claude |
+| [`packages/inbox`](packages/inbox/README.md) | the program for your own inbox |
 | `apps/web` | the site and its back end |
 | `scenes` | the invented shop, its mail and all recorded answers |
 | [`services/guard`](services/guard/README.md) | the small guard as a service |
@@ -214,6 +225,7 @@ The scenes then play from recorded answers. "Fool Dir3" needs the guard or a key
 | The back end | [Convex](https://convex.dev) with its rate limiter |
 | The gate | TypeScript, [parse5](https://github.com/inikulin/parse5) to read HTML, [noble-hashes](https://github.com/paulmillr/noble-hashes) for the record |
 | Your own Claude | the [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) |
+| Your own inbox | [ImapFlow](https://imapflow.com), [postal-mime](https://github.com/postalsys/postal-mime) and [Nodemailer](https://nodemailer.com) |
 | The small guard | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), fine-tuned with LoRA in [Adaption](https://adaptionlabs.ai)'s AutoScientist; PyTorch, Transformers, PEFT, FastAPI and Gradio in a [Hugging Face Space](https://huggingface.co/docs/hub/spaces-zerogpu) |
 | Claude, through Anthropic's API and SDKs | Sonnet 5.5 reads what the guard is unsure of. Haiku 5.5 plays the assistant and says what a stopped order means. Opus 5.6 and Opus 4.8 wrote the training and test emails. |
 | Compared in the test | [ProtectAI DeBERTa v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2), [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M), [Ara-Prompt-Guard V1](https://huggingface.co/NAMAA-Space/Ara-Prompt-Guard_V1) |

@@ -10,7 +10,7 @@ import { canonicalJson, sha256Hex } from "@dir3/gate/record";
 import type { ActionDecision, GateEvent, JsonObject } from "@dir3/gate/types";
 
 import type { GuardedMail, GuardedOffice, Order } from "./demo.ts";
-import { CLOSED, doneNotes, heldNote, noteOn, TOO_MUCH } from "./notes.ts";
+import { CLOSED, doneNotes, heldNote, noteOn, seenAt, TOO_MUCH } from "./notes.ts";
 import { type Act, type Language, type Question, questionOf } from "./words.ts";
 
 export interface Call {
@@ -92,7 +92,8 @@ export function serve(call: Call, { office, past, reply, now, language, page }: 
   const events = isNew ? [email.event] : [];
   const next: Past = isNew ? { ...past, read: [...past.read, email.id] } : past;
   if ("answer" in outcome) {
-    return { served: says(outcome.answer, ...(email ? [noteOn(email, page)] : [])), past: next, events };
+    const note = email && (email.order ? `${noteOn(email)} ${seenAt(page)}` : noteOn(email));
+    return { served: says(outcome.answer, ...(note ? [note] : [])), past: next, events };
   }
 
   const { kind, to, attachments, details } = outcome.action;
