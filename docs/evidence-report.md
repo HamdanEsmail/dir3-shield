@@ -178,6 +178,8 @@ Cost: Claude's answers at Anthropic's list prices of 2026-12-21 (`claude-sonnet-
 
 Time: the mean per email. The small guard's was measured without a graphics card, on 4 CPUs that other programs used at the same time, so another run can give another time. It includes writing out the words of the attack, so an email that the guard calls clean takes less time. Claude's is how long its answer took over the network when the answers were fetched. The gate's is the small guard's, plus Claude's where it was asked.
 
+**On the graphics card that the site uses** the small guard scored the 404 dev emails in 0.09 s each, the way over the network and the words of the attack not counted. No score was more than 0.00001 away from the one on the CPUs (`results/engines/zerogpu/compare.json`).
+
 ## Quotes
 
 Exploratory: a set-up can show the words it takes for the attack. They are shown only when they are in the email byte for byte. Otherwise they are dropped, and the flag stands.
