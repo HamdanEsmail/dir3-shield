@@ -529,7 +529,10 @@ export interface Strings {
       before: string;
       after: string;
       tests: Record<Twice["key"], { name: string; text: string }>;
-      /** The four tests as one: Dir3 now and before, Claude alone, and the guards that others have published. */
+      /**
+       * The four tests as one: Dir3 now and before, Claude alone, and the guards that others have published. The slots of
+       * `text` are about the two tests that were new.
+       */
       sums: { title: string; text: string; attacks: string; alarms: string; read: string; now: string; before: string };
       stopped: string;
       alarms: string;

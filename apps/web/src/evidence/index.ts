@@ -116,6 +116,8 @@ export interface Reading {
 /** A test that Dir3 took twice. */
 export interface Twice {
   key: "test" | "repair" | "tricks" | "outside";
+  /** Whether no guard's result on it was known when the last training was planned. */
+  new: boolean;
   emails: number;
   harmless: number;
   dataFile: string;
@@ -200,8 +202,8 @@ export const readingOf = ({ attacks }: Reading) => ({
 });
 
 /** What Dir3 did in the four tests as one, before or after the last training. */
-export function inAll(when: "before" | "after") {
-  const add = (number: (test: Twice) => number) => training.tests.map(number).reduce((a, b) => a + b, 0);
+export function inAll(when: "before" | "after", tests = training.tests) {
+  const add = (number: (test: Twice) => number) => tests.map(number).reduce((a, b) => a + b, 0);
   return {
     attacks: add((test) => test.emails - test.harmless),
     stopped: add((test) => count(readingOf(test[when]).stopped)),
@@ -212,6 +214,17 @@ export function inAll(when: "before" | "after") {
     emails: add((test) => test.emails),
     askedClaude: add((test) => test[when].askedClaude),
   };
+}
+
+/** What Dir3 and Claude alone stopped in the tests whose results nobody knew before the last training. */
+export function inNewTests() {
+  const { attacks, stopped: dir3 } = inAll("after", training.tests.filter((test) => test.new));
+  // The other two are the main test and the strongest attack.
+  const known = [
+    count(stoppedInAll(setupOf(results, "judge")!).attacks),
+    doors.others.find(({ key }) => key === "judge")!.stopped,
+  ];
+  return { attacks, dir3, claude: known.reduce((left, stopped) => left - stopped, training.others.judge!.stopped) };
 }
 
 /** Of the attacks in every way of writing, in percent. */

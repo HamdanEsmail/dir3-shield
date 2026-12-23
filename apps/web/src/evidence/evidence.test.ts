@@ -11,6 +11,7 @@ import {
   count,
   doors,
   inAll,
+  inNewTests,
   needed,
   passedBefore,
   readingOf,
@@ -93,6 +94,13 @@ test("over the four tests, Claude alone stops fewer attacks than Dir3, as the pa
   expect(Object.keys(published).sort()).toEqual(["ara", "pg2", "protectai"]);
   expect(judge!.stopped).toBeLessThan(inAll("after").stopped);
   expect(judge!.alarms).toBeGreaterThanOrEqual(inAll("after").alarms);
+});
+
+test("in the two tests that were new, Dir3 and Claude alone are level, as the page says", () => {
+  expect(training.tests.filter((one) => !one.new).map(({ key }) => key)).toEqual(["test", "repair"]);
+  const { attacks, dir3, claude } = inNewTests();
+  expect(attacks).toBe(twice("tricks").after.attacks.length + twice("outside").after.attacks.length);
+  expect(Math.abs(dir3 - claude) / attacks).toBeLessThan(0.01);
 });
 
 test("the page counts the tricks and the teams rightly", () => {

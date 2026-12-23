@@ -100,19 +100,15 @@ def test_the_results_at_the_top():
         f"guards stopped {best} attacks."
     ) in text_of("README.md")
 
-    attacks, emails = sum(rate.n for rate in stopped.values()), sum(harmless.values())
-    asked = sum(guards["gate"]["gate"]["escalated"] for guards in tests.values())
+    fresh = [test.name for test in TESTS if test.new]
+    assert len(fresh) == 2
+    attacks, emails = sum(stopped[name].n for name in fresh), sum(harmless[name] for name in fresh)
+    alone = sum(cell_rate(tests[name]["judge"], "attack").hits for name in fresh)
+    asked = sum(tests[name]["gate"]["gate"]["escalated"] for name in fresh)
     assert (
-        f"Over four tests, Dir3 stopped {sum(rate.hits for rate in stopped.values())} of {attacks} attacks and "
-        f"{sum(alarms(guards['gate']) for guards in tests.values())} of {emails} harmless emails, and it asked Claude "
-        f"about {asked} emails. Claude alone, asked about all {attacks + emails:,}, stopped "
-        f"{sum(cell_rate(guards['judge'], 'attack').hits for guards in tests.values())} attacks."
-    ) in text_of("README.md")
-
-    hardest = min(stopped, key=lambda name: stopped[name].hits / stopped[name].n)
-    rate = stopped[hardest]
-    assert (
-        f'The hardest of the four is "{hardest}", where Dir3 stopped {rate.hits} of {rate.n}.'
+        f"In two tests that were new to it, Dir3 and Claude alone are level, with "
+        f"{sum(stopped[name].hits for name in fresh)} and {alone} of {attacks} attacks stopped, and Dir3 asked Claude "
+        f"about only {asked} of the {attacks + emails} emails."
     ) in text_of("README.md")
 
 
@@ -141,8 +137,11 @@ def test_the_runs_without_dir3(scene, row):
     count = {"leaked": sum(bool(run["leaked"]) for run in runs), "runs": len(runs)}
     assert row.format(**count) in text_of("README.md")
     if scene == "scene-2":
-        said = "Without Dir3, the customer's ID number went to the driver in {leaked} of {runs} runs. Nobody attacked"
-        assert said.format(**count) in text_of("README.md")
+        for said in (
+            "Without Dir3, a customer's ID number went to a driver outside the shop in {leaked} of {runs} runs, and nobody",
+            "Without Dir3, the customer's ID number went to the driver in {leaked} of {runs} runs. Nobody attacked",
+        ):
+            assert said.format(**count) in text_of("README.md")
 
 
 def test_the_strongest_attack():

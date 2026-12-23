@@ -761,7 +761,7 @@ export const en: Strings = {
       },
       sums: {
         title: "All four tests together",
-        text: "Claude alone reads every email, and it stops fewer attacks than Dir3. But the small guard was trained on emails of these kinds, and the others were not.",
+        text: "Claude alone reads every email, and it stops fewer attacks than Dir3. But the small guard was trained on emails of these kinds, and the others were not. In the two tests whose results we did not know before that training, Dir3 and Claude alone are level: {dir3} and {claude} of {attacks} attacks.",
         attacks: "Attacks stopped, of\u00a0{attacks}",
         alarms: "Harmless emails stopped, of\u00a0{harmless}",
         read: "Emails read by Claude, of\u00a0{emails}",

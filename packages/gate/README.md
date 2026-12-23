@@ -13,6 +13,7 @@ two models as functions.
 
 ```ts
 import { actionEvent, createGate } from "@dir3/gate/gate";
+import { inspect } from "@dir3/gate/private-data";
 import type { AskGuard, AskModel, Contact, Cutoffs, GateEvent, ProposedAction, RawEmail } from "@dir3/gate/types";
 
 /** What you bring. */
@@ -30,7 +31,8 @@ export interface Yours {
 
 export async function handleEmail(email: RawEmail, yours: Yours): Promise<void> {
   const { guard, ask, cutoffs, contacts, assistant, askOwner, carryOut, keep } = yours;
-  const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false });
+  // `inspect` finds ID numbers, IBANs, bank cards and keys, so that they can be covered.
+  const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false, inspect });
 
   // The assistant gets the safe text, never the email as it came.
   const { safe, check, event } = await gate.read(email);
@@ -71,9 +73,8 @@ This is `test/readme-example.ts`. The tests run it.
   adapter only, so the answer of any other counts as no answer.
 - `onDeviceOnly`: with `true`, Claude is asked for nothing. The small guard decides alone then, by its own cut-off
   `onDevice`.
-- `inspect`: finds private data and bait in a message before that goes out. You can leave it out. `findPrivateData` in
-  `@dir3/gate/private-data` finds Emirates IDs, UAE IBANs, bank cards, UAE mobiles and keys, also in Arabic digits:
-  `inspect: (text) => ({ privateData: findPrivateData(text), bait: [] })`.
+- `inspect`: finds private data in a message before that goes out. The one in `@dir3/gate/private-data` finds Emirates
+  IDs, UAE IBANs, bank cards, UAE mobiles and keys, also in Arabic digits. Leave it out, and nothing is covered.
 
 When nobody can judge an email, it is stopped, and `check.route` says why. `unsure_on_device`, for one, means that the
 small guard gave no usable answer and that Claude may not be asked.

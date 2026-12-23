@@ -1,4 +1,4 @@
-import { type SetupKey, inAll, training } from "@/evidence";
+import { type SetupKey, inAll, inNewTests, training } from "@/evidence";
 import { type Locale, fill, stringsFor } from "@/strings";
 import styles from "./Sums.module.css";
 
@@ -42,7 +42,7 @@ export function Sums({ locale, labelledby }: { locale: Locale; labelledby: strin
 
   return (
     <div className={styles.sums}>
-      <p>{s.text}</p>
+      <p>{fill(s.text, inNewTests())}</p>
       <table role="table" aria-labelledby={labelledby}>
         <thead role="rowgroup">
           <tr role="row">
