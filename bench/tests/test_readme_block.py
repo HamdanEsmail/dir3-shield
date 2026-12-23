@@ -94,7 +94,7 @@ def test_readme_block_numbers_come_from_the_results(doc):
     assert (
         "Dir3 caught 8 attacks fewer than Claude alone, and raised 9 false alarms where Claude raised 3. It asked "
         "Claude about 57 of the 450 emails, which brings the price of reading them down to 13%. Two things come on top: "
-        "the computer for the small guard, and a second look at what is left of an email after an order is cut out."
+        "the computer for the small guard, and a second look at what is left of an email after a command is cut out."
     ) in text
     assert (
         "Dir3 **missed** the target that was fixed before training: at least 90% of the attacks in every way of "

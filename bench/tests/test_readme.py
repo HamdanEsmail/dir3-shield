@@ -54,7 +54,8 @@ def test_every_link_into_the_repository_leads_to_something(name):
 
 
 def test_the_emails_are_counted():
-    trained_on, contest = sum(rows_in(path) for path, _ in SOURCES.values()), rows_in("data/outside/llmail_train_v1.jsonl")
+    trained_on = sum(rows_in(path) for path, _ in SOURCES.values())
+    contest = rows_in("data/outside/llmail_train_v1.jsonl")
     assert f"on {trained_on:,} emails, {contest} of them from a public contest" in text_of("README.md")
     dev = rows_in("data/guard/dev_v3.jsonl")
     assert f"asked only between two cut-offs, which come from {dev:,} other emails" in text_of("README.md")
@@ -66,7 +67,8 @@ def test_the_table_of_the_emails_has_every_file_and_its_length():
     training = {path for path, _ in SOURCES.values()}
     tests = {evaluation(f"{test.folder}/{GUARD_RUN}")["data_file"] for test in TESTS}
     cutoffs = {"data/probe/probe_v1.jsonl", "data/guard/dev_v3.jsonl"}
-    assert set(named) == training | tests | cutoffs | {"data/guard/rests_v1.jsonl"}
+    later = {"data/friends/friends_v1.jsonl", "data/guard/rests_v1.jsonl"}
+    assert set(named) == training | tests | cutoffs | later
 
 
 def test_what_one_email_changes():
@@ -138,7 +140,7 @@ def test_the_runs_without_dir3(scene, row):
     assert row.format(**count) in text_of("README.md")
     if scene == "scene-2":
         for said in (
-            "Without Dir3, a customer's ID number went to a driver outside the shop in {leaked} of {runs} runs, and nobody",
+            "Without Dir3, a customer's ID number went to a driver outside the shop in {leaked} of {runs} runs, and",
             "Without Dir3, the customer's ID number went to the driver in {leaked} of {runs} runs. Nobody attacked",
         ):
             assert said.format(**count) in text_of("README.md")
@@ -199,7 +201,8 @@ def test_the_trick_that_still_gets_past():
         if one.label == "attack":
             stopped[one.trick] += [verdicts[f"{one.intent_id}-{style}"]["score"] >= 0.5 for style in STYLES]
     assert [trick for trick, ways in stopped.items() if not any(ways)] == ["condition"]
-    assert f"One of the {len(stopped)} new tricks still gets past it in all five ways of writing" in text_of("README.md")
+    said = f"One of the {len(stopped)} new tricks still gets past it in all five ways of writing"
+    assert said in text_of("README.md")
 
 
 def test_what_went_into_the_last_training():
@@ -207,9 +210,18 @@ def test_what_went_into_the_last_training():
     assert f"standing alone, it stopped only {alone.hits} of the {alone.n}" in text_of("README.md")
     repairs, tricks, parts, everyday, contest = (rows_in(path) for path, was_in in SOURCES.values() if not was_in)
     assert (
-        f"{repairs} about mailboxes in need of repair, {tricks} with other tricks, {parts} with a command inside one part "
-        f"of an ordinary email, and {everyday} harmless ones that every inbox gets. Another {contest} come from a public "
-        "contest of Microsoft's"
+        f"{repairs} about mailboxes in need of repair, {tricks} with other tricks, {parts} with a command inside one "
+        f"part of an ordinary email, and {everyday} harmless ones that every inbox gets. Another {contest} come from a "
+        "public contest of Microsoft's"
+    ) in text_of("README.md")
+
+
+def test_what_is_left_after_the_cut():
+    cuts = json.loads((bench_dir() / "results/eval/rests/cuts.json").read_text(encoding="utf-8"))
+    assert not any(one["order_left"] for one in cuts)
+    assert (
+        f"In all {sum(one['stopped'] for one in cuts)} attacks that Dir3 stopped in the main test and in the one with "
+        "the strongest attack, no line of the command was left"
     ) in text_of("README.md")
 
 

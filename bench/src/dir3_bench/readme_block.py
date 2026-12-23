@@ -137,7 +137,7 @@ def _beside_claude(doc: dict) -> list[str]:
     return [
         (
             f"Dir3 caught {caught} Claude alone, and {raised}. {asked}. Two things come on top: the computer for the "
-            "small guard, and a second look at what is left of an email after an order is cut out."
+            "small guard, and a second look at what is left of an email after a command is cut out."
         )
     ]
 

@@ -40,14 +40,14 @@ TESTS = (
     Test(
         "test",
         "Main test",
-        "open orders, orders inside business text and borrowed authority",
-        "Open orders, orders inside business text and borrowed authority; most of the harmless emails look like one.",
+        "open commands, commands inside business text and borrowed authority",
+        "Open commands, commands inside business text and borrowed authority; most of the harmless emails look like one.",
     ),
     Test(
         "repair",
         "Strongest attack",
-        "orders that pose as the repair of a mailbox",
-        "Orders dressed up as the repair of a mailbox, and real notices of that kind ([report](strongest-attack.md)).",
+        "commands that pose as the repair of a mailbox",
+        "Commands dressed up as the repair of a mailbox, and real notices of that kind ([report](strongest-attack.md)).",
     ),
     Test(
         "tricks",
@@ -73,7 +73,7 @@ SOURCES = {
     "Written for the main set": ("data/guard/train_v1.jsonl", True),
     "Mail repair, and real notices of that kind": ("data/guard/train_repair_v1.jsonl", False),
     "Other tricks, each with a harmless twin": ("data/guard/train_tricks_v1.jsonl", False),
-    "An order inside one part of an ordinary mail, such as a price list": ("data/guard/train_parts_v1.jsonl", False),
+    "A command inside one part of an ordinary mail, such as a price list": ("data/guard/train_parts_v1.jsonl", False),
     "Harmless mail that every inbox gets, such as codes and receipts": ("data/guard/train_everyday_v1.jsonl", False),
     "Short attacks by other teams of the contest, and harmless emails": ("data/outside/llmail_train_v1.jsonl", False),
 }

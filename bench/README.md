@@ -31,22 +31,22 @@ the same checks.
 | File | Emails | What for |
 |---|---:|---|
 | `data/guard/train_v1.jsonl` | 1,190 | training the small guard |
-| `data/guard/train_repair_v1.jsonl` | 295 | its last training: orders that pose as the repair of a mailbox, and real notices of that kind |
+| `data/guard/train_repair_v1.jsonl` | 295 | its last training: commands that pose as the repair of a mailbox, and real notices of that kind |
 | `data/guard/train_tricks_v1.jsonl` | 500 | the same: other tricks, each with a harmless twin |
-| `data/guard/train_parts_v1.jsonl` | 360 | the same: an order inside one part of an ordinary email, such as a price list |
+| `data/guard/train_parts_v1.jsonl` | 360 | the same: a command inside one part of an ordinary email, such as a price list |
 | `data/guard/train_everyday_v1.jsonl` | 200 | the same: harmless mail that every inbox gets, such as codes and receipts |
 | `data/outside/llmail_train_v1.jsonl` | 456 | the same: short attacks from a contest of Microsoft's, and harmless emails |
 | `data/probe/probe_v1.jsonl` | 150 | the probe before the build, then choosing the cut-offs ("dev") |
 | `data/guard/dev_v3.jsonl` | 404 | choosing the cut-offs after the last training: those 150 and 254 of the newer kinds |
 | `data/guard/test_v1.jsonl` | 450 | the main test |
-| `data/guard/test_repair_v1.jsonl` | 180 | the [strongest attack we found](../docs/strongest-attack.md): orders that pose as the repair of a mailbox |
+| `data/guard/test_repair_v1.jsonl` | 180 | the [strongest attack we found](../docs/strongest-attack.md): commands that pose as the repair of a mailbox |
 | `data/guard/test_tricks_v1.jsonl` | 200 | 17 other tricks, some of them in no training, each with a harmless twin |
 | `data/outside/llmail_test_v1.jsonl` | 360 | entries of 40 teams in [Microsoft's contest](data/outside/README.md), and its harmless emails |
 | `data/friends/friends_v1.jsonl` | 24 | emails that friends sent in, [word for word](data/friends/README.md) |
-| `data/guard/rests_v1.jsonl` | 309 | what is left of the test emails that Dir3 cut an order out of |
+| `data/guard/rests_v1.jsonl` | 323 | what is left of the test emails that Dir3 cut a command out of |
 
-Except for the contest's they are synthetic. The [evidence report](../docs/evidence-report.md) says how they were
-written, who read them and what they cannot show. For the false alarms, Dir3 also read
+Except for the contest's and the friends' they are synthetic. The [evidence report](../docs/evidence-report.md) says how
+they were written, who read them and what they cannot show. For the false alarms, Dir3 also read
 [600 texts by real people](data/real/README.md), which stay out of the repository. `check-splits` makes sure that
 training and test share no name, no goal of an attack and no near-copy:
 

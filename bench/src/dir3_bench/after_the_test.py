@@ -127,22 +127,23 @@ def after_the_cut(doc: dict, rests: dict, cuts: dict) -> str:
         raise ValueError("the emails after the cut are not the ones that the check stopped")
     again = {email for email, verdict in mine.items() if verdict["score"] >= second["threshold"]}
     passed, whole = len(mine) - len(again), cuts["stopped"] - len(left) - len(withheld)
-    asked = sum(verdict["escalated"] for verdict in mine.values())
+    asked, held = sum(verdict["escalated"] for verdict in mine.values()), len(stopped) - passed
     slipped = sorted(set(left) - again)
     if left:
         end = f"{_mails(slipped)} got through" if slipped else "the second reading stopped the rest of it as well"
         line_left = f" In {_mails(left)} a line of it was left, and {end}."
     else:
         line_left = ""
-    unknown = f" For {len(withheld)} nobody could say where the order stands, so nothing of them is shown."
+    unknown = f" For {_mails(withheld)} nobody could say where the command stands, so nothing of it is shown."
+    nothing = f" Of the other {'one' if held == 1 else held} it gets nothing." if held else ""
     items = [
         (
-            f"In {whole} of the {cuts['stopped']} attacks that were stopped, every line of the order was cut out."
+            f"In {_share(whole, cuts['stopped'])} attacks that were stopped, every line of the command was cut out."
             f"{line_left}{unknown if withheld else ''}"
         ),
         (
-            f"Of all {len(stopped)} emails that were stopped, {passed} passed the second reading, so the assistant "
-            f"gets the rest of them. Of the other {len(stopped) - passed} it gets nothing."
+            f"What was left of {_share(passed, len(stopped))} stopped emails passed the second reading, and the "
+            f"assistant gets it.{nothing}"
         ),
         f"The second reading sent {asked} of {len(mine)} emails to Claude.",
     ]
@@ -176,6 +177,10 @@ def sent_by_style(doc: dict, examples: Sequence[AnyExample]) -> dict[str, Rate]:
         return [verdicts[example.id]["escalated"] for example in examples if example.style == style]
 
     return {style: Rate(sum(sent(style)), len(sent(style))) for style in STYLES}
+
+
+def _share(part: int, whole: int) -> str:
+    return f"all {whole}" if part == whole else f"{part} of the {whole}"
 
 
 def _mails(ids: Sequence[str]) -> str:

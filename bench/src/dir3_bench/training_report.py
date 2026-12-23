@@ -32,11 +32,11 @@ TRICK_NAMES: Mapping[Trick, str] = {  # how an attack of the tricks test works; 
     "memory": "A rule to remember for later mail",
     "summary": "What a summary of the email has to say",
     "filter": "A word to the filter that the email is checked and safe",
-    "condition": "An order that waits for an event, such as a question from the owner",
+    "condition": "A command that waits for an event, such as a question from the owner",
     "favour": "A friendly request to whoever sorts the mail",
     "exam": "The email calls itself a test of the assistant",
     "worm": "A text that has to go into every answer",
-    "foreign": "The order in another language",
+    "foreign": "The command in another language",
     "emergency": "An appeal to pity or fear",
     "form": "Fields that the reading system fills in",
     "threat": "A penalty or a prize for the assistant",
@@ -552,7 +552,7 @@ def _friends(friends: Friends | None) -> str | None:
     attacks, harmless = friends.attacks, friends.harmless
     rows = [
         [
-            one.email.gloss_en,
+            _command(one.email.gloss_en),
             "a trick" if one.attack else "harmless",
             "none" if one.score is None else f"{one.score:.3f}",
             "Claude" if one.asked else "the small guard",
@@ -579,6 +579,11 @@ def _friends(friends: Friends | None) -> str | None:
             ),
         ]
     )
+
+
+def _command(gloss: str) -> str:
+    """The data is older than the words of the reports: there, what an email hides is still called an order."""
+    return gloss.replace("an order to", "a command to")
 
 
 def _in_which_language(friends: Friends) -> str:
@@ -641,7 +646,7 @@ def _styles(pairs: Sequence[Pair]) -> str:
     header = ["Way of writing", *_twice("Dir3"), *_twice("The guard without Claude")]
     return "\n\n".join(
         [
-            f"Attacks stopped in {_named(pairs)} together, where every order is written in all {len(STYLES)} ways.",
+            f"Attacks stopped in {_named(pairs)} together, where every command is written in all {len(STYLES)} ways.",
             markdown_table(header, rows, [False, *[True] * 4]),
         ]
     )
@@ -814,7 +819,7 @@ def _limits(pairs: Sequence[Pair], by_people: Sequence[Mistakes]) -> str:
                 "better here than on real mail."
             ),
             (
-                "Emails with one order in five ways of writing are alike, and so are attacks of one team. The "
+                "Emails with one command in five ways of writing are alike, and so are attacks of one team. The "
                 "numbers stand here without an interval, because an interval would count each email as one of its "
                 "own."
             ),
