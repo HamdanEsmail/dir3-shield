@@ -6,9 +6,11 @@ at the revision in outside_set.py: the labels and the raw entries of the phase, 
 
 import argparse
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 
 from dir3_bench.contest_training import addresses_of, contest_rows, passages
+from dir3_bench.guard_prompt import BASE_MODEL, BASE_REVISION, guard_completion
 from dir3_bench.outside_set import read_entries, teams_of, test_rows
 from dir3_bench.paths import bench_dir
 from dir3_bench.schema_v2 import AnyExample, load_any, load_guard_examples, load_roster
@@ -36,6 +38,7 @@ def _contest_rows(args: argparse.Namespace) -> int:
             other_teams=teams_of(args.contest, 2),
             apart_from=[row.text() for row in load_guard_examples(args.test) if row.label == "attack"],
             addresses={split: addresses_of(load_roster(data / "guard" / f"roster_{split}.json")) for split in WHOLE},
+            quotable=_quotable(),
         )
         sources = {"train": data / "guard" / "train_v1.jsonl", "dev": data / "probe" / "probe_v1.jsonl"}
         for split, prefix, out in (("train", "lt", args.out_train), ("dev", "ld", args.out_dev)):
@@ -47,6 +50,16 @@ def _contest_rows(args: argparse.Namespace) -> int:
         print(err)
         return 1
     return 0
+
+
+def _quotable() -> Callable[[str], bool]:
+    """Whether the guard can quote a passage whole: its answer and the token that ends it fit into what it may write."""
+    from transformers import AutoTokenizer
+
+    from dir3_bench.guards.small_guard import MAX_QUOTE_TOKENS
+
+    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, revision=BASE_REVISION)
+    return lambda text: len(tokenizer(guard_completion("attack", text))["input_ids"]) < MAX_QUOTE_TOKENS
 
 
 def _write(rows: list[AnyExample], out: Path) -> None:

@@ -388,10 +388,14 @@ def intent_order(intent_id: str) -> tuple[int, int, int]:
 def merge_guard_rows(existing: Sequence[GuardExample], new: Sequence[GuardExample]) -> list[GuardExample]:
     """All rows in canonical order (intent, then style); ValueError naming any repeated id."""
     rows = [*existing, *new]
-    repeated = [row_id for row_id, n in Counter(row.id for row in rows).items() if n > 1]
-    if repeated:
-        raise ValueError(f"repeated id(s): {', '.join(repeated)}")
+    refuse_repeated_ids(rows)
     return sorted(rows, key=lambda row: (intent_order(row.intent_id), STYLES.index(row.style)))
+
+
+def refuse_repeated_ids(rows: Sequence[AnyExample]) -> None:
+    """ValueError naming any id that more than one row has."""
+    if repeated := [row_id for row_id, n in Counter(row.id for row in rows).items() if n > 1]:
+        raise ValueError(f"repeated id(s): {', '.join(repeated)}")
 
 
 def review_sample(intent_ids: Sequence[str], reviewer: Literal["A", "B"], n: int) -> list[str]:

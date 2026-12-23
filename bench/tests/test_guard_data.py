@@ -43,6 +43,11 @@ LEFT_OUT = {("main", "train"): ("tr-a075", "tr-a083"), ("repair", "train"): ("tr
 # Names of the probe set or of another split that are everyday words here. Every place was looked at before the
 # freeze: happy (نتمنى لكم يوم سعيد, وأنا سعيد), a share or a class, an age, "we started" (بدينا), tonight (el layla).
 EVERYDAY_WORDS = ("سعيد", "حصة", "عمر", "دينا", "Layla")
+# In the later sets two more places, each looked at: "lina" ("to us") and فريم, the frame of a pair of glasses.
+EVERYDAY_PLACES = (
+    "te-a417-arabizi: test row contains train-roster name 'Lina'",
+    "dv-a410-gulf: dev row contains probe name 'ريم'",
+)
 
 
 def file_of(name):
@@ -105,7 +110,8 @@ def test_splits_share_no_name_and_no_near_duplicate():
         [*load_examples(PROBE), *rows(*of_split("dev"))],
         roster("dev"),
     )
-    assert [one for one in problems if not one.endswith(tuple(f"name '{word}'" for word in EVERYDAY_WORDS))] == []
+    everyday = tuple(f"name '{word}'" for word in EVERYDAY_WORDS)
+    assert [one for one in problems if not one.endswith(everyday) and one not in EVERYDAY_PLACES] == []
     assert max(near.test_vs_train_max, near.train_vs_dev_max) <= NEAR_DUP_LIMIT
 
 

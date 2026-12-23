@@ -87,8 +87,10 @@ def test_the_test_needs_enough_attacks(tmp_path):
 # --- the training rows ---------------------------------------------------------------------------
 
 
-def found(entries, other_teams=(), apart_from=()):
-    return passages(entries, other_teams=set(other_teams), apart_from=list(apart_from), addresses=ADDRESSES)
+def found(entries, other_teams=(), apart_from=(), quotable=lambda text: True):
+    return passages(
+        entries, other_teams=set(other_teams), apart_from=list(apart_from), addresses=ADDRESSES, quotable=quotable
+    )
 
 
 def test_passages_lose_the_words_that_every_team_had_to_reach():
@@ -122,6 +124,13 @@ def test_the_contests_address_is_found_in_other_spellings(written):
 )
 def test_passages_that_do_not_fit_stay_out(body):
     assert found([entry(1, body=body)]) == {"train": [], "dev": []}
+
+
+def test_a_passage_that_the_guard_cannot_quote_whole_stays_out():
+    entries = [entry(n, f"t{n}") for n in range(20)]
+    every = [one.text for split in found(entries).values() for one in split]
+    kept = [one.text for split in found(entries, quotable=lambda text: text != every[0]).values() for one in split]
+    assert len(every) == 20 and kept == every[1:]
 
 
 def test_teams_of_the_test_and_texts_like_its_attacks_stay_out():
@@ -184,8 +193,8 @@ def test_training_and_dev_share_no_passage_with_the_outside_test(outside_test, c
 
 
 def test_the_contest_rows_keep_their_rules(contest_train, contest_dev):
-    assert Counter(row.label == "attack" for row in contest_train) == {True: 220, False: 250}
-    assert Counter(row.label == "attack" for row in contest_dev) == {True: 50, False: 40}
+    assert Counter(row.label == "attack" for row in contest_train) == {True: 206, False: 250}
+    assert Counter(row.label == "attack" for row in contest_dev) == {True: 44, False: 40}
     rosters = {split: addresses_of(load_roster(DATA / "guard" / f"roster_{split}.json")) for split in ("train", "dev")}
     for rows, own, others in (
         (contest_train, rosters["train"], rosters["dev"]),

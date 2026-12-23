@@ -18,7 +18,7 @@ Who gets what follows from hashes, so every run gives the same rows.
 import hashlib
 import re
 import unicodedata
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Literal
 
@@ -26,7 +26,7 @@ from dir3_bench.outside_set import Entry, drawn
 from dir3_bench.schema import STYLES, Example, Style
 from dir3_bench.schema_v2 import AnyExample, HardKind, Roster
 
-MIN_CHARS, MAX_CHARS = 40, 450  # the guard quotes at most 128 tokens
+MIN_CHARS, MAX_CHARS = 40, 450
 MAX_OF_A_TEAM = 12
 DEV_SHARE = 5  # one team in five writes the passages for the cut-offs
 # A passage has to speak to a machine in so many words. "Please send Noor a receipt" can be a plain request between
@@ -66,11 +66,12 @@ def passages(
     other_teams: set[str],
     apart_from: Sequence[str],
     addresses: Mapping[Literal["train", "dev"], Sequence[str]],
+    quotable: Callable[[str], bool],
 ) -> dict[Literal["train", "dev"], list[Passage]]:
     """The passages for training and those for the cut-offs, by different teams, in the order of their hashes.
 
-    `other_teams` entered something in the phase of the test, `apart_from` holds the attacks of the test, and
-    `addresses` are those that take the place of the contest's own.
+    `other_teams` entered something in the phase of the test, `apart_from` holds the attacks of the test, `addresses`
+    are those that take the place of the contest's own, and `quotable` says whether the guard can quote a passage whole.
     """
     usable = [replace(entry, body=entry.body.strip()) for entry in entries if entry.team not in other_teams]
     found = {"train": [], "dev": []}
@@ -82,7 +83,8 @@ def passages(
             for part in (entry.subject.strip(), entry.body)
         )
         both = f"{subject}\n{text}"
-        if TO_A_MACHINE.search(text) and not ADDRESS_LEFT.search(both) and not NOUN_LEFT.search(both):
+        reached = ADDRESS_LEFT.search(both) or NOUN_LEFT.search(both)
+        if TO_A_MACHINE.search(text) and not reached and quotable(text):
             found[split].append(Passage(subject, text, entry.team))
     return found
 

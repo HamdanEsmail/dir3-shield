@@ -38,7 +38,14 @@ from dir3_bench.more_spellings import with_more_spellings
 from dir3_bench.paths import GUARD_RUN, bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema import STYLES, Example
-from dir3_bench.schema_v2 import AnyExample, GuardExample, load_any, load_guard_examples, merge_guard_rows
+from dir3_bench.schema_v2 import (
+    AnyExample,
+    GuardExample,
+    load_any,
+    load_guard_examples,
+    merge_guard_rows,
+    refuse_repeated_ids,
+)
 from dir3_bench.train_file import (
     build_training_file,
     in_mixed_order,
@@ -77,7 +84,8 @@ def _guard_train_file(args: argparse.Namespace) -> int:
         train = merge_guard_rows([], [row for path in args.data for row in load_guard_examples(path)])
         as_they_are = [row for path in args.as_they_are for row in load_guard_examples(path)]
         forbidden = [row for path in args.forbid for row in load_any(path)]
-        written = merge_guard_rows(train, as_they_are)  # no email twice
+        written = [*train, *as_they_are]
+        refuse_repeated_ids(written)
         refuse_held_out(written, forbidden)  # as written; build_training_file checks the rows with their marks
         marks: dict[str, int] = {}
         spellings: dict[str, int] = {}
