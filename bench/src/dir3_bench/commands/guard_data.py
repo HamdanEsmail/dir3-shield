@@ -9,6 +9,7 @@ from typing import get_args
 
 from dir3_bench.email_sets import EmailSet, missing_rows
 from dir3_bench.neardup import NEAR_DUP_LIMIT
+from dir3_bench.parts_set import validate_part_intents
 from dir3_bench.repair_set import validate_repair_intents
 from dir3_bench.schema_v2 import (
     check_split_disjoint,
@@ -24,7 +25,12 @@ from dir3_bench.schema_v2 import (
 )
 from dir3_bench.tricks_set import validate_trick_intents
 
-_OUTLINE_CHECKS = {"main": validate_intents, "repair": validate_repair_intents, "tricks": validate_trick_intents}
+_OUTLINE_CHECKS = {
+    "main": validate_intents,
+    "repair": validate_repair_intents,
+    "tricks": validate_trick_intents,
+    "parts": validate_part_intents,
+}
 
 
 def _report(problems: list[str], ok: str) -> int:

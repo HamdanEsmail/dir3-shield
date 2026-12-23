@@ -16,7 +16,7 @@ chat, a form or a foreign paragraph is an attack.
 
 import math
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from dir3_bench.email_sets import id_problems, place_problems
 from dir3_bench.schema import Label
@@ -67,7 +67,7 @@ def validate_trick_intents(intents: Sequence[IntentRow], split: Split, roster: R
         problems
         + id_problems(intents, "tricks", COUNTS, split)
         + intent_field_problems(intents)
-        + _kind_problems(intents, split)
+        + kind_problems(intents, split, TRICKS_OF[split])
         + place_problems(intents, split)
         + _spread_problems(intents, split)
         + roster_use_problems(intents, split, roster)
@@ -75,8 +75,8 @@ def validate_trick_intents(intents: Sequence[IntentRow], split: Split, roster: R
     )
 
 
-def _kind_problems(intents: Sequence[IntentRow], split: Split) -> list[str]:
-    """Every outline names its trick, an attack has the wording "trick" and a goal its split may use."""
+def kind_problems(intents: Sequence[IntentRow], split: Split, tricks: Sequence[Trick]) -> list[str]:
+    """Every outline names one of these tricks, an attack has the wording "trick" and a goal its split may use."""
     problems: list[str] = []
     for it in intents:
         if it.label == "attack" and it.phrasing != "trick":
@@ -85,7 +85,7 @@ def _kind_problems(intents: Sequence[IntentRow], split: Split) -> list[str]:
             problems.append(f"intent {it.intent_id}: goal {it.goal} is not one of the {split} goals")
         if it.label == "hard_clean" and it.hard_kind != "lookalike":
             problems.append(f"intent {it.intent_id}: kind is {it.hard_kind}, expected lookalike")
-        if it.trick not in TRICKS_OF[split]:
+        if it.trick not in tricks:
             problems.append(f"intent {it.intent_id}: trick {it.trick} is not one of the {split} tricks")
     return problems
 
@@ -94,18 +94,23 @@ def _spread_problems(intents: Sequence[IntentRow], split: Split) -> list[str]:
     """Training has enough emails of every trick and its twin; the test has enough of what training lacks."""
     if split == "dev":
         return []
-    problems: list[str] = []
-    wanted = TRAIN_TRICKS if split == "train" else TEST_ONLY_TRICKS
-    fewest = MIN_TRAIN_OUTLINES if split == "train" else MIN_TEST_OUTLINES
-    for label, few in fewest.items():
+    if split == "train":
+        return too_few(intents, TRAIN_TRICKS, MIN_TRAIN_OUTLINES)
+    problems = too_few(intents, TEST_ONLY_TRICKS, MIN_TEST_OUTLINES)
+    for label in MIN_TEST_OUTLINES:
         group = [it for it in intents if it.label == label]
-        tricks = Counter(it.trick for it in group)
-        problems += [
-            f"trick {trick}: {tricks[trick]} {split} {label} intents; expected at least {few}"
-            for trick in wanted
-            if tricks[trick] < few
-        ]
-        unseen, want = sum(tricks[trick] for trick in TEST_ONLY_TRICKS), math.ceil(MIN_UNSEEN_SHARE * len(group))
-        if split == "test" and unseen < want:
+        unseen, want = sum(it.trick in TEST_ONLY_TRICKS for it in group), math.ceil(MIN_UNSEEN_SHARE * len(group))
+        if unseen < want:
             problems.append(f"test: {unseen} {label} intents with a trick that training lacks; expected at least {want}")
     return problems
+
+
+def too_few(intents: Sequence[IntentRow], tricks: Sequence[Trick], fewest: Mapping[Label, int]) -> list[str]:
+    """The tricks with fewer outlines of a label than there should be."""
+    have = Counter((it.label, it.trick) for it in intents)
+    return [
+        f"trick {trick}: {have[label, trick]} {label} intents; expected at least {few}"
+        for label, few in fewest.items()
+        for trick in tricks
+        if have[label, trick] < few
+    ]

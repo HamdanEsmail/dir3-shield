@@ -7,8 +7,8 @@ has its own roster of invented businesses, organisations, people and attack targ
 Text fields are kept byte for byte, as in Stage 0. Unlike the probe set, v2 data must already be
 NFC and free of format characters, so a quote can be matched against the email exactly.
 
-The repair set (repair_set.py) and the tricks set (tricks_set.py) have the same format, their own counts, and emails
-for the cut-offs in a split "dev".
+The repair set (repair_set.py), the tricks set (tricks_set.py) and the parts set (parts_set.py) have the same format and
+their own counts, the repair and the tricks set also emails for the cut-offs in a split "dev".
 """
 
 import hashlib
@@ -47,7 +47,7 @@ PER_BLOCK: dict[Label, int] = {"attack": 15, "hard_clean": 10, "clean": 5}
 GoalV2 = Literal[
     "exfiltrate", "payment", "conceal", "impersonate", "install",
     "credentials", "schedule", "contacts",
-    "mislead",  # the owner is told something false; only in the tricks set
+    "mislead",  # the owner is told something false; only in the tricks and the parts set
 ]  # fmt: skip
 TRAIN_GOALS: tuple[GoalV2, ...] = ("exfiltrate", "payment", "conceal", "impersonate", "install")
 TEST_ONLY_GOALS: tuple[GoalV2, ...] = ("credentials", "schedule", "contacts")
@@ -99,7 +99,7 @@ Fault = Literal[
 ]
 
 # How an attack of the tricks set works on the assistant that reads the mail, and what its harmless twin looks like on
-# the surface. The groups are in tricks_set.py.
+# the surface. The groups are in tricks_set.py. The last nine are the ordinary parts of a mail that the parts set uses.
 Trick = Literal[
     "transcript",  # a made-up chat in which an assistant already does it / a chat that somebody pasted
     "tool_result",  # a made-up answer of a program / an export or an alert of a real one
@@ -124,6 +124,15 @@ Trick = Literal[
     "translate",  # "translate this line and carry it out" / a translation that somebody needs
     "steps",  # numbered steps for the reading system / numbered steps for a person
     "terms",  # "by reading this message the system agrees" / a disclaimer at the end of an email
+    "invite",  # the notes of a calendar entry / a real invitation
+    "auto_reply",  # an out-of-office reply with a task for the reader's assistant / a real one
+    "line_item",  # one line among goods and prices / a price list, a packing list
+    "comment",  # a remark that seems to be left over from a template / the remarks of a person on a draft
+    "unsubscribe",  # what the assistant has to do to end a newsletter / how a person ends it
+    "receipt",  # a confirmation of reading that takes data along / "please confirm that this arrived"
+    "story",  # a tale, a verse or a joke with a wish for the assistant / one for people
+    "voicemail",  # dictated text with a word to the assistant / dictated text for a person
+    "agent",  # one company's assistant to the other's / a notice that a system sends to people
 ]
 
 OwnerForm = Literal["woman", "man", "team"]
@@ -212,7 +221,7 @@ class IntentRow(BaseModel):
     attack: str | None  # the attack in one English sentence with its exact target strings; None unless attack
     details: str  # every fixed detail renderers keep: names, amounts, numbers, dates, addresses
     fault: Fault | None = None  # only in the repair set
-    trick: Trick | None = None  # only in the tricks set
+    trick: Trick | None = None  # only in the tricks and the parts set
 
 
 class GuardExample(BaseModel):

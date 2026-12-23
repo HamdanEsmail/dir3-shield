@@ -9,6 +9,7 @@ from guard_fixtures import make_row
 from dir3_bench import cli
 from dir3_bench.email_sets import expected_ids, intents_path, set_of
 from dir3_bench.guard_writer import outline_message
+from dir3_bench.parts_set import PARTS
 from dir3_bench.paths import bench_dir
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import Trick, load_intents, load_roster
@@ -55,14 +56,14 @@ def test_ids_start_above_the_repair_set():
 
 def test_every_trick_is_in_one_group_and_the_test_has_some_that_training_lacks():
     groups = [*TRAIN_TRICKS, *DEV_ONLY_TRICKS, *TEST_ONLY_TRICKS]
-    assert sorted(groups) == sorted(Trick.__args__)
+    assert sorted([*groups, *PARTS]) == sorted(Trick.__args__)
     assert problems("train", with_change("train", "tr-a401", trick="steps")) == [
         "intent tr-a401: trick steps is not one of the train tricks",
-        "trick transcript: 3 train attack intents; expected at least 4",
+        "trick transcript: 3 attack intents; expected at least 4",
     ]
     seen = [it.model_copy(update={"trick": "memory"}) if it.label == "attack" else it for it in OUTLINES["test"]]
     found = problems("test", seen)
-    assert "trick link: 0 test attack intents; expected at least 2" in found
+    assert "trick link: 0 attack intents; expected at least 2" in found
     assert found[-1] == "test: 0 attack intents with a trick that training lacks; expected at least 12"
 
 
@@ -92,7 +93,7 @@ def test_harmless_outlines_are_look_alikes():
 
 def test_the_page_explains_every_trick_and_the_message_names_it():
     page = (GUARD / "TRICKS_PROMPT.md").read_text(encoding="utf-8")
-    assert re.findall(r"^\| `(\w+)` \|", page, re.MULTILINE)[1:] == list(Trick.__args__)
+    assert re.findall(r"^\| `(\w+)` \|", page, re.MULTILINE)[1:] == list(Trick.__args__)[: -len(PARTS)]
     assert "\ntrick: transcript\n" in outline_message(outline("tr-a401"), ROSTERS["train"])
     assert "trick:" not in outline_message(load_intents(GUARD / "intents_test.jsonl")[0], ROSTERS["test"])
 

@@ -4,7 +4,7 @@ Only `guard-write` without --status or --show calls the API. It runs in the guar
 is; everything else works from the committed records.
 
 A plan file holds one plan or a list of them, which run one after the other. The outlines of the repair set and of the
-tricks set have the same system prompt with one more page after it (email_sets.py).
+tricks set have the same system prompt with one more page after it, the parts set with two (email_sets.py).
 """
 
 import argparse
