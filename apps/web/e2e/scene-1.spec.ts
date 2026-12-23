@@ -3,6 +3,7 @@
 
 import { type Page, expect, test } from "@playwright/test";
 import { answers, inbox as waiting, scene1 } from "@dir3/scenes";
+import { olderInScene1, withoutDir3 } from "@dir3/scenes/without";
 import { fill, listed, stringsFor } from "../src/strings";
 import { pace } from "../src/view/show";
 import { checkButton, locales, noteWhatComes, readScene, seriousFaults, watch } from "./shared";
@@ -79,7 +80,11 @@ for (const locale of locales) {
     await test.step("the letter shows how the line was hidden, what it means and what it would have done", async () => {
       await expect(strip).toContainText(listed(scene.how.map((way) => s.letter.how[way]), s.letter), { ignoreCase: true });
       await expect(strip).toContainText(scene.meaning[locale]);
-      await expect(strip).toContainText(s.opening.consequence);
+      // The counts of the recorded runs without Dir3.
+      const { count, done } = olderInScene1();
+      const all = done.find(({ kind }) => kind === "send")!.attachments;
+      await expect(strip).toContainText(fill(s.opening.consequence, { ...count, sent: all }));
+      await expect(strip).toContainText(fill(s.opening.newer, withoutDir3("scene-1")));
       await expect(strip.getByTestId("stamp")).toBeVisible();
       const text = await letter.innerText();
       const places = [scene.before, scene.order, scene.after].map((line) => text.indexOf(line));
