@@ -23,7 +23,7 @@ from gate_files import GateFiles
 from dir3_bench.cli import main
 from dir3_bench.evidence_report import render_evidence
 from dir3_bench.native_check import check_sample
-from dir3_bench.paths import bench_dir
+from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.probe import file_sha256
 from dir3_bench.readme_block import END, START, readme_block, replace_block
 from dir3_bench.tables import BANNED_WORDS
@@ -171,7 +171,7 @@ def test_readme_block_needs_the_held_out_emails():
         block(dev_doc())
 
 
-RESULTS = bench_dir() / "results" / "eval" / "test" / "results.json"
+RESULTS = bench_dir() / "results" / "eval" / "test" / GUARD_RUN / "results.json"
 
 
 def test_committed_readme_block_matches_committed_results():

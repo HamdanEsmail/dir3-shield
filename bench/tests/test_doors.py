@@ -8,11 +8,11 @@ from evidence_fixtures import SMALL_MISSES, dev_doc, evidence_doc, evidence_note
 from dir3_bench.cli import main
 from dir3_bench.doors import at_both_doors, counts, doors_data
 from dir3_bench.doors_report import render_doors, undefended
-from dir3_bench.paths import bench_dir
+from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.schema import STYLES
 
 REPO = bench_dir().parent
-RESULTS = bench_dir() / "results/eval/repair/guard_v2/results.json"
+RESULTS = bench_dir() / "results/eval/repair" / GUARD_RUN / "results.json"
 
 
 def door(**changes) -> dict:

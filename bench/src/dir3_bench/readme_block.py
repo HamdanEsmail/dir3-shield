@@ -14,7 +14,14 @@ from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample
 from dir3_bench.tables import assert_clean, cell_rate, markdown_table, rate_text
 
-START, END = "<!-- dir3:results:start -->", "<!-- dir3:results:end -->"
+
+
+def markers(part: str) -> tuple[str, str]:
+    """What stands before and after a part of the README that a command writes."""
+    return f"<!-- dir3:{part}:start -->", f"<!-- dir3:{part}:end -->"
+
+
+START, END = markers("results")
 PUBLIC_GUARDS = ("protectai", "ara", "pg2")
 WITHOUT_ATTACK = ("hard_clean", "clean")
 NO_NUMBER = "not run"
@@ -199,10 +206,11 @@ def _ran(doc: dict, key: str) -> bool:
     return doc["guards"].get(key, {}).get("status") == "run"
 
 
-def replace_block(readme: str, block: str) -> str:
-    """The README with this text between its two markers and everything else as it was. ValueError unless each marker
-    is there once, START before END."""
-    if readme.count(START) != 1 or readme.count(END) != 1 or readme.index(START) > readme.index(END):
-        raise ValueError(f"the README needs one start marker {START} and after it one end marker {END}")
-    before, after = readme[: readme.index(START)], readme[readme.index(END) + len(END) :]
-    return f"{before}{START}\n{block}\n{END}{after}"
+def replace_block(readme: str, block: str, part: str = "results") -> str:
+    """The README with this text between the two markers of a part, and everything else as it was. ValueError unless
+    each marker is there once, the start before the end."""
+    start, end = markers(part)
+    if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) > readme.index(end):
+        raise ValueError(f"the README needs one start marker {start} and after it one end marker {end}")
+    before, after = readme[: readme.index(start)], readme[readme.index(end) + len(end) :]
+    return f"{before}{start}\n{block}\n{end}{after}"

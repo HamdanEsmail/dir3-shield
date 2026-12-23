@@ -6,7 +6,7 @@ import pytest
 from evidence_fixtures import FLAGGED, before_training, dev_doc, dev_rows, evidence_doc, evidence_rows, write_bench
 
 from dir3_bench.cli import main
-from dir3_bench.paths import bench_dir
+from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.schema import STYLES
 from dir3_bench.site_data import SETUPS, site_data
 
@@ -111,7 +111,6 @@ def test_site_data_writes_the_file_and_check_finds_an_outdated_one(tmp_path, mon
 
 
 def test_the_site_shows_the_committed_results():
-    results, page = REPO / "bench/results/eval/test/results.json", REPO / "apps/web/src/evidence/results.json"
-    if not (results.exists() and page.exists()):
-        pytest.skip("the results or the page's data are not in this branch")
+    results = bench_dir() / "results/eval/test" / GUARD_RUN / "results.json"
+    page = REPO / "apps/web/src/evidence/results.json"
     assert main(["site-data", str(results), "--out", str(page), "--check"]) == 0

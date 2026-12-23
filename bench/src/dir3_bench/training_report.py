@@ -28,6 +28,7 @@ class Pair:
 
     key: str  # its folder in results/eval
     name: str
+    brief: str  # what its attacks are, in a few words
     about: str  # what its emails are, in a sentence
     new: bool  # nobody had seen a guard's result on it when the last training was planned
     before: dict
@@ -135,6 +136,49 @@ def render_training(pairs: Sequence[Pair], before: Training, after: Training, th
     text = "\n\n".join(["# What the last training changed", intro, *(f"## {h}\n\n{body}" for h, body in parts.items())])
     assert_clean(text, "the report on the last training")
     return text + "\n"
+
+
+def readme_part(pairs: Sequence[Pair], before: Training, after: Training, report_link: str) -> str:
+    """The same in short, for the README. ValueError for a word it may not use."""
+    rows = []
+    for pair in pairs:
+        gates = [doc["guards"]["gate"] for doc in pair.docs]
+        rows.append(
+            [
+                f"**{pair.name}**: {pair.brief}",
+                *(_of(cell_rate(gate, "attack")) for gate in gates),
+                *(f"{alarms(gate)} of {pair.harmless}" for gate in gates),
+                *(rate_text(Rate(gate["gate"]["escalated"], len(pair.examples)), ci=False) for gate in gates),
+            ]
+        )
+    header = ["Dir3's check on", *_twice("Attacks stopped"), *_twice("Harmless emails stopped"), *_twice("Sent to Claude")]
+    chosen = choice(pairs)
+    made, makes = chosen.mistakes
+    text = "\n\n".join(
+        [
+            (
+                f"On {_day(after.record.run.created_at)} the small guard was trained once more, on "
+                f"{after.record.dataset.row_count:,} emails instead of {before.record.dataset.row_count:,}. Then it read "
+                f"the same {len(pairs)} tests as the guard before it:"
+            ),
+            markdown_table(header, rows, [False, *[True] * 6]),
+            (
+                f"The results on {_named(pairs, new=False)} were known when the new training emails were planned, so they "
+                f"show that the lesson was learned and nothing was forgotten. {_named(pairs, new=True)} are the harder "
+                "question: no result on them was used to choose or to write a training email."
+            ),
+            (
+                "Which of the two guards Dir3 uses was left to a rule that was written down before the new one read a "
+                "test email: the new one, if Dir3 with it still meets its target and makes fewer mistakes over the "
+                f"{len(pairs)} tests together. It makes {makes} instead of {made}, and it "
+                f"{'meets' if chosen.on_target else 'misses'} the target. So Dir3 uses the guard "
+                f"{'after' if chosen.new_guard else 'before'} the last training. The [report]({report_link}) has the "
+                "small guard alone, the ways of writing, and tricks that no training email has."
+            ),
+        ]
+    )
+    assert_clean(text, "the README's part on the last training")
+    return text
 
 
 def _went_in(before: Training, after: Training) -> str:

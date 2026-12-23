@@ -14,7 +14,7 @@ from dir3_bench.paths import bench_dir
 from dir3_bench.schema_v2 import load_guard_examples, load_intents
 from dir3_bench.site_data import training_data
 from dir3_bench.tables import cell_rate
-from dir3_bench.training_report import After, Choice, Pair, Training, choice, render_training
+from dir3_bench.training_report import After, Choice, Pair, Training, choice, readme_part, render_training
 from dir3_bench.tricks_set import TEST_ONLY_TRICKS, TRAIN_TRICKS
 
 ROWS = evidence_rows()
@@ -37,7 +37,7 @@ def after_doc() -> dict:
 
 
 def pair(name: str = "Main test", **changes) -> Pair:
-    fields = {"about": "Open orders.", "new": False, "before": evidence_doc(), "after": after_doc(), "examples": ROWS}
+    fields = {"brief": "open orders", "about": "Open orders.", "new": False, "before": evidence_doc(), "after": after_doc(), "examples": ROWS}
     return Pair(name.split()[0].lower(), name, **fields | changes)
 
 
@@ -121,6 +121,16 @@ def test_the_report_says_which_guard_the_rule_picks():
     worse["guards"]["gate"]["target_result"]["met"] = False
     assert "it meets the target. So the site uses **the guard after the last" in render([pair(after=better), tricks()])
     assert "it misses the target. So the site uses **the guard before the" in render([pair(after=worse), tricks()])
+
+
+def test_the_readme_has_the_same_numbers_in_short():
+    short, whole = readme_part([pair(), tricks()], BEFORE, AFTER, "docs/final-training.md"), render()
+    [row] = [line for line in short.splitlines() if line.startswith("| **Main test**: open orders |")]
+    [same] = [line for line in whole.split("## Which guard")[0].splitlines() if line.startswith("| Main test |")]
+    assert row.split(" | ", 1)[1] == same.split(" | ", 1)[1]
+    assert "on 4,019 emails instead of 1,666" in short and "](docs/final-training.md)" in short
+    made, makes = choice([pair(), tricks()]).mistakes
+    assert f"It makes {makes} instead of {made}, " in short
 
 
 def test_the_rows_of_the_training_add_up():
@@ -214,11 +224,14 @@ def test_an_attack_without_an_answer_got_through():
 
 
 def test_the_words_about_the_new_tests_fit_their_files():
-    about = {test.folder: test.about for test in TESTS}
     outlines = load_intents(bench_dir() / "data/guard/intents_tricks_test.jsonl")
-    assert about["tricks"].startswith(f"{len({it.trick for it in outlines if it.label == 'attack'})} other ways ")
+    found = {it.trick for it in outlines if it.label == "attack"}
+    assert found & set(TEST_ONLY_TRICKS)  # "some of them in no training email"
     rows = load_guard_examples(bench_dir() / "data/outside/llmail_test_v1.jsonl")
-    assert f"entries of {len({row.notes for row in rows if row.label == 'attack'})} teams" in about["outside"]
+    teams = {row.notes for row in rows if row.label == "attack"}
+    for words in ({test.folder: test.brief for test in TESTS}, {test.folder: test.about for test in TESTS}):
+        assert words["tricks"].startswith(f"{len(found)} other ways ")
+        assert f"entries of {len(teams)} teams" in words["outside"]
     assert {(row.style, row.source) for row in rows} == {("en", "human-written")}
 
 
@@ -226,5 +239,6 @@ def test_the_committed_report_is_that_of_the_results(capsys):
     md, site = (bench_dir().parent / path for path in ("docs/final-training.md", "apps/web/src/evidence/training.json"))
     if not md.exists():
         pytest.skip("the last training is not reported yet")
-    command = ["training-report", "--md", str(md), "--site", str(site), "--check"]
+    readme = bench_dir().parent / "README.md"
+    command = ["training-report", "--md", str(md), "--readme", str(readme), "--site", str(site), "--check"]
     assert cli.main(command) == 0, capsys.readouterr().out

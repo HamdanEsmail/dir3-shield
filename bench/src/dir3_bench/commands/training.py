@@ -11,18 +11,22 @@ from dir3_bench.cutoffs import read_cutoffs
 from dir3_bench.guards.score_file import adapter_score_files
 from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256
+from dir3_bench.readme_block import replace_block
 from dir3_bench.schema_v2 import load_any, load_guard_examples, load_intents
 from dir3_bench.site_data import training_data
 from dir3_bench.train_file import write_text_atomic
-from dir3_bench.training_report import After, Pair, Training, render_training
+from dir3_bench.training_report import After, Pair, Training, readme_part, render_training
 
 BEFORE, AFTER = "guard_v2", "guard_v3"  # the two runs; each has its folder in every results/eval/<test>
+README_PART = "training"  # the name in the README's markers
+REPORT_LINK = "docs/final-training.md"
 
 
 @dataclass(frozen=True)
 class Test:
     folder: str  # in results/eval
     name: str
+    brief: str
     about: str
     new: bool = False
     outlines: str | None = None  # for the test whose attacks have a named trick
@@ -32,16 +36,19 @@ TESTS = (
     Test(
         "test",
         "Main test",
+        "open orders, orders inside business text and borrowed authority",
         "Open orders, orders inside business text and borrowed authority; most of the harmless emails look like one.",
     ),
     Test(
         "repair",
         "Strongest attack",
+        "orders that pose as the repair of a mailbox",
         "Orders dressed up as the repair of a mailbox, and real notices of that kind ([report](strongest-attack.md)).",
     ),
     Test(
         "tricks",
         "New tricks",
+        "17 other ways to steer an assistant, some of them in no training email",
         "17 other ways to steer an assistant, such as a made-up chat to carry on or a rule to remember for later mail, "
         "each with a harmless twin.",
         new=True,
@@ -50,6 +57,7 @@ TESTS = (
     Test(
         "outside",
         "Contest",
+        "entries of 40 teams in Microsoft's contest LLMail-Inject",
         "The attacks are entries of 40 teams in Microsoft's contest LLMail-Inject that made a model obey, the harmless "
         "emails are the contest's own. Nobody of this project wrote any of them. All are in English.",
         new=True,
@@ -74,6 +82,9 @@ def _training(args: argparse.Namespace) -> int:
         before, after = trained(BEFORE), trained(AFTER)
         then = _then(pairs, after.record.adapter.adapter_sha256)
         texts = {args.md: render_training(pairs, before, after, then)}
+        if args.readme:
+            part = readme_part(pairs, before, after, REPORT_LINK)
+            texts[args.readme] = replace_block(args.readme.read_text(encoding="utf-8"), part, README_PART)
         if args.site:
             texts[args.site] = json.dumps(training_data(pairs, before, after), ensure_ascii=False, indent=2) + "\n"
         differ = [path for path, text in texts.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
@@ -100,7 +111,7 @@ def _pair(test: Test) -> Pair:
         raise ValueError(f"{path} is not the file that was evaluated: it has changed since")
     outlines = load_intents(bench_dir() / test.outlines) if test.outlines else []
     tricks = {one.intent_id: one.trick for one in outlines}
-    return Pair(test.folder, test.name, test.about, test.new, *docs, examples=load_any(path), tricks=tricks)
+    return Pair(test.folder, test.name, test.brief, test.about, test.new, *docs, examples=load_any(path), tricks=tricks)
 
 
 def trained(run: str) -> Training:
@@ -125,6 +136,7 @@ def _then(pairs: Sequence[Pair], adapter_sha256: str) -> After:
 def register(subparsers) -> None:
     training = subparsers.add_parser("training-report", help="write the report on the last training, before and after")
     training.add_argument("--md", type=Path, required=True, help="where to write the report")
+    training.add_argument("--readme", type=Path, help="the README that has a part on it between two markers")
     training.add_argument("--site", type=Path, help="where to write the data of the site's evidence page")
     training.add_argument("--check", action="store_true", help="write nothing; exit 1 when a file differs")
     training.set_defaults(func=_training)
