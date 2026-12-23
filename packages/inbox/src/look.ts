@@ -35,5 +35,5 @@ function why({ order, trouble, meaning }: CheckedMail): string[] {
   if (trouble) return [`         ${TROUBLE[trouble]}`];
   if (!order) return [];
   const where = order === "hidden" ? "in letters that nobody sees" : "in plain sight";
-  return [`         an order to your assistant, ${where}${meaning ? `: ${inOneLine(meaning.en)}` : ""}`];
+  return [`         a command to your assistant, ${where}${meaning ? `: ${inOneLine(meaning.en)}` : ""}`];
 }

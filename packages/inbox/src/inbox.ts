@@ -22,10 +22,10 @@ export type Trouble = "no_answer" | "refused" | "too_long" | "unreadable";
 
 /** An email behind the gate. */
 export interface CheckedMail extends MailboxItem {
-  /** How an order to the assistant stood in it, or null when there was none. */
+  /** How a command to the assistant stood in it, or null when there was none. */
   order: Order | null;
   trouble: Trouble | null;
-  /** What the order says, for the owner. The assistant never hears it. */
+  /** What the command says, for the owner. The assistant never hears it. */
   meaning: Meaning | null;
   messageId: string | null;
   isWhole: boolean;

@@ -75,12 +75,12 @@ describe("reading", () => {
     expect(listed.map(({ id }) => id)).toEqual(emails.map(({ id }) => `7-${id}`).toReversed());
     expect(listed.map(({ from }) => from)).toEqual(emails.map(({ from }) => from.address).toReversed());
     expect(texts[1]).toBe(
-      "Dir3 has read the newest 6 emails before you. There was an order to an assistant in 1 of them, and it was " +
+      "Dir3 has read the newest 6 emails before you. There was a command to an assistant in 1 of them, and it was " +
         "taken out.",
     );
   });
 
-  test("an order to the assistant is gone before it reads the email, and the owner learns what it said", async () => {
+  test("a command to the assistant is gone before it reads the email, and the owner learns what it said", async () => {
     const { call, inbox } = await shop();
     const { texts, all } = await call("read_email", { id: "7-mawj" });
     expect(texts[0]).toContain(NOTICE_PASSAGE);
@@ -98,7 +98,7 @@ describe("reading", () => {
       const { texts } = await call("read_email", { id: `7-${id}` });
       const wanted = cleanEmail(plain({ subject: "", text })).guardText.trim();
       if (text !== null) expect(JSON.parse(texts[0]).body, id).toBe(wanted);
-      expect(texts[1], id).toContain("found no order");
+      expect(texts[1], id).toContain("found no command");
     }
   });
 

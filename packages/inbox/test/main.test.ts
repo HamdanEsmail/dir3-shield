@@ -108,7 +108,7 @@ describe.skipIf(!DOVECOT && !process.env.CI)("with a real mail server", () => {
     const lines = stdout.split("\n");
     expect(lines.filter((line: string) => line.startsWith("STOPPED"))).toHaveLength(1);
     expect(lines.filter((line: string) => line.startsWith("cleared"))).toHaveLength(emails.length - 1);
-    expect(stdout).toContain("an order to your assistant, in letters that nobody sees");
+    expect(stdout).toContain("a command to your assistant, in letters that nobody sees");
     expect(stdout).toContain(`${emails.length} read, 1 stopped`);
   }, 30_000);
 

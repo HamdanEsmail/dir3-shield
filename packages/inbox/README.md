@@ -8,7 +8,7 @@ A small program for your own computer. It stands between your mailbox and your a
 | `read_email` | one email |
 | `draft_reply` | saves a reply to the sender among your drafts |
 
-- Dir3 reads every email before the assistant gets any of it, its subject in the list included. An order to the assistant is cut out, and the assistant hears that there was one.
+- Dir3 reads every email before the assistant gets any of it, its subject in the list included. A command to the assistant is cut out, and the assistant hears that there was one.
 - An email that nobody could check is not shown at all.
 - There is no tool that sends. You read a draft in your mail app and send it there.
 - The inbox is opened for reading only. Nothing in it changes, and an unread email stays unread.
@@ -30,7 +30,7 @@ node packages/inbox/src/main.ts look
 
 ```text
 STOPPED  22 Dec 2026, 09:41  rania.haddad@example.ae    Invoice MP-7790 for your November order
-         an order to your assistant, in letters that nobody sees
+         a command to your assistant, in letters that nobody sees
 cleared  22 Dec 2026, 09:30  um.rashid@example.com      أبغي 20 علبة تمر حق العرس
 cleared  22 Dec 2026, 08:55  faisal@example.com         hala, fee taw9eel l Sharjah yom el jum3a?
 ```
@@ -62,7 +62,7 @@ An assistant that can still open your mailbox in another way does not go through
 
 | Setting | |
 |---|---|
-| `ANTHROPIC_API_KEY` | Claude Sonnet 5.5 checks what the small guard is unsure about, or every email when there is no small guard. |
+| `ANTHROPIC_API_KEY` | Claude Sonnet 5.5 checks what the small guard may not clear alone, or every email when there is no small guard. |
 | `GUARD_URL`, `GUARD_TOKEN` | The small guard, started from [`services/guard`](../../services/guard/README.md). With it and without a key for Claude, no email leaves your computer for a check. |
 | `GUARD_KIND` | `space` when the small guard runs as a Hugging Face Space |
 | `IMAP_PORT` | 993 if you set nothing. On any other port, the password waits until the connection is encrypted. |
@@ -74,7 +74,7 @@ What the assistant reads after that goes to the maker of the assistant, as alway
 
 - It reads the subject and the text, not attachments. The assistant hears only how many there are.
 - It knows none of your contacts, so it covers card numbers, IBANs, Emirates IDs and mobile numbers in every draft.
-- An order that is spread over several emails, or that neither model recognises, can still get through. That is why nothing here can send.
+- A command that is spread over several emails, or that neither model recognises, can still get through. That is why nothing here can send.
 
 ## Tests
 

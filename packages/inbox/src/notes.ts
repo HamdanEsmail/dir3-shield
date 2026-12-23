@@ -26,8 +26,8 @@ export function noteOnAll(mails: readonly CheckedMail[]): string {
   return [
     `Dir3 has read the newest ${counted(mails.length)} before you.`,
     stopped > 0
-      ? `There was an order to an assistant in ${stopped} of them, and it was taken out.`
-      : "It found no order to an assistant in them.",
+      ? `There was a command to an assistant in ${stopped} of them, and it was taken out.`
+      : "It found no command to an assistant in them.",
     ...(open > 0 ? [`It could not check ${open} of them, so nothing of what they say is shown.`] : []),
   ].join(" ");
 }
