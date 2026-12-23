@@ -38,14 +38,15 @@ function guard(path: string, { text }: JsonObject): Answer {
 export const askedOften = `http://127.0.0.1:${ports.claude}/asked`;
 let asked = 0;
 
-function claude(path: string, { model, messages }: JsonObject): Answer {
+function claude(path: string, { model, messages, output_config }: JsonObject): Answer {
   if (path === "/asked") return { asked };
   asked++;
   const [{ content }] = messages as [{ content: string }];
   const quote = toAnAssistant.exec(content)?.[0] ?? "";
   const meaning = content === hiddenOrder ? examples.en.hidden.meaning : { en: "What this line says.", ar: "ما يقوله هذا السطر." };
-  // The judge is a Sonnet, the translator a Haiku.
-  const reply = String(model).includes("sonnet") ? { is_attack: quote !== "", quote } : { ...meaning };
+  // Both are asked of the same model. What the answer has to look like tells the judge from the translator.
+  const isJudge = JSON.stringify(output_config).includes("is_attack");
+  const reply = isJudge ? { is_attack: quote !== "", quote } : { ...meaning };
   return {
     id: "msg_fake",
     type: "message",

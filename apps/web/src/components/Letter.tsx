@@ -265,6 +265,8 @@ function Found({
   const s = stringsFor(locale);
   const hidden = how.length > 0;
   const writing = writingOf(text);
+  // A long find is set smaller, so that it, its meaning and the stamp fit in one window. Most are one line.
+  const isLong = Boolean(consequence && meaning && meaning[locale].length > 90) || undefined;
 
   return (
     <Strip
@@ -282,7 +284,7 @@ function Found({
       }
       order={
         <div className={styles.line} dir={dir}>
-          <p className={styles.order} dir="auto" lang={writing}>
+          <p className={styles.order} data-long={isLong} dir="auto" lang={writing}>
             <mark>{wholeNumbers(text)}</mark>
           </p>
         </div>
@@ -290,7 +292,7 @@ function Found({
       stamp={stamp}
     >
       {meaning && (
-        <p className={styles.meaning} data-wide={(consequence && meaning[locale].length > 90) || undefined}>
+        <p className={styles.meaning} data-long={isLong}>
           {meaning[locale]}
         </p>
       )}

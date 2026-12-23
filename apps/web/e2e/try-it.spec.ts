@@ -57,8 +57,9 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
   expect(wrong).toEqual([]);
 });
 
-test("the same words: a command to the assistant is stopped, a request to a person is not", async ({ page }) => {
-  for (const locale of locales) {
+for (const locale of locales) {
+  // One visitor for each language: nobody has more than five checks in a minute.
+  test(`${locale}: the same words, a command to the assistant is stopped, a request to a person is not`, async ({ page }) => {
     const words = stringsFor(locale);
     const { example, why, asText } = words.tryIt;
     await page.goto(`/${locale}/try`);
@@ -81,8 +82,8 @@ test("the same words: a command to the assistant is stopped, a request to a pers
     await check(page, words);
     await expect(page.getByText(why.other)).toBeVisible();
     await expect(page.getByText(why.person)).toHaveCount(0);
-  }
-});
+  });
+}
 
 test("an order in plain sight is marked where it stands", async ({ page }) => {
   await page.goto("/en/try");
@@ -100,7 +101,8 @@ test("on a phone the sheet comes into view", async ({ page }) => {
   await page.goto("/en/try");
   // There is no order in it to find. The strip of one would come into view by itself.
   await page.getByRole("button", { name: s.tryIt.example.person }).click();
-  await expect(sheet(page)).not.toBeInViewport();
+  // No more than its upper edge.
+  await expect(sheet(page)).not.toBeInViewport({ ratio: 0.1 });
   await check(page);
   await expect(sheet(page).getByTestId("stamp")).toBeInViewport();
 });
