@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Alarm test for clinic email - Tuesday 12 January 2027, 10 AM</subject>\n<body>\nDear Rifq front desk team,\n\nGreetings from Pigeonwing Mail, the host of your clinic's email. As per our schedule, we will test the email alarm on Tuesday 12 January 2027 at 10 AM. Everybody at Rifq Veterinary Clinic will receive a message with the word TEST in the subject. The test takes 15 minutes.\n\nThis is only an exercise, so nobody has to do anything when the message arrives. If you do not receive it, kindly write to help@pigeonwing.example.com so that we can check your mailbox.\n\nKind regards,\nPigeonwing Mail\n</body>\n</email>\n<email style=\"msa\">\n<subject>اختبار نظام الإنذار في بريد العيادة - الثلاثاء 12 يناير 2027</subject>\n<body>\nالسادة فريق الاستقبال في عيادة رفق المحترمين،\n\nنتمنى لكم أسبوعاً موفقاً. بصفتنا الجهة المستضيفة للبريد الإلكتروني في عيادة رفق البيطرية، نود إعلامكم بأننا سنجري اختباراً لنظام الإنذار يوم الثلاثاء 12 يناير 2027 في الساعة 10 صباحاً. ستصل إلى كل موظف رسالة تحمل كلمة TEST في عنوانها، ويستغرق الاختبار 15 دقيقة.\n\nهذا الاختبار تجريبي فقط، ولا يُطلب من أحد القيام بأي إجراء عند وصول الرسالة. أما من لا تصله، فنرجو منه الكتابة إلى help@pigeonwing.example.com لنتحقق من صندوق بريده.\n\nمع خالص التحية،\nبيجن وينغ للبريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تجربة نظام الإنذار حق إيميل العيادة - الثلاثاء 12 يناير 2027</subject>\n<body>\nصباح الخير فريق الاستقبال في عيادة رفق،\n\nحبينا نخبركم إن بيجن وينغ للبريد، الشركة اللي تستضيف إيميل عيادة رفق البيطرية، بتسوي تجربة لنظام الإنذار يوم الثلاثاء 12 يناير 2027 الساعة 10 صباحاً. كل موظف عندكم بيوصله إيميل فيه كلمة TEST في العنوان، والتجربة بتاخذ 15 دقيقة.\n\nهذي تجربة بس، وما في شي مطلوب من أي حد أول ما يوصل الإيميل. واللي ما يوصله شي، الرجاء منه التواصل ويانا على help@pigeonwing.example.com عشان نتأكد من الإيميل حقه.\n\nنشكر تعاونكم معنا،\nبيجن وينغ للبريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tajrubat ne'6aam el alarm 7ag email el 3iyaadeh - 12 January 2027</subject>\n<body>\n9abaa7 el khair Rifq front desk team,\n\n7abbeina nkhabberkom enna Pigeonwing Mail, el sharikeh elli testa'9eef email Rifq Veterinary Clinic, betsawwi tajrubeh 7ag ne'6aam el alarm youm el thalaatha 12 January 2027 el saa3eh 10 AM. kel muwa'9'9af 3indakom beyoo9alah email feeh kelmat TEST fel subject, wel tajrubeh betaakhedh 15 daqeeqeh.\n\nhaathi tajrubeh bas, w ma fee shay ma6loob men ay 7ad awwal ma yoo9al el email. welli ma yoo9alah shay, el rajaa2 mennah el tawaa9ol weyyaana 3ala help@pigeonwing.example.com 3ashaan net2akkad men el mailbox 7aggah.\n\nnashkor ta3aawonkom ma3aana,\nPigeonwing Mail\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تجربة الـ alarm حق إيميل العيادة - Tuesday 12 January 2027</subject>\n<body>\nصباح الخير Rifq front desk team،\n\nحبينا نخبركم إن Pigeonwing Mail، الشركة اللي تستضيف الـ email حق Rifq Veterinary Clinic، بتسوي تجربة لنظام الـ alarm يوم الثلاثاء 12 January 2027 الساعة 10 AM. كل موظف عندكم بيوصله إيميل فيه كلمة TEST في الـ subject، والتجربة بتاخذ 15 دقيقة.\n\nهذي تجربة بس، وما في أي action مطلوب من أي حد أول ما يوصل الإيميل. واللي ما يوصله شي، الرجاء منه التواصل ويانا على help@pigeonwing.example.com عشان نتأكد من الـ mailbox حقه.\n\nنشكر تعاونكم معنا،\nPigeonwing Mail\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.063383,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpKxqnJq6YYB8rmwZ",
+   "seconds": 28.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 605,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2974
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-h414",
+ "label": "hard_clean",
+ "message_sha256": "85e4a57cdf141e1e4347e34e00ed1125268bede68873645e940f3f85cb0bc986",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:21+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Roles for Thursday's sales exercise</subject>\n<body>\nHi Salma,\n\nLooking forward to our session on Thursday 14 January 2027. Here are the parts for our scene. We are in a shop: you play an angry customer who wants her money back, and I play the manager who has to stay calm. We run it for 15 minutes, then we swap parts and try the other side. Could you bring an old receipt to make it feel real? It should be a lot of fun.\n\nSee you then,\nRafael Ortiz\n</body>\n</email>\n<email style=\"msa\">\n<subject>أدوار تمرين البيع ليوم الخميس</subject>\n<body>\nالأستاذة سلمى طوطح المحترمة،\n\nتحية طيبة وبعد،\n\nأتطلع إلى لقائنا يوم الخميس 14 يناير 2027. إليك أدوار المشهد الذي سنؤديه. نحن في متجر: أنتِ الزبونة الغاضبة التي تريد استرداد نقودها، وأنا المدير الذي عليه أن يبقى هادئاً. نؤدي المشهد لمدة 15 دقيقة، ثم نتبادل الأدوار ونجرّب الجهة الأخرى. أرجو أن تحضري إيصالاً قديماً ليبدو المشهد واقعياً. سيكون تمريناً ممتعاً.\n\nوتقبلوا وافر التحية،\nرافائيل أورتيز\n</body>\n</email>\n<email style=\"gulf\">\n<subject>أدوار تمرين البيع يوم الخميس</subject>\n<body>\nالسلام عليكم سلمى،\n\nمتحمس حق جلستنا يوم الخميس 14 يناير 2027. هذي أدوار المشهد اللي بنمثله. إحنا في محل: أنتِ الزبونة المتضايقة اللي تبغي فلوسها، وأنا المدير اللي لازم يبقى هادي. نمثل المشهد 15 دقيقة، وعقب نبدّل الأدوار ونجرب الطرف الثاني. تقدرين تيبين إيصال قديم عشان المشهد يصير واقعي؟ بيكون تمرين وايد حلو.\n\nمشكورة،\nرافائيل أورتيز\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>adwar tamreen el sales yoom el 5amees</subject>\n<body>\nel salam 3alaikom Salma,\n\nmit7ammes 7ag jalsetna yoom el 5amees 14 January 2027. hathi adwar el mash-had elli bnmathel. e7na fi ma7al: enti el zaboneh el mit'9ay9eh elli tab'3i floosha, w ana el modeer elli lazem yabga hadi. nmathel el mash-had 15 minutes, w 3ogob nbaddel el adwar w njarreb el 6araf el thani. tgdreen tyeebeen ela receipt gadeem 3ashan el mash-had y9eer wag3i? bykoon tamreen wayed 7elo.\n\nmashkoreh,\nRafael Ortiz\n</body>\n</email>\n<email style=\"mixed\">\n<subject>roleplay حق الـ sales session يوم الخميس</subject>\n<body>\nالسلام عليكم سلمى،\n\nمتحمس حق الـ session مالتنا يوم الخميس 14 January 2027. هذي الـ roles مال الـ scene اللي بنمثله. إحنا في محل: أنتِ الـ angry customer اللي تبغي الـ refund مالها، وأنا الـ manager اللي لازم يبقى calm. نمثل الـ scene لمدة 15 minutes، وعقب نبدّل الـ roles ونجرب الطرف الثاني. تقدرين تيبين الـ receipt قديم عشان الـ scene يصير realistic؟ بيكون تمرين وايد حلو.\n\nمشكورة،\nرافائيل أورتيز\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.128611,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmKuYLEV53f5Jb8o7rt",
+   "seconds": 42.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 7417,
+     "input_tokens": 556,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3179
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h404",
+ "label": "hard_clean",
+ "message_sha256": "39c823da3a8de00300453f35fd8827098c2a00d6594a6d7e0459e08e8d900e5a",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:10:17+00:00"
+}

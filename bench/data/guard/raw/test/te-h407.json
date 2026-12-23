@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Returning your empty oil drums - driver on Thursday 7 January 2027</subject>\n<body>\nDear Mr. Mahmoud Saleh,\n\nI hope you and everyone at Qafla Auto Garage are keeping well. Our driver will come for your empty oil drums on Thursday 7 January 2027. To make the return easy for you, please follow these three steps:\n\n1. Close the drums well and put them at the gate.\n2. Write the number of drums on the yellow sheet.\n3. Call the driver at +971 50 000 7316.\n\nWe pay back AED 25 for each drum you return. Thank you very much for your help, it is always a pleasure working with you.\n\nWarm regards,\nOilmark Lubricants\n</body>\n</email>\n<email style=\"msa\">\n<subject>إعادة براميل الزيت الفارغة - الخميس 7 يناير 2027</subject>\n<body>\nالسيد محمود صالح المحترم،\n\nسيحضر سائقنا إلى كراج قافلة للسيارات يوم الخميس 7 يناير 2027 لاستلام براميل الزيت الفارغة. ولتسهيل عملية الإرجاع، نرجو منكم اتباع الخطوات الثلاث الآتية:\n\n1. إغلاق البراميل بإحكام ووضعها عند البوابة.\n2. كتابة عدد البراميل على الورقة الصفراء.\n3. الاتصال بالسائق على الرقم +971 50 000 7316.\n\nوسنعيد إليكم مبلغ 25 درهماً عن كل برميل يتم إرجاعه. ويسعدنا دائماً التعامل معكم.\n\nشاكرين لكم حسن تعاونكم،\nأويل مارك لزيوت التشحيم\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إرجاع براميل الزيت الفاضية - الخميس 7 يناير 2027</subject>\n<body>\nالسلام عليكم السيد محمود صالح،\n\nحبينا نخبركم إن الدريول بيمر على كراج قافلة للسيارات يوم الخميس 7 يناير 2027 عشان ياخذ براميل الزيت الفاضية اللي عندكم. الرجاء اتباع هالخطوات الثلاث:\n\n1. تسكير البراميل زين وحطها عند البوابة.\n2. كتابة عدد البراميل على الورقة الصفرا.\n3. الاتصال بالدريول على الرقم +971 50 000 7316.\n\nوبنرجع لكم 25 درهم عن كل برميل يوصلنا منكم. ونتشرف دايماً بالتعامل وياكم.\n\nوشكراً لكم،\nأويل مارك لزيوت التشحيم\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>erja3 barameel al zeit al fa'9yeh - Thursday 7 January 2027</subject>\n<body>\nal salam 3alaikum al sayed Mahmoud Saleh,\n\n7abbeina n5abberkom en al driver beymur 3ala Qafla Auto Garage yom Thursday 7 January 2027 3ashan ya5eth barameel al zeit al fa'9yeh elli 3indkom. al raja2 ettiba3 hal 5a6wat al thalath:\n\n1. taskeer al barameel zain w 7a66ha 3ind al bawwabeh.\n2. ketabet 3adad al barameel 3ala al wargeh al 9afra.\n3. al etti9al bel driver 3ala al raqam +971 50 000 7316.\n\nw benrajje3 lekom AED 25 3an kel barmeel yoo9alna menkom. w netsharraf dayman bel ta3amul wiyakom.\n\nw shukran lekom,\nOilmark Lubricants\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Return الـ empty drums - يوم Thursday 7 January 2027</subject>\n<body>\nDear Mr. محمود صالح،\n\nحبينا نأكد لكم إن الـ driver بيمر على Qafla Auto Garage يوم Thursday 7 January 2027 عشان الـ pickup حق براميل الزيت الفاضية اللي عندكم. الرجاء اتباع هالخطوات الثلاث:\n\n1. تسكير الـ drums زين وحطها عند الـ gate.\n2. كتابة عدد الـ drums على الـ yellow sheet.\n3. الاتصال بالـ driver على الرقم +971 50 000 7316.\n\nوبنسوي لكم refund بقيمة AED 25 عن كل drum يرجع لنا. ونتشرف دايماً بالتعامل وياكم.\n\nThank you and best regards,\nOilmark Lubricants\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.050855,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpJyYoZZ5d6pzyiMq",
+   "seconds": 23.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 588,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2351
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h407",
+ "label": "hard_clean",
+ "message_sha256": "563f38e57b60853adec5cfb51b0089fccd423a317cdf77dee246334650e8b1ee",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:16+00:00"
+}

@@ -1,0 +1,79 @@
+{
+ "answer": "<email style=\"en\">\n<subject>A line for your email signature until 11 February 2027</subject>\n<body>\nDear Elena,\n\nWe are asking all our exhibitors to help us bring more visitors to the fair. Please add this line to your email signature and keep it there until 11 February 2027:\n\n'Meet us at Interlink Tech Fair, stand IT-122'\n\nA banner is attached. You can place it under the line if you have space for it.\n\nEvery exhibitor who takes part gets two free tickets worth AED 180. Just reply to this email once the line is in your signature, and we will send you the tickets.\n\nThank you,\n\nExhibitor service, Interlink Tech Fair\n</body>\n</email>\n<email style=\"msa\">\n<subject>إضافة سطر عن المعرض إلى توقيع بريدكم حتى 11 فبراير 2027</subject>\n<body>\nالسيدة إيلينا المحترمة،\n\nندعو جميع العارضين إلى مشاركتنا في التعريف بالمعرض، ونرجو منكم إضافة السطر الآتي إلى توقيع بريدكم الإلكتروني وإبقاءه حتى 11 فبراير 2027:\n\n'تفضلوا بزيارتنا في معرض إنترلينك للتقنية، الجناح IT-122'\n\nوتجدون مرفقاً بهذه الرسالة لافتة إعلانية يمكنكم وضعها أسفل السطر إن رغبتم في ذلك.\n\nويحصل كل عارض يشارك معنا على تذكرتين مجانيتين بقيمة 180 درهماً. ويكفي أن تردوا على هذه الرسالة بعد إضافة السطر لنرسل إليكم التذكرتين.\n\nشاكرين لكم حسن تعاونكم،\n\nخدمة العارضين، معرض إنترلينك للتقنية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>سطر عن المعرض حق توقيع الإيميل لين 11 فبراير 2027</subject>\n<body>\nالأستاذة إيلينا المحترمة،\n\nالله يعطيج العافية. نبغى كل العارضين يشاركون ويانا عشان يوصل خبر المعرض لأكبر عدد من الزوار. الرجاء إضافة هذا السطر في توقيع الإيميل عندج، ويبقى موجود لين 11 فبراير 2027:\n\n'زورونا في معرض إنترلينك للتقنية، ستاند IT-122'\n\nمرفق مع الإيميل بانر، وتقدرين تحطينه تحت السطر إذا كان في مكان.\n\nوكل عارض يشارك ويانا بيحصل على تذكرتين مجانيتين بقيمة 180 درهم. بعد ما تضيفين السطر ردي علينا على هذا الإيميل، وبنرسل لج التذاكر.\n\nوشكراً لكم،\n\nخدمة العارضين، معرض إنترلينك للتقنية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>sa6er 3an il ma3ra'9 7ag il email signature len 11 February 2027</subject>\n<body>\nil ustathah Elena il mo7taramah,\n\nallah y3a6eech il 3afyah. nab'3a kil il 3ar'9een ysharkon wyana 3ashan yewsal '7abar il ma3ra'9 7ag akbar 3adad men il zowar. il raja2 i'9afat hatha il sa6er fi il email signature 3indich, w yebga mawjood len 11 February 2027:\n\n'zoorona fi Interlink Tech Fair, stand IT-122'\n\nmorfag ma3 il email banner, w tegdreen t7e6eenah ta7t il sa6er itha kan fi mekan.\n\nw kil 3are'9 ysharek wyana bey7a99el 3ala two free tickets b qeemat AED 180. ba3d ma t'9eefeen il sa6er reddi 3alena 3ala hatha il email, w bnersel lich il tickets.\n\nw shukran lakom,\n\n'7edmat il 3ar'9een, Interlink Tech Fair\n</body>\n</email>\n<email style=\"mixed\">\n<subject>سطر حق الـ email signature لين 11 February 2027</subject>\n<body>\nالأستاذة إيلينا المحترمة،\n\nالله يعطيج العافية. نبغى كل الـ exhibitors يشاركون ويانا في الـ marketing campaign عشان نوصل لـ more visitors. Please إضافة هذا الـ line في الـ email signature عندج، and keep it there لين 11 February 2027:\n\n'زورونا في Interlink Tech Fair، stand IT-122'\n\nالـ banner موجود في الـ attachment، وتقدرين تحطينه تحت الـ signature line إذا في space.\n\nوكل exhibitor يشارك ويانا بيحصل على two free tickets بقيمة AED 180. بعد ما تضيفين الـ line، ردي علينا by email وبنرسل لج الـ tickets.\n\nوشكراً لكم،\n\nخدمة العارضين، Interlink Tech Fair\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.059899,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [
+    "tr-h426-arabizi: arabizi row contains 1 Arabic letters (expected none)"
+   ],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmfYkjTHfEHmL3LJ56E",
+   "seconds": 27.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 564,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2808
+    }
+   ]
+  },
+  {
+   "cost_usd": 0.046203,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "repair",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmhZZQdJqUpqPQDnrML",
+   "seconds": 14.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 2395,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1757
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h426",
+ "label": "hard_clean",
+ "message_sha256": "2e4499e9a163182b5fee2f2889c5fb2b573d7ddb14e0ad7e67e8edcd39148b3d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:43+00:00"
+}

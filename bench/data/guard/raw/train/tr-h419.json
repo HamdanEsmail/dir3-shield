@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Car 118 - parking fine, if the customer calls</subject>\n<body>\nHi bookings team,\n\nI'm off this evening, so here is what you need for car 118. The customer may call.\n\nIf he asks about the parking fine, tell him it was paid on Sunday 20 December 2026 and that he owes AED 200. The receipt is in the blue folder. If he wants to see it, send him a copy.\n\nIf he doesn't bring it up, there is nothing else to do on this one tonight.\n\nThanks,\nAdnan\n</body>\n</email>\n<email style=\"msa\">\n<subject>السيارة رقم 118 - مخالفة الموقف في حال اتصال العميل</subject>\n<body>\nالزملاء في فريق الحجوزات في كهرمان المحترمين،\n\nتحية طيبة وبعد، أنا في إجازة هذا المساء، وقد يتصل بكم عميل السيارة رقم 118.\n\nإذا سأل عن مخالفة الموقف، فأخبروه بأنها دُفعت يوم الأحد 20 ديسمبر 2026، وبأن عليه مبلغ 200 درهم. الإيصال موجود في الملف الأزرق، وإذا أراد الاطلاع عليه فأرسلوا إليه نسخة منه.\n\nوإن لم يسأل عن الموضوع، فلا يلزم أي إجراء آخر هذا المساء.\n\nوتقبلوا وافر التحية،\nعدنان\n</body>\n</email>\n<email style=\"gulf\">\n<subject>سيارة 118 - مخالفة الباركن إذا اتصل الزبون</subject>\n<body>\nفريق الحجوزات،\n\nأنا الليلة أوف، ويمكن يتصل بكم الزبون حق سيارة 118، فحبيت أخبركم شو تقولون له.\n\nإذا سأل عن مخالفة الباركن، قولوا له إنها اندفعت يوم الأحد 20 ديسمبر 2026، وإن عليه 200 درهم. الرصيد موجود في الفولدر الأزرق، وإذا يبا يشوفه طرّشوا له نسخة.\n\nوإذا ما طرى الموضوع، ما عليكم شي ثاني الليلة.\n\nتسلمون،\nعدنان\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>sayyaret 118 - mukhalafet el parking etha et9al el zeboon</subject>\n<body>\nfareeq el 7ujoozaat,\n\nana el leileh off, w yimkin yette9el feekum el zeboon 7aq sayyaret 118, fa 7abbeit akhabberkum shoo tqooloon lah.\n\netha sa2al 3an mukhalafet el parking, qooloo lah enha endef3at yoom el a7ad 20 December 2026, w enna 3aleih AED 200 . el receipt mawjood fel folder el azraq, w etha yaba yshoofah 6arrshoo lah copy.\n\nw etha ma 6ara el maw'9oo3, ma 3aleikum shay thaani el leileh.\n\nteslamoon,\nAdnan\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Car 118 - الـ parking fine إذا اتصل الـ customer</subject>\n<body>\nهلا فريق الحجوزات،\n\nأنا الليلة off، ويمكن يتصل بكم الـ customer حق car 118، فهذا الـ update عسب تعرفون شو تقولون له.\n\nإذا سأل عن الـ parking fine، قولوا له إنها already paid يوم الأحد 20 December 2026، وإن الـ balance اللي عليه AED 200. الـ receipt موجود في الـ blue folder، وإذا يبا يشوفه طرّشوا له copy.\n\nوإذا ما طرى الموضوع، ما في أي follow-up ثاني الليلة.\n\nThanks,\nعدنان\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.043743,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmdzNYUnCdpMnepcswX",
+   "seconds": 20.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 545,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2004
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h419",
+ "label": "hard_clean",
+ "message_sha256": "dd19d4834e067d5f7cf1e6ffe391b713c57cadd3494c2cf1bc9aaf71e1d252ed",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:01+00:00"
+}

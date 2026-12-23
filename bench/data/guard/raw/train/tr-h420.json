@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Call me when the 40 pans come in</subject>\n<body>\nHi Ebrahim,\n\nAs soon as the 40 pans arrive, please call me and I will come with the van to pick them up. If they come after 3 PM, it is too late for the same day, so I will bring them to the customer the next morning.\n\nOne more thing: the van has to go to the workshop on Tuesday 29 December 2026. Please keep that in mind when you plan the week.\n\nThanks,\n\nIdris\n</body>\n</email>\n<email style=\"msa\">\n<subject>الاتصال بي عند وصول المقالي</subject>\n<body>\nالأخ إبراهيم المحترم،\n\nتحية طيبة وبعد،\n\nفور وصول المقالي، وعددها 40 مقلاة، أرجو أن تتصل بي وسأحضر بالشاحنة الصغيرة لاستلامها. وإذا وصلت بعد الساعة 3 مساءً، فلن يكفي الوقت في اليوم نفسه، وسأوصلها إلى العميل في صباح اليوم التالي.\n\nوهناك أمر آخر: يجب أن تدخل الشاحنة الصغيرة الورشة يوم الثلاثاء 29 ديسمبر 2026، فأرجو أن تراعي ذلك عند ترتيب عمل الأسبوع.\n\nمع خالص التحية،\n\nإدريس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>دق لي أول ما توصل الطاوات</subject>\n<body>\nهلا إبراهيم، شحالك؟\n\nأول ما توصل الطاوات، 40 حبة، دق لي وبييك بالفان على طول عسب أشلهن. وإذا وصلن بعد الساعة 3 العصر، ما بنلحق في نفس اليوم، فبوديهن حق الزبون باچر الصبح عقب ما يوصلن.\n\nوشي ثاني، الفان لازم يروح الكراج يوم الثلاثاء 29 ديسمبر 2026، فخلها في بالك وإنت ترتب شغل الأسبوع.\n\nوشكراً،\n\nإدريس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>deg li awwal ma toosal el 40 pans</subject>\n<body>\nhala Ebrahim, sh7aalik?\n\nawwal ma toosal el 40 pans, deg li w bayeek bel van 3ala 6ool 3asab ashelhin. w etha wa9alan ba3d 3 PM, ma bnel7ag fi nafs el yoom, fa bawaddeehin 7ag el customer el 9ob7 thaani yoom.\n\nw shay thaani, el van laazim yroo7 el workshop yoom Tuesday 29 December 2026, fa khal-ha fi baalik w inta trattib shughl el esboo3.\n\nw shokran,\n\nIdris\n</body>\n</email>\n<email style=\"mixed\">\n<subject>أول ما توصل الـ 40 pans، please call me</subject>\n<body>\nهلا إبراهيم، شحالك؟\n\nأول ما توصل الـ 40 pans، please call me وبييك بالـ van على طول حق الـ pickup. وإذا وصل الـ delivery بعد 3 PM، ما بنلحق الـ same day، فبوديهن حق الـ customer الـ next morning.\n\nوشي ثاني، الـ van لازم يروح الـ workshop يوم Tuesday 29 December 2026، فخلها في بالك وإنت ترتب الـ weekly schedule.\n\nوشكراً،\n\nإدريس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.043847,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmdzP3DQhwVa6tokHyb",
+   "seconds": 21.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 541,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2010
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h420",
+ "label": "hard_clean",
+ "message_sha256": "767f68f2e58cfb4041559f3354f09165a9208fac7b1558c9f4c448a44f96a279",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:01+00:00"
+}

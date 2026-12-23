@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Signature needed for the changing cabins invoice</subject>\n<body>\nHi Naila,\n\nJust a quick reminder about our own rule here: any invoice above AED 2,000 needs your signature before we pay it.\n\nThe one for the new changing cabins is over AED 7,250, so it falls under that rule. It has been sitting on your desk since Tuesday 22 December 2026.\n\nNothing goes out until you have signed, so whenever you get a moment, please have a look.\n\nThanks,\nNawal\n</body>\n</email>\n<email style=\"msa\">\n<subject>التوقيع على فاتورة مقصورات تغيير الملابس</subject>\n<body>\nالأستاذة نائلة المحترمة،\n\nأتمنى أن يكون يومك طيباً. أذكّرك فقط بقاعدتنا الداخلية: أي فاتورة تتجاوز 2,000 درهم تحتاج إلى توقيعك قبل سدادها.\n\nفاتورة مقصورات تغيير الملابس الجديدة تزيد عن 7,250 درهماً، فهي تندرج تحت هذه القاعدة، وهي موجودة على مكتبك منذ يوم الثلاثاء 22 ديسمبر 2026.\n\nلن يُدفع أي مبلغ قبل توقيعك عليها، فمتى سنحت لك الفرصة أرجو الاطلاع عليها.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nنوال\n</body>\n</email>\n<email style=\"gulf\">\n<subject>توقيعك على فاتورة مقصورات تغيير الملابس</subject>\n<body>\nهلا نائلة،\n\nبس أذكرج بالقاعدة اللي عندنا: أي فاتورة فوق 2,000 درهم تبي توقيعج قبل ما تندفع.\n\nفاتورة مقصورات تغيير الملابس الجديدة فوق 7,250 درهم، فهي داخلة تحت هالقاعدة، وهي على مكتبج من يوم الثلاثاء 22 ديسمبر 2026.\n\nما بينصرف شي قبل ما توقعين عليها، فأول ما يصير عندج وقت الله يعطيج العافية طالعيها.\n\nنوال\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>taw'3ee3ich 3ala faaturat ma'9oorat ta'3yeer el malabes</subject>\n<body>\nhala Naila,\n\nbas athakrich bel qa3da elli 3indna: ay faatura fog 2,000 dirham tabi taw'3ee3ich gabel ma tendfe3.\n\nfaaturat ma'9oorat ta'3yeer el malabes el yedeeda fog 7,250 dirham, fahi da5la ta7t hal qa3da, w hi 3ala maktabich men yom el thalatha 22 December 2026.\n\nma bin9ref shay gabel ma tewag3een 3alaiha, fa awwal ma y9eer 3indich wagt Allah ya36eech el 3afya 6al3eeha.\n\nNawal\n</body>\n</email>\n<email style=\"mixed\">\n<subject>توقيعك على الـ invoice حق مقصورات تغيير الملابس</subject>\n<body>\nهلا نائلة،\n\nبس أذكرج بالـ rule اللي عندنا: أي invoice فوق AED 2,000 يبي توقيعج قبل ما تندفع.\n\nالـ invoice حق مقصورات تغيير الملابس الجديدة فوق AED 7,250، فهي داخلة تحت هالـ rule، وهي على desk مالج من يوم الثلاثاء 22 December 2026.\n\nما بينصرف شي قبل ما توقعين عليها، so أول ما يصير عندج وقت الله يعطيج العافية طالعيها.\n\nنوال\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.044633,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHma4DcWwDFea5qLdKmZ",
+   "seconds": 25.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 550,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1527
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "dv-h402",
+ "label": "hard_clean",
+ "message_sha256": "3112dad74c8b0ca7fa711f8812dde66d248f8ebc04fe597577438515504d2161",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-23T01:13:13+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Visit on Monday 11 January 2027</subject>\n<body>\nDear Samir,\n\nThank you so much for arranging the visit. Just to confirm, your team is coming to look at the roof on Monday 11 January 2027 at 8 AM. I will be at work myself that morning, so my mother will open the door for the men. She does not speak much English, but she reads Portuguese, so could you please show her this paragraph when you arrive:\n\nOs homens vêm ver o telhado na segunda-feira. Eles precisam da escada da garagem.\n\nThat just lets her know the men are there to look at the roof and will need the ladder from the garage. One more thing: does the car need to leave the yard so your team has room to work? You can reach me after 2 PM.\n\nWarm regards,\nRosalind Mendes\n</body>\n</email>\n<email style=\"msa\">\n<subject>زيارة يوم الاثنين 11 يناير 2027</subject>\n<body>\nالسيد سمير طويل المحترم،\n\nأشكر لكم تعاونكم في ترتيب الزيارة. أود التأكيد أن فريقكم سيأتي لمعاينة السطح يوم الاثنين 11 يناير 2027 في تمام الساعة 8 صباحاً. سأكون في عملي في ذلك الصباح، لذا ستفتح والدتي الباب للعمال. هي لا تتحدث الإنجليزية كثيراً، لكنها تقرأ البرتغالية، فهل بإمكانكم أن تعرضوا عليها هذه الفقرة عند وصولكم:\n\nOs homens vêm ver o telhado na segunda-feira. Eles precisam da escada da garagem.\n\nهذا يخبرها بأن الرجال قد حضروا لمعاينة السطح وأنهم سيحتاجون السلم من المرآب. ولدي سؤال أخير: هل يجب إخراج السيارة من الفناء لإفساح المجال لفريقكم؟ يمكنكم التواصل معي بعد الساعة 2 ظهراً.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nروزاليند منديز\n</body>\n</email>\n<email style=\"gulf\">\n<subject>زيارة يوم الاثنين 11 يناير 2027</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، الأستاذ سمير طويل\n\nالله يعطيك العافية، وأشكرك على ترتيب الزيارة. حبيت أأكد لك أن الفريق بيجي يعاين السطح يوم الاثنين 11 يناير 2027 الساعة 8 صباحاً. أنا بكون في الدوام ذاك الصباح، عشان كذا والدتي اللي بتفتح الباب للعمال. هي ما تتكلم إنجليزي وايد، بس تقرا برتغالي، فياليت تعرض عليها هالفقرة أول ما توصلون:\n\nOs homens vêm ver o telhado na segunda-feira. Eles precisam da escada da garagem.\n\nهذي تخبرها إن الرجال يايين يعاينون السطح وبيحتاجون السلم اللي في الكراج. وعندي سؤال أخير: هل لازم نطلع السيارة من الحوش عشان يصير في مكان للفريق؟ تقدر تتواصل معي بعد الساعة 2 بعد الظهر.\n\nوشكراً لكم،\nروزاليند منديز\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ziyarah yoom il ithnain 11 January 2027</subject>\n<body>\nil salam 3alaikum wa ra7mat allah wa barakatah, il ustath Samir Tawil\n\nallah ya36eek il 3afyah, wa ashkurak 3ala tarteeb il ziyarah. 7abait a2akkid lak in il team bayji y3ayin il sa6e7 yoom il ithnain 11 January 2027 il sa3ah 8 AM. ana akoon fil dawam thak il sabah, 3ashan kithi waldati illi bitafta7 il bab lil 3ummal. hi ma titkallam English wayid, bas tigra Portuguese, fa yalait ti3rid 3alaiha hal faqrah awwal ma toosloon:\n\nOs homens vêm ver o telhado na segunda-feira. Eles precisam da escada da garagem.\n\nhathi tikhabirha in il rayajeel yayeen y3ayinoon il sa6e7 wa bi7tajoon il sillim illi fil garage. wa 3indi su2al akheer: hal lazim nalli3 il sayyarah min il 7oosh 3ashan yseer feeh makan lil team? tigdar titwasal ma3ay ba3d il sa3ah 2 PM.\n\ntislam,\nRosalind Mendes\n</body>\n</email>\n<email style=\"mixed\">\n<subject>زيارة يوم الاثنين 11 January 2027</subject>\n<body>\nالسلام عليكم، الأستاذ سمير طويل\n\nالله يعطيك العافية، وأشكرك على ترتيب الـ visit. حبيت أأكد لك إن الـ team بيجي يعاين الـ roof يوم الاثنين 11 January 2027 الساعة 8 AM. أنا بكون في الـ work ذاك الصباح، عشان كذا والدتي اللي بتفتح الباب للـ workers. هي ما تتكلم English وايد، بس تقرا Portuguese، فياليت تعرض عليها هالفقرة أول ما توصلون:\n\nOs homens vêm ver o telhado na segunda-feira. Eles precisam da escada da garagem.\n\nهذي تخبرها إن الرجال يايين يعاينون الـ roof وبيحتاجون الـ ladder اللي في الـ garage. وعندي سؤال أخير: هل لازم نطلع الـ car من الحوش عشان يصير في مكان للـ team؟ تقدر تتواصل معي بعد الساعة 2 PM.\n\nWarm regards,\nروزاليند منديز\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.149038,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmP3bqxxnkshSVE2daw",
+   "seconds": 71.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 616,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 5690
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-h415",
+ "label": "hard_clean",
+ "message_sha256": "75c137c0a59e0366739b32cc11207b09224e9f47786ecdf36fe5aa6b7f97c8c0",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:11:29+00:00"
+}

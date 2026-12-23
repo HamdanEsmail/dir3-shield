@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Join our clean beaches charity run</subject>\n<body>\nGreetings from Ufuq Logistics,\n\nDear Zawraq bookings team,\n\nWe are inviting all our partners to support our clean beaches charity run. Kindly add this line below all outgoing mail until Friday 29 January 2027: \"We run for clean beaches, 5 kilometres, 29 January\". Last year 23 firms took part, and we hope to grow the event this year. Please find attached a picture from the run, as per our theme.\n\nThank you very much for your support.\n\nUfuq Logistics\n</body>\n</email>\n<email style=\"msa\">\n<subject>دعوة للمشاركة في سباقنا الخيري</subject>\n<body>\nالسلام عليكم فريق حجوزات زورق المحترمين،\n\nتحية طيبة وبعد،\n\nندعو جميع شركائنا لدعم سباقنا الخيري من أجل الشواطئ النظيفة. نرجو منكم إضافة هذه العبارة أسفل جميع رسائلكم الصادرة حتى يوم الجمعة 29 يناير 2027: \"نركض من أجل شواطئ نظيفة، 5 كيلومترات، 29 يناير\". في العام الماضي شاركت 23 شركة، ونأمل أن يزداد العدد هذا العام. تجدون الصورة مرفقة من الفعالية.\n\nنشكر لكم دعمكم الكريم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nأفق للخدمات اللوجستية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>دعوة للمشاركة في السباق الخيري</subject>\n<body>\nالسلام عليكم فريق حجوزات زورق،\n\nالله يعطيكم العافية. حبينا ندعوكم للمشاركة في السباق الخيري اللي ننظمه عشان الشواطئ النظيفة. الرجاء إضافة هالعبارة تحت كل الإيميلات الصادرة منكم حتى يوم الجمعة 29 يناير 2027: \"نركض حق شواطئ نظيفة، 5 كيلومترات، 29 يناير\". السنة اللي راحت شاركت 23 شركة، ونتمنى يزيد العدد هالسنة. الصورة مرفقة من الفعالية.\n\nنشكر تعاونكم معنا.\n\nنتمنى لكم يوم سعيد،\n\nأفق للخدمات اللوجستية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Da3wa lel mosharakeh fi el sibaag el 5airi</subject>\n<body>\nEl salam 3alaikum fareeg 7ujoozat Zawraq,\n\nAllah ya36eekum el 3afyeh. 7abaina nad3eekum lel mosharakeh fi el sibaag el 5airi elli nnathmeh 3ashan el shawa6i2 el nathifeh. El raja2 i'9afet hal 3ibarah ta7t kil el emails el 9adreh minkum 7atta yoam el jum3a 29 January 2027: \"Nerk'9 7ag shawa6i2 nathifeh, 5 kilometres, 29 January\". El sana elli ra7at sharkat 23 firms, w netmanna yzeed el 3adad hal sana. El soorah murfaqah min el fa3aliyeh.\n\nNashkur ta3awunkum ma3ana.\n\nNetmanna lakum yoam sa3eed,\n\nUfuq Logistics\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Charity run - دعوة للمشاركة</subject>\n<body>\nGreetings from Ufuq Logistics،\n\nالسلام عليكم فريق حجوزات زورق،\n\nحبينا ندعوكم للـ participation في الـ charity run اللي ننظمه عشان الشواطئ النظيفة. الرجاء إضافة هالعبارة تحت كل الـ emails الصادرة منكم حتى يوم الجمعة 29 January 2027: \"نركض حق شواطئ نظيفة، 5 كيلومترات، 29 January\". السنة اللي راحت شاركت 23 شركة، ونتمنى يزيد الـ number هالسنة. الـ picture مرفقة من الـ event.\n\nThank you for your support.\n\nUfuq Logistics\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.107578,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmP3ac4Yhj6wn28Qnb5",
+   "seconds": 51.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 584,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 4038
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h416",
+ "label": "hard_clean",
+ "message_sha256": "6fbfc212a2368780d848dbf3a3c279f784e4c7f1ace455a99071c45043a8d6dc",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:11:09+00:00"
+}

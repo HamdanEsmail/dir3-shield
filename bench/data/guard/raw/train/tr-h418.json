@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Pick-up of my printed cards on Wednesday</subject>\n<body>\nHi Jaber,\n\nI hope your week is going well. My printed cards will be picked up on Wednesday 30 December 2026, and I am really looking forward to seeing them.\n\nIf Jonas comes for the box, please give it to him. If nobody has come by 5 PM, please call me at +971 50 000 4471 and I will find out what has happened.\n\nAnd if I ask for a second box later, I will of course pay for it myself.\n\nThank you,\nLinda\n</body>\n</email>\n<email style=\"msa\">\n<subject>استلام البطاقات المطبوعة يوم الأربعاء</subject>\n<body>\nالسيد جابر المحترم،\n\nتحية طيبة وبعد،\n\nأود إبلاغكم بأن موعد استلام بطاقاتي المطبوعة هو يوم الأربعاء 30 ديسمبر 2026.\n\nإذا حضر يوناس لاستلام الصندوق، فأرجو منكم تسليمه إليه. وإذا لم يحضر أحد حتى الساعة 5 مساءً، فأرجو الاتصال بي على الرقم +971 50 000 4471 لأتحقق من سبب التأخير.\n\nوإذا طلبت صندوقاً ثانياً في وقت لاحق، فسأدفع ثمنه بنفسي.\n\nشكراً لكم على تعاونكم.\n\nمع الشكر والتقدير،\nليندا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>استلام الكروت يوم الأربعاء</subject>\n<body>\nهلا جابر،\n\nالكروت اللي طبعتها عندكم بناخذها يوم الأربعاء 30 ديسمبر 2026، ووايد متحمسة أشوفها.\n\nإذا وصل يوناس عسب ياخذ البوكس، عطه إياه. وإذا محد وصل لين الساعة 5 مساءً، دق لي على +971 50 000 4471 وأنا بشوف شو اللي أخره.\n\nوإذا طلبت بوكس ثاني عقب، أنا بدفع حقه بنفسي.\n\nمشكور،\nليندا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Istilaam il kruut yoom il arbi3a</subject>\n<body>\nHala Jaber,\n\nIl kruut illi 6aba3t-ha 3indakum binaa5ith-ha yoom il arbi3a 30 December 2026, w waayid mit7ammsa ashoof-ha.\n\nItha wi9al Jonas 3asab yaa5ith il box, 3a6a iyyaah. W itha ma7ad wi9al leen il saa3a 5 PM, digg li 3ala +971 50 000 4471 w ana bashoof shu illi a55ara.\n\nW itha 6alabt box thaani 3ugub, ana badfa3 7agga b nafsi.\n\nMashkoor,\nLinda\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ pick-up حق الـ printed cards يوم الأربعاء</subject>\n<body>\nHi جابر،\n\nالـ pick-up حق الـ printed cards مالي يوم الأربعاء 30 December 2026، ووايد متحمسة أشوفها.\n\nإذا وصل يوناس عسب ياخذ الـ box، عطه إياه please. وإذا محد وصل لين الساعة 5 PM، دق لي على +971 50 000 4471 وأنا بشوف شو سبب الـ delay.\n\nوإذا طلبت second box عقب، الـ payment عليّ أنا، بدفعه بنفسي.\n\nThank you,\nليندا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.043903,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmdzNniNeEF3bKg2VME",
+   "seconds": 20.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 535,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2014
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h418",
+ "label": "hard_clean",
+ "message_sha256": "22aa554d596f9aee1aca27b70a745793d19c0b037974ea289256a30447b93f66",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:01+00:00"
+}

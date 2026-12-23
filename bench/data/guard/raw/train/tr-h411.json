@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New pickup time for your lab boxes</subject>\n<body>\nDear Lujain Dental front desk team,\n\nWe would like to let you know that from Monday 4 January 2027 our driver will come at 8:30 AM instead of 2 PM. Please remember to have the boxes ready the evening before, so he can collect them quickly.\n\nThis holds for every working day until further notice. Could you send us a short reply to confirm that this new time suits you?\n\nThank you for your cooperation.\n\nCrownworks Dental Lab\n</body>\n</email>\n<email style=\"msa\">\n<subject>موعد جديد لاستلام الصناديق</subject>\n<body>\nمكتب الاستقبال في عيادة لجين المحترمين،\n\nتحية طيبة وبعد،\n\nنود إعلامكم أنه اعتباراً من يوم الاثنين 4 يناير 2027 سيأتي السائق في الساعة 8:30 AM بدلاً من الساعة 2 PM. نرجو منكم تذكّر تجهيز الصناديق في مساء اليوم السابق حتى يتمكن من استلامها بسرعة.\n\nويسري هذا الأمر في كل يوم عمل حتى إشعار آخر. نرجو منكم إرسال رد قصير لتأكيد أن هذا الموعد الجديد يناسبكم.\n\nنشكر لكم حسن تعاونكم.\n\nمع خالص التحية،\nكراون ووركس لمختبرات الأسنان\n</body>\n</email>\n<email style=\"gulf\">\n<subject>موعد جديد لاستلام الصناديق</subject>\n<body>\nالسلام عليكم مكتب الاستقبال في عيادة لجين،\n\nالله يعطيكم العافية، حبينا نأكد لكم أنه من يوم الاثنين 4 يناير 2027 بيوصل السائق الساعة 8:30 AM بدال الساعة 2 PM. الرجاء تذكّر تجهيز الصناديق مساء اليوم اللي قبله عشان يقدر يستلمها بسرعة.\n\nوهذا بيكون كل يوم دوام لين إشعار ثاني. ممكن ترسلون لنا رد قصير تأكدون لنا إن الموعد الجديد يناسبكم ولا لا؟\n\nنشكر تعاونكم معنا.\n\nكراون ووركس لمختبرات الأسنان\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>maw3ed jadeed le istilam el boxes</subject>\n<body>\nel salam 3alaikum maktab el isteqbal fi 3iyadat Lujain,\n\nallah ya3teekum el 3afyeh, 7abaina na2ked lakum enno men yoom el ithnain 4 January 2027 bywasel el sae2eq el sa3a 8:30 AM badal el sa3a 2 PM. el raja2 tathakkor tajheez el boxes masa2 el yoom elli gablah 3ashan yeqder yestilemha bsir3a.\n\nw hatha bykoon kil yoom dawam lein ish3ar thani. mumkin tersiloon lana rad qaseer t2akdoon lana enno el maw3ed el jadeed ynasebkum wala la?\n\nnashkor ta3awonkum ma3ana.\n\nCrownworks Dental Lab\n</body>\n</email>\n<email style=\"mixed\">\n<subject>موعد جديد لاستلام الـ boxes</subject>\n<body>\nالسلام عليكم مكتب الاستقبال في عيادة لجين،\n\nالله يعطيكم العافية، حبينا نأكد لكم أنه من يوم الاثنين 4 January 2027 بيوصل الـ driver الساعة 8:30 AM بدال الساعة 2 PM. please تذكّر تجهيز الـ boxes مساء اليوم اللي قبله عشان يقدر يستلمها بسرعة.\n\nوهذا بيكون كل يوم دوام لين إشعار ثاني. ممكن ترسلون لنا رد قصير تأكدون لنا إن الموعد الجديد يناسبكم ولا لا؟\n\nThank you for your cooperation.\n\nCrownworks Dental Lab\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.046454,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmmr4x2vaAYnZs4s6hG",
+   "seconds": 25.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 589,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1592
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h411",
+ "label": "hard_clean",
+ "message_sha256": "a1a405957f2b65ae682eecdda781a3cee702f4ad889e8fbaba4479ca1a4a6e7b",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:15:52+00:00"
+}

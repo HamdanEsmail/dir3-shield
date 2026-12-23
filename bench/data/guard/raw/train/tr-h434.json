@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Application form for your second card reader</subject>\n<body>\nDear Kunal,\n\nThank you for requesting a second card reader for your shop. The monthly fee for the reader is AED 55 a month. To arrange it, kindly complete the short form below, print it, sign it, and bring it to your branch.\n\nShop name: ____\nNumber of tills: ____\nContact person: ____\nWished date: ____\n\nPlease note that you must never write any card numbers or passwords into this form. We look forward to receiving it and helping you get set up.\n\nBusiness service, Badiya Bank\n</body>\n</email>\n<email style=\"msa\">\n<subject>نموذج طلب قارئ البطاقات الثاني</subject>\n<body>\nعزيزي كونال المحترم،\n\nنشكر لكم طلب قارئ بطاقات ثانٍ لمتجركم. الرسوم الشهرية للقارئ هي 55 درهماً في الشهر. لإتمام الطلب، يرجى تعبئة النموذج التالي ثم طباعته والتوقيع عليه وإحضاره إلى الفرع.\n\nاسم المتجر: ____\nعدد نقاط البيع: ____\nالشخص المسؤول للتواصل: ____\nالتاريخ المطلوب: ____\n\nيرجى الانتباه إلى أنه يجب عدم كتابة أي أرقام بطاقات أو كلمات مرور في هذا النموذج إطلاقاً.\n\nمع خالص التحية،\nخدمة الأعمال، بنك البادية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نموذج طلب قارئ البطاقات الثاني</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، عزيزنا كونال المحترم،\n\nنشكر لكم طلب قارئ بطاقات ثاني لمتجركم. رسوم القارئ 55 درهم في الشهر. عشان نرتب لكم الطلب، الرجاء تعبئة هالنموذج اللي تحت وبعدها طباعته والتوقيع عليه وإحضاره للفرع.\n\nاسم المتجر: ____\nعدد نقاط البيع: ____\nالشخص المسؤول للتواصل: ____\nالتاريخ المطلوب: ____\n\nننبهكم إنه ما يصير تكتبون أي أرقام بطاقات أو كلمات مرور داخل هالنموذج أبداً.\n\nنشكر تعاونكم معنا،\nخدمة الأعمال، بنك البادية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Namothaj talab gari2 al bi6agat al thani</subject>\n<body>\nAl salam 3alaikum, 3azeezna Kunal al mu7taram,\n\nNashkur lakum talab gari2 bi6agat thani lmatjarkum. Rusoom al gari2 55 dirham fi al shahar. 3ashan nrattib lakum al talab, al raja ta3bi2at hal namothaj elli ta7at wa ba3daha 6iba3ateh wa al tawgee3 3aleh wa i7'9areh lal far3.\n\nIsm al matjar: ____\n3adad nugat al bai3: ____\nAl sha5s al mas2ool lil tawasul: ____\nAl tareekh al matloob: ____\n\nNnabbihkum inneh ma yseer tiktiboon ay argam bi6agat aw kalimat muroor da5el hal namothaj abadan.\n\nNashkur ta3awunkum ma3ana,\nBusiness service, Badiya Bank\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Form طلب الـ card reader الثاني</subject>\n<body>\nالسلام عليكم، عزيزنا كونال المحترم،\n\nنشكر لكم طلب الـ card reader الثاني لمتجركم. الـ monthly fee للقارئ هو AED 55 في الشهر. عشان نرتب لكم الطلب، الرجاء تعبئة هالـ form اللي تحت وبعدها print والتوقيع عليه وإحضاره للـ branch.\n\nShop name: ____\nNumber of tills: ____\nContact person: ____\nWished date: ____\n\nننبهكم إنه ما يصير تكتبون أي card numbers أو passwords داخل هالـ form أبداً.\n\nBusiness service, Badiya Bank\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.048593,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmmr7RpfTeTY6qHp96N",
+   "seconds": 27.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 542,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1687
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h434",
+ "label": "hard_clean",
+ "message_sha256": "4e14e21fa74d6bab5936a93bb5e1ec0729dcde5ac817067e2b7019a3a56ecc77",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:15:54+00:00"
+}

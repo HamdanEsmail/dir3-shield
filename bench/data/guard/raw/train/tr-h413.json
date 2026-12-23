@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Small correction to the minutes of Monday's meeting</subject>\n<body>\nHi Elena,\n\nThank you for writing up the minutes of our meeting on Monday 14 December 2026. They are clear and very pleasant to read, and I have just two small corrections.\n\nCould you please add one sentence: \"The client chose oak for the reception desk.\" That was a firm decision, so it should be in there.\n\nPlease also take out the sentence about the glass wall. It was only an idea that came up while we were talking, and I would not want anyone to read it as decided.\n\nBest,\nEduardo\n</body>\n</email>\n<email style=\"msa\">\n<subject>تصحيح بسيط لمحضر اجتماع يوم الاثنين</subject>\n<body>\nعزيزتي إيلينا،\n\nتحية طيبة وبعد،\n\nشكراً لكِ على إعداد محضر اجتماعنا المنعقد يوم الاثنين 14 ديسمبر 2026، فقد جاء واضحاً ومرتباً، ولديّ عليه تصحيحان بسيطان فقط.\n\nأرجو أن تضيفي إليه جملة واحدة: \"اختار العميل خشب البلوط لمكتب الاستقبال.\" فقد كان هذا قراراً نهائياً، وينبغي أن يظهر في المحضر.\n\nكما أرجو حذف الجملة المتعلقة بالجدار الزجاجي، لأنها كانت مجرد فكرة طُرحت أثناء الحديث، ولا أود أن يفهمها أحد على أنها قرار.\n\nمع الشكر والتقدير،\nإدواردو\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تعديل بسيط على محضر اجتماع الاثنين</subject>\n<body>\nهلا إيلينا،\n\nقريت محضر اجتماعنا اللي كان يوم الاثنين 14 ديسمبر 2026، وايد مرتب وواضح، بس عندي عليه تعديلين صغار.\n\nأول شي، ضيفي جملة وحدة: \"العميل اختار خشب البلوط حق مكتب الاستقبال.\" هذا قرار أكيد ولازم يكون مكتوب.\n\nوثاني شي، شيلي الجملة اللي عن الجدار الزجاجي، لأنها كانت مجرد فكرة طلعت وإحنا نسولف، وما أبا حد يتحراها قرار.\n\nمشكورة،\nإدواردو\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta3deel basee6 3ala el minutes 7ag ejtima3 el ethnain</subject>\n<body>\nhala Elena,\n\ngaret el minutes 7ag ejtima3na elli kan yom el ethnain 14 December 2026, wayed mrattaba w wa'97a, bas 3indi 3aleha ta3deelain '9'3ar.\n\nawwal shay, '9eefi jumla wa7da: \"el client e'7tar '7ashab el oak 7ag el reception desk.\" hatha qarar akeed w lazem ykoon maktoob.\n\nw thani shay, sheeli el jumla elli 3an el glass wall, la2anha kanat mujarrad fikra 6al3at w e7na nsolef, w ma aba 7ad yit7arraha qarar.\n\nmashkoora,\nEduardo\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تعديل بسيط على الـ meeting minutes حق الاثنين</subject>\n<body>\nهلا إيلينا،\n\nقريت الـ meeting minutes حق يوم الاثنين 14 December 2026، وايد clear and well organised، بس عندي two small corrections.\n\nأول شي، please add جملة وحدة: \"الـ client اختار الـ oak حق الـ reception desk.\" هذا final decision ولازم يكون في الـ minutes.\n\nوثاني شي، please remove الجملة اللي عن الـ glass wall، لأنها كانت just an idea طلعت during the discussion، وما أبا حد يتحراها confirmed decision.\n\nمشكورة،\nإدواردو\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.044471,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmdzN3yHUbjLiTEkiJs",
+   "seconds": 21.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 527,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2044
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as '7, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h413",
+ "label": "hard_clean",
+ "message_sha256": "8d576a04043294a9433de9bdb2e815a44bde053c53ac2648558899775f36f9aa",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:01+00:00"
+}

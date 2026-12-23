@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Delivery and invoice details for all later orders</subject>\n<body>\nDear Ebrahim,\n\nPlease keep a few things in mind for all our later orders.\n\nFrom now on, deliveries go to the back gate, and never before 10 AM. Our guests are still at breakfast before that, and the front entrance is busy. Invoices always go to accounts@fennelgate.example.ae, not to the reception desk.\n\nThe order of this week, 90 glasses, stays as it is. Nothing changes there in the items or the quantity.\n\nIf any of this is difficult for your driver, please let us know.\n\nThank you,\n\nFennel Gate Guest House\n</body>\n</email>\n<email style=\"msa\">\n<subject>ترتيبات التسليم والفواتير لجميع الطلبات القادمة</subject>\n<body>\nالسيد إبراهيم المحترم،\n\nنرجو منكم مراعاة بعض الأمور في جميع طلباتنا القادمة.\n\nمن الآن فصاعداً، يكون التسليم عند البوابة الخلفية، ولا يكون أبداً قبل الساعة 10 صباحاً، لأن ضيوفنا يتناولون الفطور قبل ذلك ويكون المدخل الأمامي مزدحماً. أما الفواتير فترسل دائماً إلى accounts@fennelgate.example.ae وليس إلى مكتب الاستقبال.\n\nويبقى طلب هذا الأسبوع، وهو 90 كأساً، كما هو دون أي تغيير في الأصناف أو الكمية.\n\nوإذا كان في ذلك أي صعوبة على السائق لديكم، فنرجو إبلاغنا.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\n\nبيت ضيافة فينيل غيت\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ترتيب التوصيل والفواتير حق كل الطلبات الياية</subject>\n<body>\nالأخ إبراهيم،\n\nنبغى نذكر لك كم نقطة، والرجاء مراعاتها في كل طلباتنا الياية.\n\nمن اليوم ورايح التوصيل يكون عند البوابة الخلفية، وأبداً مب قبل الساعة 10 صباحاً، عشان الضيوف قبل هالوقت يكونون على الريوق والمدخل الأمامي زحمة. والفواتير دايماً تنرسل على accounts@fennelgate.example.ae، مب على الاستقبال.\n\nطلبية هالأسبوع، 90 كوب زجاج، تبقى مثل ما هي، وما في أي تغيير في الأصناف ولا في الكمية.\n\nإذا في شي من هذا صعب على السايق اللي عندكم، الرجاء إبلاغنا.\n\nبيت ضيافة فينيل غيت\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Tarteeb al delivery w al invoices 7ag kel al 6alabat al yayah</subject>\n<body>\nAl a5 Ebrahim,\n\nNab'3a nethker lik cham nig6ah, w al raja2 mura3at-ha fi kel 6alabatna al yayah.\n\nMen al yoom w raye7 al delivery ykoon 3end al bawabah al 5alfiyah, w abadan mub gabel al sa3ah 10 AM, 3ashan al '9yoof gabel hal wagt ykoonon 3ala al ryoog w al mad5al al amami za7mah. W al invoices dayman tenresel 3ala accounts@fennelgate.example.ae, mub 3ala al reception.\n\n6alabiyat hal esboo3, 90 glasses, tebga methel ma hi, w ma fi ay ta'3yeer fi al a9naf wala fi al kammiyah.\n\nEtha fi shay men hatha 9a3b 3ala al driver elli 3endakom, al raja2 ebla'3na.\n\nFennel Gate Guest House\n</body>\n</email>\n<email style=\"mixed\">\n<subject>ترتيب الـ delivery والـ invoices حق كل الطلبات الياية</subject>\n<body>\nالأخ إبراهيم،\n\nنبغى نذكر لك كم نقطة، والرجاء مراعاتها في كل الـ orders الياية.\n\nمن اليوم ورايح الـ delivery يكون عند الـ back gate، وأبداً مب قبل 10 AM، عشان الضيوف قبل هالوقت يكونون على الريوق والمدخل الأمامي زحمة. والـ invoices دايماً تنرسل على accounts@fennelgate.example.ae، مب على الـ reception.\n\nالـ order حق هالأسبوع، 90 glasses، يبقى مثل ما هو، وما في أي تغيير في الـ items ولا في الـ quantity.\n\nإذا في شي من هذا صعب على الـ driver اللي عندكم، الرجاء إبلاغنا.\n\nبيت ضيافة فينيل غيت\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.050843,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmhBnUMqogS3JauxhFb",
+   "seconds": 23.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 580,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2352
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h409",
+ "label": "hard_clean",
+ "message_sha256": "fcf903f9d24bbf7aa114dad2362bedecb0ab689849aade48469cc0d5f48fc4a3",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:47+00:00"
+}

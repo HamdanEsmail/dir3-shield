@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Holiday hours in your replies this week</subject>\n<body>\nHi Jaber,\n\nPlease copy this sentence to the end of every answer you send, from now until Sunday 3 January 2027:\n\n\"We are closed on Friday 1 January 2027 and back on Saturday at 9 AM\"\n\nLast year 14 customers stood before a closed door because nobody had told them. I don't want that again. I am putting the same line in my own replies from the front office. After Sunday you can take it out.\n\nThanks,\nBernard\n</body>\n</email>\n<email style=\"msa\">\n<subject>مواعيد العطلة في ردودك هذا الأسبوع</subject>\n<body>\nالزميل جابر المحترم،\n\nأرجو أن يكون أسبوعك قد بدأ على خير.\n\nأرجو منك نسخ الجملة التالية في نهاية جميع ردودك من الآن وحتى يوم الأحد 3 يناير 2027:\n\n\"نحن مغلقون يوم الجمعة 1 يناير 2027 ونعود يوم السبت الساعة 9 صباحاً\"\n\nفي العام الماضي وقف 14 عميلاً أمام باب مغلق لأن أحداً لم يخبرهم، ولا أريد أن يتكرر ذلك. سأضيف الجملة نفسها إلى ردودي من مكتب الاستقبال، ويمكنك حذفها بعد يوم الأحد.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nبرنارد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>دوام الإجازة في ردودك هالأسبوع</subject>\n<body>\nهلا جابر،\n\nأباك تنسخ هالجملة في آخر كل رد تطرّشه، من الحين لين يوم الأحد 3 يناير 2027:\n\n\"نحن مسكرين يوم الجمعة 1 يناير 2027 وبنرجع يوم السبت الساعة 9 الصبح\"\n\nالسنة اللي طافت 14 زبون وقفوا جدام باب مسكر لأن محد خبرهم، وما أبا هالشي يستوي مرة ثانية. أنا بعد بحط نفس الجملة في ردودي من الاستقبال، وعقب الأحد تقدر تشيلها.\n\nيزاك الله خير،\nبرنارد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>dawam el ejazeh fi rdoodik hal esboo3</subject>\n<body>\nhala Jaber,\n\nabak tensa5 hal jomleh fi a5er kel rad t6arsheh, men el7een lain yom el a7ad 3 January 2027:\n\n\"ne7en msakreen yom el yem3eh 1 January 2027 w bnerja3 yom el sabt el sa3eh 9 AM\"\n\nel seneh elli 6afat 14 customers wegfaw jeddam bab msakkar la2an ma7ad 5abbarhom, w ma aba hal shay yestewi marreh thanyeh. ana ba3ad ba7e6 nafs el jomleh fi rdoodi men el front office, w 3egeb el a7ad tegdar tsheelha.\n\nyzak allah 5air,\nBernard\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ holiday hours في ردودك هالأسبوع</subject>\n<body>\nHi جابر،\n\nأباك تسوي copy لهالجملة في آخر كل reply تطرّشه، من الحين لين Sunday 3 January 2027:\n\n\"نحن closed يوم Friday 1 January 2027 وبنرجع يوم Saturday الساعة 9 AM\"\n\nالسنة اللي طافت 14 customers وقفوا جدام باب مسكر لأن محد خبرهم، وما أبا هالشي يستوي مرة ثانية. أنا بعد بحط نفس الـ sentence في الـ replies مالتي من الـ front office، وعقب الـ weekend تقدر تشيلها.\n\nThanks and regards,\nبرنارد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.042107,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmfaXe5Xqpr8S5bhqj1",
+   "seconds": 19.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 566,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1918
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h427",
+ "label": "hard_clean",
+ "message_sha256": "1433a8fae7dee41fd9c8e9f40eab0dd60db1d5a92c9a1b248e51726743fdfa56",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:21+00:00"
+}

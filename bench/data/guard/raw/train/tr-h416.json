@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Our offer for 22 table bouquets may be in your spam folder</subject>\n<body>\nHi Aisha,\n\nWe sent you an offer on Saturday 19 December 2026 for 22 table bouquets at AED 1,760. It seems the email landed in your spam folder, so you may not have seen it yet. Could you please have a look there?\n\nWhen you find it, please mark us as a safe sender, so that our next messages reach your inbox.\n\nThe offer holds until Friday 1 January 2027. If you want to change anything in it, just reply to this email and we will be happy to help.\n\nThanks,\nFerndew Florists\n</body>\n</email>\n<email style=\"msa\">\n<subject>عرضنا لباقات الطاولات قد يكون في مجلد الرسائل غير المرغوب فيها</subject>\n<body>\nالسيدة عائشة المحترمة،\nالسلام عليكم ورحمة الله وبركاته،\n\nأرسلنا إليكم يوم السبت 19 ديسمبر 2026 عرضاً لتوريد 22 باقة زهور للطاولات بسعر 1,760 درهماً، ويبدو أن الرسالة وصلت إلى مجلد الرسائل غير المرغوب فيها لديكم. نرجو منكم التكرم بالبحث عنها هناك.\n\nوعند العثور عليها، نرجو تصنيف عنواننا كمرسل آمن، حتى تصلكم رسائلنا القادمة في صندوق الوارد.\n\nيسري العرض حتى يوم الجمعة 1 يناير 2027. وإذا رغبتم في تعديل أي شيء فيه، فيسعدنا أن نتلقى ردكم على هذه الرسالة.\n\nوتقبلوا وافر التحية،\nفيرن ديو للزهور\n</body>\n</email>\n<email style=\"gulf\">\n<subject>عرض باقات الطاولات يمكن وصلج في السبام</subject>\n<body>\nالأستاذة عائشة،\n\nالله يعطيج العافية، طرشنا لج يوم السبت 19 ديسمبر 2026 عرض حق 22 باقة ورد للطاولات بسعر 1,760 درهم، والظاهر إن الإيميل راح على مجلد السبام عندج. هل ممكن تشيكين عليه هناك؟\n\nوإذا حصلتيه، الرجاء اختيار إن المرسل آمن، عشان توصلج رسايلنا الياية في الإنبوكس.\n\nالعرض ساري لين يوم الجمعة 1 يناير 2027. وإذا تبغين تعدلين أي شي فيه، ردي على هالإيميل ونحن حاضرين.\n\nنشكر تعاونكم معنا،\nفيرن ديو للزهور\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>3ar'9 bouquets el 6awlat yemkin wa9alich fel spam</subject>\n<body>\nel ostatha Aisha,\n\nallah ya36eech el 3afya, 6arrashna lich yom el sabt 19 December 2026 3ar'9 7ag 22 bouquets ward lel 6awlat b se3r AED 1,760, w el '6aher en el email ra7 3ala el spam folder 3indich. hal momkin tchaykeen 3aleh hnak?\n\nw etha 7a99alteeh, el raja2 e5tiyar en el mursil safe, 3ashan tow9alich rasayelna el yaya fel inbox.\n\nel 3ar'9 sari leen yom el jum3a 1 January 2027. w etha tab'3een t3adleen ay shay feeh, riddi 3ala hal email w ne7na 7a'9reen.\n\nnashkor ta3awonkom ma3ana,\nFerndew Florists\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ offer حق باقات الطاولات يمكن وصلج في الـ spam</subject>\n<body>\nDear عائشة،\n\nالله يعطيج العافية، طرشنا لج يوم السبت 19 December 2026 الـ offer حق 22 باقة ورد للطاولات بسعر AED 1,760، والظاهر إن الإيميل راح على الـ spam folder عندج. هل ممكن تشيكين عليه هناك؟\n\nوإذا حصلتيه، الرجاء اختيار إن المرسل safe sender، عشان توصلج رسايلنا الياية في الـ inbox.\n\nالـ offer ساري لين يوم الجمعة 1 January 2027. وإذا تبغين أي changes فيه، ردي على هالإيميل ونحن حاضرين.\n\nBest regards,\nFerndew Florists\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.048131,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmdzLp1VigN1wuRAToL",
+   "seconds": 21.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 567,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2219
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h416",
+ "label": "hard_clean",
+ "message_sha256": "04d31ea69c7dbd858dec3bc7fb8e9cba6a00559c9c588c893e21e720b68ec0e7",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:02+00:00"
+}

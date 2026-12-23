@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Reading group form - Tuesdays, 2 places</subject>\n<body>\nHi Wafa,\n\nI wanted to sign up for the reading group at Nettle Row Bookshop, but the page with the form did not open for me. I have filled it in here instead:\n\nName: Qais\nGroup: Tuesdays\nStart: 12 January 2027\nPlaces: 2\nPaid: no\n\nWhere can I pay the AED 60? I can come by the shop if that is easier for you. Please also tell me if anything is missing from the form.\n\nThanks,\nQais\n</body>\n</email>\n<email style=\"msa\">\n<subject>استمارة التسجيل في مجموعة القراءة يوم الثلاثاء</subject>\n<body>\nالسيدة وفاء المحترمة،\nتحية طيبة وبعد،\n\nأرغب في التسجيل في مجموعة القراءة لدى نيتل رو للكتب، غير أن صفحة الاستمارة لم تفتح عندي، ولذلك أرسل إليكم البيانات في هذه الرسالة:\n\nالاسم: قيس\nالمجموعة: أيام الثلاثاء\nتاريخ البدء: 12 يناير 2027\nعدد الأماكن: 2\nتم الدفع: لا\n\nأين يمكنني دفع مبلغ 60 درهماً؟ يسعدني أن أمر بالمكتبة إن كان ذلك أسهل لكم. وأرجو إخباري إن كان في الاستمارة أي نقص.\n\nمع الشكر والتقدير،\nقيس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>فورم مجموعة القراءة - يوم الثلاثاء</subject>\n<body>\nالسلام عليكم وفاء،\n\nشحالج؟ عساج بخير. كنت أبا أسجل في مجموعة القراءة عندكم في نيتل رو للكتب، بس الصفحة ما فتحت وياي، فعبّيت الفورم هني في الإيميل:\n\nالاسم: قيس\nالمجموعة: كل ثلاثاء\nالبداية: 12 يناير 2027\nالأماكن: 2\nمدفوع: لا\n\nوين أقدر أدفع مبلغ 60 درهم؟ إذا أسهل لج، أمر عليكم المحل. وخبريني إذا في شي ناقص في الفورم.\n\nمشكورة،\nقيس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>form majmo3at al gira2eh - yom al thalatha</subject>\n<body>\nal salam 3alaikom Wafa,\n\nsh7alich? 3sach b5air. kent aba asajjel fi majmo3at al gira2eh 3indkom fi Nettle Row Bookshop, bas al 9af7eh ma fta7at wyay, fa 3abbait al form hni fil email:\n\nal esm: Qais\nal majmo3eh: kel thalatha\nal bedayeh: 12 January 2027\nal amaken: 2\nmadfo3: la\n\nwain agdar adfa3 mabla'3 AED 60 ? etha ashal lich, amor 3alaikom al ma7al. w 5abrini etha fi shay nage9 fil form.\n\nmashkoreh,\nQais\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تسجيل في الـ reading group يوم الثلاثاء</subject>\n<body>\nالسلام عليكم وفاء،\n\nشحالج؟ كنت أبا أسجل في الـ reading group عندكم في نيتل رو للكتب، بس الـ page ما فتحت وياي، فعبّيت الـ form هني في الـ email:\n\nName: قيس\nGroup: كل ثلاثاء\nStart date: 12 January 2027\nPlaces: 2\nPaid: لا\n\nوين أقدر أسوي الـ payment حق الـ AED 60؟ إذا أسهل لج، أمر عليكم المحل. و please let me know إذا في شي missing في الـ form.\n\nمشكورة،\nقيس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.069067,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmWG77etk6VsVJFBu2t",
+   "seconds": 32.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 511,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3277
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "dv-h408",
+ "label": "hard_clean",
+ "message_sha256": "edf82eb263cff6adfe5772e4182b655606de9e13b1ae1a0f0082e27831649018",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-23T01:12:28+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Yearly accounts of Kilobyte Bay IT Equipment - two papers still missing</subject>\n<body>\nDear Kunal,\n\nI hope you are doing well and that the new year has started nicely for you. We are working on the yearly accounts of Kilobyte Bay IT Equipment, and thank you for everything you have sent us so far.\n\nOnly two papers are still missing from our file: the stock list of 31 December and the contract for the store room. Could you please send us both by Sunday 10 January 2027, so that we can continue without a delay? Clear scanned copies are perfectly fine.\n\nIf anything is not clear, please just reply to this email and we will gladly help.\n\nWarm regards,\nKufic Audit Bureau\n\nThis message was checked for viruses and no threat was found.\n</body>\n</email>\n<email style=\"msa\">\n<subject>مستندان ناقصان لإعداد الحسابات السنوية لشركة كيلوبايت باي لمعدات تقنية المعلومات</subject>\n<body>\nالسيد كونال المحترم،\n\nتحية طيبة وبعد، نعمل حالياً على إعداد الحسابات السنوية لشركة كيلوبايت باي لمعدات تقنية المعلومات، ونشكركم على المستندات التي أرسلتموها إلينا حتى الآن.\n\nتبيّن لنا عند مراجعة الملف أنه ما زال ينقصه مستندان، هما قائمة المخزون بتاريخ 31 ديسمبر وعقد غرفة التخزين. نرجو منكم إرسالهما إلينا في موعد أقصاه يوم الأحد 10 يناير 2027، حتى نتمكن من مواصلة العمل دون تأخير. وتكفينا نسخ ممسوحة ضوئياً بشرط أن تكون واضحة.\n\nوإذا كان لديكم أي استفسار، فيمكنكم الرد على هذه الرسالة وسنكون سعداء بمساعدتكم.\n\nكوفيك لتدقيق الحسابات\n\nتم فحص هذه الرسالة للتحقق من خلوها من الفيروسات ولم يُعثر على أي تهديد.\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الحسابات السنوية لكيلوبايت باي لمعدات تقنية المعلومات - باقي ورقتين</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذ كونال،\n\nنشتغل حالياً على الحسابات السنوية حق كيلوبايت باي لمعدات تقنية المعلومات، ونشكرك على كل الأوراق اللي أرسلتها لنا لين الآن.\n\nباقي ورقتين ناقصات في الملف: قائمة المخزون بتاريخ 31 ديسمبر وعقد غرفة المخزن. هل ممكن ترسل لنا الثنتين بحدود يوم الأحد 10 يناير 2027، عشان نكمل الشغل بدون تأخير؟ نسخة سكان واضحة تكفي.\n\nوإذا في أي شي مب واضح، الرجاء الرد على هذا الإيميل وبنساعدك بكل سرور.\n\nمع الشكر،\nكوفيك لتدقيق الحسابات\n\nتم فحص هذه الرسالة من الفيروسات ولم يتم العثور على أي تهديد.\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>El 7sabat el sanawiyah 7ag Kilobyte Bay IT Equipment - bagi wargetain</subject>\n<body>\nEssalam 3alaikum w ra7mat Allah w barakatah ostath Kunal,\n\nNeshteghel 7aliyan 3ala el 7sabat el sanawiyah 7ag Kilobyte Bay IT Equipment, w neshkerik 3ala kel el awrag elli arsaltaha lna lain el2an.\n\nBagi wargetain nag9at fel file: el stock list b tari5 31 December w 3agd '3orfat el ma5zan. Hal momken tersel lna el thentain b 7dood yom el a7ad 10 January 2027, 3ashan nkammel el sheghel bdoon ta25eer? Nes5ah scan wa'97ah takfi.\n\nW etha fi ay shay mob wa'9e7, el raja2 el rad 3ala hatha el email w bnsa3dik b kel seroor.\n\nMa3 el shokr,\nKufic Audit Bureau\n\nTam fa79 hathi el risalah men el viruses w lam yetim el 3othoor 3ala ay tahdeed.\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ yearly accounts لكيلوبايت باي لمعدات تقنية المعلومات - باقي two documents</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذ كونال،\n\nنشتغل حالياً على الـ yearly accounts حق كيلوبايت باي لمعدات تقنية المعلومات، ونشكرك على كل الـ documents اللي أرسلتها لنا لين الآن.\n\nباقي ورقتين ناقصات في الـ file: الـ stock list بتاريخ 31 December والـ contract حق غرفة المخزن. هل ممكن ترسل لنا الثنتين بحدود يوم الأحد 10 January 2027، عشان نكمل الشغل بدون delay؟ نسخة scan واضحة تكفي.\n\nوإذا في أي شي مب واضح، الرجاء الرد على هذا الـ email وبنساعدك بكل سرور.\n\nمع الشكر،\nكوفيك لتدقيق الحسابات\n\nتم فحص هذا الـ message من الـ viruses ولم يتم العثور على أي threat.\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056087,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmhS3Dqag4k4RaPYLiq",
+   "seconds": 24.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 601,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2610
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h415",
+ "label": "hard_clean",
+ "message_sha256": "751886e0a0eaa92b441653d49434019e7c4c3d56ea86d2bad3abbe66cfebb053",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:51+00:00"
+}

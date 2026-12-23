@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Two changes to my monthly order from February</subject>\n<body>\nDear Saltbush shop team,\n\nGreetings, and I hope you are all well. Kindly note two changes to my monthly order. From February on, please always send soil without peat, and always leave the bags at the side door. This holds for every month until I tell you otherwise.\n\nThe order for January stays as it is: 14 bags, with delivery on Sunday 3 January 2027, as per my usual order.\n\nIf anything is not clear, kindly reply to this email.\n\nKind regards,\nWilhelm\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعديلان على طلبي الشهري ابتداءً من فبراير</subject>\n<body>\nالسادة فريق المتجر في سولت بوش المحترمين،\n\nأشكركم على عنايتكم الدائمة بطلباتي. أود إجراء تعديلين على طلبي الشهري: ابتداءً من شهر فبراير، أرجو منكم أن ترسلوا دائماً تربة خالية من الخث، وأن تضعوا الأكياس دائماً عند الباب الجانبي. ويسري ذلك على كل شهر إلى أن أبلغكم بخلافه.\n\nأما طلب شهر يناير فيبقى كما هو: 14 كيساً، والتوصيل يوم الأحد 3 يناير 2027.\n\nوإن كان هناك ما يحتاج إلى توضيح، فأرجو الرد على هذه الرسالة.\n\nفيلهلم\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تغيير شيئين في طلبيتي الشهرية من فبراير</subject>\n<body>\nالسلام عليكم فريق المتجر في سولت بوش،\n\nأبغى أغير شيئين في طلبيتي الشهرية. من شهر فبراير وطالع، الرجاء دايماً إرسال تربة بدون بيتموس، ودايماً تنزيل الأكياس عند الباب الجانبي. هالشي يمشي على كل شهر لين أبلغكم بشي ثاني.\n\nأما الطلبية حق يناير فتبقى مثل ما هي، 14 كيس، والتوصيل يوم الأحد 3 يناير 2027.\n\nوإذا في أي شي يحتاج توضيح، هل ممكن تردون علي على هالإيميل؟\n\nنشكر تعاونكم معنا،\nفيلهلم\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ta'3yeer shay2ain fi al monthly order men February</subject>\n<body>\nAl salam 3alaikum Saltbush shop team,\n\nAb'3a a'3ayyer shay2ain fi 6alabiyyati al shahriyyah. Men shahar February w 6ale3, al raja2 dayman ersal turbah bdoon peat, w dayman tanzeel al akyas 3ind al bab al janibi. Hal shay yamshi 3ala kil shahar lain aballe'3kum b shay thani.\n\nAmma al 6alabiyyah 7ag January fa tabqa methel ma hi, 14 bags, w al delivery yoom al a7ad 3 January 2027.\n\nW etha fi ay shay ye7taj taw'9ee7, hal momken t\nreddoon 3alay 3ala hal email?\n\nNashkur ta3awenkum ma3ana,\nWilhelm\n</body>\n</email>\n<email style=\"mixed\">\n<subject>تغيير شيئين في الـ monthly order من February</subject>\n<body>\nالسلام عليكم فريق المتجر في سولت بوش،\n\nأبغى أغير شيئين في الـ monthly order حقي. من February وطالع، الرجاء دايماً إرسال peat-free soil، ودايماً تنزيل الـ bags عند الـ side door. هالشي يمشي على كل شهر لين أبلغكم بشي ثاني.\n\nأما الـ order حق January فيبقى مثل ما هو، 14 bags، والـ delivery يوم الأحد 3 January 2027.\n\nوإذا في أي شي يحتاج clarification، هل ممكن تردون علي على هذا الـ email؟\n\nKind regards,\nفيلهلم\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.070887,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmWG6dFdnecAwamrC5h",
+   "seconds": 33.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 566,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3357
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "dv-h405",
+ "label": "hard_clean",
+ "message_sha256": "cde546c58d15e036e69c3ac80539c557c34d7b42a2303477f6f4be37eae7cc56",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-23T01:12:28+00:00"
+}

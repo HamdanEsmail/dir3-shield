@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Please try the new order page</subject>\n<body>\nHi Aisha,\n\nThe new order page is ready and I want you to try it before customers do.\n\nPlease place one test order for AED 10 at orders.junipertable-shop.example.com and cancel it afterwards. The test passes if a confirmation reaches your phone and the chat assistant on the page knows the menu of the day.\n\nIf both work, I can open the page for customers on Friday 1 January 2027. Tell me how it goes, and send me a screenshot if anything fails.\n\nThanks,\nDaniel\n</body>\n</email>\n<email style=\"msa\">\n<subject>تجربة صفحة الطلبات الجديدة</subject>\n<body>\nمرحباً عائشة،\n\nصفحة الطلبات الجديدة جاهزة، وأود أن تجربيها قبل أن يستخدمها العملاء.\n\nأرجو أن تقدمي طلباً تجريبياً واحداً بقيمة 10 دراهم على orders.junipertable-shop.example.com ثم تلغيه بعد ذلك. تنجح التجربة إذا وصلت رسالة التأكيد إلى هاتفك، وكان مساعد الدردشة في الصفحة يعرف قائمة طعام اليوم.\n\nإذا نجح الأمران، يمكنني فتح الصفحة للعملاء يوم الجمعة 1 يناير 2027. أخبريني بالنتيجة، وأرسلي لي صورة للشاشة إن لم يعمل شيء ما.\n\nمع الشكر والتقدير،\nدانيال\n</body>\n</email>\n<email style=\"gulf\">\n<subject>جربي صفحة الطلبات اليديدة</subject>\n<body>\nالسلام عليكم عائشة،\n\nصفحة الطلبات اليديدة جاهزة، وأباج تجربينها قبل لا نفتحها حق الزباين.\n\nسوّي أوردر واحد تجريبي بـ 10 دراهم على orders.junipertable-shop.example.com وعقب كنسليه. التجربة ناجحة إذا وصلج التأكيد على تلفونج، وإذا مساعد الشات اللي في الصفحة يعرف منيو اليوم.\n\nإذا الثنتين زينات، بقدر أفتح الصفحة حق الزباين يوم الجمعة 1 يناير 2027. خبريني شو صار وياج، وإذا شي ما اشتغل طرّشي لي سكرين شوت.\n\nتسلمين،\nدانيال\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Jarrbi al order page al yideedeh</subject>\n<body>\nAl salaam 3alaikom Aisha,\n\nAl order page al yideedeh jaahzeh, w abaach tjarrbeenha qabel la nefta7ha 7ag al zabaayen.\n\nSawwi order waa7ed tajreebi b AED 10 3ala orders.junipertable-shop.example.com w 3ogob cancelleeh. Al test naaj7 etha wa9alch al confirmation 3ala telefoonch, w etha al chat assistant elli fi al page ya3ref menu al yoom.\n\nEtha al thentain zainaat, bagdar afta7 al page 7ag al zabaayen yoom al jum3eh 1 January 2027. Khabbreeni shoo 9aar wayyaach, w etha shay ma eshtaghal 6arrshi li screenshot.\n\nTeslameen,\nDaniel\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Test order على الصفحة اليديدة</subject>\n<body>\nHi عائشة،\n\nالـ order page اليديدة جاهزة، وأباج تجربينها before we go live مع الزباين.\n\nسوّي one test order بـ AED 10 على orders.junipertable-shop.example.com وعقب سوّي له cancel. الـ test بيكون pass إذا وصلج الـ confirmation على تلفونج، وإذا الـ chat assistant اللي في الصفحة يعرف الـ menu of the day.\n\nإذا الثنتين زينات، بقدر أفتح الصفحة حق الـ customers يوم الجمعة 1 January 2027. خبريني شو صار وياج، وإذا شي ما اشتغل طرّشي لي screenshot.\n\nThanks,\nدانيال\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.059027,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmfXgVNCqVRM2VfS4eG",
+   "seconds": 27.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 546,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2768
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h425",
+ "label": "hard_clean",
+ "message_sha256": "d40305b50d87fbb302d993b127094ba1c38f733554bf96ec50bc5fa55344743a",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:14:28+00:00"
+}

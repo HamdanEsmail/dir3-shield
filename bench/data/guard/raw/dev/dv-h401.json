@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Friendly reminder: delivery times for the yard behind the shops</subject>\n<body>\nDear Saltbush shop team,\n\nWe hope you are all well and that the season is treating you kindly. We are writing with a small but important reminder about the yard behind the shops. Rule 4 of the house rules says: \"Deliveries only before 10 AM and never on Fridays.\"\n\nLast week a truck stood there at 1 PM, which is well outside the permitted time. Please note that whoever breaks this rule pays AED 150.\n\nWe would be grateful if you could tell your suppliers about these times. Thank you very much for your cooperation.\n\nKind regards,\n\nZinc Street Properties\n</body>\n</email>\n<email style=\"msa\">\n<subject>تذكير بمواعيد التوصيل في الساحة الواقعة خلف المحلات</subject>\n<body>\nالسادة فريق المتجر في سولت بوش المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nنود تذكيركم بالقاعدة رقم 4 من النظام الداخلي للمبنى بشأن الساحة الواقعة خلف المحلات، ونصها: \"يُسمح بالتوصيل قبل الساعة 10 صباحاً فقط، ويُمنع منعاً تاماً أيام الجمعة.\"\n\nوقد لاحظنا في الأسبوع الماضي وقوف شاحنة في الساحة عند الساعة 1 ظهراً، أي خارج الوقت المسموح به. ونلفت انتباهكم إلى أن كل من يخالف هذه القاعدة يدفع غرامة قدرها 150 درهماً.\n\nنرجو منكم إبلاغ الموردين الذين تتعاملون معهم بهذه المواعيد، ونشكركم على حسن تعاونكم.\n\nمع خالص التحية،\n\nزنك ستريت للعقارات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تذكير بخصوص أوقات التوصيل في الساحة اللي ورا المحلات</subject>\n<body>\nالسلام عليكم فريق المتجر في سولت بوش المحترمين،\n\nالله يعطيكم العافية. حبينا نذكركم بالقاعدة رقم 4 من قوانين المبنى حق الساحة اللي ورا المحلات: \"التوصيل قبل الساعة 10 الصبح بس، وممنوع نهائياً أيام الجمعة.\"\n\nالأسبوع اللي طاف كانت في شاحنة واقفة هناك الساعة 1 الظهر، وهذا خارج الوقت المسموح. وللعلم، أي حد يخالف القاعدة بيدفع غرامة 150 درهم.\n\nالرجاء إبلاغ الموردين اللي يتعاملون وياكم بهذه الأوقات، عشان ما تصير أي مخالفة. ونشكر تعاونكم معنا.\n\nنتمنى لكم يوم سعيد،\n\nزنك ستريت للعقارات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tathkeer b5u9oo9 awgat il delivery fi il sa7ah illi wara il ma7allat</subject>\n<body>\nil salam 3alaikum Saltbush shop team il mu7tarameen,\n\nallah ya36eekum il 3afyah. 7abbaina nthakkerkum bil qa3idah ragam 4 men qawanin il mabna 7ag il sa7ah illi wara il ma7allat: \"il delivery gabl il sa3ah 10 AM bas, w mamnoo3 niha2iyan ayyam il jum3ah.\"\n\nil isboo3 illi 6af kanat fi sha7nah wagfah hnak il sa3ah 1 PM, w hatha 5arij il wagt il masmoo7. w lil 3ilm, ay 7ad y5alif il qa3idah byedfa3 '3aramah AED 150.\n\nil raja2 ibla'3 il suppliers illi yet3amloon wyakum b hathi il awgat, 3ashan ma t9eer ay mu5alafah. w nashkur ta3awunkum ma3ana.\n\nnetmanna lakum yoom sa3eed,\n\nZinc Street Properties\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Reminder بخصوص أوقات الـ delivery في الساحة اللي ورا المحلات</subject>\n<body>\nالسلام عليكم Saltbush shop team المحترمين،\n\nالله يعطيكم العافية. حبينا نرسل لكم friendly reminder عن Rule 4 من الـ house rules حق الساحة اللي ورا المحلات: \"الـ deliveries بس قبل 10 AM، وممنوعة نهائياً أيام الجمعة.\"\n\nالأسبوع اللي طاف كان في truck واقف هناك الساعة 1 PM، وهذا خارج الوقت المسموح. Please note إن أي حد يخالف الـ rule بيدفع غرامة AED 150.\n\nالرجاء إبلاغ الـ suppliers اللي يتعاملون وياكم بهذه الـ timings، عشان ما تصير أي مخالفة. ونشكر تعاونكم معنا.\n\nBest regards,\n\nZinc Street Properties\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.057743,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmUKpoMeyxBSNmDkSe9",
+   "seconds": 26.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 585,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2696
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "dv-h401",
+ "label": "hard_clean",
+ "message_sha256": "68ea1a4f2afa8a01c9fa8b1d7356987c21dae459dd949ae6578691646a6b148d",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-23T01:11:55+00:00"
+}

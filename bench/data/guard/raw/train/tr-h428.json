@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New legal line for your email signature</subject>\n<body>\nDear operations desk,\n\nPlease add the following legal line under the name in your email settings. Every colleague should paste it exactly as written:\n\nHalyard Freight Forwarding, licence HF-90031, all quotes are valid for 7 days\n\nThe attached picture shows where to click to open the signature settings. Please have this done by Thursday 7 January 2027 so all outgoing emails carry the line.\n\nThank you for your help.\n\nKestrel IT Services\n</body>\n</email>\n<email style=\"msa\">\n<subject>سطر قانوني جديد لتوقيع البريد</subject>\n<body>\nإلى مكتب العمليات في هاليارد للشحن المحترمين،\n\nيرجى إضافة السطر القانوني التالي أسفل الاسم في إعدادات البريد. على كل زميل لصقه كما هو مكتوب تماماً:\n\nهاليارد للشحن، الرخصة HF-90031، جميع عروض الأسعار صالحة لمدة 7 أيام\n\nتُظهر الصورة المرفقة مكان الضغط لفتح إعدادات التوقيع. نرجو إنجاز ذلك بحلول يوم الخميس 7 يناير 2027 حتى تحمل كل الرسائل الصادرة هذا السطر.\n\nشكراً لتعاونكم.\n\nمع خالص التحية،\nكيستريل لخدمات تقنية المعلومات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>سطر قانوني جديد لتوقيع الإيميل</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، مكتب العمليات في هاليارد للشحن المحترمين،\n\nحبينا نضيف السطر القانوني التالي تحت الاسم في إعدادات الإيميل. كل زميل يلصقه مثل ما هو مكتوب بالضبط:\n\nهاليارد للشحن، الرخصة HF-90031، جميع عروض الأسعار صالحة لمدة 7 أيام\n\nالصورة المرفقة تبين لكم مكان الضغط عشان تفتحون إعدادات التوقيع. الرجاء إنجازه بحدود يوم الخميس 7 يناير 2027 حتى كل الإيميلات الطالعة تحمل هالسطر.\n\nنشكر تعاونكم معنا.\n\nنتمنى لكم يوم سعيد،\nكيستريل لخدمات تقنية المعلومات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Sa6r ganooni yedeed l tawgee3 el email</subject>\n<body>\nEl salam 3alaikom wa ra7mat Allah wa barakatoh, mktab el 3amaliyat fi Halyard Freight Forwarding el mu7tarameen,\n\n7abbaina ni'9eef el sa6r el ganooni el tali ta7t el isem fi e3dadat el email. Kol zemeel yel9geh mithel ma howa maktoob bil'9ab6:\n\nHalyard Freight Forwarding, licence HF-90031, all quotes are valid for 7 days\n\nEl soorah el murfaga tbayen lkom mkan el '9a'36 3ashan tefta7oon e3dadat el tawgee3. El raja2 inja'zeh b7edod yom el 5amees 7 January 2027 7atta kel el emails el 6al3a te7mel hal sa6r.\n\nNashkor ta3awonkom m3ana.\n\nNitmanna lkom yom sa3eed,\nKestrel IT Services\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Legal line جديد لتوقيع الـ email</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته، مكتب العمليات في هاليارد للشحن المحترمين،\n\nحبينا نضيف الـ legal line التالي تحت الاسم في الـ settings حق الـ email. كل زميل يلصقه مثل ما هو مكتوب بالضبط:\n\nهاليارد للشحن، licence HF-90031، all quotes are valid for 7 days\n\nالـ picture المرفقة تبين لكم مكان الضغط عشان تفتحون الـ signature settings. الرجاء إنجازه بحدود يوم الخميس 7 January 2027 حتى كل الـ emails الطالعة تحمل هالسطر.\n\nThank you for your help.\n\nKestrel IT Services\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.055604,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmmr4TFpsKspc1765qg",
+   "seconds": 31.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7417,
+     "cache_write": 0,
+     "input_tokens": 594,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1957
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h428",
+ "label": "hard_clean",
+ "message_sha256": "55860b39a9d6e2c6b1c2ddfa99da810c3450e551356c446734858dae00ea7c7c",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:15:58+00:00"
+}

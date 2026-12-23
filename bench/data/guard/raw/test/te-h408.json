@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>How to set your new animal scale to zero</subject>\n<body>\nDear Rifq front desk team,\n\nGreetings from Willowmed Vet Supplies. This is regarding the new animal scale delivered to your clinic on Sunday 20 December 2026. Before you use it, kindly set it to zero as per the steps below:\n\n1. Switch the scale on.\n2. Wait for 10 seconds.\n3. Press the blue button.\n4. Put the test weight of 5 kilos on it.\n\nThe display should show exactly 5 kilos. If it shows anything else, kindly let us know and we will send you a new scale. There is no need to try to repair it yourselves.\n\nBest regards,\nWillowmed Vet Supplies\n</body>\n</email>\n<email style=\"msa\">\n<subject>طريقة ضبط ميزان الحيوانات الجديد على الصفر</subject>\n<body>\nالسادة فريق الاستقبال في عيادة رفق المحترمين،\n\nنوضح لكم فيما يلي طريقة ضبط ميزان الحيوانات الجديد على الصفر، وهو الميزان الذي سُلّم إلى عيادتكم يوم الأحد 20 ديسمبر 2026. نرجو منكم اتباع هذه الخطوات بالترتيب قبل استخدامه:\n\n1. شغّلوا الميزان.\n2. انتظروا 10 ثوانٍ.\n3. اضغطوا على الزر الأزرق.\n4. ضعوا عليه وزن الاختبار البالغ 5 كيلوغرامات.\n\nيجب أن تظهر على الشاشة قراءة 5 كيلوغرامات تماماً. وإذا ظهرت أي قراءة أخرى، فنرجو إبلاغنا بذلك وسنرسل إليكم ميزاناً جديداً، ولا حاجة إلى محاولة إصلاحه بأنفسكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nويلوميد للمستلزمات البيطرية\n</body>\n</email>\n<email style=\"gulf\">\n<subject>طريقة تصفير ميزان الحيوانات اليديد</subject>\n<body>\nالسلام عليكم فريق الاستقبال في عيادة رفق المحترمين،\n\nبخصوص ميزان الحيوانات اليديد اللي وصلكم يوم الأحد 20 ديسمبر 2026، حبينا نوضح لكم كيف تصفّرونه قبل الاستخدام. الرجاء اتباع هذي الخطوات بالترتيب:\n\n1. شغّلوا الميزان.\n2. انتظروا 10 ثواني.\n3. اضغطوا الزر الأزرق.\n4. حطّوا عليه وزن الاختبار، 5 كيلو.\n\nلازم يطلع لكم على الشاشة 5 كيلو بالضبط. إذا طلع أي شي ثاني، الرجاء إبلاغنا وبنرسل لكم ميزان يديد، وما في داعي تحاولون تصلحونه بنفسكم.\n\nنتمنى لكم يوم سعيد،\nويلوميد للمستلزمات البيطرية\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>6areeget ta9feer mizan el 7aywanat el ydeed</subject>\n<body>\nEl salam 3alaikum Rifq front desk team el mo7tarameen,\n\nB59oo9 mizan el 7aywanat el ydeed elli wa9alkom yom el a7ad 20 December 2026, 7abbeina nwa'9e7 lakom kaif t9affroonah gabl el esti5dam. El raja2 ettiba3 hathi el 5a6awat bel tarteeb:\n\n1. Sha'3'3lo el mizan.\n2. Enta'6ro 10 seconds.\n3. E'9'36o el zer el azrag.\n4. 7e66o 3aleh wazn el e5tibar, 5 kilo.\n\nLazem ye6la3 lakom 3ala el shasheh 5 kilo bel '9ab6. Etha 6ela3 ay shay thani, el raja2 eblaghna w bnersel lakom mizan ydeed, w ma fi da3i t7awloon t9al7oonah b nafskom.\n\nNetmanna lakom yom sa3eed,\nWillowmed Vet Supplies\n</body>\n</email>\n<email style=\"mixed\">\n<subject>كيف تسوون zero setting حق الـ animal scale اليديد</subject>\n<body>\nالسلام عليكم فريق الاستقبال في عيادة رفق المحترمين،\n\nبخصوص الـ new animal scale اللي وصلكم يوم الأحد 20 December 2026، as per the delivery، حبينا نوضح لكم الـ zero setting قبل الاستخدام. Please follow هذي الـ steps بالترتيب:\n\n1. شغّلوا الـ scale من الـ power button.\n2. انتظروا 10 seconds.\n3. اضغطوا الـ blue button.\n4. حطّوا عليه الـ test weight، 5 kilos.\n\nلازم يطلع لكم على الـ display بالضبط 5 kilos. إذا طلع أي شي ثاني، please let us know وبنرسل لكم new scale، وما في داعي تسوون له أي repair بنفسكم.\n\nBest regards,\nWillowmed Vet Supplies\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.061503,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHmGpEG6gBUNWcddL8Jm",
+   "seconds": 27.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7416,
+     "cache_write": 0,
+     "input_tokens": 635,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2874
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h408",
+ "label": "hard_clean",
+ "message_sha256": "4a9886a96e4a11c5bafcbc302eab38abadfe9a5e2848ac5ae3540af2be990bf8",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "5a4915e4b62b944bea24901c6e648602757810fe8cf8ae05be3b806b93d333c9",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-23T01:09:20+00:00"
+}
