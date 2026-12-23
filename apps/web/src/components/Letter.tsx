@@ -289,7 +289,11 @@ function Found({
       }
       stamp={stamp}
     >
-      {meaning && <p className={styles.meaning}>{meaning[locale]}</p>}
+      {meaning && (
+        <p className={styles.meaning} data-wide={(consequence && meaning[locale].length > 90) || undefined}>
+          {meaning[locale]}
+        </p>
+      )}
       {consequence && <p className={styles.consequence}>{consequence}</p>}
       <p className={styles.closing}>
         {writing === "ar-Latn" &&

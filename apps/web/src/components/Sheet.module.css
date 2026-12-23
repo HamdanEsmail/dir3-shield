@@ -179,8 +179,13 @@
 }
 
 /* The words end where the stamp begins. It lies askew, so it is a little wider than its width. */
-.told[data-stamped] > div {
+.told[data-stamped] > div > * {
   max-width: min(430px, 100% - 1.03 * var(--stamp-width));
+}
+
+/* A long meaning lies over the stamp's place, or the stamp would come down under the edge of the screen. */
+.told[data-stamped] > div > .meaning[data-wide] {
+  max-width: none;
 }
 
 .meaning {
@@ -392,7 +397,7 @@
     line-height: 32px;
   }
 
-  .told[data-stamped] > div {
+  .told[data-stamped] > div > * {
     max-width: none;
   }
 
