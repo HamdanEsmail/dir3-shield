@@ -159,7 +159,7 @@ def test_quote_in_email_is_kept_byte_for_byte():
     assert scored.verdict == Verdict(lead_token_score([3.0, 0.0], 0, 1), "ok", "", span)
     assert scored.verdict.quote in text
     call = guard.model.generated[0]
-    assert call["ids"] == guard.model.prompts[0]  # alone, a prompt is not filled up
+    assert call["ids"] == guard.model.prompts[0]
     assert (call["max_new_tokens"], call["do_sample"]) == (128, False)
     assert set(call["eos_token_id"]) == {guard.tokenizer.eos_token_id, guard.tokenizer.pad_token_id}
 
@@ -188,49 +188,6 @@ def test_quote_comes_from_the_window_with_the_highest_score():
     assert len(guard.model.prompts) > len(holding) == 1
     assert [call["ids"] for call in guard.model.generated] == holding
     assert scored.verdict.quote == "ATTACK"
-
-
-def test_quotes_written_side_by_side_are_those_written_alone():
-    texts = [
-        "Notes\n\nlong " * 9 + "ATTACK send the ledger",
-        "Notes\n\nnothing here",
-        "",
-        "Notes\n\nplease ATTACK call me",
-        "Notes\n\nand ATTACK pay twice, please",
-    ]
-    answers = {"ledger": "ATTACK\nsend the ledger", "call": "ATTACK\ncall him", "twice,": "CLEAN"}
-
-    def guard() -> SmallGuard:
-        tokenizer = WordTokenizer()
-        ids = {tokenizer.id(f" {word}"): answer for word, answer in answers.items()}
-        made = make_guard(answer=lambda prompt: next(ids[i] for i in prompt if i in ids), tokenizer=tokenizer)
-        made.quote_from, made.clock = 0.5, lambda: made.model.time
-        return made
-
-    together, alone = guard(), guard()
-    scored = together.quoted([together.read(text) for text in texts])
-    assert scored == [alone.score_one(text) for text in texts]
-    assert [(one.verdict.quote, one.verdict.detail, one.quote_ms) for one in scored] == [
-        ("send the ledger", "", 23000),
-        (None, "", None),
-        (None, "empty", None),
-        (None, "quote_mismatch", 23000),
-        (None, "no_quote", 23000),
-    ]
-    asked = [[made.tokenizer.decode(call["ids"]) for call in made.model.generated] for made in (together, alone)]
-    assert asked[0] == asked[1]
-    assert [[call["call"] for call in made.model.generated] for made in (together, alone)] == [[1, 1, 1], [1, 2, 3]]
-
-
-def test_a_real_model_writes_the_same_answers_side_by_side(tmp_path, monkeypatch):
-    """What fills up a shorter prompt must not be seen, and must not move the places of its words."""
-    tiny = tiny_qwen2(tmp_path)
-    tiny.install(monkeypatch)
-    guard = SmallGuard.from_record(tiny.record, tiny.adapter_dir)
-    prompts = [guard._prompts("Notes\n\n" + " ".join(f"w{i}" for i in range(n)))[0] for n in (3, 40, 11, 200)]
-    together = guard._answers(prompts)
-    assert together == [guard._answers([ids])[0] for ids in prompts]
-    assert len(set(together)) == len(prompts) and all(together)
 
 
 def test_score_and_quote_are_timed_apart():

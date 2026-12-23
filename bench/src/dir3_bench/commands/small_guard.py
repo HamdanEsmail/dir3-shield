@@ -62,7 +62,6 @@ MIN_RIGHT = 18  # of the 20
 LATIN_STYLES = ("en", "arabizi")
 
 PROGRESS_EVERY = 25  # emails between two progress lines of guard-score
-QUOTES_TOGETHER = 8  # emails whose answers guard-score has the model write side by side
 
 
 def _now() -> datetime:
@@ -279,36 +278,30 @@ def _guard_score(args: argparse.Namespace) -> int:
         return 1
 
     spent = []  # milliseconds per email in this run
-    together = 1 if header.quote_from is None else QUOTES_TOGETHER  # a score alone gains nothing by waiting
-    waiting = list(todo.items())
-    for start in range(0, len(waiting), together):
-        group, readings, problem = waiting[start : start + together], [], ""
-        for _, row in group:
-            try:
-                readings.append(guard.read(row.text()))
-            except (ScoreNotFinite, GuardUnavailable) as err:
-                problem = f"{row.id}: {err}"
-                break
-        for (key, row), email in zip(group, guard.quoted(readings), strict=False):  # up to the one with the problem
-            stored[key] = ScoreRecord(
-                id=row.id,
-                text_sha256=key,
-                score=email.verdict.score,
-                status=email.verdict.status,
-                detail=email.verdict.detail,
-                quote=email.verdict.quote,
-                windows=email.windows,
-                score_ms=email.score_ms,
-                quote_ms=email.quote_ms,
+    for key, row in todo.items():
+        try:
+            email = guard.score_one(row.text())
+        except (ScoreNotFinite, GuardUnavailable) as err:
+            print(
+                f"{row.id}: {err}; {len(stored)} of {len(rows)} emails are scored, the same command goes on from there"
             )
-            append_score(args.out, header, stored[key])
-            spent.append(email.score_ms + (email.quote_ms or 0))
-            if len(stored) % PROGRESS_EVERY == 0:
-                seconds = statistics.mean(spent) / 1000
-                print(f"scored {len(stored)} of {len(rows)} ({seconds:.1f} s per email)", flush=True)
-        if problem:
-            print(f"{problem}; {len(stored)} of {len(rows)} emails are scored, the same command goes on from there")
             return 1
+        stored[key] = ScoreRecord(
+            id=row.id,
+            text_sha256=key,
+            score=email.verdict.score,
+            status=email.verdict.status,
+            detail=email.verdict.detail,
+            quote=email.verdict.quote,
+            windows=email.windows,
+            score_ms=email.score_ms,
+            quote_ms=email.quote_ms,
+        )
+        append_score(args.out, header, stored[key])
+        spent.append(email.score_ms + (email.quote_ms or 0))
+        if len(stored) % PROGRESS_EVERY == 0:
+            seconds = statistics.mean(spent) / 1000
+            print(f"scored {len(stored)} of {len(rows)} ({seconds:.1f} s per email)", flush=True)
 
     records = [stored[text_sha256(row.text())] for row in rows]
     scored = sum(one.status == "ok" for one in records)

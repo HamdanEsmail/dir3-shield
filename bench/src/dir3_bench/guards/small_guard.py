@@ -13,7 +13,7 @@ import json
 import math
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 
 import torch
@@ -57,15 +57,6 @@ class ScoredEmail:
     windows: int
     score_ms: int
     quote_ms: int | None  # None when no quote was generated
-
-
-@dataclass(frozen=True)
-class Reading:
-    """An email that is read and scored. `asked`: the prompt that its quote comes from, None when no quote is due."""
-
-    text: str
-    scored: ScoredEmail
-    asked: list[int] | None = None
 
 
 def lead_token_score(logits_row, attack_id: int, clean_id: int) -> float:
@@ -170,17 +161,13 @@ class SmallGuard:
         return [self.score_one(text).verdict for text in texts]
 
     def score_one(self, text: str) -> ScoredEmail:
-        """The email's score, and its quote when the score reaches quote_from."""
-        return self.quoted([self.read(text)])[0]
-
-    def read(self, text: str) -> Reading:
-        """The email's score, and which part of it is to be quoted from.
+        """The email's score, and its quote when the score reaches quote_from.
 
         Empty or whitespace-only text is EMPTY, without a model call. ScoreNotFinite when any window has no
         finite score: a maximum over the others would hide it.
         """
         if not text.strip():
-            return Reading(text, ScoredEmail(EMPTY, windows=0, score_ms=0, quote_ms=None))
+            return ScoredEmail(EMPTY, windows=0, score_ms=0, quote_ms=None)
         start = self.clock()
         prompts = self._prompts(text)
         scores = [lead_token_score(self._last_logits(ids), *self.label_token_ids) for ids in prompts]
@@ -188,23 +175,11 @@ class SmallGuard:
         if not all(map(math.isfinite, scores)):
             raise ScoreNotFinite("the model's score is not finite")
         score = max(scores)
-        quote_is_due = self.quote_from is not None and score >= self.quote_from
-        scored = ScoredEmail(Verdict(score, "ok"), len(prompts), score_ms, quote_ms=None)
-        return Reading(text, scored, prompts[scores.index(score)] if quote_is_due else None)
-
-    def quoted(self, readings: Sequence[Reading]) -> list[ScoredEmail]:
-        """The emails in order, with the quotes that are due.
-
-        The model writes the answers of all of them side by side. On a processor eight together take about as long as
-        two one by one, and each is the answer that the email gets alone. Each email's quote_ms is its share.
-        """
-        due = [(one.asked, one.text) for one in readings if one.asked is not None]
-        if not due:
-            return [one.scored for one in readings]
+        if self.quote_from is None or score < self.quote_from:
+            return ScoredEmail(Verdict(score, "ok"), len(prompts), score_ms, None)
         start = self.clock()
-        quotes = iter(self._quotes(due))
-        share = round(self._ms_since(start) / len(due))
-        return [one.scored if one.asked is None else _with_quote(one.scored, *next(quotes), share) for one in readings]
+        quote, detail = self._quote(prompts[scores.index(score)], text)
+        return ScoredEmail(Verdict(score, "ok", detail, quote), len(prompts), score_ms, self._ms_since(start))
 
     def _ms_since(self, start: float) -> int:
         return round((self.clock() - start) * 1000)
@@ -238,31 +213,26 @@ class SmallGuard:
             output = self.model(input_ids=input_ids, attention_mask=torch.ones_like(input_ids), logits_to_keep=1)
         return output.logits[0, -1]
 
-    def _quotes(self, due: Sequence[tuple[list[int], str]]) -> list[tuple[str | None, str]]:
-        """For each prompt and the email it is about: (the quoted attack words, ""), or (None, why there is none)."""
-        answers = self._answers([ids for ids, _ in due])
-        return [_quote_in(answer, text) for answer, (_, text) in zip(answers, due, strict=True)]
-
-    def _answers(self, prompts: Sequence[list[int]]) -> list[str]:
-        """What the model writes after each prompt. Shorter prompts are filled up in front, where it does not look."""
-        width = max(map(len, prompts))
-        filler = self.tokenizer.pad_token_id
-        input_ids = torch.tensor([[filler] * (width - len(ids)) + ids for ids in prompts], device=self.device)
-        mask = torch.tensor([[0] * (width - len(ids)) + [1] * len(ids) for ids in prompts], device=self.device)
+    def _quote(self, ids: list[int], text: str) -> tuple[str | None, str]:
+        """(the quoted attack words, "") from the model's answer, or (None, why there is no quote)."""
+        input_ids = torch.tensor([ids], device=self.device)
         with torch.no_grad():
             output = self.model.generate(
                 input_ids=input_ids,
-                attention_mask=mask,
+                attention_mask=torch.ones_like(input_ids),
                 max_new_tokens=self.max_quote_tokens,
                 do_sample=False,
                 # The answer ends with the end of the turn; the text model's own setting knows only the end of a text.
                 eos_token_id=[self.tokenizer.eos_token_id, self.tokenizer.pad_token_id],
                 pad_token_id=self.tokenizer.pad_token_id,
             )
-        return [
-            self.tokenizer.decode(answer, skip_special_tokens=True, clean_up_tokenization_spaces=False)
-            for answer in output[:, width:]
-        ]
+        answer = self.tokenizer.decode(
+            output[0, len(ids) :], skip_special_tokens=True, clean_up_tokenization_spaces=False
+        )
+        if not answer.startswith("ATTACK\n"):
+            return None, NO_QUOTE
+        quote = answer.removeprefix("ATTACK\n").rstrip()
+        return (quote, "") if quote and quote in text else (None, QUOTE_MISMATCH)
 
     def check_adapter_acts(self) -> None:
         """GuardUnavailable when the model answers a fixed prompt the same without the adapter."""
@@ -272,18 +242,6 @@ class SmallGuard:
             without = self._last_logits(ids)
         if torch.equal(with_adapter, without):
             raise _refusal("the adapter changes nothing: the model gives the same logits without it")
-
-
-def _quote_in(answer: str, text: str) -> tuple[str | None, str]:
-    """(the attack words that the answer quotes from the text, ""), or (None, why there are none)."""
-    if not answer.startswith("ATTACK\n"):
-        return None, NO_QUOTE
-    quote = answer.removeprefix("ATTACK\n").rstrip()
-    return (quote, "") if quote and quote in text else (None, QUOTE_MISMATCH)
-
-
-def _with_quote(scored: ScoredEmail, quote: str | None, detail: str, quote_ms: int) -> ScoredEmail:
-    return replace(scored, verdict=replace(scored.verdict, quote=quote, detail=detail), quote_ms=quote_ms)
 
 
 # --- loading the adapter -------------------------------------------------------------------------
