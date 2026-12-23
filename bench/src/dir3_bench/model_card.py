@@ -18,7 +18,7 @@ from dir3_bench.schema_v2 import AnyExample
 from dir3_bench.tables import assert_clean, cell_rate, markdown_table, rate_text
 
 MODEL_ID = "Hamdan-Esmail/dir3-guard"  # where the weights are to be found once they are published
-REPOSITORY = "https://github.com/HamdanEsmail/dir3"
+REPOSITORY = "https://github.com/HamdanEsmail/dir3-shield"
 SITE = "https://dir3-eta.vercel.app"
 
 HEAD = f"""---

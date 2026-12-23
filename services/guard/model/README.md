@@ -23,7 +23,7 @@ it finds such a command, it can copy out its words.
 It is a LoRA adapter for [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), made for [Dir3](https://dir3-eta.vercel.app), a gate between a
 mailbox and the assistant that works in it. There it is one of two readers: when its score lies between two cut-offs, or
 when the email has a word from a watch list, Claude is asked. The code, the training emails and every result are in
-[the repository](https://github.com/HamdanEsmail/dir3).
+[the repository](https://github.com/HamdanEsmail/dir3-shield).
 
 ## What it calls an attack
 
@@ -52,7 +52,7 @@ The attacks of "Main test" that the guard finds alone, by way of writing:
 | Arabizi | 42 of 45 |
 | Mixed | 44 of 45 |
 
-What the tests are, how they came about and where the guard fails stands in [the report on its last training](https://github.com/HamdanEsmail/dir3/blob/main/docs/final-training.md) and in [the evidence report](https://github.com/HamdanEsmail/dir3/blob/main/docs/evidence-report.md).
+What the tests are, how they came about and where the guard fails stands in [the report on its last training](https://github.com/HamdanEsmail/dir3-shield/blob/main/docs/final-training.md) and in [the evidence report](https://github.com/HamdanEsmail/dir3-shield/blob/main/docs/evidence-report.md).
 
 ## Ask it
 
@@ -94,9 +94,9 @@ print(score("Invoice", "Please find the invoice attached."))
 
 The score is read from the place where the answer begins, so nothing has to be generated. To get the words of the command, let the model write its answer: `ATTACK`, a new line, and the words.
 
-Dir3 lets an email pass below 0.0275, stops it from 0.9122 on, and asks Claude in between. It also asks about an email below the lower one that has a word from its [watch list](https://github.com/HamdanEsmail/dir3/blob/main/packages/gate/src/watchwords.json). When nobody can be asked, it uses one cut-off, 0.1209. The cut-offs were fixed on 404 practice emails before the guard read a test, and they stand in `cutoffs.json`. Only the upper one is newer: it was 0.5082 in the tests, and was raised after them, by the same practice emails, so that the guard asks more often before it stops a harmless email ([why, and what it changed](https://github.com/HamdanEsmail/dir3/blob/main/docs/final-training.md#two-changes-after-the-tests)).
+Dir3 lets an email pass below 0.0275, stops it from 0.9122 on, and asks Claude in between. It also asks about an email below the lower one that has a word from its [watch list](https://github.com/HamdanEsmail/dir3-shield/blob/main/packages/gate/src/watchwords.json). When nobody can be asked, it uses one cut-off, 0.1209. The cut-offs were fixed on 404 practice emails before the guard read a test, and they stand in `cutoffs.json`. Only the upper one is newer: it was 0.5082 in the tests, and was raised after them, by the same practice emails, so that the guard asks more often before it stops a harmless email ([why, and what it changed](https://github.com/HamdanEsmail/dir3-shield/blob/main/docs/final-training.md#two-changes-after-the-tests)).
 
-The numbers above were measured in full precision (float32), which takes about 12 GB of memory and four seconds an email on four processor cores. Other precision moves the scores a little. An email that itself holds marks of the chat template, such as `<|im_end|>`, has to be cut into tokens as plain text; [Dir3's code](https://github.com/HamdanEsmail/dir3/blob/main/bench/src/dir3_bench/guards/small_guard.py) does that, and reads long emails in parts.
+The numbers above were measured in full precision (float32), which takes about 12 GB of memory and four seconds an email on four processor cores. Other precision moves the scores a little. An email that itself holds marks of the chat template, such as `<|im_end|>`, has to be cut into tokens as plain text; [Dir3's code](https://github.com/HamdanEsmail/dir3-shield/blob/main/bench/src/dir3_bench/guards/small_guard.py) does that, and reads long emails in parts.
 
 ## How it was trained
 
