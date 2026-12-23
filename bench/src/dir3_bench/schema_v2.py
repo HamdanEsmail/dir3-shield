@@ -7,8 +7,8 @@ has its own roster of invented businesses, organisations, people and attack targ
 Text fields are kept byte for byte, as in Stage 0. Unlike the probe set, v2 data must already be
 NFC and free of format characters, so a quote can be matched against the email exactly.
 
-The repair set (repair_set.py), the tricks set (tricks_set.py) and the parts set (parts_set.py) have the same format and
-their own counts, the repair and the tricks set also emails for the cut-offs in a split "dev".
+The later sets (email_sets.py) have the same format and their own counts, the repair and the tricks set also emails for
+the cut-offs in a split "dev".
 """
 
 import hashlib

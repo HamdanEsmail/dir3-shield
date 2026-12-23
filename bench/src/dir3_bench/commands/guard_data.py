@@ -9,6 +9,7 @@ from typing import get_args
 
 from dir3_bench.email_sets import EmailSet, missing_rows
 from dir3_bench.neardup import NEAR_DUP_LIMIT
+from dir3_bench.everyday_set import validate_everyday_intents
 from dir3_bench.parts_set import validate_part_intents
 from dir3_bench.repair_set import validate_repair_intents
 from dir3_bench.schema_v2 import (
@@ -30,6 +31,7 @@ _OUTLINE_CHECKS = {
     "repair": validate_repair_intents,
     "tricks": validate_trick_intents,
     "parts": validate_part_intents,
+    "everyday": validate_everyday_intents,
 }
 
 

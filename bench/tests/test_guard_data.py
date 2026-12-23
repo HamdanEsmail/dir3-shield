@@ -8,7 +8,7 @@ import json
 
 import pytest
 
-from dir3_bench import cli, parts_set, repair_set, tricks_set
+from dir3_bench import cli, everyday_set, parts_set, repair_set, tricks_set
 from dir3_bench.email_sets import as_dev_example, intents_path, missing_rows
 from dir3_bench.paths import bench_dir
 from dir3_bench.schema import STYLES, load_examples
@@ -28,13 +28,19 @@ NOTES = bench_dir() / "data" / "notes"
 PROBE = bench_dir() / "data" / "probe" / "probe_v1.jsonl"
 CONTEST_DEV = bench_dir() / "data" / "outside" / "llmail_dev_v1.jsonl"
 MAIN = [("main", split) for split in ("train", "test")]
-COUNTS = {"repair": repair_set.COUNTS, "tricks": tricks_set.COUNTS, "parts": parts_set.COUNTS}
+COUNTS = {
+    "repair": repair_set.COUNTS,
+    "tricks": tricks_set.COUNTS,
+    "parts": parts_set.COUNTS,
+    "everyday": everyday_set.COUNTS,
+}
 LATER = [(kind, split) for kind, counts in COUNTS.items() for split in counts]
 OUTLINE_CHECKS = {
     "main": validate_intents,
     "repair": repair_set.validate_repair_intents,
     "tricks": tricks_set.validate_trick_intents,
     "parts": parts_set.validate_part_intents,
+    "everyday": everyday_set.validate_everyday_intents,
 }
 
 # Outlines without emails, as the notes say: one was refused by both models, two answers broke the rules.

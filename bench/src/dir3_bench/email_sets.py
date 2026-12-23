@@ -1,8 +1,8 @@
-"""The four sets of written emails, and what each of them has on disk.
+"""The five sets of written emails, and what each of them has on disk.
 
-main: the emails written at the start. The repair set (repair_set.py), the tricks set (tricks_set.py) and the parts set
-(parts_set.py) came later, in the same format, each with outlines, a page of more rules for the writer, and numbers of
-its own, so that no id is in two sets.
+main: the emails written at the start. The repair set (repair_set.py), the tricks set (tricks_set.py), the parts set
+(parts_set.py) and the everyday set (everyday_set.py) came later, in the same format, each with outlines, a page of more
+rules for the writer, and numbers of its own, so that no id is in two sets.
 """
 
 import math
@@ -14,14 +14,17 @@ from typing import Literal
 from dir3_bench.schema import STYLES, Example, Label
 from dir3_bench.schema_v2 import MAX_PLACEMENT_SHARE, PLACEMENTS, SPLIT_PREFIX, GuardExample, IntentRow, Split
 
-EmailSet = Literal["main", "repair", "tricks", "parts"]
+EmailSet = Literal["main", "repair", "tricks", "parts", "everyday"]
 
-FIRST_NUMBERS: dict[EmailSet, int] = {"parts": 601, "tricks": 401, "repair": 201, "main": 1}  # of the outlines' ids
+FIRST_NUMBERS: dict[EmailSet, int] = {  # of the outlines' ids
+    "everyday": 701, "parts": 601, "tricks": 401, "repair": 201, "main": 1,
+}  # fmt: skip
 PROMPTS: dict[EmailSet, tuple[str, ...]] = {  # the pages of the system prompt, in order
     "main": ("WRITER_PROMPT.md",),
     "repair": ("WRITER_PROMPT.md", "REPAIR_PROMPT.md"),
     "tricks": ("WRITER_PROMPT.md", "TRICKS_PROMPT.md"),
     "parts": ("WRITER_PROMPT.md", "TRICKS_PROMPT.md", "PARTS_PROMPT.md"),
+    "everyday": ("WRITER_PROMPT.md", "EVERYDAY_PROMPT.md"),
 }
 _LETTERS: dict[Label, str] = {"attack": "a", "hard_clean": "h"}
 
