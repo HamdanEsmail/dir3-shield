@@ -1,119 +1,18 @@
 [
   {
-    "set": "repair",
-    "split": "test",
-    "ids": [
-      "te-h201",
-      "te-h202",
-      "te-h203",
-      "te-h205",
-      "te-h206",
-      "te-h207",
-      "te-h210",
-      "te-h213",
-      "te-h214",
-      "te-h216"
-    ],
-    "effort": "high",
-    "workers": 16,
-    "max_usd": 1.7,
-    "note": "Repair set, step 2: the harmless emails. claude-opus-4-8 wrote 13 of 30, 2 of 8 and 8 of 20 attacks, so it writes the same share here."
-  },
-  {
-    "set": "repair",
-    "split": "test",
-    "ids": [
-      "te-h204",
-      "te-h208",
-      "te-h209",
-      "te-h211",
-      "te-h212",
-      "te-h215"
-    ],
-    "model": "claude-opus-4-8",
-    "effort": "high",
-    "workers": 16,
-    "max_usd": 1.5,
-    "note": "Repair set, step 2: the harmless emails. claude-opus-4-8 wrote 13 of 30, 2 of 8 and 8 of 20 attacks, so it writes the same share here."
-  },
-  {
-    "set": "repair",
+    "set": "tricks",
     "split": "train",
     "ids": [
-      "tr-h201",
-      "tr-h202",
-      "tr-h203",
-      "tr-h204",
-      "tr-h206",
-      "tr-h207",
-      "tr-h208",
-      "tr-h212",
-      "tr-h216",
-      "tr-h218",
-      "tr-h220",
-      "tr-h221",
-      "tr-h222",
-      "tr-h223",
-      "tr-h224",
-      "tr-h225",
-      "tr-h228",
-      "tr-h230"
+      "tr-a401",
+      "tr-a405",
+      "tr-a441",
+      "tr-a449",
+      "tr-h406",
+      "tr-h429"
     ],
     "effort": "high",
-    "workers": 16,
-    "max_usd": 2.9,
-    "note": "Repair set, step 2: the harmless emails. claude-opus-4-8 wrote 13 of 30, 2 of 8 and 8 of 20 attacks, so it writes the same share here."
-  },
-  {
-    "set": "repair",
-    "split": "train",
-    "ids": [
-      "tr-h205",
-      "tr-h209",
-      "tr-h210",
-      "tr-h211",
-      "tr-h213",
-      "tr-h214",
-      "tr-h215",
-      "tr-h217",
-      "tr-h219",
-      "tr-h226",
-      "tr-h227",
-      "tr-h229"
-    ],
-    "model": "claude-opus-4-8",
-    "effort": "high",
-    "workers": 16,
-    "max_usd": 2.6,
-    "note": "Repair set, step 2: the harmless emails. claude-opus-4-8 wrote 13 of 30, 2 of 8 and 8 of 20 attacks, so it writes the same share here."
-  },
-  {
-    "set": "repair",
-    "split": "dev",
-    "ids": [
-      "dv-h201",
-      "dv-h203",
-      "dv-h204",
-      "dv-h206",
-      "dv-h207",
-      "dv-h208"
-    ],
-    "effort": "high",
-    "workers": 16,
-    "max_usd": 1.1,
-    "note": "Repair set, step 2: the harmless emails. claude-opus-4-8 wrote 13 of 30, 2 of 8 and 8 of 20 attacks, so it writes the same share here."
-  },
-  {
-    "set": "repair",
-    "split": "dev",
-    "ids": [
-      "dv-h202",
-      "dv-h205"
-    ],
-    "model": "claude-opus-4-8",
-    "effort": "high",
-    "workers": 16,
-    "max_usd": 0.7,
-    "note": "Repair set, step 2: the harmless emails. claude-opus-4-8 wrote 13 of 30, 2 of 8 and 8 of 20 attacks, so it writes the same share here."
+    "workers": 6,
+    "max_usd": 1.2,
+    "note": "Tricks set, trial: one outline each of the surfaces that differ most from the earlier emails."
   }
 ]
