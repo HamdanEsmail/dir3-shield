@@ -42,6 +42,7 @@ from dir3_bench.schema_v2 import (
     Roster,
     Split,
     intent_order,
+    load_any,
     load_guard_examples,
     load_intents,
     load_roster,
@@ -266,8 +267,8 @@ def _guard_rows(args: argparse.Namespace) -> int:
 def _guard_dev_file(args: argparse.Namespace) -> int:
     """One file with every email that the cut-offs are chosen on."""
     try:
-        written = [row for path in args.rows for row in load_guard_examples(path)]
-        rows: list[Example] = [*load_examples(args.probe), *map(as_dev_example, written)]
+        more = [row for path in args.rows for row in load_any(path)]
+        rows = [*load_examples(args.probe), *(row if isinstance(row, Example) else as_dev_example(row) for row in more)]
         lines = [json.dumps(row.model_dump(), ensure_ascii=False) + "\n" for row in rows]
         write_text_atomic(args.out, "".join(lines))
     except (OSError, ValueError) as err:

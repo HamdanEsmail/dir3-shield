@@ -34,6 +34,7 @@ from dir3_bench.guards.score_file import (
     text_sha256,
 )
 from dir3_bench.metrics import THRESHOLD
+from dir3_bench.more_spellings import with_more_spellings
 from dir3_bench.paths import GUARD_RUN, bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema import STYLES, Example
@@ -74,12 +75,17 @@ def _adapter_dir(args: argparse.Namespace) -> Path:
 def _guard_train_file(args: argparse.Namespace) -> int:
     try:
         train = merge_guard_rows([], [row for path in args.data for row in load_guard_examples(path)])
+        as_they_are = [row for path in args.as_they_are for row in load_guard_examples(path)]
         forbidden = [row for path in args.forbid for row in load_any(path)]
-        refuse_held_out(train, forbidden)  # as written; build_training_file checks the rows with their marks
+        written = merge_guard_rows(train, as_they_are)  # no email twice
+        refuse_held_out(written, forbidden)  # as written; build_training_file checks the rows with their marks
         marks: dict[str, int] = {}
+        spellings: dict[str, int] = {}
         if args.everyday_marks:
             train, marks = with_everyday_marks(train)
-        rows = in_mixed_order(repeat_styles(train, dict(args.repeat)))
+        if args.more_spellings:
+            train, spellings = with_more_spellings(train)
+        rows = in_mixed_order(repeat_styles([*train, *as_they_are], dict(args.repeat)))
         info = build_training_file(rows, args.out, forbidden)
     except (OSError, ValueError) as err:
         print(err)
@@ -87,6 +93,8 @@ def _guard_train_file(args: argparse.Namespace) -> int:
     print(f"wrote {info.rows} rows ({info.attack_rows} ATTACK, {info.clean_rows} CLEAN); sha256 {info.sha256}")
     if marks:
         print(f"everyday marks added: {', '.join(f'{n} {kind}' for kind, n in marks.items())}")
+    if spellings:
+        print(f"other spellings: {', '.join(f'{n} {kind}' for kind, n in spellings.items())}")
     return 0
 
 
@@ -400,11 +408,23 @@ def register(subparsers) -> None:
         required=True,
         help="dev or test rows JSONL whose texts may not be in the training file; give it once per file",
     )
+    train_file.add_argument(
+        "--as-they-are",
+        type=Path,
+        action="append",
+        default=[],
+        help="train rows JSONL that get no everyday marks and no other spellings; give it once per file",
+    )
     train_file.add_argument("--out", type=Path, required=True, help="where to write the training file")
     train_file.add_argument(
         "--everyday-marks",
         action="store_true",
         help="add tags, postscripts and quotation marks so that no mark alone gives an attack away",
+    )
+    train_file.add_argument(
+        "--more-spellings",
+        action="store_true",
+        help="add two copies of each Arabizi email as other people type it, and hurried Arabic letters to some others",
     )
     train_file.add_argument(
         "--repeat",

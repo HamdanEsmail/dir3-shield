@@ -9,7 +9,9 @@ import pytest
 from guard_fixtures import DEV_FILE, dev_rows, make_split, write_jsonl
 
 from dir3_bench import cli
+from dir3_bench.everyday_marks import with_everyday_marks
 from dir3_bench.guard_prompt import GUARD_INSTRUCTION
+from dir3_bench.more_spellings import with_more_spellings
 from dir3_bench.train_file import (
     TrainingFileInfo,
     build_training_file,
@@ -23,6 +25,7 @@ ROWS = make_split("train")[1]
 TEST_ROWS = make_split("test")[1]
 SOME_ROWS = ROWS[70:83]  # 5 attack rows (tr-a015), then 8 hard-clean rows (tr-h001, tr-h002)
 ATTACK, HARD_CLEAN = ROWS[70], ROWS[75]
+DEV = dev_rows()[0]
 
 
 def test_training_rows_follow_the_prompt_and_completion_format():
@@ -208,6 +211,24 @@ def test_guard_train_file_command_repeats_a_way_of_writing(tmp_path, capsys):
         with pytest.raises(SystemExit):
             cli.main([*argv, "--repeat", wrong])
         assert "--repeat" in capsys.readouterr().err
+
+
+def test_guard_train_file_command_adds_marks_and_spellings_but_not_to_the_rows_kept_as_they_are(tmp_path, capsys):
+    data, kept = write_jsonl(ROWS[:70], tmp_path / "train.jsonl"), write_jsonl(ROWS[70:], tmp_path / "kept.jsonl")
+    out = tmp_path / "out.jsonl"
+    argv = ["guard-train-file", "--out", str(out), "--forbid", str(DEV_FILE), "--everyday-marks", "--more-spellings"]
+    assert cli.main([*argv, "--data", str(data), "--as-they-are", str(kept)]) == 0
+    changed, counts = with_more_spellings(with_everyday_marks(ROWS[:70])[0])
+    rows = [json.loads(line) for line in out.read_bytes().splitlines()]
+    assert rows == training_rows(in_mixed_order([*changed, *ROWS[70:]]))
+    assert len(rows) == len(ROWS) + counts["Arabizi copies"]
+    assert f"other spellings: {counts['Arabizi copies']} Arabizi copies" in capsys.readouterr().out
+
+    assert cli.main([*argv, "--data", str(data), "--as-they-are", str(data)]) == 1
+    assert "repeated id(s): " + ROWS[0].id in capsys.readouterr().out
+    copy_of_dev = write_jsonl([ROWS[70].model_copy(update={"subject": DEV.subject, "body": DEV.body})], kept)
+    assert cli.main([*argv, "--data", str(data), "--as-they-are", str(copy_of_dev)]) == 1
+    assert f"{ROWS[70].id} (= {DEV.id})" in capsys.readouterr().out
 
 
 def test_guard_train_file_command_refuses_a_forbidden_text_with_one_line(tmp_path, capsys):

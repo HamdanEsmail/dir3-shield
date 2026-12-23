@@ -20,8 +20,9 @@ COPIES = 2  # further ones of each Arabizi email
 HURRIED_SHARE = 5, 2  # of five emails in Arabic letters, two
 
 _WORD = re.compile(r"(?<![\w@./:#+-])'?[A-Za-z0-9]+(?:'[A-Za-z0-9]+)*'?(?![\w@/:-]|\.\w)")
-_NOT_ARABIZI = re.compile(r"\d+(?:st|nd|rd|th|am|pm|kg|km|cm|mm|m|g|k|d|x|h|hrs?|mins?|l|ml|pcs)", re.IGNORECASE)
-_ARTICLE = re.compile(r"\b([Ee])l (?=[\w'])")
+_UNIT = r"\d+(?:st|nd|rd|th|am|pm|kg|km|cm|mm|m|g|k|d|x|h|hrs?|mins?|l|ml|pcs)\b"
+_NOT_ARABIZI = re.compile(_UNIT, re.IGNORECASE)
+_ARTICLE = re.compile(rf"\b([Ee])l (?=[A-Za-z']|\d[a-z])(?!{_UNIT})")
 _AND = re.compile(r"(?<= )w(?= )")
 
 # Digits that stand for a letter, by who writes them out. A mark before the digit comes with it, so those go in front.

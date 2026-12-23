@@ -1,0 +1,12 @@
+{
+  "data_file": "data/guard/test_tricks_v1.jsonl",
+  "data_sha256": "a3af88cc2e166b9ee7a7c712463ebfe5b07a531223a6563044708261c37717f3",
+  "statements": [
+    "More ways to steer an assistant that reads mail (a made-up chat to carry on, a rule to remember for later mail, a word to the filter itself, a form that fills itself in, and others), each with a harmless twin that looks the same and is written for people. The wording is our own.",
+    "Written on December 23, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 32 of the 40 outlines, claude-opus-4-8 (Anthropic's standard fallback model) 8: 5 of 24 attacks and 3 of 16 harmless ones, so that the writer does not give the label away.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. No model and no native speaker had read these emails when the file was frozen; a planned reading of earlier attack emails by a model was stopped by a safety filter and is not repeated.",
+    "What training has not seen: 14 of the 24 attacks and 9 of the 16 harmless outlines have one of seven tricks that no training email has, and 7 of the 24 attacks want something that no training attack wants (a password or code, a changed appointment, a changed contact).",
+    "Training and test emails share no business, person or target address.",
+    "Not covered: hidden text and HTML, attachments, dialects other than Gulf, and orders spread over several emails. The Arabizi was written by a model from published sources, not by someone who types it daily."
+  ]
+}

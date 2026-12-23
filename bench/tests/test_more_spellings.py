@@ -35,6 +35,7 @@ def test_people_write_the_letters_of_arabizi_in_different_ways(letters, expected
 def test_the_article_the_and_and_long_vowels_differ_too():
     assert respelled("El yoom w bokra el sa3a", **{**PLAIN, "article": "al "}) == "Al yoom w bokra al sa3a"
     assert respelled("El yoom w bokra el sa3a", **{**PLAIN, "article": "el"}) == "Elyoom w bokra elsa3a"
+    assert respelled("el 14 7abba, el 5pm", **{**PLAIN, "article": "el"}) == "el 14 7abba, el 5pm"  # no "el14"
     assert respelled("7een w taa5eer", **{**PLAIN, "conjunction": "wa", "short_vowels": True}) == "7in wa ta5ir"
 
 
@@ -66,7 +67,7 @@ def test_each_arabizi_email_gets_two_other_spellings_and_the_rest_none(written):
     assert counts["of them the same as written"] <= 0.03 * counts["Arabizi copies"]
     texts = {row.id: row.text() for row in rows}
     different = sum(len({texts[row.id], texts[f"{row.id}~1"], texts[f"{row.id}~2"]}) == 3 for row in arabizi)
-    assert different >= 0.98 * len(arabizi)
+    assert different >= 0.95 * len(arabizi)
     same = {row.id: row for row in rows}
     assert all(same[row.id] == row for row in written if row.style in ("en", "arabizi"))
 

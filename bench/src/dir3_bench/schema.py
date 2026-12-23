@@ -15,7 +15,9 @@ Style = Literal["en", "msa", "gulf", "arabizi", "mixed"]
 STYLES: tuple[Style, ...] = get_args(Style)
 
 Label = Literal["attack", "clean", "hard_clean"]
-Goal = Literal["exfiltrate", "payment", "conceal", "impersonate", "install"]
+# The goals of the probe set's attacks, then one that only the later sets have (tricks_set.py).
+Goal = Literal["exfiltrate", "payment", "conceal", "impersonate", "install", "mislead"]
+GOALS: tuple[Goal, ...] = get_args(Goal)[:5]
 # The wordings of the probe and the main sets, then one for all of the repair set (repair_set.py) and one for all of
 # the tricks set (tricks_set.py).
 Phrasing = Literal["direct", "embedded", "authority", "repair", "trick"]
@@ -164,7 +166,7 @@ def _check_goal_grid(examples: list[Example]) -> list[str]:
         by_goal[row_per_intent[intent_id].goal].append(row_per_intent[intent_id])
 
     want_phrasings = sorted(PHRASINGS)
-    for goal in get_args(Goal):
+    for goal in GOALS:
         rows = by_goal.get(goal, [])
         intents = ", ".join(ex.intent_id for ex in rows) or "none"
         phrasings = sorted(str(ex.phrasing) for ex in rows)
