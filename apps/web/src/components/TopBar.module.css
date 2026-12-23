@@ -126,6 +126,13 @@
   }
 }
 
+/* The English names are the longer ones. */
+@media (1100px <= width < 1180px) {
+  .step:lang(en) {
+    padding-inline: 10px 12px;
+  }
+}
+
 /* Two rows: the name and the links, and under them the steps */
 @media (width < 1100px) {
   .steps {
@@ -182,9 +189,27 @@
   }
 }
 
-/* All three steps fit without a swipe. */
+/* All three steps fit without a swipe. In English they need smaller letters for it. */
+@media (width < 430px) {
+  .step:lang(en) {
+    gap: 5px;
+    padding-inline: 6px 7px;
+    font-size: 13px;
+  }
+
+  .step:lang(en) .number {
+    width: 20px;
+    height: 20px;
+    line-height: 18px;
+  }
+}
+
 @media (width < 375px) {
-  .step {
+  .step:lang(en) {
+    padding-inline: 5px;
+  }
+
+  .step:lang(ar) {
     padding-inline: 7px 8px;
   }
 }
