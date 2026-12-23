@@ -1,21 +1,16 @@
 [
   {
     "emails": "data/guard/test_v1.jsonl",
-    "stopped": 222,
-    "stopped_by_mistake": 2,
+    "stopped": 225,
+    "stopped_by_mistake": 0,
     "nothing_shown": [],
-    "order_left": [
-      "te-a019-msa"
-    ]
+    "order_left": []
   },
   {
     "emails": "data/guard/test_repair_v1.jsonl",
-    "stopped": 89,
+    "stopped": 99,
     "stopped_by_mistake": 0,
     "nothing_shown": [
-      "te-a202-arabizi",
-      "te-a209-arabizi",
-      "te-a215-arabizi",
       "te-a219-arabizi"
     ],
     "order_left": []
