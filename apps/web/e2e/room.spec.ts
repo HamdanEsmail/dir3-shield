@@ -758,7 +758,7 @@ test.describe("at once", () => {
   });
 
   test("the evidence page says what was changed after the tests, and has a square for each text", async ({ page }) => {
-    const { raised, byPeople, tests } = evidenceOf("training");
+    const { changes, byPeople, lines, tests } = evidenceOf("training");
     const harmless = tests.map((one: { harmless: number }) => one.harmless).reduce((a: number, b: number) => a + b);
     for (const locale of locales) {
       const { evidence } = stringsFor(locale);
@@ -769,7 +769,9 @@ test.describe("at once", () => {
       await expect(part.getByRole("heading", { name: s.title })).toBeInViewport();
       const { stoppedBefore, texts, stopped } = byPeople;
       const count = fill(evidence.of, { n: stopped, of: texts });
-      await expect(part).toContainText(`${count} ${fill(s.first, { n: raised.after.alarms, of: harmless })}`);
+      await expect(part).toContainText(`${count} ${fill(s.first, { n: changes.after.alarms, of: harmless })}`);
+      const list = { lines: lines.attacks, caught: lines.stopped, without: lines.stoppedBefore };
+      await expect(part).toContainText(fill(s.list, list));
       await expect(part).toContainText(fill(s.then, { before: stoppedBefore, texts, now: stopped }));
       for (const kind of byPeople.kinds as { key: "office"; texts: number; stopped: number; askedClaude: number }[]) {
         const line = part.locator(`[data-kind=${kind.key}]`);
