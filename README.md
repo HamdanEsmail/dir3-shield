@@ -221,8 +221,8 @@ The scenes then play from recorded answers. "Fool Dir3" needs the guard or a key
 
 ## What it cannot promise
 
-- All test emails are invented and written by a model. Nobody who writes Arabizi every day has checked them.
-- With 45 attacks in each way of writing, one email more or less changes a share by 2 points.
+- The emails of three of the four tests are invented and written by a model. Nobody who writes Arabizi every day has checked them. Only the contest's emails come from other people, and they are all in English.
+- With 45 attacks in each way of writing, one email more or less in the main test changes a share by 2 points.
 - No attack was tuned against this guard. Someone who studies it may find a way around it, and an order that is spread over several emails can get through.
 - It reads the subject and the text of an email, not pictures or attachments.
 
