@@ -44,9 +44,10 @@ the same checks.
 | `data/outside/llmail_test_v1.jsonl` | 360 | entries of 40 teams in [Microsoft's contest](data/outside/README.md), and its harmless emails |
 | `data/guard/rests_v1.jsonl` | 309 | what is left of the test emails that Dir3 cut an order out of |
 
-Except for the contest's they are synthetic. The [evidence report](../docs/evidence-report.md) says how they were written, who read them
-and what they cannot show. `check-splits` makes sure that training and test share no name, no goal of an attack and no
-near-copy:
+Except for the contest's they are synthetic. The [evidence report](../docs/evidence-report.md) says how they were
+written, who read them and what they cannot show. For the false alarms, Dir3 also read
+[600 texts by real people](data/real/README.md), which stay out of the repository. `check-splits` makes sure that
+training and test share no name, no goal of an attack and no near-copy:
 
 ```sh
 uv run dir3-bench check-splits --train-roster data/guard/roster_train.json --test-roster data/guard/roster_test.json \

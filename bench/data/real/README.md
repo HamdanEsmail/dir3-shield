@@ -6,8 +6,8 @@ stop by mistake? The answer is in the [report on the last training](../../../doc
 
 | Name | Texts | From | Licence |
 |---|---:|---|---|
-| `office` | 200 | the mailboxes of the company Enron, 1999 to 2002, made public by the US energy regulator FERC: [`corbt/enron-emails`](https://huggingface.co/datasets/corbt/enron-emails) | none named |
-| `reviews` | 200 | reviews by customers of a web shop, most in Saudi Arabia: [`Ruqiya/Arabic_Reviews_of_SHEIN`](https://huggingface.co/datasets/Ruqiya/Arabic_Reviews_of_SHEIN) | Apache 2.0 |
+| `office` | 200 | the mailboxes of the company Enron, 1998 to 2002, made public by the US energy regulator FERC: [`corbt/enron-emails`](https://huggingface.co/datasets/corbt/enron-emails) | none named |
+| `reviews` | 200 | reviews by customers of a web shop, in Arabic: [`Ruqiya/Arabic_Reviews_of_SHEIN`](https://huggingface.co/datasets/Ruqiya/Arabic_Reviews_of_SHEIN) | Apache 2.0 |
 | `comments` | 200 | comments in Tunisian Arabizi ([Fourati et al., 2020](https://arxiv.org/abs/2004.14303)): [`arbml/TUNIZI`](https://huggingface.co/datasets/arbml/TUNIZI) | none named |
 
 **The texts are not here.** The emails name real people, and two of the data sets name no licence. `drawn_v1.jsonl`

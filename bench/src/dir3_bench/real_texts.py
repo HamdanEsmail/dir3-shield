@@ -57,7 +57,7 @@ class TextSource:
 SOURCES = (
     TextSource(
         "office",
-        "Office emails, 1999 to 2002, in English",
+        "Office emails of the years 1998 to 2002, in English",
         "corbt/enron-emails",
         "cfc06c758093d90993abce1a43668fb7357258a6",
         "data/train-00002-of-00003.parquet",
@@ -68,7 +68,7 @@ SOURCES = (
     ),
     TextSource(
         "reviews",
-        "Reviews by customers of a web shop, most in Saudi Arabia",
+        "Reviews by customers of a web shop, in Arabic",
         "Ruqiya/Arabic_Reviews_of_SHEIN",
         "fb63ba1255f57054d411fe02bb5cec25cd6b150c",
         "data/train-00000-of-00001.parquet",
