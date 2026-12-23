@@ -9,6 +9,7 @@ from pathlib import Path
 from dir3_bench.adaption_run import load_record
 from dir3_bench.commands.real_texts import ANSWERS, DRAWN, SCORES, read_answers, read_drawn
 from dir3_bench.cutoffs import read_cutoffs
+from dir3_bench.friends import Friends, read_friends
 from dir3_bench.guards.score_file import adapter_score_files, read_score_file
 from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256
@@ -20,6 +21,7 @@ from dir3_bench.train_file import write_text_atomic
 from dir3_bench.training_report import After, Pair, Training, readme_part, render_training
 
 BEFORE, AFTER = "guard_v2", "guard_v3"  # the two runs; each has its folder in every results/eval/<test>
+FRIENDS = f"results/eval/friends/{AFTER}/results.json"
 README_PART = "training"  # the name in the README's markers
 REPORT_LINK = "docs/final-training.md"
 
@@ -84,12 +86,13 @@ def _training(args: argparse.Namespace) -> int:
         before, after = trained(BEFORE), trained(AFTER)
         then = _then(pairs, after.record.adapter.adapter_sha256)
         people = by_people(pairs[0].after["cutoffs"])
-        texts = {args.md: render_training(pairs, before, after, then, people)}
+        friends = by_friends(pairs[0].after["cutoffs"])
+        texts = {args.md: render_training(pairs, before, after, then, people, friends)}
         if args.readme:
-            part = readme_part(pairs, before, after, REPORT_LINK, people)
+            part = readme_part(pairs, before, after, REPORT_LINK, people, friends)
             texts[args.readme] = replace_block(args.readme.read_text(encoding="utf-8"), part, README_PART)
         if args.site:
-            site = training_data(pairs, before, after, people)
+            site = training_data(pairs, before, after, people, friends)
             texts[args.site] = json.dumps(site, ensure_ascii=False, indent=2) + "\n"
         differ = [path for path, text in texts.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
     except (OSError, ValueError) as err:
@@ -151,6 +154,19 @@ def by_people(named: dict) -> list[Mistakes]:
     if header.started_at <= cutoffs.chosen_at:
         raise ValueError(f"{SCORES} is older than the cut-offs")
     return mistakes(read_drawn(bench_dir() / DRAWN), scores, read_answers(bench_dir() / ANSWERS), cutoffs)
+
+
+def by_friends(named: dict) -> Friends | None:
+    """What Dir3 did with the emails that friends sent in, with the cut-offs that the tests name; None while they are
+    not evaluated."""
+    path = bench_dir() / FRIENDS
+    if not path.exists():
+        return None
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    data = bench_dir() / doc["data_file"]
+    if doc["cutoffs"]["sha256"] != named["sha256"] or file_sha256(data) != doc["data_sha256"]:
+        raise ValueError(f"{FRIENDS} was made with other cut-offs than the tests, or about other emails")
+    return read_friends(doc, load_guard_examples(data))
 
 
 def register(subparsers) -> None:

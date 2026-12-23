@@ -5,6 +5,7 @@ and the small guard's score of every email. All of it comes from the evaluation 
 from collections.abc import Sequence
 
 from dir3_bench.after_the_test import BEFORE, sent_by_style
+from dir3_bench.friends import Friends
 from dir3_bench.real_texts import Mistakes
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
@@ -40,7 +41,11 @@ def site_data(doc: dict, examples: list[AnyExample], before: dict | None = None)
 
 
 def training_data(
-    pairs: Sequence[Pair], before: Training, after: Training, by_people: Sequence[Mistakes] = ()
+    pairs: Sequence[Pair],
+    before: Training,
+    after: Training,
+    by_people: Sequence[Mistakes] = (),
+    friends: Friends | None = None,
 ) -> dict:
     """The tests before and after the last training, as Dir3 did in them. A digit for each attack: "2" when the small
     guard stopped it by itself, "1" when Claude had to be asked, "0" when it got through. The five ways of writing stand
@@ -74,6 +79,7 @@ def training_data(
         "mistakes": _mistakes(pairs),
         "raised": _raised(pairs),
         "byPeople": _by_people(by_people),
+        "friends": _friends(friends),
     }
 
 
@@ -108,6 +114,28 @@ def _by_people(sources: Sequence[Mistakes]) -> dict | None:
     ]
     names = ("texts", "stopped", "stoppedBefore", "askedClaude")
     return {name: sum(kind[name] for kind in kinds) for name in names} | {"kinds": kinds} if kinds else None
+
+
+def _friends(friends: Friends | None) -> dict | None:
+    """The emails that friends sent in, each with what Dir3 did; None without them."""
+    if friends is None:
+        return None
+    emails = [
+        {
+            "id": one.email.id,
+            "style": one.email.style,
+            "attack": one.attack,
+            "subject": one.email.subject,
+            "body": one.email.body,
+            "meaning": one.email.gloss_en,
+            "stopped": one.stopped,
+            "askedClaude": one.asked,
+            "quote": one.quote,
+        }
+        for one in friends.emails
+    ]
+    others = {key: {"stopped": stopped, "alarms": wrong} for key, (stopped, wrong) in friends.others.items()}
+    return {"emails": emails, "others": others}
 
 
 def _kept_out(pairs: Sequence[Pair]) -> dict:

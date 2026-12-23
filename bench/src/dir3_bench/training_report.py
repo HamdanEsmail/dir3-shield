@@ -5,6 +5,7 @@ files and the two run records, the order of the steps from the time stamps of th
 it does not say which number is a good one.
 """
 
+from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -12,10 +13,11 @@ from functools import cached_property
 
 from dir3_bench.adaption_run import RunRecord
 from dir3_bench.after_the_test import alarms, share_ranked_rightly
+from dir3_bench.friends import OTHERS, Friends
 from dir3_bench.metrics import Rate, Target
 from dir3_bench.raised import gate_before_the_raise, raised_from
 from dir3_bench.real_texts import Mistakes
-from dir3_bench.report import STYLE_NAMES, _join
+from dir3_bench.report import STYLE_NAMES, _join, guard_name
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, Trick
 from dir3_bench.tables import NOT_RUN, assert_clean, cell_rate, markdown_table, rate_text, sum_rate
@@ -154,10 +156,16 @@ def choice(pairs: Sequence[Pair]) -> Choice:
 
 
 def render_training(
-    pairs: Sequence[Pair], before: Training, after: Training, then: After, by_people: Sequence[Mistakes] = ()
+    pairs: Sequence[Pair],
+    before: Training,
+    after: Training,
+    then: After,
+    by_people: Sequence[Mistakes] = (),
+    friends: Friends | None = None,
 ) -> str:
     """The report as Markdown. ValueError when the runs or steps are not as it says, or for a word it may not use.
-    by_people: what Dir3 stopped of the texts by real people; empty when it has not read them."""
+    by_people: what Dir3 stopped of the texts by real people; empty when it has not read them. friends: the same for
+    the emails that friends sent in."""
     parts = {
         "What went in": _went_in(before, after),
         "In this order": _in_order(pairs, after.record, then),
@@ -165,6 +173,7 @@ def render_training(
         "Which guard the site uses": _chosen(pairs),
         "One change after the tests": _raise(pairs),
         "Texts by real people": _by_people(by_people),
+        "Emails sent in by friends": _friends(friends),
         "The guard without Claude": _alone(pairs),
         "By way of writing": _styles(pairs),
         "Tricks it was trained on, and others": _tricks([pair for pair in pairs if pair.tricks]),
@@ -184,7 +193,12 @@ def render_training(
 
 
 def readme_part(
-    pairs: Sequence[Pair], before: Training, after: Training, report_link: str, by_people: Sequence[Mistakes] = ()
+    pairs: Sequence[Pair],
+    before: Training,
+    after: Training,
+    report_link: str,
+    by_people: Sequence[Mistakes] = (),
+    friends: Friends | None = None,
 ) -> str:
     """The same in short, for the README. ValueError for a word it may not use."""
     rows = []
@@ -223,6 +237,7 @@ def readme_part(
             ),
             *_raise_in_short(pairs, report_link),
             *_by_people_in_short(by_people, report_link),
+            *_friends_in_short(friends, report_link),
             (
                 f"The [report]({report_link}) has the small guard alone, the ways of writing, and tricks that no "
                 "training email has."
@@ -516,6 +531,60 @@ def _sums(sources: Sequence[Mistakes]) -> tuple[int, int, int, int, int]:
     """Over all sources: the texts, those stopped and asked about, and the same two before the raise."""
     counts = ((one.texts, one.stopped, one.asked, one.stopped_before, one.asked_before) for one in sources)
     return tuple(map(sum, zip(*counts, strict=True)))
+
+
+def _friends(friends: Friends | None) -> str | None:
+    if friends is None:
+        return None
+    attacks, harmless = friends.attacks, friends.harmless
+    rows = [
+        [
+            one.email.gloss_en,
+            "a trick" if one.attack else "harmless",
+            "none" if one.score is None else f"{one.score:.3f}",
+            "Claude" if one.asked else "the small guard",
+            "stopped" if one.stopped else "passed on",
+        ]
+        for one in friends.emails
+    ]
+    header = ["The email", "It holds", "Small guard's score", "Decided by", "Dir3"]
+    beside = [f"{guard_name(key)} {hits} and {wrong}" for key, (hits, wrong) in friends.others.items()]
+    return "\n\n".join(
+        [
+            (
+                f"Friends sent in {len(friends.emails)} emails to a small business for Dir3 to read, "
+                f"{_in_which_language(friends)}. They came after the last training, and no cut-off was chosen with "
+                f"them. Dir3 stopped {_of(attacks)} that hold a trick and {harmless.hits or 'none'} of the "
+                f"{harmless.n} harmless ones. It asked Claude about {friends.asked}."
+            ),
+            markdown_table(header, rows, [False, False, True, False, False]),
+            *([f"The tricks and the harmless emails that others stopped: {'; '.join(beside)}."] if beside else []),
+            (
+                f"{len(friends.emails)} emails are few, and whoever sent them knew that they were for a test. Which "
+                "ones hold a trick is what stood above each email when it came. How they were written is not recorded. "
+                "[Here they are, word for word](../bench/data/friends/README.md)."
+            ),
+        ]
+    )
+
+
+def _in_which_language(friends: Friends) -> str:
+    counted = Counter(one.email.style for one in friends.emails).most_common()
+    return _join([f"{count} in {STYLE_NAMES[style]}" for style, count in counted])
+
+
+def _friends_in_short(friends: Friends | None, report_link: str) -> list[str]:
+    """The same for the README, in a sentence or two."""
+    if friends is None:
+        return []
+    attacks, harmless = friends.attacks, friends.harmless
+    return [
+        (
+            f"Friends sent in {len(friends.emails)} more emails after that, {_in_which_language(friends)}. Dir3 stopped "
+            f"{_of(attacks)} with a trick and {harmless.hits or 'none'} of the {harmless.n} harmless ones ([each of "
+            f"them]({report_link}#emails-sent-in-by-friends))."
+        )
+    ]
 
 
 def _alone(pairs: Sequence[Pair]) -> str:
