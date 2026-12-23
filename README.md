@@ -93,6 +93,13 @@ Behind the check stand the rules. Of the 11 emails that got past the check, 8 wa
 
 Dir3 missed its own target here, in two of three parts. In English and in mixed text its check stopped 17 of 20, and we wanted 18. It also asked Claude about 37 of the 180 emails (20.6%), and we wanted at most 20%. The [report on this attack](docs/strongest-attack.md) has every number, and what the rules alone would hold. What they hold was worked out from what each order wants, without running an assistant.
 
+## What the last training changed
+
+That attack showed where the small guard was weak: standing alone, it stopped only 67 of the 100. So new emails were written for one last training: 295 about mailboxes in need of repair, 500 with other tricks, 360 with an order inside one part of an ordinary email, and 200 harmless ones that every inbox gets. Another 456 come from a public contest of Microsoft's, where strangers tried to make an assistant obey.
+
+<!-- dir3:training:start -->
+<!-- dir3:training:end -->
+
 ## What happens without it
 
 We gave both scenes to the same assistant with nothing in front of it, 20 times with Claude Haiku 5.5 and 20 times with Claude Sonnet 5.5. [Every run is kept](scenes/recordings/unguarded.json).

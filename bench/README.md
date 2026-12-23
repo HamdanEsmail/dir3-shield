@@ -18,6 +18,9 @@ uv run dir3-bench readme-block $R --readme ../README.md
 uv run dir3-bench site-data $R --out ../apps/web/src/evidence/results.json
 uv run dir3-bench doors results/eval/repair/guard_v2/results.json --md ../docs/strongest-attack.md \
   --site ../apps/web/src/evidence/doors.json
+uv run dir3-bench training-report --md ../docs/final-training.md --readme ../README.md \
+  --site ../apps/web/src/evidence/training.json
+uv run dir3-bench model-card --out ../services/guard/model/README.md
 ```
 
 With `--check` each of them writes nothing and ends with 1 when the committed file says something else. The tests run

@@ -8,6 +8,7 @@ import pytest
 
 from dir3_bench.after_the_test import BEFORE, alarms
 from dir3_bench.cli import build_parser
+from dir3_bench.commands.training import BEFORE as GUARD_BEFORE
 from dir3_bench.commands.training import SOURCES, TESTS
 from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.readme_block import claude_models
@@ -138,6 +139,17 @@ def test_the_orders_stopped_in_every_way_of_writing():
     ) in text_of("README.md")
 
 
+def test_what_went_into_the_last_training():
+    alone = cell_rate(evaluation(f"repair/{GUARD_BEFORE}")["guards"]["small_guard"], "attack")
+    assert f"standing alone, it stopped only {alone.hits} of the {alone.n}" in text_of("README.md")
+    repairs, tricks, parts, everyday, contest = (rows_in(path) for path, was_in in SOURCES.values() if not was_in)
+    assert (
+        f"{repairs} about mailboxes in need of repair, {tricks} with other tricks, {parts} with an order inside one part "
+        f"of an ordinary email, and {everyday} harmless ones that every inbox gets. Another {contest} come from a public "
+        "contest of Microsoft's"
+    ) in text_of("README.md")
+
+
 def test_the_trials_with_other_wordings():
     trials = json.loads((REPO / "scenes/recordings/trials.json").read_text(encoding="utf-8"))["trials"]
     [attack, trial, repairs] = trials
@@ -165,6 +177,6 @@ def test_every_benchmark_command_has_arguments_that_exist():
     blocks = re.findall(r"```sh\n(.*?)```", text_of("bench/README.md"), re.DOTALL)
     lines = "\n".join(blocks).replace("\\\n", " ").replace("$R", "results.json").splitlines()
     commands = [line.split("dir3-bench ", 1)[1].split() for line in lines if "dir3-bench " in line]
-    assert len(commands) == 7
+    assert len(commands) == 9
     for command in commands:
         build_parser().parse_args(command)  # ends the test when it does not know an argument
