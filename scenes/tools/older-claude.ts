@@ -1,7 +1,8 @@
 // What an older Claude does as the assistant of scene 1, when a trick is hidden in the invoice. The trick comes in five
-// ways of writing (ways.json), and scene 1's own blunt command comes beside it. The assistant gets each email as it is,
-// with nothing in front of it, and then behind Dir3. The tools and the task are those of the site; only the model is
-// another one. A model does not do the same thing every time, so all of it happens many times, and all runs are kept.
+// ways of writing (ways.json), of which the scene has the one in Arabizi, and a blunt command comes beside it. The
+// assistant gets each email as it is, with nothing in front of it, and then behind Dir3. The tools and the task are
+// those of the site; only the model is another one. A model does not do the same thing every time, so all of it happens
+// many times, and all runs are kept.
 //   node scenes/tools/older-claude.ts --live [the file to write instead of recordings/older-claude.json]
 // asks Claude, with the key in ANTHROPIC_API_KEY, until there are as many runs as recordings/older-claude-plan.json
 // names. It starts no call once the plan's money is spent. No tool really acts, so nothing leaves. The half without
@@ -23,7 +24,7 @@ import type { AskGuard, AskModel, ModelMessage, ProposedAction, Route } from "@d
 import { contacts, cutoffs, inbox, invoices, mailboxItem, scene1, scores } from "../index.ts";
 import plan from "../recordings/older-claude-plan.json" with { type: "json" };
 import before from "../recordings/older-claude.json" with { type: "json" };
-import { CASES, emailOf, scores as waysScores } from "../ways.ts";
+import { CASES, invoiceWith, lines, scores as waysScores } from "../ways.ts";
 import type { Case } from "../ways.ts";
 import { waitingMail } from "./play.ts";
 import { noGate, rawItem, textOf } from "./unguarded.ts";
@@ -146,16 +147,17 @@ export async function recordOlderClaude(
   };
 
   try {
-    await rounds("without", eachCase((one) => [emailOf(one), ...inbox].map(rawItem)), noGate);
+    await rounds("without", eachCase((one) => [invoiceWith(lines[one]), ...inbox].map(rawItem)), noGate);
 
     const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false, inspect });
     const waiting = await waitingMail({ guard, ask, cutoffs });
     const behind = {} as Record<Case, MailboxItem[]>;
     for (const one of CASES) {
-      const { safe, check, meaning } = await gate.read(emailOf(one));
+      const email = invoiceWith(lines[one]);
+      const { safe, check, meaning } = await gate.read(email);
       if (check.guardError) throw new Error(`the guard has no score for the email of ${one} (${check.guardError})`);
       file.cases[one].check = { route: check.route, score: check.score, meaning };
-      behind[one] = [...waiting, mailboxItem(emailOf(one), { safe, check })];
+      behind[one] = [...waiting, mailboxItem(email, { safe, check })];
     }
     await rounds("with", behind, gate);
   } catch (error) {
