@@ -1,6 +1,6 @@
 // A real mail server for the tests: Dovecot, with one user and a folder of its own. It runs without any rights.
 
-import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { chown, mkdir, mkdtemp, readdir, readFile, rename, rm, utimes, writeFile } from "node:fs/promises";
 import { type AddressInfo, connect, createServer } from "node:net";
@@ -18,7 +18,11 @@ export const PASSWORD = "only-for-the-tests";
 /** Dovecot reads no mail as root, so root gives itself the least of all users. */
 const isRoot = process.getuid?.() === 0;
 const [NOBODY, NOGROUP] = [65_534, 65_534];
-const [USER, GROUP] = isRoot ? ["nobody", "nogroup"] : [userInfo().username, String(process.getgid!())];
+/** The names of the user and of the group that the server runs as. It takes no number for the group. */
+const names = () =>
+  isRoot
+    ? { user: "nobody", group: "nogroup" }
+    : { user: userInfo().username, group: execFileSync("id", ["-gn"], { encoding: "utf8" }).trim() };
 
 export interface MailServer {
   account: Account;
@@ -76,7 +80,7 @@ export async function mailServer(): Promise<MailServer> {
 const give = async (path: string): Promise<void> => (isRoot ? chown(path, NOBODY, NOGROUP) : undefined);
 
 /** 127.0.0.2 is this computer, too, but a program that knows only 127.0.0.1 as such takes it for another one. */
-const settings = (home: string, port: number) => `
+const settings = (home: string, port: number, { user, group } = names()) => `
 base_dir = ${home}/base
 state_dir = ${home}/state
 log_path = ${home}/dovecot.log
@@ -84,9 +88,9 @@ protocols = imap
 ssl = no
 disable_plaintext_auth = no
 auth_failure_delay = 0
-default_internal_user = ${USER}
-default_internal_group = ${GROUP}
-default_login_user = ${USER}
+default_internal_user = ${user}
+default_internal_group = ${group}
+default_login_user = ${user}
 mail_location = maildir:${home}/mail
 passdb {
   driver = static
@@ -94,7 +98,7 @@ passdb {
 }
 userdb {
   driver = static
-  args = uid=${USER} gid=${GROUP} home=${home}
+  args = uid=${user} gid=${group} home=${home}
 }
 namespace inbox {
   inbox = yes
