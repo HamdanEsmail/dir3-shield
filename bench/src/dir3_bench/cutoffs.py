@@ -11,7 +11,8 @@ labels, and nothing of Claude's.
 4. That pair lies right beside the dev emails it parts, so a new email that scores a little lower or higher than
    they do would never reach Claude. Both cut-offs therefore move outwards by the same distance in log-odds, as
    far as the band holds at most 15% of the dev emails. The rest of the 20% is room for the test emails, which will
-   not fall into the band at exactly the same rate. A band that holds more already stays as it is.
+   not fall into the band at exactly the same rate. A band that holds more already stays as it is, and so does one
+   that would have room for every other email, because nothing then says how far to go.
 5. When all mail stays on the device there is nobody to ask, so there is no band and only one cut-off. Steps 2 and 3
    choose it too, with no place in the band.
 On the test emails the share sent to Claude is measured and reported. The cut-offs stay as they are.

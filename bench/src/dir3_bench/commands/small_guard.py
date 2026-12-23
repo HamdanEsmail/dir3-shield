@@ -81,6 +81,8 @@ def _adapter_dir(args: argparse.Namespace) -> Path:
 
 def _guard_train_file(args: argparse.Namespace) -> int:
     try:
+        if len(dict(args.repeat)) < len(args.repeat):
+            raise ValueError("--repeat names one way of writing more than once")
         train = merge_guard_rows([], [row for path in args.data for row in load_guard_examples(path)])
         as_they_are = [row for path in args.as_they_are for row in load_guard_examples(path)]
         forbidden = [row for path in args.forbid for row in load_any(path)]

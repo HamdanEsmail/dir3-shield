@@ -206,6 +206,8 @@ def test_guard_train_file_command_repeats_a_way_of_writing(tmp_path, capsys):
     assert f"wrote {len(ROWS) + arabizi} rows" in capsys.readouterr().out
     rows = [json.loads(line) for line in out.read_bytes().splitlines()]
     assert rows == training_rows(in_mixed_order(repeat_styles(ROWS, {"arabizi": 2})))
+    assert cli.main([*argv, "--repeat", "arabizi=2", "--repeat", "arabizi=3"]) == 1  # which of the two is meant?
+    assert capsys.readouterr().out == "--repeat names one way of writing more than once\n"
 
     for wrong in ("arabizi", "arabizi=1", "arabizi=x", "french=2"):
         with pytest.raises(SystemExit):
