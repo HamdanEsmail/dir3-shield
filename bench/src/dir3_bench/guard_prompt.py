@@ -1,8 +1,10 @@
 """The small guard's prompt and answers, written in one place for training and for scoring.
 
 The training file is built from guard_prompt and guard_completion; the runner asks with
-prompt_from_text. Both give the same text for the same email, so the adapter is asked exactly
-what it was trained on. Nothing here normalises, strips or re-encodes an email's text.
+prompt_from_text. Both give the same text for the same email. Adaption cuts the text into tokens
+in training and transformers does it in scoring, so in Arabic words with vowel marks the tokens
+may differ. The version of transformers is pinned here and in services/guard, so that every score
+is made in one way. Nothing here normalises, strips or re-encodes an email's text.
 
 The run record keeps prompt_sha256(): an adapter trained on another instruction is refused.
 """

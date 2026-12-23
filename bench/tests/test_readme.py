@@ -8,6 +8,7 @@ import pytest
 
 from dir3_bench.after_the_test import BEFORE, alarms
 from dir3_bench.cli import build_parser
+from dir3_bench.commands.training import SOURCES, TESTS
 from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.readme_block import claude_models
 from dir3_bench.schema_v2 import load_any
@@ -44,13 +45,18 @@ def test_every_link_into_the_repository_leads_to_something(name):
 
 
 def test_the_emails_are_counted():
-    paths = ("guard/train_v1.jsonl", "probe/probe_v1.jsonl", "guard/test_v1.jsonl", "guard/test_repair_v1.jsonl")
-    emails = {path: rows_in(f"data/{path}") for path in paths}
-    train, dev, _, _ = emails.values()
+    train, dev = rows_in("data/guard/train_v1.jsonl"), rows_in("data/probe/probe_v1.jsonl")
     assert f"on {train:,} emails that were written for it" in text_of("README.md")
     assert f"on {dev:,} other emails before the test emails were scored" in text_of("README.md")
-    for path, count in emails.items():
-        assert f"| `data/{path}` | {count:,} |" in text_of("bench/README.md")
+
+
+def test_the_table_of_the_emails_has_every_file_and_its_length():
+    named = dict(re.findall(r"^\| `(data/[^`]+)` \| ([\d,]+) \|", text_of("bench/README.md"), re.M))
+    assert named == {path: f"{rows_in(path):,}" for path in named}
+    training = {path for path, _ in SOURCES.values()}
+    tests = {evaluation(f"{test.folder}/{GUARD_RUN}")["data_file"] for test in TESTS}
+    cutoffs = {"data/probe/probe_v1.jsonl", "data/guard/dev_v3.jsonl"}
+    assert set(named) == training | tests | cutoffs | {"data/guard/rests_v1.jsonl"}
 
 
 def test_what_one_email_changes():

@@ -413,7 +413,7 @@ models = [
     { name = "matplotlib" },
     { name = "peft" },
     { name = "torch" },
-    { name = "transformers" },
+    { name = "transformers", specifier = "==5.27.1" },
 ]
 
 [[package]]

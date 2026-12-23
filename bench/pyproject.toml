@@ -15,7 +15,7 @@ dir3-bench = "dir3_bench.cli:main"
 [dependency-groups]
 models = [
     "torch",
-    "transformers",
+    "transformers==5.27.1",
     "huggingface_hub",
     "matplotlib",
     "peft",
