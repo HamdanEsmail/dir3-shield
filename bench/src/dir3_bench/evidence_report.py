@@ -129,7 +129,7 @@ PROCEDURES = {
         "most that share of the dev emails goes to Claude."
     ),
 }
-LAST_TRAINING = "b7f9a95d35965de1d67289a4cb76502602a5aea78e0f31dd576a75b5954e9139"  # the cut-offs of the guard after it
+LAST_TRAINING = "6f89feb34c35583c0cb7d7ec6fa84e673fe41e4404951813311b43d207a47974"  # the cut-offs of the guard after it
 # How the small guard behind a cut-offs file came about, by that file's SHA-256. A report about another one leaves it out.
 CAME_ABOUT = {
     "0645419a54d540228e3d80e4810985fe444763ab6353570552b39ff87149f9bb": (

@@ -25,10 +25,10 @@ emails were scored.
 6. What is left of the 20% goes to the upper cut-off alone. It moves up to the highest candidate of step 2 at which the
    band holds at most 20% of the dev emails, so the small guard has to be surer before it stops an email without Claude.
 This step came after the tests of the third training run, and because of them: 8 of the 9 harmless emails that Dir3
-stopped there had been stopped by the small guard alone, with scores from 0.51 to 0.79. How far the cut-off moves comes
-from the dev emails. A file of this procedure names the one it was made from, whose cut-offs were there before the
-tests, and every report says which cut-off is new. A score does not depend on the cut-offs and a quote only on the
-lower one, which stays, so test scores that name the earlier file are good for both.
+stopped there had been stopped by the small guard alone, with scores from 0.51 to 0.79. The dev emails say how far the
+cut-off moves. A file of this procedure names the one it was made from, whose cut-offs were there before the tests, and
+every report says which cut-off is new. A score does not depend on the cut-offs and a quote only on the lower one,
+which stays, so test scores that name the earlier file are good for both.
 """
 
 import json

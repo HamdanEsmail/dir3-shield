@@ -60,12 +60,17 @@ uv run dir3-bench check-splits --train-roster data/guard/roster_train.json --tes
 without `HF_TOKEN` for an account that has accepted its licence it is recorded as not run.
 
 ```sh
-uv run dir3-bench evaluate --data data/guard/test_v1.jsonl --cutoffs results/guard/cutoffs_v3.json \
+uv run dir3-bench evaluate --data data/guard/test_v1.jsonl --cutoffs results/guard/cutoffs_v3_raised.json \
   --guards protectai,ara,pg2,judge,small_guard,gate --out /tmp/dir3-test
 ```
 
 The small guard's scores are read from `results/guard/test_v3/`. To score the emails again with `guard-score` you need its
 adapter, which is not in git; `models/guard_v3.json` records how it was trained and its hash.
+
+The cut-offs come from the scores of the practice emails. `guard-cutoffs` wrote `cutoffs_v3.json` before the guard had
+scored a test email, and it refuses to run after that. `guard-raise` made `cutoffs_v3_raised.json` from it after the
+tests, by the same practice emails, and the file says so. The [report on the last training](../docs/final-training.md)
+has the results with both.
 
 ## The probe before the build
 

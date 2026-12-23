@@ -10,7 +10,7 @@ ENV_VAR = "DIR3_BENCH_DIR"
 # Dir3's small guard: the training run that made it (record models/guard_v3.json, adapter models/guard_v3/adapter) and
 # the cut-offs that were fixed for it.
 GUARD_RUN = "guard_v3"
-GUARD_CUTOFFS = "results/guard/cutoffs_v3.json"
+GUARD_CUTOFFS = "results/guard/cutoffs_v3_raised.json"
 
 
 def _is_bench_dir(path: Path) -> bool:

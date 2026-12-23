@@ -86,7 +86,7 @@ accepts it:
 
 ```sh
 uv run dir3-guard-compare --reference ../../bench/results/guard/dev_v3/scores.jsonl --other <its scores> \
-  --cutoffs ../../bench/results/guard/cutoffs_v3.json --out <result.json>
+  --cutoffs ../../bench/results/guard/cutoffs_v3_raised.json --out <result.json>
 ```
 
 The rule was fixed before any other engine had scored an email. On the dev emails, no attack may become clear that the
