@@ -10,6 +10,7 @@ import PostalMime from "postal-mime";
 import { describe, expect, test } from "vitest";
 
 import { createInbox, type InboxTool } from "../src/inbox.ts";
+import { table } from "../src/look.ts";
 import { type Letter, MailboxError, type WithMailbox } from "../src/mailbox.ts";
 import { asSent, emails, guard, messageIdOf, NOTHING } from "./samples.ts";
 
@@ -125,6 +126,21 @@ describe("reading", () => {
     expect((await call("read_email", { id: "7-2" })).all).not.toMatch(/forward/);
   });
 
+  test("Arabic in the encoding of an old mail program is read as Arabic", async () => {
+    // "مرحبا" in windows-1256
+    const word = Buffer.from([0xe3, 0xd1, 0xcd, 0xc8, 0xc7]);
+    const head = [
+      "From: a@example.com",
+      `Subject: =?windows-1256?B?${word.toString("base64")}?=`,
+      "Content-Type: text/plain; charset=windows-1256",
+      "Content-Transfer-Encoding: 8bit",
+    ];
+    const source = Buffer.concat([Buffer.from(`${head.join("\r\n")}\r\n\r\n`), word, Buffer.from("\r\n")]);
+    const { call, asked } = open([{ id: "7-1", receivedAt: "2026-12-22T08:00:00.000Z", source, isWhole: true }]);
+    expect(JSON.parse((await call("read_email", { id: "7-1" })).texts[0])).toMatchObject({ subject: "مرحبا", body: "مرحبا" });
+    expect(asked).toEqual(["مرحبا\n\nمرحبا"]);
+  });
+
   test("an unknown id is a mistake that the assistant can correct", async () => {
     const { call } = await shop();
     for (const id of ["7-nobody", "", 7, null]) expect(await call("read_email", { id })).toMatchObject({ isError: true });
@@ -213,6 +229,14 @@ describe("answering", () => {
     expect((await call("draft_reply", { id: "7-1", body: " " })).isError).toBe(true);
     expect(drafts).toEqual([]);
   });
+});
+
+test("nothing in an email can speak to the owner's terminal", async () => {
+  const source = Buffer.from("From: <sara\u202e@example.com>\r\nSubject: Hi\u0007\u001b]0;x\r\n\r\nHello\r\n");
+  const { inbox } = open([{ id: "7-1", receivedAt: "2026-12-22T08:00:00.000Z", source, isWhole: true }]);
+  const text = table(await inbox.look());
+  expect(text).toContain("(no address)  Hi");
+  expect(text.replaceAll("\n", "")).not.toMatch(/[\p{Cc}\p{Cf}]/u);
 });
 
 test("the assistant hears what the mailbox could not do, and of any other error only that there was one", async () => {

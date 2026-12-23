@@ -71,6 +71,7 @@ describe.skipIf(!DOVECOT && !process.env.CI)("with a real mail server", () => {
       expect(to).toMatchObject([{ address: scene1.email.from.address }]);
       expect(text?.trim()).toBe("Thank you, we have it.");
       expect(await server.messagesIn("INBOX")).toEqual(before);
+      expect(await server.read()).toBe(0);
     } finally {
       await app.close();
     }

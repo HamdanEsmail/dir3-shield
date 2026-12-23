@@ -26,6 +26,8 @@ export interface MailServer {
   deliver(...messages: { source: Uint8Array | string; receivedAt: string }[]): Promise<void>;
   /** What lies in a folder, as it came. */
   messagesIn(folder: "INBOX" | "Drafts"): Promise<string[]>;
+  /** How many emails of the inbox count as read. */
+  read(): Promise<number>;
   log(): Promise<string>;
   stop(): Promise<void>;
 }
@@ -60,6 +62,7 @@ export async function mailServer(): Promise<MailServer> {
       const files = names.flatMap(([part, all]) => all.map((name) => join(path, part, name)));
       return Promise.all(files.toSorted().map((file) => readFile(file, "utf8")));
     },
+    read: async () => (await readdir(join(home, "mail/cur"))).filter((name) => /:2,.*S/.test(name)).length,
     log,
     async stop() {
       const isOver = new Promise((resolve) => server.once("exit", resolve));
