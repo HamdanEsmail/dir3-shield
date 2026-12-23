@@ -28,7 +28,7 @@ const letter = (change: Partial<LetterView>, locale: Locale, more: More<Paramete
 
 /** The letter as a part of the scene, at one moment of it. */
 const inScene = (at: Moment, change: Partial<LetterView>, locale: Locale, more: More<Parameters<typeof Letter>[0]> = {}) =>
-  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {} }, ...more });
+  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {}, onSeen() {} }, ...more });
 
 const desk = (stage: Stage, locale: Locale, more: More<Parameters<typeof Desk>[0]> = {}) =>
   renderToStaticMarkup(createElement(Desk, { stage, locale, onAnswer() {}, onPlay() {}, ...more }));

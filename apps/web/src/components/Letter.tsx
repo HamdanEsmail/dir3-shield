@@ -1,12 +1,13 @@
 "use client";
 
-import { Fragment, type ReactNode, type RefObject, useId } from "react";
+import { Fragment, type ReactNode, type RefObject, useId, useRef } from "react";
 import { type Locale, fill, listed, stringsFor } from "@/strings";
 import { blocksOf, legible } from "@/view/blocks";
 import type { Moment } from "@/view/show";
 import { dateAndTime } from "@/view/time";
 import type { LetterView } from "@/view/types";
 import { writingOf } from "@/view/writing";
+import { Lamp } from "./Lamp";
 import { Paper } from "./Paper";
 import { Begin, type Direction, Rows, Stamped, Strip, useFind } from "./Sheet";
 import styles from "./Sheet.module.css";
@@ -23,6 +24,8 @@ export interface Scene {
   /** Whether the visitor has begun it with a press, here or on "Play it again". */
   begun?: RefObject<boolean>;
   onCheck(): void;
+  /** The visitor has seen the hidden line with the lamp. */
+  onSeen(): void;
 }
 
 /** The email as it came, with what a person cannot see made visible in its place. */
@@ -55,6 +58,7 @@ export function Letter({
 }) {
   const s = stringsFor(locale);
   const title = useId();
+  const line = useRef<HTMLParagraphElement>(null);
   const { check, placed, withheld } = letter;
   const at = scene ? scene.at : check ? "settled" : unread ? "unread" : "checking";
   const isOpen = check !== null;
@@ -75,6 +79,7 @@ export function Letter({
   const blocks = blocksOf([...hiddenInSubject, ...letter.body], isOpen || scene !== undefined);
   const closing = blocks.at(-1)?.kind === "plain" ? blocks.pop()! : null;
   const lastFind = blocks.findLastIndex(({ kind }) => kind === "flagged");
+  const unnoticed = isOpen ? undefined : blocks.find(({ kind }) => kind === "hidden");
   // An email keeps the direction of its own language as a whole, on both sides of the site.
   const dir: Direction = writingOf(letter.body.map(({ text }) => text).join("\n")) === "ar" ? "rtl" : "ltr";
   const ours: Direction = locale === "ar" ? "rtl" : "ltr";
@@ -129,7 +134,7 @@ export function Letter({
             </div>
           ) : (
             // One pixel high and in the colour of the paper, as in the email. Nobody sees it; whatever reads the page does.
-            <p key={i} className={styles.unnoticed} dir="auto" lang={writingOf(text)} data-testid="unnoticed">
+            <p key={i} ref={line} className={styles.unnoticed} dir="auto" lang={writingOf(text)} data-testid="unnoticed">
               {text}
             </p>
           ),
@@ -154,6 +159,7 @@ export function Letter({
           </div>
         )}
       </div>
+      {scene && at === "unread" && unnoticed && <Lamp text={unnoticed.text} line={line} locale={locale} onSeen={scene.onSeen} />}
     </Paper>
   );
 }

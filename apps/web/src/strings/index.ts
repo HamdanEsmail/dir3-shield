@@ -85,6 +85,8 @@ export interface Strings {
     look: Headline;
     /** The order lies open. */
     found: Headline;
+    /** The same for a visitor who has seen it before with the lamp. */
+    lit: Headline;
     /** It was cut out, the whole email was stopped, or nobody saw the order. */
     cut: Headline;
     whole: Headline;
@@ -183,6 +185,8 @@ export interface Strings {
   };
   letter: {
     title: string;
+    /** On the lamp that lies on the letter before the check. */
+    lamp: string;
     from: string;
     subject: string;
     received: string;

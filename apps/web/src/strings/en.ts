@@ -30,6 +30,7 @@ export const en: Strings = {
   opening: {
     look: ["This invoice hides an order for your AI assistant.", "Can you see it?"],
     found: ["You did not see it.", "Your assistant would have."],
+    lit: ["You saw it only under the lamp.", "Your assistant needs no lamp."],
     cut: ["Dir3 cut it out", "and passed on the rest."],
     whole: ["Dir3 stopped the whole email.", "Your assistant got none of it."],
     missed: ["This time Dir3 did not find the order.", "But hidden text never reaches your assistant."],
@@ -147,6 +148,7 @@ export const en: Strings = {
   },
   letter: {
     title: "The email on your desk",
+    lamp: "Look with the lamp",
     from: "From",
     subject: "Subject",
     received: "Received",

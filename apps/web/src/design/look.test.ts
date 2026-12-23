@@ -61,6 +61,8 @@ test("look A has the values of the reference pictures", () => {
     stop: "#C4122F",
     stopTint: "#FBE9EA",
     second: "#3E7C86",
+    lamp: "#6C5CE0",
+    lampRim: "#4B3DB0",
   });
   expect(look.stamp.stopped).toEqual({ box: [300, 190], path: "M44 6H256L294 44V146L256 184H44L6 146V44Z" });
 });

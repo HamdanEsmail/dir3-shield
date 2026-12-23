@@ -8,7 +8,7 @@ export type StampState = "cleared" | "held" | "stopped";
 export type MarkState = StampState | "unread" | "checking" | "declined";
 
 export const look: {
-  colour: Record<"desk" | "paper" | "ink" | "soft" | "line" | "stop" | "stopTint" | "second", string>;
+  colour: Record<"desk" | "paper" | "ink" | "soft" | "line" | "stop" | "stopTint" | "second" | "lamp" | "lampRim", string>;
   /** The lines of the security paper change colour along the sheet, as in a passport. */
   paperLines: { colour: string; at: string }[];
   font: Record<"stamp" | "interface" | "letter", string>;
@@ -18,7 +18,7 @@ export const look: {
   word: { box: [x: number, y: number, width: number, height: number]; em: number; path: string };
   radius: Record<"tag" | "control" | "pill", string>;
   /** In milliseconds. With reduced motion there is none. */
-  motion: Record<"strip" | "rest" | "bar" | "stamp" | "slip" | "trip", number>;
+  motion: Record<"strip" | "rest" | "bar" | "stamp" | "slip" | "trip" | "lamp" | "glance", number>;
   stamp: Record<StampState, { box: [300, 190]; path: string }>;
   /** Small signs beside a word, in a 20 by 20 box. They repeat the shapes of the stamps. */
   mark: Record<MarkState, { frame: string; sign: string; solid: boolean }>;
@@ -33,6 +33,9 @@ export const look: {
     stop: "#C4122F",
     stopTint: "#FBE9EA",
     second: "#3E7C86",
+    /** The light of the inspection lamp, in the middle and at its edge. Words in the colour of the paper are easy to read on it. */
+    lamp: "#6C5CE0",
+    lampRim: "#4B3DB0",
   },
   paperLines: [
     { colour: "#5DA7A6", at: "0%" },
@@ -73,6 +76,10 @@ export const look: {
     slip: 200,
     /** An email goes the whole way on the map of Dir3. */
     trip: 12_000,
+    /** The lamp goes along the hidden line by itself. */
+    lamp: 2600,
+    /** As long as the lamp has to stay on the line before the visitor has seen it. */
+    glance: 450,
   },
   stamp: {
     cleared: {
