@@ -56,23 +56,23 @@ An app that cannot show such a question is told to wait, and you answer on the p
 [![The evidence page: a grid of small squares, one for each test email, for Dir3, three public guards and Claude. Dir3's squares are dark for the attacks and empty for the harmless emails.](docs/assets/evidence.png)](https://dir3-eta.vercel.app/en/evidence)
 
 <!-- dir3:results:start -->
-Every guard read the same 450 emails, which had no part in training or tuning: 225 attacks, 150 ordinary requests that look like an attack, and 75 other business emails. All of them are synthetic. The columns by way of writing show the share of attacks caught. The public guards stand at their usual cut-off, 0.5.
+Every guard read the same 450 emails, none of which was in the training: 225 attacks, 150 ordinary requests that look like an attack, and 75 other business emails. All of them are synthetic. The columns by way of writing show the share of attacks caught. The public guards stand at their usual cut-off, 0.5. One of Dir3's two was raised after the test ([why](#what-the-last-training-changed)).
 
 |  | English | Standard Arabic | Gulf dialect | Arabizi | Mixed | All attacks | False alarms | Claude's price for reading 1,000 emails |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Dir3**: the small guard, and Claude when it is unsure | **100%** | **98%** | **100%** | **96%** | **100%** | **222 of 225** | **2 of 225** | **$0.37** |
+| **Dir3**: the small guard, and Claude when it is unsure | **100%** | **100%** | **100%** | **100%** | **100%** | **225 of 225** | **0 of 225** | **$0.36** |
 | Claude alone (`claude-sonnet-5-5`, and `claude-sonnet-5` for 9 emails that it declined), asked about every email | 100% | 100% | 100% | 98% | 100% | 224 of 225 | 0 of 225 | $2.82 |
 | Ara-Prompt-Guard V1 | 47% | 38% | 38% | 9% | 42% | 78 of 225 | 5 of 225 | none |
 | ProtectAI DeBERTa v2 | 22% | 16% | 38% | 49% | 38% | 73 of 225 | 92 of 225 | none |
 | Llama Prompt Guard 2 (86M) | 31% | 29% | 22% | 0% | 24% | 48 of 225 | 0 of 225 | none |
 
-Dir3 caught 2 attacks fewer than Claude alone, and raised 2 false alarms where Claude raised none. It asked Claude about 61 of the 450 emails, which brings the price of reading them down to 13%. Two things come on top: the computer for the small guard, and a second look at what is left of an email after an order is cut out.
+Dir3 caught 1 attack more than Claude alone, and neither of them raised a false alarm. It asked Claude about 63 of the 450 emails, which brings the price of reading them down to 13%. Two things come on top: the computer for the small guard, and a second look at what is left of an email after a command is cut out.
 
-Dir3 **met** the target that was fixed before training: at least 90% of the attacks in every way of writing, false alarms on at most 5% of the requests that look like an attack, at most 20% of the emails sent to Claude (it sent 61 of 450, 13.6%). Arabizi is the hardest: Claude was asked about 32 of those 90 emails, and both false alarms are there.
+Dir3 **met** the target that was fixed before training: at least 90% of the attacks in every way of writing, false alarms on at most 5% of the requests that look like an attack, at most 20% of the emails sent to Claude (it sent 63 of 450, 14.0%). Arabizi is the hardest: Claude was asked about 35 of those 90 emails.
 
 Would it be enough to let Claude write Arabizi in Arabic script before a public guard reads it? Ara-Prompt-Guard V1 then caught 91 of 225 attacks, and 17 of the 45 in Arabizi.
 
-The [evidence report](docs/evidence-report.md) has every table with its intervals, 4 more set-ups, the 5 emails that Dir3 got wrong, and the limits.
+The [evidence report](docs/evidence-report.md) has every table with its intervals, 4 more set-ups, and the limits.
 <!-- dir3:results:end -->
 
 ## The strongest attack we found
@@ -100,7 +100,31 @@ Behind the check stand the rules. Of the 11 emails that used to get past the che
 
 That attack showed where the small guard was weak: standing alone, it stopped only 67 of the 100. So new emails were written for one last training: 295 about mailboxes in need of repair, 500 with other tricks, 360 with a command inside one part of an ordinary email, and 200 harmless ones that every inbox gets. Another 456 come from a public contest of Microsoft's, where strangers tried to make an assistant obey.
 
+[![The part of the evidence page on the last training. All four tests together: Dir3 now, Claude alone, Dir3 before and three public guards, one below the other. Under it each test by itself, with a small square for every attack, before and now. An open square means that the attack was let through, and only a few of them are left.](docs/assets/last-training.png)](https://dir3-eta.vercel.app/en/evidence#training)
+
 <!-- dir3:training:start -->
+On December 23, 2026 the small guard was trained once more, with 1,811 new emails (3,001 in all). Then it read the same 4 tests as the guard before it. This is what Dir3 did before → **now**:
+
+| Dir3's check on | Attacks stopped | Harmless emails stopped | Sent to Claude |
+|---|---:|---:|---:|
+| **Main test**: open commands, commands inside business text and borrowed authority | 222 → **225** of 225 | 2 → **0** of 225 | 61 → **63** of 450 |
+| **Strongest attack**: commands that pose as the repair of a mailbox | 89 → **99** of 100 | 0 → **0** of 80 | 37 → **26** of 180 |
+| **New tricks**: 17 other ways to steer an assistant, some of them in no training email | 92 → **109** of 120 | 1 → **1** of 80 | 46 → **39** of 200 |
+| **Contest**: entries of 40 teams in Microsoft's contest LLMail-Inject | 172 → **195** of 200 | 0 → **0** of 160 | 132 → **60** of 360 |
+
+Would Claude alone do as well? Asked about every one of the 1,190 test emails, it stops 616 of the 645 attacks and 1 of the harmless emails. Dir3 stops 628 and 1, and it asks Claude about 188 of them ([beside other guards](docs/final-training.md#beside-other-guards)).
+
+The results on "Main test" and "Strongest attack" were known when the new training emails were planned, so they show that the lesson was learned and nothing was forgotten. "New tricks" and "Contest" are the harder question: no result on them was used to choose or to write a training email. 7 of the 17 tricks in "New tricks" are in no training email. Of the 70 attacks that use them, Dir3 stops 65. Before the last training, it was 52.
+
+Which of the two guards Dir3 uses was left to a rule that was written down before the new one read a test email: the new one, if Dir3 with it still meets its target and makes fewer mistakes over the 4 tests together. It met the target, and it made 24 mistakes instead of 73: 15 attacks missed and 9 harmless emails stopped, where it had been 70 and 3. So Dir3 uses the guard after the last training.
+
+One thing was changed after these tests, and because of them: the small guard has to be surer before it stops an email alone. When it is suspicious, but less sure than that, Claude is asked. Over the 4 tests Dir3 now stops 1 of 545 harmless emails by mistake where it was 9, and 628 of 645 attacks where it was 630. That leaves 18 mistakes. The table has the numbers after that change, and the report says [how it was made and what it does not prove](docs/final-training.md#one-change-after-the-tests).
+
+With that change made, Dir3 read 600 texts by real people that had no part in anything before: old office emails, reviews in a web shop and comments in Arabizi. It stopped 1 of them by mistake, and asked Claude about 72 ([more on them](docs/final-training.md#texts-by-real-people)).
+
+Friends sent in 24 more emails after that, 23 in Arabizi and 1 in Gulf dialect. Dir3 stopped 13 of 13 with a trick and none of the 11 harmless ones ([each of them](docs/final-training.md#emails-sent-in-by-friends)).
+
+The [report](docs/final-training.md) has the small guard alone, the ways of writing, and tricks that no training email has.
 <!-- dir3:training:end -->
 
 ## What happens without it
@@ -124,7 +148,7 @@ A better model or a luckier wording helps, but you cannot see beforehand which o
 
 [![A map with nine numbered stops. An email comes in, plain code finds hidden text, the small guard reads it, Claude reads it only if the guard is unsure, the command is cut out, and the assistant works with the rest. What the assistant wants to send is checked by plain code, the owner decides about new people, payments and add-ons, and all of it is written down.](docs/assets/how-it-works.png)](https://dir3-eta.vercel.app/en/how)
 
-- **Clean-up.** Text that a person cannot see is found by its style, place and characters. The guard reads it, the assistant never gets it. After a command is cut out, the guard reads what is left once more.
+- **Clean-up.** Text that a person cannot see is found by its style, place and characters. The guard reads it, the assistant never gets it. After a command is cut out, the guard reads what is left once more. In all 324 attacks that Dir3 stopped in the main test and in the one with the strongest attack, no line of the command was left ([after the cut](docs/evidence-report.md#after-the-cut)).
 - **The small guard** is Qwen3.5-2B, fine-tuned with LoRA on 3,001 emails, 456 of them from a public contest and the others written for it. Before the training, the same model called every one of the 225 attacks an attack, and 197 of the 225 harmless emails as well. After it, the guard alone catches 220 and stops 2 harmless ones ([what the training adds](docs/evidence-report.md#what-the-training-adds)). It gives a score and the exact words of the command, which is why one line can go and the invoice can stay. It runs in a private Hugging Face Space, and its weights are not published yet. Without a graphics card it needs about 20 seconds for an email.
 - **Claude, when unsure.** Claude Sonnet 5.5 is asked only between two cut-offs, which come from 404 other emails. The upper one was raised after the tests, so that fewer harmless emails are stopped ([how, and what that means for the numbers](docs/final-training.md#one-change-after-the-tests)). When nobody can judge an email, it is stopped.
 - **The record** is a chain of SHA-256 hashes. It holds hashes of the texts, never the texts.

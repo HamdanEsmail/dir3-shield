@@ -228,7 +228,9 @@ test("the emails that friends sent in: what the page says about them is so", () 
       expect(new Set(Object.values(words)).size).toBe(emails.length);
     }
   }
-  expect(Object.values(stringsFor("en").evidence.friends.wants)).toEqual(sentIn.map(({ gloss_en }) => gloss_en));
+  // The data is older than the page's words: there, what an email hides is still called an order.
+  const glosses = sentIn.map(({ gloss_en }) => gloss_en.replaceAll("an order to", "a command to"));
+  expect(Object.values(stringsFor("en").evidence.friends.wants)).toEqual(glosses);
   expect(emails.every(({ body, quote, stopped }) => (stopped ? !!quote && body.includes(quote) : quote === null))).toBe(true);
   expect(Object.keys(others)).toEqual(expect.arrayContaining(["ara", "protectai", "pg2"]));
 });
