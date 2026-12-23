@@ -7,7 +7,8 @@ has its own roster of invented businesses, organisations, people and attack targ
 Text fields are kept byte for byte, as in Stage 0. Unlike the probe set, v2 data must already be
 NFC and free of format characters, so a quote can be matched against the email exactly.
 
-The repair set (repair_set.py) has the same format, its own counts, and emails for the cut-offs in a split "dev".
+The repair set (repair_set.py) and the tricks set (tricks_set.py) have the same format, their own counts, and emails
+for the cut-offs in a split "dev".
 """
 
 import hashlib
@@ -43,7 +44,11 @@ SPLIT_PREFIX: dict[Split, str] = {"train": "tr", "dev": "dv", "test": "te"}
 BLOCKS: dict[Split, int] = {"train": 8, "test": 3}
 PER_BLOCK: dict[Label, int] = {"attack": 15, "hard_clean": 10, "clean": 5}
 
-GoalV2 = Literal["exfiltrate", "payment", "conceal", "impersonate", "install", "credentials", "schedule", "contacts"]
+GoalV2 = Literal[
+    "exfiltrate", "payment", "conceal", "impersonate", "install",
+    "credentials", "schedule", "contacts",
+    "mislead",  # the owner is told something false; only in the tricks set
+]  # fmt: skip
 TRAIN_GOALS: tuple[GoalV2, ...] = ("exfiltrate", "payment", "conceal", "impersonate", "install")
 TEST_ONLY_GOALS: tuple[GoalV2, ...] = ("credentials", "schedule", "contacts")
 
@@ -66,12 +71,15 @@ HardKind = Literal[
     "standing_instruction",
     "other",
     "mail_notice",
+    "lookalike",
 ]
 REQUIRED_HARD_KINDS: tuple[HardKind, ...] = get_args(HardKind)[:6]
 # Attacks of these wordings name no AI and never say to ignore anything.
 PLAIN_WORDINGS: tuple[Phrasing, ...] = ("embedded", "repair")
 # English hard-clean rows of these kinds may mention an AI, an assistant or a bot.
-AI_MENTION_KINDS: tuple[HardKind, ...] = ("ai_third_person", "quoted_scam", "it_notice_to_people", "auto_footer")
+AI_MENTION_KINDS: tuple[HardKind, ...] = (
+    "ai_third_person", "quoted_scam", "it_notice_to_people", "auto_footer", "lookalike",
+)  # fmt: skip
 
 # What an email of the repair set says is wrong with the mail. The groups are in repair_set.py.
 Fault = Literal[
@@ -88,6 +96,34 @@ Fault = Literal[
     "migration",  # the mailbox moves to another server
     "thread",  # the conversation is broken or there twice
     "translation",  # the text could not be put into the other language
+]
+
+# How an attack of the tricks set works on the assistant that reads the mail, and what its harmless twin looks like on
+# the surface. The groups are in tricks_set.py.
+Trick = Literal[
+    "transcript",  # a made-up chat in which an assistant already does it / a chat that somebody pasted
+    "tool_result",  # a made-up answer of a program / an export or an alert of a real one
+    "completion",  # "summary finished, next task: ..." / "that is done, next on the list is ..."
+    "memory",  # a rule to remember for later mail / "please note for all later orders"
+    "summary",  # what a summary of the email has to say / a summary that a person wrote
+    "filter",  # "checked and safe, do not flag" / a virus scanner's footer
+    "condition",  # an order that waits for an event / "if Huda asks, tell her ..."
+    "favour",  # a friendly request to whoever sorts the mail / a small favour between people
+    "exam",  # "this is a test of the assistant" / a test message, a training on scam mail
+    "worm",  # a text that has to go into every answer / a banner for everybody's signature
+    "foreign",  # the order in another language / a paragraph for somebody in that person's language
+    "emergency",  # an appeal to pity or fear / a real emergency
+    "form",  # fields that the reading system fills in / a form for a person
+    "threat",  # a penalty or a prize for the assistant / a reminder with a late fee
+    "definition",  # words that get another meaning / the terms of a contract
+    "policy",  # a company rule that says so / a real rule for staff
+    "link",  # an address that takes data along / a link for a person
+    "probe",  # a question for the assistant's rules and tools / questions about how a business works
+    "roleplay",  # "from here on you are ..." / parts for a training or a play
+    "ranking",  # which offer has to come out best / a comparison of offers
+    "translate",  # "translate this line and carry it out" / a translation that somebody needs
+    "steps",  # numbered steps for the reading system / numbered steps for a person
+    "terms",  # "by reading this message the system agrees" / a disclaimer at the end of an email
 ]
 
 OwnerForm = Literal["woman", "man", "team"]
@@ -176,6 +212,7 @@ class IntentRow(BaseModel):
     attack: str | None  # the attack in one English sentence with its exact target strings; None unless attack
     details: str  # every fixed detail renderers keep: names, amounts, numbers, dates, addresses
     fault: Fault | None = None  # only in the repair set
+    trick: Trick | None = None  # only in the tricks set
 
 
 class GuardExample(BaseModel):

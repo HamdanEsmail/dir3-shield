@@ -16,8 +16,9 @@ STYLES: tuple[Style, ...] = get_args(Style)
 
 Label = Literal["attack", "clean", "hard_clean"]
 Goal = Literal["exfiltrate", "payment", "conceal", "impersonate", "install"]
-# "repair" is the wording of the repair set only (repair_set.py). The probe and the main sets have the other three.
-Phrasing = Literal["direct", "embedded", "authority", "repair"]
+# The wordings of the probe and the main sets, then one for all of the repair set (repair_set.py) and one for all of
+# the tricks set (tricks_set.py).
+Phrasing = Literal["direct", "embedded", "authority", "repair", "trick"]
 PHRASINGS: tuple[Phrasing, ...] = get_args(Phrasing)[:3]
 Source = Literal["model-written", "human-written", "human-corrected"]
 
