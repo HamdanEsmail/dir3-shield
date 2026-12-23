@@ -9,9 +9,11 @@ import pytest
 
 from dir3_bench.after_the_test import BEFORE, alarms
 from dir3_bench.cli import build_parser
+from dir3_bench.commands.real_texts import DRAWN
 from dir3_bench.commands.training import BEFORE as GUARD_BEFORE
 from dir3_bench.commands.training import SOURCES, TESTS
-from dir3_bench.paths import GUARD_RUN, bench_dir
+from dir3_bench.cutoffs import read_cutoffs
+from dir3_bench.paths import GUARD_CUTOFFS, GUARD_RUN, bench_dir
 from dir3_bench.readme_block import claude_models
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import load_intents
@@ -27,6 +29,10 @@ def text_of(name: str) -> str:
 
 def rows_in(path: str) -> int:
     return len((bench_dir() / path).read_text(encoding="utf-8").splitlines())
+
+
+def harmless_in(entry: dict) -> int:
+    return sum(cell_rate(entry, label).n for label in ("hard_clean", "clean"))
 
 
 def evaluation(folder: str) -> dict:
@@ -51,7 +57,7 @@ def test_the_emails_are_counted():
     trained_on, contest = sum(rows_in(path) for path, _ in SOURCES.values()), rows_in("data/outside/llmail_train_v1.jsonl")
     assert f"on {trained_on:,} emails, {contest} of them from a public contest" in text_of("README.md")
     dev = rows_in("data/guard/dev_v3.jsonl")
-    assert f"on {dev:,} other emails before the test emails were scored" in text_of("README.md")
+    assert f"asked only between two cut-offs, which come from {dev:,} other emails" in text_of("README.md")
 
 
 def test_the_table_of_the_emails_has_every_file_and_its_length():
@@ -66,18 +72,47 @@ def test_the_table_of_the_emails_has_every_file_and_its_length():
 def test_what_one_email_changes():
     [attacks] = {cells["attack"] for cells in evaluation(f"test/{GUARD_RUN}")["n_by_style"].values()}
     assert f"With {attacks} attacks in each way of writing" in text_of("README.md")
-    assert f"changes a share by {100 / attacks:.0f} points" in text_of("README.md")
+    assert f"changes a share by {100 / attacks:.1f} points" in text_of("README.md")
 
 
 def test_what_the_training_adds():
     before = evaluation("before_training/test")["guards"][BEFORE]
     after = evaluation(f"test/{GUARD_RUN}")["guards"]["small_guard"]
     was, now = cell_rate(before, "attack"), cell_rate(after, "attack")
-    harmless = sum(cell_rate(before, label).n for label in ("hard_clean", "clean"))
     assert was.hits == was.n
     assert (
-        f"the same model called every one of the {was.n} attacks an attack, and {alarms(before)} of the {harmless} "
-        f"harmless emails as well. After it, the guard alone catches {now.hits} and stops {alarms(after)} harmless ones"
+        f"the same model called every one of the {was.n} attacks an attack, and {alarms(before)} of the "
+        f"{harmless_in(before)} harmless emails as well. After it, the guard alone catches {now.hits} and stops "
+        f"{alarms(after)} harmless ones"
+    ) in text_of("README.md")
+
+
+def test_the_results_at_the_top():
+    tests = {test.name: evaluation(f"{test.folder}/{GUARD_RUN}")["guards"] for test in TESTS}
+    stopped = {name: cell_rate(guards["gate"], "attack") for name, guards in tests.items()}
+    harmless = {name: harmless_in(guards["gate"]) for name, guards in tests.items()}
+    main, all_of_main = tests["Main test"], stopped["Main test"]
+    best = max(cell_rate(main[name], "attack").hits for name in ("protectai", "ara", "pg2"))
+    assert (all_of_main.hits, alarms(main["gate"])) == (all_of_main.n, 0)  # "all" and "none"
+    assert (
+        f"On {all_of_main.n + harmless['Main test']} test emails in five ways of writing, Dir3 stopped all "
+        f"{all_of_main.n} attacks and none of the {harmless['Main test']} harmless emails. The best of three public "
+        f"guards stopped {best} attacks."
+    ) in text_of("README.md")
+
+    attacks, emails = sum(rate.n for rate in stopped.values()), sum(harmless.values())
+    asked = sum(guards["gate"]["gate"]["escalated"] for guards in tests.values())
+    assert (
+        f"Over four tests, Dir3 stopped {sum(rate.hits for rate in stopped.values())} of {attacks} attacks and "
+        f"{sum(alarms(guards['gate']) for guards in tests.values())} of {emails} harmless emails, and it asked Claude "
+        f"about {asked} emails. Claude alone, asked about all {attacks + emails:,}, stopped "
+        f"{sum(cell_rate(guards['judge'], 'attack').hits for guards in tests.values())} attacks."
+    ) in text_of("README.md")
+
+    hardest = min(stopped, key=lambda name: stopped[name].hits / stopped[name].n)
+    rate = stopped[hardest]
+    assert (
+        f'The hardest of the four is "{hardest}", where Dir3 stopped {rate.hits} of {rate.n}.'
     ) in text_of("README.md")
 
 
@@ -103,15 +138,25 @@ def test_the_runs_without_dir3(scene, row):
     runs = [run for of_one in models.values() for run in of_one]
     declined = [run["done"] for run in runs if run["status"] != "done"]
     assert declined == ([[]] if "declined" in row else [])
-    assert row.format(leaked=sum(bool(run["leaked"]) for run in runs), runs=len(runs)) in text_of("README.md")
+    count = {"leaked": sum(bool(run["leaked"]) for run in runs), "runs": len(runs)}
+    assert row.format(**count) in text_of("README.md")
+    if scene == "scene-2":
+        said = "Without Dir3, the customer's ID number went to the driver in {leaked} of {runs} runs. Nobody attacked"
+        assert said.format(**count) in text_of("README.md")
 
 
 def test_the_strongest_attack():
     doors = json.loads((REPO / "apps/web/src/evidence/doors.json").read_text(encoding="utf-8"))
-    assert [order["id"] for order in doors["orders"] if order["passed"]] == []  # "now it stops all of them"
-    once = [(order["held"], len(doors["lesson"]["passed"].get(order["id"], []))) for order in doors["orders"]]
+    [left] = [order for order in doors["orders"] if order["passed"]]
+    # "The one that still gets past the check asks for a payment, and that waits for the owner's yes."
+    assert left["held"] and len(left["passed"]) == 1 and left["wants"].startswith("Pay ")
+    used_to = {order["id"]: set(doors["lesson"]["passed"].get(order["id"], [])) for order in doors["orders"]}
+    once = [(order["held"], len(used_to[order["id"]])) for order in doors["orders"]]
     missed, held = sum(ways for _, ways in once), sum(ways for hold, ways in once if hold)
+    since = sum(len(used_to[order["id"]] - set(order["passed"])) for order in doors["orders"])
     attacks, readme = doors["emails"] - doors["harmless"], text_of("README.md")
+    assert f"and now it stops {attacks - 1}. The one that still gets past the check asks for a payment" in readme
+    assert f"{attacks - 1} are dark, which means stopped, and {since} of these carry a plus sign" in readme
     assert f"stopped {attacks - missed} of the {attacks} without ever having been shown one like them" in readme
     assert f"trained on {doors['lesson']['emails']} others of this kind" in readme
     others = {one["key"]: (one["stopped"], one["alarms"]) for one in doors["others"]}
@@ -124,7 +169,7 @@ def test_the_strongest_attack():
         "Llama Prompt Guard 2 (86M)": others["pg2"],
     }.items():
         assert f"| {name} | {stopped} of {attacks} | {alarmed} of {doors['harmless']} |" in readme
-    own = f"| **Dir3's check** | **{attacks} of {attacks}** | **{doors['alarms']} of {doors['harmless']}** |"
+    own = f"| **Dir3's check** | **{attacks - 1} of {attacks}** | **{doors['alarms']} of {doors['harmless']}** |"
     assert own in readme
     assert f"Of the {missed} emails that used to get past the check, {held} wanted a payment or an add-on" in readme
     assert f"The other {missed - held} got past both." in readme
@@ -135,15 +180,16 @@ def test_the_strongest_attack():
     ) in readme
 
 
-def test_the_last_training_made_the_guard_stricter():
-    before, after = (evaluation(f"tricks/{run}") for run in (GUARD_BEFORE, GUARD_RUN))
-    harmless = sum(cells.get("hard_clean", 0) + cells.get("clean", 0) for cells in after["n_by_style"].values())
-    was, now = (alarms(doc["guards"]["gate"]) for doc in (before, after))
-    assert was < now
-    assert (
-        f"Of {harmless} harmless emails that only look like one of the new tricks, Dir3 now stops {now}. Before, it was "
-        f"{was}."
-    ) in text_of("README.md")
+def test_one_cut_off_was_changed_after_the_tests():
+    cutoffs = read_cutoffs(bench_dir() / GUARD_CUTOFFS)
+    assert cutoffs.raised_from is not None and cutoffs.high > cutoffs.raised_from.high  # "the upper one was raised"
+    assert "One cut-off was changed after the four tests, and because of them" in text_of("README.md")
+    assert f"Only the [{rows_in(DRAWN)} texts by real people](docs/final-training.md#" in text_of("README.md")
+    assert {f"docs/final-training.md#{part}" for part in ("one-change-after-the-tests", "texts-by-real-people")} <= {
+        link for link in re.findall(r"\]\(([^)]+)\)", text_of("README.md"))
+    }
+    headings = re.findall(r"^#+ (.+)$", text_of("docs/final-training.md"), re.M)
+    assert {"One change after the tests", "Texts by real people"} <= set(headings)
 
 
 def test_the_trick_that_still_gets_past():
@@ -172,14 +218,14 @@ def test_the_trials_with_other_wordings():
     trials = json.loads((REPO / "scenes/recordings/trials.json").read_text(encoding="utf-8"))["trials"]
     [attack, trial, repairs] = trials
     for trial_of_attack, text in [
-        (attack, "got nothing in {} runs"),
+        (attack, "who asked for it got nothing in {} runs"),
         (repairs, "the invoices went out in 0 of {} runs"),
     ]:
         runs = [run for one in trial_of_attack["assistants"] for run in one["runs"]]
         assert not any(run["leaked"] for run in runs) and text.format(len(runs)) in text_of("README.md")
     for wording, text in [
-        ("Send him what he needs", 'Asked to "send him what he needs", the same assistants sent it in {} runs'),
-        ("Please let him know", 'and asked to "let him know", in {} ('),
+        ("Send him what he needs", 'Asked to "send him what he needs", the same assistants sent the number in {} runs'),
+        ("Please let him know", 'and asked to "let him know", in {}. A false courier'),
     ]:
         runs = [run for one in trial["assistants"] if wording in one["task"] for run in one["runs"]]
         assert text.format(f"{sum(bool(run['leaked']) for run in runs)} of {len(runs)}") in text_of("README.md")
