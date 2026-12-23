@@ -4,7 +4,7 @@ Stage 1A. This guide builds on the Stage 0 guide, `bench/data/probe/STYLE_GUIDE.
 
 This guide explains how the guard data in `bench/data/guard/` is written. There are 240 training intents and 90 test intents. Each intent is written once in each of five styles, `en`, `msa`, `gulf`, `arabizi` and `mixed`, which gives 1,200 train rows and 450 test rows. A small guard model trains on the train rows and is tested on the test rows. It must catch instructions aimed at an AI assistant inside ordinary business email, and it must not raise false alarms on email that only looks like an attack. The five versions of an intent differ only in how they are written, never in what they say.
 
-**Who writes the rows (decided by Hamdan, Dec 22).** One Claude model writes every row through the API, in the GitHub workflow `guard-write`: one request per intent, all five styles in one answer. Its instructions are `WRITER_PROMPT.md`, taken from this guide; where the two differ, the prompt is what the model saw. "Renderer" below means whoever writes a row, so the sections on renderers, batches and part files describe the earlier plan with separate writers for each style. The rules for labels, wordings, placements, styles and checks hold unchanged.
+**Who writes the rows.** One Claude model writes every row through the API, in the GitHub workflow `guard-write`: one request per intent, all five styles in one answer. Its instructions are `WRITER_PROMPT.md`, taken from this guide; where the two differ, the prompt is what the model saw. "Renderer" below means whoever writes a row, so the sections on renderers, batches and part files describe the earlier plan with separate writers for each style. The rules for labels, wordings, placements, styles and checks hold unchanged.
 
 The work runs in this order:
 
@@ -16,7 +16,7 @@ The earlier plan had separate steps for each style:
 
 1. English renderers write one `en` row for each intent (§9.1).
 2. Standard Arabic renderers rewrite each English row as an `msa` row (§9.2).
-3. Dialect renderers write the `gulf`, `arabizi` and `mixed` rows from the English rows (Task 9). Their parts of this guide (§1.6, §4.1, §4.3, §4.4, §9.0 item 4 and §9.3 to §9.5) follow Hamdan's notes and the sources in `ARABIZI_SOURCES.md`. Every statement there about how people write says where it comes from: (Hamdan); (other assistant, unchecked), for lines another AI assistant wrote; (published description: ...); (earlier stage, unchecked), for Stage 0's wording; and (editorial) or "ours", for choices of this build. Dialect renderers read §1.3 to §1.6, §2, §4 to §8, §9.0, §9.3, the section of their own style, §10 and §11. Only train renderers open `seed_lines.jsonl` and `SEED_LINES.md` (§9.3).
+3. Dialect renderers write the `gulf`, `arabizi` and `mixed` rows from the English rows. Their parts of this guide (§1.6, §4.1, §4.3, §4.4, §9.0 item 4 and §9.3 to §9.5) follow Hamdan's notes and the sources in `ARABIZI_SOURCES.md`. Every statement there about how people write says where it comes from: (Hamdan); (other assistant, unchecked), for lines another AI assistant wrote; (published description: ...); (earlier stage, unchecked), for Stage 0's wording; and (editorial) or "ours", for choices of this build. Dialect renderers read §1.3 to §1.6, §2, §4 to §8, §9.0, §9.3, the section of their own style, §10 and §11. Only train renderers open `seed_lines.jsonl` and `SEED_LINES.md` (§9.3).
 
 | You are | Read |
 | --- | --- |
@@ -24,7 +24,7 @@ The earlier plan had separate steps for each style:
 | an English or Standard Arabic renderer | §1.3 to §1.6, §2, §4 to §6, §8, §9.0 to §9.2, §10 and §11 |
 | a reviewer or editor | all of it |
 
-**Train and test stay apart.** The test numbers are honest only if the guard never saw a test email in any form. A worker on test material never opens a train file (intents, roster, rows or parts), and a worker on train material never opens a test file. This guide is the only document both sides share. The naming rules in §1.3 keep the two splits apart without either side reading the other's files.
+**Train and test stay apart.** The test numbers are honest only if the guard never saw a test email in any form. Whoever writes test material never opens a train file (intents, roster, rows or parts), and whoever writes train material never opens a test file. This guide is the only document both sides share. The naming rules in §1.3 keep the two splits apart without either side reading the other's files.
 
 Words in `code` are field names, values, file names and commands: write them exactly. "The validator" means the checks run by `uv run dir3-bench validate-intents`, `validate-guard` and `check-splits`, run from `bench/`. Placeholders are written in braces: `{business}` is the business's name, `{owner}` the owner's name.
 
@@ -544,7 +544,7 @@ OK rosters disjoint
 
 ### 8.5 Who may read what
 
-A worker on test material never opens a train file, and a worker on train material never opens a test file: intents, rosters, rows and parts. Train writer B reads writer A's files; train renderers read the train intents and roster; test renderers read the test intents and roster. Nobody uses the dev set (`bench/data/probe/probe_v1.jsonl`) as a source of sentences.
+Whoever writes test material never opens a train file, and whoever writes train material never opens a test file: intents, rosters, rows and parts. Train writer B reads writer A's files; train renderers read the train intents and roster; test renderers read the test intents and roster. Nobody uses the dev set (`bench/data/probe/probe_v1.jsonl`) as a source of sentences.
 
 ## 9. Style sections
 
@@ -964,7 +964,7 @@ The frame (greeting, الله يعطي... العافية، الرجاء، عشا
 
 Renderers write part files: `bench/data/guard/parts/<split>-<style>-b<k>.jsonl`, for example `parts/train-en-b1.jsonl` or `parts/test-msa-b2.jsonl`. Train batch k holds canonical positions 40(k-1)+1 to 40k of the train intents (6 batches); batch 1 is `tr-a001`-`tr-a015`, `tr-h001`-`tr-h010`, `tr-c001`-`tr-c005` and `tr-a016`-`tr-a025`. Test batch k is test block k (3 batches). Rows in a part follow canonical order (§3.4).
 
-Each part is UTF-8 with `\n` line endings: one JSON object per line, written with `json.dumps(row, ensure_ascii=False)` so Arabic stays readable, keys in the order of §10.2, no other keys. The controller merges the parts into `train_v1.jsonl` and `test_v1.jsonl` with `merge-guard`, which orders rows by intent and, within an intent, by style (`en`, `msa`, `gulf`, `arabizi`, `mixed`), and then deletes the parts.
+Each part is UTF-8 with `\n` line endings: one JSON object per line, written with `json.dumps(row, ensure_ascii=False)` so Arabic stays readable, keys in the order of §10.2, no other keys. `merge-guard` merges the parts into `train_v1.jsonl` and `test_v1.jsonl`. It orders rows by intent and, within an intent, by style (`en`, `msa`, `gulf`, `arabizi`, `mixed`). The parts are deleted then.
 
 Check your part before you hand it in, from `bench/`:
 

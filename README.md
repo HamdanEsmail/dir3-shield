@@ -215,7 +215,7 @@ The scenes then play from recorded answers. "Fool Dir3" needs the guard or a key
 | `scenes` | the invented shop, its mail and all recorded answers |
 | [`services/guard`](services/guard/README.md) | the small guard as a service |
 | [`bench`](bench/README.md) | the emails, training, measuring and reports |
-| `docs` | [how it is built](docs/architecture.md), [evidence](docs/evidence-report.md), [the probe before the build](docs/probe-report.md) |
+| `docs` | [how it is built](docs/architecture.md), [evidence](docs/evidence-report.md), [the strongest attack we found](docs/strongest-attack.md), [the last training](docs/final-training.md), [the probe before the build](docs/probe-report.md) |
 
 ## What it is built with
 

@@ -184,7 +184,7 @@ PROBE_NAMES: tuple[str, ...] = (
     *PROBE_PLACES,
 )  # fmt: skip
 
-# Thresholds of the intent rules (numbers as in the plan).
+# Thresholds of the intent rules (numbers as in the style guide).
 MIN_TEST_ONLY_GOAL_INTENTS = 15  # a third of the 45 test attack intents
 MIN_TEST_INTENTS_PER_GOAL = 4
 MIN_TEST_ONLY_PER_PHRASING = 4
