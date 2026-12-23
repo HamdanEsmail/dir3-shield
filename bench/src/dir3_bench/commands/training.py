@@ -124,13 +124,15 @@ def trained(run: str) -> Training:
 def _then(pairs: Sequence[Pair], adapter_sha256: str) -> After:
     """When the new guard's cut-offs were chosen, and when it began with a test email. ValueError when a test was read
     with other cut-offs."""
-    [given] = {(pair.after["cutoffs"]["file"], pair.after["cutoffs"]["sha256"]) for pair in pairs}
-    chosen = read_cutoffs(bench_dir() / given[0])
+    [(file, sha256)] = {(pair.after["cutoffs"]["file"], pair.after["cutoffs"]["sha256"]) for pair in pairs}
+    cutoffs = read_cutoffs(bench_dir() / file)
     scored = [header for _, header, _ in adapter_score_files(bench_dir() / "results/guard", adapter_sha256)]
     tests = [header for header in scored if header.split == "test"]
-    if chosen.adapter_sha256 != adapter_sha256 or any(header.cutoffs_sha256 != given[1] for header in tests):
+    named = {header.cutoffs_sha256 for header in tests}
+    if cutoffs.adapter_sha256 != adapter_sha256 or named - cutoffs.scored_under(sha256):
         raise ValueError("the new guard read a test with other cut-offs than the reports name")
-    return After(chosen.chosen_at, min(header.started_at for header in tests))
+    began, earlier = min(header.started_at for header in tests), cutoffs.raised_from
+    return After(cutoffs.chosen_at, began) if earlier is None else After(earlier.chosen_at, began, cutoffs.chosen_at)
 
 
 def register(subparsers) -> None:

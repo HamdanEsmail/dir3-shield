@@ -4,12 +4,12 @@ import re
 from dataclasses import asdict
 
 import pytest
-from evidence_fixtures import dev_doc, dev_rows, evidence_doc, evidence_notes, evidence_rows
+from evidence_fixtures import dev_doc, dev_rows, evidence_doc, evidence_notes, evidence_rows, raised_doc
 from guard_fixtures import replace_row
 
 from dir3_bench.evidence_report import LAST_TRAINING, SECTIONS, CardTime, CutoffsFirst, _at_most, render_evidence
 from dir3_bench.metrics import Rate, target_result
-from dir3_bench.paths import bench_dir
+from dir3_bench.paths import GUARD_CUTOFFS, bench_dir
 from dir3_bench.probe import file_sha256, guard_reports
 from dir3_bench.tables import BANNED_WORDS
 
@@ -96,6 +96,21 @@ def test_evidence_states_cutoffs_were_fixed_on_dev_before_testing(doc):
     # Without files that show the order, the report does not claim it.
     [cutoffs] = [part for part in section(doc, "What was measured").split("\n\n") if "`cutoffs-v2`" in part]
     assert "chosen on the dev emails" in cutoffs and "before" not in cutoffs and "refuses" not in cutoffs
+
+
+def test_evidence_says_that_a_cutoff_was_raised_after_the_test():
+    doc, order = raised_doc(), CutoffsFirst(ORDER.chosen_at, ORDER.scored_from, "2026-12-22T06:00:00Z")
+    measured = section(doc, "What was measured", order=order)
+    assert "no cut-off was computed from them. But the higher cut-off was raised after their results" in measured
+    [cutoffs] = [part for part in measured.split("\n\n") if "`cutoffs-v3`" in part]
+    assert "The gate's cut-offs are 0.3000 and 0.8000: " in cutoffs
+    assert "before the small guard scored any test email: it was chosen at 2026-12-22 03:00:00 UTC" in cutoffs
+    assert "**The higher one was 0.4000 then, and was raised after the test**, at 2026-12-22 06:00:00 UTC" in cutoffs
+    assert "(final-training.md#one-change-after-the-tests)" in cutoffs and "`results/guard/cutoffs_earlier" in cutoffs
+    assert "What is left of the 20% goes to the higher cut-off alone" in measured
+    assert "so they no longer say how many harmless emails the gate stops" in section(doc, "Limits")
+    unproven = section(doc, "What was measured")  # no files that show the order
+    assert "They were chosen on the dev emails" in unproven and "before the small guard scored" not in unproven
 
 
 def test_evidence_tells_how_the_cutoffs_came_about(doc):
@@ -208,7 +223,7 @@ def test_evidence_shows_attacks_by_wording_and_by_goal(doc):
 def test_evidence_says_what_the_last_training_added(doc):
     """The guard after the last training has seen one goal more, and emails that other people wrote."""
     assert "The training emails were written by the same models" in section(doc, "Limits")
-    doc["cutoffs"]["sha256"] = file_sha256(bench_dir() / "results" / "guard" / "cutoffs_v3.json")
+    doc["cutoffs"]["sha256"] = file_sha256(bench_dir() / GUARD_CUTOFFS)
     assert doc["cutoffs"]["sha256"] == LAST_TRAINING
     assert "6 goals (send inbox data out; " in section(doc, "By how the attack is worded")
     assert "; tell the owner something false). The test emails also have 3 goals" in section(

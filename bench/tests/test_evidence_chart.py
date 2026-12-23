@@ -1,7 +1,7 @@
 """The small-multiples chart: what it shows, and that every part of the picture can be read."""
 
 import pytest
-from evidence_fixtures import dev_doc, evidence_doc
+from evidence_fixtures import dev_doc, evidence_doc, raised_doc
 
 from dir3_bench import evidence_chart
 from dir3_bench.evidence_chart import (
@@ -128,6 +128,8 @@ def test_chart_says_what_it_shows(doc):
         assert part in spec.footer
     assert "2026-12-23" in spec.footer and "before testing" not in spec.footer  # nobody has shown it
     assert "; cut-offs fixed on dev before testing; " in chart_spec(doc, cutoffs_first=True).footer
+    raised = "; cut-offs chosen on dev, the upper one raised after testing; "
+    assert raised in chart_spec(raised_doc(), cutoffs_first=True).footer
     doc["sources"], doc["cutoffs"] = {"model-written": 449, "human-corrected": 1}, None
     footer = chart_spec(doc).footer
     assert "synthetic" in footer and "model-written" not in footer and "cut-offs" not in footer

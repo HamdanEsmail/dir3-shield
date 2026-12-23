@@ -13,6 +13,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Literal
 
+from dir3_bench.raised import raised_from
 from dir3_bench.report import _CHART_RC, _LEGEND, _PX, BASELINE, GRID, INK, INK_SECONDARY, SURFACE, _bar_path
 from dir3_bench.schema import STYLES
 from dir3_bench.tables import NOT_RUN, cell_rate
@@ -66,6 +67,8 @@ def chart_spec(doc: dict, cutoffs_first: bool = False) -> ChartSpec:
     if doc["split"] == "test":
         about = f"Held-out test set, {emails}."
         cutoffs = "cut-offs fixed on dev before testing" if cutoffs_first else "cut-offs chosen on dev"
+        if raised_from(doc):
+            cutoffs = "cut-offs chosen on dev, the upper one raised after testing"
     else:
         about = f"Dev set, {emails}: the cut-offs were chosen on them, so this is not a held-out result."
         cutoffs = "cut-offs chosen on these emails"

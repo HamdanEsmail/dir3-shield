@@ -61,7 +61,8 @@ def _evidence(args: argparse.Namespace) -> int:
 
 def _cutoffs_first(doc: dict) -> CutoffsFirst | None:
     """When the cut-offs were chosen and when the small guard began with the test emails, from the two files. None
-    when the files do not show that the cut-offs came before, for example because they are not there."""
+    when the files do not show that the cut-offs came before, for example because they are not there. When the upper one
+    was raised after the test, the time is that of the lower one, and that of the raise stands beside it."""
     given = doc["cutoffs"]
     if given is None or doc["split"] != "test" or not (path := bench_dir() / given["file"]).exists():
         return None
@@ -71,11 +72,14 @@ def _cutoffs_first(doc: dict) -> CutoffsFirst | None:
         for _, header, _ in adapter_score_files(bench_dir() / "results" / "guard", cutoffs.adapter_sha256)
         if header.data_sha256 == doc["data_sha256"]
     ]
-    known = file_sha256(path) == given["sha256"] and all(header.cutoffs_sha256 == given["sha256"] for header in scored)
-    if not scored or not known:
+    named = {header.cutoffs_sha256 for header in scored}
+    if not scored or file_sha256(path) != given["sha256"] or named - cutoffs.scored_under(given["sha256"]):
         return None
     began = min(header.started_at for header in scored)  # all stamps are UTC in one form, so they sort by time
-    return CutoffsFirst(cutoffs.chosen_at, began) if cutoffs.chosen_at < began else None
+    if cutoffs.chosen_at < began:
+        return CutoffsFirst(cutoffs.chosen_at, began)
+    earlier = cutoffs.raised_from
+    return CutoffsFirst(earlier.chosen_at, began, cutoffs.chosen_at) if earlier and earlier.chosen_at < began else None
 
 
 def _card_time(doc: dict) -> CardTime | None:

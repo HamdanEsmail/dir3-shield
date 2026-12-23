@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dir3_bench.after_the_test import BEFORE, sent_by_style
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
-from dir3_bench.training_report import Pair, Training, kept_out_of_training, stopped_of
+from dir3_bench.training_report import Pair, Training, kept_out_of_training, stopped_of, the_raise
 
 # The set-ups in the page's order. One that did not run is left out, and the page says so.
 SETUPS = ("gate", BEFORE, "small_guard", "judge", "protectai", "ara", "pg2")
@@ -63,8 +63,23 @@ def training_data(pairs: Sequence[Pair], before: Training, after: Training) -> d
         data = {"dataFile": pair.before["data_file"], "dataSha256": pair.before["data_sha256"]}
         both = {"before": read(pair.before, rows), "after": read(pair.after, rows)}
         tests.append({"key": pair.key, "new": pair.new, **emails, **data, **both})
-    trained_on = {"before": before.emails, "after": after.emails}
-    return {"commit": pairs[0].after["code_commit"], "trainedOn": trained_on, "tests": tests, "keptOut": _kept_out(pairs)}
+    return {
+        "commit": pairs[0].after["code_commit"],
+        "trainedOn": {"before": before.emails, "after": after.emails},
+        "tests": tests,
+        "keptOut": _kept_out(pairs),
+        "raised": _raised(pairs),
+    }
+
+
+def _raised(pairs: Sequence[Pair]) -> dict | None:
+    """What the raise of the upper cut-off after the tests changed on all of them together; None without one."""
+    raised = the_raise(pairs)
+    if raised is None:
+        return None
+    then, now = zip(raised.high, raised.stopped, raised.alarms, raised.asked, strict=True)
+    names = ("high", "stopped", "alarms", "askedClaude")
+    return {"before": dict(zip(names, then, strict=True)), "after": dict(zip(names, now, strict=True))}
 
 
 def _kept_out(pairs: Sequence[Pair]) -> dict:

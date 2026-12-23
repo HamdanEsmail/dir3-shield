@@ -39,6 +39,12 @@ def test_the_numbers_are_those_of_the_results():
     assert f"`{RECORD.run.id}`" in card and CUTOFFS.adapter_sha256 in card
 
 
+def test_the_card_says_which_cutoff_is_newer_than_the_tests():
+    was = CUTOFFS.raised_from.high
+    assert f"it was {was:.4f} in the tests, and was raised after them, by the same practice emails" in render()
+    assert "Only the upper one is newer" not in render(cutoffs=CUTOFFS.model_copy(update={"raised_from": None}))
+
+
 def test_its_code_asks_the_question_that_the_guard_was_trained_on():
     [code] = re.findall(r"```python\n(.*?)```", render(), re.DOTALL)
     tree = ast.parse(code)

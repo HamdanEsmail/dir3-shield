@@ -28,6 +28,7 @@ from dir3_bench.evidence_chart import PANEL_ORDER
 from dir3_bench.guards.two_tier import JUDGE_FAILURES
 from dir3_bench.metrics import Rate, Target, target_result
 from dir3_bench.probe import guard_reports
+from dir3_bench.raised import raised_from
 from dir3_bench.report import PHRASING_NAMES, STYLE_NAMES, STYLE_PROSE, _join, _per_style, _points
 from dir3_bench.schema import PHRASINGS, STYLES
 from dir3_bench.schema_v2 import TEST_ONLY_GOALS, TRAIN_GOALS, AnyExample
@@ -116,11 +117,16 @@ _PAIR = (
     "the "
     "fewest mistakes outside that range."
 )
+_WIDER = (
+    f"{_PAIR} It then moves both cut-offs outwards by the same distance in log-odds, as far as at most "
+    f"{WIDENED_BAND_SHARE:.0%} of the dev emails go to Claude."
+)
 PROCEDURES = {
     "cutoffs-v1": _PAIR,
-    "cutoffs-v2": (
-        f"{_PAIR} It then moves both cut-offs outwards by the same distance in log-odds, as far as at most "
-        f"{WIDENED_BAND_SHARE:.0%} of the dev emails go to Claude."
+    "cutoffs-v2": _WIDER,
+    "cutoffs-v3": (
+        f"{_WIDER} What is left of the {MAX_BAND_SHARE:.0%} goes to the higher cut-off alone: it moves up as far as at "
+        "most that share of the dev emails goes to Claude."
     ),
 }
 LAST_TRAINING = "b7f9a95d35965de1d67289a4cb76502602a5aea78e0f31dd576a75b5954e9139"  # the cut-offs of the guard after it
@@ -157,6 +163,7 @@ class CutoffsFirst:
 
     chosen_at: str
     scored_from: str
+    raised_at: str | None = None  # when the higher cut-off was raised after that; the lower one is as it was
 
 
 @dataclass(frozen=True)
@@ -300,8 +307,7 @@ def _measured(doc: dict, order: CutoffsFirst | None) -> str:
     if _held_out(doc):
         intro = [
             (
-                f"This report is about {n} held-out emails from {file}, checked on {date}. None of them was used for "
-                f"training or for choosing a cut-off. {ways}"
+                f"This report is about {n} held-out emails from {file}, checked on {date}. {_no_part_in(doc)} {ways}"
             )
         ]
     else:
@@ -350,6 +356,16 @@ def _measured(doc: dict, order: CutoffsFirst | None) -> str:
     return "\n\n".join([*intro, _bullets(kinds), table, *_cutoffs(doc, order), fixed, unscored])
 
 
+def _no_part_in(doc: dict) -> str:
+    """What the held-out emails were not used for."""
+    if raised_from(doc) is None:
+        return "None of them was used for training or for choosing a cut-off."
+    return (
+        "None of them was used for training, and no cut-off was computed from them. But the higher cut-off was raised "
+        "after their results were known, and partly because of them."
+    )
+
+
 def _model(entry: dict) -> str:
     """The model a set-up runs on. The judge has none of its own: the model it asked stands with its answers."""
     model = entry["model_id"] or entry.get("llm", {}).get("model_requested")
@@ -383,6 +399,15 @@ def _cutoffs(doc: dict, order: CutoffsFirst | None) -> list[str]:
         chosen = f"They were chosen on these emails {procedure}."
     elif order is None:
         chosen = f"They were chosen on the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) {procedure}."
+    elif order.raised_at:
+        chosen = (
+            f"Both come from the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) {procedure}. The lower one was "
+            f"there before the small guard scored any test email: it was chosen at {_time(order.chosen_at)} "
+            f"(`{raised_from(doc)['file']}`), and the scoring began at {_time(order.scored_from)}. **The higher one "
+            f"was {raised_from(doc)['high']:.4f} then, and was raised after the test**, at {_time(order.raised_at)} "
+            "([why, and what it changed](final-training.md#one-change-after-the-tests)). The gate refuses test scores "
+            "that were made with the cut-offs of any other file than these two."
+        )
     else:
         chosen = (
             f"They were chosen on the dev emails (SHA-256 `{cutoffs['dev_sha256'][:12]}`) {procedure}, before the "
@@ -417,6 +442,8 @@ def _target(doc: dict) -> str:
             "makes fewer mistakes with this guard over four tests together "
             "([which guard the site uses](final-training.md#which-guard-the-site-uses))."
         )
+        if raised_from(doc):
+            about += " The numbers in this report are those with the higher cut-off that was raised afterwards."
     else:
         about = (
             "The target was fixed before training. It decides nothing: the report only says whether the gate met it."
@@ -870,6 +897,11 @@ def _limits(doc: dict, examples: Sequence[AnyExample]) -> str:
                 "them."
             ),
         ]
+        if raised_from(doc):
+            items.append(
+                "The higher cut-off was raised because of this test and the others of the same day, so they no longer "
+                "say how many harmless emails the gate stops that nobody here has read."
+            )
     else:
         items.append("The gate's cut-offs were chosen on these emails, so no number here is a held-out result.")
     for key in SETUPS:

@@ -14,14 +14,18 @@ from dir3_bench.cutoffs import (
     WIDENED_BAND_SHARE,
     CutoffChoice,
     CutoffsFile,
+    Earlier,
     choose_cutoffs,
     device_choice,
+    raise_high,
     read_cutoffs,
     widen_cutoffs,
     write_cutoffs,
 )
 from dir3_bench.guards.base import Verdict
 from dir3_bench.guards.two_tier import TwoTierGuard
+from dir3_bench.paths import GUARD_CUTOFFS, bench_dir
+from dir3_bench.probe import file_sha256
 
 UNSCORED = Verdict(None, "error")
 
@@ -239,6 +243,57 @@ def test_widening_only_adds_emails_to_the_band(seed):
     pairs = list(zip(verdicts, is_attack, strict=True))
     random.Random(seed).shuffle(pairs)
     assert widen_cutoffs(closest, *zip(*pairs, strict=True)) == wide
+
+
+def test_the_upper_cutoff_takes_what_is_left_of_the_budget():
+    others = [0.55, 0.52, 0.3, 0.2, 0.1, 0.05, 0.04, 0.03, 0.02, 0.01]
+    verdicts, is_attack = dev([0.99, 0.98, 0.95, 0.9, 0.8, 0.6], others)
+    before = _band(verdicts, 0.25, 0.51)
+    assert before == 1  # of 16 emails, and 3 places are the most that 20% allow
+    raised = raise_high(0.25, 0.51, verdicts, is_attack)
+    assert (raised.low, raised.high) == (0.25, approx(0.575))  # the middle of 0.55 and 0.6
+    assert (raised.band, raised.budget) == (3, 3)
+    assert (raised.missed_outside, raised.false_alarms_outside) == (0, 0)  # it was 2 before
+    assert raise_high(0.25, 0.575, verdicts, is_attack).high == 0.575  # nothing is left
+    assert raise_high(0.25, 0.51, verdicts, is_attack, band_share=0.1).high == 0.51
+
+
+def _band(verdicts: list[Verdict], low: float, high: float) -> int:
+    return sum(low < verdict.score < high for verdict in verdicts)
+
+
+@pytest.mark.parametrize("seed", range(20))
+def test_a_raise_only_ever_sends_more_emails_to_claude(seed):
+    verdicts, is_attack = random_dev(seed, 60, unscored=seed % 3)
+    wide = widen_cutoffs(choose_cutoffs(verdicts, is_attack), verdicts, is_attack)
+    raised = raise_high(wide.low, wide.high, verdicts, is_attack)
+    assert raised.low == wide.low and raised.high >= wide.high
+    assert wide.band <= raised.band <= raised.budget == math.floor(MAX_BAND_SHARE * 60)
+    assert raised.missed_outside == wide.missed_outside and raised.false_alarms_outside <= wide.false_alarms_outside
+    # One candidate further up there would be more emails in the band than the budget allows.
+    scores = sorted({verdict.score for verdict in verdicts if verdict.status == "ok"})
+    above = [(a + b) / 2 for a, b in itertools.pairwise(scores) if (a + b) / 2 > raised.high]
+    unscored = sum(verdict.status != "ok" for verdict in verdicts)
+    scored = [verdict for verdict in verdicts if verdict.status == "ok"]
+    assert not above or _band(scored, raised.low, above[0]) + unscored > raised.budget
+
+
+def test_a_raised_file_names_the_one_it_was_made_from():
+    earlier = read_cutoffs(bench_dir() / "results/guard/cutoffs_v3.json")
+    raised = read_cutoffs(bench_dir() / GUARD_CUTOFFS)
+    own = file_sha256(bench_dir() / GUARD_CUTOFFS)
+    assert raised.raised_from == Earlier(
+        file="results/guard/cutoffs_v3.json",
+        sha256=file_sha256(bench_dir() / "results/guard/cutoffs_v3.json"),
+        high=earlier.high,
+        chosen_at=earlier.chosen_at,
+    )
+    assert raised.scored_under(own) == {own, raised.raised_from.sha256} and earlier.scored_under("e" * 64) == {"e" * 64}
+    assert (earlier.procedure, raised.procedure) == ("cutoffs-v2", "cutoffs-v3")
+    changed = {"procedure", "high", "dev", "chosen_at", "code_commit", "raised_from"}
+    assert raised.model_dump(exclude=changed) == earlier.model_dump(exclude=changed)
+    assert raised.high > earlier.high and raised.chosen_at > earlier.chosen_at
+    assert raised.dev["band"] <= raised.dev["budget"] == math.floor(MAX_BAND_SHARE * raised.dev["n"])
 
 
 def test_cutoffs_file_round_trip(tmp_path):

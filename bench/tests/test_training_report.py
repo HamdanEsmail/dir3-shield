@@ -4,19 +4,32 @@ import re
 from dataclasses import replace
 
 import pytest
-from evidence_fixtures import dev_doc, evidence_doc, evidence_rows
+from evidence_fixtures import EARLIER, dev_doc, earlier_doc, evidence_doc, evidence_rows, raised_doc
+from gate_files import ADAPTER, GateFiles
 
 from dir3_bench import cli, training_report
 from dir3_bench.adaption_run import DatasetInfo, RunInfo, RunRecord
 from dir3_bench.after_the_test import alarms
-from dir3_bench.commands.training import TESTS
+from dir3_bench.commands.training import TESTS, _then
+from dir3_bench.cutoffs import Earlier
 from dir3_bench.guard_prompt import prompt_sha256
 from dir3_bench.metrics import Rate
 from dir3_bench.paths import bench_dir
+from dir3_bench.probe import file_sha256
 from dir3_bench.schema_v2 import load_guard_examples, load_intents
 from dir3_bench.site_data import training_data
 from dir3_bench.tables import cell_rate
-from dir3_bench.training_report import TRICK_NAMES, After, Choice, Pair, Training, choice, readme_part, render_training
+from dir3_bench.training_report import (
+    TRICK_NAMES,
+    After,
+    Choice,
+    Pair,
+    Training,
+    choice,
+    readme_part,
+    render_training,
+    the_raise,
+)
 from dir3_bench.tricks_set import TEST_ONLY_TRICKS, TRAIN_TRICKS
 
 ROWS = evidence_rows()
@@ -123,12 +136,91 @@ def test_the_rule_for_the_site_was_fixed_beforehand():
         assert Choice(on_target, mistakes, asked).new_guard == new_guard
 
 
+def with_a_raise() -> list[Pair]:
+    """Two tests of a guard whose upper cut-off was raised after it had read them."""
+    before = evidence_doc()
+    before["cutoffs"]["sha256"] = "b" * 64
+    return [pair(before=before, after=raised_doc()), replace(tricks(), before=before, after=raised_doc())]
+
+
+def test_the_rule_goes_by_the_cutoffs_that_the_tests_were_read_with():
+    gate = earlier_doc()["guards"]["gate"]
+    mistakes = 225 - cell_rate(gate, "attack").hits + alarms(gate)
+    found = choice(with_a_raise())
+    assert found.mistakes[1] == 2 * mistakes and found.asked[1] == 2 * gate["gate"]["escalated"]
+    assert found.on_target == gate["target_result"]["met"]
+    now = evidence_doc()["guards"]["gate"]
+    assert (found.mistakes[1], found.asked[1]) != (2 * (225 - cell_rate(now, "attack").hits + alarms(now)), 114)
+
+
+def test_the_change_after_the_tests_has_a_section_of_its_own():
+    after = replace(THEN, raised="2026-12-23T04:50:00Z")
+    text, then, now = render(with_a_raise(), then=after), earlier_doc()["guards"], evidence_doc()["guards"]["gate"]
+    rows = table(text, "One change after the tests")
+    gates = (then["gate"], now)
+    stopped, wrong = [cell_rate(gate, "attack").hits for gate in gates], [alarms(gate) for gate in gates]
+    main = [f"{n} of 225" for n in (*stopped, *wrong)]
+    assert [row[0] for row in rows] == ["Main test", "New tricks", "All together"]
+    assert rows[0][1:5] == rows[1][1:5] == main
+    assert rows[2][1:5] == [f"{2 * int(cell.split()[0])} of 450" for cell in main]
+
+    alone = [then["small_guard"]["verdicts"][row.id]["score"] for row in ROWS if row.label != "attack"]
+    alone = sorted(score for score in alone if score is not None and score >= EARLIER["high"])
+    assert the_raise(with_a_raise()).alone == tuple(sorted(2 * alone))
+    assert f"the upper cut-off went from 0.4000 to 0.8000. Of the {2 * wrong[0]} harmless emails that Dir3 had" in text
+    assert f"had stopped {2 * len(alone)} by itself, with scores from 0.45 to 0.97." in text
+    assert "it is no proof for new ones" in text and "they no longer say how many harmless" in text
+    assert "3. 03:10: the cut-offs were chosen on practice emails (`results/guard/cutoffs_earlier.json`)." in text
+    assert "5. 04:50: after the tests, the upper cut-off was raised (`results/guard/cutoffs_v2.json`; [why](#" in text
+    with pytest.raises(ValueError, match="did not come in the order"):
+        render(with_a_raise(), then=replace(THEN, raised="2026-12-23T03:11:00Z"))
+
+    short = readme_part(with_a_raise(), BEFORE, AFTER, "docs/final-training.md")
+    assert f"stops {2 * wrong[1]} of 450 harmless emails by mistake where it was {2 * wrong[0]}" in short
+    assert "(docs/final-training.md#one-change-after-the-tests)" in short
+    raised = training_data(with_a_raise(), BEFORE, AFTER)["raised"]
+    assert raised["before"] | {"high": 0.4, "alarms": 2 * wrong[0]} == raised["before"]
+    assert raised["after"] == {
+        "high": 0.8,
+        "stopped": 2 * stopped[1],
+        "alarms": 2 * wrong[1],
+        "askedClaude": 2 * now["gate"]["escalated"],
+    }
+
+
+def test_without_a_raise_nothing_is_said_about_one():
+    assert "One change after" not in render() and "One thing was changed" not in render()
+    assert "One thing" not in readme_part([pair(), tricks()], BEFORE, AFTER, "docs/final-training.md")
+    assert training_data([pair(), tricks()], BEFORE, AFTER)["raised"] is None
+
+
+def test_the_times_come_from_the_cutoffs_that_were_there(tmp_path, monkeypatch):
+    monkeypatch.setenv("DIR3_BENCH_DIR", str(tmp_path))
+    files = GateFiles(tmp_path)
+
+    def pairs(sha256: str) -> list[Pair]:
+        doc = after_doc()
+        doc["cutoffs"] |= {"file": "results/guard/cutoffs_v2.json", "sha256": sha256}
+        return [pair(after=doc)]
+
+    earlier = file_sha256(files.write_cutoffs(0.3, 0.4))
+    files.add_score("a test email", 0.9)
+    assert _then(pairs(earlier), ADAPTER) == After("2026-12-22T03:00:00Z", "2026-12-22T04:00:00Z")
+    source = Earlier(file="earlier.json", sha256=earlier, high=0.4, chosen_at="2026-12-22T03:00:00Z")
+    raised = file_sha256(files.write_cutoffs(0.3, 0.8, raised_from=source, chosen_at="2026-12-22T06:00:00Z"))
+    then = After("2026-12-22T03:00:00Z", "2026-12-22T04:00:00Z", raised="2026-12-22T06:00:00Z")
+    assert _then(pairs(raised), ADAPTER) == then
+    files.write_cutoffs(0.3, 0.8)
+    with pytest.raises(ValueError, match="read a test with other cut-offs"):
+        _then(pairs(raised), ADAPTER)
+
+
 def test_the_report_says_which_guard_the_rule_picks():
     better, worse = after_doc(), after_doc()
     better["guards"]["gate"]["target_result"]["met"] = True
     worse["guards"]["gate"]["target_result"]["met"] = False
-    assert "it meets the target. So the site uses **the guard after the last" in render([pair(after=better), tricks()])
-    assert "it misses the target. So the site uses **the guard before the" in render([pair(after=worse), tricks()])
+    assert "it met the target. So the site uses **the guard after the last" in render([pair(after=better), tricks()])
+    assert "it missed the target. So the site uses **the guard before the" in render([pair(after=worse), tricks()])
 
 
 def test_the_readme_has_the_same_numbers_in_short():
@@ -138,7 +230,7 @@ def test_the_readme_has_the_same_numbers_in_short():
     assert row.split(" | ", 1)[1] == same.split(" | ", 1)[1]
     assert "on 1,690 emails instead of 1,190" in short and "](docs/final-training.md)" in short
     made, makes = choice([pair(), tricks()]).mistakes
-    assert f"It makes {makes} instead of {made}, " in short
+    assert f"It made {makes} instead of {made}, " in short
 
 
 def test_the_rows_of_the_training_add_up():

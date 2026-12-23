@@ -181,6 +181,7 @@ print(score("Invoice", "Please find the invoice attached."))'''
                 f"Dir3 lets an email pass below {cutoffs.low:.4f}, stops it from {cutoffs.high:.4f} on, and asks Claude "
                 f"in between. When nobody can be asked, it uses one cut-off, {cutoffs.on_device:.4f}. They were fixed on "
                 f"{cutoffs.dev['n']} practice emails before the guard read a test, and they stand in `cutoffs.json`."
+                f"{_raised(cutoffs)}"
             ),
             (
                 "The numbers above were measured in full precision (float32), which takes about 12 GB of memory and four "
@@ -190,6 +191,16 @@ print(score("Invoice", "Please find the invoice attached."))'''
                 "reads long emails in parts."
             ),
         ]
+    )
+
+
+def _raised(cutoffs: CutoffsFile) -> str:
+    if cutoffs.raised_from is None:
+        return ""
+    return (
+        f" Only the upper one is newer: it was {cutoffs.raised_from.high:.4f} in the tests, and was raised after them, "
+        "by the same practice emails, so that the guard asks more often before it stops a harmless email "
+        f"([why, and what it changed]({REPOSITORY}/blob/main/docs/final-training.md#one-change-after-the-tests))."
     )
 
 

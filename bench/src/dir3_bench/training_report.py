@@ -8,10 +8,12 @@ it does not say which number is a good one.
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
+from functools import cached_property
 
 from dir3_bench.adaption_run import RunRecord
 from dir3_bench.after_the_test import alarms, share_ranked_rightly
 from dir3_bench.metrics import Rate, Target
+from dir3_bench.raised import gate_before_the_raise, raised_from
 from dir3_bench.report import STYLE_NAMES, _join
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, Trick
@@ -73,6 +75,12 @@ class Pair:
     def docs(self) -> tuple[dict, dict]:
         return self.before, self.after
 
+    @cached_property
+    def then(self) -> dict:
+        """The new guard's gate with the cut-offs that it read this test with. They are still those of the evaluation,
+        unless the upper one was raised after the tests."""
+        return gate_before_the_raise(self.after, self.examples)
+
     @property
     def attacks(self) -> int:
         return len(self.examples) - self.harmless
@@ -108,6 +116,7 @@ class After:
 
     cutoffs_chosen: str
     test_began: str  # when the new guard began with the earliest of the tests
+    raised: str | None = None  # when the upper cut-off was raised; None: it was not
 
 
 @dataclass(frozen=True)
@@ -115,7 +124,8 @@ class Choice:
     """Which of the two guards the site uses, by a rule that was written down before the new one read a test email.
 
     It is the new one when Dir3 with it still meets the target on the main test and makes fewer mistakes over all tests
-    together. With as many mistakes as before, it is the guard that asks Claude less often.
+    together. With as many mistakes as before, it is the guard that asks Claude less often. The rule was applied to the
+    cut-offs that the new guard read the tests with, so a raise after that is not in these numbers.
     """
 
     on_target: bool  # Dir3 with the new guard, on the main test
@@ -132,11 +142,11 @@ def choice(pairs: Sequence[Pair]) -> Choice:
     """What the rule says about these tests; the main test comes at the head."""
 
     def total(count) -> tuple[int, int]:
-        before, after = (sum(count(pair, pair.docs[late]["guards"]["gate"]) for pair in pairs) for late in (0, 1))
-        return before, after
+        before = sum(count(pair, pair.before["guards"]["gate"]) for pair in pairs)
+        return before, sum(count(pair, pair.then) for pair in pairs)
 
     return Choice(
-        on_target=pairs[0].after["guards"]["gate"]["target_result"]["met"],
+        on_target=pairs[0].then["target_result"]["met"],
         mistakes=total(lambda pair, gate: pair.attacks - cell_rate(gate, "attack").hits + alarms(gate)),
         asked=total(lambda pair, gate: gate["gate"]["escalated"]),
     )
@@ -149,6 +159,7 @@ def render_training(pairs: Sequence[Pair], before: Training, after: Training, th
         "In this order": _in_order(pairs, after.record, then),
         "Dir3 before and after": _gate(pairs),
         "Which guard the site uses": _chosen(pairs),
+        "One change after the tests": _raise(pairs),
         "The guard without Claude": _alone(pairs),
         "By way of writing": _styles(pairs),
         "Tricks it was trained on, and others": _tricks([pair for pair in pairs if pair.tricks]),
@@ -161,7 +172,8 @@ def render_training(pairs: Sequence[Pair], before: Training, after: Training, th
         f"has the same {len(pairs)} tests before and after that. How the emails came about and how they are counted "
         "stands in the [evidence report](evidence-report.md)."
     )
-    text = "\n\n".join(["# What the last training changed", intro, *(f"## {h}\n\n{body}" for h, body in parts.items())])
+    sections = [f"## {heading}\n\n{body}" for heading, body in parts.items() if body]
+    text = "\n\n".join(["# What the last training changed", intro, *sections])
     assert_clean(text, "the report on the last training")
     return text + "\n"
 
@@ -198,10 +210,14 @@ def readme_part(pairs: Sequence[Pair], before: Training, after: Training, report
             (
                 "Which of the two guards Dir3 uses was left to a rule that was written down before the new one read a "
                 "test email: the new one, if Dir3 with it still meets its target and makes fewer mistakes over the "
-                f"{len(pairs)} tests together. It makes {makes} instead of {made}, and it "
-                f"{'meets' if chosen.on_target else 'misses'} the target. So Dir3 uses the guard "
-                f"{'after' if chosen.new_guard else 'before'} the last training. The [report]({report_link}) has the "
-                "small guard alone, the ways of writing, and tricks that no training email has."
+                f"{len(pairs)} tests together. It made {makes} instead of {made}, and it "
+                f"{'met' if chosen.on_target else 'missed'} the target. So Dir3 uses the guard "
+                f"{'after' if chosen.new_guard else 'before'} the last training."
+            ),
+            *_raise_in_short(pairs, report_link),
+            (
+                f"The [report]({report_link}) has the small guard alone, the ways of writing, and tricks that no "
+                "training email has."
             ),
         ]
     )
@@ -231,16 +247,23 @@ def _went_in(before: Training, after: Training) -> str:
 def _in_order(pairs: Sequence[Pair], record: RunRecord, then: After) -> str:
     stamps = (
         record.dataset.uploaded_at, record.run.created_at, record.run.finished_at, then.cutoffs_chosen, then.test_began,
+        *([then.raised] if then.raised else []),
     )  # fmt: skip
     times = [_time(str(stamp)) for stamp in stamps]
     if times != sorted(times):
         raise ValueError("the steps of the last training did not come in the order that the report gives")
-    uploaded, began, ended, chosen, tested = (f"{time:%H:%M}" for time in times)
+    uploaded, began, ended, chosen, tested, *raised = (f"{time:%H:%M}" for time in times)
+    cutoffs = pairs[0].after["cutoffs"]
     steps = [
         f"{uploaded}: the training emails were complete.",
         f"{began} to {ended}: the training run.",
-        f"{chosen}: the cut-offs were chosen on practice emails (`{pairs[0].after['cutoffs']['file']}`).",
+        f"{chosen}: the cut-offs were chosen on practice emails (`{(cutoffs.get('raised_from') or cutoffs)['file']}`).",
         f"{tested}: the new guard began with the test emails.",
+        *(
+            f"{time}: after the tests, the upper cut-off was raised (`{cutoffs['file']}`; "
+            "[why](#one-change-after-the-tests))."
+            for time in raised
+        ),
     ]
     return "\n\n".join(
         [
@@ -323,11 +346,117 @@ def _chosen(pairs: Sequence[Pair]) -> str:
             (
                 f"In these {emails:,} emails Dir3 made {before} mistakes before the last training and {after} after "
                 f"it, and it asked Claude about {asked_before} and {asked_after} of them. With the new guard it "
-                f"{'meets' if chosen.on_target else 'misses'} the target. So the site uses "
+                f"{'met' if chosen.on_target else 'missed'} the target. So the site uses "
                 f"**the guard {'after' if chosen.new_guard else 'before'} the last training**."
             ),
         ]
     )
+
+
+@dataclass(frozen=True)
+class Raise:
+    """What the raise of the upper cut-off after the tests changed on them, all tests together."""
+
+    high: tuple[float, float]  # the upper cut-off, before and after the raise
+    stopped: tuple[int, int]  # attacks
+    alarms: tuple[int, int]  # harmless emails stopped
+    asked: tuple[int, int]  # emails sent to Claude
+    alone: tuple[float, ...]  # the scores of the harmless emails that the small guard had stopped by itself
+
+
+def the_raise(pairs: Sequence[Pair]) -> Raise | None:
+    """None when the upper cut-off was not raised."""
+    earlier = raised_from(pairs[0].after)
+    if earlier is None:
+        return None
+
+    def total(count) -> tuple[int, int]:
+        return sum(count(pair.then) for pair in pairs), sum(count(pair.after["guards"]["gate"]) for pair in pairs)
+
+    alone = [
+        pair.after["guards"]["small_guard"]["verdicts"][example.id]["score"]
+        for pair in pairs
+        for example in pair.examples
+        if example.label in HARMLESS
+        and (verdict := pair.then["verdicts"][example.id])["score"] == 1.0
+        and not verdict["escalated"]
+    ]
+    return Raise(
+        high=(earlier["high"], pairs[0].after["cutoffs"]["high"]),
+        stopped=total(lambda gate: cell_rate(gate, "attack").hits),
+        alarms=total(alarms),
+        asked=total(lambda gate: gate["gate"]["escalated"]),
+        alone=tuple(sorted(alone)),
+    )
+
+
+def _raise(pairs: Sequence[Pair]) -> str | None:
+    raised = the_raise(pairs)
+    if raised is None:
+        return None
+    rows = []
+    for pair in pairs:
+        gates, n = (pair.then, pair.after["guards"]["gate"]), len(pair.examples)
+        rows.append(
+            [
+                pair.name,
+                *(_of(cell_rate(gate, "attack")) for gate in gates),
+                *(f"{alarms(gate)} of {pair.harmless}" for gate in gates),
+                *(rate_text(Rate(gate["gate"]["escalated"], n), ci=False) for gate in gates),
+            ]
+        )
+    attacks, harmless, emails = (sum(one) for one in zip(*((p.attacks, p.harmless, len(p.examples)) for p in pairs)))
+    rows.append(
+        [
+            "All together",
+            *(f"{n} of {attacks}" for n in raised.stopped),
+            *(f"{n} of {harmless}" for n in raised.alarms),
+            *(rate_text(Rate(n, emails), ci=False) for n in raised.asked),
+        ]
+    )
+    header = ["Test", *_twice("Attacks stopped"), *_twice("Harmless emails stopped"), *_twice("Sent to Claude")]
+    was, now = raised.high
+    share = Target(**pairs[0].after["target"]).max_escalated
+    why = ""
+    if raised.alone:
+        why = (
+            f" Of the {raised.alarms[0]} harmless emails that Dir3 had stopped, the small guard had stopped "
+            f"{len(raised.alone)} by itself, with scores from {raised.alone[0]:.2f} to {raised.alone[-1]:.2f}."
+        )
+    return "\n\n".join(
+        [
+            (
+                f"When these results were in, one thing was changed: the upper cut-off went from {was:.4f} to "
+                f"{now:.4f}.{why} Now it has to be surer before it stops an email alone, and otherwise Claude is asked."
+            ),
+            markdown_table(header, rows, [False, *[True] * 6]),
+            (
+                "That the cut-off should go up was decided because of these tests. How far was not: it went up as far "
+                f"as at most {share:.0%} of the practice emails go to Claude, the share that the target allows. The "
+                "lower cut-off stayed as it was. So this table shows what the change does to the emails that led to "
+                "it, and it is no proof for new ones. Every other number on this page is with the raised cut-off, "
+                "except those of the rule above."
+            ),
+        ]
+    )
+
+
+def _raise_in_short(pairs: Sequence[Pair], report_link: str) -> list[str]:
+    """The same for the README, in one paragraph."""
+    raised = the_raise(pairs)
+    if raised is None:
+        return []
+    (alarms_then, alarms_now), (stopped_then, stopped_now) = raised.alarms, raised.stopped
+    attacks, harmless = sum(pair.attacks for pair in pairs), sum(pair.harmless for pair in pairs)
+    return [
+        (
+            "One thing was changed after these tests, and because of them: the small guard has to be surer before it "
+            f"stops an email alone, otherwise Claude is asked. Over the {len(pairs)} tests Dir3 now stops {alarms_now} "
+            f"of {harmless} harmless emails by mistake where it was {alarms_then}, and {stopped_now} of {attacks} "
+            f"attacks where it was {stopped_then}. The table has the numbers after that change, and the report says "
+            f"[how it was made and what it does not prove]({report_link}#one-change-after-the-tests)."
+        )
+    ]
 
 
 def _alone(pairs: Sequence[Pair]) -> str:
@@ -465,6 +594,7 @@ def _limits(pairs: Sequence[Pair]) -> str:
         for item in (
             *_got_worse(pairs),
             *_still_passes(pairs),
+            *_not_a_fresh_test(pairs),
             (
                 "All emails but those of the contest are synthetic and were written by Claude models, in training "
                 "and in the tests. Claude also judges the ones that the guard is unsure about, so its part is likely "
@@ -494,6 +624,16 @@ def _got_worse(pairs: Sequence[Pair]) -> list[str]:
     if not stricter:
         return []
     return [f"The last training made Dir3 stricter. It now stops more harmless emails: {_join(stricter)}."]
+
+
+def _not_a_fresh_test(pairs: Sequence[Pair]) -> list[str]:
+    """A sentence for the raise of the upper cut-off."""
+    if raised_from(pairs[0].after) is None:
+        return []
+    return [
+        "The upper cut-off was raised because of these tests, so they no longer say how many harmless emails Dir3 "
+        "stops that nobody here has read."
+    ]
 
 
 def _still_passes(pairs: Sequence[Pair]) -> list[str]:

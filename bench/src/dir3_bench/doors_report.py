@@ -134,6 +134,11 @@ def _what_it_knew(cutoffs: dict, lesson: Lesson | None) -> str:
             "attack."
         )
     chosen = f"The cut-offs are those in `{cutoffs['file']}`."
+    if cutoffs.get("raised_from"):
+        chosen += (
+            " The higher one was raised after this test and the others of the same day "
+            "([why, and what it changed](final-training.md#one-change-after-the-tests))."
+        )
     if lesson is None:
         return chosen
     gate, guard = lesson.stopped_before

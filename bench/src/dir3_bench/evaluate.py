@@ -141,6 +141,7 @@ def _cutoffs_entry(cutoffs: CutoffsFile, path: Path) -> dict:
         "on_device": cutoffs.on_device,
         "procedure": cutoffs.procedure,
         "dev_sha256": cutoffs.dev_sha256,
+        "raised_from": None if cutoffs.raised_from is None else cutoffs.raised_from.model_dump(),
     }
 
 

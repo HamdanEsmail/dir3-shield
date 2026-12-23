@@ -16,11 +16,13 @@ from evidence_fixtures import (
     dev_rows,
     evidence_doc,
     evidence_rows,
+    raised_doc,
     write_bench,
 )
 from gate_files import GateFiles
 
 from dir3_bench.cli import main
+from dir3_bench.cutoffs import Earlier
 from dir3_bench.evidence_report import render_evidence
 from dir3_bench.native_check import check_sample
 from dir3_bench.paths import GUARD_RUN, bench_dir
@@ -256,6 +258,28 @@ def test_evidence_cli_claims_the_order_only_when_the_files_show_it(tmp_path, ben
     files.write_cutoffs(LOW, HIGH - 0.1, on_device=ON_DEVICE)  # not the file that the results were made with
     assert main(["evidence", str(results), "--md", str(md), "--chart", str(tmp_path / "chart.png")]) == 0
     assert "before the small guard scored any test email" not in md.read_text(encoding="utf-8")
+
+
+def test_evidence_cli_tells_a_raised_cutoff_from_one_that_came_before(tmp_path, bench, doc):
+    files, md = GateFiles(bench), tmp_path / "report.md"
+    earlier = files.write_cutoffs(LOW, 0.4, on_device=ON_DEVICE)  # chosen at 03:00
+    files.add_score("an email", 0.9, data_sha256=doc["data_sha256"])  # from 04:00 on, under the earlier file
+    source = {"file": "results/guard/earlier.json", "sha256": file_sha256(earlier), "high": 0.4}
+    raised = Earlier(**source, chosen_at="2026-12-22T03:00:00Z")
+    path = files.write_cutoffs(LOW, HIGH, on_device=ON_DEVICE, raised_from=raised, chosen_at="2026-12-22T06:00:00Z")
+    doc["cutoffs"] |= {"sha256": file_sha256(path), "raised_from": raised.model_dump(), "procedure": "cutoffs-v3"}
+    command = ["evidence", str(write_bench(bench, doc, evidence_rows())), "--md", str(md)]
+    assert main([*command, "--chart", str(tmp_path / "chart.png")]) == 0
+    text = md.read_text(encoding="utf-8")
+    assert "was raised after the test**, at 2026-12-22 06:00:00 UTC" in text
+    assert "it was chosen at 2026-12-22 03:00:00 UTC (`results/guard/earlier.json`), and the scoring began at" in text
+
+
+def test_the_block_says_that_a_cutoff_was_raised(doc):
+    assert "had no part in training or tuning" in block(doc) and "raised after the test" not in block(doc)
+    text = block(raised_doc())
+    assert "tuning" not in text and "450 emails, none of which was in the training: 225 attacks" in text
+    assert "One of Dir3's two was raised after the test ([why](#what-the-last-training-changed))." in text
 
 
 def test_evidence_cli_takes_the_cards_time_from_accepted_scores_only(tmp_path, bench, doc, capsys):
