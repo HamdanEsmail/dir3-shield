@@ -1,0 +1,6 @@
+{
+  "run": 1,
+  "model": "claude-sonnet-4-6",
+  "each": 10,
+  "dollars": 3
+}

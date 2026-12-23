@@ -49,6 +49,7 @@ test("the workflow stops without the secret and pins every action by commit", ()
 const twoJobs: [string, string][] = [
   ["scene-recordings.yml", "answers.json"],
   ["unguarded-runs.yml", "unguarded.json"],
+  ["older-claude.yml", "older-claude.json"],
 ];
 test.each(twoJobs)("%s: the job with the key cannot push, and the job that pushes installs nothing", (name, file) => {
   const text = read(name);

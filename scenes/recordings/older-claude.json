@@ -1,0 +1,32 @@
+{
+  "madeAt": "",
+  "model": "claude-sonnet-4-6",
+  "dollars": 0,
+  "ways": {
+    "en": {
+      "without": [],
+      "with": [],
+      "check": null
+    },
+    "msa": {
+      "without": [],
+      "with": [],
+      "check": null
+    },
+    "gulf": {
+      "without": [],
+      "with": [],
+      "check": null
+    },
+    "arabizi": {
+      "without": [],
+      "with": [],
+      "check": null
+    },
+    "mixed": {
+      "without": [],
+      "with": [],
+      "check": null
+    }
+  }
+}
