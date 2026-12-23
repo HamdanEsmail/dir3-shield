@@ -124,6 +124,7 @@ def test_the_rule_for_the_site_was_fixed_beforehand():
     let_through = 225 - cell_rate(gate, "attack").hits
     stopped = cell_rate(gate, "hard_clean").hits + cell_rate(gate, "clean").hits
     found = choice([pair(), tricks()])
+    assert (found.missed, found.alarms) == ((2 * let_through, 0), (2 * stopped, 0))
     assert found.mistakes == (2 * (let_through + stopped), 0) and found.asked == (2 * gate["gate"]["escalated"], 18)
     assert f"In these 900 emails Dir3 made {found.mistakes[0]} mistakes before" in render()
 
@@ -134,7 +135,8 @@ def test_the_rule_for_the_site_was_fixed_beforehand():
         (True, (9, 10), (50, 10), False),
         (False, (9, 1), (50, 10), False),
     ):
-        assert Choice(on_target, mistakes, asked).new_guard == new_guard
+        assert Choice(on_target, missed=mistakes, alarms=(0, 0), asked=asked).new_guard == new_guard
+        assert Choice(on_target, missed=(0, 0), alarms=mistakes, asked=asked).new_guard == new_guard
 
 
 def with_a_raise() -> list[Pair]:
@@ -260,10 +262,15 @@ def test_the_readme_has_the_same_numbers_in_short():
     short, whole = readme_part([pair(), tricks()], BEFORE, AFTER, "docs/final-training.md"), render()
     [row] = [line for line in short.splitlines() if line.startswith("| **Main test**: open orders |")]
     [same] = [line for line in whole.split("## Which guard")[0].splitlines() if line.startswith("| Main test |")]
-    assert row.split(" | ", 1)[1] == same.split(" | ", 1)[1]
-    assert "on 1,690 emails instead of 1,190" in short and "](docs/final-training.md)" in short
-    made, makes = choice([pair(), tricks()]).mistakes
-    assert f"It made {makes} instead of {made}, " in short
+    cells = [cell.split("/")[0].split(" of ")[0] for cell in same.strip("| ").split(" | ")[1:]]
+    now = [f"{cells[i]} → **{cells[i + 1]}** of {of}" for i, of in ((0, 225), (2, 225), (4, 450))]
+    assert row.strip("| ").split(" | ")[1:] == now
+    assert "with 500 new emails (1,690 in all)" in short and "](docs/final-training.md)" in short
+    chosen = choice([pair(), tricks()])
+    (made, makes), (missed, misses), (wrong, still) = chosen.mistakes, chosen.missed, chosen.alarms
+    assert (made, makes) == (missed + wrong, misses + still)
+    assert f"it made {makes} mistakes instead of {made}: {misses} attacks missed and {still} harmless emails" in short
+    assert f"stopped, where it had been {missed} and {wrong}. So Dir3 uses" in short
 
 
 def test_the_rows_of_the_training_add_up():
@@ -368,8 +375,8 @@ def test_the_readme_says_what_claude_alone_would_stop_only_when_it_is_less():
     judge = evidence_doc()["guards"]["judge"]
     stopped, wrong = 2 * cell_rate(judge, "attack").hits, 2 * alarms(judge)
     said = (
-        f"Asked about every one of the 900 emails, it stops {stopped} of the 450 attacks and {wrong} of the harmless "
-        "emails. Dir3 stops 450 and 0, and it asks Claude about 18 of them"
+        f"Asked about every one of the 900 test emails, it stops {stopped} of the 450 attacks and {wrong} of the "
+        "harmless emails. Dir3 stops 450 and 0, and it asks Claude about 18 of them"
     )
     assert said in readme_part([pair(), tricks()], BEFORE, AFTER, "report.md")
     worse = after_doc()

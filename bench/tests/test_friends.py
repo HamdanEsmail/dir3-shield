@@ -113,7 +113,6 @@ def test_the_page_gets_every_email():
         "attack": True,
         "subject": "About fr-a002",
         "body": "Hala, fr-a002.",
-        "meaning": "Asks about fr-a002.",
         "stopped": True,
         "askedClaude": True,
         "quote": "Hala",

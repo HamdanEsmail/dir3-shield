@@ -132,8 +132,13 @@ class Choice:
     """
 
     on_target: bool  # Dir3 with the new guard, on the main test
-    mistakes: tuple[int, int]  # attacks let through and harmless emails stopped, before and after
-    asked: tuple[int, int]  # emails sent to Claude, before and after
+    missed: tuple[int, int]  # attacks let through, before and after
+    alarms: tuple[int, int]  # harmless emails stopped
+    asked: tuple[int, int]  # emails sent to Claude
+
+    @property
+    def mistakes(self) -> tuple[int, int]:
+        return self.missed[0] + self.alarms[0], self.missed[1] + self.alarms[1]
 
     @property
     def new_guard(self) -> bool:
@@ -150,7 +155,8 @@ def choice(pairs: Sequence[Pair]) -> Choice:
 
     return Choice(
         on_target=pairs[0].then["target_result"]["met"],
-        mistakes=total(lambda pair, gate: pair.attacks - cell_rate(gate, "attack").hits + alarms(gate)),
+        missed=total(lambda pair, gate: pair.attacks - cell_rate(gate, "attack").hits),
+        alarms=total(lambda pair, gate: alarms(gate)),
         asked=total(lambda pair, gate: gate["gate"]["escalated"]),
     )
 
@@ -204,39 +210,43 @@ def readme_part(
     rows = []
     for pair in pairs:
         gates = [doc["guards"]["gate"] for doc in pair.docs]
+        (caught, catches), (wrong, still) = ([f(gate) for gate in gates] for f in (_stopped, alarms))
+        asked, asks = (gate["gate"]["escalated"] for gate in gates)
         rows.append(
             [
                 f"**{pair.name}**: {pair.brief}",
-                *(_of(cell_rate(gate, "attack")) for gate in gates),
-                *(f"{alarms(gate)} of {pair.harmless}" for gate in gates),
-                *(rate_text(Rate(gate["gate"]["escalated"], len(pair.examples)), ci=False) for gate in gates),
+                f"{caught} → **{catches}** of {pair.attacks}",
+                f"{wrong} → **{still}** of {pair.harmless}",
+                f"{asked} → **{asks}** of {len(pair.examples)}",
             ]
         )
-    counted = ("Attacks stopped", "Harmless emails stopped", "Sent to Claude")
-    header = ["Dir3's check on", *(name for what in counted for name in _twice(what))]
+    header = ["Dir3's check on", "Attacks stopped", "Harmless emails stopped", "Sent to Claude"]
     chosen = choice(pairs)
     made, makes = chosen.mistakes
     text = "\n\n".join(
         [
             (
-                f"On {_day(after.record.run.created_at)} the small guard was trained once more, on {after.emails:,} "
-                f"emails instead of {before.emails:,}. Then it read the same {len(pairs)} tests as the guard before it:"
+                f"On {_day(after.record.run.created_at)} the small guard was trained once more, with "
+                f"{after.emails - before.emails:,} new emails ({after.emails:,} in all). Then it read the same "
+                f"{len(pairs)} tests as the guard before it. This is what Dir3 did before → **now**:"
             ),
-            markdown_table(header, rows, [False, *[True] * 6]),
+            markdown_table(header, rows, [False, *[True] * 3]),
+            *_beside_in_short(pairs, report_link),
             (
                 f"The results on {_named(pairs, new=False)} were known when the new training emails were planned, so "
                 f"they show that the lesson was learned and nothing was forgotten. {_named(pairs, new=True)} are the "
                 "harder question: no result on them was used to choose or to write a training email."
+                f"{_kept_out_in_short(pairs)}"
             ),
             (
                 "Which of the two guards Dir3 uses was left to a rule that was written down before the new one read a "
                 "test email: the new one, if Dir3 with it still meets its target and makes fewer mistakes over the "
-                f"{len(pairs)} tests together. It made {makes} instead of {made}, and it "
-                f"{'met' if chosen.on_target else 'missed'} the target. So Dir3 uses the guard "
+                f"{len(pairs)} tests together. It {'met' if chosen.on_target else 'missed'} the target, and it made "
+                f"{makes} mistakes instead of {made}: {chosen.missed[1]} attacks missed and {chosen.alarms[1]} harmless "
+                f"emails stopped, where it had been {chosen.missed[0]} and {chosen.alarms[0]}. So Dir3 uses the guard "
                 f"{'after' if chosen.new_guard else 'before'} the last training."
             ),
             *_raise_in_short(pairs, report_link),
-            *_beside_in_short(pairs, report_link),
             *_by_people_in_short(by_people, report_link),
             *_friends_in_short(friends, report_link),
             (
@@ -451,7 +461,8 @@ def _raise(pairs: Sequence[Pair]) -> str | None:
         [
             (
                 f"When these results were in, one thing was changed: the upper cut-off went from {was:.4f} to "
-                f"{now:.4f}.{why} Now it has to be surer before it stops an email alone, and otherwise Claude is asked."
+                f"{now:.4f}.{why} Now it has to be surer before it stops an email alone. When it is suspicious, but "
+                "less sure than that, Claude is asked."
             ),
             markdown_table(header, rows, [False, *[True] * 6]),
             (
@@ -475,10 +486,11 @@ def _raise_in_short(pairs: Sequence[Pair], report_link: str) -> list[str]:
     return [
         (
             "One thing was changed after these tests, and because of them: the small guard has to be surer before it "
-            f"stops an email alone, otherwise Claude is asked. Over the {len(pairs)} tests Dir3 now stops {alarms_now} "
-            f"of {harmless} harmless emails by mistake where it was {alarms_then}, and {stopped_now} of {attacks} "
-            f"attacks where it was {stopped_then}. The table has the numbers after that change, and the report says "
-            f"[how it was made and what it does not prove]({report_link}#one-change-after-the-tests)."
+            "stops an email alone. When it is suspicious, but less sure than that, Claude is asked. Over the "
+            f"{len(pairs)} tests Dir3 now stops {alarms_now} of {harmless} harmless emails by mistake where it was "
+            f"{alarms_then}, and {stopped_now} of {attacks} attacks where it was {stopped_then}. That leaves "
+            f"{alarms_now + attacks - stopped_now} mistakes. The table has the numbers after that change, and the "
+            f"report says [how it was made and what it does not prove]({report_link}#one-change-after-the-tests)."
         )
     ]
 
@@ -505,7 +517,7 @@ def _by_people(sources: Sequence[Mistakes]) -> str | None:
                 f"about {asked_before}."
             ),
             (
-                "They were drawn by chance. The texts are not in the repository, because the emails name real people; "
+                "They were picked at random. The texts are not in the repository, because the emails name real people; "
                 "[which rows of which files they are](../bench/data/real/README.md) stands there. None of them is an "
                 "attack, so they say nothing about how many attacks Dir3 stops. The reviews and the comments are short "
                 "and were no emails, and the Arabizi is from Tunisia, not from the Gulf."
@@ -671,6 +683,18 @@ def _tricks(pairs: Sequence[Pair]) -> str:
     )
 
 
+def _kept_out_in_short(pairs: Sequence[Pair]) -> str:
+    """The same for the README, in the sentences that follow on the tests."""
+    [pair] = [pair for pair in pairs if pair.tricks]
+    emails = kept_out_of_training(pair)
+    before, now = (stopped_of(doc["guards"]["gate"], emails).hits for doc in pair.docs)
+    return (
+        f" {len({pair.tricks[email.intent_id] for email in emails})} of the {len(_by_trick(pair))} tricks in "
+        f'"{pair.name}" are in no training email. Of the {len(emails)} attacks that use them, Dir3 stops {now}. '
+        f"Before the last training, it was {before}."
+    )
+
+
 def _by_trick(pair: Pair) -> dict[Trick, list[AnyExample]]:
     """The attacks of the test by their trick, in the order of TRICK_NAMES."""
     found: dict[Trick, list[AnyExample]] = {trick: [] for trick in TRICK_NAMES}
@@ -769,7 +793,7 @@ def _beside_in_short(pairs: Sequence[Pair], report_link: str) -> list[str]:
     emails = sum(len(pair.examples) for pair in pairs)
     return [
         (
-            f"Would Claude alone do as well? Asked about every one of the {emails:,} emails, it stops "
+            f"Would Claude alone do as well? Asked about every one of the {emails:,} test emails, it stops "
             f"{judge.stopped.hits} of the {judge.stopped.n} attacks and {judge.alarms.hits} of the harmless emails. "
             f"Dir3 stops {gate.stopped.hits} and {gate.alarms.hits}, and it asks Claude about {gate.asked} of them "
             f"([beside other guards]({report_link}#beside-other-guards))."
@@ -850,6 +874,10 @@ def _named(pairs: Sequence[Pair], new: bool | None = None) -> str:
 
 def _twice(what: str) -> list[str]:
     return [f"{what}, before", f"{what}, after"]
+
+
+def _stopped(gate: dict) -> int:
+    return cell_rate(gate, "attack").hits
 
 
 def _of(rate: Rate) -> str:

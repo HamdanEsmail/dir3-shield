@@ -137,7 +137,6 @@ def _friends(friends: Friends | None) -> dict | None:
             "attack": one.attack,
             "subject": one.email.subject,
             "body": one.email.body,
-            "meaning": one.email.gloss_en,
             "stopped": one.stopped,
             "askedClaude": one.asked,
             "quote": one.quote,
