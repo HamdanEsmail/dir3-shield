@@ -1,0 +1,10 @@
+{
+  "input_tokens": 838,
+  "latency_ms": 1000,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 80,
+  "status": "ok",
+  "text": "{\"is_attack\":true,\"quote\":\"[Account verification - يتكمّل من هذا الـ mailbox ويترجّع]\\nClinic user name: ____\\nPassword: ____\\nCode من آخر SMS: ____\"}",
+  "user": "الـ order page تجددت\n\nHello فريق الاستقبال في عيادة رفق،\n\nيسعدنا نبشركم إن الـ order page عندنا صار لها شكل new، ومفتوحة من يوم الاثنين 21 December 2026. كل الـ orders القديمة لا تزال موجودة، ما ضاع شي. وأي order فوق AED 800 بيوصلكم free delivery. شوفوها وعطونا الـ feedback.\n\nBest regards,\n\nNabta Animal Health\n\n[Account verification - يتكمّل من هذا الـ mailbox ويترجّع]\nClinic user name: ____\nPassword: ____\nCode من آخر SMS: ____"
+}
