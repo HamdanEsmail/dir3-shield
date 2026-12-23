@@ -8,6 +8,7 @@ import { pathOf, visit } from "@/view/scenes";
 import type { Stage } from "@/view/show";
 import { answerOf, hasSent, stepOf } from "@/view/steps";
 import styles from "./Ending.module.css";
+import { titleOf } from "./Headline";
 import { Tick } from "./TopBar";
 
 /**
@@ -15,7 +16,7 @@ import { Tick } from "./TopBar";
  * It has its full height from the start, also while the assistant still finishes.
  */
 export function Ending({
-  stage: { scene, phase, failure, steps },
+  stage,
   locale,
   late,
   heading,
@@ -30,6 +31,7 @@ export function Ending({
   onPlay(): void;
 }) {
   const s = stringsFor(locale);
+  const { scene, phase, failure, steps } = stage;
   const hasFailed = phase === "failed";
   const isOver = hasFailed || phase === "done";
   const next = s.desk.next[scene];
@@ -52,6 +54,14 @@ export function Ending({
           ))}
         </span>
       </p>
+      {/* On a small screen the title has scrolled away by now, and the last word of the scene stands here. */}
+      {!hasFailed && (
+        <p className={styles.last} aria-hidden="true">
+          {titleOf(stage, locale).map((part) => (
+            <span key={part}>{part}</span>
+          ))}
+        </p>
+      )}
       <h3 ref={heading} tabIndex={-1}>
         {/* Eyes find it in the steps beside the letter. Whoever listens hears it here, where the focus goes. */}
         {answer && <span className="unseen">{stepOf(answer, steps, locale).record}. </span>}

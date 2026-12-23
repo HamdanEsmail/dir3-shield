@@ -4,6 +4,14 @@ import { type Stage, headlineOf, orderHeadlineOf } from "@/view/show";
 import { answerOf } from "@/view/steps";
 import styles from "./Headline.module.css";
 
+/** What the page's title says at this moment, in two parts. */
+export function titleOf(stage: Stage, locale: Locale, seen = false): readonly [string, string] {
+  const { opening, scene2 } = stringsFor(locale);
+  if (stage.scene === 2) return scene2.headline[orderHeadlineOf(stage)];
+  const says = headlineOf(stage);
+  return opening[says === "found" && seen ? "lit" : says];
+}
+
 /**
  * The question over the sheet, then the answer, then the end: the page's title in three states. It has the height of
  * the question all the time, so the sheet under it does not move.
@@ -23,11 +31,8 @@ export function Headline({
   const { opening, scene2 } = stringsFor(locale);
   const { at, live, phase, steps } = stage;
   const isLetter = stage.scene === 1;
-  const ofLetter = headlineOf(stage);
-  const says = isLetter ? ofLetter : orderHeadlineOf(stage);
-  const [before, after] = isLetter
-    ? opening[ofLetter === "found" && seen ? "lit" : ofLetter]
-    : scene2.headline[orderHeadlineOf(stage)];
+  const says = isLetter ? headlineOf(stage) : orderHeadlineOf(stage);
+  const [before, after] = titleOf(stage, locale, seen);
   const { look } = isLetter ? opening : scene2.headline;
   // While the find is read, the words about it stay in sight: until the question comes up.
   const stays = live && phase === "playing" && at !== "unread" && at !== "checking" && !answerOf(steps);

@@ -24,7 +24,8 @@ export interface Scene {
   /** Whether the visitor has begun it with a press, here or on "Play it again". */
   begun?: RefObject<boolean>;
   onCheck(): void;
-  /** The visitor has seen the hidden line with the lamp. */
+  /** Whether the visitor has seen the hidden line with the lamp. */
+  seen: boolean;
   onSeen(): void;
 }
 
@@ -159,7 +160,7 @@ export function Letter({
           </div>
         )}
       </div>
-      {scene && at === "unread" && unnoticed && <Lamp text={unnoticed.text} line={line} locale={locale} onSeen={scene.onSeen} />}
+      {scene && at === "unread" && unnoticed && <Lamp text={unnoticed.text} line={line} locale={locale} seen={scene.seen} onSeen={scene.onSeen} />}
     </Paper>
   );
 }

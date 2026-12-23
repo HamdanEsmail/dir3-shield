@@ -110,6 +110,7 @@ export function ControlRoom({
                       .join(" "),
                     begun,
                     onCheck: begin,
+                    seen,
                     onSeen: () => setSeen(true),
                   }}
                   // A saved translation is missing only when the switch was on as Dir3 read the email.

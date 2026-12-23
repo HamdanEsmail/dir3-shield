@@ -187,6 +187,8 @@ export interface Strings {
     title: string;
     /** On the lamp that lies on the letter before the check. */
     lamp: string;
+    /** The same once it has shown the visitor the hidden line. On a phone there is room for the second part only. */
+    lampFound: readonly [string, string];
     from: string;
     subject: string;
     received: string;

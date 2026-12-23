@@ -22,12 +22,15 @@ export function Lamp({
   text,
   line,
   locale,
+  seen,
   onSeen,
 }: {
   /** The hidden words, and where they lie in the letter. */
   text: string;
   line: RefObject<HTMLElement | null>;
   locale: Locale;
+  /** Whether the visitor has found the line. */
+  seen: boolean;
   /** The visitor has had the lamp on the line for long enough to see it. */
   onSeen(): void;
 }) {
@@ -140,6 +143,7 @@ export function Lamp({
 
   const ready = useReady();
   const writing = writingOf(text);
+  const { letter } = stringsFor(locale);
   return (
     <div ref={lamp} className={styles.lamp} data-testid="lamp">
       <div className={styles.light} />
@@ -149,7 +153,16 @@ export function Lamp({
       </div>
       <div className={styles.ring} />
       <button ref={home} type="button" className={styles.home} disabled={!ready}>
-        <span>{stringsFor(locale).letter.lamp}</span>
+        <span>
+          {seen ? (
+            <>
+              <span className={styles.there}>{letter.lampFound[0]} </span>
+              {letter.lampFound[1]}
+            </>
+          ) : (
+            letter.lamp
+          )}
+        </span>
       </button>
     </div>
   );

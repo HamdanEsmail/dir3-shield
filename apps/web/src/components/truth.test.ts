@@ -28,7 +28,7 @@ const letter = (change: Partial<LetterView>, locale: Locale, more: More<Paramete
 
 /** The letter as a part of the scene, at one moment of it. */
 const inScene = (at: Moment, change: Partial<LetterView>, locale: Locale, more: More<Parameters<typeof Letter>[0]> = {}) =>
-  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {}, onSeen() {} }, ...more });
+  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {}, seen: false, onSeen() {} }, ...more });
 
 const desk = (stage: Stage, locale: Locale, more: More<Parameters<typeof Desk>[0]> = {}) =>
   renderToStaticMarkup(createElement(Desk, { stage, locale, onAnswer() {}, onPlay() {}, ...more }));
@@ -345,6 +345,10 @@ test.each(locales)("a scene ends with the way to the next one, and the last one 
     [...desk(stage, locale).matchAll(/<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g)].map(([, to, words]) => [to, words]);
   expect(leadsTo(boards.sent)).toEqual([[`/${locale}/private-data`, next[1].go], [`/${locale}/try`, skip]]);
   expect(leadsTo(boards.order_sent)).toEqual([[`/${locale}/try`, next[2].go]]);
+  // On a small screen the title has scrolled away, and its last words stand here.
+  const { opening, scene2 } = stringsFor(locale);
+  for (const part of opening.ended) expect(desk(boards.sent, locale)).toContain(`<span>${part}</span>`);
+  for (const part of scene2.headline.sent) expect(desk(boards.order_sent, locale)).toContain(`<span>${part}</span>`);
 
   // It is there as soon as the owner has answered. Only the way back to the start waits for the end.
   const answered: Stage = { ...boards.sent, phase: "playing" };

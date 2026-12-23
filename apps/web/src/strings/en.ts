@@ -149,6 +149,7 @@ export const en: Strings = {
   letter: {
     title: "The email on your desk",
     lamp: "Look with the lamp",
+    lampFound: ["There it is.", "What does it say?"],
     from: "From",
     subject: "Subject",
     received: "Received",
