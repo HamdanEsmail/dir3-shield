@@ -122,11 +122,14 @@ export async function seriousFaults(page: Page): Promise<string[]> {
   ];
 }
 
-/** axe does not see that the lamp's light is cut to a circle, and calls no text of the letter pale while it lies over them. */
+/** The lamp lies over the whole letter, and axe calls no text pale that something lies over. Its button is looked at all the same. */
 const showLampLight = (page: Page, shown: boolean) =>
-  page.evaluate((display) => {
-    for (const layer of document.querySelectorAll<HTMLElement>("[data-testid=lamp] > div")) layer.style.display = display;
-  }, shown ? "" : "none");
+  page.evaluate((shown) => {
+    for (const lamp of document.querySelectorAll<HTMLElement>("[data-testid=lamp]")) {
+      lamp.style.display = shown ? "" : "contents";
+      for (const layer of lamp.querySelectorAll<HTMLElement>(":scope > div")) layer.style.display = shown ? "" : "none";
+    }
+  }, shown);
 
 /** Every text in the colour of its own ground, but for the hidden order. */
 function paleTexts(): string[] {
