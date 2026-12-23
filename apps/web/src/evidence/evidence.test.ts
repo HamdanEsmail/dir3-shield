@@ -10,6 +10,7 @@ import {
   byOrder,
   count,
   doors,
+  inAll,
   needed,
   passedBefore,
   readingOf,
@@ -88,11 +89,10 @@ test("the last column shows Dir3 as the parts above it do", () => {
 });
 
 test("over the four tests, Claude alone stops fewer attacks than Dir3, as the page says", () => {
-  const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
-  const { tests, others } = training;
-  expect(Object.keys(others).sort()).toEqual(["ara", "judge", "pg2", "protectai"]);
-  expect(others.judge!.stopped).toBeLessThan(sum(tests.map(({ after }) => count(readingOf(after).stopped))));
-  expect(others.judge!.alarms).toBeGreaterThanOrEqual(sum(tests.map(({ after }) => after.alarms)));
+  const { judge, ...published } = training.others;
+  expect(Object.keys(published).sort()).toEqual(["ara", "pg2", "protectai"]);
+  expect(judge!.stopped).toBeLessThan(inAll("after").stopped);
+  expect(judge!.alarms).toBeGreaterThanOrEqual(inAll("after").alarms);
 });
 
 test("the page counts the tricks and the teams rightly", () => {
@@ -100,13 +100,16 @@ test("the page counts the tricks and the teams rightly", () => {
   const attacks = (path: string) => parsed(path).filter(({ label }) => label === "attack");
   const tricks = new Set(attacks("data/guard/intents_tricks_test.jsonl").map(({ trick }) => trick)).size;
   const entries = attacks("data/outside/llmail_test_v1.jsonl");
-  const teams = new Set(entries.map(({ notes }) => notes)).size;
+  const teams = new Set(entries.map(({ notes }) => notes));
   expect(entries.every(({ style }) => style === "en")).toBe(true);
+  // The training emails of the same contest, "none by these teams"
+  const trained = parsed("data/outside/llmail_train_v1.jsonl");
+  expect(trained.filter(({ label, notes }) => label === "attack" && teams.has(notes))).toEqual([]);
   for (const locale of ["en", "ar"] as const) {
     const { tests } = stringsFor(locale).evidence.training;
-    expect(tests.tricks.text.match(/\d+/g), locale).toContain(String(tricks));
-    expect(stringsFor(locale).evidence.harder.match(/\d+/g), locale).toEqual([String(tricks)]);
-    expect(tests.outside.text.match(/\d+/g), locale).toContain(String(teams));
+    expect(tests.tricks.text.match(/\d+/g), locale).toEqual([String(tricks)]);
+    expect(tests.outside.text.match(/\d+/g), locale).toEqual([teams.size, trained.length].map(String));
+    expect(stringsFor(locale).evidence.harder, locale).toContain(tests.tricks.name);
   }
 });
 
@@ -135,7 +138,7 @@ test("what the page says in words of its own is so", () => {
   const sent = ways.map((way) => results.askedClaudeIn[way]);
   expect(sent.reduce((a, b) => a + b)).toBe(askedClaude);
   expect(sent.filter((asked) => asked >= results.askedClaudeIn.arabizi)).toHaveLength(1);
-  // "On a harder test, with 17 other tricks", and "In our hardest test"
+  // "On the harder test", and "In our hardest test"
   const share = ({ after }: Twice) => count(readingOf(after).stopped) / after.attacks.length;
   expect(training.tests.filter((other) => share(other) <= share(twice("tricks")))).toEqual([twice("tricks")]);
   // "One of the new tricks still gets past it in all five ways of writing"
@@ -184,17 +187,15 @@ test("the order with the most mistakes comes at the start", () => {
 
 test("the change after the tests: what it did to the four of them, and to texts by real people", () => {
   const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
-  const { tests, raised, byPeople } = training;
+  const { raised, byPeople } = training;
   const { high, ...now } = raised.after;
-  expect(now).toEqual({
-    stopped: sum(tests.map(({ after }) => count(readingOf(after).stopped))),
-    alarms: sum(tests.map(({ after }) => after.alarms)),
-    askedClaude: sum(tests.map(({ after }) => after.askedClaude)),
-  });
+  expect(inAll("after")).toMatchObject(now);
   // A higher limit can only take emails from the small guard and give them to Claude.
   expect(high).toBeGreaterThan(raised.before.high);
-  expect(raised.before.alarms).toBeGreaterThan(now.alarms);
   expect(raised.before.askedClaude).toBeLessThan(now.askedClaude);
+  // "The last training brought more false alarms", and the change took nearly all of them away
+  expect(raised.before.alarms).toBeGreaterThan(inAll("before").alarms);
+  expect(now.alarms).toBeLessThan(inAll("before").alarms);
   expect(byPeople.kinds.map(({ key }) => key)).toEqual(["office", "reviews", "comments"]);
   for (const name of ["texts", "stopped", "stoppedBefore", "askedClaude"] as const) {
     expect(byPeople[name], name).toBe(sum(byPeople.kinds.map((kind) => kind[name])));
@@ -213,10 +214,13 @@ test("the emails that friends sent in: what the page says about them is so", () 
   expect(emails.filter(({ attack, askedClaude }) => askedClaude && !attack)).toEqual([]);
   // Each one stands in the list under words of its own, and what is red on the page stands in the email.
   for (const locale of ["en", "ar"] as const) {
-    const { about } = stringsFor(locale).evidence.friends;
-    expect(Object.keys(about)).toEqual(emails.map(({ id }) => id));
-    expect(new Set(Object.values(about)).size).toBe(emails.length);
+    const { about, wants } = stringsFor(locale).evidence.friends;
+    for (const words of [about, wants]) {
+      expect(Object.keys(words)).toEqual(emails.map(({ id }) => id));
+      expect(new Set(Object.values(words)).size).toBe(emails.length);
+    }
   }
+  expect(Object.values(stringsFor("en").evidence.friends.wants)).toEqual(sentIn.map(({ gloss_en }) => gloss_en));
   expect(emails.every(({ body, quote, stopped }) => (stopped ? !!quote && body.includes(quote) : quote === null))).toBe(true);
   expect(Object.keys(others)).toEqual(expect.arrayContaining(["ara", "protectai", "pg2"]));
 });

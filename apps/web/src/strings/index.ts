@@ -484,7 +484,7 @@ export interface Strings {
       /** {study} is the place of a link with the words of `study`. */
       text: string;
       study: string;
-      /** What the small guard had been shown of this attack, and what the check stopped before that. */
+      /** What the small guard has been shown of this attack. */
       lesson: string;
       others: string;
       grid: string;
@@ -512,14 +512,15 @@ export interface Strings {
     /** The same tests with the small guard as it was before its last training, and as it is now. */
     training: {
       title: string;
-      /** Goes on after the large number of the attacks that the small guard stops by itself. */
+      /** Goes on after the large number of the attacks that Dir3 stops in the four tests together. */
       first: string;
-      /** {before} and {after}: how many emails it was trained on. */
+      /** {more}: how many emails were added to the training. */
       text: string;
       /** What it did with tricks that no training email has. */
       keptOut: string;
-      /** Which results were known beforehand, and that the last column holds one more change. */
+      /** Which results were known beforehand. {change} is the place of a link with the words of `change`. */
       order: string;
+      change: string;
       grid: string;
       /** Who stopped an attack. */
       by: { guard: string; claude: string };
@@ -537,9 +538,10 @@ export interface Strings {
     /** The change after the tests, for fewer false alarms, and the texts by real people that it was tried on. */
     alarms: {
       title: string;
-      /** Goes on after the large number of the harmless emails that were stopped. */
+      /** Goes on after the large number of the texts by real people that were stopped. */
       first: string;
-      /** {was} and {now}: how sure the small guard has to be. {n} of the {before} false alarms went away with it. */
+      /** {was} and {now}: how sure the small guard has to be. {once}: the false alarms before the last training.
+       *  {before}: those after it, of which {n} went away with the change. */
       text: string;
       price: string;
       /** Why the tests alone do not show that it helped. */
@@ -571,13 +573,15 @@ export interface Strings {
       /** What each email is, by its id. */
       about: Record<string, string>;
       says: string;
+      /** What each email wants, by its id. */
+      wants: Record<string, string>;
       byGuard: string;
       byClaude: string;
     };
     cost: { title: string; text: string };
     limits: { title: string; points: string[] };
-    /** {repository} is the place of the words of `repository`: a link, once everybody may open it. */
-    /** `mark` stands once for each of the tests, whose names are those of `training.tests`. */
+    /** {repository} is the place of the words of `repository`: a link, once everybody may open it. {texts}: how many
+     *  texts by real people there are. `mark` stands once for each of the tests, whose names are in `training.tests`. */
     again: { title: string; text: string; repository: string; commit: string; mark: string };
   };
 }

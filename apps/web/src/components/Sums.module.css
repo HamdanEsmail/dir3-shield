@@ -1,17 +1,10 @@
 .sums {
-  padding: 18px 0 26px;
-  border-top: 1px solid var(--line);
-}
-
-.sums h4 {
-  margin: 0;
-  font: 600 16px/24px var(--font-interface);
-  word-spacing: normal;
+  padding-bottom: 22px;
 }
 
 .sums p {
   max-width: 640px;
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 14px;
   line-height: 20px;
 }
@@ -73,6 +66,7 @@
   grid-row: 1;
   grid-column: 2;
   height: 12px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--soft) 38%, var(--paper));
 }
 
 .bar i {

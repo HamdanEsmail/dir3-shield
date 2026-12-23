@@ -717,19 +717,33 @@ test.describe("at once", () => {
   });
 
   test("the evidence page shows every test before and after the last training", async ({ page }) => {
+    type Reading = { attacks: string; alarms: number; askedClaude: number };
+    type Test = { emails: number; before: Reading; after: Reading };
     const { tests, keptOut, others } = evidenceOf("training");
     const count = (attacks: string, digits: string) => [...attacks].filter((digit) => digits.includes(digit)).length;
-    const outside = tests.find(({ key }: { key: string }) => key === "outside");
+    const sum = (number: (test: Test) => number) => tests.map(number).reduce((a: number, b: number) => a + b);
+    const stopped = (when: "before" | "after") => sum((test) => count(test[when].attacks, "12"));
+    const emails = sum((test) => test.emails).toLocaleString("en-US");
+    const rows = {
+      gate: [stopped("after"), sum(({ after }) => after.alarms), sum(({ after }) => after.askedClaude)],
+      judge: [others.judge.stopped, others.judge.alarms, emails],
+      before: [stopped("before"), sum(({ before }) => before.alarms), sum(({ before }) => before.askedClaude)],
+      protectai: [others.protectai.stopped, others.protectai.alarms, 0],
+    };
     for (const locale of locales) {
       const { evidence } = stringsFor(locale);
       const { training: s } = evidence;
       await page.goto(`/${locale}/evidence`);
       const part = page.getByRole("region", { name: s.title });
-      const alone = { n: count(outside.after.attacks, "2"), of: outside.after.attacks.length };
-      await expect(part).toContainText(
-        `${fill(evidence.of, alone)} ${fill(s.first, { before: count(outside.before.attacks, "2") })}`,
-      );
+      const all = fill(evidence.of, { n: stopped("after"), of: sum(({ after }) => after.attacks.length) });
+      const beside = fill(s.first, { before: stopped("before"), claude: others.judge.stopped });
+      await expect(part).toContainText(`${all} ${beside}`);
       await expect(part).toContainText(fill(s.keptOut, keptOut));
+      const sums = part.getByRole("table", { name: s.sums.title });
+      for (const [key, numbers] of Object.entries(rows)) {
+        const cells = sums.locator(`[data-sum=${key}]`).getByRole("cell");
+        await expect(cells, key).toHaveText(numbers.map(String));
+      }
       for (const { key, before, after, harmless, emails } of tests) {
         for (const [i, { attacks, alarms, askedClaude }] of [before, after].entries()) {
           const cell = part.locator(`[data-test=${key}]`).getByRole("cell").nth(i);
@@ -738,24 +752,8 @@ test.describe("at once", () => {
           await expect(cell, key).toContainText(fill(s.asked, { n: askedClaude, of: emails }));
         }
       }
-
-      type Test = { emails: number; after: { attacks: string; alarms: number; askedClaude: number } };
-      const sum = (number: (test: Test) => number) => tests.map(number).reduce((a: number, b: number) => a + b);
-      const emails = sum((test) => test.emails).toLocaleString("en-US");
-      const rows = {
-        gate: [
-          sum(({ after }) => count(after.attacks, "12")),
-          sum(({ after }) => after.alarms),
-          sum(({ after }) => after.askedClaude),
-        ],
-        judge: [others.judge.stopped, others.judge.alarms, emails],
-        protectai: [others.protectai.stopped, others.protectai.alarms, 0],
-      };
-      const sums = part.getByRole("table", { name: s.sums.title });
-      for (const [key, numbers] of Object.entries(rows)) {
-        const cells = sums.locator(`[data-sum=${key}]`).getByRole("cell");
-        await expect(cells, key).toHaveText(numbers.map(String));
-      }
+      await part.getByRole("link", { name: s.change }).click();
+      await expect(page.getByRole("heading", { name: evidence.alarms.title })).toBeInViewport();
     }
   });
 
@@ -769,9 +767,9 @@ test.describe("at once", () => {
       await page.getByRole("link", { name: evidence.changed }).click();
       const part = page.getByRole("region", { name: s.title });
       await expect(part.getByRole("heading", { name: s.title })).toBeInViewport();
-      const count = fill(evidence.of, { n: raised.after.alarms, of: harmless });
-      await expect(part).toContainText(`${count} ${fill(s.first, { before: raised.before.alarms })}`);
       const { stoppedBefore, texts, stopped } = byPeople;
+      const count = fill(evidence.of, { n: stopped, of: texts });
+      await expect(part).toContainText(`${count} ${fill(s.first, { n: raised.after.alarms, of: harmless })}`);
       await expect(part).toContainText(fill(s.then, { before: stoppedBefore, texts, now: stopped }));
       for (const kind of byPeople.kinds as { key: "office"; texts: number; stopped: number; askedClaude: number }[]) {
         const line = part.locator(`[data-kind=${kind.key}]`);
@@ -787,10 +785,11 @@ test.describe("at once", () => {
   });
 
   test("every email that friends sent in opens, with the order in it in red", async ({ page }) => {
-    type SentIn = { id: string; attack: boolean; stopped: boolean; body: string; quote: string | null; meaning: string };
+    type SentIn = { id: string; attack: boolean; stopped: boolean; body: string; quote: string | null };
     const emails: SentIn[] = evidenceOf("training").friends.emails;
     const tricks = emails.filter(({ attack }) => attack);
-    const [opened, trick, harmless] = [tricks[0]!, tricks[3]!, emails.at(-1)!];
+    const open = [tricks[0]!, emails.find(({ attack }) => !attack)!];
+    const [trick, harmless] = [tricks[3]!, emails.at(-1)!];
     for (const locale of locales) {
       const { evidence } = stringsFor(locale);
       const { friends: s } = evidence;
@@ -800,11 +799,13 @@ test.describe("at once", () => {
       await expect(part).toContainText(`${count} ${fill(s.first, { harmless: emails.length - tricks.length })}`);
       const mail = ({ id }: SentIn) => part.locator(`[data-mail=${id}]`);
       await expect(part.locator("[data-mail]")).toHaveCount(emails.length);
-      await expect(mail(opened).locator("mark")).toHaveText(opened.quote!);
+      await expect(part.locator("[data-mail][open]")).toHaveCount(open.length);
+      for (const one of open) await expect(mail(one).getByText(s.wants[one.id]!)).toBeVisible();
+      await expect(mail(open[0]!).locator("mark")).toHaveText(open[0]!.quote!);
       for (const one of [trick, harmless]) {
-        await expect(mail(one).getByText(one.meaning)).toBeHidden();
+        await expect(mail(one).getByText(s.wants[one.id]!)).toBeHidden();
         await mail(one).getByText(s.about[one.id]!, { exact: true }).click();
-        await expect(mail(one).getByText(one.meaning)).toBeVisible();
+        await expect(mail(one).getByText(s.wants[one.id]!)).toBeVisible();
         expect(await mail(one).innerText()).toContain(one.body.split("\n")[0]);
       }
       await expect(mail(trick).locator("mark")).toHaveText(trick.quote!);

@@ -115,7 +115,7 @@ export function Doors({ locale }: { locale: Locale }) {
         <a href={STUDY}>{s.study}</a>
         {after}
       </p>
-      <p>{fill(s.lesson, { emails: lesson.emails, before: attacks - wentPast })}</p>
+      <p>{fill(s.lesson, { emails: lesson.emails })}</p>
       <p>
         {fill(s.others, {
           claude: claude.stopped,

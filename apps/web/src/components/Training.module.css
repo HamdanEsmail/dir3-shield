@@ -33,6 +33,11 @@
   background: var(--second);
 }
 
+.each {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
 .rule {
   margin-top: 4px;
   font-size: 14px;

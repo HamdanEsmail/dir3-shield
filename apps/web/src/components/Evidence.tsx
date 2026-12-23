@@ -56,7 +56,7 @@ export function Evidence({ locale }: { locale: Locale }) {
   const alarms = mistakes.filter(({ kind }) => kind === "false_alarm");
   const tricks = twice("tricks");
   const harder = readingOf(tricks.after);
-  const [here, there] = s.again.text.split("{repository}");
+  const [here, there] = fill(s.again.text, { texts: training.byPeople.texts }).split("{repository}");
 
   return (
     <Page locale={locale}>
@@ -145,8 +145,6 @@ export function Evidence({ locale }: { locale: Locale }) {
 
       <Doors locale={locale} />
       <Training locale={locale} />
-      <Alarms locale={locale} />
-      <Friends locale={locale} />
 
       <section className={styles.mistakes} id="mistakes" aria-labelledby="wrong">
         <h2 id="wrong">{s.mistakes.title}</h2>
@@ -162,6 +160,9 @@ export function Evidence({ locale }: { locale: Locale }) {
           </li>
         </ul>
       </section>
+
+      <Alarms locale={locale} />
+      <Friends locale={locale} />
 
       <div className={styles.notes}>
         <section>

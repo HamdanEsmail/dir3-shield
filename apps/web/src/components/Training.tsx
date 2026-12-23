@@ -1,4 +1,4 @@
-import { type Reading, type Twice, count, readingOf, training, twice, ways } from "@/evidence";
+import { type Reading, type Twice, count, inAll, readingOf, training, ways } from "@/evidence";
 import { type Locale, type Strings, fill, stringsFor } from "@/strings";
 import { Paper } from "./Paper";
 import { Part } from "./Part";
@@ -10,26 +10,29 @@ type Words = Strings["evidence"];
 
 /** With the same digits and sign in both languages. */
 const number = (n: number) => n.toLocaleString("en-US");
-const stoppedIn = (reading: Reading) => count(readingOf(reading).stopped);
-/** How many attacks the small guard stopped without Claude. */
-const aloneIn = (reading: Reading) => stoppedIn(reading) - count(readingOf(reading).asked);
 
 /** The same tests, read by the small guard as it was before its last training and as it is now. */
 export function Training({ locale }: { locale: Locale }) {
   const all = stringsFor(locale).evidence;
   const s = all.training;
-  const outside = twice("outside");
+  const { trainedOn, tests, others, keptOut } = training;
+  const { attacks, stopped } = inAll("after");
+  const [known, toChange] = s.order.split("{change}");
 
   const sheet = (
-    <Paper aria-labelledby="twice">
+    <Paper aria-labelledby="sums">
       <div className={styles.head}>
-        <h3 id="twice">{s.grid}</h3>
+        <h3 id="sums">{s.sums.title}</h3>
         <p className={styles.key}>
           <span data-by="guard">{s.by.guard}</span>
           <span data-by="claude">{s.by.claude}</span>
           <span>{all.grid.passed}</span>
         </p>
       </div>
+      <Sums locale={locale} labelledby="sums" />
+      <h3 id="twice" className={styles.each}>
+        {s.grid}
+      </h3>
       <p className={styles.rule}>{s.rule}</p>
       <table className={styles.tests} role="table" aria-labelledby="twice">
         <thead role="rowgroup">
@@ -44,7 +47,7 @@ export function Training({ locale }: { locale: Locale }) {
           </tr>
         </thead>
         <tbody role="rowgroup">
-          {training.tests.map((test) => (
+          {tests.map((test) => (
             <tr key={test.key} role="row" data-test={test.key}>
               <th scope="row" role="rowheader">
                 {s.tests[test.key].name}
@@ -56,7 +59,6 @@ export function Training({ locale }: { locale: Locale }) {
           ))}
         </tbody>
       </table>
-      <Sums locale={locale} />
     </Paper>
   );
 
@@ -64,13 +66,17 @@ export function Training({ locale }: { locale: Locale }) {
     <Part
       id="training"
       title={s.title}
-      count={fill(all.of, { n: aloneIn(outside.after), of: outside.after.attacks.length })}
-      first={fill(s.first, { before: aloneIn(outside.before) })}
+      count={fill(all.of, { n: stopped, of: attacks })}
+      first={fill(s.first, { before: inAll("before").stopped, claude: others.judge!.stopped })}
       sheet={sheet}
     >
-      <p>{fill(s.text, { before: number(training.trainedOn.before), after: number(training.trainedOn.after) })}</p>
-      <p>{fill(s.keptOut, training.keptOut)}</p>
-      <p>{s.order}</p>
+      <p>{fill(s.text, { more: number(trainedOn.after - trainedOn.before) })}</p>
+      <p>{fill(s.keptOut, keptOut)}</p>
+      <p>
+        {known}
+        <a href="#alarms">{s.change}</a>
+        {toChange}
+      </p>
     </Part>
   );
 }

@@ -1,4 +1,4 @@
-import { training } from "@/evidence";
+import { inAll, training } from "@/evidence";
 import { type Locale, fill, stringsFor } from "@/strings";
 import styles from "./Alarms.module.css";
 import { Paper } from "./Paper";
@@ -11,14 +11,13 @@ const COLUMNS = 40;
 /** With the same digits and sign in both languages. */
 const number = (n: number) => n.toLocaleString("en-US");
 const percent = (share: number) => `${Math.round(100 * share)}%`;
-const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
 
 /** The harmless emails that Dir3 stops: what was changed for them after the tests, and if it holds for other texts. */
 export function Alarms({ locale }: { locale: Locale }) {
   const { alarms: s, training: words, grid, of: outOf } = stringsFor(locale).evidence;
-  const { tests, byPeople } = training;
+  const { byPeople } = training;
   const { before, after } = training.raised;
-  const [emails, harmless] = [sum(tests.map((test) => test.emails)), sum(tests.map((test) => test.harmless))];
+  const { alarms: once, attacks, emails, harmless } = inAll("before");
 
   const sheet = (
     <Paper aria-labelledby="people">
@@ -54,8 +53,8 @@ export function Alarms({ locale }: { locale: Locale }) {
     <Part
       id="alarms"
       title={s.title}
-      count={fill(outOf, { n: after.alarms, of: harmless })}
-      first={fill(s.first, { before: before.alarms })}
+      count={fill(outOf, { n: byPeople.stopped, of: byPeople.texts })}
+      first={fill(s.first, { n: after.alarms, of: harmless })}
       sheet={sheet}
     >
       <p>
@@ -64,6 +63,7 @@ export function Alarms({ locale }: { locale: Locale }) {
           now: percent(after.high),
           n: before.alarms - after.alarms,
           before: before.alarms,
+          once,
         })}
       </p>
       <p>
@@ -71,7 +71,7 @@ export function Alarms({ locale }: { locale: Locale }) {
           asked: after.askedClaude,
           askedBefore: before.askedClaude,
           emails: number(emails),
-          attacks: emails - harmless,
+          attacks,
           stopped: after.stopped,
           stoppedBefore: before.stopped,
         })}

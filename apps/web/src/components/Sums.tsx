@@ -1,13 +1,13 @@
-import { type Reading, type SetupKey, type Twice, count, readingOf, training } from "@/evidence";
+import { type SetupKey, inAll, training } from "@/evidence";
 import { type Locale, fill, stringsFor } from "@/strings";
 import styles from "./Sums.module.css";
 
 interface Row {
   key: SetupKey | "before";
   name: string;
-  stopped: number;
-  /** Who stopped them, one part of the bar after the other. */
+  /** Who stopped the attacks, one part of the bar after the other. */
   parts: { by: "guard" | "claude" | "other"; n: number }[];
+  /** The harmless emails that were stopped. */
   alarms: number;
   /** How many of the emails Claude read. */
   read: number;
@@ -15,52 +15,35 @@ interface Row {
 
 /** With the same digits and sign in both languages. */
 const number = (n: number) => n.toLocaleString("en-US");
-const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
-const { tests, others } = training;
-const emails = sum(tests.map((test) => test.emails));
-const harmless = sum(tests.map((test) => test.harmless));
-const attacks = emails - harmless;
-
-function dir3(key: Row["key"], name: string, reading: (test: Twice) => Reading): Row {
-  const readings = tests.map(reading);
-  const [stopped, asked] = (["stopped", "asked"] as const).map((what) =>
-    sum(readings.map((one) => count(readingOf(one)[what]))),
-  ) as [number, number];
-  return {
-    key,
-    name,
-    stopped,
-    parts: [
-      { by: "guard", n: stopped - asked },
-      { by: "claude", n: asked },
-    ],
-    alarms: sum(readings.map((one) => one.alarms)),
-    read: sum(readings.map((one) => one.askedClaude)),
-  };
-}
 
 /** The four tests as one: Dir3 beside Claude alone and the guards that others have published. */
-export function Sums({ locale }: { locale: Locale }) {
+export function Sums({ locale, labelledby }: { locale: Locale; labelledby: string }) {
   const { training: words, setup } = stringsFor(locale).evidence;
-  const s = words.sums;
-  const alone = (key: "judge" | "protectai" | "ara" | "pg2", by: "claude" | "other"): Row => {
-    const { stopped, alarms } = others[key]!;
-    return { key, name: setup[key].name, stopped, parts: [{ by, n: stopped }], alarms, read: by === "claude" ? emails : 0 };
+  const { sums: s } = words;
+  const { attacks, harmless, emails } = inAll("after");
+
+  const dir3 = (key: Row["key"], name: string, when: "before" | "after"): Row => {
+    const { stopped, afterAsking, alarms, askedClaude } = inAll(when);
+    const parts: Row["parts"] = [{ by: "guard", n: stopped - afterAsking }, { by: "claude", n: afterAsking }];
+    return { key, name, parts, alarms, read: askedClaude };
+  };
+  const alone = (key: SetupKey, by: "claude" | "other"): Row => {
+    const { stopped, alarms } = training.others[key]!;
+    return { key, name: setup[key].name, parts: [{ by, n: stopped }], alarms, read: by === "claude" ? emails : 0 };
   };
   const rows = [
-    dir3("gate", s.now, (test) => test.after),
+    dir3("gate", s.now, "after"),
     alone("judge", "claude"),
-    dir3("before", s.before, (test) => test.before),
+    dir3("before", s.before, "before"),
     alone("protectai", "other"),
     alone("ara", "other"),
     alone("pg2", "other"),
   ];
 
   return (
-    <section className={styles.sums}>
-      <h4 id="sums">{s.title}</h4>
+    <div className={styles.sums}>
       <p>{s.text}</p>
-      <table role="table" aria-labelledby="sums">
+      <table role="table" aria-labelledby={labelledby}>
         <thead role="rowgroup">
           <tr role="row">
             <td role="cell" />
@@ -76,13 +59,13 @@ export function Sums({ locale }: { locale: Locale }) {
           </tr>
         </thead>
         <tbody role="rowgroup">
-          {rows.map(({ key, name, stopped, parts, alarms, read }) => (
+          {rows.map(({ key, name, parts, alarms, read }) => (
             <tr key={key} role="row" data-sum={key}>
               <th scope="row" role="rowheader">
                 {name}
               </th>
               <td role="cell">
-                <b>{stopped}</b>
+                <b>{parts.reduce((sum, { n }) => sum + n, 0)}</b>
               </td>
               <td role="cell">{alarms}</td>
               <td role="cell">{number(read)}</td>
@@ -95,6 +78,6 @@ export function Sums({ locale }: { locale: Locale }) {
           ))}
         </tbody>
       </table>
-    </section>
+    </div>
   );
 }

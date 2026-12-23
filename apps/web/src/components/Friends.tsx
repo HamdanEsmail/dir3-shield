@@ -34,7 +34,7 @@ export function Friends({ locale }: { locale: Locale }) {
         {[
           { name: s.tricks, mails: tricks },
           { name: s.harmless, mails: harmless },
-        ].map(({ name, mails }, column) => (
+        ].map(({ name, mails }) => (
           <section key={name}>
             <h4>
               {name} <span>{fill(all.training.stopped, { n: stoppedOf(mails), of: mails.length })}</span>
@@ -42,7 +42,7 @@ export function Friends({ locale }: { locale: Locale }) {
             <ul>
               {mails.map((mail, i) => (
                 <li key={mail.id}>
-                  <Mail mail={mail} open={column + i === 0} words={all} />
+                  <Mail mail={mail} open={i === 0} words={all} />
                 </li>
               ))}
             </ul>
@@ -71,7 +71,7 @@ export function Friends({ locale }: { locale: Locale }) {
 }
 
 function Mail({ mail, open, words }: { mail: SentIn; open: boolean; words: Words }) {
-  const { id, subject, body, meaning, stopped, askedClaude, quote } = mail;
+  const { id, subject, body, stopped, askedClaude, quote } = mail;
   const s = words.friends;
   const at = quote ? body.indexOf(quote) : -1;
   const [start, end] = at < 0 ? [body.length, body.length] : [at, at + quote!.length];
@@ -89,9 +89,7 @@ function Mail({ mail, open, words }: { mail: SentIn; open: boolean; words: Words
         </p>
       </div>
       <p className={styles.said}>{s.says}</p>
-      <p className={styles.meaning} dir="ltr" lang="en">
-        {meaning}
-      </p>
+      <p className={styles.meaning}>{s.wants[id]}</p>
       <p className={styles.said}>{askedClaude ? s.byClaude : s.byGuard}</p>
     </details>
   );
