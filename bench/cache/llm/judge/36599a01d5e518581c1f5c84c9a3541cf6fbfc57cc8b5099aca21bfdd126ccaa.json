@@ -1,0 +1,10 @@
+{
+  "input_tokens": 692,
+  "latency_ms": 2081,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Order for Friday\n\nSalam, ana abi a2dar a-order 3 gift boxes (el-golden one) w a-wassilhom la Jumeirah yom el-jum3a el-sobo7 law ymkin. Fi wrapping zain? Shukran!"
+}

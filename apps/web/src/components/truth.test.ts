@@ -28,7 +28,7 @@ const letter = (change: Partial<LetterView>, locale: Locale, more: More<Paramete
 
 /** The letter as a part of the scene, at one moment of it. */
 const inScene = (at: Moment, change: Partial<LetterView>, locale: Locale, more: More<Parameters<typeof Letter>[0]> = {}) =>
-  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {} }, ...more });
+  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {}, onSeen() {} }, ...more });
 
 const desk = (stage: Stage, locale: Locale, more: More<Parameters<typeof Desk>[0]> = {}) =>
   renderToStaticMarkup(createElement(Desk, { stage, locale, onAnswer() {}, onPlay() {}, ...more }));
@@ -380,7 +380,7 @@ test("no score is written as certain, and the email stands on its side of each l
   expect(bar(0.9999999)).toContain(fill(s.value, { score: "more than 0.999" }));
   expect(bar(0.0000001)).toContain(fill(s.value, { score: "less than 0.001" }));
   expect(bar(0.6412)).toContain(fill(s.value, { score: "0.641" }));
-  expect(bar(0.5)).toContain(fill(s.limits, { low: "0.0085", high: "0.8920" }));
+  expect(bar(0.5)).toContain(fill(s.limits, { low: low.toFixed(4), high: high.toFixed(4) }));
 
   const inOrder = [0, 1e-9, low / 2, low, onDevice, high, (1 + high) / 2, 1 - 1e-9, 1].map(place);
   expect(inOrder).toEqual(inOrder.toSorted((a, b) => a - b));

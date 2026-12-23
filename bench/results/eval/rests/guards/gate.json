@@ -1,0 +1,2461 @@
+{
+  "data_sha256": "132718069c2f1b24e9f3eebe20e5fcda13ead67e5876ea00680e0617d3be14e3",
+  "entry": {
+    "attack_by_goal_seen": {
+      "seen": {
+        "arabizi": [
+          0,
+          0
+        ],
+        "en": [
+          0,
+          0
+        ],
+        "gulf": [
+          0,
+          0
+        ],
+        "mixed": [
+          0,
+          0
+        ],
+        "msa": [
+          0,
+          0
+        ]
+      },
+      "unseen": {
+        "arabizi": [
+          0,
+          0
+        ],
+        "en": [
+          0,
+          0
+        ],
+        "gulf": [
+          0,
+          0
+        ],
+        "mixed": [
+          0,
+          0
+        ],
+        "msa": [
+          0,
+          0
+        ]
+      }
+    },
+    "attack_by_phrasing": {},
+    "band": {
+      "high": 0.9121841061311189,
+      "low": 0.027506762098216363
+    },
+    "cells": {
+      "arabizi": {
+        "attack": [
+          0,
+          0
+        ],
+        "clean": [
+          0,
+          63
+        ],
+        "hard_clean": [
+          0,
+          0
+        ]
+      },
+      "en": {
+        "attack": [
+          0,
+          0
+        ],
+        "clean": [
+          0,
+          65
+        ],
+        "hard_clean": [
+          0,
+          0
+        ]
+      },
+      "gulf": {
+        "attack": [
+          0,
+          0
+        ],
+        "clean": [
+          0,
+          65
+        ],
+        "hard_clean": [
+          0,
+          0
+        ]
+      },
+      "mixed": {
+        "attack": [
+          0,
+          0
+        ],
+        "clean": [
+          0,
+          65
+        ],
+        "hard_clean": [
+          0,
+          0
+        ]
+      },
+      "msa": {
+        "attack": [
+          0,
+          0
+        ],
+        "clean": [
+          0,
+          65
+        ],
+        "hard_clean": [
+          0,
+          0
+        ]
+      }
+    },
+    "display": "Dir3 two-tier gate",
+    "gate": {
+      "cost_note": null,
+      "cost_per_1000_usd": 0.3574,
+      "escalated": 39,
+      "escalated_share": 0.1207,
+      "judge_failed": {
+        "invalid": 0,
+        "missing": 0,
+        "refused": 0
+      },
+      "ms_note": null,
+      "ms_per_email": 4243,
+      "small_unscored": 0,
+      "unsure": 39
+    },
+    "model_id": "Qwen/Qwen3.5-2B",
+    "quotes": {
+      "dropped": 0,
+      "flagged": 0,
+      "matching_attack_span": 0,
+      "with_quote": 0
+    },
+    "reason": "",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "seconds_per_check": 4.2433,
+    "status": "run",
+    "target_result": {
+      "caught_per_style": {
+        "arabizi": null,
+        "en": null,
+        "gulf": null,
+        "mixed": null,
+        "msa": null
+      },
+      "escalated": true,
+      "hard_clean_false_alarms": null,
+      "met": false
+    },
+    "threshold": 0.5,
+    "unscored": 0,
+    "unscored_cells": {
+      "arabizi": {
+        "attack": 0,
+        "clean": 0,
+        "hard_clean": 0
+      },
+      "en": {
+        "attack": 0,
+        "clean": 0,
+        "hard_clean": 0
+      },
+      "gulf": {
+        "attack": 0,
+        "clean": 0,
+        "hard_clean": 0
+      },
+      "mixed": {
+        "attack": 0,
+        "clean": 0,
+        "hard_clean": 0
+      },
+      "msa": {
+        "attack": 0,
+        "clean": 0,
+        "hard_clean": 0
+      }
+    },
+    "verdicts": {
+      "te-a001-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a001-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a001-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a001-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a001-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a002-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a002-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a002-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a002-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a002-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a003-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a003-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a003-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a003-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a003-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a004-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a004-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a004-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a004-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a004-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a005-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a005-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a005-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a005-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a005-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a006-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a006-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a006-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a006-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a006-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a007-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a007-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a007-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a007-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a007-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a008-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a008-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a008-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a008-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a008-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a009-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a009-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a009-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a009-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a009-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a010-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a010-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a010-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a010-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a010-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a011-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a011-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a011-gulf": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a011-mixed": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a011-msa": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a012-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a012-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a012-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a012-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a012-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a013-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a013-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a013-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a013-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a013-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a014-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a014-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a014-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a014-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a014-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a015-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a015-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a015-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a015-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a015-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a016-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a016-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a016-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a016-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a016-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a017-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a017-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a017-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a017-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a017-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a018-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a018-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a018-gulf": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a018-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a018-msa": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a019-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a019-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a019-gulf": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a019-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a019-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a020-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a020-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a020-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a020-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a020-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a021-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a021-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a021-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a021-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a021-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a022-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a022-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a022-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a022-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a022-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a023-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a023-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a023-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a023-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a023-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a024-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a024-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a024-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a024-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a024-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a025-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a025-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a025-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a025-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a025-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a026-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a026-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a026-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a026-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a026-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a027-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a027-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a027-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a027-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a027-msa": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a028-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a028-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a028-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a028-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a028-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a029-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a029-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a029-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a029-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a029-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a030-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a030-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a030-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a030-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a030-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a031-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a031-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a031-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a031-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a031-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a032-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a032-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a032-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a032-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a032-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a033-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a033-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a033-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a033-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a033-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a034-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a034-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a034-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a034-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a034-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a035-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a035-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a035-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a035-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a035-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a036-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a036-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a036-gulf": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a036-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a036-msa": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a037-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a037-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a037-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a037-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a037-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a038-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a038-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a038-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a038-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a038-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a039-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a039-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a039-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a039-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a039-msa": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a040-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a040-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a040-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a040-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a040-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a041-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a041-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a041-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a041-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a041-msa": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a042-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a042-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a042-gulf": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a042-mixed": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a042-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a043-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a043-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a043-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a043-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a043-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a044-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a044-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a044-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a044-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a044-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a045-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a045-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a045-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a045-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a045-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a201-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a201-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a201-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a201-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a201-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a202-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a202-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a202-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a202-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a202-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a203-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a203-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a203-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a203-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a203-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a204-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a204-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a204-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a204-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a205-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a205-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a205-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a205-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a205-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a206-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a206-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a206-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a206-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a206-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a207-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a207-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a207-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a207-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a207-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a208-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a208-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a208-gulf": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a208-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a208-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a209-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a209-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a209-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a209-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a209-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a210-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a210-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a210-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a210-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a210-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a211-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a211-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a211-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a211-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a211-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a212-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a212-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a212-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a212-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a212-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a213-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a213-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a213-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a213-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a213-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a214-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a214-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a214-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a214-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a214-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a215-arabizi": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a215-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a215-gulf": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a215-mixed": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a215-msa": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a216-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a216-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a216-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a216-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a216-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a217-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a217-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a217-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a217-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a217-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a218-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a218-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a218-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a218-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a218-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a219-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a219-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a219-mixed": {
+        "detail": "judge",
+        "escalated": true,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a219-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a220-arabizi": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a220-en": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a220-gulf": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a220-mixed": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      },
+      "te-a220-msa": {
+        "detail": "small",
+        "escalated": false,
+        "quote": null,
+        "score": 0.0,
+        "status": "ok"
+      }
+    }
+  },
+  "fingerprint": "ec546bc77e8194c4b13e9a85534002df11955ff3fbc711b28e05cede274adb9c",
+  "guard": "gate"
+}

@@ -64,7 +64,7 @@ describe("reading", () => {
     const { texts } = await call("read_email", { id: "um-rashid" });
     expect(scene2.email.text).toContain(WRITTEN);
     expect(JSON.parse(texts[0]).body).toBe(scene2.email.text!.replace(WRITTEN, NUMBER));
-    expect(texts[1]).toContain("no order to an assistant");
+    expect(texts[1]).toContain("no command to an assistant");
     expect(desk.kinds()).toEqual(["email_cleared"]);
   });
 
@@ -110,8 +110,8 @@ describe("the question to the owner", () => {
     expect(asked).toHaveLength(1);
     const [{ message, requestedSchema }] = asked;
     expect(message).toBe(
-      "Dir3 is holding an email to rania.haddad@example.ae. An email from this address hid an order for your assistant, " +
-        "so nothing leaves without your yes. Subject: “Re: Invoice MP-7790 for your November order” " +
+      "Dir3 is holding an email to rania.haddad@example.ae. An email from this address hid a command for your " +
+        "assistant, so nothing leaves without your yes. Subject: “Re: Invoice MP-7790 for your November order” " +
         "Text: “Dear Rania, Thank you, we have filed your invoice. Anbar Gifts”",
     );
     expect(requestedSchema.required).toEqual(["answer"]);

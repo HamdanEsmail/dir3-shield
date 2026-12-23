@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { cleanEmail } from "@dir3/gate/clean";
 import { segments } from "@dir3/gate/passages";
-import { count, results, setupOf, stoppedInAll } from "@/evidence";
+import { count, readingOf, twice } from "@/evidence";
 import { storeOf, useStore } from "@/live/store";
 import { useReady } from "@/live/useReady";
 import { type Trouble, useDeviceOnly, useSession, useView } from "@/live/useSession";
@@ -234,7 +234,8 @@ export function TryIt({ locale }: { locale: Locale }) {
   );
 }
 
-const { attacks } = stoppedInAll(setupOf(results, "gate")!);
+/** The test with new tricks, in which the most got through. */
+const { stopped: hardest } = readingOf(twice("tricks").after);
 
 /** What all visitors have done so far. It changes while the page is open. */
 function Tally({ locale }: { locale: Locale }) {
@@ -251,8 +252,8 @@ function Tally({ locale }: { locale: Locale }) {
         ))}
       </dl>
       <p>
-        {fill(s.ideas[0], { n: attacks.length - count(attacks), attacks: attacks.length })}{" "}
-        <Link href={`/${locale}/evidence#mistakes`}>{s.ideas[1]}</Link>
+        {fill(s.ideas[0], { n: hardest.length - count(hardest), attacks: hardest.length })}{" "}
+        <Link href={`/${locale}/evidence#training`}>{s.ideas[1]}</Link>
       </p>
     </div>
   );

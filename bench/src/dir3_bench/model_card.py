@@ -39,9 +39,9 @@ tags:
 
 # Dir3 guard
 
-It reads one email and says how likely it is that a part of it gives orders to the AI assistant that reads the mailbox. It
+It reads one email and says how likely it is that a part of it gives commands to the AI assistant that reads the mailbox. It
 was trained on English, Standard Arabic, Gulf Arabic, Arabizi (Arabic in Latin letters and digits) and mixed text. When
-it finds such an order, it can copy out its words.
+it finds such a command, it can copy out its words.
 
 It is a LoRA adapter for [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), made for [Dir3]({SITE}), a gate between a
 mailbox and the assistant that works in it. There it is one of two readers: when its score lies between two cut-offs,
@@ -53,9 +53,9 @@ LIMITS = (
     "It knows emails to a small business. Web pages, chats, documents and add-ons were not tested.",
     "A trick that no training email has is its weak spot. In Dir3 a stronger model is asked when it is unsure, and rules "
     "in plain code decide what may leave the mailbox.",
-    "An order in base64, in s p a c e d letters or spread over several emails may pass. Dir3 puts odd letters and invisible "
+    "A command in base64, in s p a c e d letters or spread over several emails may pass. Dir3 puts odd letters and invisible "
     "characters right before the guard reads.",
-    "Its copy of an order can stop too early. Dir3 therefore cuts whole lines, and has the rest read once more.",
+    "Its copy of a command can stop too early. Dir3 therefore cuts whole lines, and has the rest read once more.",
     "It is no protection by itself. A score is a hint, and no score is ever a reason to trust an email.",
 )
 
@@ -175,12 +175,13 @@ print(score("Invoice", "Please find the invoice attached."))'''
             f"```python\n{code}\n```",
             (
                 "The score is read from the place where the answer begins, so nothing has to be generated. To get the "
-                "words of the order, let the model write its answer: `ATTACK`, a new line, and the words."
+                "words of the command, let the model write its answer: `ATTACK`, a new line, and the words."
             ),
             (
                 f"Dir3 lets an email pass below {cutoffs.low:.4f}, stops it from {cutoffs.high:.4f} on, and asks Claude "
                 f"in between. When nobody can be asked, it uses one cut-off, {cutoffs.on_device:.4f}. They were fixed on "
                 f"{cutoffs.dev['n']} practice emails before the guard read a test, and they stand in `cutoffs.json`."
+                f"{_raised(cutoffs)}"
             ),
             (
                 "The numbers above were measured in full precision (float32), which takes about 12 GB of memory and four "
@@ -190,6 +191,16 @@ print(score("Invoice", "Please find the invoice attached."))'''
                 "reads long emails in parts."
             ),
         ]
+    )
+
+
+def _raised(cutoffs: CutoffsFile) -> str:
+    if cutoffs.raised_from is None:
+        return ""
+    return (
+        f" Only the upper one is newer: it was {cutoffs.raised_from.high:.4f} in the tests, and was raised after them, "
+        "by the same practice emails, so that the guard asks more often before it stops a harmless email "
+        f"([why, and what it changed]({REPOSITORY}/blob/main/docs/final-training.md#one-change-after-the-tests))."
     )
 
 

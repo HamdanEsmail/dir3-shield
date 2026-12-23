@@ -1,23 +1,23 @@
 {
-  "adapter_sha256": "c9281c21fbabce1236e456da246735b7116f328dfdca9746eecee95318b42ddb",
-  "low": 0.008519499724431475,
-  "high": 0.8920319011432977,
-  "on_device": 0.07915090033376569,
+  "adapter_sha256": "92e74653083eb805ce0b7bb9b3bfb90a5ef7626b715b35c95332bed7ac9088d2",
+  "low": 0.027506762098216363,
+  "high": 0.9121841061311189,
+  "on_device": 0.12090743362127147,
   "reference": {
-    "file": "results/guard/dev_v2/scores.jsonl",
-    "sha256": "b5114126ade7168ccfdffa90a0b86ccec0f05b15432bf41ddddfadb30b005bb7"
+    "file": "results/guard/dev_v3/scores.jsonl",
+    "sha256": "69d4c49a4277daf9e70214a44d90306ab54f1dad8165a58a38341f670b1f5444"
   },
   "other": {
     "file": "results/engines/zerogpu/scores.jsonl",
-    "sha256": "36dfff30703038d9bca36c6f193ce380d6cb6093740a05a43320e3961f9c8639"
+    "sha256": "ec71da5b1f76f64048e37c76c569855da20bbcc8ea6eab35bcfd8bb517f04100"
   },
   "cutoffs": {
-    "file": "results/guard/cutoffs_v2.json",
-    "sha256": "0645419a54d540228e3d80e4810985fe444763ab6353570552b39ff87149f9bb"
+    "file": "results/guard/cutoffs_v3_raised.json",
+    "sha256": "6f89feb34c35583c0cb7d7ec6fa84e673fe41e4404951813311b43d207a47974"
   },
-  "n": 150,
-  "mean_diff": 2.711421194450559e-07,
-  "max_diff": 9.857984914096729e-06,
+  "n": 404,
+  "mean_diff": 3.103756199618705e-07,
+  "max_diff": 9.376595065446747e-06,
   "route_changes": [],
   "attacks_lost": [],
   "on_device_changes": [],

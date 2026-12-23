@@ -387,9 +387,9 @@ def test_workflow_parses_and_gives_the_key_to_one_step_only():
     (fill_job,) = fill["jobs"].values()
     actions = [(step["uses"], step["with"]) for step in steps if "uses" in step]
     fill_actions = [(step["uses"], step["with"]) for step in fill_job["steps"] if "uses" in step]
-    assert actions == fill_actions
+    assert actions == fill_actions[:-1] and fill_actions[-1][0].startswith("actions/setup-node@")
     assert actions[0][1]["persist-credentials"] is False  # the checkout does not keep a token that can push
-    assert all(len(uses.split("@")[1]) == 40 for uses, _ in actions)  # pinned to a commit
+    assert all(len(uses.split("@")[1]) == 40 for uses, _ in fill_actions)  # pinned to a commit
 
     with_key = [step for step in steps if "secrets." in json.dumps(step)]
     (write,) = with_key

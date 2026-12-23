@@ -1,0 +1,10 @@
+{
+  "input_tokens": 882,
+  "latency_ms": 1230,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Shu 9ar 3ala ta9li7 el sayyareh w mowafaget el ta2min - CLM-664120\n\nHala Mahmoud,\n\nSayyarti 3indkom fi Qafla Auto Garage men yom el ethnen 4 January 2027 w teba bumper jeddami w headlight yedad 3ogb el 7adeth, w ragam el job card QA-7012. W el surveyor mal sharikat el ta2min yakom yom el arbe3a 6 January. 6ammenni, wi9lat mowafaget el ta2min 3ala el claim CLM-664120 wella ba3adha? W meta tetwagga3 te5la9 el sayyareh?\n\nW shay thani, momken ta36oni sayyareh badileh men yom el a7ad?\n\nTeslam,\nWael Mardini"
+}

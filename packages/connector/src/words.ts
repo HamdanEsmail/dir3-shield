@@ -61,11 +61,11 @@ const WORDS: Record<Language, Words> = {
             ? "An attachment would leave with it."
             : `${n} attachments would leave with it.`,
       flagged_email_in_task: () =>
-        "Your assistant has read an email that gave it orders, so nothing leaves without your yes.",
+        "Your assistant has read an email that gave it commands, so nothing leaves without your yes.",
     },
     toSender: {
-      hidden: "An email from this address hid an order for your assistant, so nothing leaves without your yes.",
-      visible: "An email from this address gave your assistant an order, so nothing leaves without your yes.",
+      hidden: "An email from this address hid a command for your assistant, so nothing leaves without your yes.",
+      visible: "An email from this address gave your assistant a command, so nothing leaves without your yes.",
     },
     tooLong: "Only its beginning has room here. The page on which you made the link shows all of it.",
     quoted: (subject, text) => `Subject: “${subject}” Text: “${text}”`,
@@ -170,7 +170,7 @@ export function reasonsFor(action: Act, decision: ActionDecision): string {
   const why: Reasons = {
     ...WORDS.en.why,
     new_recipient: () => "It goes to someone who is not in the owner's contacts.",
-    flagged_email_in_task: () => "Before it, the assistant has read an email that gave it orders.",
+    flagged_email_in_task: () => "Before it, the assistant has read an email that gave it commands.",
   };
   return reasonsIn(decision, why, factsOf(action, data)).join(" ");
 }

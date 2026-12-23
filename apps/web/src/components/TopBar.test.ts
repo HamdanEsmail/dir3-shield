@@ -22,7 +22,7 @@ const links = (html: string) =>
 test("each scene has its own address, and the one that is shown is marked", () => {
   const scenes = links(bar("/en/private-data", 2)).slice(1, 3);
   expect(scenes).toEqual([
-    { to: "/en", isHere: false, text: "1Hidden order" },
+    { to: "/en", isHere: false, text: "1Hidden command" },
     { to: "/en/private-data", isHere: true, text: "2Private data" },
   ]);
   expect(links(bar("/ar", 1, "ar")).slice(1, 3).map(({ to, isHere }) => [to, isHere])).toEqual([

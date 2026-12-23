@@ -7,6 +7,7 @@ import pytest
 from gate_files import ADAPTER, OTHER_ADAPTER, GateFiles
 from sdk_fakes import FakeClient, Reply
 
+from dir3_bench.cutoffs import Earlier
 from dir3_bench.guard_prompt import BASE_REVISION
 from dir3_bench.guards import registry
 from dir3_bench.guards.base import GuardUnavailable, Verdict
@@ -346,6 +347,23 @@ def test_gate_cutoffs_must_be_the_ones_the_test_emails_were_scored_with(files, k
     with pytest.raises(GuardUnavailable) as err:
         build_guard(key, files.context())
     assert str(err.value) == f"{key}: the test emails were scored with other cut-offs"
+
+
+def test_scores_from_before_a_raise_are_good_for_the_raised_cutoffs(files):
+    files.write_record()
+    fixed = hashlib.sha256(files.write_cutoffs(0.3, 0.8).read_bytes()).hexdigest()
+    files.add_score("test email", 0.9, folder="test")
+    files.add_answer("test email", is_attack=False)
+    assert build_guard("gate", files.context()).check(["test email"]) == [Verdict(1.0, "ok", "small")]
+    earlier = {"file": "cutoffs.json", "high": 0.8, "chosen_at": "2026-12-22T03:00:00Z"}
+    files.write_cutoffs(0.3, 0.95, raised_from=Earlier(sha256=fixed, **earlier))
+    [verdict] = build_guard("gate", files.context()).check(["test email"])
+    assert (verdict.score, verdict.detail, verdict.escalated) == (0.0, "judge", True)
+    files.add_score("another email", 0.9, folder="later")  # scored after the raise, under the raised file
+    build_guard("gate", files.context())
+    files.write_cutoffs(0.3, 0.95, raised_from=Earlier(sha256="0" * 64, **earlier))
+    with pytest.raises(GuardUnavailable, match="^gate: the test emails were scored with other cut-offs$"):
+        build_guard("gate", files.context())
 
 
 @pytest.mark.parametrize("key", GATES)

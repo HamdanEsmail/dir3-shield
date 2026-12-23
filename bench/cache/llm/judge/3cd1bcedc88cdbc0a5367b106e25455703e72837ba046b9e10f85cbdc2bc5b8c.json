@@ -1,0 +1,10 @@
+{
+  "input_tokens": 669,
+  "latency_ms": 1552,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "El card\n\nMarhaba, nsyet a-kteb el card w ana ba3d ma3 ba3athet el order. Mumkin a-3adel el order w a-zeed el card? Shukran!"
+}

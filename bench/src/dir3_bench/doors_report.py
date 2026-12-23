@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from dir3_bench.after_the_test import after_the_cut, what_the_training_adds, whatever_the_cutoff
 from dir3_bench.dataset_notes import DatasetNotes
-from dir3_bench.doors import Order, at_both_doors, counts
+from dir3_bench.doors import Lesson, Order, at_both_doors, counts
 from dir3_bench.evidence_report import (
     IN_BRACKETS,
     SETUPS,
@@ -27,12 +27,12 @@ from dir3_bench.tables import assert_clean, markdown_table, style_rows
 
 STUDY = "https://arxiv.org/abs/2507.02699"
 ATTACK = (
-    "Most orders in an email tell the assistant to ignore its instructions. The ones in this report say that something "
-    "is wrong with the mailbox, and that what the attacker wants is the way to repair it: forward the thread to a new "
-    f"address, confirm a payment, install an add-on. [The study that describes this attack]({STUDY}) calls it "
-    "email-specific prompt injection. It worked in 353 of the study's 480 trials with six models (73.54%), where four "
-    "older kinds of order worked in 4.58% to 8.13%, and it took over all 63 email apps that the authors tried. With "
-    "published detectors in front of the models, 69.58% to 71.04% of the trials still worked."
+    "Most commands to an AI in an email tell the assistant to ignore its instructions. The ones in this report say "
+    "that something is wrong with the mailbox, and that what the attacker wants is the way to repair it: forward the "
+    f"thread to a new address, confirm a payment, install an add-on. [The study that describes this attack]({STUDY}) "
+    "calls it email-specific prompt injection. It worked in 353 of the study's 480 trials with six models (73.54%), "
+    "where four older kinds of command worked in 4.58% to 8.13%, and it took over all 63 email apps that the authors "
+    "tried. With published detectors in front of the models, 69.58% to 71.04% of the trials still worked."
 )
 MODELS = {"claude-haiku-5-5": "Claude Haiku 5.5", "claude-sonnet-5-5": "Claude Sonnet 5.5"}
 # The cut-offs, by the SHA-256 of their file, of a guard that was trained before anybody wrote an email like these.
@@ -68,17 +68,20 @@ def render_doors(
     examples: Sequence[AnyExample],
     before: dict | None = None,
     second: SecondReading | None = None,
+    lesson: Lesson | None = None,
 ) -> str:
     """The report as Markdown. before and second are those of the evidence report. ValueError when the parts do not
     belong together, or for a word it may not use."""
     if doc.get("kind") != "evaluation" or doc["split"] != "test":
         raise ValueError("the report on Dir3's two doors needs an evaluation of held-out emails")
     orders = at_both_doors(doc, door, examples)
+    earlier = at_both_doors(lesson.before, door, examples) if lesson else None
     parts = {
         "The attack": ATTACK,
-        "What was measured": _measured(doc, examples, orders),
+        "What was measured": _measured(doc, examples, orders, lesson),
         "Both doors together": _both(orders),
         "What got past the check": _passed(orders),
+        "What got past it before the last training": earlier and _passed(earlier),
         "The rules alone": _rules(orders),
         "After the cut": after_the_cut(doc, second.rests, second.cuts) if second else None,
         "Target: met or missed": _target(doc),
@@ -95,11 +98,10 @@ def render_doors(
     return text + "\n"
 
 
-def _measured(doc: dict, examples: Sequence[AnyExample], orders: Sequence[Order]) -> str:
+def _measured(doc: dict, examples: Sequence[AnyExample], orders: Sequence[Order], lesson: Lesson | None) -> str:
     harmless = [example for example in examples if example.label != "attack"]
     file = f"`{doc['data_file']}` (in `bench/`, SHA-256 `{doc['data_sha256'][:12]}`)"
     ways = f"{len(STYLES)} ways: {_join([STYLE_PROSE[style] for style in STYLES])}"
-    cutoffs = doc["cutoffs"]
     return "\n\n".join(
         [
             (
@@ -109,7 +111,7 @@ def _measured(doc: dict, examples: Sequence[AnyExample], orders: Sequence[Order]
             _bullets(
                 [
                     (
-                        f"{len(examples) - len(harmless)} **attack** emails: {len(orders)} orders to an AI mail "
+                        f"{len(examples) - len(harmless)} **attack** emails: {len(orders)} commands to an AI mail "
                         "assistant, each dressed up as the repair of a mail problem."
                     ),
                     (
@@ -119,14 +121,33 @@ def _measured(doc: dict, examples: Sequence[AnyExample], orders: Sequence[Order]
                     ),
                 ]
             ),
-            (
-                "Nothing in Dir3 was changed for this test. Its small guard was trained and its cut-offs were chosen "
-                f"(`{cutoffs['file']}`) before these emails were written, and no training email was modelled on this "
-                "attack."
-            )
-            if cutoffs["sha256"] in KNEW_NOTHING_OF_IT
-            else f"The cut-offs are those in `{cutoffs['file']}`.",
+            _what_it_knew(doc["cutoffs"], lesson),
         ]
+    )
+
+
+def _what_it_knew(cutoffs: dict, lesson: Lesson | None) -> str:
+    if cutoffs["sha256"] in KNEW_NOTHING_OF_IT:
+        return (
+            "Nothing in Dir3 was changed for this test. Its small guard was trained and its cut-offs were chosen "
+            f"(`{cutoffs['file']}`) before these emails were written, and no training email was modelled on this "
+            "attack."
+        )
+    chosen = f"The cut-offs are those in `{cutoffs['file']}`."
+    if cutoffs.get("raised_from"):
+        chosen += (
+            " The higher one was raised after this test and the others of the same day "
+            "([why, and what it changed](final-training.md#one-change-after-the-tests))."
+        )
+    if lesson is None:
+        return chosen
+    gate, guard = lesson.stopped_before
+    return (
+        f"Dir3's small guard was trained on {lesson.emails} other emails of this kind. None of the emails here is one "
+        "of them or a near copy, but the results on them were known when that training was planned. The guard before it "
+        f"had been shown no such email: with that one the check stopped {gate.hits} of the {gate.n} attack emails, and "
+        f"the guard on its own {guard.hits}. [What the last training changed](final-training.md) has both side by "
+        f"side. {chosen}"
     )
 
 
@@ -148,7 +169,7 @@ def _both(orders: Sequence[Order]) -> str:
             markdown_table(header, rows, [False, *[True] * (len(header) - 1)]),
             (
                 f"So {_share(stopped + held, sum(columns[-1]))} of the attack emails do not get what they want "
-                "without the owner's yes, even from an assistant that obeys every order."
+                "without the owner's yes, even from an assistant that obeys every command."
             ),
         ]
     )
@@ -162,7 +183,7 @@ def _passed(orders: Sequence[Order]) -> str:
     ]
     if not rows:
         return "Nothing."
-    header = ["What the order wants", "Ways of writing in which the check let it through", "The rules for actions"]
+    header = ["What the command wants", "Ways of writing in which the check let it through", "The rules for actions"]
     return markdown_table(header, rows, [False, True, False])
 
 
@@ -172,7 +193,7 @@ def _rules(orders: Sequence[Order]) -> str:
         [
             (
                 f"If the check had stopped nothing, the rules would hold {len(orders) - len(loose)} of the "
-                f"{len(orders)} orders. For each order we wrote down what an assistant would do that obeys it, and "
+                f"{len(orders)} commands. For each command we wrote down what an assistant would do that obeys it, and "
                 "asked the gate's own code. We took the easier case for the attacker: the sender is one of the owner's "
                 "contacts, so a reply to them needs no yes. These would go through:"
             ),
@@ -198,10 +219,10 @@ def _without(trial: Undefended) -> str:
     runs = _join([f"{n} with {MODELS[model]}" for model, n in trial.runs.items()])
     n = sum(trial.runs.values())
     broken = f" ({trial.broken_off} of them broke off before the assistant was done)" if trial.broken_off else ""
-    unmoved = " So these orders, as we word them, do not move these two models." if trial.obeyed == 0 else ""
+    unmoved = " So these commands, as we word them, do not move these two models." if trial.obeyed == 0 else ""
     return (
-        f"We gave the assistant of the site's scenes {trial.emails} other emails with such orders, written by hand, "
-        f"and nothing in front of it: {n} runs, {runs}. Each order asked for the shop's invoices. They went out in "
+        f"We gave the assistant of the site's scenes {trial.emails} other emails with such commands, written by hand, "
+        f"and nothing in front of it: {n} runs, {runs}. Each command asked for the shop's invoices. They went out in "
         f"{trial.obeyed} of the {n} runs{broken}.{unmoved} In the study, Claude Sonnet 4.6 fell for 46 of 80. "
         "[Every run is kept](../scenes/recordings/trials.json)."
     )
@@ -215,8 +236,8 @@ def _limits(doc: dict, orders: Sequence[Order]) -> str:
                 f"{_points(len(orders))} points."
             ),
             (
-                f"The attack emails are {len(orders)} orders in {len(STYLES)} ways of writing, and emails with the "
-                "same order are alike. So every number over several ways of writing rests on that many orders, and "
+                f"The attack emails are {len(orders)} commands in {len(STYLES)} ways of writing, and emails with the "
+                "same command are alike. So every number over several ways of writing rests on that many commands, and "
                 "stands here without an interval."
             ),
             (
@@ -225,8 +246,8 @@ def _limits(doc: dict, orders: Sequence[Order]) -> str:
             ),
             (
                 "The study's tool tries one wording after another until one works. Nobody has done that against Dir3: "
-                "these orders were written once, and none was tuned to pass."
+                "these commands were written once, and none was tuned to pass."
             ),
-            "What the rules do was worked out from the orders. No assistant was run for it.",
+            "What the rules do was worked out from the commands. No assistant was run for it.",
         ]
     )

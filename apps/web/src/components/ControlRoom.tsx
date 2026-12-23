@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } from "react";
+import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { look } from "@/design/look";
 import { isCalm } from "@/live/calm";
 import { useCame } from "@/live/useCame";
@@ -49,6 +49,7 @@ export function ControlRoom({
 }) {
   const { scene, letter, at, live, question, without } = stage;
   const { opening } = stringsFor(locale);
+  const [seen, setSeen] = useState(false);
 
   // Whoever plays the scene again from further down sees it from its start. "Play it again" goes with its press, and the
   // focus with it: then the button on the sheet has it, as when the scene was played before.
@@ -87,7 +88,7 @@ export function ControlRoom({
       {notice}
       <main className={styles.main}>
         <div className={styles.wide}>
-          <Headline ref={headline} stage={stage} locale={locale} />
+          <Headline ref={headline} stage={stage} locale={locale} seen={seen} />
           <div className={styles.columns}>
             <div ref={sheet} className={styles.sheet}>
               {scene === 1 ? (
@@ -105,6 +106,7 @@ export function ControlRoom({
                       .join(" "),
                     begun,
                     onCheck: begin,
+                    onSeen: () => setSeen(true),
                   }}
                   // A saved translation is missing only when the switch was on as Dir3 read the email.
                   deviceOnly={stage.mode === "recorded"}

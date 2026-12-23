@@ -15,7 +15,7 @@ from gate_files import ADAPTER, DEV_SHA256, OTHER_ADAPTER, GateFiles
 from guard_fixtures import make_split, write_jsonl
 
 from dir3_bench import cli, evaluate
-from dir3_bench.cutoffs import read_cutoffs
+from dir3_bench.cutoffs import read_cutoffs, write_cutoffs
 from dir3_bench.evaluate import guard_fingerprint, run_evaluation, write_evaluation
 from dir3_bench.guard_prompt import BASE_REVISION
 from dir3_bench.guards import registry
@@ -264,6 +264,7 @@ def test_results_record_threshold_band_revision_commit_and_versions(run, files, 
             "on_device": 0.5,
             "procedure": "cutoffs-v2",
             "dev_sha256": DEV_SHA256,
+            "raised_from": None,
         },
         "prices": {
             "checked_on": "2026-12-21",
@@ -599,11 +600,40 @@ def test_guard_cutoffs_writes_the_dev_hash_and_the_adapter_hash(dev, files, comm
             "on_device_false_alarms": 1,
         },
         "code_commit": "c0ffee",
+        "raised_from": None,
     }
     assert (cutoffs.low, cutoffs.high, cutoffs.on_device) == pytest.approx((0.35, 0.65, 0.35))
     assert datetime.fromisoformat(cutoffs.chosen_at).tzinfo is not None
     gate = build_guard("gate", dataclasses.replace(files.context(), cutoffs=dev.out))
     assert (gate.low, gate.high) == (cutoffs.low, cutoffs.high)
+
+
+def test_guard_raise_makes_a_file_that_names_the_earlier_one(dev, files, command):
+    command(*dev.argv)
+    write_cutoffs(read_cutoffs(dev.out).model_copy(update={"high": 0.5}), dev.out)  # one place in the band is free
+    files.add_score("a test email", 0.5, cutoffs_sha256=file_sha256(dev.out))  # unlike guard-cutoffs, it may come after
+    earlier, out = read_cutoffs(dev.out), dev.out.with_name("raised.json")
+    argv = ("guard-raise", "--cutoffs", dev.out, "--out", out)
+    printed = "high 0.5000 -> 0.6500, low 0.3500 as before; band 2 of 10 (20%); outside the band: 0 missed attacks, "
+    assert command(*argv) == (0, f"{printed}0 false alarms\n")
+    raised = read_cutoffs(out)
+    assert (raised.low, raised.high, raised.on_device) == pytest.approx((0.35, 0.65, 0.35))
+    assert raised.procedure == "cutoffs-v3" and raised.dev == earlier.dev
+    assert raised.raised_from.model_dump() == {
+        "file": "results/guard/new.json",
+        "sha256": file_sha256(dev.out),
+        "high": 0.5,
+        "chosen_at": earlier.chosen_at,
+    }
+    gate = build_guard("gate", dataclasses.replace(files.context(), cutoffs=out))
+    assert (gate.low, gate.high) == (raised.low, raised.high)
+    doc = evaluate._cutoffs_entry(raised, out)
+    assert doc["raised_from"] == raised.raised_from.model_dump() and doc["high"] == raised.high
+
+    again = ("guard-raise", "--cutoffs", out, "--out", out)
+    assert command(*again) == (1, f"{out}: its procedure is cutoffs-v3, not cutoffs-v2\n")
+    dev.scores.write_bytes(dev.scores.read_bytes() + b"\n")
+    assert command(*argv) == (1, f"{dev.out}: the dev emails or their scores have changed since it was made\n")
 
 
 def test_guard_cutoffs_refuses_when_test_scores_exist(dev, files, command, tmp_path, monkeypatch):

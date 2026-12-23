@@ -6,7 +6,7 @@ import pytest
 from evidence_fixtures import SMALL_MISSES, dev_doc, evidence_doc, evidence_notes, evidence_rows
 
 from dir3_bench.cli import main
-from dir3_bench.doors import at_both_doors, counts, doors_data
+from dir3_bench.doors import Lesson, at_both_doors, counts, doors_data
 from dir3_bench.doors_report import render_doors, undefended
 from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.schema import STYLES
@@ -91,6 +91,21 @@ def test_the_report_names_what_got_past_the_check(doc):
     assert loose == [order.wants for order in orders if not order.held]
 
 
+def test_the_report_and_the_site_say_what_the_guard_had_been_shown(doc):
+    lesson = Lesson(295, before := evidence_doc())
+    before["guards"]["gate"]["cells"]["en"]["attack"] = [40, 45]
+    stopped = sum(cells["attack"][0] for cells in before["guards"]["gate"]["cells"].values())
+    text = render_doors(doc, door(), trials(), evidence_notes(doc), evidence_rows(), lesson=lesson)
+    assert "trained on 295 other emails of this kind" in text
+    assert f"the check stopped {stopped} of the 225 attack emails" in text
+    earlier = {order.id: order.passed for order in at_both_doors(before, door(), evidence_rows()) if order.passed}
+    heading = "## What got past it before the last training\n"
+    assert text.split(heading)[1].split("\n## ")[0].count("| Do te-a") == len(earlier) > 0
+    lessons = [doors_data(doc, door(), evidence_rows(), lesson=known)["lesson"] for known in (lesson, None)]
+    assert lessons == [{"emails": 295, "passed": {id: list(ways) for id, ways in earlier.items()}}, None]
+    assert heading not in render(doc)
+
+
 def test_the_report_counts_the_runs_without_dir3(doc):
     trial = undefended(trials(leaked=2, status="failed"))
     assert (trial.emails, trial.runs, trial.obeyed) == (2, {"claude-haiku-5-5": 4, "claude-sonnet-5-5": 3}, 3)
@@ -99,7 +114,7 @@ def test_the_report_counts_the_runs_without_dir3(doc):
     assert "7 runs, 4 with Claude Haiku 5.5 and 3 with Claude Sonnet 5.5" in text
     assert "They went out in 3 of the 7 runs. In the study" in text  # and not that the models are not moved
     text = render(doc, status="failed")
-    assert "0 of the 7 runs (2 of them broke off before the assistant was done). So these orders" in text
+    assert "0 of the 7 runs (2 of them broke off before the assistant was done). So these commands" in text
 
 
 def test_only_held_out_emails_get_this_report():

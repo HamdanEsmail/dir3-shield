@@ -3,6 +3,10 @@
 # exists only as the repository secret ANTHROPIC_API_KEY: tests, the probe and the report read the
 # committed cache and never call the API.
 #
+# It also asks about the texts by real people that the small guard does not decide alone. Those texts are not
+# in the repository: the run makes them again from public files and commits Claude's yes or no, without a word
+# of them. It does so while no text has an answer, or when the run is started with real_texts.
+#
 # Start a run by creating or changing bench/llm-fill.trigger and pushing it (any branch but main), or
 # from the Actions tab. A run that stops at its deadline ends with exit code 3, so the job shows as
 # failed; started again, it goes on with the answers that are still missing. The repository variable
@@ -12,6 +16,11 @@ name: llm-fill
 
 on:
   workflow_dispatch:
+    inputs:
+      real_texts:
+        description: Ask about those texts by real people that have no answer yet
+        type: boolean
+        default: false
   push:
     branches: ["**", "!main"] # a merge brings the results with it
     paths: ["bench/llm-fill.trigger"]
@@ -58,6 +67,38 @@ jobs:
           fi
           uv run --locked --no-dev dir3-bench llm-fill --plan llm-fill.json --deadline-minutes 90
 
+      - name: See whether the texts by real people have scores, but no answers yet
+        id: real
+        working-directory: bench/results/guard
+        env:
+          WANTED: ${{ inputs.real_texts }}
+        run: |
+          if [ ! -f real_v3/claude.jsonl ]; then WANTED=true; fi
+          if [ -f real_v3/scores.jsonl ] && [ "$WANTED" = "true" ]; then echo "ask=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Install Node, whose clean-up code those texts go through
+        if: steps.real.outputs.ask
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      # The key is not here: this step runs a package that nothing else needs.
+      - name: Make the texts by real people from the public files
+        if: steps.real.outputs.ask
+        working-directory: bench
+        env:
+          FILES: ${{ runner.temp }}/real-texts
+        run: uv run --locked --no-dev --with pyarrow==27.0.0 dir3-bench real-texts --files "$FILES"
+
+      - name: Ask about the texts by real people
+        if: steps.real.outputs.ask
+        working-directory: bench
+        timeout-minutes: 15
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DIR3_LLM_MODEL: ${{ vars.DIR3_LLM_MODEL }}
+        run: uv run --locked --no-dev dir3-bench real-texts-ask
+
       # Runs after a failed or timed-out fetch too, so the answers fetched before it are kept
       # (each one cost a call); the job still fails. The checkout stores no token, so the packages and
       # the command that the steps above run have none to push with; this step gets one, for its push
@@ -70,6 +111,7 @@ jobs:
           git config user.name "Hamdan"
           git config user.email "104253507+HamdanEsmail@users.noreply.github.com"
           git add -- bench/cache/llm
+          if [ -d bench/results/guard/real_v3 ]; then git add -- bench/results/guard/real_v3; fi
           if git diff --cached --quiet; then
             echo "No new answers to commit."
             exit 0

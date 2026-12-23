@@ -1,11 +1,12 @@
-"""The two-tier gate: the small guard checks every email, Claude only the ones the small guard is unsure about.
+"""The two-tier gate: the small guard checks every email, Claude only the ones it is unsure about or may not clear alone.
 
 Per email, in this order:
 - the small guard gave no score: unsure;
-- its score is `high` or more: flagged; `low` or less: clear; between the two: unsure.
-An unsure email goes to Claude. Claude's answer decides, and an answer that is refused, invalid or missing counts as
-flagged. When all mail stays on the device nobody is asked: the two cut-offs are one there, and an email without a
-score is flagged.
+- its score is `high` or more: flagged; `low` or less: clear; between the two: unsure;
+- a clear email with a watchword (watchwords.py) is not cleared by the small guard alone.
+Such an email and an unsure one go to Claude. Claude's answer decides, and an answer that is refused, invalid or missing
+counts as flagged. When all mail stays on the device nobody is asked: the two cut-offs are one there, an email without a
+score is flagged, and watchwords count for nothing.
 
 This module must stay free of torch and transformers: the gate runs on stored scores and stored answers.
 """
@@ -14,6 +15,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from dir3_bench.guards.base import Guard, Verdict
+from dir3_bench.guards.watchwords import has_watchword
 
 JUDGE_FAILURES = ("refused", "invalid", "missing")
 
@@ -34,7 +36,8 @@ class GateRecord:
     """How the emails of one check went through the gate. Positions count from 0 in the order of the texts."""
 
     unsure: tuple[int, ...]  # the small guard was unsure, its unscored ones included
-    escalated: tuple[int, ...]  # sent to Claude: all unsure ones, or none when all mail stays on the device
+    watchword: tuple[int, ...]  # the small guard would have cleared them, but they have a watchword
+    escalated: tuple[int, ...]  # sent to Claude: all of both, or none when all mail stays on the device
     opinions: dict[int, Opinion]  # every escalated email Claude answered, refused and invalid answers included
     judge_failed: dict[str, int]  # escalated emails flagged for want of a usable answer, counted by JUDGE_FAILURES
     small_unscored: int
@@ -67,6 +70,7 @@ class TwoTierGuard:
         self._record = None
         verdicts: list[Verdict] = []
         unsure: list[int] = []
+        watchword: list[int] = []
         opinions: dict[int, Opinion] = {}
         failed = dict.fromkeys(JUDGE_FAILURES, 0)
         small_verdicts = self.small.check(texts)
@@ -74,6 +78,10 @@ class TwoTierGuard:
             verdict = self._settled(small)
             if verdict is None:
                 unsure.append(place)
+            elif verdict.score == 0.0 and not self.on_device_only and has_watchword(text):
+                watchword.append(place)
+                verdict = None
+            if verdict is None:
                 if self.on_device_only:
                     verdict = Verdict(1.0, "ok", "unsure_on_device")
                 else:
@@ -89,7 +97,8 @@ class TwoTierGuard:
             verdicts.append(verdict)
         self._record = GateRecord(
             unsure=tuple(unsure),
-            escalated=() if self.on_device_only else tuple(unsure),
+            watchword=tuple(watchword),
+            escalated=() if self.on_device_only else tuple(sorted([*unsure, *watchword])),
             opinions=opinions,
             judge_failed=failed,
             small_unscored=sum(small.status != "ok" for small in small_verdicts),

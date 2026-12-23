@@ -8,8 +8,8 @@ asks Claude when it lies between them.
 
 ## What it needs
 
-- The adapter in `bench/models/guard_v2/adapter`. It is not in git: `dir3-bench adaption-download` puts it there. The
-  service does not start with other weights than the ones that `bench/models/guard_v2.json` records.
+- The adapter in `bench/models/guard_v3/adapter`. It is not in git: `dir3-bench adaption-download` puts it there. The
+  service does not start with other weights than the ones that `bench/models/guard_v3.json` records.
 - The base model. The service downloads it from Hugging Face once, when it starts.
 - About 12 GB of memory: the guard runs in full precision, as it was measured.
 
@@ -85,8 +85,8 @@ of torch or a smaller copy of the model gives slightly other scores. Such an eng
 accepts it:
 
 ```sh
-uv run dir3-guard-compare --reference ../../bench/results/guard/dev_v2/scores.jsonl --other <its scores> \
-  --cutoffs ../../bench/results/guard/cutoffs_v2.json --out <result.json>
+uv run dir3-guard-compare --reference ../../bench/results/guard/dev_v3/scores.jsonl --other <its scores> \
+  --cutoffs ../../bench/results/guard/cutoffs_v3_raised.json --out <result.json>
 ```
 
 The rule was fixed before any other engine had scored an email. On the dev emails, no attack may become clear that the
@@ -111,10 +111,11 @@ git history stays. How to call the Space is written in `space/README.md`.
 
   ```sh
   GUARD_TOKEN=… uv run dir3-guard-space-scores --space https://<space>.hf.space \
-    --reference ../../bench/results/guard/dev_v2/scores.jsonl --out ../../bench/results/engines/zerogpu/scores.jsonl
+    --reference ../../bench/results/guard/dev_v3/scores.jsonl --out ../../bench/results/engines/zerogpu/scores.jsonl
   ```
 
-  The Space that the site uses was compared on December 22, 2026, and accepted: `bench/results/engines/zerogpu/compare.json`.
+  The Space that the site uses was compared on December 23, 2026, with the guard after its last training, and accepted: of
+  404 emails none would go another way (`bench/results/engines/zerogpu/compare.json`).
 
 ## The weights on Hugging Face
 

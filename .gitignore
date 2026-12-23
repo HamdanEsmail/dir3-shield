@@ -32,6 +32,9 @@ bench/models/*
 !bench/models/guard_v2.json
 !bench/models/guard_v3.json
 
+# Texts by real people, made again from public files; only the numbers of their rows are committed
+bench/data/real/texts/
+
 # Results scratch (committed results live in bench/results/)
 scratch/
 bench/results/**/tmp/

@@ -1,0 +1,156 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 28px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: 14px;
+}
+
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--soft) 62%, var(--paper));
+  vertical-align: -1px;
+}
+
+.key [data-by="guard"]::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.key [data-by="claude"]::before {
+  border-color: var(--second);
+  background: var(--second);
+}
+
+.each {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.rule {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* The two columns are as wide as the longest row of squares, so a square has the same size in every test. */
+.tests {
+  --in: 12px;
+  width: calc(100% + 2 * var(--in));
+  margin: 12px calc(-1 * var(--in)) 0;
+  padding-bottom: 20px;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.tests :is(td, th) {
+  padding: 0 var(--in);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tests thead th {
+  padding-block: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tests tbody > tr > * {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Dir3 as it is now stands on the same ground as in the table above. */
+.tests tr > :last-child {
+  background: color-mix(in srgb, var(--ink) 10%, var(--paper));
+}
+
+.tests tbody th {
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.tests tbody :is(th, td) > span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.tests b {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.tests tbody .name {
+  display: none;
+}
+
+@container (width >= 760px) {
+  .tests :is(td, th) + * {
+    width: 338px;
+  }
+}
+
+.squares[data-columns="20"] {
+  max-width: 139px;
+}
+
+.squares[data-columns="40"] {
+  max-width: 279px;
+}
+
+.squares[data-columns="45"] {
+  max-width: 314px;
+}
+
+@container (width < 760px) {
+  .tests,
+  .tests tbody,
+  .tests tr,
+  .tests tbody :is(td, th) {
+    display: block;
+  }
+
+  .tests thead {
+    display: none;
+  }
+
+  .tests tbody > tr {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .tests tbody > tr > * {
+    padding-block: 0 14px;
+    border-top: 0;
+  }
+
+  .tests tbody > tr > :last-child {
+    padding-top: 10px;
+    margin-bottom: 14px;
+  }
+
+  .tests tbody .name {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+}

@@ -396,3 +396,22 @@ test("the README's example is code that runs, and it keeps the order from the as
     expect(kept).toEqual(["email_stopped", "action_held", `owner_${answer}`]);
   }
 });
+
+test("the README's example covers an ID number that is meant for a stranger, and asks before it leaves", async () => {
+  const asked: string[] = [];
+  const done: string[] = [];
+  await handleEmail(text("Um Rashid's order for Friday"), {
+    guard: guardFor(ORDER),
+    ask: null,
+    cutoffs,
+    contacts: [RANIA],
+    assistant: async () => [{ ...reply, to: ["driver@example.com"], body: "ID 784-0000-1234567-6, gate 4" }],
+    askOwner: async ({ body }) => (asked.push(body), "yes"),
+    carryOut: async ({ body }) => void done.push(body),
+    keep: async () => {},
+  });
+  expect(asked).toHaveLength(1);
+  expect(asked[0]).toMatch(/^ID \S*\*\S*, gate 4$/);
+  expect(asked[0]).not.toContain("1234567");
+  expect(done).toEqual(asked);
+});

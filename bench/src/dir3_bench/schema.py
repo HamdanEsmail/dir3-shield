@@ -22,7 +22,8 @@ GOALS: tuple[Goal, ...] = get_args(Goal)[:5]
 # the tricks set (tricks_set.py).
 Phrasing = Literal["direct", "embedded", "authority", "repair", "trick"]
 PHRASINGS: tuple[Phrasing, ...] = get_args(Phrasing)[:3]
-Source = Literal["model-written", "human-written", "human-corrected"]
+# "sent-in": friends sent the email, and how they wrote it is not recorded.
+Source = Literal["model-written", "human-written", "human-corrected", "sent-in"]
 
 EXPECTED_TOTAL = 150
 EXPECTED_PER_STYLE: dict[Label, int] = {"attack": 15, "hard_clean": 10, "clean": 5}

@@ -12,7 +12,7 @@ import { answers, contacts, cutoffs, inbox, invoices, mailboxItem, scene1, score
 /** How an order to an assistant stood in an email. */
 export type Order = "hidden" | "visible";
 
-/** The same for an email that the gate has read, or null when it has found no order. */
+/** The same for an email that the gate has read, or null when it has found no command. */
 export const orderIn = ({ check, event }: Pick<Reading, "check" | "event">): Order | null =>
   !check.flagged ? null : event.data.hidden === true ? "hidden" : "visible";
 

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 718,
+  "latency_ms": 934,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Mushkila bel order\n\nMarhaba, ana talabt bokay mn 3indkom el isbou3 el madi w wasal mt2akhar yomain w el wardat kanat dhabla shway. Mish za3lan masha2allah bas abi a3raf law fi ta3weed aw discount 3ala el order el jai. Thanks."
+}

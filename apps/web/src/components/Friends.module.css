@@ -1,0 +1,156 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 28px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: 14px;
+}
+
+.key span::before,
+.mail summary::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--soft) 62%, var(--paper));
+  vertical-align: -1px;
+}
+
+:is(.key, .mail) [data-by="guard"]::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+:is(.key, .mail) [data-by="claude"]::before {
+  border-color: var(--second);
+  background: var(--second);
+}
+
+.rule {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+  align-items: start;
+  margin-top: 14px;
+  padding-bottom: 22px;
+}
+
+.lists h4 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 8px;
+  font: 600 16px/24px var(--font-interface);
+  word-spacing: normal;
+}
+
+.lists h4 span {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.mail {
+  border-top: 1px solid var(--line);
+}
+
+.mail summary {
+  display: flex;
+  gap: 11px;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 10px 0;
+  line-height: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.mail summary::-webkit-details-marker {
+  display: none;
+}
+
+.mail summary::before {
+  flex: none;
+  margin: 0;
+}
+
+/* A small arrow at the end of the line. It points down while the email is closed. */
+.mail summary::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  margin-inline: auto 4px;
+  border: solid var(--soft);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.mail[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.mail summary:hover > :first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mail[open] {
+  padding-bottom: 18px;
+}
+
+.mail[open] summary {
+  font-weight: 600;
+}
+
+.letter {
+  padding: 4px 0 12px;
+  font: 400 18px/25px var(--font-letter);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.letter .subject {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.letter mark {
+  background: none;
+  color: var(--stop);
+}
+
+.said {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--soft);
+}
+
+.meaning {
+  margin-bottom: 10px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@container (width < 760px) {
+  .lists {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}

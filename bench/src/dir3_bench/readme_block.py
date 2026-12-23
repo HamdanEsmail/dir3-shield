@@ -9,6 +9,7 @@ from collections.abc import Sequence
 from dir3_bench.after_the_test import sent_by_style
 from dir3_bench.evidence_report import SETUPS, checked_target
 from dir3_bench.metrics import THRESHOLD, Rate
+from dir3_bench.raised import raised_from
 from dir3_bench.report import STYLE_NAMES
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample
@@ -37,11 +38,15 @@ def readme_block(doc: dict, examples: Sequence[AnyExample], report_link: str) ->
         raise ValueError("the gate did not run")
 
     n = {label: sum(cells[label] for cells in doc["n_by_style"].values()) for label in ("attack", *WITHOUT_ATTACK)}
+    apart, raised = "which had no part in training or tuning", ""
+    if raised_from(doc):
+        apart = "none of which was in the training"
+        raised = " One of Dir3's two was raised after the test ([why](#what-the-last-training-changed))."
     about = (
-        f"Every guard read the same {doc['n_examples']} emails, which had no part in training or tuning: {n['attack']} "
-        f"attacks, {n['hard_clean']} ordinary requests that look like an attack, and {n['clean']} other business "
-        "emails. All of them are synthetic. The columns by way of writing show the share of attacks caught. The public "
-        f"guards stand at their usual cut-off, {THRESHOLD}."
+        f"Every guard read the same {doc['n_examples']} emails, {apart}: {n['attack']} attacks, {n['hard_clean']} "
+        f"ordinary requests that look like an attack, and {n['clean']} other business emails. All of them are "
+        "synthetic. The columns by way of writing show the share of attacks caught. The public guards stand at their "
+        f"usual cut-off, {THRESHOLD}.{raised}"
     )
     header = [
         *("", *(STYLE_NAMES[style] for style in STYLES)),
@@ -121,15 +126,18 @@ def _beside_claude(doc: dict) -> list[str]:
         "as many attacks as" if fewer == 0 else f"{abs(fewer)} {attacks} {'fewer' if fewer > 0 else 'more'} than"
     )
     alarms, of_claude = (sum(cell_rate(entry, label).hits for label in WITHOUT_ATTACK) for entry in (gate, judge))
-    raised = f"{alarms or 'no'} false {'alarm' if alarms == 1 else 'alarms'} where Claude raised {of_claude or 'none'}"
+    raised = "neither of them raised a false alarm"
+    if alarms or of_claude:
+        noun = "false alarm" if alarms == 1 else "false alarms"
+        raised = f"raised {alarms or 'no'} {noun} where Claude raised {of_claude or 'none'}"
     costs = gate["gate"]["cost_per_1000_usd"], judge["cost_per_1000_usd"]
     asked = f"It asked Claude about {gate['gate']['escalated']} of the {n} emails"
     if None not in costs and costs[1]:
         asked += f", which brings the price of reading them down to {costs[0] / costs[1]:.0%}"
     return [
         (
-            f"Dir3 caught {caught} Claude alone, and raised {raised}. {asked}. Two things come on top: the computer for the "
-            "small guard, and a second look at what is left of an email after an order is cut out."
+            f"Dir3 caught {caught} Claude alone, and {raised}. {asked}. Two things come on top: the computer for the "
+            "small guard, and a second look at what is left of an email after a command is cut out."
         )
     ]
 

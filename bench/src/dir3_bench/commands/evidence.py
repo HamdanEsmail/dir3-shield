@@ -7,8 +7,8 @@ from pathlib import Path
 
 from dir3_bench.cutoffs import read_cutoffs
 from dir3_bench.dataset_notes import StaleNotes, notes_for
-from dir3_bench.doors import doors_data
-from dir3_bench.doors_report import render_doors
+from dir3_bench.doors import Lesson, doors_data
+from dir3_bench.doors_report import KNEW_NOTHING_OF_IT, render_doors
 from dir3_bench.evidence_chart import chart_spec, drawn_from, render_evidence_chart
 from dir3_bench.evidence_report import CardTime, CutoffsFirst, SecondReading, render_evidence
 from dir3_bench.guards.score_file import adapter_score_files, read_score_file
@@ -43,7 +43,7 @@ def _evidence(args: argparse.Namespace) -> int:
         chart = Path(os.path.relpath(args.chart, args.md.parent)).as_posix()
         order = _cutoffs_first(doc)
         about = {"before": _before_the_training(doc), "second": _second_reading(doc)}
-        text = render_evidence(doc, notes, native, examples, chart=chart, order=order, card=_card_time(), **about)
+        text = render_evidence(doc, notes, native, examples, chart=chart, order=order, card=_card_time(doc), **about)
         spec = chart_spec(doc, cutoffs_first=order is not None)
         if args.check:
             old = {args.md: args.md.read_text(encoding="utf-8") == text, args.chart: drawn_from(args.chart, spec)}
@@ -61,7 +61,8 @@ def _evidence(args: argparse.Namespace) -> int:
 
 def _cutoffs_first(doc: dict) -> CutoffsFirst | None:
     """When the cut-offs were chosen and when the small guard began with the test emails, from the two files. None
-    when the files do not show that the cut-offs came before, for example because they are not there."""
+    when the files do not show that the cut-offs came before, for example because they are not there. When the upper one
+    was raised after the test, the time is that of the lower one, and that of the raise stands beside it."""
     given = doc["cutoffs"]
     if given is None or doc["split"] != "test" or not (path := bench_dir() / given["file"]).exists():
         return None
@@ -71,19 +72,25 @@ def _cutoffs_first(doc: dict) -> CutoffsFirst | None:
         for _, header, _ in adapter_score_files(bench_dir() / "results" / "guard", cutoffs.adapter_sha256)
         if header.data_sha256 == doc["data_sha256"]
     ]
-    known = file_sha256(path) == given["sha256"] and all(header.cutoffs_sha256 == given["sha256"] for header in scored)
-    if not scored or not known:
+    named = {header.cutoffs_sha256 for header in scored}
+    if not scored or file_sha256(path) != given["sha256"] or named - cutoffs.scored_under(given["sha256"]):
         return None
     began = min(header.started_at for header in scored)  # all stamps are UTC in one form, so they sort by time
-    return CutoffsFirst(cutoffs.chosen_at, began) if cutoffs.chosen_at < began else None
+    if cutoffs.chosen_at < began:
+        return CutoffsFirst(cutoffs.chosen_at, began)
+    earlier = cutoffs.raised_from
+    return CutoffsFirst(earlier.chosen_at, began, cutoffs.chosen_at) if earlier and earlier.chosen_at < began else None
 
 
-def _card_time() -> CardTime | None:
-    """The small guard on the site's graphics card, from the scores that dir3-guard-compare accepted."""
+def _card_time(doc: dict) -> CardTime | None:
+    """The small guard on the site's graphics card, from the scores that dir3-guard-compare accepted. None when that
+    was another guard than the document's."""
     folder = bench_dir() / "results" / "engines" / "zerogpu"
     if not (folder / "compare.json").exists():
         return None
     compared = json.loads((folder / "compare.json").read_text(encoding="utf-8"))
+    if doc["cutoffs"] is None or compared["cutoffs"]["sha256"] != doc["cutoffs"]["sha256"]:
+        return None
     scores = folder / "scores.jsonl"
     if not compared["accepted"] or file_sha256(scores) != compared["other"]["sha256"]:
         raise ValueError(f"{scores} is not the file that was compared and accepted")
@@ -113,6 +120,18 @@ def _second_reading(doc: dict) -> SecondReading | None:
     if not cuts or doc["cutoffs"] is None or rests["cutoffs"]["sha256"] != doc["cutoffs"]["sha256"]:
         return None
     return SecondReading(rests, cuts[0])
+
+
+def _lesson(doc: dict) -> Lesson | None:
+    """What the small guard had been shown of the mail repair before it read these emails. None when it was nothing, or
+    when the guard that had been shown nothing has not read them."""
+    if doc["cutoffs"] is None or doc["cutoffs"]["sha256"] in KNEW_NOTHING_OF_IT:
+        return None
+    for path in sorted((bench_dir() / "results" / "eval" / "repair").glob("*/results.json")):
+        earlier = _read_evaluation(path)
+        if earlier["data_sha256"] == doc["data_sha256"] and earlier["cutoffs"]["sha256"] in KNEW_NOTHING_OF_IT:
+            return Lesson(len(load_any(bench_dir() / "data" / "guard" / "train_repair_v1.jsonl")), earlier)
+    return None
 
 
 def _read_evaluation(path: Path) -> dict:
@@ -179,10 +198,10 @@ def _doors(args: argparse.Namespace) -> int:
         door = json.loads((args.results.parent.parent / "second_door.json").read_text(encoding="utf-8"))
         trials = json.loads((bench_dir().parent / "scenes/recordings/trials.json").read_text(encoding="utf-8"))
         notes = notes_for(bench_dir() / "data" / "notes", doc["data_file"], doc["data_sha256"])
-        before, second = _before_the_training(doc), _second_reading(doc)
-        site = doors_data(doc, door, examples, cuts=second and second.cuts)
+        before, second, lesson = _before_the_training(doc), _second_reading(doc), _lesson(doc)
+        site = doors_data(doc, door, examples, cuts=second and second.cuts, lesson=lesson)
         texts = {
-            args.md: render_doors(doc, door, trials, notes, examples, before=before, second=second),
+            args.md: render_doors(doc, door, trials, notes, examples, before=before, second=second, lesson=lesson),
             args.site: json.dumps(site, ensure_ascii=False, indent=1) + "\n",
         }
         old = {path: path.read_text(encoding="utf-8") if path.exists() else None for path in texts}
