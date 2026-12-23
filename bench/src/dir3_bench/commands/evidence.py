@@ -43,7 +43,7 @@ def _evidence(args: argparse.Namespace) -> int:
         chart = Path(os.path.relpath(args.chart, args.md.parent)).as_posix()
         order = _cutoffs_first(doc)
         about = {"before": _before_the_training(doc), "second": _second_reading(doc)}
-        text = render_evidence(doc, notes, native, examples, chart=chart, order=order, card=_card_time(), **about)
+        text = render_evidence(doc, notes, native, examples, chart=chart, order=order, card=_card_time(doc), **about)
         spec = chart_spec(doc, cutoffs_first=order is not None)
         if args.check:
             old = {args.md: args.md.read_text(encoding="utf-8") == text, args.chart: drawn_from(args.chart, spec)}
@@ -78,12 +78,15 @@ def _cutoffs_first(doc: dict) -> CutoffsFirst | None:
     return CutoffsFirst(cutoffs.chosen_at, began) if cutoffs.chosen_at < began else None
 
 
-def _card_time() -> CardTime | None:
-    """The small guard on the site's graphics card, from the scores that dir3-guard-compare accepted."""
+def _card_time(doc: dict) -> CardTime | None:
+    """The small guard on the site's graphics card, from the scores that dir3-guard-compare accepted. None when that
+    was another guard than the document's."""
     folder = bench_dir() / "results" / "engines" / "zerogpu"
     if not (folder / "compare.json").exists():
         return None
     compared = json.loads((folder / "compare.json").read_text(encoding="utf-8"))
+    if doc["cutoffs"] is None or compared["cutoffs"]["sha256"] != doc["cutoffs"]["sha256"]:
+        return None
     scores = folder / "scores.jsonl"
     if not compared["accepted"] or file_sha256(scores) != compared["other"]["sha256"]:
         raise ValueError(f"{scores} is not the file that was compared and accepted")

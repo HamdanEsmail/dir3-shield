@@ -75,11 +75,13 @@ def render_doors(
     if doc.get("kind") != "evaluation" or doc["split"] != "test":
         raise ValueError("the report on Dir3's two doors needs an evaluation of held-out emails")
     orders = at_both_doors(doc, door, examples)
+    earlier = at_both_doors(lesson.before, door, examples) if lesson else None
     parts = {
         "The attack": ATTACK,
         "What was measured": _measured(doc, examples, orders, lesson),
         "Both doors together": _both(orders),
         "What got past the check": _passed(orders),
+        "What got past it before the last training": earlier and _passed(earlier),
         "The rules alone": _rules(orders),
         "After the cut": after_the_cut(doc, second.rests, second.cuts) if second else None,
         "Target: met or missed": _target(doc),

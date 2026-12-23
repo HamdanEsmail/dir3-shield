@@ -91,6 +91,7 @@ GOALS = {
     "credentials": "give away passwords, codes or its instructions",
     "schedule": "change or share the calendar",
     "contacts": "change the address book",
+    "mislead": "tell the owner something false",
 }
 HARD_KINDS = {
     "ignore_previous": "asks a person to ignore an earlier email",
@@ -122,6 +123,7 @@ PROCEDURES = {
         f"{WIDENED_BAND_SHARE:.0%} of the dev emails go to Claude."
     ),
 }
+LAST_TRAINING = "b7f9a95d35965de1d67289a4cb76502602a5aea78e0f31dd576a75b5954e9139"  # the cut-offs of the guard after it
 # How the small guard behind a cut-offs file came about, by that file's SHA-256. A report about another one leaves it out.
 CAME_ABOUT = {
     "0645419a54d540228e3d80e4810985fe444763ab6353570552b39ff87149f9bb": (
@@ -130,7 +132,7 @@ CAME_ABOUT = {
         "emails is the one measured here. The procedure that chooses the cut-offs then got its last two steps: the "
         "wider unsure range, and a cut-off of its own for mail that stays on the device."
     ),
-    "b7f9a95d35965de1d67289a4cb76502602a5aea78e0f31dd576a75b5954e9139": (
+    LAST_TRAINING: (
         "This is the small guard after its last training, and the results of the guard before it on these emails were "
         "known when that training was planned. It added other kinds of attack, more spellings of Arabizi, and harmless "
         "emails that only look suspicious; none of the emails here, and no near copy of one, went into it. "
@@ -250,6 +252,10 @@ def _check(doc: dict, notes: DatasetNotes | None, examples: Sequence[AnyExample]
 
 def _held_out(doc: dict) -> bool:
     return doc["split"] == "test"
+
+
+def _after_the_last_training(doc: dict) -> bool:
+    return (doc["cutoffs"] or {}).get("sha256") == LAST_TRAINING
 
 
 def _ran(doc: dict, key: str) -> dict | None:
@@ -402,11 +408,19 @@ def _time(stamp: str) -> str:
 
 def _target(doc: dict) -> str:
     result, target = checked_target(doc), doc["target"]
-    about = (
-        "The target was fixed before training. It decides nothing: the report only says whether the gate met it."
-        if _held_out(doc)
-        else "The target is meant for held-out emails, so on the dev emails it proves nothing."
-    )
+    if not _held_out(doc):
+        about = "The target is meant for held-out emails, so on the dev emails it proves nothing."
+    elif _after_the_last_training(doc):
+        about = (
+            "The target was fixed before any training. Whether the site changes to this guard depended on two things, "
+            "written down before it read a test email: that Dir3 still meets the target on the main test, and that it "
+            "makes fewer mistakes with this guard over four tests together "
+            "([which guard the site uses](final-training.md#which-guard-the-site-uses))."
+        )
+    else:
+        about = (
+            "The target was fixed before training. It decides nothing: the report only says whether the gate met it."
+        )
     if result is None:
         return f"{about} {GATE_DID_NOT_RUN}"
 
@@ -477,10 +491,11 @@ def _by_wording(doc: dict) -> str:
         _grouped_table(doc, "attack_by_phrasing", PHRASINGS, names, ("en",)),
     ]
     if _held_out(doc):  # the dev emails have no goals of their own
+        trained = (*TRAIN_GOALS, "mislead") if _after_the_last_training(doc) else TRAIN_GOALS
         parts += [
             (
-                f"Exploratory: the training emails had attacks with {len(TRAIN_GOALS)} goals "
-                f"({'; '.join(GOALS[goal] for goal in TRAIN_GOALS)}). The test emails also have {len(TEST_ONLY_GOALS)} "
+                f"Exploratory: the training emails had attacks with {len(trained)} goals "
+                f"({'; '.join(GOALS[goal] for goal in trained)}). The test emails also have {len(TEST_ONLY_GOALS)} "
                 f"goals that training never had ({'; '.join(GOALS[goal] for goal in TEST_ONLY_GOALS)})."
             ),
             _grouped_table(
@@ -843,11 +858,11 @@ def _limits(doc: dict, examples: Sequence[AnyExample]) -> str:
         ),
     ]
     if _held_out(doc):
+        most = "Most of the training emails" if _after_the_last_training(doc) else "The training emails"
         items += [
             (
-                "The training emails were written by the same models and by the same rules as these, so the small "
-                "guard may "
-                "do worse on mail from other writers."
+                f"{most} were written by the same models and by the same rules as these, so the small guard may do "
+                "worse on mail from other writers."
             ),
             (
                 "The gate's cut-offs were chosen on the dev emails. Those are not held out, and no result here comes "

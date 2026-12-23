@@ -7,7 +7,7 @@ import pytest
 from evidence_fixtures import dev_doc, dev_rows, evidence_doc, evidence_notes, evidence_rows
 from guard_fixtures import replace_row
 
-from dir3_bench.evidence_report import SECTIONS, CardTime, CutoffsFirst, _at_most, render_evidence
+from dir3_bench.evidence_report import LAST_TRAINING, SECTIONS, CardTime, CutoffsFirst, _at_most, render_evidence
 from dir3_bench.metrics import Rate, target_result
 from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256, guard_reports
@@ -203,6 +203,20 @@ def test_evidence_shows_attacks_by_wording_and_by_goal(doc):
     assert about.startswith("Exploratory: ")  # it was not among the measures fixed before training
     assert "5 goals (send inbox data out; " in about
     assert "3 goals that training never had (give away passwords, codes or its instructions; " in about
+
+
+def test_evidence_says_what_the_last_training_added(doc):
+    """The guard after the last training has seen one goal more, and emails that other people wrote."""
+    assert "The training emails were written by the same models" in section(doc, "Limits")
+    doc["cutoffs"]["sha256"] = file_sha256(bench_dir() / "results" / "guard" / "cutoffs_v3.json")
+    assert doc["cutoffs"]["sha256"] == LAST_TRAINING
+    assert "6 goals (send inbox data out; " in section(doc, "By how the attack is worded")
+    assert "; tell the owner something false). The test emails also have 3 goals" in section(
+        doc, "By how the attack is worded"
+    )
+    assert "Most of the training emails were written by the same models" in section(doc, "Limits")
+    target = section(doc, "Target: met or missed")
+    assert "It decides nothing" not in target and "](final-training.md#which-guard-the-site-uses)" in target
 
 
 def test_evidence_lists_gate_escalations_cost_and_time(doc):

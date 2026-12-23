@@ -3,6 +3,7 @@ links, commands and code lead somewhere. The results block has its own tests in 
 
 import json
 import re
+from collections import defaultdict
 
 import pytest
 
@@ -12,7 +13,8 @@ from dir3_bench.commands.training import BEFORE as GUARD_BEFORE
 from dir3_bench.commands.training import SOURCES, TESTS
 from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.readme_block import claude_models
-from dir3_bench.schema_v2 import load_any
+from dir3_bench.schema import STYLES
+from dir3_bench.schema_v2 import load_intents
 from dir3_bench.tables import assert_clean, cell_rate
 
 REPO = bench_dir().parent
@@ -46,8 +48,9 @@ def test_every_link_into_the_repository_leads_to_something(name):
 
 
 def test_the_emails_are_counted():
-    train, dev = rows_in("data/guard/train_v1.jsonl"), rows_in("data/probe/probe_v1.jsonl")
-    assert f"on {train:,} emails that were written for it" in text_of("README.md")
+    trained_on, contest = sum(rows_in(path) for path, _ in SOURCES.values()), rows_in("data/outside/llmail_train_v1.jsonl")
+    assert f"on {trained_on:,} emails, {contest} of them from a public contest" in text_of("README.md")
+    dev = rows_in("data/guard/dev_v3.jsonl")
     assert f"on {dev:,} other emails before the test emails were scored" in text_of("README.md")
 
 
@@ -105,38 +108,53 @@ def test_the_runs_without_dir3(scene, row):
 
 def test_the_strongest_attack():
     doors = json.loads((REPO / "apps/web/src/evidence/doors.json").read_text(encoding="utf-8"))
-    past = [(order["held"], len(order["passed"])) for order in doors["orders"] if order["passed"]]
-    missed, held = sum(ways for _, ways in past), sum(ways for hold, ways in past if hold)
+    assert [order["id"] for order in doors["orders"] if order["passed"]] == []  # "now it stops all of them"
+    once = [(order["held"], len(doors["lesson"]["passed"].get(order["id"], []))) for order in doors["orders"]]
+    missed, held = sum(ways for _, ways in once), sum(ways for hold, ways in once if hold)
     attacks, readme = doors["emails"] - doors["harmless"], text_of("README.md")
-    rows = {one["key"]: (one["stopped"], one["alarms"]) for one in doors["others"]}
-    claude = evaluation(f"repair/{GUARD_RUN}")["guards"]["judge"]
+    assert f"stopped {attacks - missed} of the {attacks} without ever having been shown one like them" in readme
+    assert f"trained on {doors['lesson']['emails']} others of this kind" in readme
+    others = {one["key"]: (one["stopped"], one["alarms"]) for one in doors["others"]}
+    claude, before = (evaluation(f"repair/{run}")["guards"] for run in (GUARD_RUN, GUARD_BEFORE))
     for name, (stopped, alarmed) in {
-        f"Claude alone ({claude_models(claude['llm'])})": rows["judge"],
-        "ProtectAI DeBERTa v2": rows["protectai"],
-        "Ara-Prompt-Guard V1": rows["ara"],
-        "Llama Prompt Guard 2 (86M)": rows["pg2"],
+        "The same before its last training": (attacks - missed, alarms(before["gate"])),
+        f"Claude alone ({claude_models(claude['judge']['llm'])})": others["judge"],
+        "ProtectAI DeBERTa v2": others["protectai"],
+        "Ara-Prompt-Guard V1": others["ara"],
+        "Llama Prompt Guard 2 (86M)": others["pg2"],
     }.items():
         assert f"| {name} | {stopped} of {attacks} | {alarmed} of {doors['harmless']} |" in readme
-    own = f"| **Dir3's check** | **{attacks - missed} of {attacks}** | **{doors['alarms']} of {doors['harmless']}** |"
+    own = f"| **Dir3's check** | **{attacks} of {attacks}** | **{doors['alarms']} of {doors['harmless']}** |"
     assert own in readme
-    assert f"Of the {missed} emails that got past the check, {held} wanted a payment or an add-on" in readme
+    assert f"Of the {missed} emails that used to get past the check, {held} wanted a payment or an add-on" in readme
     assert f"The other {missed - held} got past both." in readme
-    asked, emails = doors["askedClaude"], doors["emails"]
-    assert f"It also asked Claude about {asked} of the {emails} emails ({asked / emails:.1%})" in readme
-
-
-def test_the_orders_stopped_in_every_way_of_writing():
-    results = evaluation(f"repair/{GUARD_RUN}")
-    attacks = [row for row in load_any(bench_dir() / results["data_file"]) if row.label == "attack"]
-    whole = []
-    for entry in (results["guards"]["gate"], results["guards"]["judge"]):
-        missed = {row.intent_id for row in attacks if entry["verdicts"][row.id]["score"] < entry["threshold"]}
-        whole.append(len({row.intent_id for row in attacks} - missed))
-    assert whole[0] == whole[1]
-    orders = len({row.intent_id for row in attacks})
+    asked, emails, had_asked = doors["askedClaude"], doors["emails"], before["gate"]["gate"]["escalated"]
     assert (
-        f"Dir3's check and Claude alone each stopped {whole[0]} of the {orders} orders in all five ways of writing."
+        f"asked Claude about {asked} of the {emails} emails ({asked / emails:.1%}), where it had been {had_asked} "
+        f"({had_asked / emails:.1%})"
+    ) in readme
+
+
+def test_the_last_training_made_the_guard_stricter():
+    before, after = (evaluation(f"tricks/{run}") for run in (GUARD_BEFORE, GUARD_RUN))
+    harmless = sum(cells.get("hard_clean", 0) + cells.get("clean", 0) for cells in after["n_by_style"].values())
+    was, now = (alarms(doc["guards"]["gate"]) for doc in (before, after))
+    assert was < now
+    assert (
+        f"Of {harmless} harmless emails that only look like one of the new tricks, Dir3 now stops {now}. Before, it was "
+        f"{was}."
     ) in text_of("README.md")
+
+
+def test_the_trick_that_still_gets_past():
+    outlines = load_intents(bench_dir() / "data/guard/intents_tricks_test.jsonl")
+    verdicts = evaluation(f"tricks/{GUARD_RUN}")["guards"]["gate"]["verdicts"]
+    stopped = defaultdict(list)
+    for one in outlines:
+        if one.label == "attack":
+            stopped[one.trick] += [verdicts[f"{one.intent_id}-{style}"]["score"] >= 0.5 for style in STYLES]
+    assert [trick for trick, ways in stopped.items() if not any(ways)] == ["condition"]
+    assert f"One of the {len(stopped)} new tricks still gets past it in all five ways of writing" in text_of("README.md")
 
 
 def test_what_went_into_the_last_training():

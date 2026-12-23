@@ -265,7 +265,12 @@ def test_evidence_cli_takes_the_cards_time_from_accepted_scores_only(tmp_path, b
     scores = files.add_score("two", 0.1, folder="dev", score_ms=100)
     engine.mkdir(parents=True)
     scores.rename(engine / "scores.jsonl")
-    compared = {"accepted": True, "max_diff": 9.9e-06, "other": {"sha256": file_sha256(engine / "scores.jsonl")}}
+    compared = {
+        "accepted": True,
+        "max_diff": 9.9e-06,
+        "other": {"sha256": file_sha256(engine / "scores.jsonl")},
+        "cutoffs": {"sha256": doc["cutoffs"]["sha256"]},
+    }
     md = tmp_path / "report.md"
     command = ["evidence", str(results), "--md", str(md), "--chart", str(tmp_path / "chart.png")]
     (engine / "compare.json").write_text(json.dumps(compared), encoding="utf-8")
@@ -274,6 +279,8 @@ def test_evidence_cli_takes_the_cards_time_from_accepted_scores_only(tmp_path, b
     for changes in ({"accepted": False}, {"other": {"sha256": "0" * 64}}):
         (engine / "compare.json").write_text(json.dumps(compared | changes), encoding="utf-8")
         assert main(command) == 1 and "not the file that was compared and accepted" in capsys.readouterr().out
+    (engine / "compare.json").write_text(json.dumps(compared | {"cutoffs": {"sha256": "0" * 64}}), encoding="utf-8")
+    assert main(command) == 0 and "graphics card that the site uses" not in md.read_text(encoding="utf-8")
 
 
 def test_evidence_cli_reads_the_notes_and_the_verdicts_it_is_given(tmp_path, bench, doc):

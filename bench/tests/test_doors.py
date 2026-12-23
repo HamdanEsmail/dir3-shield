@@ -98,9 +98,12 @@ def test_the_report_and_the_site_say_what_the_guard_had_been_shown(doc):
     text = render_doors(doc, door(), trials(), evidence_notes(doc), evidence_rows(), lesson=lesson)
     assert "trained on 295 other emails of this kind" in text
     assert f"the check stopped {stopped} of the 225 attack emails" in text
-    data = doors_data(doc, door(), evidence_rows(), lesson=lesson)
-    assert data["lesson"] == {"emails": 295, "stoppedBefore": stopped}
-    assert doors_data(doc, door(), evidence_rows())["lesson"] is None
+    earlier = {order.id: order.passed for order in at_both_doors(before, door(), evidence_rows()) if order.passed}
+    heading = "## What got past it before the last training\n"
+    assert text.split(heading)[1].split("\n## ")[0].count("| Do te-a") == len(earlier) > 0
+    lessons = [doors_data(doc, door(), evidence_rows(), lesson=known)["lesson"] for known in (lesson, None)]
+    assert lessons == [{"emails": 295, "passed": {id: list(ways) for id, ways in earlier.items()}}, None]
+    assert heading not in render(doc)
 
 
 def test_the_report_counts_the_runs_without_dir3(doc):

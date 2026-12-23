@@ -83,6 +83,7 @@ def doors_data(
 ) -> dict:
     """What the site's evidence page shows of it. cuts: what scenes/tools/after-the-cut.ts found on these emails."""
     orders, gate = at_both_doors(doc, door, examples), doc["guards"]["gate"]
+    earlier = at_both_doors(lesson.before, door, examples) if lesson else []
     return {
         "emails": doc["n_examples"],
         "commit": doc["code_commit"],
@@ -96,8 +97,10 @@ def doors_data(
         "askedClaude": gate["gate"]["escalated"],
         # In how many of the stopped emails a line of the order was left after the cut; None when nobody looked.
         "orderLeft": None if cuts is None else len(cuts["order_left"]),
-        # The emails of this kind that the small guard was trained on, and what Dir3 had stopped before that.
-        "lesson": lesson and {"emails": lesson.emails, "stoppedBefore": lesson.stopped_before[0].hits},
+        # How many emails of this kind the small guard was trained on, and what had got past the check before that: the
+        # ways of writing, by the order's id.
+        "lesson": lesson
+        and {"emails": lesson.emails, "passed": {order.id: list(order.passed) for order in earlier if order.passed}},
         "others": [
             {"key": key, "stopped": cell_rate(guard, "attack").hits, "alarms": alarms(guard)}
             for key in OTHERS

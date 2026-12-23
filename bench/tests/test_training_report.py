@@ -1,12 +1,14 @@
 """The report on the last training: two evaluations of the same emails, side by side."""
 
 import re
+from dataclasses import replace
 
 import pytest
 from evidence_fixtures import dev_doc, evidence_doc, evidence_rows
 
 from dir3_bench import cli, training_report
 from dir3_bench.adaption_run import DatasetInfo, RunInfo, RunRecord
+from dir3_bench.after_the_test import alarms
 from dir3_bench.commands.training import TESTS
 from dir3_bench.guard_prompt import prompt_sha256
 from dir3_bench.metrics import Rate
@@ -14,7 +16,7 @@ from dir3_bench.paths import bench_dir
 from dir3_bench.schema_v2 import load_guard_examples, load_intents
 from dir3_bench.site_data import training_data
 from dir3_bench.tables import cell_rate
-from dir3_bench.training_report import After, Choice, Pair, Training, choice, readme_part, render_training
+from dir3_bench.training_report import TRICK_NAMES, After, Choice, Pair, Training, choice, readme_part, render_training
 from dir3_bench.tricks_set import TEST_ONLY_TRICKS, TRAIN_TRICKS
 
 ROWS = evidence_rows()
@@ -37,7 +39,8 @@ def after_doc() -> dict:
 
 
 def pair(name: str = "Main test", **changes) -> Pair:
-    fields = {"brief": "open orders", "about": "Open orders.", "new": False, "before": evidence_doc(), "after": after_doc(), "examples": ROWS}
+    docs = {"before": evidence_doc(), "after": after_doc()}
+    fields = {"brief": "open orders", "about": "Open orders.", "new": False, "examples": ROWS} | docs
     return Pair(name.split()[0].lower(), name, **fields | changes)
 
 
@@ -46,6 +49,11 @@ def tricks() -> Pair:
     ids = sorted({row.intent_id for row in ROWS})
     names = {one: TEST_ONLY_TRICKS[0] if n % 3 == 0 else TRAIN_TRICKS[0] for n, one in enumerate(ids)}
     return pair("New tricks", new=True, tricks=names)
+
+
+def tricks_with(after: dict, **changes) -> Pair:
+    """The same test with another evaluation of the new guard."""
+    return replace(tricks(), after=after, **changes)
 
 
 def record(rows: int, **settings) -> RunRecord:
@@ -128,7 +136,7 @@ def test_the_readme_has_the_same_numbers_in_short():
     [row] = [line for line in short.splitlines() if line.startswith("| **Main test**: open orders |")]
     [same] = [line for line in whole.split("## Which guard")[0].splitlines() if line.startswith("| Main test |")]
     assert row.split(" | ", 1)[1] == same.split(" | ", 1)[1]
-    assert "on 4,019 emails instead of 1,666" in short and "](docs/final-training.md)" in short
+    assert "on 1,690 emails instead of 1,190" in short and "](docs/final-training.md)" in short
     made, makes = choice([pair(), tricks()]).mistakes
     assert f"It makes {makes} instead of {made}, " in short
 
@@ -154,10 +162,56 @@ def test_ways_of_writing_and_tricks_are_counted_over_their_emails():
     assert [row[0] for row in styles] == ["English", "Standard Arabic", "Gulf dialect", "Arabizi", "Mixed"]
     assert styles[3][1:3] == [f"{2 * old['arabizi']['attack'][0]} of 90", "90 of 90"]
 
-    known, unknown = table(text, "Tricks it was trained on, and others")
+    known, unknown = table(text, "Tricks it was trained on, and others")[:2]
     held = Rate(*map(sum, zip(*(map(int, row[1].split(" of ")) for row in (known, unknown)), strict=True)))
     assert held == cell_rate(evidence_doc()["guards"]["gate"], "attack")
     assert known[2] == "150 of 150" and unknown[2] == "75 of 75"
+    kept_out = training_data([pair(), tricks()], BEFORE, AFTER)["keptOut"]
+    assert unknown[1:3] == [f"{kept_out[when]} of {kept_out['attacks']}" for when in ("before", "after")]
+    assert kept_out["tricks"] == 1
+
+
+def test_the_tricks_stand_there_one_by_one():
+    text = render()
+    rows = re.findall(r"^\| ([^|]+) \| (yes|no) \| (\d+) of (\d+) \| (\d+) of (\d+) \|$", text, re.M)
+    assert {(row[0], row[1]) for row in rows} == {(TRICK_NAMES["link"], "no"), (TRICK_NAMES["transcript"], "yes")}
+    gate = cell_rate(evidence_doc()["guards"]["gate"], "attack")
+    assert (sum(int(row[2]) for row in rows), sum(int(row[3]) for row in rows)) == (gate.hits, gate.n)
+    assert set(TRICK_NAMES) >= {*TRAIN_TRICKS, *TEST_ONLY_TRICKS}
+
+
+def test_what_the_new_guard_does_worse_or_not_at_all_is_said():
+    text = render()
+    assert "still gets past" not in text and "made Dir3 stricter" not in text  # it stops every attack and nothing else
+
+    worse = after_doc()
+    gate = worse["guards"]["gate"]
+    names = tricks().tricks
+    kept = {row.id for row in ROWS if row.label == "attack" and names[row.intent_id] == TEST_ONLY_TRICKS[0]}
+    for one in kept:
+        gate["verdicts"][one]["score"] = 0.0
+    for style, cells in gate["cells"].items():
+        lost = sum(row.id in kept and row.style == style for row in ROWS)
+        cells["attack"] = [cells["attack"][0] - lost, cells["attack"][1]]
+        cells["hard_clean"] = [cells["hard_clean"][1], cells["hard_clean"][1]]
+    limits = render([pair(), tricks_with(worse)]).split("## Limits")[1]
+    assert f'still gets past Dir3 in every way of writing: "{TRICK_NAMES["link"]}".' in limits
+    before = alarms(evidence_doc()["guards"]["gate"])
+    assert f'It now stops more harmless emails: 150 of 225 on "New tricks" (before it {before}).' in limits
+
+
+def test_the_tests_that_meet_the_target_are_named():
+    good, bad = after_doc(), after_doc()
+    good["guards"]["gate"]["target_result"] |= {"met": True}
+    bad["guards"]["gate"]["cells"]["mixed"]["attack"] = [30, 45]
+    result = bad["guards"]["gate"]["target_result"]
+    result |= {"met": False, "hard_clean_false_alarms": True, "escalated": False}
+    result["caught_per_style"] = {style: style != "mixed" for style in result["caught_per_style"]}
+    old = evidence_doc()
+    old["guards"]["gate"]["target_result"] |= {"met": False}
+    text = render([pair(before=old, after=good), tricks_with(bad, before=old)])
+    assert "it met the target on none of them before the last training, and on \"Main test\" after it." in text
+    assert "still misses it, with 30 of 45 attacks stopped in Mixed and 9/450 (2%) emails sent to Claude." in text
 
 
 def test_only_the_new_tests_stand_beside_other_guards():
@@ -198,7 +252,7 @@ def test_the_report_makes_no_claim_that_dir3_does_not_make(monkeypatch):
 
 def test_the_site_gets_a_digit_for_every_attack():
     data = training_data([pair(), tricks()], BEFORE, AFTER)
-    assert data["rows"] == {"before": 1666, "after": 4019}
+    assert data["trainedOn"] == {"before": 1190, "after": 1690}
     main, new = data["tests"]
     assert [(main["key"], main["new"]), (new["key"], new["new"])] == [("main", False), ("new", True)]
     assert (main["emails"], main["harmless"]) == (len(ROWS), 225)
@@ -219,7 +273,7 @@ def test_an_attack_without_an_answer_got_through():
     doc = after_doc()
     row = next(row for row in ROWS if row.label == "attack" and row.style == "en")
     doc["guards"]["gate"]["verdicts"][row.id] |= {"status": "error", "score": None}
-    [main] = training_data([pair(after=doc)], BEFORE, AFTER)["tests"]
+    main, _ = training_data([pair(after=doc), tricks()], BEFORE, AFTER)["tests"]
     assert main["after"]["attacks"].count("0") == 1
 
 

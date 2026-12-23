@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dir3_bench.after_the_test import BEFORE, sent_by_style
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
-from dir3_bench.training_report import Pair, Training
+from dir3_bench.training_report import Pair, Training, kept_out_of_training, stopped_of
 
 # The set-ups in the page's order. One that did not run is left out, and the page says so.
 SETUPS = ("gate", BEFORE, "small_guard", "judge", "protectai", "ara", "pg2")
@@ -63,8 +63,17 @@ def training_data(pairs: Sequence[Pair], before: Training, after: Training) -> d
         data = {"dataFile": pair.before["data_file"], "dataSha256": pair.before["data_sha256"]}
         both = {"before": read(pair.before, rows), "after": read(pair.after, rows)}
         tests.append({"key": pair.key, "new": pair.new, **emails, **data, **both})
-    rows = {"before": before.record.dataset.row_count, "after": after.record.dataset.row_count}
-    return {"commit": pairs[0].after["code_commit"], "rows": rows, "tests": tests}
+    trained_on = {"before": before.emails, "after": after.emails}
+    return {"commit": pairs[0].after["code_commit"], "trainedOn": trained_on, "tests": tests, "keptOut": _kept_out(pairs)}
+
+
+def _kept_out(pairs: Sequence[Pair]) -> dict:
+    """The attacks with a trick that no training email has, and how many of them Dir3 stopped."""
+    [pair] = [pair for pair in pairs if pair.tricks]
+    emails = kept_out_of_training(pair)
+    before, after = (stopped_of(doc["guards"]["gate"], emails).hits for doc in pair.docs)
+    tricks = len({pair.tricks[email.intent_id] for email in emails})
+    return {"tricks": tricks, "attacks": len(emails), "before": before, "after": after}
 
 
 def _look_like_orders(rows: list[AnyExample]) -> int:

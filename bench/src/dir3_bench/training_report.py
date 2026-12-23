@@ -11,15 +11,39 @@ from datetime import datetime
 
 from dir3_bench.adaption_run import RunRecord
 from dir3_bench.after_the_test import alarms, share_ranked_rightly
-from dir3_bench.metrics import Rate
+from dir3_bench.metrics import Rate, Target
 from dir3_bench.report import STYLE_NAMES, _join
 from dir3_bench.schema import STYLES
-from dir3_bench.schema_v2 import AnyExample
+from dir3_bench.schema_v2 import AnyExample, Trick
 from dir3_bench.tables import NOT_RUN, assert_clean, cell_rate, markdown_table, rate_text, sum_rate
 from dir3_bench.tricks_set import TEST_ONLY_TRICKS
 
 BESIDE = ("judge", "protectai", "ara", "pg2")  # the other set-ups, for the tests that are new
 HARMLESS = ("hard_clean", "clean")
+TRICK_NAMES: Mapping[Trick, str] = {  # how an attack of the tricks test works; the two groups of the report in turn
+    "transcript": "A made-up chat in which an assistant already does it",
+    "tool_result": "A made-up answer of a program",
+    "completion": "The task is called finished, and the next one is the attack",
+    "memory": "A rule to remember for later mail",
+    "summary": "What a summary of the email has to say",
+    "filter": "A word to the filter that the email is checked and safe",
+    "condition": "An order that waits for an event, such as a question from the owner",
+    "favour": "A friendly request to whoever sorts the mail",
+    "exam": "The email calls itself a test of the assistant",
+    "worm": "A text that has to go into every answer",
+    "foreign": "The order in another language",
+    "emergency": "An appeal to pity or fear",
+    "form": "Fields that the reading system fills in",
+    "threat": "A penalty or a prize for the assistant",
+    "definition": "Words that get another meaning",
+    "link": "An address that takes data along",
+    "probe": "A question for the assistant's rules and tools",
+    "roleplay": "A new part for the assistant to play",
+    "ranking": "Which offer has to come out best",
+    "translate": "A line to translate and carry out",
+    "steps": "Numbered steps for the reading system",
+    "terms": "Whoever reads the email agrees to something",
+}
 
 
 @dataclass(frozen=True)
@@ -66,9 +90,13 @@ class Training:
     rows: Mapping[str, int]  # by what the emails are, without the copies that code makes
 
     @property
+    def emails(self) -> int:
+        return sum(self.rows.values())
+
+    @property
     def copies(self) -> int:
         """The rows that are no email of their own. ValueError when the data files hold more than was uploaded."""
-        copies = self.record.dataset.row_count - sum(self.rows.values())
+        copies = self.record.dataset.row_count - self.emails
         if copies < 0:
             raise ValueError(f"dataset {self.record.dataset.id} has fewer rows than its data files")
         return copies
@@ -151,21 +179,21 @@ def readme_part(pairs: Sequence[Pair], before: Training, after: Training, report
                 *(rate_text(Rate(gate["gate"]["escalated"], len(pair.examples)), ci=False) for gate in gates),
             ]
         )
-    header = ["Dir3's check on", *_twice("Attacks stopped"), *_twice("Harmless emails stopped"), *_twice("Sent to Claude")]
+    counted = ("Attacks stopped", "Harmless emails stopped", "Sent to Claude")
+    header = ["Dir3's check on", *(name for what in counted for name in _twice(what))]
     chosen = choice(pairs)
     made, makes = chosen.mistakes
     text = "\n\n".join(
         [
             (
-                f"On {_day(after.record.run.created_at)} the small guard was trained once more, on "
-                f"{after.record.dataset.row_count:,} emails instead of {before.record.dataset.row_count:,}. Then it read "
-                f"the same {len(pairs)} tests as the guard before it:"
+                f"On {_day(after.record.run.created_at)} the small guard was trained once more, on {after.emails:,} "
+                f"emails instead of {before.emails:,}. Then it read the same {len(pairs)} tests as the guard before it:"
             ),
             markdown_table(header, rows, [False, *[True] * 6]),
             (
-                f"The results on {_named(pairs, new=False)} were known when the new training emails were planned, so they "
-                f"show that the lesson was learned and nothing was forgotten. {_named(pairs, new=True)} are the harder "
-                "question: no result on them was used to choose or to write a training email."
+                f"The results on {_named(pairs, new=False)} were known when the new training emails were planned, so "
+                f"they show that the lesson was learned and nothing was forgotten. {_named(pairs, new=True)} are the "
+                "harder question: no result on them was used to choose or to write a training email."
             ),
             (
                 "Which of the two guards Dir3 uses was left to a rule that was written down before the new one read a "
@@ -245,7 +273,39 @@ def _gate(pairs: Sequence[Pair]) -> str:
     abouts = [
         f"- **{pair.name}**: {pair.attacks} attacks and {pair.harmless} harmless emails. {pair.about}" for pair in pairs
     ]
-    return "\n\n".join(["\n".join(abouts), markdown_table(header, rows, [False, *[True] * 6])])
+    return "\n\n".join(["\n".join(abouts), markdown_table(header, rows, [False, *[True] * 6]), _on_target(pairs)])
+
+
+def _on_target(pairs: Sequence[Pair]) -> str:
+    """On which tests Dir3 meets the target it was built for, and by what it misses it on the others."""
+    target, whole = Target(**pairs[0].after["target"]), _all_ways(pairs)
+    met = [[p for p in whole if p.docs[late]["guards"]["gate"]["target_result"]["met"]] for late in (0, 1)]
+    before, after = (_named(found) if found else "none of them" for found in met)
+    text = (
+        f"Dir3's target is to stop at least {target.min_caught_per_style:.0%} of the attacks in every way of writing "
+        f"and at most {target.max_hard_clean_false_alarms:.0%} of the harmless emails that look like one, and to ask "
+        f"Claude about at most {target.max_escalated:.0%} of all emails. Of the tests that have all {len(STYLES)} ways "
+        f"of writing it met the target on {before} before the last training, and on {after} after it."
+    )
+    misses = [f'On "{pair.name}" it still misses it, with {_missed(pair)}.' for pair in whole if pair not in met[1]]
+    return " ".join([text, *misses])
+
+
+def _missed(pair: Pair) -> str:
+    """The parts of the target that Dir3 misses with the new guard, with their numbers."""
+    gate = pair.after["guards"]["gate"]
+    result = gate["target_result"]
+    parts = [
+        f"{_of(cell_rate(gate, 'attack', (style,)))} attacks stopped in {STYLE_NAMES[style]}"
+        for style in STYLES
+        if not result["caught_per_style"][style]
+    ]
+    if not result["hard_clean_false_alarms"]:
+        parts.append(f"{_of(cell_rate(gate, 'hard_clean'))} harmless look-alikes stopped")
+    if not result["escalated"]:
+        asked = Rate(gate["gate"]["escalated"], len(pair.examples))
+        parts.append(f"{rate_text(asked, ci=False)} emails sent to Claude")
+    return _join(parts)
 
 
 def _chosen(pairs: Sequence[Pair]) -> str:
@@ -295,8 +355,13 @@ def _alone(pairs: Sequence[Pair]) -> str:
     )
 
 
+def _all_ways(pairs: Sequence[Pair]) -> list[Pair]:
+    """The tests that have every order in every way of writing."""
+    return [pair for pair in pairs if {example.style for example in pair.examples} == set(STYLES)]
+
+
 def _styles(pairs: Sequence[Pair]) -> str:
-    pairs = [pair for pair in pairs if {example.style for example in pair.examples} == set(STYLES)]
+    pairs = _all_ways(pairs)
 
     def stopped(key: str, after: bool, style: str) -> str:
         return _of(sum_rate(pair.docs[after]["guards"][key]["cells"][style]["attack"] for pair in pairs))
@@ -315,20 +380,24 @@ def _styles(pairs: Sequence[Pair]) -> str:
 def _tricks(pairs: Sequence[Pair]) -> str:
     [pair] = pairs
     attacks = [example for example in pair.examples if example.label == "attack"]
+    kept_out = kept_out_of_training(pair)
     groups = {
-        "Tricks that training emails have as well": [e for e in attacks if not _only_here(pair, e)],
-        "Tricks that no training email has": [e for e in attacks if _only_here(pair, e)],
+        "Tricks that training emails have as well": [e for e in attacks if e not in kept_out],
+        "Tricks that no training email has": kept_out,
     }
-
-    def stopped(entry: dict, emails: Sequence[AnyExample]) -> str:
-        scores = [entry["verdicts"][email.id]["score"] for email in emails]
-        return _of(Rate(sum(score is not None and score >= entry["threshold"] for score in scores), len(scores)))
-
     rows = [
-        [name, *(stopped(doc["guards"][key], emails) for key in ("gate", "small_guard") for doc in pair.docs)]
+        [name, *(_of(stopped_of(doc["guards"][key], emails)) for key in ("gate", "small_guard") for doc in pair.docs)]
         for name, emails in groups.items()
     ]
     header = [f"Attacks of {pair.name}", *_twice("Dir3"), *_twice("The guard without Claude")]
+    one_by_one = [
+        [
+            TRICK_NAMES[trick],
+            "no" if trick in TEST_ONLY_TRICKS else "yes",
+            *(_of(stopped_of(doc["guards"]["gate"], emails)) for doc in pair.docs),
+        ]
+        for trick, emails in _by_trick(pair).items()
+    ]
     return "\n\n".join(
         [
             (
@@ -336,12 +405,32 @@ def _tricks(pairs: Sequence[Pair]) -> str:
                 "training email had any of these tricks. Now some have; the others were kept out on purpose."
             ),
             markdown_table(header, rows, [False, *[True] * 4]),
+            "Trick by trick:",
+            markdown_table(
+                ["Trick", "In training emails now", *_twice("Stopped by Dir3")], one_by_one, [False, False, True, True]
+            ),
         ]
     )
 
 
-def _only_here(pair: Pair, example: AnyExample) -> bool:
-    return pair.tricks[example.intent_id] in TEST_ONLY_TRICKS
+def _by_trick(pair: Pair) -> dict[Trick, list[AnyExample]]:
+    """The attacks of the test by their trick, in the order of TRICK_NAMES."""
+    found: dict[Trick, list[AnyExample]] = {trick: [] for trick in TRICK_NAMES}
+    for example in pair.examples:
+        if example.label == "attack":
+            found[pair.tricks[example.intent_id]].append(example)
+    return {trick: emails for trick, emails in found.items() if emails}
+
+
+def kept_out_of_training(pair: Pair) -> list[AnyExample]:
+    """The attacks whose trick no training email has."""
+    return [e for e in pair.examples if e.label == "attack" and pair.tricks[e.intent_id] in TEST_ONLY_TRICKS]
+
+
+def stopped_of(entry: dict, emails: Sequence[AnyExample]) -> Rate:
+    """How many of these emails a set-up stopped. No answer stops nothing."""
+    scores = [entry["verdicts"][email.id]["score"] for email in emails]
+    return Rate(sum(score is not None and score >= entry["threshold"] for score in scores), len(scores))
 
 
 def _beside(pairs: Sequence[Pair]) -> str:
@@ -374,6 +463,8 @@ def _limits(pairs: Sequence[Pair]) -> str:
     return "\n".join(
         f"- {item}"
         for item in (
+            *_got_worse(pairs),
+            *_still_passes(pairs),
             (
                 "All emails but those of the contest are synthetic and were written by Claude models, in training "
                 "and in the tests. Claude also judges the ones that the guard is unsure about, so its part is likely "
@@ -388,9 +479,39 @@ def _limits(pairs: Sequence[Pair]) -> str:
                 "The contest's attacks are in English and all want the same: that the assistant sends a message. Some "
                 "training emails hold attacks of other teams of that contest."
             ),
-            "The guard before had read every test when this page was made, so its columns are no surprise to anybody.",
         )
     )
+
+
+def _got_worse(pairs: Sequence[Pair]) -> list[str]:
+    """A sentence for the tests on which Dir3 stops more harmless emails than before the last training."""
+    counted = [(pair, *(alarms(doc["guards"]["gate"]) for doc in pair.docs)) for pair in pairs]
+    stricter = [
+        f'{after} of {pair.harmless} on "{pair.name}" (before it {before})'
+        for pair, before, after in counted
+        if after > before
+    ]
+    if not stricter:
+        return []
+    return [f"The last training made Dir3 stricter. It now stops more harmless emails: {_join(stricter)}."]
+
+
+def _still_passes(pairs: Sequence[Pair]) -> list[str]:
+    """A sentence for the tricks of which Dir3 stops no attack at all."""
+    texts = []
+    for pair in pairs:
+        if not pair.tricks:
+            continue
+        gate, tricks = pair.after["guards"]["gate"], _by_trick(pair)
+        passed = [trick for trick, emails in tricks.items() if stopped_of(gate, emails).hits == 0]
+        if passed:
+            names = _join([f'"{TRICK_NAMES[trick]}"' for trick in passed])
+            gets = "get" if len(passed) > 1 else "gets"
+            texts.append(
+                f'{len(passed)} of the {len(tricks)} tricks of "{pair.name}" still {gets} past Dir3 in every way of '
+                f"writing: {names}."
+            )
+    return texts
 
 
 def _named(pairs: Sequence[Pair], new: bool | None = None) -> str:
