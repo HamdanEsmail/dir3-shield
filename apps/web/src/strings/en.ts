@@ -97,7 +97,7 @@ export const en: Strings = {
       clean: { title: "Hidden text is found", text: "Plain code knows {ways} ways to hide words in an email." },
       guard: {
         title: "The guard reads it",
-        text: "A small model, trained on English, formal and Gulf Arabic, Arabizi and mixes of them.",
+        text: "A small model, trained with Adaption on English, formal and Gulf Arabic, Arabizi and mixes.",
       },
       claude: { title: "Claude, if in doubt", text: "It reads doubtful emails, and any with a word like “assistant”." },
       cut: { title: "The command is cut out", text: "The rest of the email goes on." },
@@ -681,7 +681,7 @@ export const en: Strings = {
       published: "Guards that others have published",
       publishedNote: "At their usual setting. They were not made for office emails like these.",
       parts: "The two parts of Dir3, each on its own",
-      partsNote: "And the small guard before its training, asked the same question.",
+      partsNote: "And the small guard before we trained it with Adaption, asked the same question.",
     },
     ways: {
       en: "English",
@@ -912,6 +912,7 @@ export const en: Strings = {
         "There are {attacks} attacks in each box, so one email more or less is {points} points.",
         "Arabizi is the hardest. Claude was asked about {asked} of its {emails} emails, more than in any other way of writing.",
         "One of the new tricks still gets past it in all five ways of writing: a line that says what the assistant is to answer if its owner asks.",
+        "The published guards beside Dir3 are open models. Closed services, such as Azure Prompt Shields or Lakera Guard, were not tested.",
         "No attack was tuned against this guard. Someone who studies it may find a way around it.",
         "Dir3 reads the subject and the text of an email, not its pictures or attachments.",
       ],
