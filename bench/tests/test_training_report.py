@@ -210,8 +210,8 @@ def test_the_texts_by_real_people_are_the_check_on_the_change():
     assert "It stopped none of them by" in readme_part(with_a_raise(), BEFORE, AFTER, "docs/final-training.md", none)
 
     site = training_data(with_a_raise(), BEFORE, AFTER, people)["byPeople"]
-    assert {key: site[key] for key in ("texts", "stopped", "askedClaude")} == dict(texts=600, stopped=3, askedClaude=47)
-    assert site["kinds"][0] == {"key": "office", "texts": 200, "stopped": 1, "askedClaude": 30}
+    assert site.pop("kinds")[0] == dict(key="office", texts=200, stopped=1, stoppedBefore=4, askedClaude=30)
+    assert site == dict(texts=600, stopped=3, stoppedBefore=7, askedClaude=47)
 
 
 def test_nothing_is_said_about_texts_that_dir3_has_not_read():
@@ -400,6 +400,18 @@ def test_an_attack_without_an_answer_got_through():
     doc["guards"]["gate"]["verdicts"][row.id] |= {"status": "error", "score": None}
     main, _ = training_data([pair(after=doc), tricks()], BEFORE, AFTER)["tests"]
     assert main["after"]["attacks"].count("0") == 1
+
+
+def test_the_site_gets_every_mistake_of_the_test_with_the_new_tricks():
+    doc, gate = after_doc(), after_doc()["guards"]["gate"]
+    wrong = [(way, "te-a002", "missed", "0") for way in ("mixed", "en")] + [("gulf", "te-h001", "false_alarm", "1")]
+    for way, order, _, score in wrong:
+        doc["guards"]["gate"]["verdicts"][f"{order}-{way}"] |= {"score": float(score), "quote": "words of the email"}
+    assert gate != doc["guards"]["gate"]
+    mistakes = training_data([pair(), tricks_with(doc)], BEFORE, AFTER)["mistakes"]
+    ids = ["te-a002-en", "te-a002-mixed", "te-h001-gulf"]  # the same order stands together
+    assert [(one["id"], one["kind"]) for one in mistakes] == [*zip(ids, ["missed", "missed", "false_alarm"], strict=True)]
+    assert training_data([pair(), tricks()], BEFORE, AFTER)["mistakes"] == []
 
 
 def test_the_words_about_the_new_tests_fit_their_files():

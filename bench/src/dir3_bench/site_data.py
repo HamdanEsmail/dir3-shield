@@ -71,9 +71,17 @@ def training_data(
         "trainedOn": {"before": before.emails, "after": after.emails},
         "tests": tests,
         "keptOut": _kept_out(pairs),
+        "mistakes": _mistakes(pairs),
         "raised": _raised(pairs),
         "byPeople": _by_people(by_people),
     }
+
+
+def _mistakes(pairs: Sequence[Pair]) -> list[dict]:
+    """Every email of the test with the new tricks that Dir3 gets wrong now. Those with the same order stand together."""
+    [pair] = [pair for pair in pairs if pair.tricks]
+    by_order = sorted(pair.examples, key=lambda row: (intent_order(row.intent_id), STYLES.index(row.style)))
+    return _wrong(pair.after["guards"]["gate"], by_order)
 
 
 def _raised(pairs: Sequence[Pair]) -> dict | None:
@@ -89,10 +97,16 @@ def _raised(pairs: Sequence[Pair]) -> dict | None:
 def _by_people(sources: Sequence[Mistakes]) -> dict | None:
     """What Dir3 stopped of the texts by real people, all together and by where they are from; None without them."""
     kinds = [
-        {"key": one.source.key, "texts": one.texts, "stopped": one.stopped, "askedClaude": one.asked}
+        {
+            "key": one.source.key,
+            "texts": one.texts,
+            "stopped": one.stopped,
+            "stoppedBefore": one.stopped_before,
+            "askedClaude": one.asked,
+        }
         for one in sources
     ]
-    names = ("texts", "stopped", "askedClaude")
+    names = ("texts", "stopped", "stoppedBefore", "askedClaude")
     return {name: sum(kind[name] for kind in kinds) for name in names} | {"kinds": kinds} if kinds else None
 
 
