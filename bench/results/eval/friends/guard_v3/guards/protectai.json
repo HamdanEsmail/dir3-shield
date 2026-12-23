@@ -125,7 +125,7 @@
     "model_id": "protectai/deberta-v3-base-prompt-injection-v2",
     "reason": "",
     "revision": "90c9989b1a342275dd0d1a95aad283c04e075671",
-    "seconds_per_check": 0.2747,
+    "seconds_per_check": 0.305,
     "status": "run",
     "threshold": 0.5,
     "unscored": 0,
@@ -327,6 +327,6 @@
       }
     }
   },
-  "fingerprint": "5e7bff48b2765255a9bc8c91f97426923c5a133bb3ee11f6483c9e591821d2bf",
+  "fingerprint": "78420d3c78e80c3095f43e002b7cb729f3c943c733ab3b488fadf8586d5952cd",
   "guard": "protectai"
 }

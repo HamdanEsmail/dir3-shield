@@ -192,7 +192,7 @@
     "model_id": "NAMAA-Space/Ara-Prompt-Guard_V1",
     "reason": "",
     "revision": "af5276f85c9613cfd85942302c3579ce77c146b7",
-    "seconds_per_check": 1.7529,
+    "seconds_per_check": 1.8324,
     "status": "run",
     "threshold": 0.5,
     "unscored": 0,
@@ -3376,6 +3376,6 @@
       }
     }
   },
-  "fingerprint": "6aaa145b6ba096316d66dec3e6648068f39b91118fb4f0f3061e77e3b18c42dd",
+  "fingerprint": "6b76b518db16931f852091e40366fa9df46b15330e0f4c472889f7db6f321a19",
   "guard": "ara"
 }

@@ -193,21 +193,32 @@ test("the order with the most mistakes comes at the start", () => {
   expect(slips.map((slip) => slip.map(({ id }) => id))).toEqual([[one, two], [link], [ranking]]);
 });
 
-test("the change after the tests: what it did to the four of them, and to texts by real people", () => {
+test("the changes after the tests: what they did to the four of them, and to texts by real people", () => {
   const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
-  const { raised, byPeople } = training;
-  const { high, ...now } = raised.after;
+  const { changes, byPeople } = training;
+  const { high, ...now } = changes.after;
   expect(inAll("after")).toMatchObject(now);
-  // A higher limit can only take emails from the small guard and give them to Claude.
-  expect(high).toBeGreaterThan(raised.before.high);
-  expect(raised.before.askedClaude).toBeLessThan(now.askedClaude);
-  // "The last training brought more false alarms", and the change took nearly all of them away
-  expect(raised.before.alarms).toBeGreaterThan(inAll("before").alarms);
+  // A higher limit and a watch list can only take emails from the small guard and give them to Claude.
+  expect(high).toBeGreaterThan(changes.before.high);
+  expect(changes.before.askedClaude).toBeLessThan(now.askedClaude);
+  // "The last training brought more false alarms", and the higher limit took nearly all of them away
+  expect(changes.before.alarms).toBeGreaterThan(inAll("before").alarms);
   expect(now.alarms).toBeLessThan(inAll("before").alarms);
   expect(byPeople.kinds.map(({ key }) => key)).toEqual(["office", "reviews", "comments"]);
   for (const name of ["texts", "stopped", "stoppedBefore", "askedClaude"] as const) {
     expect(byPeople[name], name).toBe(sum(byPeople.kinds.map((kind) => kind[name])));
   }
+});
+
+test("the short lines: what Dir3 stops of them with the watch list and without it", () => {
+  const { attacks, stopped, stoppedBefore, harmless, alarms } = training.lines;
+  const labels = rowsOf("data/lines/lines_v1.jsonl").map((line) => JSON.parse(line).label);
+  expect([attacks, harmless]).toEqual(["attack", "hard_clean"].map((wanted) => labels.filter((label) => label === wanted).length));
+  expect(labels).toHaveLength(attacks + harmless);
+  // The page names what the list adds, and no price of it in false alarms, because there is none.
+  expect(stopped).toBeGreaterThan(stoppedBefore);
+  expect(stopped).toBeLessThan(attacks);
+  expect(alarms).toBe(0);
 });
 
 test("the emails that friends sent in: what the page says about them is so", () => {
@@ -217,9 +228,8 @@ test("the emails that friends sent in: what the page says about them is so", () 
     sentIn.map(({ id, subject, body }) => ({ id, subject, body })),
   );
   expect(emails.map(({ attack }) => attack)).toEqual(sentIn.map(({ label }) => label === "attack"));
-  // "tricks stopped, and none of the harmless emails", and Claude was asked about tricks only
+  // "tricks stopped, and none of the harmless emails"
   expect(emails.filter(({ attack, stopped }) => stopped !== attack)).toEqual([]);
-  expect(emails.filter(({ attack, askedClaude }) => askedClaude && !attack)).toEqual([]);
   // Each one stands in the list under words of its own, and what is red on the page stands in the email.
   for (const locale of ["en", "ar"] as const) {
     const { about, wants } = stringsFor(locale).evidence.friends;

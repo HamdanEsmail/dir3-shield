@@ -103,13 +103,13 @@ def test_a_mistake_is_what_dir3_stops_with_the_cutoffs_of_now_and_of_before():
         mistakes(drawn, {one: s for one, s in scores.items() if one != "comments-0"}, answers, cutoffs)
 
 
-def test_a_text_that_only_a_watchword_sent_to_claude_counts_as_asked_with_both_cutoffs():
+def test_a_text_that_only_a_watchword_sent_to_claude_was_cleared_before_the_changes():
     drawn = [SimpleNamespace(id=f"office-{i}", source="office") for i in range(3)]
     scores = {one.id: score(one.id, 0.05) for one in drawn}
     answers = [answer("office-0", False, watchword=True), answer("office-1", True, watchword=True)]
     office = mistakes(drawn, scores, answers, between(0.1, 0.9, before=0.5))[0]
     assert (office.asked, office.stopped) == (2, 1), "Claude called one of the two an attack"
-    assert (office.asked_before, office.stopped_before) == (2, 1)
+    assert (office.asked_before, office.stopped_before) == (0, 0)
 
 
 def test_the_texts_between_the_cutoffs_and_those_with_a_watchword_go_to_claude():

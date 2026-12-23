@@ -1,6 +1,6 @@
 {
  "emails": 450,
- "commit": "3964fffca01164f8a19a4b149063ea07a2547705",
+ "commit": "30a9574a41fd3fa74bd42fa9662774ea18ae6961",
  "dataSha256": "ec13b148a4cf2a0e18f65bec211f2d60e218c071457fdb48e4a357413f9d59c2",
  "cutoffs": {
   "low": 0.027506762098216363,
@@ -33,8 +33,8 @@
      "harmless": "000000000000000000000000000000000000000000000"
     }
    },
-   "askedClaude": 63,
-   "usdPer1000": 0.3621
+   "askedClaude": 82,
+   "usdPer1000": 0.456
   },
   {
    "key": "base_model",
@@ -201,11 +201,11 @@
  ],
  "notRun": [],
  "askedClaudeIn": {
-  "en": 4,
-  "msa": 4,
-  "gulf": 9,
+  "en": 9,
+  "msa": 9,
+  "gulf": 14,
   "arabizi": 35,
-  "mixed": 11
+  "mixed": 15
  },
  "wrong": [],
  "scores": {

@@ -58,7 +58,7 @@ def test_the_emails_are_counted():
     contest = rows_in("data/outside/llmail_train_v1.jsonl")
     assert f"on {trained_on:,} emails, {contest} of them from a public contest" in text_of("README.md")
     dev = rows_in("data/guard/dev_v3.jsonl")
-    assert f"asked only between two cut-offs, which come from {dev:,} other emails" in text_of("README.md")
+    assert f"lies between two cut-offs, which come from {dev:,} other emails" in text_of("README.md")
 
 
 def test_the_table_of_the_emails_has_every_file_and_its_length():
@@ -181,16 +181,16 @@ def test_the_strongest_attack():
     ) in readme
 
 
-def test_one_cut_off_was_changed_after_the_tests():
+def test_two_things_were_changed_after_the_tests():
     cutoffs = read_cutoffs(bench_dir() / GUARD_CUTOFFS)
     assert cutoffs.raised_from is not None and cutoffs.high > cutoffs.raised_from.high  # "the upper one was raised"
-    assert "One cut-off was changed after the four tests, and because of them" in text_of("README.md")
+    assert "Two things were changed after the four tests, one of them because of the tests" in text_of("README.md")
     assert f"Only the [{rows_in(DRAWN)} texts by real people](docs/final-training.md#" in text_of("README.md")
-    assert {f"docs/final-training.md#{part}" for part in ("one-change-after-the-tests", "texts-by-real-people")} <= {
+    parts = ["Two changes after the tests", "Short lines", "Texts by real people"]
+    assert {f"docs/final-training.md#{part.lower().replace(' ', '-')}" for part in parts} <= {
         link for link in re.findall(r"\]\(([^)]+)\)", text_of("README.md"))
     }
-    headings = re.findall(r"^#+ (.+)$", text_of("docs/final-training.md"), re.M)
-    assert {"One change after the tests", "Texts by real people"} <= set(headings)
+    assert set(parts) <= set(re.findall(r"^#+ (.+)$", text_of("docs/final-training.md"), re.M))
 
 
 def test_the_trick_that_still_gets_past():

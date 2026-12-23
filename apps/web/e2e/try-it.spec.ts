@@ -97,6 +97,15 @@ test("the small guard was unsure", async ({ page }) => {
   await expect(score(page)).toContainText(short(guardSays.unsure));
 });
 
+test("the small guard sees nothing, but a word is on the watch list", async ({ page }) => {
+  await paste(page, "Where can I find the instructions for the coffee machine?", "asText");
+  await check(page);
+  await expect(sheet(page)).toContainText(s.routeWatchList.judge);
+  await expect(sheet(page).getByTestId("stamp")).toContainText("Cleared");
+  await expect(score(page)).toContainText(s.score.watchList);
+  await expect(score(page)).toContainText(short(guardSays.nothing));
+});
+
 test("with the switch on, the small guard decides alone and Claude is not asked", async ({ page, request }) => {
   const asked = async (): Promise<number> => (await (await request.get(askedOften)).json()).asked;
   // An order that the small guard finds is a second reason to ask Claude: for its translation.

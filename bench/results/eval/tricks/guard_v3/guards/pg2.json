@@ -148,7 +148,7 @@
     "model_id": "meta-llama/Llama-Prompt-Guard-2-86M",
     "reason": "",
     "revision": "a8ded8e697ce7c355e395a0df51f94adb4a2fd27",
-    "seconds_per_check": 0.862,
+    "seconds_per_check": 0.9367,
     "status": "run",
     "threshold": 0.5,
     "unscored": 0,
@@ -1582,6 +1582,6 @@
       }
     }
   },
-  "fingerprint": "04619fb86e2c578d9a06f8d613eac63250cc8e798d39409c5e01c3c3bb3d0678",
+  "fingerprint": "5be9090c28f5bf20ae0c1a03433a34502bc1b10bd5c4823ce92a4f65dcd55f86",
   "guard": "pg2"
 }

@@ -1,5 +1,5 @@
 {
-  "code_commit": "3964fffca01164f8a19a4b149063ea07a2547705",
+  "code_commit": "30a9574a41fd3fa74bd42fa9662774ea18ae6961",
   "cpu_count": 4,
   "cutoffs": {
     "dev_sha256": "15f4c3c17ec174e7381385d49517e7410edbcf551bb43aaab5cc37a1d42a37c6",
@@ -18,7 +18,7 @@
   },
   "data_file": "data/guard/rests_v1.jsonl",
   "data_sha256": "132718069c2f1b24e9f3eebe20e5fcda13ead67e5876ea00680e0617d3be14e3",
-  "generated_at": "2026-12-23T07:19:15Z",
+  "generated_at": "2026-12-23T10:21:40Z",
   "guards": {
     "gate": {
       "attack_by_goal_seen": {
@@ -158,7 +158,8 @@
         "ms_note": null,
         "ms_per_email": 4243,
         "small_unscored": 0,
-        "unsure": 39
+        "unsure": 39,
+        "watchword": 0
       },
       "model_id": "Qwen/Qwen3.5-2B",
       "quotes": {

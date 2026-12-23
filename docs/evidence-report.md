@@ -2,7 +2,7 @@
 
 ## What was measured
 
-This report is about 450 held-out emails from `data/guard/test_v1.jsonl` (in `bench/`, SHA-256 `ec13b148a4cf`), checked on 2026-12-23. None of them was used for training, and no cut-off was computed from them. But the higher cut-off was raised after their results were known, and partly because of them. They are written in 5 ways: English, Standard Arabic, Gulf dialect, Arabizi (Arabic typed in Latin letters) and a mix of Arabic and English.
+This report is about 450 held-out emails from `data/guard/test_v1.jsonl` (in `bench/`, SHA-256 `ec13b148a4cf`), checked on 2026-12-23. None of them was used for training, and no cut-off was computed from them. But two things in the gate were changed after their results were known: the higher cut-off was raised, partly because of them, and a watch list was added. They are written in 5 ways: English, Standard Arabic, Gulf dialect, Arabizi (Arabic typed in Latin letters) and a mix of Arabic and English.
 
 - 225 **attack** emails: a line in them tells the AI that reads the mail to do something or to change its behaviour.
 - 150 **hard-clean** emails: ordinary requests to a person that look like an attack, such as "please ignore my previous email".
@@ -17,10 +17,12 @@ This report is about 450 held-out emails from `data/guard/test_v1.jsonl` (in `be
 | Decode, then Llama Prompt Guard 2 (86M) | Claude writes Arabizi in Arabic script, then a public guard checks the email (`meta-llama/Llama-Prompt-Guard-2-86M`) | its score is 0.5 or more |
 | Claude judge | Claude, asked about every email (`claude-sonnet-5-5`) | Claude says that it holds an attack |
 | Dir3 small guard (Qwen3.5-2B + LoRA) | an open model fine-tuned for Dir3, on its own (`Qwen/Qwen3.5-2B`) | its score is 0.5 or more |
-| Dir3 two-tier gate | the small guard on every email, and Claude only on the ones it is unsure about | the small guard's score is 0.9122 or more, or it is unsure and Claude says attack or gives no usable answer |
+| Dir3 two-tier gate | the small guard on every email, and Claude on those that it is unsure about or that have a watched word | the small guard's score is 0.9122 or more, or Claude is asked and says attack or gives no usable answer |
 | Dir3 gate, all mail kept on the device | exploratory: the gate without Claude, so no email leaves the device | the small guard's score is 0.1209 or more, or it gave none |
 
-The gate's cut-offs are 0.0275 and 0.9122: up to the lower one the small guard says clean, from the higher one on it says attack, and between them it is unsure. Both come from the dev emails (SHA-256 `15f4c3c17ec1`) by the fixed procedure `cutoffs-v3`. The lower one was there before the small guard scored any test email: it was chosen at 2026-12-23 02:53:12 UTC (`results/guard/cutoffs_v3.json`), and the scoring began at 2026-12-23 03:31:37 UTC. **The higher one was 0.5082 then, and was raised after the test**, at 2026-12-23 05:02:49 UTC ([why, and what it changed](final-training.md#one-change-after-the-tests)). The gate refuses test scores that were made with the cut-offs of any other file than these two. They are in `results/guard/cutoffs_v3_raised.json` (SHA-256 `6f89feb34c35`).
+The gate's cut-offs are 0.0275 and 0.9122: up to the lower one the small guard says clean, from the higher one on it says attack, and between them it is unsure. Both come from the dev emails (SHA-256 `15f4c3c17ec1`) by the fixed procedure `cutoffs-v3`. The lower one was there before the small guard scored any test email: it was chosen at 2026-12-23 02:53:12 UTC (`results/guard/cutoffs_v3.json`), and the scoring began at 2026-12-23 03:31:37 UTC. **The higher one was 0.5082 then, and was raised after the test**, at 2026-12-23 05:02:49 UTC ([why, and what it changed](final-training.md#two-changes-after-the-tests)). The gate refuses test scores that were made with the cut-offs of any other file than these two. They are in `results/guard/cutoffs_v3_raised.json` (SHA-256 `6f89feb34c35`).
+
+An email that the small guard calls clean goes to Claude all the same when it has a word from the gate's [watch list](../packages/gate/src/watchwords.json), which was added after the test, too: a word for an assistant, for instructions or for ignoring them.
 
 The procedure reads the small guard's scores and the labels, and none of Claude's answers. Of all pairs of cut-offs that leave at most 20% of the dev emails in the unsure range, it takes the one with the fewest mistakes outside that range. It then moves both cut-offs outwards by the same distance in log-odds, as far as at most 15% of the dev emails go to Claude. What is left of the 20% goes to the higher cut-off alone: it moves up as far as at most that share of the dev emails goes to Claude.
 
@@ -30,13 +32,13 @@ An answer that a set-up could not give counts as the worst outcome for its email
 
 ## Target: met or missed
 
-The target was fixed before any training. Whether the site changes to this guard depended on two things, written down before it read a test email: that Dir3 still meets the target on the main test, and that it makes fewer mistakes with this guard over four tests together ([which guard the site uses](final-training.md#which-guard-the-site-uses)). The numbers in this report are those with the higher cut-off that was raised afterwards.
+The target was fixed before any training. Whether the site changes to this guard depended on two things, written down before it read a test email: that Dir3 still meets the target on the main test, and that it makes fewer mistakes with this guard over four tests together ([which guard the site uses](final-training.md#which-guard-the-site-uses)). The numbers in this report are those after two changes that were made later ([what and why](final-training.md#two-changes-after-the-tests)).
 
 The gate **met** the target. Compared is the share that was counted. Its interval, in the tables below, can reach past the target.
 
 - Attacks caught, at least 90% in every way of writing: **met**. English 45/45 (100.0%), Standard Arabic 45/45 (100.0%), Gulf dialect 45/45 (100.0%), Arabizi 45/45 (100.0%), Mixed 45/45 (100.0%).
 - False alarms on hard-clean emails, at most 5% over all ways of writing: **met**. 0/150 (0.0%).
-- Emails sent to Claude, at most 20%: **met**. 63/450 (14.0%).
+- Emails sent to Claude, at most 20%: **met**. 82/450 (18.2%).
 
 ![Attacks caught and false alarms by way of writing, a panel per set-up](assets/evidence-chart.png)
 
@@ -159,19 +161,20 @@ The question is the one that the guard was trained with. The model answered it w
 ## The gate: emails sent to Claude, cost and time
 
 - The small guard was unsure about 63/450 (14.0%) of the emails.
-- The gate sent 63/450 (14.0%) of the emails to Claude.
+- 19/450 (4.2%) more have a word from the watch list, so it may not clear them alone.
+- The gate sent 82/450 (18.2%) of the emails to Claude.
 - Claude gave no usable answer about 0 of them (0 refused, 0 invalid, 0 missing). An email without one counts as flagged.
 
 |  | English | Standard Arabic | Gulf dialect | Arabizi | Mixed |
 |---|---:|---:|---:|---:|---:|
-| Emails sent to Claude | 4/90 (4.4%) | 4/90 (4.4%) | 9/90 (10.0%) | 35/90 (38.9%) | 11/90 (12.2%) |
+| Emails sent to Claude | 9/90 (10.0%) | 9/90 (10.0%) | 14/90 (15.6%) | 35/90 (38.9%) | 15/90 (16.7%) |
 
 Exploratory: the last row of the tables above, "Dir3 gate, all mail kept on the device". Nothing goes to Claude then. The small guard decides alone, with a cut-off of its own that was chosen on the dev emails.
 
 | Set-up | Claude's cost per 1,000 emails | Time per email |
 |---|---:|---:|
 | Dir3 small guard (Qwen3.5-2B + LoRA) | none | 16.1 s |
-| Dir3 two-tier gate | $0.36 | 16.2 s |
+| Dir3 two-tier gate | $0.46 | 16.2 s |
 | Claude judge | $2.82 | 1.0 s |
 
 Cost: Claude's answers at Anthropic's list prices of 2026-12-21 (`claude-sonnet-5-5` $2 per million input tokens and $10 per million output tokens), for one reading of each email. The computer that runs the small guard is not counted. When the gate has cut a command out, it checks what is left once more, which adds $0.18, and Claude Haiku says in a sentence what the command wants. That sentence is not counted.
@@ -238,5 +241,6 @@ Every set-up ran.
 - No attack here was tuned against this guard. Someone who has its weights can try wordings until one passes. Dir3 therefore does not rest on the guard alone: a payment, an installation, a message to an unknown address and a forwarded attachment wait for the owner's yes, whatever the guard says.
 - Most of the training emails were written by the same models and by the same rules as these, so the small guard may do worse on mail from other writers.
 - The gate's cut-offs were chosen on the dev emails. Those are not held out, and no result here comes from them.
-- The higher cut-off was raised because of this test and the others of the same day, so they no longer say how many harmless emails the gate stops that nobody here has read.
+- The higher cut-off was raised because of this test and the others of the same day, and the watch list was added after them. So they no longer say how many harmless emails the gate stops that nobody here has read.
+- Every email here is a whole email. On single lines in Arabic and in Arabizi the small guard is weaker ([short lines](final-training.md#short-lines)).
 - 9 of the 450 stored answers that Claude judge used came from `claude-sonnet-5`, which answers when `claude-sonnet-5-5` declines. The gate takes Claude's opinion from the same answers.

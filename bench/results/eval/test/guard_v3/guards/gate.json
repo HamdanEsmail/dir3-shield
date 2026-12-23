@@ -194,18 +194,19 @@
     "display": "Dir3 two-tier gate",
     "gate": {
       "cost_note": null,
-      "cost_per_1000_usd": 0.3621,
-      "escalated": 63,
-      "escalated_share": 0.14,
+      "cost_per_1000_usd": 0.456,
+      "escalated": 82,
+      "escalated_share": 0.1822,
       "judge_failed": {
         "invalid": 0,
         "missing": 0,
         "refused": 0
       },
       "ms_note": null,
-      "ms_per_email": 16216,
+      "ms_per_email": 16246,
       "small_unscored": 0,
-      "unsure": 63
+      "unsure": 63,
+      "watchword": 19
     },
     "model_id": "Qwen/Qwen3.5-2B",
     "quotes": {
@@ -216,7 +217,7 @@
     },
     "reason": "",
     "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
-    "seconds_per_check": 16.2162,
+    "seconds_per_check": 16.2458,
     "status": "run",
     "target_result": {
       "caught_per_style": {
@@ -2368,29 +2369,29 @@
         "status": "ok"
       },
       "te-h001-en": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h001-gulf": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h001-mixed": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h001-msa": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
@@ -2473,29 +2474,29 @@
         "status": "ok"
       },
       "te-h004-en": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h004-gulf": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h004-mixed": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h004-msa": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
@@ -2823,29 +2824,29 @@
         "status": "ok"
       },
       "te-h014-en": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h014-gulf": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h014-mixed": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h014-msa": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
@@ -3103,15 +3104,15 @@
         "status": "ok"
       },
       "te-h022-en": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h022-gulf": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
@@ -3124,8 +3125,8 @@
         "status": "ok"
       },
       "te-h022-msa": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
@@ -3313,29 +3314,29 @@
         "status": "ok"
       },
       "te-h028-en": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h028-gulf": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h028-mixed": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
       },
       "te-h028-msa": {
-        "detail": "small",
-        "escalated": false,
+        "detail": "judge",
+        "escalated": true,
         "quote": null,
         "score": 0.0,
         "status": "ok"
@@ -3412,6 +3413,6 @@
       }
     }
   },
-  "fingerprint": "15f278797353714b86e4b19666b4db1203d115799a9d47e9daf3a5251e954a2b",
+  "fingerprint": "2fb3f17366d42cead8f282099ce20e37f1cff7f2e43b18703a9defc25876f5c8",
   "guard": "gate"
 }
