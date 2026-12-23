@@ -178,8 +178,8 @@ test("on every phone the top bar keeps to two rows, with room to spare", async (
     await page.goto(`/${locale}/try`);
     await expect(page.locator("header [aria-current=page]").first()).toBeInViewport({ ratio: 1 });
     await page.goto(`/${locale}`);
-    // There is not room for every page on the smallest phones. The foot has them all.
-    const names = pages.map((name) => stringsFor(locale).bar[name]);
+    // There is not room for every page on the smallest phones. The foot has them all, and the code.
+    const names = [...pages.map((name) => stringsFor(locale).bar[name]), stringsFor(locale).page.code];
     await expect(page.getByRole("contentinfo").getByRole("link")).toHaveText(names);
   }
 });
