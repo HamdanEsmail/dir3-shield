@@ -74,6 +74,15 @@ test("thirty new sessions a minute for everyone together; whoever has one is not
   await t.mutation(api.sessions.open, { key: KEY });
 });
 
+test("NEW_VISITORS_PER_MINUTE is how many are let in", async () => {
+  for (const [set, rate] of [["600", 600], ["", 30], ["many", 30], [undefined, 30]] as const) {
+    vi.stubEnv("NEW_VISITORS_PER_MINUTE", set);
+    vi.resetModules();
+    const { limits } = await import("./budget");
+    expect(limits.limits!.newSession.rate).toBe(rate);
+  }
+});
+
 test("5,000 new sessions a day for everyone together", async () => {
   vi.setSystemTime(Date.parse("2026-12-22T09:00:00Z"));
   const t = backend();

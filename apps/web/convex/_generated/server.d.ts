@@ -37,6 +37,7 @@ type Env = {
   readonly GUARD_URL: string | undefined;
   readonly LIVE_ASSISTANT: "on" | "off" | undefined;
   readonly LIVE_BUDGET_USD_PER_DAY: string | undefined;
+  readonly NEW_VISITORS_PER_MINUTE: string | undefined;
   readonly STEP_DELAY_MS: string | undefined;
 };
 

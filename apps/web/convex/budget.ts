@@ -23,7 +23,7 @@ export const limits = new RateLimiter(components.rateLimiter, {
   playLiveHour: { kind: "fixed window", rate: 60, period: HOUR, start: 0 },
   tryItHour: { kind: "fixed window", rate: 120, period: HOUR, start: 0 },
   tryItDay: { kind: "fixed window", rate: 300, period: DAY, start: 0 },
-  newSession: { kind: "fixed window", rate: 30, period: MINUTE, start: 0 },
+  newSession: { kind: "fixed window", rate: Number(env.NEW_VISITORS_PER_MINUTE) || 30, period: MINUTE, start: 0 },
   newSessionDay: { kind: "fixed window", rate: 5_000, period: DAY, start: 0 },
   newLink: { kind: "fixed window", rate: 30, period: MINUTE, start: 0 },
   newLinkDay: { kind: "fixed window", rate: 2_000, period: DAY, start: 0 },

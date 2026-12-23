@@ -21,6 +21,8 @@ const app = defineApp({
     GUARD_TOKEN: v.optional(v.string()),
     /** "plain" (the default): `POST /check`. "space": a Hugging Face Space, asked through Gradio's two calls. */
     GUARD_KIND: v.optional(v.union(v.literal("plain"), v.literal("space"))),
+    /** So many new visitors are let in within a minute, the others wait for the next one. Default: 30. */
+    NEW_VISITORS_PER_MINUTE: v.optional(v.string()),
     /** The time between two steps of a run, in milliseconds, so that a visitor can follow. Default: 200. */
     STEP_DELAY_MS: v.optional(v.string()),
   },
