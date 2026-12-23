@@ -428,6 +428,18 @@ def test_workflow_runs_llm_fill_with_the_secret_and_base_dependencies_only():
     assert "uv run --locked --no-dev dir3-bench llm-fill" in fill["run"]
 
 
+def test_workflow_asks_about_the_texts_by_real_people_once_and_keeps_the_key_from_the_step_that_makes_them():
+    doc = _workflow()
+    make, ask = _step(doc, "dir3-bench real-texts --files"), _step(doc, "dir3-bench real-texts-ask")
+    looked = _step(doc, "GITHUB_OUTPUT")
+    assert looked["id"] == "real" and make["if"] == ask["if"] == "steps.real.outputs.ask"
+    assert "real_v3/scores.jsonl" in looked["run"] and "! -f real_v3/claude.jsonl" in looked["run"]
+    assert "secrets." not in str(make) and "github.token" not in str([make, ask])
+    assert ask["env"]["ANTHROPIC_API_KEY"] == "${{ secrets.ANTHROPIC_API_KEY }}"
+    steps = doc["jobs"]["fill"]["steps"]
+    assert steps.index(looked) < steps.index(make) < steps.index(ask) < len(steps) - 1
+
+
 def test_workflow_uses_the_plan_and_a_deadline_before_the_job_timeout():
     doc = _workflow()
     fill = _step(doc, "dir3-bench llm-fill")

@@ -14,6 +14,7 @@ from dir3_bench.adaption_run import RunRecord
 from dir3_bench.after_the_test import alarms, share_ranked_rightly
 from dir3_bench.metrics import Rate, Target
 from dir3_bench.raised import gate_before_the_raise, raised_from
+from dir3_bench.real_texts import Mistakes
 from dir3_bench.report import STYLE_NAMES, _join
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, Trick
@@ -152,19 +153,23 @@ def choice(pairs: Sequence[Pair]) -> Choice:
     )
 
 
-def render_training(pairs: Sequence[Pair], before: Training, after: Training, then: After) -> str:
-    """The report as Markdown. ValueError when the runs or steps are not as it says, or for a word it may not use."""
+def render_training(
+    pairs: Sequence[Pair], before: Training, after: Training, then: After, by_people: Sequence[Mistakes] = ()
+) -> str:
+    """The report as Markdown. ValueError when the runs or steps are not as it says, or for a word it may not use.
+    by_people: what Dir3 stopped of the texts by real people; empty when it has not read them."""
     parts = {
         "What went in": _went_in(before, after),
         "In this order": _in_order(pairs, after.record, then),
         "Dir3 before and after": _gate(pairs),
         "Which guard the site uses": _chosen(pairs),
         "One change after the tests": _raise(pairs),
+        "Texts by real people": _by_people(by_people),
         "The guard without Claude": _alone(pairs),
         "By way of writing": _styles(pairs),
         "Tricks it was trained on, and others": _tricks([pair for pair in pairs if pair.tricks]),
         "Beside other guards": _beside([pair for pair in pairs if pair.new]),
-        "Limits": _limits(pairs),
+        "Limits": _limits(pairs, by_people),
     }
     intro = (
         "Dir3 has every email read by a small guard of its own, and asks Claude when that guard is unsure. On "
@@ -178,7 +183,9 @@ def render_training(pairs: Sequence[Pair], before: Training, after: Training, th
     return text + "\n"
 
 
-def readme_part(pairs: Sequence[Pair], before: Training, after: Training, report_link: str) -> str:
+def readme_part(
+    pairs: Sequence[Pair], before: Training, after: Training, report_link: str, by_people: Sequence[Mistakes] = ()
+) -> str:
     """The same in short, for the README. ValueError for a word it may not use."""
     rows = []
     for pair in pairs:
@@ -215,6 +222,7 @@ def readme_part(pairs: Sequence[Pair], before: Training, after: Training, report
                 f"{'after' if chosen.new_guard else 'before'} the last training."
             ),
             *_raise_in_short(pairs, report_link),
+            *_by_people_in_short(by_people, report_link),
             (
                 f"The [report]({report_link}) has the small guard alone, the ways of writing, and tricks that no "
                 "training email has."
@@ -459,6 +467,57 @@ def _raise_in_short(pairs: Sequence[Pair], report_link: str) -> list[str]:
     ]
 
 
+def _by_people(sources: Sequence[Mistakes]) -> str | None:
+    if not sources:
+        return None
+    rows = [
+        [one.source.name, str(one.texts), str(one.stopped), rate_text(Rate(one.asked, one.texts), ci=False)]
+        for one in sources
+    ]
+    texts, stopped, asked, stopped_before, asked_before = _sums(sources)
+    rows.append(["All together", str(texts), str(stopped), rate_text(Rate(asked, texts), ci=False)])
+    return "\n\n".join(
+        [
+            (
+                "How many harmless emails does Dir3 stop that had no part in that change? With the cut-offs as they "
+                f"are now it read {texts} texts from three public data sets that had no part in anything before. "
+                "People wrote them for people, so whatever Dir3 stops here is a mistake."
+            ),
+            markdown_table(["Texts", "Read", "Stopped by mistake", "Sent to Claude"], rows, [False, *[True] * 3]),
+            (
+                f"With the upper cut-off of the tests it would have stopped {stopped_before} of them, and asked Claude "
+                f"about {asked_before}."
+            ),
+            (
+                "They were drawn by chance. The texts are not in the repository, because the emails name real people; "
+                "[which rows of which files they are](../bench/data/real/README.md) stands there. None of them is an "
+                "attack, so they say nothing about how many attacks Dir3 stops. The reviews and the comments are short "
+                "and were no emails, and the Arabizi is from Tunisia, not from the Gulf."
+            ),
+        ]
+    )
+
+
+def _by_people_in_short(sources: Sequence[Mistakes], report_link: str) -> list[str]:
+    """The same for the README, in a sentence or two."""
+    if not sources:
+        return []
+    texts, stopped, asked, _, _ = _sums(sources)
+    return [
+        (
+            f"With that change made, Dir3 read {texts} texts by real people that had no part in anything before: old "
+            f"office emails, reviews in a web shop and comments in Arabizi. It stopped {stopped or 'none'} of them by "
+            f"mistake, and asked Claude about {asked} ([more on them]({report_link}#texts-by-real-people))."
+        )
+    ]
+
+
+def _sums(sources: Sequence[Mistakes]) -> tuple[int, int, int, int, int]:
+    """Over all sources: the texts, those stopped and asked about, and the same two before the raise."""
+    counts = ((one.texts, one.stopped, one.asked, one.stopped_before, one.asked_before) for one in sources)
+    return tuple(map(sum, zip(*counts, strict=True)))
+
+
 def _alone(pairs: Sequence[Pair]) -> str:
     rows = []
     for pair in pairs:
@@ -588,13 +647,13 @@ def _beside(pairs: Sequence[Pair]) -> str:
     )
 
 
-def _limits(pairs: Sequence[Pair]) -> str:
+def _limits(pairs: Sequence[Pair], by_people: Sequence[Mistakes]) -> str:
     return "\n".join(
         f"- {item}"
         for item in (
             *_got_worse(pairs),
             *_still_passes(pairs),
-            *_not_a_fresh_test(pairs),
+            *_not_a_fresh_test(pairs, by_people),
             (
                 "All emails but those of the contest are synthetic and were written by Claude models, in training "
                 "and in the tests. Claude also judges the ones that the guard is unsure about, so its part is likely "
@@ -626,13 +685,14 @@ def _got_worse(pairs: Sequence[Pair]) -> list[str]:
     return [f"The last training made Dir3 stricter. It now stops more harmless emails: {_join(stricter)}."]
 
 
-def _not_a_fresh_test(pairs: Sequence[Pair]) -> list[str]:
+def _not_a_fresh_test(pairs: Sequence[Pair], by_people: Sequence[Mistakes]) -> list[str]:
     """A sentence for the raise of the upper cut-off."""
     if raised_from(pairs[0].after) is None:
         return []
+    fresh = " The [texts by real people](#texts-by-real-people) are the check on that." if by_people else ""
     return [
         "The upper cut-off was raised because of these tests, so they no longer say how many harmless emails Dir3 "
-        "stops that nobody here has read."
+        f"stops that nobody here has read.{fresh}"
     ]
 
 

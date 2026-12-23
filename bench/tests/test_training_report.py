@@ -16,6 +16,7 @@ from dir3_bench.guard_prompt import prompt_sha256
 from dir3_bench.metrics import Rate
 from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256
+from dir3_bench.real_texts import SOURCES, Mistakes
 from dir3_bench.schema_v2 import load_guard_examples, load_intents
 from dir3_bench.site_data import training_data
 from dir3_bench.tables import cell_rate
@@ -188,6 +189,38 @@ def test_the_change_after_the_tests_has_a_section_of_its_own():
     }
 
 
+def by_people(*counts: tuple[int, int, int, int, int]) -> list[Mistakes]:
+    return [Mistakes(source, *count) for source, count in zip(SOURCES, counts, strict=True)]
+
+
+def test_the_texts_by_real_people_are_the_check_on_the_change():
+    people = by_people((200, 1, 30, 4, 12), (200, 0, 8, 1, 5), (200, 2, 9, 2, 7))
+    text = render_training(with_a_raise(), BEFORE, AFTER, THEN, people)
+    assert [row[1:] for row in table(text, "Texts by real people")] == [
+        ["200", "1", "30/200 (15%)"],
+        ["200", "0", "8/200 (4%)"],
+        ["200", "2", "9/200 (4%)"],
+        ["600", "3", "47/600 (8%)"],
+    ]
+    assert "it would have stopped 7 of them, and asked Claude about 24." in text
+    assert "The [texts by real people](#texts-by-real-people) are the check on that." in text
+    short = readme_part(with_a_raise(), BEFORE, AFTER, "docs/final-training.md", people)
+    assert "It stopped 3 of them by mistake, and asked Claude about 47 (" in short
+    none = by_people((200, 0, 0, 0, 0), (200, 0, 0, 0, 0), (200, 0, 0, 0, 0))
+    assert "It stopped none of them by" in readme_part(with_a_raise(), BEFORE, AFTER, "docs/final-training.md", none)
+
+    site = training_data(with_a_raise(), BEFORE, AFTER, people)["byPeople"]
+    assert {key: site[key] for key in ("texts", "stopped", "askedClaude")} == dict(texts=600, stopped=3, askedClaude=47)
+    assert site["kinds"][0] == {"key": "office", "texts": 200, "stopped": 1, "askedClaude": 30}
+
+
+def test_nothing_is_said_about_texts_that_dir3_has_not_read():
+    text = render_training(with_a_raise(), BEFORE, AFTER, THEN)
+    short = readme_part(with_a_raise(), BEFORE, AFTER, "docs/final-training.md")
+    assert "real people" not in text and "real people" not in short
+    assert training_data(with_a_raise(), BEFORE, AFTER)["byPeople"] is None
+
+
 def test_without_a_raise_nothing_is_said_about_one():
     assert "One change after" not in render() and "One thing was changed" not in render()
     assert "One thing" not in readme_part([pair(), tricks()], BEFORE, AFTER, "docs/final-training.md")
@@ -337,7 +370,7 @@ def test_two_evaluations_that_do_not_belong_together_are_refused():
 
 
 def test_the_report_makes_no_claim_that_dir3_does_not_make(monkeypatch):
-    monkeypatch.setattr(training_report, "_limits", lambda pairs: "The first of its kind.")
+    monkeypatch.setattr(training_report, "_limits", lambda *_: "The first of its kind.")
     with pytest.raises(ValueError, match='uses the word "first"'):
         render()
 

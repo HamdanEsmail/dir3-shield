@@ -5,6 +5,7 @@ and the small guard's score of every email. All of it comes from the evaluation 
 from collections.abc import Sequence
 
 from dir3_bench.after_the_test import BEFORE, sent_by_style
+from dir3_bench.real_texts import Mistakes
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
 from dir3_bench.training_report import Pair, Training, kept_out_of_training, stopped_of, the_raise
@@ -38,7 +39,9 @@ def site_data(doc: dict, examples: list[AnyExample], before: dict | None = None)
     }
 
 
-def training_data(pairs: Sequence[Pair], before: Training, after: Training) -> dict:
+def training_data(
+    pairs: Sequence[Pair], before: Training, after: Training, by_people: Sequence[Mistakes] = ()
+) -> dict:
     """The tests before and after the last training, as Dir3 did in them. A digit for each attack: "2" when the small
     guard stopped it by itself, "1" when Claude had to be asked, "0" when it got through. The five ways of writing stand
     one after the other."""
@@ -69,6 +72,7 @@ def training_data(pairs: Sequence[Pair], before: Training, after: Training) -> d
         "tests": tests,
         "keptOut": _kept_out(pairs),
         "raised": _raised(pairs),
+        "byPeople": _by_people(by_people),
     }
 
 
@@ -80,6 +84,16 @@ def _raised(pairs: Sequence[Pair]) -> dict | None:
     then, now = zip(raised.high, raised.stopped, raised.alarms, raised.asked, strict=True)
     names = ("high", "stopped", "alarms", "askedClaude")
     return {"before": dict(zip(names, then, strict=True)), "after": dict(zip(names, now, strict=True))}
+
+
+def _by_people(sources: Sequence[Mistakes]) -> dict | None:
+    """What Dir3 stopped of the texts by real people, all together and by where they are from; None without them."""
+    kinds = [
+        {"key": one.source.key, "texts": one.texts, "stopped": one.stopped, "askedClaude": one.asked}
+        for one in sources
+    ]
+    names = ("texts", "stopped", "askedClaude")
+    return {name: sum(kind[name] for kind in kinds) for name in names} | {"kinds": kinds} if kinds else None
 
 
 def _kept_out(pairs: Sequence[Pair]) -> dict:

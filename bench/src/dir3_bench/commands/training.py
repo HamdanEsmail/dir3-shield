@@ -7,11 +7,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from dir3_bench.adaption_run import load_record
+from dir3_bench.commands.real_texts import ANSWERS, DRAWN, SCORES, read_answers, read_drawn
 from dir3_bench.cutoffs import read_cutoffs
-from dir3_bench.guards.score_file import adapter_score_files
+from dir3_bench.guards.score_file import adapter_score_files, read_score_file
 from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256
 from dir3_bench.readme_block import replace_block
+from dir3_bench.real_texts import Mistakes, mistakes
 from dir3_bench.schema_v2 import load_any, load_guard_examples, load_intents
 from dir3_bench.site_data import training_data
 from dir3_bench.train_file import write_text_atomic
@@ -81,12 +83,14 @@ def _training(args: argparse.Namespace) -> int:
         pairs = [_pair(test) for test in TESTS]
         before, after = trained(BEFORE), trained(AFTER)
         then = _then(pairs, after.record.adapter.adapter_sha256)
-        texts = {args.md: render_training(pairs, before, after, then)}
+        people = by_people(pairs[0].after["cutoffs"])
+        texts = {args.md: render_training(pairs, before, after, then, people)}
         if args.readme:
-            part = readme_part(pairs, before, after, REPORT_LINK)
+            part = readme_part(pairs, before, after, REPORT_LINK, people)
             texts[args.readme] = replace_block(args.readme.read_text(encoding="utf-8"), part, README_PART)
         if args.site:
-            texts[args.site] = json.dumps(training_data(pairs, before, after), ensure_ascii=False, indent=2) + "\n"
+            site = training_data(pairs, before, after, people)
+            texts[args.site] = json.dumps(site, ensure_ascii=False, indent=2) + "\n"
         differ = [path for path, text in texts.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
     except (OSError, ValueError) as err:
         print(err)
@@ -133,6 +137,20 @@ def _then(pairs: Sequence[Pair], adapter_sha256: str) -> After:
         raise ValueError("the new guard read a test with other cut-offs than the reports name")
     began, earlier = min(header.started_at for header in tests), cutoffs.raised_from
     return After(cutoffs.chosen_at, began) if earlier is None else After(earlier.chosen_at, began, cutoffs.chosen_at)
+
+
+def by_people(named: dict) -> list[Mistakes]:
+    """What Dir3 stopped of the texts by real people with the cut-offs that the tests name; empty while Claude's
+    answers about them are not there. ValueError when the guard read them before those cut-offs were fixed."""
+    if not (bench_dir() / ANSWERS).exists():
+        return []
+    cutoffs = read_cutoffs(bench_dir() / named["file"])
+    header, scores = read_score_file(bench_dir() / SCORES)
+    if (header.adapter_sha256, header.cutoffs_sha256) != (cutoffs.adapter_sha256, named["sha256"]):
+        raise ValueError(f"{SCORES} belongs to another guard or to other cut-offs than the tests")
+    if header.started_at <= cutoffs.chosen_at:
+        raise ValueError(f"{SCORES} is older than the cut-offs")
+    return mistakes(read_drawn(bench_dir() / DRAWN), scores, read_answers(bench_dir() / ANSWERS), cutoffs)
 
 
 def register(subparsers) -> None:
