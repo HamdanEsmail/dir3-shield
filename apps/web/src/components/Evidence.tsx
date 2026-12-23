@@ -196,7 +196,7 @@ export function Evidence({ locale, older }: { locale: Locale; older: OlderView }
           <h2>{s.again.title}</h2>
           <p>
             {here}
-            {repository ? <a href={`${repository}/blob/main/bench/README.md`}>{s.again.repository}</a> : s.again.repository}
+            <a href={`${repository}/blob/main/bench/README.md`}>{s.again.repository}</a>
             {there}
           </p>
           <p className={styles.mark}>{fill(s.again.commit, { commit: results.commit.slice(0, 7) })}</p>

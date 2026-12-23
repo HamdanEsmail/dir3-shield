@@ -8,8 +8,9 @@ asks Claude when it lies between them.
 
 ## What it needs
 
-- The adapter in `bench/models/guard_v3/adapter`. It is not in git: `dir3-bench adaption-download` puts it there. The
-  service does not start with other weights than the ones that `bench/models/guard_v3.json` records.
+- The adapter in `bench/models/guard_v3/adapter`. It is not in git and not published. With the account that trained it,
+  `dir3-bench adaption-download` puts it there. The service does not start with other weights than the ones that
+  `bench/models/guard_v3.json` records.
 - The base model. The service downloads it from Hugging Face once, when it starts.
 - About 12 GB of memory: the guard runs in full precision, as it was measured.
 
