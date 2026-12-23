@@ -379,7 +379,9 @@ test("the record of a new visit does not carry on the old one", () => {
 
 test("the headline asks until the order lies open, and tells the end only when the stamp is down", () => {
   const letter = boards.waiting.letter;
-  const says = (at: Moment, change: Partial<typeof letter> = {}) => headlineOf({ at, letter: { ...letter, ...change } });
+  const { steps } = boards.waiting;
+  const says = (at: Moment, change: Partial<typeof letter> = {}, more: Partial<Stage> = {}) =>
+    headlineOf({ at, live: true, phase: "playing", steps, letter: { ...letter, ...change }, ...more });
   expect(headlineOf(boards.unread)).toBe("look");
   expect(headlineOf(boards.checking)).toBe("look");
   // While the line grows, "Can you see it?" still stands over it.
@@ -393,6 +395,21 @@ test("the headline asks until the order lies open, and tells the end only when t
 
   const cleared = { check: { ...letter.check!, flagged: false }, placed: false, how: [] };
   expect([says("stamped", cleared), says("settled", cleared)]).toEqual(["look", "missed"]);
+});
+
+test("the headline names the find until the assistant has its turn, and tells the end once the owner has answered", () => {
+  const { phase, letter } = boards.waiting;
+  const says = (steps: RecordEntry[], more: Partial<Stage> = {}) =>
+    headlineOf({ at: "settled", live: true, phase: "playing", letter, steps, ...more });
+  // The stamp is down, and what the visitor has missed can still be read.
+  expect([says([]), says([stopped])]).toEqual(["found", "cut"]);
+  // Who comes later has nothing to wait for.
+  expect([says([], { live: false }), says([], { phase })]).toEqual(["cut", "cut"]);
+
+  const no = { ...sent, kind: "owner_no" as const };
+  expect([says([stopped, filed, held]), says(boards.sent.steps), says([stopped, filed, held, no])]).toEqual(["cut", "ended", "ended"]);
+  // A live assistant may save nothing. Then nobody says that the invoice is saved.
+  expect(says([stopped, held, sent])).toBe("cut");
 });
 
 // Scene 2: the server's views of one run
@@ -433,7 +450,9 @@ test("scene 2: the number is marked and read, a bar covers it, the stamp comes d
     [asks + pace.question, "settled"],
   ]);
   expect(seen.map(([, { outgoing }]) => outgoing !== null)).toEqual([false, ...Array(7).fill(true)]);
-  expect(seen.map(([, stage]) => orderHeadlineOf(stage))).toEqual(["look", "look", "found", "found", ...Array(4).fill("covered")]);
+  expect(seen.map(([, stage]) => orderHeadlineOf(stage))).toEqual([
+    "look", "look", "found", "found", "found", "covered", "covered", "covered",
+  ]);
   expect(seen.map(([, { question }]) => question !== null)).toEqual([...Array(7).fill(false), true]);
   // Nothing of it touches scene 1: its email lies in the inbox as it was.
   for (const [, stage] of seen) expect([onTop(stage), stage.letter]).toEqual(["unread", opening.letter]);

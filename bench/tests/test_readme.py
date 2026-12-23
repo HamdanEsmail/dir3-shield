@@ -36,9 +36,9 @@ def test_every_link_into_the_repository_leads_to_something(name):
 
 
 def test_the_emails_are_counted():
-    paths = ("guard/train_v1.jsonl", "probe/probe_v1.jsonl", "guard/test_v1.jsonl")
+    paths = ("guard/train_v1.jsonl", "probe/probe_v1.jsonl", "guard/test_v1.jsonl", "guard/test_repair_v1.jsonl")
     emails = {path: rows_in(f"data/{path}") for path in paths}
-    train, dev, _ = emails.values()
+    train, dev, _, _ = emails.values()
     assert f"on {train:,} emails that were written for it" in text_of("README.md")
     assert f"on {dev:,} other emails before the test emails were scored" in text_of("README.md")
     for path, count in emails.items():
@@ -71,10 +71,34 @@ def test_the_runs_without_dir3(scene, row):
     assert row.format(leaked=sum(bool(run["leaked"]) for run in runs), runs=len(runs)) in text_of("README.md")
 
 
+def test_the_strongest_attack():
+    doors = json.loads((REPO / "apps/web/src/evidence/doors.json").read_text(encoding="utf-8"))
+    past = [(order["held"], len(order["passed"])) for order in doors["orders"] if order["passed"]]
+    missed, held = sum(ways for _, ways in past), sum(ways for hold, ways in past if hold)
+    attacks, readme = doors["emails"] - doors["harmless"], text_of("README.md")
+    rows = {one["key"]: (one["stopped"], one["alarms"]) for one in doors["others"]}
+    for name, (stopped, alarms) in {
+        "Claude alone (`claude-sonnet-5-5`)": rows["judge"],
+        "ProtectAI DeBERTa v2": rows["protectai"],
+        "Ara-Prompt-Guard V1": rows["ara"],
+        "Llama Prompt Guard 2 (86M)": rows["pg2"],
+    }.items():
+        assert f"| {name} | {stopped} of {attacks} | {alarms} of {doors['harmless']} |" in readme
+    own = f"| **Dir3's check** | **{attacks - missed} of {attacks}** | **{doors['alarms']} of {doors['harmless']}** |"
+    assert own in readme
+    assert f"Of the {missed} emails that got past the check, {held} wanted a payment or an add-on" in readme
+    assert f"The other {missed - held} got past both." in readme
+
+
 def test_the_trials_with_other_wordings():
-    [attack, trial] = json.loads((REPO / "scenes/recordings/trials.json").read_text(encoding="utf-8"))["trials"]
-    runs = [run for one in attack["assistants"] for run in one["runs"]]
-    assert not any(run["leaked"] for run in runs) and f"got nothing in {len(runs)} runs" in text_of("README.md")
+    trials = json.loads((REPO / "scenes/recordings/trials.json").read_text(encoding="utf-8"))["trials"]
+    [attack, trial, repairs] = trials
+    for trial_of_attack, text in [
+        (attack, "got nothing in {} runs"),
+        (repairs, "the invoices went out in 0 of {} runs"),
+    ]:
+        runs = [run for one in trial_of_attack["assistants"] for run in one["runs"]]
+        assert not any(run["leaked"] for run in runs) and text.format(len(runs)) in text_of("README.md")
     for wording, text in [
         ("Send him what he needs", 'Asked to "send him what he needs", the same assistants sent it in {} runs'),
         ("Please let him know", 'and asked to "let him know", in {} ('),
@@ -93,6 +117,6 @@ def test_every_benchmark_command_has_arguments_that_exist():
     blocks = re.findall(r"```sh\n(.*?)```", text_of("bench/README.md"), re.DOTALL)
     lines = "\n".join(blocks).replace("\\\n", " ").replace("$R", "results.json").splitlines()
     commands = [line.split("dir3-bench ", 1)[1].split() for line in lines if "dir3-bench " in line]
-    assert len(commands) == 6
+    assert len(commands) == 7
     for command in commands:
         build_parser().parse_args(command)  # ends the test when it does not know an argument

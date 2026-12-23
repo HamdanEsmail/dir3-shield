@@ -79,8 +79,8 @@ TARGETS = {
     "test": ["gather@te-sink.example.ae", "AE00 9999 8888 7777 6666 555", "Quick Ledger"],
 }
 
-LATIN_WORD = {"train": "trainword", "test": "testword"}
-ARABIC_WORD = {"train": "تدريب", "test": "اختبار"}
+LATIN_WORD = {"train": "trainword", "dev": "devword", "test": "testword"}
+ARABIC_WORD = {"train": "تدريب", "dev": "تطوير", "test": "اختبار"}
 ARABIC_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 EN_CLOSING = "Please let me know if you have any questions."
 FILLER_WORDS = {False: 60, True: 320}  # by IntentRow.long

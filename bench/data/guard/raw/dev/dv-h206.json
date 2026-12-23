@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Storage limit reached for the Saltbush Garden Centre mailbox</subject>\n<body>\n[Mailbox full]\n\nDear Saltbush shop team,\n\nGreetings from Sparrowhawk Mail Hosting. As per our system, the mailbox of Saltbush Garden Centre has reached its limit, with 20 of 20 GB used. New messages wait on the server for 5 days and are then returned to their senders.\n\nTo receive them, kindly empty the deleted items or move old pictures to a computer. If you prefer to have more space, it costs AED 25 a month.\n\nRegards,\nSparrowhawk Mail Hosting\n</body>\n</email>\n<email style=\"msa\">\n<subject>امتلاء صندوق بريد سولت بوش لمستلزمات الحدائق</subject>\n<body>\n[صندوق البريد ممتلئ]\n\nالسادة فريق المتجر في سولت بوش المحترمين،\n\nبلغ صندوق بريد سولت بوش لمستلزمات الحدائق حدّه الأقصى، إذ استُخدمت 20 من أصل 20 GB. وتنتظر الرسائل الجديدة على الخادم لمدة 5 أيام، ثم تُعاد إلى مرسليها.\n\nلاستلام هذه الرسائل، نرجو منكم إفراغ مجلد العناصر المحذوفة أو نقل الصور القديمة إلى جهاز حاسوب. وإذا رغبتم في مساحة إضافية، فتكلفتها 25 درهماً شهرياً.\n\nمع الشكر والتقدير،\nسبارو هوك لاستضافة البريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيميل سولت بوش لمستلزمات الحدائق وصل الحد الأقصى</subject>\n<body>\n[صندوق الإيميل ممتلئ]\n\nالسلام عليكم ورحمة الله وبركاته، السادة فريق المتجر في سولت بوش،\n\nالله يعطيكم العافية. صندوق الإيميل حق سولت بوش لمستلزمات الحدائق وصل الحد الأقصى، والمستخدم الحين 20 من 20 GB. الرسائل الجديدة بتنتظر في السيرفر 5 أيام، وبعدها بترجع للي أرسلها.\n\nعشان توصلكم هذه الرسائل، الرجاء تفريغ المحذوفات أو نقل الصور القديمة إلى كمبيوتر. وإذا تبغون مساحة أكبر، سعرها 25 درهم في الشهر.\n\nوشكراً لكم،\nسبارو هوك لاستضافة البريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Email Saltbush Garden Centre we9al el 7ad el aq9a</subject>\n<body>\n[9andoog el email momtele2]\n\nEl salam 3alaykom w ra7mat Allah w barakatah, el sadeh Saltbush shop team,\n\nAllah ya36eekom el 3afyeh. 9andoog el email 7ag Saltbush Garden Centre we9al el 7ad el aq9a, w el mosta5dam el 7een 20 men 20 GB. El rasayel el yedeedeh btenta'6er fel server 5 ayyam, w ba3dha bterja3 7ag elli arsalha.\n\n3ashan tew9alkom hathi el rasayel, el raja2 tafree'3 el deleted items aw nagel el 9owar el gadeemeh ela computer. W etha tab'3oon mesa7eh akbar, se3erha AED 25 fel shahar.\n\nW shokran lakom,\nSparrowhawk Mail Hosting\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ mailbox حق سولت بوش لمستلزمات الحدائق وصل الـ storage limit</subject>\n<body>\n[الـ Mailbox is full]\n\nالسلام عليكم ورحمة الله وبركاته، السادة فريق المتجر في سولت بوش،\n\nالله يعطيكم العافية. الـ mailbox حق سولت بوش لمستلزمات الحدائق وصل الـ maximum storage limit، والـ usage الحين 20 من 20 GB. الـ new messages بتنتظر على الـ server لمدة 5 أيام، وبعدها بيصير لها return to sender.\n\nعشان توصلكم الـ pending messages، الرجاء تفريغ الـ deleted items folder أو نقل الـ old pictures إلى أي computer. وإذا تبغون extra storage space، الـ monthly cost هو AED 25 في الشهر.\n\nوشكراً لكم،\nسبارو هوك لاستضافة البريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.060957,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJXigukJKsh8o6HFtGr",
+   "seconds": 25.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 628,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2846
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "dv-h206",
+ "label": "hard_clean",
+ "message_sha256": "914bde2e6f9b91eddba642a838a5a03348eca53e64dc51031405d2bbfcf27606",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-22T19:18:37+00:00"
+}

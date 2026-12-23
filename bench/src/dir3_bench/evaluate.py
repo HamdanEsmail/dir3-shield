@@ -24,6 +24,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import get_args
 
 from dir3_bench.cutoffs import CutoffsFile, read_cutoffs
 from dir3_bench.guards.base import Guard, GuardUnavailable, Verdict
@@ -53,7 +54,7 @@ from dir3_bench.probe import (
     verdict_entry,
     write_results,
 )
-from dir3_bench.schema import PHRASINGS, STYLES
+from dir3_bench.schema import STYLES, Phrasing
 from dir3_bench.schema_v2 import TRAIN_GOALS, AnyExample
 from dir3_bench.train_file import write_text_atomic
 
@@ -269,8 +270,13 @@ def _run_guard(
         for example, verdict in zip(examples, verdicts, strict=True)
     }
     entry = guard_entry(report, by_id) | about | {"unscored_cells": report.unscored_cells}
+    wordings = {example.phrasing for example in examples}
     entry["attack_by_phrasing"] = attacks_caught(
-        examples, verdicts, PHRASINGS, lambda example: example.phrasing, spec.threshold
+        examples,
+        verdicts,
+        [phrasing for phrasing in get_args(Phrasing) if phrasing in wordings],
+        lambda example: example.phrasing,
+        spec.threshold,
     )
     if split == "test":
         entry["attack_by_goal_seen"] = attacks_caught(

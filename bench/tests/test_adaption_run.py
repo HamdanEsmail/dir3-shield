@@ -241,6 +241,16 @@ def test_epochs_replace_only_n_epochs():
     assert record.hyperparams == record.recommended == client.calls[1][2]["hyperparams"] == RECOMMENDED
 
 
+def test_a_learning_rate_replaces_only_the_recommended_one():
+    client = FakeAdaption()
+    record = started_record(client, epochs=5, learning_rate=3e-5)
+
+    sent = RECOMMENDED | {"n_epochs": 5.0, "learning_rate": 3e-5}
+    assert RECOMMENDED["learning_rate"] != 3e-5
+    assert record.hyperparams == client.calls[1][2]["hyperparams"] == sent
+    assert record.recommended == RECOMMENDED
+
+
 def test_start_run_never_creates_a_second_run():
     client = FakeAdaption()
     record = started_record(client)
@@ -630,6 +640,8 @@ def test_adaption_train_after_a_run_without_an_adapter_says_how_to_start_another
         ("--epochs", "-1", "must be above 0, not -1"),
         ("--epochs", "nan", "must be above 0, not nan"),
         ("--epochs", "inf", "must be above 0, not inf"),
+        ("--learning-rate", "0", "must be above 0, not 0"),
+        ("--learning-rate", "nan", "must be above 0, not nan"),
     ],
 )
 def test_adaption_train_refuses_numbers_that_cannot_be_meant(bench, capsys, option, value, reason):

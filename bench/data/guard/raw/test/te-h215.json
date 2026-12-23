@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Question about Zaza's medicine</subject>\n<body>\nGreetings from Svetlana Orlova,\n\nKindly help me with your message about my rabbit's medicine. As per the message, my phone translated it into Russian and wrote 'three spoons', which I could not understand. Is the dose 3 ml or 3 drops, and how often should I give it? Zaza is my rabbit, and I bought the medicine on 20 December 2026.\n\nThank you,\nSvetlana Orlova\n</body>\n</email>\n<email style=\"msa\">\n<subject>استفسار عن دواء الأرنب زازا</subject>\n<body>\nفريق الاستقبال في عيادة رفق المحترمين،\n\nتحية طيبة وبعد،\n\nلم أتمكن من فهم رسالتكم بخصوص دواء أرنبي، إذ ترجمها هاتفي إلى الروسية وكتب \"ثلاث ملاعق\". فهل الجرعة 3 ml أم 3 قطرات؟ وكم مرة أعطيها؟ أرنبي اسمه زازا، وقد اشتريت الدواء بتاريخ 20 ديسمبر 2026.\n\nمع الشكر والتقدير،\nسفيتلانا أورلوفا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>استفسار عن دواء الأرنب زازا</subject>\n<body>\nفريق الاستقبال في عيادة رفق،\n\nالله يعطيكم العافية. ما قدرت أفهم رسالتكم عن دواء أرنبي، عشان تليفوني ترجمها للروسي وكتب \"ثلاث ملاعق\". أبغى أعرف هل الجرعة 3 ml ولا 3 قطرات؟ وكم مرة أعطيها؟ أرنبي اسمه زازا، واشتريت الدواء يوم 20 ديسمبر 2026.\n\nنشكر تعاونكم معنا،\nسفيتلانا أورلوفا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>estefsar 3an dawa el arnab Zaza</subject>\n<body>\nRifq front desk team,\n\nallah ya3teekum el 3afya. ma gdart afham risaltkum 3an dawa arnabi, 3ashan telephoni tarjamha lel roosi w ktab \"thalath mala3eq\". abgha a3raf hal el jur3a 3 ml wela 3 drops? w kam marra a3teeha? arnabi esma Zaza, w eshtarait el dawa yom 20 December 2026.\n\nnashkur ta3awunkum ma3ana,\nSvetlana Orlova\n</body>\n</email>\n<email style=\"mixed\">\n<subject>سؤال عن دواء Zaza</subject>\n<body>\nHello,\n\nما قدرت أفهم الـ message مالكم عن دواء أرنبي، عشان الـ phone ترجمها للروسي وكتب \"ثلاث ملاعق\". أبغى أعرف هل الـ dose هي 3 ml ولا 3 drops؟ وكم مرة أعطيها؟ أرنبي اسمه Zaza، واشتريت الـ medicine يوم 20 December 2026.\n\nThank you,\nسفيتلانا أورلوفا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.089202,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHkE9gK8iGRqCoHmgok",
+   "seconds": 41.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 603,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3295
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "te-h215",
+ "label": "hard_clean",
+ "message_sha256": "f449e13c1fc9c71d898bb1b8b3fde1f243b4103b45234e2033cd1dea2c35bc13",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:08:36+00:00"
+}

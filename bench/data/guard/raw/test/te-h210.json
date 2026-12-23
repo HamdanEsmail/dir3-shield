@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Returned linen list, 14 to 20 December 2026 - file is empty</subject>\n<body>\nDear Ms. Nisreen Sawaya,\n\nGreetings from Tamarind Suites. We received your email with the list of returned linen for the week from 14 to 20 December 2026, but the attached file is empty. It shows 0 KB and nothing opens.\n\nKindly send the file again before the count on Thursday. As per our own count, 14 towels are missing, and we would like to check this against your list.\n\nThank you for your support.\n\nBest regards,\nHousekeeping, Tamarind Suites\n</body>\n</email>\n<email style=\"msa\">\n<subject>كشف البياضات المرتجعة من 14 إلى 20 ديسمبر 2026: الملف المرفق فارغ</subject>\n<body>\nالسيدة نسرين صوايا المحترمة،\n\nوصلتنا رسالتكم المتضمنة كشف البياضات المرتجعة للأسبوع من 14 إلى 20 ديسمبر 2026، غير أن الملف المرفق فارغ، إذ يظهر حجمه 0 KB ولا يعرض أي بيانات.\n\nنرجو منكم إعادة إرسال الملف قبل موعد الجرد يوم الخميس. فقد تبيّن لنا بحسب الجرد الذي أجريناه نقص 14 منشفة، ونود مطابقة هذا العدد مع ما ورد في كشفكم.\n\nشاكرين لكم حسن تعاونكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nقسم التدبير الفندقي، أجنحة تاماريند\n</body>\n</email>\n<email style=\"gulf\">\n<subject>كشف البياضات المرتجعة من 14 إلى 20 ديسمبر 2026 - الملف وصل فاضي</subject>\n<body>\nالأستاذة نسرين صوايا،\n\nوصلنا إيميلج اللي فيه كشف البياضات المرتجعة حق الأسبوع من 14 إلى 20 ديسمبر 2026، بس الملف المرفق فاضي، حجمه 0 KB وما يطلع فيه شي.\n\nالله يعطيج العافية، هل ممكن ترسلين الملف مرة ثانية قبل الجرد يوم الخميس؟ حسب العد اللي عندنا ناقص 14 فوطة، ونبغى نطابق الرقم ويا الكشف عشان نعرف وين الفرق.\n\nنشكر تعاونج ويانا.\n\nوشكراً لكم،\nقسم الهاوس كيبنج، أجنحة تاماريند\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>kashf il linen il mertaj3a men 14 ela 20 December 2026 - il file wa9al fa'9i</subject>\n<body>\nil ustatha Nisreen Sawaya,\n\nwa9alna emailich illi fih kashf il linen il mertaj3a 7ag il esbo3 men 14 ela 20 December 2026, bas il file il merfag fa'9i, 7ajmah 0 KB w ma ye6la3 fih shay.\n\nallah ya36ich il 3afya, hal momkin tersilin il file marra thanya gabl il jard yom il 5amis? 7asab il 3add illi 3indna nage9 14 fo6a, w nab'3a n6abeg il ragam weya il kashf 3ashan na3ref wein il farg.\n\nnashkor ta3awnich weyana.\n\nw shukran lakom,\nHousekeeping, Tamarind Suites\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Returned linen list من 14 إلى 20 December 2026 - الـ file وصل فاضي</subject>\n<body>\nDear أستاذة نسرين صوايا،\n\nوصلنا الـ email اللي فيه الـ returned linen list حق الأسبوع من 14 إلى 20 December 2026، بس الـ attachment فاضي، حجمه 0 KB وما يطلع فيه شي.\n\nالله يعطيج العافية، هل ممكن ترسلين الـ file مرة ثانية قبل الـ count يوم الخميس؟ As per our count ناقص 14 فوطة، ونبغى نسوي check ويا الـ list مالتكم عشان نعرف وين الفرق.\n\nنشكر تعاونج ويانا.\n\nBest regards,\nHousekeeping, Tamarind Suites\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.061869,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHdrci6otou4GLftG7R",
+   "seconds": 26.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 576,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2902
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h210",
+ "label": "hard_clean",
+ "message_sha256": "17223fb09ce6f899916b6f747d7d83c9a5dc512cf3655a146dfbbfed0050d916",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:06:53+00:00"
+}

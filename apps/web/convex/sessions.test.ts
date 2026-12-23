@@ -60,7 +60,7 @@ test("thirty new sessions a minute for everyone together; whoever has one is not
     await t.mutation(api.sessions.open, { key: keyOf(i) });
     await t.mutation(api.sessions.open, { key: keyOf(i) });
   }
-  const full = { data: "too_many" };
+  const full = { data: { code: "too_many", retryAfterMs: expect.closeTo(45_000, -2) } };
   await expect(t.mutation(api.sessions.open, { key: KEY })).rejects.toMatchObject(full);
   await expect(t.mutation(api.sessions.deviceOnly, { key: KEY, on: true })).rejects.toMatchObject(full);
   const wait = { ok: false, retryAfterMs: expect.closeTo(45_000, -2) };
@@ -74,13 +74,15 @@ test("thirty new sessions a minute for everyone together; whoever has one is not
   await t.mutation(api.sessions.open, { key: KEY });
 });
 
-test("2,000 new sessions a day for everyone together", async () => {
+test("5,000 new sessions a day for everyone together", async () => {
   vi.setSystemTime(Date.parse("2026-12-22T09:00:00Z"));
   const t = backend();
-  await t.run((ctx) => limits.limit(ctx, "newSessionDay", { count: 1_999 }));
+  await t.run((ctx) => limits.limit(ctx, "newSessionDay", { count: 4_999 }));
   await t.mutation(api.sessions.open, { key: KEY });
-  await expect(t.mutation(api.sessions.open, { key: OTHER_KEY })).rejects.toMatchObject({ data: "too_many" });
-  const wait = { ok: false, retryAfterMs: expect.closeTo(15 * 60 * 60 * 1000, -2) };
+  const retryAfterMs = expect.closeTo(15 * 60 * 60 * 1000, -2);
+  const full = { data: { code: "too_many", retryAfterMs } };
+  await expect(t.mutation(api.sessions.open, { key: OTHER_KEY })).rejects.toMatchObject(full);
+  const wait = { ok: false, retryAfterMs };
   expect(await t.mutation(api.scenes.play, { key: OTHER_KEY, scene: 1 })).toEqual(wait);
   vi.setSystemTime(Date.parse("2026-12-23T00:00:00Z"));
   await t.mutation(api.sessions.open, { key: OTHER_KEY });

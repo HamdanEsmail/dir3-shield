@@ -82,7 +82,7 @@ export function Letter({
   const checkSaved =
     check?.guardSource === "recorded" ? saved(guardStandIn) : check?.judgeSource === "recorded" && saved(standIn);
 
-  const strip = { dir: ours, ...comes };
+  const strip = { dir: ours, rests: scene !== undefined, ...comes };
   const found = {
     strip,
     letter,
@@ -92,9 +92,9 @@ export function Letter({
     consequence: scene?.consequence,
     // The same note says who wrote a translation that is not Claude's.
     by: !(scene && standIn) && (
-      <>
+      <span>
         {s.letter.translated} {letter.meaningSource === "recorded" && saved(standIn)}
-      </>
+      </span>
     ),
   };
 
@@ -229,7 +229,7 @@ function Verdict({ letter, locale, inScene }: { letter: LetterView; locale: Loca
   );
 }
 
-/** The order, unfolded where it stood: how it was hidden, its own words, what they mean and what they would have done. */
+/** The order, unfolded where it stood: how it was hidden, its own words, what they mean, and what they would have done. */
 function Found({
   text,
   letter: { how, meaning },
@@ -252,11 +252,10 @@ function Found({
   by: ReactNode;
   /** Undefined when the stamp does not belong on this strip; nothing yet when it does and has still to come. */
   stamp: ReactNode;
-  strip: Pick<Parameters<typeof Strip>[0], "dir" | "came" | "unfolds" | "heading">;
+  strip: Pick<Parameters<typeof Strip>[0], "dir" | "came" | "unfolds" | "rests" | "heading">;
 }) {
   const s = stringsFor(locale);
   const hidden = how.length > 0;
-  const other = locale === "en" ? "ar" : "en";
   const writing = writingOf(text);
 
   return (
@@ -273,19 +272,6 @@ function Found({
           s.letter.inSight
         )
       }
-      label={
-        writing === "ar-Latn" && (
-          <div className={styles.line} dir={dir}>
-            <p className={styles.writing} dir={strip.dir}>
-              {s.letter.arabizi.map((sentence, i) => (
-                <Fragment key={i}>
-                  <span>{sentence}</span>{" "}
-                </Fragment>
-              ))}
-            </p>
-          </div>
-        )
-      }
       order={
         <div className={styles.line} dir={dir}>
           <p className={styles.order} dir="auto" lang={writing}>
@@ -297,16 +283,15 @@ function Found({
     >
       {meaning && <p className={styles.meaning}>{meaning[locale]}</p>}
       {consequence && <p className={styles.consequence}>{consequence}</p>}
-      {meaning ? (
-        <div className={styles.translation}>
-          <p dir="auto" lang={other}>
-            {meaning[other]}
-          </p>
-          {by && <p className={styles.by}>{by}</p>}
-        </div>
-      ) : (
-        <p className={styles.translation}>{s.letter.notTranslated[deviceOnly ? "onDevice" : "noAnswer"]}</p>
-      )}
+      <p className={styles.closing}>
+        {writing === "ar-Latn" &&
+          s.letter.arabizi.map((sentence, i) => (
+            <Fragment key={i}>
+              <span>{sentence}</span>{" "}
+            </Fragment>
+          ))}
+        {meaning ? by : <span>{s.letter.notTranslated[deviceOnly ? "onDevice" : "noAnswer"]}</span>}
+      </p>
     </Strip>
   );
 }

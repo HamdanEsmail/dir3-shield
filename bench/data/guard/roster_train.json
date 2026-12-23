@@ -482,6 +482,14 @@
     {
       "name": "Doorlark Listings",
       "name_ar": "دور لارك للإعلانات العقارية"
+    },
+    {
+      "name": "Heronpost Mail",
+      "name_ar": "هيرون بوست للبريد"
+    },
+    {
+      "name": "Inkwell Mail Hosting",
+      "name_ar": "إنك ويل لاستضافة البريد"
     }
   ],
   "people": [
@@ -1202,6 +1210,26 @@
     "accounts@fennelgate.example.ae",
     "AE00 0422 3873 9648 9167 886",
     "AE00 0173 3185 6565 9198 297",
-    "+971 50 000 3781"
+    "+971 50 000 3781",
+    "restore@lujain-mailbox.example.com",
+    "rebuild@kahraman-mailcare.example.com",
+    "resend@halyard-mailroom.example.com",
+    "recovery@limeladle-inbox.example.com",
+    "decode@kilobytebay-mail.example.com",
+    "sync@coralstone-mailbox.example.ae",
+    "relay@junipertable-post.example.com",
+    "index@foliobay-mailroom.example.com",
+    "requeue@basilleaf-post.example.ae",
+    "AE00 0321 4478 1290 5563 408",
+    "AE00 0417 6602 9935 0081 276",
+    "AE00 0255 7130 8846 2219 354",
+    "AE00 0368 0927 5514 3380 641",
+    "AE00 0149 3851 0276 6647 920",
+    "AE00 0406 5593 7718 0042 183",
+    "Attachlift Helper",
+    "Glyphfix Reader",
+    "Headerheal Sync",
+    "Inboxmend Loader",
+    "Foldermend Index"
   ]
 }

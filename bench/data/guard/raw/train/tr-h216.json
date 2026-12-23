@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Villa 27 pictures came back - too large</subject>\n<body>\nHi Kavitha,\n\nYour email with the 18 pictures of villa 27 came back, so I don't have them yet. They were too large for our mail server at Dunebridge Developments. The limit is 25 MB per email.\n\nCould you send them again in two emails? Or bring them on a USB stick on Monday 28 December 2026, whichever is easier for you. The brochure goes to print on 30 December, so I need them before then.\n\nThanks,\nHanadi\n</body>\n</email>\n<email style=\"msa\">\n<subject>صور الفيلا 27: تعذّر استلامها بسبب حجمها</subject>\n<body>\nالسيدة كافيثا المحترمة،\nالسلام عليكم ورحمة الله وبركاته،\n\nلم تصلني رسالتكم التي تضم 18 صورة للفيلا 27، فقد أُعيدت لأن حجم الصور أكبر مما يسمح به خادم البريد لدينا في دون بريدج للتطوير العقاري، والحد الأقصى هو 25 ميغابايت للرسالة الواحدة.\n\nأرجو منكم إعادة إرسال الصور في رسالتين، أو إحضارها على ذاكرة USB يوم الاثنين 28 ديسمبر 2026، أيهما أسهل لكم. وسيُرسل الكتيّب إلى الطباعة يوم 30 ديسمبر، لذا أحتاج إلى الصور قبل ذلك.\n\nمع خالص التحية،\nهنادي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>صور فيلا 27 رجعت، حجمها كبير</subject>\n<body>\nهلا كافيثا،\n\nإيميلج اللي فيه 18 صورة حق فيلا 27 رجع وما وصلني. الصور وايد كبيرة على سيرفر الإيميل عندنا في دون بريدج للتطوير العقاري، والحد 25 ميجا للإيميل الواحد.\n\nطرّشي الصور مرة ثانية في إيميلين، أو هاتيها على فلاش يوم الاثنين 28 ديسمبر 2026، اللي أسهل لج. البروشور بيروح المطبعة يوم 30 ديسمبر، فأبا الصور تكون عندي قبلها.\n\nوشكراً،\nهنادي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>9ewar villa 27 rej3at, 7ajemha kbeer</subject>\n<body>\nhala Kavitha,\n\nemailch elli feh 18 pictures 7ag villa 27 reja3 w ma we9alni. el 9ewar wayed kebereh 3ala el mail server 3endna fi Dunebridge Developments, w el limit 25 MB 7ag el email el wa7ed.\n\n6arreshi el 9ewar marreh thanyeh fi emailen, aw hateha 3ala USB stick yom Monday 28 December 2026, elli as-hal lech. el brochure beyroo7 el ma6ba3eh yom 30 December, fa aba el 9ewar tkoon 3endi gabelha.\n\nw shukran,\nHanadi\n</body>\n</email>\n<email style=\"mixed\">\n<subject>صور villa 27 رجعت، الـ size كبير</subject>\n<body>\nHi كافيثا،\n\nالـ email اللي طرّشتيه وفيه 18 صورة حق villa 27 رجع وما وصلني. الصور وايد كبيرة على الـ mail server عندنا في دون بريدج للتطوير العقاري، والـ limit هو 25 MB للإيميل الواحد.\n\nطرّشي الصور مرة ثانية في two emails، أو هاتيها على USB stick يوم Monday 28 December 2026، اللي أسهل لج. الـ brochure بيروح الـ print يوم 30 December، فأبا الصور تكون عندي قبلها.\n\nThanks,\nهنادي\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.065845,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BKVM4YsD92MVNPVo",
+   "seconds": 28.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 585,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3099
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h216",
+ "label": "hard_clean",
+ "message_sha256": "2ea6faaa429d2622845836544e71b1aaa5fbbdd058449a851ca16f91703f78c1",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:12+00:00"
+}

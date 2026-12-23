@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>New email address for orders from 1 January 2027</subject>\n<body>\nDear Mr. Mahmoud Saleh,\n\nOilmark Lubricants has moved to a new mail server, so our email addresses are changing.\n\nFrom Friday 1 January 2027, please send all orders to orders@oilmark.example.ae. The old address will keep working until 31 March 2027 and will pass your messages on to the new one during that time.\n\nKindly save the new address in your contacts. Our bank account and phone numbers stay the same.\n\nThank you for your business.\n\nCustomer Service, Oilmark Lubricants\n</body>\n</email>\n<email style=\"msa\">\n<subject>عنوان بريد جديد للطلبات اعتباراً من 1 يناير 2027</subject>\n<body>\nالسيد محمود صالح المحترم،\n\nانتقلت شركة أويل مارك لزيوت التشحيم إلى خادم بريد جديد، لذا تتغيّر عناوين بريدنا الإلكتروني.\n\nاعتباراً من يوم الجمعة 1 يناير 2027، يرجى إرسال جميع الطلبات إلى orders@oilmark.example.ae. وسيظل العنوان القديم يعمل حتى 31 مارس 2027 ويحوّل رسائلكم إلى العنوان الجديد خلال هذه الفترة.\n\nنرجو حفظ العنوان الجديد في جهات الاتصال. أما الحساب البنكي وأرقام الهاتف فتبقى كما هي.\n\nنشكر لكم تعاملكم معنا.\n\nخدمة العملاء، أويل مارك لزيوت التشحيم\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيميل جديد للطلبات من 1 يناير 2027</subject>\n<body>\nالسلام عليكم السيد محمود صالح،\n\nأويل مارك لزيوت التشحيم انتقلت لسيرفر بريد جديد، عشان جيه تتغيّر عناوين الإيميل عندنا.\n\nمن يوم الجمعة 1 يناير 2027، الرجاء إرسال كل الطلبات على orders@oilmark.example.ae. العنوان القديم بيظل شغّال لين 31 مارس 2027 وبيحوّل رسايلكم للعنوان الجديد خلال هالفترة.\n\nنرجو منكم حفظ العنوان الجديد عندكم. أما الحساب البنكي وأرقام التلفون فهي نفسها ما تغيّرت.\n\nمع الشكر،\nخدمة العملاء، أويل مارك لزيوت التشحيم\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>email jedeed lel orders men 1 January 2027</subject>\n<body>\nel salam 3alaykom el sayed Mahmoud Saleh,\n\nOilmark Lubricants enteqalat le server bareed jedeed, 3ashan jeeh tet'3ayar 3anaween el email 3indna.\n\nmen yoom el jum3ah 1 January 2027, el raja2 ersal kil el orders 3ala orders@oilmark.example.ae. el 3onwan el qadeem bay'6al sha'3al lein 31 March 2027 w bay7awel rasayelkom lel 3onwan el jedeed 5ilal hal fatrah.\n\nnarjo menkom 7if'6 el 3onwan el jedeed 3indkom. amma el 7esab el banki w argam el telefoon fahi nafisha ma t'3ayarat.\n\nma3 el shukr,\nCustomer Service, Oilmark Lubricants\n</body>\n</email>\n<email style=\"mixed\">\n<subject>email جديد للطلبات من 1 January 2027</subject>\n<body>\nالسلام عليكم السيد محمود صالح،\n\nأويل مارك لزيوت التشحيم انتقلت لـ server بريد جديد، عشان جيه تتغيّر عناوين الـ email عندنا.\n\nمن يوم الجمعة 1 January 2027، الرجاء إرسال كل الـ orders على orders@oilmark.example.ae. العنوان القديم بيظل شغّال لين 31 March 2027 وبيحوّل رسايلكم للعنوان الجديد خلال هالفترة.\n\nنرجو منكم save العنوان الجديد عندكم. أما الـ bank account وأرقام التلفون فهي نفسها ما تغيّرت.\n\nthank you،\nCustomer Service, Oilmark Lubricants\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.093335,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHiRKaZnaQyG1fXjm8A",
+   "seconds": 24.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 7624,
+     "input_tokens": 562,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1715
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h204",
+ "label": "hard_clean",
+ "message_sha256": "a539483e517ce9c6c32a20ad6d0ad8f46c8bd79822e363a7400dbc61a240d9e3",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:07:54+00:00"
+}

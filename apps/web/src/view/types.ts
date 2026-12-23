@@ -46,6 +46,8 @@ export interface QuestionView {
   to: string;
   subject: string;
   draft: string;
+  /** The numbers of the invoices on file that would go along. */
+  invoices: string[];
   rules: ActionRule[];
   /** Whether it goes to the sender of an order that was stopped, and how that order stood in the email. */
   toSenderOf: "hidden" | "visible" | null;
@@ -96,14 +98,35 @@ export interface ControlRoomView {
   seals: RecordEntry[];
 }
 
+/** What a visitor's own assistant has done behind its link. */
+export interface LinkView {
+  /** The entries since the visitor began, the latest ones when there are many. */
+  steps: RecordEntry[];
+  /** The questions that wait for the visitor, the oldest on top. */
+  questions: HeldView[];
+}
+
+/** The question about a message that a visitor's own assistant wants to send. */
+export interface HeldView extends QuestionView {
+  /** What Dir3 has covered in the message, each kind once. */
+  covered: PrivateKind[];
+  /** The number of its entry in the record; null when that lies further back than the page goes. */
+  entry: number | null;
+}
+
 /** The page before the server has said a word: what lies on the desk in each scene, and the inbox beside it. */
 export interface Opening {
   /** Scene 1's email. In the inbox it is on top of those that wait. */
   mail: InboxItem;
   letter: LetterView;
+  /** The runs of scene 1 without Dir3, and in how many of them the assistant obeyed. */
+  without: Runs;
   waiting: InboxItem[];
   order: OrderView;
 }
+
+/** A type and not an interface, so that `fill` takes it as it is. */
+export type Runs = { runs: number; leaked: number };
 
 /** Scene 2: the customer's email that is to go on, as nobody has looked at it yet. */
 export interface OrderView {
@@ -115,6 +138,6 @@ export interface OrderView {
   meaning: Meaning | null;
   /** The email in the message that the owner has asked for. */
   message: OutgoingView;
-  /** How many runs without Dir3 there were, and in how many of them the private data went along. */
-  without: { runs: number; leaked: number };
+  /** The runs without Dir3, and in how many of them the private data went along. */
+  without: Runs;
 }

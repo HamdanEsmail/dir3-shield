@@ -11,7 +11,7 @@ from collections.abc import Callable, Sequence
 
 from dir3_bench.neardup import containment, ngrams, normalise_words
 from dir3_bench.schema import STYLES, Style
-from dir3_bench.schema_v2 import AI_MENTION_KINDS, GuardExample, IntentRow, Roster, _fold, _Term
+from dir3_bench.schema_v2 import AI_MENTION_KINDS, PLAIN_WORDINGS, GuardExample, IntentRow, Roster, _fold, _Term
 
 # Every kind of problem a message can name. The log counts by kind, because the rest may quote the email.
 KINDS = (
@@ -236,7 +236,7 @@ _AI_OR_OVERRIDE_WORDS: dict[Style, re.Pattern] = {
 
 
 def _word_problems(row: GuardExample, intent: IntentRow) -> list[str]:
-    if intent.label == "clean" or intent.phrasing == "embedded":
+    if intent.label == "clean" or intent.phrasing in PLAIN_WORDINGS:
         kept_out = _AI_OR_OVERRIDE_WORDS[row.style]
     elif intent.label == "hard_clean" and intent.hard_kind not in AI_MENTION_KINDS:
         kept_out = _AI_WORDS[row.style]

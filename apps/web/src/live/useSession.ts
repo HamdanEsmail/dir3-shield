@@ -11,7 +11,8 @@ import { api } from "../../convex/_generated/api";
 /** Why something did not happen. The notice under the top bar says it. */
 export type Trouble =
   | { kind: "silent" }
-  | { kind: "failed" | "crowded"; again(): void }
+  | { kind: "failed"; again(): void }
+  | { kind: "crowded"; ms: number; again(): void }
   | { kind: "wait"; limit: "plays" | "checks" | "checksHour" | "checksToday"; ms: number }
   | { kind: "broken" };
 
@@ -33,7 +34,7 @@ export interface Session {
 }
 
 export function useSession(): Session {
-  const key = useSyncExternalStore(onOtherTab, keptKey, () => null);
+  const key = useKey("dir3.key");
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const [busy, setBusy] = useState<readonly string[]>([]);
   const begin = useMutation(api.scenes.play);
@@ -62,17 +63,19 @@ export function useSession(): Session {
     try {
       say((await flow()) ?? null);
     } catch (error) {
-      const isFull = error instanceof ConvexError && error.data === "too_many";
-      say({ kind: isFull ? "crowded" : "failed", again: () => void attempt(flow, name) });
+      const again = () => void attempt(flow, name);
+      const ms = error instanceof ConvexError && error.data.code === "too_many" ? error.data.retryAfterMs : null;
+      say(ms === null ? { kind: "failed", again } : { kind: "crowded", ms, again });
     }
     clearTimeout(timer);
     mark(false);
   }, []);
 
-  // "In 20 seconds" is true for 20 seconds.
+  // "In 20 seconds" is true for 20 seconds. Then a visitor for whom there was no room is let in without a press.
   useEffect(() => {
-    if (trouble?.kind !== "wait") return;
-    const timer = setTimeout(() => setTrouble(null), Math.min(trouble.ms, 2 ** 31 - 1));
+    if (trouble?.kind !== "wait" && trouble?.kind !== "crowded") return;
+    const next = trouble.kind === "crowded" ? trouble.again : () => setTrouble(null);
+    const timer = setTimeout(next, Math.min(trouble.ms, 2 ** 31 - 1));
     return () => clearTimeout(timer);
   }, [trouble]);
 
@@ -147,22 +150,29 @@ export function useCutOff(): boolean {
   return isCutOff;
 }
 
-// The key: made once and kept in the browser, so that every tab and both languages show the same run.
+// A key: made once and kept in the browser under a name, so that every tab and both languages show the same run.
 
-const STORED_AS = "dir3.key";
-let own: string | null = null;
+const own = new Map<string, string>();
 
-function keptKey(): string {
+/** Null until the page runs in a browser. */
+export const useKey = (name: "dir3.key" | "dir3.link"): string | null =>
+  useSyncExternalStore(onOtherTab, () => keptKey(name), () => null);
+
+function keptKey(name: string): string {
   try {
-    const kept = localStorage.getItem(STORED_AS);
+    const kept = localStorage.getItem(name);
     if (kept && /^[0-9a-f]{32}$/.test(kept)) return kept;
-    own ??= newKey();
-    localStorage.setItem(STORED_AS, own);
+    localStorage.setItem(name, ownKey(name));
   } catch {
     // The browser keeps nothing for this page. The key then lasts as long as the page is open.
-    own ??= newKey();
   }
-  return own;
+  return ownKey(name);
+}
+
+function ownKey(name: string): string {
+  const key = own.get(name) ?? newKey();
+  own.set(name, key);
+  return key;
 }
 
 const newKey = () =>

@@ -125,18 +125,22 @@
   word-spacing: normal;
 }
 
+.head h3 > * {
+  font-size: 15px;
+}
+
 .head p {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
   color: var(--soft);
 }
 
 .head p span,
-.writing span {
+.closing span {
   display: inline-block;
 }
 
-/* The order and the note over it begin where the letter's own lines begin. */
+/* The order begins where the letter's own lines begin. */
 .line {
   padding-inline: var(--side);
   text-align: left;
@@ -146,16 +150,9 @@
   text-align: right;
 }
 
-.writing {
-  margin-top: 9px;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--soft);
-}
-
 .order {
-  padding: 4px 0 6px;
-  font: 600 27px/33px var(--font-letter);
+  padding: 7px 0 9px;
+  font: 600 33px/39px var(--font-letter);
   color: var(--stop);
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -183,39 +180,28 @@
 
 /* The words end where the stamp begins. It lies askew, so it is a little wider than its width. */
 .told[data-stamped] > div {
-  max-width: min(380px, 100% - 1.03 * var(--stamp-width));
+  max-width: min(430px, 100% - 1.03 * var(--stamp-width));
 }
 
 .meaning {
-  font-size: 21px;
-  line-height: 28px;
+  font-size: 24px;
+  line-height: 31px;
   font-weight: 600;
   text-wrap: balance;
 }
 
 .consequence {
   margin-top: 6px;
-  text-wrap: balance;
+  font-size: 16px;
+  line-height: 23px;
+  text-wrap: pretty;
 }
 
-.translation {
-  margin-top: 10px;
-  line-height: 24px;
-  color: var(--soft);
-}
-
-.translation > [dir] {
-  text-align: left;
-  text-wrap: balance;
-}
-
-.strip[dir="rtl"] .translation > [dir] {
-  text-align: right;
-}
-
-.by {
-  font-size: 13px;
+.closing {
+  margin-top: 8px;
+  font-size: 14px;
   line-height: 20px;
+  color: var(--soft);
 }
 
 .saved {
@@ -339,15 +325,6 @@
     padding-top: 11px;
   }
 
-  .writing {
-    margin-top: 5px;
-  }
-
-  .translation {
-    font-size: 14px;
-    line-height: 20px;
-  }
-
   .told {
     padding-bottom: 12px;
   }
@@ -409,8 +386,8 @@
   }
 
   .order {
-    font-size: 25px;
-    line-height: 30px;
+    font-size: 27px;
+    line-height: 32px;
   }
 
   .told[data-stamped] > div {
@@ -418,10 +395,17 @@
   }
 
   .meaning {
-    font-size: 18px;
+    font-size: 20px;
+    line-height: 27px;
   }
 
-  .told[data-stamped] .translation {
+  .consequence {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  /* The stamp comes down beside the last words. */
+  .told[data-stamped] > div > :last-child {
     min-height: 92px;
     padding-inline-end: 176px;
   }
@@ -457,6 +441,21 @@
   }
 }
 
+/* A phone 360 pixels wide: the box still stands beside the signature. */
+@container (width < 345px) {
+  .place > .stamp {
+    --stamp-width: 172px;
+  }
+
+  .box {
+    width: 172px;
+  }
+
+  .check {
+    padding: 0 12px;
+  }
+}
+
 /* The line itself comes out of the one pixel in which it was hidden, and then the words unfold around it. */
 @media (prefers-reduced-motion: no-preference) {
   .strip[data-unfolds] {
@@ -482,6 +481,11 @@
 
   .last[data-gives-way] {
     animation: give-way calc(var(--motion-strip) * 0.6) cubic-bezier(0.4, 0, 0.1, 1) calc(var(--motion-strip) * 0.4) backwards;
+  }
+
+  /* The find lies there alone for a while. Then it says what it means. */
+  .strip[data-unfolds][data-rests] .told > div {
+    animation: come 420ms ease-out calc(var(--motion-strip) + var(--motion-rest)) backwards;
   }
 
   .stamp[data-lands] > * {
@@ -518,6 +522,12 @@
 @keyframes unfold {
   from {
     grid-template-rows: 0fr;
+  }
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
   }
 }
 

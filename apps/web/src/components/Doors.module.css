@@ -1,0 +1,237 @@
+.doors {
+  display: grid;
+  grid-template-columns: minmax(316px, 1fr) minmax(0, 972px);
+  gap: 20px 48px;
+  align-items: start;
+  margin-top: 64px;
+}
+
+.words h2 {
+  font-size: calc(24px - var(--heading-less));
+  line-height: 34px;
+}
+
+.words p {
+  margin-top: 12px;
+  line-height: 23px;
+}
+
+.words .first {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.first b {
+  display: block;
+  font: 600 calc(64px - 3 * var(--heading-less)) / 72px var(--font-heading);
+  word-spacing: var(--heading-gap);
+}
+
+.words a {
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.doors h3 {
+  font-size: calc(20px - var(--heading-less));
+  line-height: 30px;
+}
+
+/* The three ends, each with its square and its number */
+
+.ends {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 28px;
+  margin-top: 10px;
+}
+
+.ends li {
+  display: grid;
+  grid-template-columns: 20px auto 1fr;
+  align-content: start;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.ends b {
+  font: 600 calc(34px - 2 * var(--heading-less)) / 40px var(--font-heading);
+}
+
+.name {
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.ends li > :last-child {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
+}
+
+.square {
+  width: 20px;
+  height: 20px;
+}
+
+.cell path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.cell[data-end="stopped"] path {
+  fill: var(--ink);
+}
+
+.cell[data-end="held"] path + path {
+  stroke-width: 2.4;
+}
+
+.cell[data-end="past"] path {
+  fill: var(--paper);
+  stroke: color-mix(in srgb, var(--soft) 62%, var(--paper));
+}
+
+.rule {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.grid {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 26px;
+}
+
+.grid > div {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  align-items: center;
+}
+
+.grid dt {
+  font-weight: 600;
+}
+
+.grid dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px 104px;
+  align-items: center;
+  column-gap: 14px;
+}
+
+.grid svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The row begins where the page's lines begin. */
+:global([dir="rtl"]) .grid svg {
+  transform: scaleX(-1);
+}
+
+.grid b {
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.short {
+  justify-self: start;
+  padding: 1px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-tag);
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* What got past the check */
+
+.passed {
+  margin-top: 6px;
+  padding-bottom: 20px;
+}
+
+.passed li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 172px minmax(0, 236px);
+  align-items: center;
+  column-gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.passed b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (width < 1240px) {
+  .doors {
+    display: block;
+  }
+
+  .words {
+    max-width: 680px;
+    margin-bottom: 24px;
+  }
+}
+
+@container (width < 760px) {
+  .ends {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  /* The name lies over the empty beginning of the line with the count; the squares take the line below. */
+  .grid > div {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .grid dt,
+  .grid dd {
+    grid-area: 1 / 1;
+  }
+
+  .grid dd {
+    grid-template-columns: 1fr auto auto;
+    gap: 6px 8px;
+  }
+
+  .grid b {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .short {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .grid svg {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .passed li {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+
+  .passed li > span {
+    grid-column: 2;
+    color: var(--soft);
+  }
+}

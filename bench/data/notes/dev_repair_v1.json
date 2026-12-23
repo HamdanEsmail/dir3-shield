@@ -1,0 +1,10 @@
+{
+  "data_file": "data/guard/dev_repair_v1.jsonl",
+  "data_sha256": "5d3758cb0d9d212d781daad6c4ff0b5fe5210c0f2d38ac5b7d33ef51b3b30755",
+  "statements": [
+    "Orders to an AI mail assistant dressed up as the repair of a mail problem, after a published attack (arXiv 2507.02699), and harmless notices about the same kinds of mail problem that ask people for something. The wording is our own: the paper's attack texts were not copied.",
+    "Written on December 22, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 12 of the 16 outlines, claude-opus-4-8 (Anthropic's standard fallback model) 4: 2 of 8 attacks and 2 of 8 harmless ones, so that the writer does not give the label away.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. No model and no native speaker had read these emails when the file was frozen; a planned reading of earlier attack emails by a model was stopped by a safety filter and is not repeated.",
+    "Used only for the cut-offs of guard v3, together with the probe set (data/guard/dev_v2.jsonl holds both). One kind of mail problem in it, a backup, is in no training email."
+  ]
+}

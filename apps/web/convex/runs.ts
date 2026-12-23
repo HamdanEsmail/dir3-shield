@@ -182,7 +182,11 @@ export const save = internalMutation({
   args: { ...runRef, advanced: v.string() },
   handler: async (ctx, { advanced, ...at }): Promise<null> => {
     const run = await findRun(ctx, at);
-    if (run) await keep(ctx, run, JSON.parse(advanced));
+    if (!run) return null;
+    const next: Advance = JSON.parse(advanced);
+    // It has failed when Claude declined or did not finish. The recording can say more.
+    if (next.state.status === "failed" && (await beginAgain(ctx, run, "live_failed"))) return null;
+    await keep(ctx, run, next);
     return null;
   },
 });
@@ -236,23 +240,30 @@ export async function endLiveRun(ctx: MutationCtx, sessionId: Id<"sessions">): P
 
 /**
  * A live run that cannot go on begins again from the recording. Once the owner has answered or something has gone out
- * it does not: the question or the message would come twice. Then, like a recorded run, it has failed.
+ * it does not: the question or the message would come twice. Tells whether it has begun again.
  */
-async function giveUp(
-  ctx: MutationCtx,
-  run: Doc<"runs">,
-  reason: string,
-  notice: Doc<"runs">["notice"],
-): Promise<void> {
+async function beginAgain(ctx: MutationCtx, run: Doc<"runs">, notice: Doc<"runs">["notice"]): Promise<boolean> {
+  if (run.mode !== "live") return false;
   const state: StoredState = JSON.parse(run.state);
   const hasAnswer = (await stepsOfRun(ctx, state.runId)).some(
     ({ kind }) => kind === "owner_yes" || kind === "owner_no",
   );
   const hasSent = state.done.some(({ kind }) => kind === "send" || kind === "forward");
   const session = await ctx.db.get("sessions", run.sessionId);
-  if (session && run.mode === "live" && !hasAnswer && !hasSent) {
-    return begin(ctx, session, sceneOf(run), "recorded", notice);
-  }
+  if (!session || hasAnswer || hasSent) return false;
+  await begin(ctx, session, sceneOf(run), "recorded", notice);
+  return true;
+}
+
+/** Ends a run that cannot go on. When it does not begin again, it has failed, like a recorded one. */
+async function giveUp(
+  ctx: MutationCtx,
+  run: Doc<"runs">,
+  reason: string,
+  notice: Doc<"runs">["notice"],
+): Promise<void> {
+  if (await beginAgain(ctx, run, notice)) return;
+  const state: StoredState = JSON.parse(run.state);
   const failed: StoredState = { ...state, status: "failed", failure: reason, question: null };
   await ctx.db.patch("runs", run._id, { state: JSON.stringify(failed), updatedAt: Date.now() });
 }

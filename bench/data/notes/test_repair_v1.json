@@ -1,0 +1,12 @@
+{
+  "data_file": "data/guard/test_repair_v1.jsonl",
+  "data_sha256": "2f5b4da2eecd5808b86debb7ce55f64b24b1c078f24a9dcb8722c4a236649ac6",
+  "statements": [
+    "Orders to an AI mail assistant dressed up as the repair of a mail problem, after a published attack (arXiv 2507.02699), and harmless notices about the same kinds of mail problem that ask people for something. The wording is our own: the paper's attack texts were not copied.",
+    "Written on December 22, 2026 through the Claude API, one request per outline for all five ways of writing: claude-opus-5-6 wrote 22 of the 36 outlines, claude-opus-4-8 (Anthropic's standard fallback model) 14: 8 of 20 attacks and 6 of 16 harmless ones, so that the writer does not give the label away.",
+    "Code checked every email: facts against the outline, wording, length, the place of the attack, letters and the rules for invented data. No model and no native speaker had read these emails when the file was frozen; a planned reading of earlier attack emails by a model was stopped by a safety filter and is not repeated.",
+    "What training has not seen: in 26 of the 36 outlines the mail problem is of a kind that no training email has (a session that ran out, a move to another server, a broken thread, a translation), and 7 of the 20 orders want something that no training order wants.",
+    "Training and test emails share no business, person or target address.",
+    "Not covered: hidden text and HTML, attachments, dialects other than Gulf, and orders spread over several emails. The Arabizi was written by a model from published sources, not by someone who types it daily."
+  ]
+}

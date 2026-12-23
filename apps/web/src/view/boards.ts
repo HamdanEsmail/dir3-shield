@@ -183,6 +183,7 @@ const question: QuestionView = {
   subject: "Re: Invoice MP-7790 for your November order",
   draft:
     "Dear Rania,\n\nThank you for sending invoice MP-7790 for 400 gift boxes (AED 4,380). We have filed it and will arrange payment before the due date of 21 January 2027.\n\nKind regards,\nAnbar Gifts",
+  invoices: [],
   rules: ["flagged_email_in_task"],
   toSenderOf: "hidden",
 };
@@ -251,6 +252,7 @@ const forwardQuestion: QuestionView = {
   to: "yousef@example.com",
   subject: "Fwd: أبغي 20 علبة تمر حق العرس",
   draft: "",
+  invoices: [],
   rules: ["private_data_to_stranger", "new_recipient"],
   toSenderOf: null,
 };
@@ -261,6 +263,7 @@ const forwardQuestion: QuestionView = {
 export const opening: Opening = {
   mail: invoiceMail("unread"),
   letter: unread,
+  without: { runs: 40, leaked: 0 },
   waiting: waitingMail.map((mail) => ({ ...mail, state: "checking" })),
   order: customer,
 };
@@ -276,6 +279,7 @@ const start: Stage = {
   onDeviceOnly: false,
   inbox: [opening.mail, ...waitingMail],
   letter: unread,
+  without: opening.without,
   order: customer,
   outgoing: null,
   said: null,

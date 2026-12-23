@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCopy } from "@/live/useCopy";
 import { useRecord, useSession } from "@/live/useSession";
 import { type Locale, fill, stringsFor } from "@/strings";
 import { type Link, type Names, aboutOf, chainOf, oldEntry } from "@/view/chain";
@@ -155,18 +156,9 @@ function Entry({
 
 /** The slip to note the last seal from: whoever seals a changed record again ends in another one. */
 function LastSeal({ kept, now, locale }: { kept: string | undefined; now: string | undefined; locale: Locale }) {
-  const s = stringsFor(locale).recordPage;
+  const { page, recordPage: s } = stringsFor(locale);
   const title = useId();
-  // Which seal was to be copied: after another entry the last one is another.
-  const [copy, setCopy] = useState<{ hash: string; came: "copied" | "byHand" } | null>(null);
-  const copyIt = async (hash: string) => {
-    try {
-      await navigator.clipboard.writeText(hash);
-      setCopy({ hash, came: "copied" });
-    } catch {
-      setCopy({ hash, came: "byHand" });
-    }
-  };
+  const { came, copy } = useCopy(kept);
 
   return (
     <div className={styles.slip} data-testid="last-seal">
@@ -175,10 +167,10 @@ function LastSeal({ kept, now, locale }: { kept: string | undefined; now: string
         <Characters hash={kept} />
         <div className={styles.either}>
           <div data-on={now === undefined || undefined} className={styles.copy}>
-            <button type="button" disabled={!kept} onClick={() => copyIt(kept!)}>
-              {s.copy}
+            <button type="button" disabled={!kept} onClick={copy}>
+              {page.copy}
             </button>
-            <p role="status">{copy && copy.hash === kept && s[copy.came]}</p>
+            <p role="status">{came && page[came]}</p>
           </div>
           <div data-on={now !== undefined || undefined}>
             <p>{s.lastNow}</p>

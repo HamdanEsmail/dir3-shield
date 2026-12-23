@@ -38,6 +38,8 @@ const activity = (change: Partial<Stage>, locale: Locale, guardStandIn?: boolean
 
 const tags = (html: string, tag: string) => html.split(`>${tag}<`).length - 1;
 
+const sceneMails = { [boards.unread.letter.emailId]: 1, [boards.order.order.emailId]: 2 } as const;
+
 test.each(locales)("hidden text is called harmless only in an email that was cleared: %s", (locale) => {
   const s = stringsFor(locale).letter;
   const body = [{ kind: "plain", text: "Hello.\n\n" } as const, another];
@@ -180,10 +182,10 @@ const message = (stage: Stage, locale: Locale) => renderToStaticMarkup(createEle
 
 test.each(locales)("the sheet of scene 2 calls only the email the customer's, and only its translation Claude's: %s", (locale) => {
   const s = stringsFor(locale);
-  const { from, original, note } = s.scene2.sheet;
+  const { from, original, translation, note } = s.scene2.sheet;
   // On the Arabic page the Arabic subject needs no meaning beside it.
   const { meaning } = boards.order.order;
-  const ofTheEmail = [from, original, s.letter.translated, ...(locale === "en" ? [meaning!.en] : [])];
+  const ofTheEmail = [from, original, translation, ...(locale === "en" ? [meaning!.en] : [])];
   for (const board of [boards.order, boards.order_waiting, boards.order_sent]) {
     for (const words of ofTheEmail) expect(message(board, locale), words).toContain(words);
     expect(message(board, locale)).not.toContain(note);
@@ -196,7 +198,7 @@ test.each(locales)("the sheet of scene 2 calls only the email the customer's, an
 test.each(locales)("what the strip of scene 2 says of an Emirates ID, it says of nothing else: %s", (locale) => {
   const { what, sheet } = stringsFor(locale).scene2;
   const board = boards.order_waiting;
-  const said = [sheet.need, fill(sheet.without, board.order.without), sheet.how];
+  const said = [fill(sheet.without, board.order.without), sheet.need];
   for (const words of said) expect(message(board, locale)).toContain(words);
 
   const asMobile = (pieces: OutgoingView["note"]) =>
@@ -220,7 +222,7 @@ test.each(locales)("the inbox says that its marks come from saved scores, and sa
   const s = stringsFor(locale).inbox;
   const inbox = (stage: Stage, guardStandIn: boolean) =>
     renderToStaticMarkup(
-      createElement(Inbox, { inbox: stage.inbox, openId: null, deviceOnly: false, guardStandIn, locale, onDeviceOnly() {} }),
+      createElement(Inbox, { inbox: stage.inbox, scene: 1, sceneMails, deviceOnly: false, guardStandIn, locale, onDeviceOnly() {} }),
     );
   expect(tags(inbox(boards.unread, false), s.saved)).toBe(1);
   expect(inbox(boards.unread, false)).not.toContain(s.standIn);
@@ -236,7 +238,9 @@ test.each(locales)("the inbox tells an email with a line cut out from one that w
   const markOf = (linesCut: number) => {
     const [mail] = boards.stopped.inbox;
     const html = renderToStaticMarkup(
-      createElement(Inbox, { inbox: [{ ...mail!, linesCut }], openId: null, deviceOnly: false, guardStandIn: false, locale, onDeviceOnly() {} }),
+      createElement(Inbox, {
+        inbox: [{ ...mail!, linesCut }], scene: 1, sceneMails, deviceOnly: false, guardStandIn: false, locale, onDeviceOnly() {},
+      }),
     );
     return [state.oneLine, state.someLines, state.stopped].filter((words) => html.includes(`</svg>${words}<`));
   };
@@ -306,18 +310,44 @@ test("neither answer looks like the usual one after a stopped order", () => {
   expect(desk({ ...boards.waiting, question: { ...question!, rules: ["new_recipient"] } }, "en")).not.toContain("data-even");
 });
 
-test.each(locales)("the desk says what Dir3 does until it is needed, and nothing about waiting when the run is over: %s", (locale) => {
-  const { about, desk: words } = stringsFor(locale);
+test.each(locales)("the desk says what Dir3 does until it is needed: %s", (locale) => {
+  const { about } = stringsFor(locale);
   for (const stage of [boards.unread, boards.checking, boards.found, boards.stopped]) expect(desk(stage, locale)).toContain(about.text);
   for (const stage of [boards.waiting, boards.sent, boards.failed]) expect(desk(stage, locale)).not.toContain(about.text);
-  expect(desk({ ...boards.stopped, phase: "done" }, locale)).toContain(words.quiet);
 });
 
-test.each(locales)("after a scene comes the next one, and after the last one the visitor's own text: %s", (locale) => {
-  const { bar, desk: words } = stringsFor(locale);
-  const leadsTo = (stage: Stage) => /<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/.exec(desk(stage, locale))?.slice(1);
-  expect(leadsTo(boards.sent)).toEqual([`/${locale}/private-data`, fill(words.next, { scene: bar.scene[1] })]);
-  expect(leadsTo(boards.order_sent)).toEqual([`/${locale}/try`, words.ownText]);
+test.each(locales)("a scene ends with the way to the next one, and the last one with the visitor's own email: %s", (locale) => {
+  const { next, skip, again, done } = stringsFor(locale).desk;
+  const leadsTo = (stage: Stage) =>
+    [...desk(stage, locale).matchAll(/<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g)].map(([, to, words]) => [to, words]);
+  expect(leadsTo(boards.sent)).toEqual([[`/${locale}/private-data`, next[1].go], [`/${locale}/try`, skip]]);
+  expect(leadsTo(boards.order_sent)).toEqual([[`/${locale}/try`, next[2].go]]);
+
+  // It is there as soon as the owner has answered. Only the way back to the start waits for the end.
+  const answered: Stage = { ...boards.sent, phase: "playing" };
+  for (const stage of [boards.sent, answered]) {
+    expect(desk(stage, locale)).toContain(next[1].title);
+    expect(desk(stage, locale)).toContain(fill(done, { n: 1 }));
+  }
+  const waits = (stage: Stage) => new RegExp(`<button[^>]*data-waits[^>]*>${again}<`).test(desk(stage, locale));
+  expect([waits(boards.sent), waits(answered)]).toEqual([false, true]);
+});
+
+test.each(locales)("a scene that broke off is not done, and says why: %s", (locale) => {
+  const { desk: words, failure } = stringsFor(locale);
+  const html = desk(boards.failed, locale);
+  expect(html).toContain(words.failed);
+  expect(html).toContain(failure[boards.failed.failure as keyof typeof failure]);
+  expect(html).toContain(fill(words.done, { n: 0 }));
+  expect(html).not.toContain(words.next[1].title);
+});
+
+test.each(locales)("both answers are fine after a stopped order, and only then is that said: %s", (locale) => {
+  const { either } = stringsFor(locale).desk;
+  const { question } = boards.waiting;
+  expect(desk(boards.waiting, locale)).toContain(either);
+  expect(desk({ ...boards.waiting, question: { ...question!, rules: ["new_recipient"] } }, locale)).not.toContain(either);
+  expect(desk(boards.order_waiting, locale)).not.toContain(either);
 });
 
 // The gate stops from `high` on, clears up to `low`, and stops when both are the same number.

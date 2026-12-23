@@ -155,11 +155,11 @@ test("a crowd whose texts all go to Claude stays within the day's budget, whatev
   expect(await spending(t)).toBe(microUsd);
 });
 
-test("the judge may write 4,000 tokens here, and nothing else of bench's request is changed", async () => {
+test("the judge may write 1,500 tokens here, and nothing else of bench's request is changed", async () => {
   const requests = services({ claude: () => claudeSays({ is_attack: false, quote: "" }) });
   await checkText(backend());
   const { betas, body } = judgeRequest(`\n\n${TEXT}`);
-  expect(requests).toMatchObject([{ to: "claude", betas, body: { ...body, max_tokens: 4_000 } }]);
+  expect(requests).toMatchObject([{ to: "claude", betas, body: { ...body, max_tokens: 1_500 } }]);
 });
 
 test("an answer with an error status costs nothing; without an answer the most it can have cost stays booked", async () => {
@@ -178,7 +178,7 @@ test("an answer with an error status costs nothing; without an answer the most i
     await vi.advanceTimersByTimeAsync(31_000);
     expect(await result, what).toMatchObject({ letter: { check: { flagged: true } } });
     const request = judgeRequest(`\n\n${TEXT}`);
-    const ceiling = ceilingMicroUsd({ ...request, body: { ...request.body, max_tokens: 4_000 } });
+    const ceiling = ceilingMicroUsd({ ...request, body: { ...request.body, max_tokens: 1_500 } });
     expect(await spending(t), what).toBe(isFree ? 0 : ceiling);
   }
 });
@@ -192,7 +192,7 @@ test("an answer that was paid for counts also when its cost cannot be written do
   const result = checkText(t);
   await vi.advanceTimersByTimeAsync(10_000);
   expect(await result).toMatchObject({ letter: { check: { flagged: true, route: "judge" }, placed: true } });
-  expect(await spending(t)).toBeGreaterThan(80_000); // the most that the call can have cost
+  expect(await spending(t)).toBeGreaterThan(30_000); // the most that the call can have cost
 });
 
 test("the switch never calls Claude", async () => {
@@ -279,38 +279,52 @@ const keyOf = (visitor: number) => visitor.toString(16).padStart(32, "0");
 const admit = (t: ReturnType<typeof backend>, visitor: number) => t.mutation(internal.tryIt.admit, { key: keyOf(visitor) });
 const MINUTE = 60_000;
 
-test("all visitors together get 40 checks an hour, so a script takes the hour from the others and not the day", async () => {
+test("one visitor gets 20 checks an hour, so nobody takes the hour from the others", async () => {
   vi.setSystemTime(Date.parse("2026-12-22T09:10:00Z"));
   const t = backend();
-  for (let i = 0; i < 40; i++) expect(await admit(t, i % 8)).toMatchObject({ ok: true });
-  expect(await admit(t, 8)).toEqual({ ok: false, retryAfterMs: expect.closeTo(50 * MINUTE, -2) });
-  expect((await sessions(t)).length).toBe(8); // nobody gets a session for nothing
-  expect(await t.action(api.tryIt.check, { key: keyOf(8), text: TEXT, html: false })).toEqual({
+  for (let i = 0; i < 20; i++) {
+    if (i > 0 && i % 5 === 0) vi.setSystemTime(Date.now() + MINUTE);
+    expect(await admit(t, 0), `check ${i}`).toMatchObject({ ok: true });
+  }
+  vi.setSystemTime(Date.now() + MINUTE);
+  expect(await admit(t, 0)).toEqual({ ok: false, retryAfterMs: expect.closeTo(46 * MINUTE, -2) });
+  expect(await admit(t, 1)).toMatchObject({ ok: true });
+  vi.setSystemTime(Date.parse("2026-12-22T10:00:00Z"));
+  expect(await admit(t, 0)).toMatchObject({ ok: true });
+});
+
+test("all visitors together get 120 checks an hour, so a script takes the hour from the others and not the day", async () => {
+  vi.setSystemTime(Date.parse("2026-12-22T09:10:00Z"));
+  const t = backend();
+  for (let i = 0; i < 120; i++) expect(await admit(t, i % 24)).toMatchObject({ ok: true });
+  expect(await admit(t, 24)).toEqual({ ok: false, retryAfterMs: expect.closeTo(50 * MINUTE, -2) });
+  expect((await sessions(t)).length).toBe(24); // nobody gets a session for nothing
+  expect(await t.action(api.tryIt.check, { key: keyOf(24), text: TEXT, html: false })).toEqual({
     ok: false,
     reason: "too_many",
     retryAfterMs: expect.closeTo(50 * MINUTE, -2),
   });
 
   vi.setSystemTime(Date.parse("2026-12-22T10:00:00Z"));
-  expect(await admit(t, 8)).toMatchObject({ ok: true });
+  expect(await admit(t, 24)).toMatchObject({ ok: true });
 });
 
 test("300 checks a day for everyone; the wait is the one after which nothing stands in the way", async () => {
   vi.setSystemTime(Date.parse("2026-12-22T00:00:00Z"));
   const t = backend();
   for (let i = 0; i < 300; i++) {
-    if (i > 0 && i % 40 === 0) vi.setSystemTime(Date.now() + 60 * MINUTE);
-    expect(await admit(t, i % 8), `check ${i}`).toMatchObject({ ok: true });
+    if (i > 0 && i % 120 === 0) vi.setSystemTime(Date.now() + 60 * MINUTE);
+    expect(await admit(t, i % 24), `check ${i}`).toMatchObject({ ok: true });
   }
-  // It is 07:00. The 20 checks of this hour are left, but none of the day.
-  expect(await admit(t, 9)).toEqual({ ok: false, retryAfterMs: expect.closeTo(17 * 60 * MINUTE, -2) });
+  // It is 02:00. Of this hour's checks 60 are left, but none of the day's.
+  expect(await admit(t, 24)).toEqual({ ok: false, retryAfterMs: expect.closeTo(22 * 60 * MINUTE, -2) });
 
   vi.setSystemTime(Date.parse("2026-12-23T00:00:00Z"));
-  for (let i = 0; i < 5; i++) expect(await admit(t, 9)).toMatchObject({ ok: true });
-  expect(await admit(t, 9)).toEqual({ ok: false, retryAfterMs: expect.closeTo(MINUTE, -2) });
-  // One of the visitor's own five would be free in a minute, one of everyone's forty in an hour.
-  for (let i = 0; i < 35; i++) expect(await admit(t, 10 + (i % 7))).toMatchObject({ ok: true });
-  expect(await admit(t, 9)).toEqual({ ok: false, retryAfterMs: expect.closeTo(60 * MINUTE, -2) });
+  for (let i = 0; i < 5; i++) expect(await admit(t, 24)).toMatchObject({ ok: true });
+  expect(await admit(t, 24)).toEqual({ ok: false, retryAfterMs: expect.closeTo(MINUTE, -2) });
+  // One of the visitor's own five would be free in a minute, one of everyone's 120 in an hour.
+  for (let i = 0; i < 115; i++) expect(await admit(t, i % 23)).toMatchObject({ ok: true });
+  expect(await admit(t, 24)).toEqual({ ok: false, retryAfterMs: expect.closeTo(60 * MINUTE, -2) });
 });
 
 test("a new visitor who can get no session is told how long to wait", async () => {

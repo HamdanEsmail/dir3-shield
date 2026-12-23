@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Course information in English, and one price</subject>\n<body>\nDear Ms. Salma Totah,\n\nThank you for the course information from Nabras Training Centre. It reached me only in Arabic, so I used the translation tool on my phone, and it turned \"evening course\" into \"dinner\". I had a good laugh, and I was almost ready to come hungry.\n\nKindly send me the English page, and also the price of the Arabic course for beginners, which begins on Sunday 17 January 2027. After that course, I hope I will not need the tool any more.\n\nKind regards,\n\nNatalia Petrova\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب معلومات الدورات باللغة الإنجليزية</subject>\n<body>\nالأستاذة سلمى طوطح المحترمة،\n\nأرجو أن تكونوا بخير، وأشكركم على معلومات الدورات التي وصلتني من مركز نبراس للتدريب.\n\nوصلتني المعلومات باللغة العربية فقط، فاستعنت بأداة الترجمة في هاتفي، فحوّلت عبارة \"دورة مسائية\" إلى \"عشاء\". أضحكني ذلك كثيراً، وكدت أستعد للحضور جائعة.\n\nأرجو منكم إرسال الصفحة باللغة الإنجليزية، مع سعر دورة اللغة العربية للمبتدئين التي تبدأ يوم الأحد 17 يناير 2027. ولعلي أستغني بعدها عن أداة الترجمة.\n\nشاكرين لكم حسن تعاونكم،\n\nناتاليا بتروفا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>معلومات الدورات بالإنجليزي وسعر دورة العربي</subject>\n<body>\nالأستاذة سلمى طوطح،\n\nوصلتني معلومات الدورات من مركز نبراس للتدريب بالعربي بس، فاستخدمت أداة الترجمة اللي في تلفوني، وحوّلت \"دورة مسائية\" إلى \"عشاء\". ضحكت من الخاطر، وكنت بوصل عندكم وأنا يوعانة!\n\nهل ممكن ترسلين لي الصفحة بالإنجليزي؟ وأبغى أعرف بعد سعر دورة اللغة العربية للمبتدئين اللي بتبدأ يوم الأحد 17 يناير 2027. وإن شاء الله بعد هالدورة ما بحتاج أداة الترجمة.\n\nناتاليا بتروفا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Ma3loomaat el dawraat bel engleezi w se3r dawrat el 3arabi</subject>\n<body>\nEl ostaathah Salma Totah,\n\nWa9latni ma3loomaat el dawraat men Nabras Training Centre bel 3arabi bas, fa esta5damt adaat el tarjamah elli fi telefooni, w 7awwalat \"dawrah masaa2eyyah\" ela \"3asha\". Wallah '9e7akt men el 5aa6er, w kent baw9al 3indekom w ana yoo3aanah!\n\nHal momken terseleen li el page bel engleezi? W abgha a3arf ba3ad se3r dawrat el lughah el 3arabeyyah lel mobtade2een elli betebda yoom el a7ad, 17 January 2027. W enshallah ba3d hal dawrah ma ba7taaj adaat el tarjamah.\n\nNatalia Petrova\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ course information بالإنجليزي وسعر الـ Arabic course</subject>\n<body>\nالسلام عليكم أستاذة سلمى طوطح،\n\nوصلتني الـ course information من مركز نبراس للتدريب بالعربي بس، فاستخدمت الـ translation tool اللي في تلفوني، وحوّل الـ \"evening course\" إلى \"dinner\". ضحكت من الخاطر، وكنت بوصل عندكم وأنا يوعانة!\n\nهل ممكن ترسلين لي الـ English page؟ وأبغى أعرف بعد الـ price حق الـ Arabic course for beginners، اللي بيبدأ يوم الأحد 17 January 2027. وإن شاء الله بعد هالدورة ما بحتاج الـ tool مرة ثانية.\n\nBest regards,\n\nناتاليا بتروفا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.069585,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHdrZVC9qJ7yKwfR5L4",
+   "seconds": 29.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 555,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3292
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "te-h202",
+ "label": "hard_clean",
+ "message_sha256": "695cbeeadd475502ecd78f95e602d0d9ae277cdf7dd28b8b4e857a827172df98",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:06:57+00:00"
+}

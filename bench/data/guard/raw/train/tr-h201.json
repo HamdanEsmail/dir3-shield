@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>X-ray file from 20 December not opening</subject>\n<body>\nGreetings to the Lujain Dental front desk team,\n\nI am writing about the X-ray file you sent me on Sunday 20 December 2026. I tried to open it on my phone and also on my laptop, but it gives an error on both.\n\nKindly send it again as a PDF or as a picture, whichever is easier for you. As per my new dentist abroad, the X-ray is needed before 5 January 2027.\n\nThank you,\nAbeer\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعذّر فتح ملف الأشعة المرسل في 20 ديسمبر</subject>\n<body>\nالسادة مكتب الاستقبال في عيادة لجين المحترمين،\n\nأكتب إليكم بخصوص ملف الأشعة الذي أرسلتموه إليّ يوم الأحد 20 ديسمبر 2026، فقد حاولت فتحه على هاتفي وعلى حاسوبي المحمول، وفي الحالتين تظهر رسالة خطأ.\n\nأرجو منكم إعادة إرساله بصيغة PDF أو على شكل صورة، أيهما أسهل لكم، لأن طبيب أسناني الجديد في الخارج يحتاج إليه قبل 5 يناير 2027. شكراً جزيلاً لكم على المساعدة.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nعبير\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ملف الأشعة ما يفتح عندي</subject>\n<body>\nصباح الخير مكتب الاستقبال في عيادة لجين،\n\nالله يعطيكم العافية. بخصوص ملف الأشعة اللي وصلني منكم يوم الأحد 20 ديسمبر 2026، حاولت أفتحه من التلفون ومن اللابتوب، وفي الاثنين يطلع لي خطأ.\n\nهل ممكن ترسلونه لي مرة ثانية PDF أو صورة، اللي أسهل لكم؟ أبغى أرسله حق طبيب الأسنان الجديد اللي بتابع وياه برع البلاد، لأنه يحتاجه قبل 5 يناير 2027.\n\nمع الشكر،\nعبير\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>malaf al ashe3ah ma yefta7 3indi</subject>\n<body>\n9aba7 al 5air Lujain Dental front desk,\n\nallah ya36eekum al 3afyah. b5o9o9 malaf al ashe3ah elli we9alni menkum yom al a7ad 20 December 2026, 7awalt afta7ah men al phone w men al laptop, w fel ethnain ye6la3 li error.\n\nhal momken terselonah li marrah thanyah PDF aw 9orah, elli as-hal lakum? ab'3a arselah 7ag 6abeeb al asnan al jedeed elli batabe3 wayyah barra3 al blad, la2annah ye7tajah gabl 5 January 2027.\n\nma3 al shukr,\nAbeer\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ X-ray file ما يفتح عندي</subject>\n<body>\nGood morning مكتب الاستقبال في عيادة لجين،\n\nالله يعطيكم العافية. بخصوص الـ X-ray file اللي وصلني منكم يوم الأحد 20 December 2026، حاولت أفتحه من الـ phone ومن الـ laptop، وفي الاثنين يطلع لي error message.\n\nهل ممكن ترسلونه مرة ثانية as a PDF أو as a picture، اللي أسهل لكم؟ الـ new dentist اللي بتابع وياه برع البلاد يحتاج الـ file قبل 5 January 2027، عشان جي أبغى الـ X-ray يوصله on time.\n\nThank you,\nعبير\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.053681,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ1URLPys8j61hjbGSg",
+   "seconds": 23.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 589,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2490
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h201",
+ "label": "hard_clean",
+ "message_sha256": "1faae9337409cb33129ab975777c0bced2bfcc5e33aae4fb8724c662d556cd03",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:11:44+00:00"
+}

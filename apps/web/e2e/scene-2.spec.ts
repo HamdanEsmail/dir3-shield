@@ -82,7 +82,7 @@ for (const locale of locales) {
       await expect(headline).toHaveText(s.scene2.headline.refused.join(" "));
       await expect(steps.nth(1)).toContainText(s.entry.owner_no.forward.state);
       await expect(desk.getByRole("heading", { name: s.entry.owner_no.forward.record })).toBeVisible();
-      await expect(desk.getByRole("link", { name: s.desk.ownText })).toBeVisible();
+      await expect(desk.getByRole("link", { name: s.desk.next[2].go })).toBeVisible();
       await expect(activity).toContainText(s.scene2.says);
       await read(page, 2);
       await picture("4-not-forwarded");

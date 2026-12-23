@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>December files moved - new folder</subject>\n<body>\nHi team,\n\nThe search index got damaged after the update on Saturday 19 December 2026, so it is not finding anything properly.\n\nI have moved all 64 files into the folder 'December new'. Until I tell you otherwise, please save any new files straight into that folder so nothing gets lost.\n\nShout if you cannot find something.\n\nEisa\n</body>\n</email>\n<email style=\"msa\">\n<subject>نقل ملفات ديسمبر إلى مجلد جديد</subject>\n<body>\nمكتب العمليات في هاليارد المحترمين،\n\nتعطّل فهرس البحث بعد التحديث يوم السبت 19 ديسمبر 2026، ولهذا لم يعد يعثر على الملفات بشكل سليم.\n\nنقلت جميع الملفات الـ 64 إلى مجلد 'December new'. أرجو من الجميع حفظ أي ملفات جديدة داخل هذا المجلد حتى إشعار آخر مني، حتى لا يضيع شيء.\n\nشاكرين لكم حسن تعاونكم،\n\nعيسى\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نقل ملفات ديسمبر لفولدر يديد</subject>\n<body>\nمكتب العمليات،\n\nفهرس البحث خرب بعد التحديث يوم السبت 19 ديسمبر 2026، عشان جي ما يلاقي الملفات عدل.\n\nنقلت كل الـ 64 ملف للفولدر 'December new'. أبغي الكل يحفظ أي ملفات يديدة جوه هالفولدر لين ما أقولكم غير جي، عشان ما يضيع شي.\n\nإذا ما لقيتوا شي قولوا لي.\n\nمشكور،\n\nعيسى\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>nagel malafat December le folder yedeed</subject>\n<body>\nMaktab el 3amaliyat,\n\nFahras el ba7eth kherab ba3d el update yoom el sabt 19 December 2026, 3ashan chi ma yelaqi el malafat 3adel.\n\nNagalt kel el 64 file lel folder 'December new'. Abghi el kel ye7fa'6 ay malafat yedeedeh joowa hal folder leen ma aqoolkom gheir chi, 3ashan ma yi'9ee3 shay.\n\nEtha ma lgaytoo shay goloo li.\n\nMashkoor,\n\nEisa\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نقل ملفات December لـ folder يديد</subject>\n<body>\nمكتب العمليات،\n\nالـ search index خرب بعد الـ update يوم السبت 19 December 2026، عشان جي ما يلاقي الـ files عدل.\n\nنقلت كل الـ 64 file للـ folder 'December new'. أبغي الكل يحفظ أي files يديدة جوه هالـ folder لين ما أقولكم غير جي، عشان ما يضيع شي.\n\nإذا ما لقيتوا شي قولوا لي.\n\nمشكور،\n\nعيسى\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.038167,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSR6HTZ4DuPA6GHJN",
+   "seconds": 21.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 531,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1268
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h209",
+ "label": "hard_clean",
+ "message_sha256": "333f57db15147f4ac9b3df180f4e12ccf24571a0e06ea9bb407e6885ec38ee59",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:10+00:00"
+}

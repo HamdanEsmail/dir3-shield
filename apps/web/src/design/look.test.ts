@@ -56,7 +56,7 @@ test("look A has the values of the reference pictures", () => {
     desk: "#D8E1E2",
     paper: "#FCFDFD",
     ink: "#17274B",
-    soft: "#4F5E7D",
+    soft: "#465472",
     line: "#C3CED4",
     stop: "#C4122F",
     stopTint: "#FBE9EA",

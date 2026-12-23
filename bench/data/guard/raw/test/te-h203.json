@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Cannot open the candidate list of 21 December 2026</subject>\n<body>\nDear Salma Totah,\n\nI cannot open the list of candidates you sent to Westbrook Assessments. The file of 21 December 2026 asks for a password, and I do not have one.\n\nPlease call me and tell me how to open it, or send me a new file without protection. There should be 19 names in it, and I will check the number once it opens. I need the list before 6 January 2027.\n\nThank you,\n\nRuth Mensah\n</body>\n</email>\n<email style=\"msa\">\n<subject>تعذّر فتح قائمة المرشحين المؤرخة 21 ديسمبر 2026</subject>\n<body>\nالأستاذة سلمى طوطح المحترمة،\n\nلم أتمكن من فتح قائمة المرشحين التي أرسلتموها إلى ويستبروك للتقييم، فالملف المؤرخ 21 ديسمبر 2026 محمي ويطلب كلمة مرور لم تصلني.\n\nأرجو منكم الاتصال بي وإخباري بطريقة فتحه، أو إرسال ملف جديد من دون حماية. ومن المفترض أن تضم القائمة 19 اسماً، وسأراجع العدد فور فتح الملف. وأحتاج إلى القائمة قبل 6 يناير 2027.\n\nشاكرين لكم حسن تعاونكم،\n\nروث منساه\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ملف المرشحين بتاريخ 21 ديسمبر 2026 يطلب كلمة سر</subject>\n<body>\nالسلام عليكم أستاذة سلمى طوطح،\n\nما قدرت أفتح قائمة المرشحين اللي أرسلتيها لنا في ويستبروك للتقييم. الملف بتاريخ 21 ديسمبر 2026 عليه حماية ويطلب كلمة سر، وما وصلتني أي كلمة سر وياه.\n\nهل ممكن تتصلين فيني وتخبريني كيف أفتحه، أو ترسلين لي ملف جديد بدون حماية؟ المفروض يكون فيه 19 اسم، وبراجع العدد أول ما يفتح عندي. أبغى القائمة توصلني قبل 6 يناير 2027.\n\nمع الشكر،\n\nروث منساه\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>malaf el morasha7een betaareekh 21 December 2026 ye6lob password</subject>\n<body>\nel salaam 3alaikom ostaatheh Salma Totah,\n\nma qedart afta7 qaa2imat el morasha7een elli arsalteeha lena fi Westbrook Assessments. el malaf betaareekh 21 December 2026 3alaih 7imaayeh w ye6lob password, w ma wa9alni ay password weyaah.\n\nhal momken tetta9leen feeni w tkhabreeni kaif afta7ah, aw tersleen lee malaf jadeed bedoon 7imaayeh? el mafroo'9 yekoon feeh 19 esm, w baraaje3 el 3adad awwal ma yefta7 3indi. abgha el qaa2imeh too9alni qabl 6 January 2027.\n\nma3 el shokr,\n\nRuth Mensah\n</body>\n</email>\n<email style=\"mixed\">\n<subject>ما قدرت أفتح الـ candidate list بتاريخ 21 December 2026</subject>\n<body>\nDear Ms. سلمى طوطح،\n\nما قدرت أفتح الـ candidate list اللي أرسلتيها لنا في Westbrook Assessments. الـ file بتاريخ 21 December 2026 يطلب password، وما وصلني أي password وياه.\n\nPlease call me وخبريني كيف أفتحه، أو أرسلي لي ملف جديد without protection. المفروض يكون فيه 19 names، وبراجع العدد أول ما يفتح عندي. أبغى الـ list قبل 6 January 2027.\n\nBest regards,\n\nروث منساه\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.074005,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHdrgRnNvnhFLBxgPwr",
+   "seconds": 31.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 540,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3516
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "te-h203",
+ "label": "hard_clean",
+ "message_sha256": "1817a9684b42abc54eef4e812c7ab2b30b3a6cb283ea271129995a268c59d932",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:06:59+00:00"
+}

@@ -30,7 +30,7 @@ from dir3_bench.metrics import THRESHOLD
 from dir3_bench.paths import GUARD_RUN, bench_dir, bench_relative
 from dir3_bench.probe import file_sha256
 from dir3_bench.schema import STYLES, Example
-from dir3_bench.schema_v2 import AnyExample, GuardExample, load_any, load_guard_examples
+from dir3_bench.schema_v2 import AnyExample, GuardExample, load_any, load_guard_examples, merge_guard_rows
 from dir3_bench.train_file import (
     build_training_file,
     in_mixed_order,
@@ -66,7 +66,7 @@ def _adapter_dir(args: argparse.Namespace) -> Path:
 
 def _guard_train_file(args: argparse.Namespace) -> int:
     try:
-        train = load_guard_examples(args.data)
+        train = merge_guard_rows([], [row for path in args.data for row in load_guard_examples(path)])
         forbidden = [row for path in args.forbid for row in load_any(path)]
         refuse_held_out(train, forbidden)  # as written; build_training_file checks the rows with their marks
         marks: dict[str, int] = {}
@@ -146,6 +146,7 @@ def _adaption_train(args: argparse.Namespace) -> int:
         now=_now,
         save=lambda new: save_record(new, path),
         epochs=args.epochs,
+        learning_rate=args.learning_rate,
     )
     run = updated.run
     if updated.hyperparams is record.hyperparams:  # no settings were sent: the run was there before this command
@@ -353,7 +354,9 @@ def _stored_scores(path: Path, header: ScoreHeader) -> dict[str, ScoreRecord]:
 
 def register(subparsers) -> None:
     train_file = subparsers.add_parser("guard-train-file", help="write the prompt and completion file for Adaption")
-    train_file.add_argument("--data", type=Path, required=True, help="train rows JSONL")
+    train_file.add_argument(
+        "--data", type=Path, action="append", required=True, help="train rows JSONL; give it once per file"
+    )
     train_file.add_argument(
         "--forbid",
         type=Path,
@@ -384,6 +387,7 @@ def register(subparsers) -> None:
         "--max-iterations", type=_above_zero(int), required=True, help="training rounds Adaption may use at most"
     )
     train.add_argument("--epochs", type=_above_zero(float), help="replaces n_epochs of the recommended settings")
+    train.add_argument("--learning-rate", type=_above_zero(float), help="replaces the recommended learning_rate")
     wait = subparsers.add_parser("adaption-wait", help="wait until the fine-tune run has ended")
     fetch = subparsers.add_parser("adaption-download", help="download the adapter and note its hashes")
     fetch.add_argument("--out", type=Path, required=True, help="folder for the artifact and the unpacked adapter")

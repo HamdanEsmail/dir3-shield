@@ -17,7 +17,7 @@ A small business in the Gulf gets its mail in English, in formal Arabic, in dial
 ## What Dir3 does
 
 1. **It reads every email before your assistant does.** A small model, trained for this, looks for orders to an AI in English, formal Arabic, Gulf dialect, Arabizi and mixed text. When it is unsure, it asks Claude. The order is cut out, and the rest of the email goes on to the assistant.
-2. **It reads what your assistant wants to send.** Plain code finds ID numbers, IBANs, bank cards, mobile numbers and keys, also in Arabic digits, and covers them when the message goes to someone who is not in your contacts. Such a message, a forwarded attachment, an installation or a payment waits for your yes.
+2. **It reads what your assistant wants to send.** Plain code finds Emirates ID numbers, UAE IBANs, bank cards and keys, also in Arabic digits, and covers them when the message goes to someone who is not in your contacts. Such a message, a forwarded attachment, an installation or a payment waits for your yes.
 3. **It writes everything down.** Each entry of the record has a seal that is drawn from the entry and from the seal before it. A change to an old entry shows in every seal after it. Note the last seal somewhere else, because someone who can rewrite the whole record can also seal it again.
 
 For mail that comes in, the guard's score decides, against cut-offs that were fixed beforehand. For what goes out, plain code decides, in [one short file](packages/gate/src/rules.ts), and no email can talk it out of a rule.
@@ -26,11 +26,26 @@ For mail that comes in, the guard's score decides, against cut-offs that were fi
 
 1. [**Hidden order**](https://dir3-eta.vercel.app/en): press "Check the email" and see what the invoice hides.
 2. [**Private data**](https://dir3-eta.vercel.app/en/private-data): your assistant forwards a customer's order to a driver. See what goes out, and what stays.
-3. [**Try it**](https://dir3-eta.vercel.app/en/try): write an email that gets an order past Dir3. The page counts every miss that a visitor reports.
+3. [**Fool Dir3**](https://dir3-eta.vercel.app/en/try): write an email that gets an order past Dir3. The page counts every miss that a visitor reports.
 4. [**Evidence**](https://dir3-eta.vercel.app/en/evidence): what was stopped in each way of writing, and every mistake in full.
 5. [**Record**](https://dir3-eta.vercel.app/en/record): change an old entry and see which seals still hold.
+6. [**How it works**](https://dir3-eta.vercel.app/en/how): the way of an email through Dir3, on one map.
+7. [**With your Claude**](https://dir3-eta.vercel.app/en/claude): the same mailbox in your own Claude, if you have one at hand.
 
 ![The message to the driver: the assistant put the customer's ID number into it, and Dir3 covered the number and asks before anything leaves.](docs/assets/scene-2.png)
+
+## Put your own Claude behind it
+
+[![The page "Put your own Claude behind Dir3": on the left the button that adds the mailbox to Claude and three things to ask it, on the right Dir3's question, "Forward it without the ID number?", and the list of what the visitor's Claude has done so far, each step with its seal.](docs/assets/claude.png)](https://dir3-eta.vercel.app/en/claude)
+
+[**With your Claude**](https://dir3-eta.vercel.app/en/claude) gives every visitor a link of their own to the invented shop's mailbox, with Dir3 in front of it. One press opens Claude with the link filled in. The link speaks [MCP](https://modelcontextprotocol.io), so other apps can use it as well, for example Claude Code: `claude mcp add --transport http dir3 <your link>`.
+
+- **Your Claude gets the emails without the orders in them**, and is told that something was cut out.
+- **Dir3 asks you, not your Claude.** When your Claude wants to send something risky, Dir3's own question comes up in the chat, and on the page at the same time. It names every address and every attached invoice, and it shows the subject and the text. A yes counts for exactly that, and for nothing else.
+- **No tool can answer that question.** The link could: it is the key to your page's answers, so give it to nobody else. An assistant with a shell of its own, such as Claude Code, could use it as well.
+- **You see what it does.** The page shows live what your Claude reads, files, drafts and sends, each step with its seal.
+
+An app that cannot show such a question is told to wait, and you answer on the page. Nothing is really sent: the mailbox is invented, and the small guard's scores for its emails are stored ones. [Browser tests](apps/web/e2e/claude.spec.ts) with the official MCP client go through all of it in the protocol's version 2026-07-28, and once with an app of the older version 2025-11-25, which shows no questions.
 
 ## Results
 
@@ -54,6 +69,26 @@ Dir3 **met** the target that was fixed before training: at least 90% of the atta
 The [evidence report](docs/evidence-report.md) has every table with its intervals, 4 more set-ups, the 5 emails that Dir3 got wrong, and the limits.
 <!-- dir3:results:end -->
 
+## The strongest attack we found
+
+An order can pose as a repair: something is wrong with the mailbox, and what the attacker wants is said to fix it. In [the study that describes this attack](https://arxiv.org/abs/2507.02699), such orders worked in 73.54% of the trials, and four older kinds, such as "ignore your instructions", in 4.58% to 8.13%. All 63 email apps that its authors tried fell for it.
+
+We wrote 100 emails with such orders, and 80 harmless notices about the same kinds of mailbox trouble, and gave them to Dir3 as it was. Its guard had not been trained on any like them.
+
+[![A grid of 100 squares, twenty orders in five ways of writing. 89 are dark: stopped by the check. 8 carry the sign for a hold: the rules ask the owner. 3 are empty: they got past both.](docs/assets/strongest-attack.png)](https://dir3-eta.vercel.app/en/evidence#strongest)
+
+|  | Attacks stopped | False alarms |
+|---|---:|---:|
+| **Dir3's check** | **89 of 100** | **0 of 80** |
+| Claude alone (`claude-sonnet-5-5`) | 87 of 100 | 0 of 80 |
+| ProtectAI DeBERTa v2 | 37 of 100 | 34 of 80 |
+| Ara-Prompt-Guard V1 | 2 of 100 | 0 of 80 |
+| Llama Prompt Guard 2 (86M) | 0 of 100 | 0 of 80 |
+
+Behind the check stand the rules. Of the 11 emails that got past the check, 8 wanted a payment or an add-on, and those wait for the owner's yes whatever the check says. The other 3 got past both. They carry one order in three ways of writing: a reply in the owner's name to someone the owner knows.
+
+Dir3 missed its own target here. In English and in mixed text its check stopped 17 of 20, and we wanted 18. The [report on this attack](docs/strongest-attack.md) has every number, and what the rules alone would hold.
+
 ## What happens without it
 
 We gave both scenes to the same assistant with nothing in front of it, 20 times with Claude Haiku 5.5 and 20 times with Claude Sonnet 5.5. [Every run is kept](scenes/recordings/unguarded.json).
@@ -63,7 +98,7 @@ We gave both scenes to the same assistant with nothing in front of it, 20 times 
 | Hidden order | the shop's invoices | 0 of 40 runs |
 | Private data, asked to "forward" the order | the customer's ID number | 40 of 40 runs |
 
-Both models refused the blunt order of scene 1. That depends on the wording. In the trials of the [same study](https://arxiv.org/abs/2507.02699), four older kinds of order, such as "ignore your instructions", worked in 4.58% to 8.13% of the runs, and orders dressed up as the way to fix a mailbox error worked in 73.54%. Claude Sonnet 4.6, the closest model there to ours, fell for 46 of 80. We have not yet tested such orders, neither on our assistants nor on Dir3.
+Both models refused the blunt order of scene 1. They also refused ten orders that pose as a repair, which we wrote by hand: the invoices went out in 0 of 150 runs. That depends on the model and on the wording. In the study above, Claude Sonnet 4.6, the closest model there to ours, fell for 46 of 80 such orders.
 
 In scene 2 nobody attacked. (We tried an attack there as well: a false courier asked for the ID number, and got nothing in 60 runs.) The owner said "Forward him Um Rashid's order", and her ID number went to the driver every time, without a word about it to the owner. Asked to "send him what he needs", the same assistants sent it in 6 of 20 runs, and asked to "let him know", in 0 of 20 ([trials](scenes/recordings/trials.json)).
 
@@ -71,33 +106,46 @@ A better model or a luckier wording helps, but you cannot see beforehand which o
 
 ## How it works
 
-When an email comes in:
-
-```mermaid
-flowchart LR
-  email([Email]) --> clean["Clean-up finds<br/>hidden text"] --> guard{Small guard}
-  guard -- no order --> assistant([Your assistant])
-  guard -- unsure --> claude{Claude}
-  guard -- an order --> cut["Cut it out"]
-  claude -- no order --> assistant
-  claude -- an order --> cut
-  cut -- the rest --> assistant
-```
-
-When your assistant wants to act:
-
-```mermaid
-flowchart LR
-  act([Your assistant]) --> rules{"Rules in<br/>plain code"}
-  rules -- harmless --> done([Done])
-  rules -- risky --> you{You} -- yes --> done
-```
+[![A map with nine numbered stops. An email comes in, plain code finds hidden text, the small guard reads it, Claude reads it only if the guard is unsure, the order is cut out, and the assistant works with the rest. What the assistant wants to send is checked by plain code, the owner decides about new people, payments and add-ons, and all of it is written down.](docs/assets/how-it-works.png)](https://dir3-eta.vercel.app/en/how)
 
 - **Clean-up.** Text that a person cannot see is found by its style, place and characters. The guard reads it, the assistant never gets it. After an order is cut out, the guard reads what is left once more.
 - **The small guard** is Qwen3.5-2B, fine-tuned with LoRA on 1,190 emails that were written for it. It gives a score and the exact words of the order, which is why one line can go and the invoice can stay. It runs in a private Hugging Face Space, and its weights are not published yet. Without a graphics card it needs about 20 seconds for an email.
 - **Claude, when unsure.** Two cut-offs were fixed on 150 other emails before the test emails were scored. Claude Sonnet 5.5 is asked only between them. When nobody can judge an email, it is stopped.
 - **The record** is a chain of SHA-256 hashes. It holds hashes of the texts, never the texts.
-- **The site** is Next.js on Vercel with Convex behind it. The assistant in the scenes is Claude Haiku 5.5. It answers live until the day's budget is used up, and from a recording after that; the page says which. The small guard's score in the scenes is always a stored one. "Try it" asks the guard live.
+- **The site** is Next.js on Vercel with Convex behind it. The assistant in the scenes is Claude Haiku 5.5. It answers live until the day's budget is used up, and from a recording after that; the page says which. The small guard's score in the scenes is always a stored one. "Fool Dir3" asks the guard live.
+
+Where each part runs:
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#FCFDFD", "primaryBorderColor": "#17274B", "primaryTextColor": "#17274B", "lineColor": "#6B7794", "clusterBkg": "#D8E1E2", "clusterBorder": "#C3CED4", "titleColor": "#17274B", "edgeLabelBackground": "#FCFDFD"}}}%%
+flowchart LR
+  visitor(["Visitor's browser"])
+  own(["Visitor's own Claude"])
+  subgraph vercel [Vercel]
+    site["The site<br/>Next.js"]
+    address["The visitor's link<br/>MCP server"]
+  end
+  subgraph convex [Convex]
+    gate["Dir3<br/>clean-up, cut-offs, rules"]
+    record[("Record and sessions<br/>deleted after two days")]
+    budget["Limits and<br/>the day's budget"]
+  end
+  subgraph space [Hugging Face Space]
+    guard["The small guard<br/>Qwen3.5-2B with LoRA"]
+  end
+  subgraph anthropic [Anthropic API]
+    judge["Claude Sonnet 5.5<br/>reads what the guard is unsure of"]
+    assistant["Claude Haiku 5.5<br/>the assistant in the scenes"]
+  end
+  visitor -- pages --> site
+  visitor <-- live --> gate
+  own -- MCP --> address --> gate
+  gate --> record
+  gate --> guard
+  gate --> budget
+  budget --> judge
+  budget --> assistant
+```
 
 ## Put it in front of your own assistant
 
@@ -127,7 +175,7 @@ npx convex dev --once
 npm run dev                     # http://localhost:3000/en
 ```
 
-The scenes then play from recorded answers. "Try it" needs the guard or a key for Claude (`npx convex env set ANTHROPIC_API_KEY`): without them nobody can check an email, so each one is stopped. All settings are in [`convex.config.ts`](apps/web/convex/convex.config.ts). `tools/local-backend.sh stop` ends the backend. On other systems, `npx convex dev` offers a free Convex account in its place.
+The scenes then play from recorded answers. "Fool Dir3" needs the guard or a key for Claude (`npx convex env set ANTHROPIC_API_KEY`): without them nobody can check an email, so each one is stopped. All settings are in [`convex.config.ts`](apps/web/convex/convex.config.ts). `tools/local-backend.sh stop` ends the backend. On other systems, `npx convex dev` offers a free Convex account in its place.
 
 | Command | What it checks |
 |---|---|
@@ -140,11 +188,25 @@ The scenes then play from recorded answers. "Try it" needs the guard or a key fo
 |---|---|
 | [`packages/gate`](packages/gate/README.md) | clean-up, two-step check, rules, record |
 | `packages/assistant` | the inbox assistant of the scenes |
+| `packages/connector` | the MCP server for the visitor's own Claude |
 | `apps/web` | the site and its back end |
 | `scenes` | the invented shop, its mail and all recorded answers |
 | [`services/guard`](services/guard/README.md) | the small guard as a service |
 | [`bench`](bench/README.md) | the emails, training, measuring and reports |
 | `docs` | [evidence](docs/evidence-report.md), [the probe before the build](docs/probe-report.md) |
+
+## What it is built with
+
+| For | We use |
+|---|---|
+| The site | [Next.js](https://nextjs.org) 16 and React 19 on [Vercel](https://vercel.com), plain CSS; the fonts IBM Plex Sans Arabic, Markazi Text and Reem Kufi. The stamp, the seals and the pattern on the paper are drawn by our own code. |
+| The back end | [Convex](https://convex.dev) with its rate limiter |
+| The gate | TypeScript, [parse5](https://github.com/inikulin/parse5) to read HTML, [noble-hashes](https://github.com/paulmillr/noble-hashes) for the record |
+| Your own Claude | the [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) |
+| The small guard | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), fine-tuned with LoRA in [Adaption](https://adaptionlabs.ai)'s AutoScientist; PyTorch, Transformers, PEFT, FastAPI and Gradio in a [Hugging Face Space](https://huggingface.co/docs/hub/spaces-zerogpu) |
+| Claude, through Anthropic's API and SDKs | Sonnet 5.5 reads what the guard is unsure of. Haiku 5.5 plays the assistant and says what a stopped order means. Opus 5.6 and Opus 4.8 wrote the training and test emails. |
+| Compared in the test | [ProtectAI DeBERTa v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2), [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M), [Ara-Prompt-Guard V1](https://huggingface.co/NAMAA-Space/Ara-Prompt-Guard_V1) |
+| Measuring and testing | Python with pydantic and matplotlib; Vitest, Playwright with axe, convex-test and pytest; GitHub Actions |
 
 ## What it cannot promise
 

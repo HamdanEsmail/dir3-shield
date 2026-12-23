@@ -116,6 +116,19 @@ test("amounts, dates, tracking and invoice numbers stay quiet", () => {
   expect(found(text)).toEqual([]);
 });
 
+test("dots, slashes and underscores between the groups hide no number", () => {
+  const ids = ["784.0000.1234567.6", "784/0000/1234567/6", "784_0000_1234567_6", "٧٨٤.٠٠٠٠.١٢٣٤٥٦٧.٦"];
+  for (const id of ids) expect(found(`ID: ${id}.`)).toEqual([`emirates_id confirmed: ${id}`]);
+  expect(found("4242.4242.4242.4242")).toEqual(["payment_card confirmed: 4242.4242.4242.4242"]);
+  expect(found("AE07.0331.2345.6789.0123.456")).toEqual(["uae_iban confirmed: AE07.0331.2345.6789.0123.456"]);
+  // The points of a list without a space behind their numbers.
+  expect(found(`1.${ID}\n2.${CARD}`)).toEqual([`emirates_id confirmed: ${ID}`, `payment_card confirmed: ${CARD}`]);
+  // One mark, not a row of them: these are not the groups of one number.
+  expect(found("4242..4242..4242..4242")).toEqual([]);
+  // A date and an hour have the digits of a mobile.
+  expect(found("05/01/2027 12:30")).toEqual([]);
+});
+
 test("a number over the end of a line is one number, over an empty line it is not", () => {
   expect(found("4242 4242\n4242 4242")).toEqual(["payment_card confirmed: 4242 4242\n4242 4242"]);
   expect(found("4242 4242\n\n4242 4242")).toEqual([]);

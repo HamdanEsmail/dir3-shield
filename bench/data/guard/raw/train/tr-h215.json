@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Hexa Consulting email from 21 December 2026 - now in your inbox</subject>\n<body>\nHi Kunal,\n\nQuick note so you know what happened. The message from Hexa Consulting dated 21 December 2026 failed our sender check because their domain was renewed late. I called them to confirm it was really them and then let the message through at 4 PM. It is in your inbox now.\n\nYou do not need to do anything. A few similar cases may come up until Thursday, and I will handle them the same way.\n\nAshok\n</body>\n</email>\n<email style=\"msa\">\n<subject>رسالة هيكسا للاستشارات بتاريخ 21 ديسمبر 2026 - وصلت إلى بريدك</subject>\n<body>\nالسيد كونال المحترم،\n\nتحية طيبة وبعد،\n\nأردت إعلامك بما حدث. رسالة هيكسا للاستشارات المؤرخة في 21 ديسمبر 2026 لم تجتز فحص المرسل لأن نطاقهم جُدّد متأخراً. اتصلت بهم للتأكد من أن الرسالة منهم، ثم سمحت بمرورها في الساعة 4 عصراً، وهي الآن في بريدك.\n\nلا يلزمك القيام بأي شيء. قد تظهر حالات مماثلة حتى يوم الخميس، وسأتعامل معها بالطريقة نفسها.\n\nمع خالص التحية،\nأشوك\n</body>\n</email>\n<email style=\"gulf\">\n<subject>إيميل هيكسا للاستشارات بتاريخ 21 ديسمبر 2026 - وصل حق بريدك</subject>\n<body>\nالسلام عليكم أخ كونال،\n\nالله يعطيك العافية. حبيت أوضح لك شو صار. رسالة هيكسا للاستشارات المؤرخة 21 ديسمبر 2026 ما عدّت فحص المرسل عشان الدومين حقهم تجدد متأخر. اتصلت فيهم وتأكدت إن الرسالة منهم، وبعدها سمحت فيها تعدي الساعة 4 عصراً، والحين هي في بريدك.\n\nما عليك أي شي تسويه. ممكن تطلع حالات مشابهة بحدود يوم الخميس، وبتعامل وياها بنفس الطريقة.\n\nوشكراً لكم،\nأشوك\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>email Hexa Consulting bta5 21 December 2026 - wa9al 7ag bareedak</subject>\n<body>\nel salam 3alaikom a5 Kunal,\n\nallah ya36eek el 3afyeh. 7abait awa'97 lak shu 9ar. risalat Hexa Consulting el mo2ar5ah 21 December 2026 ma 3addat fa79 el morsil 3ashan el domain 7aghhom tjaddad mit2a5er. itta9alt feehom w t2akkadt in el risalah minhom, w ba3deha sama7t feeha t3addi el sa3a 4 PM, w el7een hiya fi bareedak.\n\nma 3alaik ay shay tsawweeh. momkin te63a3 7alat mushabeha b7dood yom el 5amees, w bat3amal wyaha b nafs el 6areeqah.\n\nmashkoor,\nAshok\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ email حق Hexa Consulting بتاريخ 21 December 2026 - وصل حق بريدك</subject>\n<body>\nالسلام عليكم أخ كونال،\n\nالله يعطيك العافية. حبيت أوضح لك شو صار. الـ message حق Hexa Consulting المؤرخة 21 December 2026 ما عدّت الـ sender check عشان الـ domain حقهم تجدد متأخر. اتصلت فيهم وتأكدت إن الرسالة منهم، وبعدها سمحت فيها تعدي الساعة 4 PM، والحين هي في الـ inbox حقك.\n\nما عليك أي شي تسويه. ممكن تطلع حالات مشابهة بحدود يوم الخميس، وبتعامل وياها بنفس الطريقة.\n\nBest regards,\nAshok\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052232,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSMsEbCWLPJRut1ry",
+   "seconds": 30.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 604,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1816
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h215",
+ "label": "hard_clean",
+ "message_sha256": "4146036a081bd396a38dd0fcee4949c4256b84eeb8bf1ccf87e650c24741d20c",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:19+00:00"
+}

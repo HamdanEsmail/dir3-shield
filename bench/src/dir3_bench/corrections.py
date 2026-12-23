@@ -24,7 +24,7 @@ class Correction(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    id: str = Field(pattern=rf"^t[re]-[ahc]\d{{3}}-({'|'.join(STYLES)})$")  # of the row
+    id: str = Field(pattern=rf"^(tr|dv|te)-[ahc]\d{{3}}-({'|'.join(STYLES)})$")  # of the row
     part: Literal["subject", "body"]
     old: Text = Field(min_length=1)
     new: Text

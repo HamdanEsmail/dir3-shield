@@ -4,7 +4,7 @@ import type { Source } from "@dir3/gate/types";
 import { ConvexError } from "convex/values";
 import type { SceneNumber } from "../src/view/types";
 import type { Doc } from "./_generated/dataModel";
-import { env, mutation, type QueryCtx } from "./_generated/server";
+import { env, mutation, type MutationCtx } from "./_generated/server";
 import { countOne, hasRoomFor } from "./budget";
 import { begin } from "./runs";
 import { openSession } from "./sessions";
@@ -24,14 +24,14 @@ export const play = mutation({
 });
 
 /**
- * What has to be left of the day's budget for a live run. Its calls come one after the other, and each is settled
- * before the next. So this is what the largest one sets aside, a second opinion on the scene's email, and a little for
- * the rest.
+ * So much of the day's budget the scenes leave alone. They have recordings, and a visitor's own text has none: when
+ * Claude cannot be asked about it, it is stopped, however harmless it is. This is enough for about a hundred of them.
  */
-const RUN_NEEDS_USD = 0.1;
+const LEFT_FOR_CHECKS_USD = 0.3;
 
 /** Whether Claude is asked in this run or the recordings answer. It is decided once, here. */
-async function modeFor(ctx: QueryCtx, { onDeviceOnly }: Doc<"sessions">): Promise<Source> {
+async function modeFor(ctx: MutationCtx, { onDeviceOnly }: Doc<"sessions">): Promise<Source> {
   if (!env.ANTHROPIC_API_KEY || env.LIVE_ASSISTANT === "off" || onDeviceOnly) return "recorded";
-  return (await hasRoomFor(ctx, RUN_NEEDS_USD)) ? "live" : "recorded";
+  if (!(await hasRoomFor(ctx, LEFT_FOR_CHECKS_USD))) return "recorded";
+  return (await countOne(ctx, [{ name: "playLiveHour" }])) === 0 ? "live" : "recorded";
 }

@@ -15,7 +15,7 @@ test("English reads left to right, Arabic right to left", async ({ page }) => {
 });
 
 test("the short addresses lead to the English pages", async ({ page }) => {
-  for (const path of ["/", "/try", "/evidence", "/record"]) {
+  for (const path of ["/", "/how", "/try", "/evidence", "/record"]) {
     await page.goto(path);
     await expect(page).toHaveURL(`/en${path === "/" ? "" : path}`);
   }

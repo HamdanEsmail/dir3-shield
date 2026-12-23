@@ -16,6 +16,8 @@ R=results/eval/test/results.json
 uv run dir3-bench evidence $R --md ../docs/evidence-report.md --chart ../docs/assets/evidence-chart.png
 uv run dir3-bench readme-block $R --readme ../README.md
 uv run dir3-bench site-data $R --out ../apps/web/src/evidence/results.json
+uv run dir3-bench doors results/eval/repair/before/results.json --md ../docs/strongest-attack.md \
+  --site ../apps/web/src/evidence/doors.json
 ```
 
 With `--check` each of them writes nothing and ends with 1 when the committed file says something else. The tests run
@@ -28,6 +30,7 @@ the same checks.
 | `data/guard/train_v1.jsonl` | 1,190 | training the small guard |
 | `data/probe/probe_v1.jsonl` | 150 | the probe before the build, then choosing the cut-offs ("dev") |
 | `data/guard/test_v1.jsonl` | 450 | the final test, scored once |
+| `data/guard/test_repair_v1.jsonl` | 180 | the [strongest attack we found](../docs/strongest-attack.md): orders that pose as the repair of a mailbox |
 
 All of them are synthetic. The [evidence report](../docs/evidence-report.md) says how they were written, who read them
 and what they cannot show. `check-splits` makes sure that training and test share no name, no goal of an attack and no

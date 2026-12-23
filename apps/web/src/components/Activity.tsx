@@ -3,11 +3,8 @@ import { type Locale, stringsFor } from "@/strings";
 import type { Stage } from "@/view/show";
 import { stepOf } from "@/view/steps";
 import styles from "./Activity.module.css";
-import { Mark } from "./Mark";
+import { Sign } from "./Mark";
 import { Words } from "./Words";
-
-/** As many steps stand in a row. A usual run has no more. */
-const COLUMNS = 4;
 
 /** What the assistant did in this run, step by step, and what of it was saved earlier. */
 export function Activity({
@@ -27,8 +24,6 @@ export function Activity({
   // Until the stamp is down the assistant of scene 1 has nothing, whatever the server has already done.
   const isKept = scene === 1 && phase === "playing" && at !== "settled";
   const now = isKept ? s.activity.checking : scene === 2 && phase === "idle" ? s.scene2.idle : s.phase[phase];
-  const isUnderWay = phase === "idle" || phase === "playing";
-  const inRow = steps.length % COLUMNS;
 
   const source = standIn ? "standIn" : mode;
   // The score of scene 1's email is a saved one, in a live run, too.
@@ -52,27 +47,23 @@ export function Activity({
           {steps.map((entry) => {
             const { mark, state, did, note } = stepOf(entry, steps, locale);
             return (
-              <li key={entry.n}>
-                <Mark state={mark}>{state}</Mark>
-                <p className={styles.did}>{did}</p>
+              <li key={entry.n} data-state={mark}>
+                <Sign state={mark} />
+                {/* The sign repeats the shape of a stamp. For those who hear the page it has a word. */}
+                <p className={styles.did}>
+                  <span className="unseen">{state}: </span>
+                  {did}
+                </p>
                 <p className={styles.note}>{note}</p>
               </li>
             );
           })}
         </ol>
-        {(isUnderWay || inRow > 0 || said) && (
-          <div
-            className={styles.rest}
-            data-full={(steps.length > 0 && inRow === 0 && !said) || undefined}
-            style={{ gridColumn: `${inRow + 1} / -1` }}
-          >
-            {isUnderWay && <p>{now}</p>}
-            {said && (
-              <>
-                <p>{s.scene2.says}</p>
-                <Words className={styles.said} text={said} />
-              </>
-            )}
+        {(phase === "idle" || phase === "playing") && <p className={styles.now}>{now}</p>}
+        {said && (
+          <div className={styles.said}>
+            <p>{s.scene2.says}</p>
+            <Words text={said} />
           </div>
         )}
       </div>

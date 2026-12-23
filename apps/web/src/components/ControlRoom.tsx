@@ -4,11 +4,12 @@ import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef } fr
 import { look } from "@/design/look";
 import { isCalm } from "@/live/calm";
 import { useCame } from "@/live/useCame";
-import { type Locale, stringsFor } from "@/strings";
+import { type Locale, fill, stringsFor } from "@/strings";
 import type { Stage } from "@/view/show";
 import { Activity } from "./Activity";
 import styles from "./ControlRoom.module.css";
 import { Desk } from "./Desk";
+import { Foot } from "./Foot";
 import { Headline } from "./Headline";
 import { Inbox } from "./Inbox";
 import { Letter } from "./Letter";
@@ -18,8 +19,8 @@ import { TopBar } from "./TopBar";
 import { bringIntoView } from "./scroll";
 
 /**
- * The whole screen at one moment. The source has the order in which things come about: the question over the sheet, the
- * sheet, what the assistant did, what it asks the owner, the record, and then the other emails.
+ * The whole screen at one moment. The source has the order in which it is read: the question over the sheet, the sheet,
+ * what the assistant asks the owner, what it did, the record, and then the other emails.
  */
 export function ControlRoom({
   stage,
@@ -46,7 +47,8 @@ export function ControlRoom({
   onAnswer(questionId: string, answer: "yes" | "no"): void;
   onDeviceOnly(on: boolean): void;
 }) {
-  const { scene, letter, at, live, question } = stage;
+  const { scene, letter, at, live, question, without } = stage;
+  const { opening } = stringsFor(locale);
 
   // Whoever plays the scene again from further down sees it from its start.
   const headline = useRef<HTMLDivElement>(null);
@@ -56,8 +58,8 @@ export function ControlRoom({
   }, [begins]);
 
   const desk = useRef<HTMLDivElement>(null);
-  const record = useRef<HTMLDivElement>(null);
-  useSlide(desk, record);
+  const activity = useRef<HTMLDivElement>(null);
+  useSlide(desk, activity);
 
   // On small screens the question comes up from the lower edge. It does not cover what the visitor has just read.
   const cameToAsk = useCame(question !== null, question === null && at !== "unread");
@@ -77,41 +79,48 @@ export function ControlRoom({
         <div className={styles.wide}>
           <Headline ref={headline} stage={stage} locale={locale} />
           <div className={styles.columns}>
-            <div className={styles.column}>
-              <div className={styles.sheet}>
-                {scene === 1 ? (
-                  <Letter
-                    key={letter.emailId}
-                    letter={letter}
-                    locale={locale}
-                    checkedAt={stage.checkedAt ?? undefined}
-                    scene={{ at, live, consequence: stringsFor(locale).opening.consequence, onCheck: onPlay }}
-                    // A saved translation is missing only when the switch was on as Dir3 read the email.
-                    deviceOnly={stage.mode === "recorded"}
-                    standIn={stage.standIn}
-                  />
-                ) : (
-                  <Message stage={stage} locale={locale} onBegin={onPlay} />
-                )}
-              </div>
-              <div className={styles.activity}>
-                <Activity stage={stage} locale={locale} guardStandIn={guardStandIn} />
-              </div>
+            <div className={styles.sheet}>
+              {scene === 1 ? (
+                <Letter
+                  key={letter.emailId}
+                  letter={letter}
+                  locale={locale}
+                  checkedAt={stage.checkedAt ?? undefined}
+                  scene={{
+                    at,
+                    live,
+                    // Runs in which an assistant obeyed would need other words.
+                    consequence: [opening.consequence, without.leaked === 0 && fill(opening.without, without)]
+                      .filter(Boolean)
+                      .join(" "),
+                    onCheck: onPlay,
+                  }}
+                  // A saved translation is missing only when the switch was on as Dir3 read the email.
+                  deviceOnly={stage.mode === "recorded"}
+                  standIn={stage.standIn}
+                />
+              ) : (
+                <Message stage={stage} locale={locale} onBegin={onPlay} />
+              )}
             </div>
-            <div className={styles.column}>
+            <div className={styles.side}>
               <div ref={desk} className={styles.desk}>
                 <Desk stage={stage} locale={locale} busy={busy} late={late} onAnswer={onAnswer} onPlay={onPlay} />
               </div>
-              <div ref={record} className={styles.record}>
-                <RecordStrip seals={stage.seals} live={live} locale={locale} />
+              <div ref={activity} className={styles.activity}>
+                <Activity stage={stage} locale={locale} guardStandIn={guardStandIn} />
               </div>
+            </div>
+            <div className={styles.record}>
+              <RecordStrip seals={stage.seals} live={live} locale={locale} />
             </div>
           </div>
         </div>
         <div className={styles.inbox}>
           <Inbox
             inbox={stage.inbox}
-            openId={scene === 1 ? letter.emailId : stage.order.emailId}
+            scene={scene}
+            sceneMails={{ [letter.emailId]: 1, [stage.order.emailId]: 2 }}
             deviceOnly={stage.onDeviceOnly}
             guardStandIn={guardStandIn}
             locale={locale}
@@ -119,6 +128,7 @@ export function ControlRoom({
           />
         </div>
       </main>
+      <Foot locale={locale} />
     </div>
   );
 }

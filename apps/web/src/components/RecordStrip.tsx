@@ -22,14 +22,16 @@ export function RecordStrip({ seals, live, locale }: { seals: RecordEntry[]; liv
 
   return (
     <section className={styles.record} aria-labelledby={title} data-testid="record">
-      <h2 id={title}>{s.record.title}</h2>
-      <p>{s.record.text}</p>
+      <div className={styles.head}>
+        <h2 id={title}>{s.record.title}</h2>
+        <Link href={`/${locale}/record`}>{s.record.all}</Link>
+      </div>
       <ol>
         {seals.map((entry) => {
           const { mark, record } = stepOf(entry, seals, locale);
           return (
             <li key={entry.n}>
-              <Seal hash={entry.hash} size={68} drawing={entry.n > old} />
+              <Seal hash={entry.hash} size={56} drawing={entry.n > old} />
               <div>
                 <p>
                   {mark === "stopped" && <Sign state="stopped" />}
@@ -41,7 +43,6 @@ export function RecordStrip({ seals, live, locale }: { seals: RecordEntry[]; liv
           );
         })}
       </ol>
-      <Link href={`/${locale}/record`}>{s.record.all}</Link>
     </section>
   );
 }

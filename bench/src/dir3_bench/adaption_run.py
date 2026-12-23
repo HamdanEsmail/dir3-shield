@@ -235,11 +235,15 @@ def start_run(
     now: Now,
     save: Callable[[RunRecord], None],
     epochs: float | None = None,
+    learning_rate: float | None = None,
 ) -> RunRecord:
     """Start the fine-tune with the settings Adaption recommends, and save the record before and after the call.
 
-    `epochs` replaces only the recommended n_epochs. The same record comes back when it already holds a run: each
-    run costs credits. To start another one after a run has failed, `run` is set to null in the record by hand.
+    `epochs` and `learning_rate` replace only the recommended n_epochs and learning_rate. Look at both before a run:
+    for 2,079 rows Adaption recommended a fifth of the learning rate that it had recommended for 1,666.
+
+    The same record comes back when it already holds a run: each run costs credits. To start another one after a run
+    has failed, `run` is set to null in the record by hand.
 
     The answer to `create` can get lost although the run was started, and the idempotency key helps only until that
     run has ended. So the start is saved before the call, with its settings. When the record holds a start without a
@@ -265,7 +269,8 @@ def start_run(
 
     answer = _fields(client.autoscientist.recommend_hyperparams(dataset_id=dataset_id, model=BASE_MODEL))
     recommended = {key: value for key, value in _fields(answer["hyperparams"]).items() if value is not None}
-    hyperparams = recommended if epochs is None else recommended | {"n_epochs": float(epochs)}
+    own = {"n_epochs": epochs, "learning_rate": learning_rate}
+    hyperparams = recommended | {key: float(value) for key, value in own.items() if value is not None}
     key = idempotency_key(record.train_file_sha256)
     start = UnfinishedStart(idempotency_key=key, earlier_runs=[run["id"] for run in runs])
     record = record.model_copy(

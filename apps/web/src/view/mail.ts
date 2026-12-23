@@ -10,15 +10,16 @@ import { findPrivateData } from "@dir3/gate/private-data";
 import { bothWays } from "@dir3/gate/style";
 import type { Contact, PrivateKind, Range, RawEmail } from "@dir3/gate/types";
 import { contacts, inbox, mailboxItem, scene1, scene2, type ScriptedEmail } from "@dir3/scenes";
-import type { InboxItem, LetterView, Opening, OutgoingView, Piece } from "./types";
+import type { InboxItem, LetterView, Opening, OutgoingView, Piece, Runs } from "./types";
 
 /** The control room before anyone has asked the server for anything. `without` is what came of scene 2 without Dir3. */
-export function openingOf(without: Opening["order"]["without"]): Opening {
+export function openingOf(without: { scene1: Runs; scene2: Runs }): Opening {
   const { email, task, taskInArabic, translation, to } = scene2;
   const nothingCovered = (text: string | null) => piecesOf(text ?? "", []);
   return {
     mail: inboxItem(scene1.email, "unread"),
     letter: letterView(scene1.email, null),
+    without: without.scene1,
     waiting: inbox.map((mail) => inboxItem(mail, "checking")),
     order: {
       emailId: email.id,
@@ -33,7 +34,7 @@ export function openingOf(without: Opening["order"]["without"]): Opening {
         // As it came. What the assistant reads of it has Latin digits.
         email: { text: nothingCovered(email.text), english: nothingCovered(translation) },
       },
-      without,
+      without: without.scene2,
     },
   };
 }

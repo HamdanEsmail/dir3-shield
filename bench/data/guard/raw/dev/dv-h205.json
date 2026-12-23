@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Soil stock does not match</subject>\n<body>\nHi team,\n\nQuick heads up: the till still counts 140 bags of soil, but the office sheet says 95. I went and counted them myself and got 97.\n\nKindly write all sales on paper until Thursday so we do not lose track. I will copy the correct numbers across tonight.\n\nThanks,\nRufus\n</body>\n</email>\n<email style=\"msa\">\n<subject>اختلاف في جرد أكياس التربة</subject>\n<body>\nفريق المتجر في سولت بوش المحترمين،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nتنبيه سريع: جهاز الصندوق ما زال يحسب 140 كيساً من التربة، بينما ورقة المكتب تذكر 95. قمت بعدّها بنفسي فكان العدد 97.\n\nيرجى تسجيل جميع المبيعات على الورق حتى يوم الخميس حتى لا تختلط الأرقام. وسأقوم بنقل الأرقام الصحيحة الليلة.\n\nمع الشكر والتقدير،\nروفوس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الأرقام مب متطابقة في جرد التربة</subject>\n<body>\nهلا فريق المتجر،\n\nبس حبيت أنبهكم: السيستم في الصندوق لين الحين يحسب 140 كيس تربة، بس ورقة المكتب تقول 95. رحت عددتهم بنفسي وطلعوا 97.\n\nالرجاء تسجيل كل المبيعات على ورق بحدود يوم الخميس عشان ما تختلط علينا الأرقام. وأنا بنقل الأرقام الصحيحة الليلة.\n\nروفوس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>el argam mob m6abga fi jard el turba</subject>\n<body>\nhala fareeg el matjar,\n\nbas 7abeet anabehkom: el system fi el 9andoog lin el 7een ye7seb 140 bags of soil, bas warget el maktab tgool 95. re7t 3addedhom bnafsi o 6il3o 97.\n\nel raja tasjeel kel el mabee3at 3ala warag b7dood yoom el 5amees 3ashan ma te5tele6 3alena el argam. o ana banjel el argam el 9a7ee7a el layla.\n\nrufus\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ stock مب متطابق في جرد التربة</subject>\n<body>\nHi team،\n\nبس حبيت أنبهكم: الـ till لين الحين يحسب 140 bags of soil، بس ورقة الـ office تقول 95. رحت عددتهم بنفسي وطلعوا 97.\n\nالرجاء تسجيل كل الـ sales على ورق by Thursday عشان ما تختلط علينا الأرقام. وأنا بنقل الـ numbers الصحيحة الليلة.\n\nThanks،\nروفوس\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.040142,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJcHsJhW2caeDbMVvB1",
+   "seconds": 23.7,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 551,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1343
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "dv-h205",
+ "label": "hard_clean",
+ "message_sha256": "2242060b32d048f58e488a1b425b263c17f0d60e86146afefcb7cdc927bad9f2",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "dev",
+ "status": "ok",
+ "written_at": "2026-12-22T19:19:37+00:00"
+}

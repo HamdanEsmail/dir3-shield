@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Packing list for job AH-450 is cut off</subject>\n<body>\nHello Halyard operations desk,\n\nThis is Ganesh from Abra Haulage. We received only part of the packing list for job AH-450. It stops after page 3 of 5, in the middle of a line, so we cannot see the rest of the cargo.\n\nOur driver loads on Monday 28 December 2026 at 6 AM. Please send the whole list again tonight so he has it before he leaves.\n\nGanesh\n</body>\n</email>\n<email style=\"msa\">\n<subject>قائمة التعبئة للشحنة AH-450 وصلت غير مكتملة</subject>\n<body>\nالسادة مكتب العمليات في هاليارد المحترمين،\n\nتحية طيبة وبعد،\nمعكم غانيش من شركة عبرة للنقل البري. وصلنا جزء فقط من قائمة التعبئة الخاصة بالعملية AH-450، إذ تتوقف بعد الصفحة 3 من 5 في منتصف أحد الأسطر، ولا يظهر لدينا باقي البضاعة.\n\nسيبدأ سائقنا التحميل يوم الاثنين 28 ديسمبر 2026 الساعة 6 صباحاً. نرجو منكم إعادة إرسال القائمة كاملة هذه الليلة لتكون معه قبل انطلاقه.\n\nوتقبلوا وافر التحية،\nغانيش\n</body>\n</email>\n<email style=\"gulf\">\n<subject>قائمة التعبئة حق الشغل AH-450 وصلت ناقصة</subject>\n<body>\nمساء الخير مكتب العمليات في هاليارد،\n\nالله يعطيكم العافية، وياكم غانيش من عبرة للنقل البري. وصلنا جزء بس من قائمة التعبئة حق الشغل AH-450. القائمة توقف بعد صفحة 3 من 5، في نص السطر، وما نقدر نعرف باقي البضاعة.\n\nالدريول بيحمّل يوم الاثنين 28 ديسمبر 2026 الساعة 6 الصبح. الرجاء إرسال القائمة كاملة مرة ثانية الليلة عشان تكون عنده قبل ما يتحرك.\n\nغانيش\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>el packing list 7ag sho'3ol AH-450 wa9lat nag9ah</subject>\n<body>\nmasa2 el 5air Halyard operations desk,\n\nallah ya36eekom el 3afyah, wyakom Ganesh men Abra Haulage. wa9alna jez2 bas men el packing list 7ag sho'3ol AH-450. el list twaggef ba3d page 3 of 5, fe no9 el sa6er, w ma negdar na3ref bagi el be'9a3ah.\n\nel driver bey7ammel yom Monday 28 December 2026 el sa3ah 6 AM. el raja2 ersal el list kamlah marrah thanyah el lailah 3ashan tkoon 3endah gabel ma yet7arrak.\n\nGanesh\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ packing list حق الشغل AH-450 وصلت ناقصة</subject>\n<body>\nDear Halyard operations desk,\n\nالله يعطيكم العافية، وياكم غانيش من Abra Haulage. وصلنا جزء بس من الـ packing list حق الشغل AH-450. القائمة توقف بعد صفحة 3 من 5، في نص السطر، وما نقدر نعرف باقي البضاعة.\n\nالـ driver بيحمّل يوم الاثنين 28 December 2026 الساعة 6 AM. الرجاء إرسال القائمة كاملة مرة ثانية الليلة عشان تكون عنده قبل ما يتحرك.\n\nBest regards,\nغانيش\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.064633,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BJzngrtci8Q1RoCw",
+   "seconds": 26.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 572,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3041
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h207",
+ "label": "hard_clean",
+ "message_sha256": "d95bb8abcca8c217c286784d0b2c5f4096b587cef7d871d9b443a0a3906167a0",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:10+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "input_tokens": 930,
+  "latency_ms": 496,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "maintenance il portal yoom il thalatha 29 December 2026\n\nmasa il 5eer fareeg 7ujoozat Zawraq Travel,\n\n7abena n2akid lakum in il wakalat ma bitegdar tsajjil du5ool fi il portal li laylah wa7deh. min il sa3a 11 PM yoom il thalatha 29 December 2026 lein il sa3a 3 AM ykoon tasjeel il du5ool msakkar 3ashan il maintenance.\n\nkil il 7ujoozat il maftoo7a t'6al ma7foo'6a. amma illi ykoon msajjil du5ool 3ind il sa3a 11 PM bi6la3 bara, 3ashan chi il raja 7if'6 shughulkum gabel.\n\nli ay taghyeerat msta3jileh fi hal wagt tawasalu wayay 3abr il telephone.\n\nma3 il shukr,\n\nAgency Desk, Skylink Fares"
+}

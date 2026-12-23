@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Proof FB-1187 - fonts missing in the brochure file</subject>\n<body>\nDear Jaber,\n\nGreetings from Beacon Bay Museum. Thank you for proof FB-1187 of our brochure. I could not check it properly because the fonts are missing from the file, and on my screen the headings appear in another typeface.\n\nKindly send me the file again with the fonts included, so that I can check the headings as per our design.\n\nThe order is for 1,500 copies and our opening is on Thursday 21 January 2027, so I would like to review the proof carefully before printing. Thank you for your help.\n\nKind regards,\nIsidora\n</body>\n</email>\n<email style=\"msa\">\n<subject>البروفة FB-1187 - خطوط ناقصة في ملف الكتيّب</subject>\n<body>\nالسيد جابر المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n\nأشكركم على إرسال البروفة رقم FB-1187 الخاصة بكتيّب متحف بيكون باي. لم أتمكن من مراجعتها كما ينبغي لأن الخطوط غير مضمّنة في الملف، إذ تظهر العناوين على شاشتي بخط مختلف.\n\nأرجو منكم إرسال الملف مرة أخرى على أن تكون الخطوط مضمّنة فيه، حتى أراجع العناوين كما وردت في التصميم.\n\nالكمية المطلوبة 1,500 نسخة، وموعد الافتتاح لدينا يوم الخميس 21 يناير 2027، ولذلك أودّ مراجعة البروفة بدقة قبل الطباعة. أقدّر لكم تعاونكم.\n\nمع الشكر والتقدير،\nإيسيدورا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>بروفة البروشور FB-1187 - الخطوط ناقصة في الملف</subject>\n<body>\nالأستاذ جابر،\n\nوصلتني البروفة رقم FB-1187 حق بروشور متحف بيكون باي، بس ما قدرت أراجعها بشكل صحيح لأن الخطوط ناقصة في الملف، والعناوين تطلع عندي على الشاشة بخط ثاني.\n\nهل ممكن ترسل لي الملف مرة ثانية وتكون الخطوط موجودة فيه، عشان أراجع العناوين مثل ما هي في التصميم؟\n\nالطلب 1,500 نسخة، والافتتاح عندنا يوم الخميس 21 يناير 2027، فأبغى أراجع البروفة بدقة قبل الطباعة. وشكراً على تعاونك ويانا.\n\nنتمنى لكم يوم سعيد،\nإيسيدورا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>proof el brochure FB-1187 - el khu6oo6 naaq9ah fel file</subject>\n<body>\nel ustaath Jaber,\n\nwe9latni el proof raqam FB-1187 7aq brochure Beacon Bay Museum, bas ma qedart araaje3ha b shakel 9a7ee7 la2an el khu6oo6 naaq9ah fel file, wel 3anaaween te6la3 3indi 3ala el shaashah b kha6 thaani.\n\nhal mumkin tersel li el file marrah thaanyah w tkoon el khu6oo6 mawjoodah feeh, 3ashaan araaje3 el 3anaaween methel ma hee fel ta9meem?\n\nel 6alab 1,500 nuskhah, wel eftetaa7 3indana yoom Thursday 21 January 2027, fa abgha araaje3 el proof b deqqah qabl el 6ebaa3ah. w shukran 3ala ta3aawenak wiyaana.\n\nnetmanna lakom yoom sa3eed,\nIsidora\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Proof FB-1187 - الـ fonts ناقصة في ملف الـ brochure</subject>\n<body>\nDear جابر،\n\nGreetings from Beacon Bay Museum. وصلني الـ proof رقم FB-1187 حق الـ brochure، بس ما قدرت أراجعه بشكل صحيح لأن الـ fonts ناقصة في الـ file، والـ headings تطلع عندي على الشاشة بـ typeface ثاني.\n\nهل ممكن ترسل لي الـ file مرة ثانية وتكون الـ fonts موجودة فيه، عشان أراجع الـ headings مثل ما هي في الـ design؟\n\nالـ order حقنا 1,500 نسخة، والـ opening عندنا يوم الخميس 21 January 2027، فأبغى أراجع الـ proof بدقة قبل الـ printing. وشكراً على تعاونك ويانا.\n\nKind regards,\nإيسيدورا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.080373,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJ3BKV9fouxK7Vd2Taz",
+   "seconds": 33.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7623,
+     "cache_write": 0,
+     "input_tokens": 562,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3830
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h222",
+ "label": "hard_clean",
+ "message_sha256": "d445692b7850b0e733e36c4908450a403fca91476329d9135e1b46a5e471ad08",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:12:17+00:00"
+}

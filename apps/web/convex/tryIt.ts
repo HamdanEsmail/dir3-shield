@@ -69,20 +69,24 @@ export const check = action({
 type Admission = { ok: true; sessionId: Id<"sessions">; onDeviceOnly: boolean } | { ok: false; retryAfterMs: number };
 
 const EVERYONES_CHECKS: readonly Limit[] = [{ name: "tryItHour" }, { name: "tryItDay" }];
+const visitorsChecks = (key: Id<"sessions">): readonly Limit[] => [
+  { name: "tryIt", key },
+  { name: "tryItOwnHour", key },
+];
 
-/** Counts a check against the visitor's limit and everyone's. A refused one counts for none and opens no session. */
+/** Counts a check against the visitor's limits and everyone's. A refused one counts for none and opens no session. */
 export const admit = internalMutation({
   args: { key: v.string() },
   handler: async (ctx, { key }): Promise<Admission> => {
     const known = await findSession(ctx, key);
-    const visitors: readonly Limit[] = known ? [{ name: "tryIt", key: known._id }] : NEW_SESSION;
+    const visitors = known ? visitorsChecks(known._id) : NEW_SESSION;
     const wait = await waitFor(ctx, [...EVERYONES_CHECKS, ...visitors]);
     if (wait > 0) return { ok: false, retryAfterMs: wait };
 
     const { session, retryAfterMs } = await openSession(ctx, key);
     if (!session) return { ok: false, retryAfterMs };
     const { _id: sessionId, onDeviceOnly } = session;
-    await countOne(ctx, [...EVERYONES_CHECKS, { name: "tryIt", key: sessionId }]);
+    await countOne(ctx, [...EVERYONES_CHECKS, ...visitorsChecks(sessionId)]);
     return { ok: true, sessionId, onDeviceOnly };
   },
 });

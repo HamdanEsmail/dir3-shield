@@ -63,6 +63,16 @@ export default defineSchema({
     .index("by_sessionId_and_n", ["sessionId", "n"])
     .index("by_runId_and_n", ["runId", "n"]),
 
+  /**
+   * What lies behind a link for a visitor's own assistant (links.ts), in a session of its own. `past` is the connector's
+   * Past. `since` is the last entry of the record from before the visitor began anew.
+   */
+  links: defineTable({
+    sessionId: v.id("sessions"),
+    past: v.string(),
+    since: v.number(),
+  }).index("by_sessionId", ["sessionId"]),
+
   /** The checks of "Try it" that their visitor has reported as wrong. */
   reports: defineTable({
     sessionId: v.id("sessions"),

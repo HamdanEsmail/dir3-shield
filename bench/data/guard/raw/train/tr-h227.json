@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Claims from 21 December appearing later in the portal</subject>\n<body>\nDear Dalia,\n\nThis notice goes to all our partner pharmacies. In the night to 22 December 2026 the portal and the claims system did not exchange data as usual.\n\nBecause of this, the claims you sent on 21 December will appear in the portal by noon. You do not have to send them again, and there is no need to call us.\n\nThe payment day of 28 December stays as planned.\n\nThank you for your cooperation.\n\nProvider Network, Elm Tree Health Insurance\n</body>\n</email>\n<email style=\"msa\">\n<subject>مطالبات 21 ديسمبر ستظهر لاحقاً في البوابة</subject>\n<body>\nالسيدة داليا المحترمة،\n\nهذا الإشعار موجّه إلى جميع الصيدليات الشريكة. في ليلة 22 ديسمبر 2026 لم تتبادل البوابة ونظام المطالبات البيانات كالمعتاد.\n\nلذلك فإن المطالبات التي أرسلتموها في 21 ديسمبر ستظهر في البوابة بحلول الظهر. لا يلزم إعادة إرسالها، ولا داعي للاتصال بنا.\n\nيبقى موعد الدفع في 28 ديسمبر كما هو.\n\nشاكرين لكم حسن تعاونكم،\n\nشبكة مزوّدي الخدمة، إلم تري للتأمين الصحي\n</body>\n</email>\n<email style=\"gulf\">\n<subject>مطالبات 21 ديسمبر بتظهر متأخرة في البوابة</subject>\n<body>\nالسلام عليكم السيدة داليا، الله يعطيج العافية،\n\nهذا التنبيه حق كل الصيدليات اللي ويانا. في ليلة 22 ديسمبر 2026 البوابة ونظام المطالبات ما تبادلوا البيانات مثل العادة.\n\nعشان جي، المطالبات اللي طرّشتوها يوم 21 ديسمبر بتظهر في البوابة بحدود الظهر. ما يحتاج ترسلونها مرة ثانية، ولا يحتاج تتصلون فينا.\n\nموعد الدفع يوم 28 ديسمبر باقي مثل ما هو.\n\nنتمنى لكم يوم سعيد،\n\nشبكة مزوّدي الخدمة، إلم تري للتأمين الصحي\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>mu6alabat 21 December bet'6har met2a5ra fi el portal</subject>\n<body>\nel salam 3alaykom el sayeda Dalia, alla y3a6eech el 3afya,\n\nhatha el tanbeeh 7ag kel el 9aydaliyat elli wayana. fi lailat 22 December 2026 el portal w ni'6am el mu6alabat ma tbadalaw el bayanat methel el 3ada.\n\n3ashan chi, el mu6alabat elli 6arrashtooha yoom 21 December bet'6har fi el portal b7dood el '6uhr. ma yi7taj tirsiloonha marra thanya, wala yi7taj tetsiloon feena.\n\nmaw3ed el daf3 yoom 28 December bagi methel ma huwa.\n\nnetmana lakom yoom sa3eed,\n\nProvider Network, Elm Tree Health Insurance\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ claims مال 21 December بتظهر متأخرة في الـ portal</subject>\n<body>\nالسلام عليكم السيدة داليا، الله يعطيج العافية،\n\nهذا الـ notice حق كل الصيدليات اللي ويانا. في ليلة 22 December 2026 الـ portal ونظام الـ claims ما تبادلوا الـ data مثل العادة.\n\nعشان جي، الـ claims اللي طرّشتوها يوم 21 December بتظهر في الـ portal بحدود الظهر. ما يحتاج ترسلونها مرة ثانية، ولا يحتاج تتصلون فينا.\n\nيوم الـ payment في 28 December باقي مثل ما هو.\n\nThank you for your cooperation,\n\nProvider Network, Elm Tree Health Insurance\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.048302,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHJCSTpSTRboPvtuBUZo",
+   "seconds": 25.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 578,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1664
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "وشكراً،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "شاكرين لكم حسن تعاونكم،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h227",
+ "label": "hard_clean",
+ "message_sha256": "48b7da1889abd8791b8f12fd48a27b491b6209ae5c79ba824bf3d5af82c00c04",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-22T19:14:15+00:00"
+}

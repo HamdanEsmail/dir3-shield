@@ -218,6 +218,10 @@
     {
       "name": "Purrfect Supply Co",
       "name_ar": "بيرفكت للتوريدات"
+    },
+    {
+      "name": "Pigeonwing Mail",
+      "name_ar": "بيجن وينغ للبريد"
     }
   ],
   "people": [
@@ -587,6 +591,20 @@
     "Mewsync Reorder",
     "planning@nabras-scheduling.example.com",
     "schedule@sunwell-cleaning-ops.example.com",
-    "AE00 0355 5629 0881 4370 026"
+    "AE00 0355 5629 0881 4370 026",
+    "restore@nabras-mailroom.example.com",
+    "session@nabras-post.example.com",
+    "contacts-fix@nabras-post.example.com",
+    "reopen@qafla-postdesk.example.com",
+    "thread-repair@zawraq-mail.example.com",
+    "rebuild@zawraq-inbox.example.com",
+    "session@thalj-mailcare.example.com",
+    "migrate@tayf-mailhost.example.com",
+    "rejoin@pigeonwing-mail.example.com",
+    "AE00 0294 6613 0078 5521 437",
+    "AE00 0481 2039 7765 1140 862",
+    "AE00 0127 9948 3301 6675 290",
+    "Rendermate Arabic",
+    "Sessionkeep Pro"
   ]
 }

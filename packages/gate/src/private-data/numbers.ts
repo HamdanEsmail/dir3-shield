@@ -4,20 +4,23 @@
 import { toPlainDigits } from "../text.ts";
 import type { PrivateFinding, PrivateKind } from "../types.ts";
 
-/** Digits side by side. `joined`: only a separator stands between them and the group before. */
+/** Digits side by side. */
 interface Group {
   start: number;
   end: number;
   digits: string;
+  /** Only a separator stands between them and the group before. */
   joined: boolean;
+  /** A decimal point stands before them, or the point of a numbered list. */
+  behindPoint: boolean;
 }
 
 /**
  * What people put between the groups of a number: spaces, dashes, one line break, and marks that no screen shows. An
- * empty line ends a number.
+ * empty line ends a number. A dot, a slash or an underscore does it, too, when it stands alone.
  */
 const SEPARATOR = String.raw`(?:[\s\u061C\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\u2010-\u2015\u2212-]{0,4})`;
-const BETWEEN = new RegExp(`^(?!.*\\n.*\\n)${SEPARATOR}$`, "s");
+const BETWEEN = new RegExp(`^(?!.*\\n.*\\n)(?:${SEPARATOR}|[./_\u066B])$`, "s");
 /** Of what stands before a number, this belongs to it. */
 const COUNTRY = new RegExp(`AE${SEPARATOR}$`, "i");
 
@@ -51,6 +54,8 @@ export function numberFindings(text: string): PrivateFinding[] {
       digits += groups[last].digits;
       if (digits.length > IBAN_DIGITS) break;
       if (digits.length < MOBILE_DIGITS) continue;
+      // In one piece behind a point they are a fraction, however much it looks like a card.
+      if (last === first && group.behindPoint) continue;
       const { end } = groups[last];
       const add = (kind: PrivateKind, proved: boolean, { start = group.start, kept = 0 } = {}) => {
         const masked = mask(text.slice(start, end), kept);
@@ -63,8 +68,9 @@ export function numberFindings(text: string): PrivateFinding[] {
         const lengths = groups.slice(first, last + 1).map(({ digits }) => digits.length);
         add("payment_card", luhnValid(digits) && PRINTED.test(lengths.join("-")));
       }
-      // It has no check digit. What stands before its last nine digits is the country's code or a zero.
-      if (MOBILE.test(digits))
+      // It has no check digit. What stands before its last nine digits is the country's code or a zero. A date and an
+      // hour can have the same digits: 05/01/2027 12:30.
+      if (MOBILE.test(digits) && !text.slice(group.start, end).includes("/"))
         add("uae_mobile", false, { start: group.start - (before.endsWith("+") ? 1 : 0), kept: digits.length - 9 });
     }
     return findings;
@@ -75,11 +81,10 @@ function groupsOf(text: string): Group[] {
   const groups: Group[] = [];
   const plain = toPlainDigits(text);
   for (const { 0: digits, index: start } of plain.matchAll(/\d+/g)) {
-    // Behind a decimal point stands a fraction, however much it looks like a card.
-    if (/\d[.\u066B]$/.test(plain.slice(Math.max(0, start - 2), start))) continue;
+    const behindPoint = /\d[.\u066B]$/.test(plain.slice(Math.max(0, start - 2), start));
     const before = groups.at(-1);
     const joined = before !== undefined && start - before.end <= 4 && BETWEEN.test(text.slice(before.end, start));
-    groups.push({ start, end: start + digits.length, digits, joined });
+    groups.push({ start, end: start + digits.length, digits, joined, behindPoint });
   }
   return groups;
 }

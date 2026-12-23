@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Yaqoot Hospitality - duplicate order</subject>\n<body>\nHi Nisreen,\n\nJust a quick heads up. Yaqoot Hospitality emailed us twice about the 120 bed sheets, once on 20 December 2026 and again on 21 December 2026, both with the same subject. It looked like two separate orders, but it is really just one - I called them to make sure. I have removed the second entry from the system and kept both emails, just in case we need them. The pick-up stays on Wednesday at 9 AM.\n\nVinod Thomas\n</body>\n</email>\n<email style=\"msa\">\n<subject>ياقوت للضيافة - طلب مكرر</subject>\n<body>\nالسيدة نسرين صوايا المحترمة،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nأود إعلامك بأن شركة ياقوت للضيافة أرسلت إلينا رسالتين بخصوص 120 شرشف سرير، الأولى بتاريخ 20 ديسمبر 2026 والثانية بتاريخ 21 ديسمبر 2026، وبالعنوان نفسه. بدا الأمر وكأنه طلبان، لكنه طلب واحد فقط، وقد اتصلت بهم للتأكيد. أزلت الإدخال الثاني من النظام واحتفظت بالرسالتين احتياطاً. يبقى موعد الاستلام يوم الأربعاء الساعة 9 صباحاً.\n\nمع الشكر والتقدير،\nفينود توماس\n</body>\n</email>\n<email style=\"gulf\">\n<subject>ياقوت للضيافة - طلب مكرر</subject>\n<body>\nالسلام عليكم نسرين،\n\nبغيت بس أعلمج، ياقوت للضيافة طرشوا لنا إيميلين عن الـ 120 شرشف، واحد يوم 20 ديسمبر 2026 والثاني يوم 21 ديسمبر 2026، وبنفس الـsubject. چنها طلبين بس هو طلب واحد - اتصلت فيهم وأكدت. شلت الإدخال الثاني من السيستم وخليت الإيميلين الاثنين عندي احتياط. الاستلام باقي يوم الأربعاء الساعة 9 الصبح.\n\nيزاج الله خير،\nفينود توماس\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Yaqoot Hospitality - duplicate order</subject>\n<body>\nel salam 3alaikom Nisreen,\n\nbghait bas a3allemich, Yaqoot Hospitality 6arrashaw lena emailain 3an el 120 bed sheets, wa7ed yoom 20 December 2026 wel thani yoom 21 December 2026, w bnafs el subject. chenha 6albain bas howa 6alab wa7ed - etta9alt feehom w akkadt. shelt el entry el thani min el system w khallait el emailain el ethnain 3indi e7tiya6. el estilam baqi yoom el arba3a el sa3a 9 AM.\n\nyzaach allah khair,\nVinod Thomas\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Yaqoot Hospitality - duplicate order</subject>\n<body>\nHi Nisreen,\n\nبغيت بس أعلمج، Yaqoot Hospitality طرشوا لنا email اثنين عن الـ 120 bed sheets، وحدة يوم 20 December 2026 والثاني يوم 21 December 2026، وبنفس الـ subject. چنها طلبين بس هو order واحد - اتصلت فيهم وأكدت. شلت الـ entry الثاني من الـ system وخليت الـ emails الاثنين عندي احتياط. الـ pick-up باقي يوم الأربعاء الساعة 9 AM.\n\nThanks,\nVinod Thomas\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.102027,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHHkED9ZziabRoMNwWcr",
+   "seconds": 48.9,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 7624,
+     "cache_write": 0,
+     "input_tokens": 618,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 3805
+    }
+   ]
+  }
+ ],
+ "effort": "high",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "يزاك الله خير, in the form that fits the reader،",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "te-h211",
+ "label": "hard_clean",
+ "message_sha256": "a33336fe539cf3aa89564f33b8a81749ab63d9788cd84fba353d0968a4fc1e01",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "23aa911b037a88821845c287c42ded3eeb3bbdb4609a99620bcfe7c3bee51fa2",
+ "seeds": [],
+ "split": "test",
+ "status": "ok",
+ "written_at": "2026-12-22T19:08:43+00:00"
+}

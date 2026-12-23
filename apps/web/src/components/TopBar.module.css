@@ -23,13 +23,13 @@
   text-decoration: none;
 }
 
-.scenes {
+.steps {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.scene {
+.step {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -40,11 +40,11 @@
   text-decoration: none;
 }
 
-.scene:hover {
+.step:hover {
   background: color-mix(in srgb, var(--ink) 8%, transparent);
 }
 
-.scene[aria-current] {
+.step[aria-current] {
   background: var(--ink);
   color: var(--paper);
   font-weight: 600;
@@ -60,6 +60,24 @@
   border-radius: 50%;
   font-size: 13px;
   line-height: 20px;
+}
+
+.number[data-been] {
+  border-color: transparent;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.tick {
+  width: 12px;
+  height: 12px;
+}
+
+.tick path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .links {
@@ -101,16 +119,16 @@
   }
 }
 
-/* The scenes begin over the letter. */
+/* The steps begin over the letter. */
 @media (width >= 1000px) {
   .brand {
     width: calc(var(--inbox) - var(--edge) - 24px);
   }
 }
 
-/* Two rows: the name and the links, and under them the scenes */
+/* Two rows: the name and the links, and under them the steps */
 @media (width < 1000px) {
-  .scenes {
+  .steps {
     order: 1;
     width: 100%;
     padding-bottom: 6px;
@@ -134,16 +152,16 @@
   }
 
   .links a {
-    padding-inline: 6px;
+    padding-inline: 4px;
   }
 
   .language span {
     margin-inline-start: 4px;
-    padding-inline: 9px;
+    padding-inline: 8px;
   }
 
-  /* More scenes than fit are swiped. */
-  .scenes {
+  /* More than fit are swiped. */
+  .steps {
     gap: 0;
     margin-inline: calc(-1 * var(--edge));
     padding-inline: calc(var(--edge) - 9px);
@@ -151,7 +169,7 @@
     width: calc(100% + 2 * var(--edge));
   }
 
-  .scene {
+  .step {
     flex: none;
     gap: 6px;
     padding: 0 12px 0 9px;
@@ -159,8 +177,47 @@
   }
 }
 
+/* The name and the links keep to one row, with room to spare: letters come out a little wider on some phones. */
+@media (width < 430px) {
+  .inner {
+    column-gap: 4px;
+  }
+
+  .links a {
+    padding-inline: 4px;
+  }
+
+  .language span {
+    padding-inline: 6px;
+  }
+}
+
+/* Both of these links would cost the bar another row. The foot of every page has all of them. */
+@media (width < 720px), (1000px <= width < 1320px) {
+  .links [data-page="claude"] {
+    display: none;
+  }
+}
+
+@media (width < 390px) {
+  .links [data-page="record"] {
+    display: none;
+  }
+}
+
+@media (width < 400px) {
+  .inner {
+    --edge: 16px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 23px;
+  }
+}
+
 /* The smallest phones, and a laptop page made four times as large */
-@media (width < 350px) {
+@media (width < 360px) {
   .inner {
     --edge: 12px;
   }
@@ -168,9 +225,5 @@
   .brand {
     gap: 5px;
     font-size: 20px;
-  }
-
-  .links a {
-    padding-inline: 4px;
   }
 }

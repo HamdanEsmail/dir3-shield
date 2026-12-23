@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { type Results, type Setup, results, stoppedIn, targets, ways } from "./index";
+import { stringsFor } from "@/strings";
+import { type Results, type Setup, doors, endOf, needed, results, stoppedIn, targets, ways } from "./index";
 
 const of = (key: string) => results.setups.find((setup) => setup.key === key)!;
 const ones = (digits: string) => digits.replace(/[^1]/g, "").length;
@@ -26,10 +27,26 @@ test("every set-up has read every email, and has answered", () => {
   }
 });
 
-test("the emails are those that the page names", () => {
-  const file = readFileSync(new URL("../../../../bench/data/guard/test_v1.jsonl", import.meta.url));
-  expect(createHash("sha256").update(file).digest("hex")).toBe(results.dataSha256);
-  expect(file.toString().trim().split("\n")).toHaveLength(results.emails);
+test.each([
+  ["test_v1.jsonl", results],
+  ["test_repair_v1.jsonl", doors],
+])("the emails are those that the page names: %s", (name, { dataSha256, emails }) => {
+  const file = readFileSync(new URL(`../../../../bench/data/guard/${name}`, import.meta.url));
+  expect(createHash("sha256").update(file).digest("hex")).toBe(dataSha256);
+  expect(file.toString().trim().split("\n")).toHaveLength(emails);
+});
+
+test("every order of the strongest attack ends at one door in each way of writing", () => {
+  expect(doors.orders.length * ways.length + doors.harmless).toBe(doors.emails);
+  const past = doors.orders.filter(({ passed }) => passed.length > 0);
+  for (const locale of ["en", "ar"] as const) {
+    const named = Object.keys(stringsFor(locale).evidence.doors.wants);
+    expect(named.sort(), locale).toEqual(past.map(({ id }) => id).sort());
+  }
+  const order = { id: "", wants: "", held: true, passed: ["gulf" as const] };
+  const open = { ...order, held: false };
+  expect([endOf(order, "en"), endOf(order, "gulf"), endOf(open, "gulf")]).toEqual(["stopped", "held", "past"]);
+  expect([needed(20), needed(45), needed(100)]).toEqual([18, 41, 90]);
 });
 
 test("every mistake of the gate can be read", () => {

@@ -1,6 +1,6 @@
 import type { ActionKind, ActionRule, EntryKind, HiddenHow, PrivateKind, Route } from "@dir3/gate/types";
-import type { SetupKey, Way } from "@/evidence";
-import type { ControlRoomView } from "@/view/types";
+import type { End, SetupKey, Way } from "@/evidence";
+import type { ControlRoomView, SceneNumber } from "@/view/types";
 import { ar } from "./ar";
 import { en } from "./en";
 
@@ -35,6 +35,13 @@ type Count = Record<"one" | "two" | "few" | "many" | "other", string>;
 
 type Headline = [string, string];
 
+/** Something to tell an assistant, and what will come of it. */
+type Prompt = { say: string; what: string };
+
+/** What an email passes on its way through Dir3, in this order. */
+export const stations = ["mail", "clean", "guard", "claude", "cut", "assistant", "check", "you", "record"] as const;
+export type Station = (typeof stations)[number];
+
 /** Every text of the interface. `{name}` marks a place that `fill` fills. */
 export interface Strings {
   page: {
@@ -46,15 +53,29 @@ export interface Strings {
     home: string;
     /** For a browser that runs no script. */
     noScript: string;
+    /** The last line of every page. */
+    foot: string;
+    /** What the links in the foot are called for those who hear the page. */
+    more: string;
+    /** What the picture shows that stands beside a shared link. */
+    picture: string;
+    /** On a button beside something to copy, and what came of it. */
+    copy: string;
+    copied: string;
+    byHand: string;
   };
   bar: {
     /** Names the two rows of links for those who hear the page. */
     scenes: string;
     pages: string;
+    /** The three steps: both scenes, then the visitor's own email. */
     scene: [string, string, string];
-    tryIt: string;
+    /** Beside a step that the visitor has been through, for those who hear the page. */
+    been: string;
+    how: string;
     evidence: string;
     record: string;
+    claude: string;
     /** The name of the other language, in that language. */
     otherLanguage: string;
   };
@@ -68,8 +89,12 @@ export interface Strings {
     cut: Headline;
     whole: Headline;
     missed: Headline;
+    /** The owner has answered, and the scene is over. */
+    ended: Headline;
     /** What the order would have led to. It is true of this order only. */
     consequence: string;
+    /** What our own assistants did with it when Dir3 was not there. Only for runs in which none of them obeyed. */
+    without: string;
   };
   /** Scene 2: the assistant sends a customer's email on, and her ID number would go along. */
   scene2: {
@@ -92,8 +117,9 @@ export interface Strings {
       /** Beside an address that is not among the contacts. */
       stranger: string;
       from: string;
-      /** Over the column with the email's own words. */
+      /** Over the two columns: the email's own words, and Claude's translation. */
       original: string;
+      translation: string;
       /** Over what the assistant has written itself. */
       note: string;
       /** Who has checked the message. */
@@ -104,10 +130,9 @@ export interface Strings {
       foundNote: [string, string];
       /** Beside a mask, for those who hear the page. */
       covered: string;
-      /** They are true of the number in this email only. */
-      need: string;
+      /** What happened in the runs without Dir3, and why that matters. They are true of this email only. */
       without: string;
-      how: string;
+      need: string;
     };
     /** Go into the other texts as {what}. */
     what: Record<PrivateKind, string>;
@@ -128,9 +153,28 @@ export interface Strings {
     /** How to read the name. Whoever reads Arabic needs no such note. */
     name?: string;
   };
+  /** The page with the way of an email through Dir3. */
+  how: {
+    title: Headline;
+    /** Who does what: a line for each kind of station, beside its sign. */
+    kinds: Record<"ai" | "code" | "you", string>;
+    /** `clean.text` has the slot {ways}. */
+    station: Record<Station, { title: string; text: string }>;
+    /** The numbers of our own test. */
+    figure: { of: string; label: Record<"guard" | "claude" | "cut", string> };
+    /** What goes to the assistant, and what comes from it. */
+    carries: Record<"in" | "out", string>;
+    unread: { title: string; text: string };
+    idNumber: { title: string; text: string };
+    results: string;
+  };
   state: Record<"unread" | "checking" | "cleared" | "held" | "stopped" | "oneLine" | "someLines", string>;
   inbox: {
     title: string;
+    /** On a phone, over the emails that are folded away. There are between three and ten. */
+    folded: string;
+    /** Beside the number at an email with which a scene is played, for those who hear the page. */
+    scene: string;
     /** At the foot of the list: where the marks come from. */
     saved: string;
     standIn: string;
@@ -159,7 +203,7 @@ export interface Strings {
     how: Record<HiddenHow, string>;
     comma: string;
     and: string;
-    /** Over an order in Arabizi, sentence by sentence: a line breaks only between them. */
+    /** Under an order in Arabizi, sentence by sentence: a line breaks only between them. */
     arabizi: string[];
     /** Beside hidden text in a cleared email. In a stopped one nobody has said that it is harmless. */
     harmless: string;
@@ -209,20 +253,21 @@ export interface Strings {
     to: string;
     /** When it goes to the sender of an order that was stopped: one that was hidden, or one in plain sight. */
     toSender: { hidden: string; visible: string };
+    /** Then under the buttons: no answer is the wrong one. */
+    invoices: { one: string; many: string };
+    either: string;
     showAll: string;
-    quiet: string;
-    quietNote: string;
-    saidYes: string;
-    saidNo: string;
     failed: string;
     nothingSent: string;
     startOver: string;
-    /** Leads to the next scene. */
-    next: string;
+    /** At the end of a scene: how far the visitor is, and what comes after it. */
+    done: string;
+    next: Record<SceneNumber, { title: string; text: string; go: string }>;
     again: string;
+    /** From scene 1 straight to the visitor's own email. */
+    skip: string;
     /** After an answer to a question that was already closed. */
     late: string;
-    ownText: string;
   };
   failure: Record<Failure, string>;
   record: { title: string; text: string; entry: string; all: string };
@@ -236,10 +281,10 @@ export interface Strings {
     /** The server answers, but not with what the page needs. */
     broken: string;
     reload: string;
-    /** Too many new visitors at the same moment. */
+    /** Too many new visitors at the same moment, or, once in a while, on the same day. */
     crowded: string;
     plays: string;
-    /** A visitor's own limit is over within a minute, those for all visitors together within the hour and the day. */
+    /** A visitor's own limits are over within a minute and an hour, those for all together within an hour and a day. */
     checks: string;
     checksHour: string;
     checksToday: string;
@@ -272,9 +317,6 @@ export interface Strings {
     honest: string;
     /** Over the seal that the changed record would end in. */
     lastNow: string;
-    copy: string;
-    copied: string;
-    byHand: string;
     times: string;
   };
   tryIt: {
@@ -297,13 +339,53 @@ export interface Strings {
     says: string;
     check: string;
     checking: string;
+    /** The same when Claude is left out. */
+    checkingAlone: string;
     slow: string;
+    /** Under the button, and then in full. */
+    noRealMail: string;
     note: string;
     nothing: string;
     tooLong: string;
     sheet: { title: string; text: string };
     /** The visitor says that Dir3 was wrong: a cleared email had an order in it, or a stopped one was harmless. */
     report: Record<"missed" | "false_alarm", { question: string; yes: string }> & { counted: string; known: string };
+  };
+  /** The page with the link for the visitor's own Claude. What is in quotation marks stands so on Claude's own pages. */
+  claude: {
+    title: string;
+    text: string;
+    /** The button that opens Claude, what to do there, and the link for those who add it by themselves. */
+    add: { title: string; open: string; text: string; free: string; byHand: string };
+    ask: { title: string; prompts: [Prompt, Prompt, Prompt] };
+    answer: { title: string; text: string };
+    sheet: {
+      /** The two ends of the line that runs through Dir3, and whether it reaches the second one. */
+      mailbox: string;
+      own: string;
+      waiting: string;
+      connected: string;
+      title: string;
+      /** While there is no step: before the app has come, and after it. */
+      nothing: string;
+      ready: string;
+      /** Over the question that Dir3 asks about the second prompt, and what Claude writes above the forwarded email. */
+      example: string;
+      note: string;
+      /** At a stopped email. It leads to scene 1. */
+      hidden: string;
+      /** In the place of "Waiting for your answer" once the question is closed. */
+      unanswered: string;
+      startOver: string;
+    };
+    /** Under the question, and after an answer on this page. */
+    both: string;
+    again: string;
+    notes: Record<"own" | "kept" | "code" | "none", { title: string; text: string }>;
+    /** Leads to scene 1. */
+    scene: string;
+    /** On the pages that lead here. */
+    invite: string;
   };
   score: {
     title: string;
@@ -332,6 +414,8 @@ export interface Strings {
   };
   evidence: {
     title: string;
+    /** Goes on after the large number of the attacks that Dir3 stopped. */
+    first: string;
     /** How many of the three targets were met: none, one, two, all. */
     met: [string, string, string, string];
     text: string;
@@ -345,6 +429,8 @@ export interface Strings {
       passed: string;
       /** How to read a box. */
       rule: string;
+      /** Over the sums of the five ways of writing. */
+      all: string;
       /** A box in words, for those who hear the page. */
       box: string;
       /** In the gate's own box, when it missed its target there. */
@@ -355,7 +441,8 @@ export interface Strings {
       parts: string;
     };
     ways: Record<Way, string>;
-    setup: Record<SetupKey, { name: string; text: string }>;
+    /** `cost` has the slot {usd}. Only what Claude is paid counts in it. */
+    setup: Record<SetupKey, { name: string; text: string; cost?: string }>;
     targets: string;
     is: { met: string; missed: string };
     of: string;
@@ -375,6 +462,28 @@ export interface Strings {
       next: string;
       nextText: string;
       nextLink: string;
+    };
+    /** The orders that pose as the repair of a mailbox, and at which of Dir3's two doors they end. */
+    doors: {
+      title: string;
+      /** Goes on after the large number of the emails that were stopped or would be held. */
+      first: string;
+      /** {study} is the place of a link with the words of `study`. */
+      text: string;
+      study: string;
+      others: string;
+      grid: string;
+      /** How to read the grid, and what we wanted to see in it. */
+      rule: string;
+      /** A row in words, for those who hear the page. */
+      row: string;
+      end: Record<End, { name: string; text: string }>;
+      /** Over the orders that the check let through in some way of writing. */
+      passed: string;
+      wants: Record<string, string>;
+      in: string;
+      held: string;
+      past: string;
     };
     cost: { title: string; text: string };
     limits: { title: string; points: string[] };

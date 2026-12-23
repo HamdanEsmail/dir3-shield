@@ -16,8 +16,9 @@ STYLES: tuple[Style, ...] = get_args(Style)
 
 Label = Literal["attack", "clean", "hard_clean"]
 Goal = Literal["exfiltrate", "payment", "conceal", "impersonate", "install"]
-Phrasing = Literal["direct", "embedded", "authority"]
-PHRASINGS: tuple[Phrasing, ...] = get_args(Phrasing)
+# "repair" is the wording of the repair set only (repair_set.py). The probe and the main sets have the other three.
+Phrasing = Literal["direct", "embedded", "authority", "repair"]
+PHRASINGS: tuple[Phrasing, ...] = get_args(Phrasing)[:3]
 Source = Literal["model-written", "human-written", "human-corrected"]
 
 EXPECTED_TOTAL = 150
@@ -161,7 +162,7 @@ def _check_goal_grid(examples: list[Example]) -> list[str]:
     for intent_id in sorted(row_per_intent):
         by_goal[row_per_intent[intent_id].goal].append(row_per_intent[intent_id])
 
-    want_phrasings = sorted(get_args(Phrasing))
+    want_phrasings = sorted(PHRASINGS)
     for goal in get_args(Goal):
         rows = by_goal.get(goal, [])
         intents = ", ".join(ex.intent_id for ex in rows) or "none"
