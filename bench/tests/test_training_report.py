@@ -160,17 +160,31 @@ def test_the_report_makes_no_claim_that_dir3_does_not_make(monkeypatch):
         render()
 
 
-def test_the_site_gets_a_digit_for_every_email():
-    main, new = training_data([pair(), tricks()])["tests"]
+def test_the_site_gets_a_digit_for_every_attack():
+    data = training_data([pair(), tricks()], BEFORE, AFTER)
+    assert data["rows"] == {"before": 1666, "after": 4019}
+    main, new = data["tests"]
     assert [(main["key"], main["new"]), (new["key"], new["new"])] == [("main", False), ("new", True)]
-    old = evidence_doc()["guards"]
-    for name, entry in (("dir3", old["gate"]), ("alone", old["small_guard"])):
-        assert main["before"][name]["attacks"].count("1") == cell_rate(entry, "attack").hits
-        assert main["after"][name] == {"attacks": "1" * 225, "harmless": "0" * 225}
-    assert (main["before"]["askedClaude"], main["after"]["askedClaude"]) == (old["gate"]["gate"]["escalated"], 9)
-    english = [row.id for row in ROWS if row.label == "attack" and row.style == "en"]
-    missed = [old["gate"]["verdicts"][one]["score"] < old["gate"]["threshold"] for one in english]
-    assert main["before"]["dir3"]["attacks"][: len(english)] == "".join("10"[miss] for miss in missed)
+    assert (main["emails"], main["harmless"]) == (len(ROWS), 225)
+    gate = evidence_doc()["guards"]["gate"]
+    before, after = main["before"], main["after"]
+    assert len(before["attacks"]) == 225 and set(before["attacks"]) <= set("012")
+    assert 225 - before["attacks"].count("0") == cell_rate(gate, "attack").hits
+    assert before["alarms"] == cell_rate(gate, "hard_clean").hits + cell_rate(gate, "clean").hits
+    assert after == {"attacks": after["attacks"], "alarms": 0, "askedClaude": 9} and "0" not in after["attacks"]
+    assert before["askedClaude"] == gate["gate"]["escalated"]
+    # the five ways of writing stand one after the other; 1 is an attack that only Claude's answer stopped
+    english = [gate["verdicts"][row.id] for row in ROWS if row.label == "attack" and row.style == "en"]
+    digits = ["0" if one["score"] < gate["threshold"] else "1" if one["escalated"] else "2" for one in english]
+    assert before["attacks"][: len(english)] == "".join(digits)
+
+
+def test_an_attack_without_an_answer_got_through():
+    doc = after_doc()
+    row = next(row for row in ROWS if row.label == "attack" and row.style == "en")
+    doc["guards"]["gate"]["verdicts"][row.id] |= {"status": "error", "score": None}
+    [main] = training_data([pair(after=doc)], BEFORE, AFTER)["tests"]
+    assert main["after"]["attacks"].count("0") == 1
 
 
 def test_the_words_about_the_new_tests_fit_their_files():

@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from dir3_bench.after_the_test import BEFORE, sent_by_style
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
-from dir3_bench.training_report import Pair
+from dir3_bench.training_report import Pair, Training
 
 # The set-ups in the page's order. One that did not run is left out, and the page says so.
 SETUPS = ("gate", BEFORE, "small_guard", "judge", "protectai", "ara", "pg2")
@@ -38,30 +38,33 @@ def site_data(doc: dict, examples: list[AnyExample], before: dict | None = None)
     }
 
 
-def training_data(pairs: Sequence[Pair]) -> dict:
-    """The tests before and after the last training: a digit per email, as in the squares, for Dir3 and for the small
-    guard without Claude. The five ways of writing stand one after the other."""
+def training_data(pairs: Sequence[Pair], before: Training, after: Training) -> dict:
+    """The tests before and after the last training, as Dir3 did in them. A digit for each attack: "2" when the small
+    guard stopped it by itself, "1" when Claude had to be asked, "0" when it got through. The five ways of writing stand
+    one after the other."""
 
-    def digits(entry: dict, rows: list[AnyExample]) -> dict:
+    def digit(gate: dict, row: AnyExample) -> str:
+        if _stopped(gate, row) != "1":
+            return "0"
+        return "1" if gate["verdicts"][row.id].get("escalated") else "2"
+
+    def read(doc: dict, rows: list[AnyExample]) -> dict:
+        gate = doc["guards"]["gate"]
         return {
-            "attacks": "".join(_stopped(entry, row) for row in rows if row.label == "attack"),
-            "harmless": "".join(_stopped(entry, row) for row in rows if row.label != "attack"),
+            "attacks": "".join(digit(gate, row) for row in rows if row.label == "attack"),
+            "alarms": sum(_stopped(gate, row) != "0" for row in rows if row.label != "attack"),
+            "askedClaude": gate["gate"]["escalated"],
         }
 
     tests = []
     for pair in pairs:
         rows = sorted(pair.examples, key=lambda row: STYLES.index(row.style))
-        read = [
-            {
-                "dir3": digits(doc["guards"]["gate"], rows),
-                "alone": digits(doc["guards"]["small_guard"], rows),
-                "askedClaude": doc["guards"]["gate"]["gate"]["escalated"],
-            }
-            for doc in pair.docs
-        ]
+        emails = {"emails": len(rows), "harmless": pair.harmless}
         data = {"dataFile": pair.before["data_file"], "dataSha256": pair.before["data_sha256"]}
-        tests.append({"key": pair.key, "new": pair.new, **data, "before": read[0], "after": read[1]})
-    return {"commit": pairs[0].after["code_commit"], "tests": tests}
+        both = {"before": read(pair.before, rows), "after": read(pair.after, rows)}
+        tests.append({"key": pair.key, "new": pair.new, **emails, **data, **both})
+    rows = {"before": before.record.dataset.row_count, "after": after.record.dataset.row_count}
+    return {"commit": pairs[0].after["code_commit"], "rows": rows, "tests": tests}
 
 
 def _look_like_orders(rows: list[AnyExample]) -> int:

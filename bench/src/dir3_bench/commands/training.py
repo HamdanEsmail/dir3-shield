@@ -71,9 +71,11 @@ def _training(args: argparse.Namespace) -> int:
     """Write the report and the site's data, or with --check only compare them: 1 when one differs from the results."""
     try:
         pairs = [_pair(test) for test in TESTS]
-        texts = {args.md: report(pairs)}
+        before, after = _trained(BEFORE, only_old=True), _trained(AFTER, only_old=False)
+        then = _then(pairs, after.record.adapter.adapter_sha256)
+        texts = {args.md: render_training(pairs, before, after, then)}
         if args.site:
-            texts[args.site] = json.dumps(training_data(pairs), ensure_ascii=False, indent=2) + "\n"
+            texts[args.site] = json.dumps(training_data(pairs, before, after), ensure_ascii=False, indent=2) + "\n"
         differ = [path for path, text in texts.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
     except (OSError, ValueError) as err:
         print(err)
@@ -86,11 +88,6 @@ def _training(args: argparse.Namespace) -> int:
         write_text_atomic(path, text)
         print(f"wrote {path}")
     return 0
-
-
-def report(pairs: Sequence[Pair]) -> str:
-    before, after = _trained(BEFORE, only_old=True), _trained(AFTER, only_old=False)
-    return render_training(pairs, before, after, _then(pairs, after.record.adapter.adapter_sha256))
 
 
 def _pair(test: Test) -> Pair:
