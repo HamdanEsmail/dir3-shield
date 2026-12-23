@@ -6,25 +6,31 @@ import {
   type Setup,
   type SetupKey,
   type Target,
+  byOrder,
   count,
-  doors,
+  readingOf,
   results,
   sentence,
   setupOf,
   stoppedIn,
   stoppedInAll,
   targets,
+  training,
+  twice,
   ways,
 } from "@/evidence";
-import { type Locale, type Strings, fill, stringsFor } from "@/strings";
+import { type Locale, type Strings, fill, listed, stringsFor } from "@/strings";
 import { repository } from "@/view/repository";
 import { writingOf } from "@/view/writing";
+import { Alarms } from "./Alarms";
 import { Doors } from "./Doors";
 import styles from "./Evidence.module.css";
+import { Friends } from "./Friends";
 import { Page } from "./Page";
 import { Paper } from "./Paper";
 import { Squares } from "./Squares";
 import { Stamp } from "./Stamp";
+import { Training } from "./Training";
 
 type Words = Strings["evidence"];
 
@@ -35,9 +41,9 @@ const percent = (share: number) => `${(100 * share).toFixed(1)}%`;
 /** Kept together in an Arabic sentence, too, where the sign would change sides. */
 const dollars = (usd: number) => `\u2066$${usd.toFixed(2)}\u2069`;
 
-/** What Dir3 did with the test emails, beside other guards, and every mistake it made. All numbers come from one file. */
+/** What Dir3 did with the test emails, beside other guards, and every mistake it made in the harder test. */
 export function Evidence({ locale }: { locale: Locale }) {
-  const s = stringsFor(locale).evidence;
+  const { evidence: s, letter } = stringsFor(locale);
   const goals = targets(results);
   const rows = (keys: SetupKey[]) => keys.map((key) => setupOf(results, key)!);
   const [gate] = rows(["gate"]);
@@ -45,8 +51,11 @@ export function Evidence({ locale }: { locale: Locale }) {
   const size = { attacks: attacks.length, harmless: harmless.length };
   const caught = stoppedInAll(gate!).attacks;
   const best = Math.max(...rows(published).map((setup) => count(stoppedInAll(setup).attacks)));
-  const missed = results.wrong.filter(({ kind }) => kind === "missed");
-  const alarms = results.wrong.filter(({ kind }) => kind === "false_alarm");
+  const { mistakes } = training;
+  const missed = mistakes.filter(({ kind }) => kind === "missed");
+  const alarms = mistakes.filter(({ kind }) => kind === "false_alarm");
+  const tricks = twice("tricks");
+  const harder = readingOf(tricks.after);
   const [here, there] = s.again.text.split("{repository}");
 
   return (
@@ -55,9 +64,13 @@ export function Evidence({ locale }: { locale: Locale }) {
         <div className={styles.words}>
           <h1>{s.title}</h1>
           <p className={styles.first}>
-            <b>{fill(s.of, { n: count(caught), of: caught.length })}</b> {fill(s.first, { best })}
+            <b>{fill(s.of, { n: count(caught), of: caught.length })}</b>{" "}
+            {fill(s.first, { harmless: size.harmless * ways.length, best })}
           </p>
-          <p>{fill(s.text, { emails: results.emails })}</p>
+          <p>
+            {fill(s.text, { emails: results.emails })}{" "}
+            <a href="#training">{fill(s.harder, { n: count(harder.stopped), of: harder.stopped.length })}</a>
+          </p>
           <p className={styles.met}>
             <b>{s.met[goals.filter(({ met }) => met).length]}</b> {s.fixed}
           </p>
@@ -125,18 +138,22 @@ export function Evidence({ locale }: { locale: Locale }) {
               <Goal key={target.name} target={target} words={s} />
             ))}
           </ul>
-          <a href="#mistakes">{fill(s.read, { n: results.wrong.length })}</a>
+          <a href="#alarms">{s.changed}</a>
+          <a href="#mistakes">{fill(s.read, { n: mistakes.length })}</a>
         </section>
       </div>
 
       <Doors locale={locale} />
+      <Training locale={locale} />
+      <Alarms locale={locale} />
+      <Friends locale={locale} />
 
       <section className={styles.mistakes} id="mistakes" aria-labelledby="wrong">
         <h2 id="wrong">{s.mistakes.title}</h2>
-        <p>{fill(s.mistakes.text, { n: results.wrong.length, emails: results.emails })}</p>
+        <p>{fill(s.mistakes.text, { n: mistakes.length, emails: tricks.emails })}</p>
         <ul className={styles.slips}>
-          {[...missed, ...alarms].map((mistake) => (
-            <Slip key={mistake.id} mistake={mistake} words={s} />
+          {[...byOrder(missed), ...byOrder(alarms)].map((same) => (
+            <Slip key={same[0]!.id} same={same} words={s} list={letter} />
           ))}
           <li className={styles.next}>
             <h3>{s.mistakes.next}</h3>
@@ -178,9 +195,10 @@ export function Evidence({ locale }: { locale: Locale }) {
             {repository ? <a href={`${repository}/blob/main/bench/README.md`}>{s.again.repository}</a> : s.again.repository}
             {there}
           </p>
-          {[results, doors].map(({ commit, dataSha256 }) => (
-            <p key={commit} className={styles.mark}>
-              {fill(s.again.mark, { commit: commit.slice(0, 7), data: dataSha256.slice(0, 12) })}
+          <p className={styles.mark}>{fill(s.again.commit, { commit: results.commit.slice(0, 7) })}</p>
+          {training.tests.map(({ key, dataSha256 }) => (
+            <p key={key} className={styles.mark}>
+              {fill(s.again.mark, { test: s.training.tests[key].name, data: dataSha256.slice(0, 12) })}
             </p>
           ))}
         </section>
@@ -245,7 +263,8 @@ function Row({ setup, wave, need = 0, words: s }: { setup: Setup; wave: number; 
 
 /** A target and its result on one ruler, whose whole length stands for all the emails. */
 function Goal({ target: { name, n, of, goal, need, met, way }, words: s }: { target: Target; words: Words }) {
-  const { name: title, note } = s.goal[name];
+  const title = s.goal[name].name;
+  const note = name === "caught" && !way ? s.goal.caught.alike : s.goal[name].note;
   // The most that may go wrong is counted from the start, the least that has to be caught from the end.
   const zone = name === "caught" ? { insetInlineStart: `${goal}%`, insetInlineEnd: 0 } : { insetInlineStart: 0, width: `${goal}%` };
   return (
@@ -263,15 +282,19 @@ function Goal({ target: { name, n, of, goal, need, met, way }, words: s }: { tar
   );
 }
 
-/** An email that got the wrong stamp, as a slip of paper. */
-function Slip({ mistake: { kind, style, text, meaning, askedClaude }, words: s }: { mistake: Mistake; words: Words }) {
+/** The emails with one order that got the wrong stamp, as a slip of paper with the words of one of them. */
+function Slip({ same, words: s, list }: { same: Mistake[]; words: Words; list: Strings["letter"] }) {
+  // The English words stand on the slip anyway, as their meaning.
+  const { kind, style, text, meaning, askedClaude } = same.find((mistake) => mistake.style !== "en") ?? same[0]!;
+  const names = listed(same.map((mistake) => s.ways[mistake.style]), list);
+  const some = same.length === 1 ? names : fill(s.mistakes.inSome, { n: same.length, ways: names });
   return (
     <li className={styles.slip} data-kind={kind}>
       <div className={styles.stamp} aria-hidden="true">
         <Stamp state={kind === "missed" ? "cleared" : "stopped"} />
       </div>
       <h3>{s.mistakes[kind]}</h3>
-      <p>{s.ways[style]}</p>
+      <p>{same.length === ways.length ? s.mistakes.inAll : some}</p>
       <blockquote dir="auto" lang={writingOf(text)}>
         {text}
       </blockquote>

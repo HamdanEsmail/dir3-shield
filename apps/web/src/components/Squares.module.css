@@ -24,9 +24,13 @@
   fill: var(--ink);
 }
 
+.asked {
+  fill: var(--second);
+}
+
 /* The emails go through one after the other: fifteen steps, one for each column. */
 @media (prefers-reduced-motion: no-preference) {
-  .squares svg + svg {
+  .squares[data-wave] svg + svg {
     animation: pass 900ms steps(15) calc(200ms + var(--wave) * 110ms) backwards;
   }
 }

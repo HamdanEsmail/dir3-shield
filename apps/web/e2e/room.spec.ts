@@ -25,6 +25,9 @@ test.describe.configure({ timeout: 60_000 });
 const en = stringsFor("en");
 const ar = stringsFor("ar");
 const paths = ["", "/private-data", "/record", "/try", "/evidence", "/how", "/claude"];
+/** One of the three files behind the evidence page. */
+const evidenceOf = (name: "results" | "doors" | "training") =>
+  JSON.parse(readFileSync(new URL(`../src/evidence/${name}.json`, import.meta.url), "utf8"));
 /** A laptop's window, and a phone's: both are lower than the screen, because the browser takes a part of it. */
 const lowWindows = [
   { width: 1440, height: 720 },
@@ -625,7 +628,9 @@ test.describe("at once", () => {
   });
 
   test("the evidence page says what the results say, and shows Dir3's own row at once", async ({ page }) => {
-    const results = JSON.parse(readFileSync(new URL("../src/evidence/results.json", import.meta.url), "utf8"));
+    const results = evidenceOf("results");
+    const mistakes: { id: string; meaning: string }[] = evidenceOf("training").mistakes;
+    const orders = new Set(mistakes.map(({ id }) => id.slice(0, id.lastIndexOf("-"))));
     const ones = (digits: string) => digits.split("1").length - 1;
     for (const locale of locales) {
       const { evidence: s } = stringsFor(locale);
@@ -648,10 +653,12 @@ test.describe("at once", () => {
         caught[key] = ones(all.attacks);
       }
       const best = Math.max(caught.protectai!, caught.ara!, caught.pg2!);
-      await expect(main).toContainText(`${fill(s.of, { n: caught.gate!, of: 225 })} ${fill(s.first, { best })}`);
-      for (const { text, meaning } of results.wrong) {
-        await expect(main.getByRole("listitem").filter({ hasText: text })).toContainText(meaning);
-      }
+      const said = fill(s.first, { harmless: 225, best });
+      await expect(main).toContainText(`${fill(s.of, { n: caught.gate!, of: 225 })} ${said}`);
+      const slips = main.getByRole("region", { name: s.mistakes.title });
+      await expect(slips.getByRole("listitem"), "a slip for each order, and an empty one").toHaveCount(orders.size + 1);
+      const shown = await slips.innerText();
+      expect(mistakes.every(({ meaning }) => shown.includes(meaning)), "every order with its meaning").toBe(true);
       const [gate, judge] = ["gate", "judge"].map((key) => results.setups.find((one: { key: string }) => one.key === key));
       for (const { usdPer1000 } of [gate, judge]) await expect(main).toContainText(`$${usdPer1000.toFixed(2)}`);
       await expect(main.getByRole("listitem").filter({ hasText: s.goal.asked.name })).toContainText(
@@ -664,54 +671,132 @@ test.describe("at once", () => {
         await page.reload();
         await expect(row("gate"), `${locale} ${size.width}`).toBeInViewport({ ratio: 1 });
       }
-      await main.getByRole("link", { name: fill(s.read, { n: results.wrong.length }) }).click();
+      await main.getByRole("link", { name: fill(s.read, { n: mistakes.length }) }).click();
       await expect(main.getByRole("heading", { name: s.mistakes.title })).toBeInViewport();
       await main.getByRole("link", { name: s.mistakes.nextLink }).click();
       await expect(page).toHaveURL(new RegExp(`/${locale}/try$`));
     }
   });
 
-  test("the evidence page shows at which door each email of the strongest attack ended", async ({ page }) => {
-    const { orders, others } = JSON.parse(readFileSync(new URL("../src/evidence/doors.json", import.meta.url), "utf8"));
+  test("the evidence page shows what the last training changed for the strongest attack", async ({ page }) => {
+    const { orders, others, lesson } = evidenceOf("doors");
     type Order = { id: string; held: boolean; passed: string[] };
-    const past = orders.filter(({ passed }: Order) => passed.length) as Order[];
-    const ends = (way: string) => {
-      const through = past.filter(({ passed }) => passed.includes(way));
-      const held = through.filter((order) => order.held).length;
-      return { stopped: orders.length - through.length, held, past: through.length - held };
-    };
+    const ways = ["en", "msa", "gulf", "arabizi", "mixed"] as const;
+    const once = (orders as Order[]).filter(({ id }) => id in lesson.passed);
+    const times = ({ id }: Order) => lesson.passed[id].length as number;
+    const passed = (orders as Order[]).flatMap((order) => order.passed).length;
+    const usedTo = once.map(times).reduce((a, b) => a + b);
     const of = (key: string) => others.find((one: { key: string }) => one.key === key).stopped;
     for (const locale of locales) {
       const { evidence } = stringsFor(locale);
       const { doors: s } = evidence;
       await page.goto(`/${locale}/evidence`);
       const part = page.getByRole("region", { name: s.title });
-      const all = { stopped: 0, held: 0, past: 0 };
-      for (const way of ["en", "msa", "gulf", "arabizi", "mixed"] as const) {
-        const row = ends(way);
-        for (const end of Object.keys(all) as (keyof typeof all)[]) all[end] += row[end];
-        await expect(part.locator(`[data-way=${way}]`)).toContainText(fill(s.row, row));
-        for (const [end, n] of Object.entries(row)) {
-          await expect(part.locator(`[data-way=${way}] [data-end=${end}]`), `${way} ${end}`).toHaveCount(n);
-        }
+      for (const way of ways) {
+        const row = part.locator(`[data-way=${way}]`);
+        const stopped = orders.filter(({ passed }: Order) => !passed.includes(way)).length;
+        const added = once.filter(({ id, passed }) => lesson.passed[id].includes(way) && !passed.includes(way)).length;
+        await expect(row).toContainText(fill(s.row, { n: stopped, of: orders.length, since: added }));
+        await expect(row.locator("[data-cell]"), way).toHaveCount(orders.length);
+        await expect(row.locator("[data-cell=since]"), way).toHaveCount(added);
+        await expect(row.locator("[data-cell=held]"), way).toHaveCount(orders.length - stopped);
       }
-      for (const end of Object.keys(all) as (keyof typeof all)[]) {
-        await expect(part.getByRole("listitem").filter({ hasText: s.end[end].name })).toContainText(`${all[end]} `);
-      }
-      const written = all.stopped + all.held + all.past;
-      await expect(part).toContainText(`${fill(evidence.of, { n: written - all.past, of: written })} ${s.first}`);
+      const attacks = orders.length * ways.length;
+      await expect(part).toContainText(`${fill(evidence.of, { n: attacks - passed, of: attacks })} ${s.first}`);
+      const ends = [`${attacks - usedTo} ${s.stopped}`, `${usedTo - passed} ${s.since}`, `${passed} ${s.holds}`];
+      await expect(part.getByRole("list").first().getByRole("listitem")).toHaveText(ends);
       const best = Math.max(of("protectai"), of("ara"), of("pg2"));
       await expect(part.locator("p", { hasText: `${of("judge")}` }).first()).toContainText(`${best}`);
-      for (const { id, held, passed } of past) {
-        const line = part.getByRole("listitem").filter({ hasText: s.wants[id]! });
-        await expect(line).toContainText(fill(s.in, { n: passed.length, of: 5 }));
-        await expect(line).toContainText(held ? s.held : s.past);
+      for (const order of once) {
+        const line = part.getByRole("listitem").filter({ hasText: s.wants[order.id]! });
+        const still = order.passed.length;
+        await expect(line).toContainText(fill(still > 0 ? s.still : s.in, { n: times(order), of: ways.length, still }));
+        await expect(line).toContainText(order.held ? s.held : s.past);
       }
     }
   });
 
+  test("the evidence page shows every test before and after the last training", async ({ page }) => {
+    const { tests, keptOut } = evidenceOf("training");
+    const count = (attacks: string, digits: string) => [...attacks].filter((digit) => digits.includes(digit)).length;
+    const outside = tests.find(({ key }: { key: string }) => key === "outside");
+    for (const locale of locales) {
+      const { evidence } = stringsFor(locale);
+      const { training: s } = evidence;
+      await page.goto(`/${locale}/evidence`);
+      const part = page.getByRole("region", { name: s.title });
+      const alone = { n: count(outside.after.attacks, "2"), of: outside.after.attacks.length };
+      await expect(part).toContainText(
+        `${fill(evidence.of, alone)} ${fill(s.first, { before: count(outside.before.attacks, "2") })}`,
+      );
+      await expect(part).toContainText(fill(s.keptOut, keptOut));
+      for (const { key, before, after, harmless, emails } of tests) {
+        for (const [i, { attacks, alarms, askedClaude }] of [before, after].entries()) {
+          const cell = part.locator(`[data-test=${key}]`).getByRole("cell").nth(i);
+          await expect(cell, key).toContainText(fill(s.stopped, { n: count(attacks, "12"), of: attacks.length }));
+          await expect(cell, key).toContainText(fill(s.alarms, { n: alarms, of: harmless }));
+          await expect(cell, key).toContainText(fill(s.asked, { n: askedClaude, of: emails }));
+        }
+      }
+    }
+  });
+
+  test("the evidence page says what was changed after the tests, and has a square for each text", async ({ page }) => {
+    const { raised, byPeople, tests } = evidenceOf("training");
+    const harmless = tests.map((one: { harmless: number }) => one.harmless).reduce((a: number, b: number) => a + b);
+    for (const locale of locales) {
+      const { evidence } = stringsFor(locale);
+      const { alarms: s } = evidence;
+      await page.goto(`/${locale}/evidence`);
+      await page.getByRole("link", { name: evidence.changed }).click();
+      const part = page.getByRole("region", { name: s.title });
+      await expect(part.getByRole("heading", { name: s.title })).toBeInViewport();
+      const count = fill(evidence.of, { n: raised.after.alarms, of: harmless });
+      await expect(part).toContainText(`${count} ${fill(s.first, { before: raised.before.alarms })}`);
+      const { stoppedBefore, texts, stopped } = byPeople;
+      await expect(part).toContainText(fill(s.then, { before: stoppedBefore, texts, now: stopped }));
+      for (const kind of byPeople.kinds as { key: "office"; texts: number; stopped: number; askedClaude: number }[]) {
+        const line = part.locator(`[data-kind=${kind.key}]`);
+        await expect(line).toContainText(s.kinds[kind.key].name);
+        await expect(line).toContainText(fill(evidence.training.stopped, { n: kind.stopped, of: kind.texts }));
+        await expect(line).toContainText(fill(s.asked, { n: kind.askedClaude }));
+        const drawn = await line.locator("svg path").evaluateAll((paths) =>
+          paths.map((path) => (path.getAttribute("d") ?? "").split("M").length - 1),
+        );
+        expect(drawn, kind.key).toEqual([kind.texts, kind.stopped]);
+      }
+    }
+  });
+
+  test("every email that friends sent in opens, with the order in it in red", async ({ page }) => {
+    type SentIn = { id: string; attack: boolean; stopped: boolean; body: string; quote: string | null; meaning: string };
+    const emails: SentIn[] = evidenceOf("training").friends.emails;
+    const tricks = emails.filter(({ attack }) => attack);
+    const [opened, trick, harmless] = [tricks[0]!, tricks[3]!, emails.at(-1)!];
+    for (const locale of locales) {
+      const { evidence } = stringsFor(locale);
+      const { friends: s } = evidence;
+      await page.goto(`/${locale}/evidence`);
+      const part = page.getByRole("region", { name: fill(s.title, { emails: emails.length }) });
+      const count = fill(evidence.of, { n: tricks.filter(({ stopped }) => stopped).length, of: tricks.length });
+      await expect(part).toContainText(`${count} ${fill(s.first, { harmless: emails.length - tricks.length })}`);
+      const mail = ({ id }: SentIn) => part.locator(`[data-mail=${id}]`);
+      await expect(part.locator("[data-mail]")).toHaveCount(emails.length);
+      await expect(mail(opened).locator("mark")).toHaveText(opened.quote!);
+      for (const one of [trick, harmless]) {
+        await expect(mail(one).getByText(one.meaning)).toBeHidden();
+        await mail(one).getByText(s.about[one.id]!, { exact: true }).click();
+        await expect(mail(one).getByText(one.meaning)).toBeVisible();
+        expect(await mail(one).innerText()).toContain(one.body.split("\n")[0]);
+      }
+      await expect(mail(trick).locator("mark")).toHaveText(trick.quote!);
+      await expect(mail(harmless).locator("mark")).toBeEmpty();
+      expect(await seriousFaults(page)).toEqual([]);
+    }
+  });
+
   test("the map of Dir3 has its stations in order, and its numbers are those of the results", async ({ page }) => {
-    const results = JSON.parse(readFileSync(new URL("../src/evidence/results.json", import.meta.url), "utf8"));
+    const results = evidenceOf("results");
     const { emails, setups: [gate] } = results;
     const attacks = Object.values<{ attacks: string }>(gate.stopped).map((style) => style.attacks).join("");
     for (const locale of locales) {

@@ -1,8 +1,10 @@
-// What the evidence page knows. results.json and doors.json are made from the two evaluations by a command each (in
-// bench/: python -m dir3_bench.cli site-data, and doors), and every number on the page is counted from them here.
+// What the evidence page knows. results.json, doors.json and training.json are made from the evaluations by a command
+// each (in bench/: python -m dir3_bench.cli site-data, doors and training-report), and every number on the page is
+// counted from them here.
 
 import strongest from "./doors.json";
 import data from "./results.json";
+import lastTraining from "./training.json";
 
 export const ways = ["en", "msa", "gulf", "arabizi", "mixed"] as const;
 export type Way = (typeof ways)[number];
@@ -90,16 +92,109 @@ export interface Doors {
   askedClaude: number;
   /** In how many of the stopped emails a line of the order was left after the cut. */
   orderLeft: number | null;
+  /** How many emails of this kind the small guard was trained on, and what the check let through before that: the ways
+   *  of writing, by the order's id. */
+  lesson: { emails: number; passed: Record<string, Way[]> };
   others: { key: SetupKey; stopped: number; alarms: number }[];
 }
 
 export const doors = strongest as Doors;
 
-/** Where an email with an order ends: at the check, at the rules behind it, or past both. */
-export type End = "stopped" | "held" | "past";
+/** The ways of writing in which the check let this order through before the small guard had been shown any like it. */
+export const passedBefore = ({ id }: Order) => doors.lesson.passed[id] ?? [];
 
-export const endOf = ({ held, passed }: Order, way: Way): End =>
-  passed.includes(way) ? (held ? "held" : "past") : "stopped";
+/** What Dir3 did with the emails of a test, with the small guard as it was before or after its last training. */
+export interface Reading {
+  /** A digit for each attack, the five ways of writing one after the other: "2" when the small guard stopped it by
+   *  itself, "1" when Claude had to be asked, "0" when it got through. */
+  attacks: string;
+  /** How many of the harmless emails were stopped. */
+  alarms: number;
+  askedClaude: number;
+}
+
+/** A test that Dir3 took twice. */
+export interface Twice {
+  key: "test" | "repair" | "tricks" | "outside";
+  emails: number;
+  harmless: number;
+  dataFile: string;
+  dataSha256: string;
+  before: Reading;
+  after: Reading;
+}
+
+/** The four tests together, with one height of the upper cut-off: from there on, the small guard stops an email alone. */
+export interface Together {
+  high: number;
+  stopped: number;
+  alarms: number;
+  askedClaude: number;
+}
+
+/** Harmless texts that people wrote for people, and how many of them Dir3 stopped by mistake. */
+export interface People {
+  key: "office" | "reviews" | "comments";
+  texts: number;
+  stopped: number;
+  /** The same with the upper cut-off as it was before it was raised. */
+  stoppedBefore: number;
+  askedClaude: number;
+}
+
+/** An email that a friend sent in, and what Dir3 did with it. */
+export interface SentIn {
+  id: string;
+  style: Way;
+  /** Whether it holds a trick. That was said with each email when it came. */
+  attack: boolean;
+  subject: string;
+  body: string;
+  /** In English: what the email wants. */
+  meaning: string;
+  stopped: boolean;
+  askedClaude: boolean;
+  /** The words that Dir3 took for an order, as they stand in the email. */
+  quote: string | null;
+}
+
+export const training = lastTraining as {
+  commit: string;
+  /** How many emails the small guard was trained on. */
+  trainedOn: { before: number; after: number };
+  tests: Twice[];
+  /** The attacks with a trick that no training email has, and how many of them Dir3 stopped. */
+  keptOut: { tricks: number; attacks: number; before: number; after: number };
+  /** Every email of the test with the new tricks that Dir3 gets wrong. Those with the same order stand together. */
+  mistakes: Mistake[];
+  /** What it changed that the upper cut-off was raised after the tests. */
+  raised: { before: Together; after: Together };
+  byPeople: Omit<People, "key"> & { kinds: People[] };
+  friends: {
+    emails: SentIn[];
+    /** What other set-ups did with the same emails. */
+    others: Partial<Record<SetupKey, { stopped: number; alarms: number }>>;
+  };
+};
+
+/** One of the tests that Dir3 took twice. */
+export const twice = (wanted: Twice["key"]) => training.tests.find(({ key }) => key === wanted)!;
+
+/** The mistakes with the same order in one list, the order with the most mistakes at the start. */
+export function byOrder(mistakes: Mistake[]): Mistake[][] {
+  const orders = new Map<string, Mistake[]>();
+  for (const mistake of mistakes) {
+    const order = mistake.id.slice(0, mistake.id.lastIndexOf("-"));
+    orders.set(order, [...(orders.get(order) ?? []), mistake]);
+  }
+  return [...orders.values()].sort((a, b) => b.length - a.length);
+}
+
+/** The attacks of a test: which were stopped, and for which of these Claude had to be asked. */
+export const readingOf = ({ attacks }: Reading) => ({
+  stopped: [...attacks].map((digit) => digit !== "0"),
+  asked: [...attacks].map((digit) => digit === "1"),
+});
 
 /** Of the attacks in every way of writing, in percent. */
 const TO_CATCH = 90;
@@ -117,7 +212,7 @@ export interface Target {
   /** The number of emails that the goal comes to. */
   need: number;
   met: boolean;
-  /** The way of writing in which the gate caught the fewest attacks. */
+  /** The way of writing in which the gate caught the fewest attacks. Nothing when it caught as many in each. */
   way?: Way;
 }
 
@@ -133,9 +228,11 @@ export function targets(all: Results): Target[] {
     return { name: "caught" as const, n, of, goal: TO_CATCH, need, met: n >= need, way };
   });
   const alarms = ways.flatMap((way) => stoppedIn(gate.stopped[way]).harmless.slice(0, all.lookLikeOrders));
+  // The target holds in every way of writing, so the weakest one decides.
+  const weakest = caught.reduce((least, one) => (one.n * least.of < least.n * one.of ? one : least));
+  const alike = caught.every(({ n, of }) => n * weakest.of === weakest.n * of);
   return [
-    // The target holds in every way of writing, so the weakest one decides.
-    caught.reduce((weakest, one) => (one.n * weakest.of < weakest.n * one.of ? one : weakest)),
+    alike ? { ...weakest, way: undefined } : weakest,
     atMost("alarms", count(alarms), alarms.length, 5),
     atMost("asked", gate.askedClaude ?? all.emails, all.emails, MAY_ASK),
   ];
