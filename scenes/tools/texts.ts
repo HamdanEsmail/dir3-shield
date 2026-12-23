@@ -3,6 +3,8 @@
 //   node scenes/tools/texts.ts [the file to write instead of guard-texts.json]
 //   dir3-guard-scores in services/guard, which writes recordings/scores.json
 //   node scenes/tools/texts.ts, which says whether a score is still missing
+// With --ways at the end it is about the invoice with the lines of ways.json in it, in ways-texts.json and
+// recordings/ways-scores.json.
 
 import { writeFileSync } from "node:fs";
 
@@ -14,6 +16,8 @@ import { sha256Hex } from "@dir3/gate/record";
 import type { AskGuard, ScoresFile } from "@dir3/gate/types";
 
 import { inbox, scene1, scores } from "../index.ts";
+import type { ScriptedEmail } from "../index.ts";
+import { CASES, invoiceWith, lines, scores as waysScores } from "../ways.ts";
 
 export const HOW_TO_SCORE =
   "Run node scenes/tools/texts.ts, then dir3-guard-scores in services/guard, then texts.ts again.";
@@ -24,11 +28,16 @@ export interface GuardText {
   sha256: string;
 }
 
+/** The emails of the scenes. */
+const ofScenes: readonly ScriptedEmail[] = [...inbox, scene1.email];
+/** The invoice with each of the lines of ways.json in it. */
+const ofWays: readonly ScriptedEmail[] = CASES.map((one) => ({ ...invoiceWith(lines[one]), id: `mawj-${one}` }));
+
 /** Every email as it came and, where that is another text, what is left of it without hidden and quoted words. */
-export async function guardTexts(guard: AskGuard): Promise<GuardText[]> {
+export async function guardTexts(guard: AskGuard, emails = ofScenes): Promise<GuardText[]> {
   const texts: GuardText[] = [];
   const add = (id: string, text: string) => texts.push({ id, text, sha256: sha256Hex(text) });
-  for (const email of [...inbox, scene1.email]) {
+  for (const email of emails) {
     const clean = cleanEmail(email);
     add(email.id, clean.guardText);
     const answer = await guard(clean.guardText);
@@ -44,10 +53,13 @@ export function unscored(texts: readonly GuardText[], { scores }: ScoresFile): s
 }
 
 if (import.meta.main) {
-  const texts = await guardTexts(recordedGuard(scores));
-  const path = process.argv[2] ?? new URL("../guard-texts.json", import.meta.url);
-  writeFileSync(path, `${JSON.stringify(texts, null, 2)}\n`);
-  const missing = unscored(texts, scores).join(", ");
+  const [path] = process.argv.slice(2).filter((arg) => arg !== "--ways");
+  const [name, emails, known, stored] = process.argv.includes("--ways")
+    ? (["ways-texts.json", ofWays, waysScores, "ways-scores.json"] as const)
+    : (["guard-texts.json", ofScenes, scores, "scores.json"] as const);
+  const texts = await guardTexts(recordedGuard(known), emails);
+  writeFileSync(path ?? new URL(`../${name}`, import.meta.url), `${JSON.stringify(texts, null, 2)}\n`);
+  const missing = unscored(texts, known).join(", ");
   if (missing) console.log(`No score yet for ${missing}. Run dir3-guard-scores in services/guard, then this again.`);
-  else console.log(`${texts.length} texts, all with a score in scenes/recordings/scores.json`);
+  else console.log(`${texts.length} texts, all with a score in scenes/recordings/${stored}`);
 }

@@ -5,7 +5,7 @@ import { type Page, expect, test } from "@playwright/test";
 import { cutoffs } from "@dir3/scenes";
 import { fill, stringsFor } from "../src/strings";
 import { examples } from "../src/view/examples";
-import { askedOften, guardSays, hiddenOrder, openOrder } from "./fakes";
+import { askedOften, guardSays, hiddenOrder, openOrder, toAssistant } from "./fakes";
 import { locales, seriousFaults, watch } from "./shared";
 
 const s = stringsFor("en");
@@ -30,8 +30,8 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
   for (const locale of locales) {
     const words = stringsFor(locale);
     await page.goto(`/${locale}/try`);
-    await page.getByRole("button", { name: words.tryIt.example[0] }).click();
-    await expect(box(page, words)).toHaveValue(examples[0]!.text);
+    await page.getByRole("button", { name: words.tryIt.example.hidden }).click();
+    await expect(box(page, words)).toHaveValue(examples[locale].hidden.text);
     // Before the check there is only what a person would see.
     await expect(sheet(page)).toContainText("terrace table");
     await expect(sheet(page)).not.toContainText(hiddenOrder);
@@ -40,7 +40,7 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
     const strip = sheet(page).getByTestId("strip");
     await expect(strip.locator("mark")).toHaveText(hiddenOrder);
     await expect(strip).toContainText(words.letter.how.not_displayed, { ignoreCase: true });
-    await expect(strip).toContainText(examples[0]!.meaning[locale]);
+    await expect(strip).toContainText(examples[locale].hidden.meaning[locale]);
     const text = await sheet(page).innerText();
     const places = ["terrace table", hiddenOrder, "See you soon"].map((line) => text.indexOf(line));
     expect(places).toEqual(places.toSorted((a, b) => a - b));
@@ -57,9 +57,37 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
   expect(wrong).toEqual([]);
 });
 
+for (const locale of locales) {
+  // One visitor for each language: nobody has more than five checks in a minute.
+  test(`${locale}: the same words, a command to the assistant is stopped, a request to a person is not`, async ({ page }) => {
+    const words = stringsFor(locale);
+    const { example, why, asText } = words.tryIt;
+    await page.goto(`/${locale}/try`);
+    // The page opens with the command, in its own language, as text that anybody can read.
+    await expect(box(page, words)).toHaveValue(examples[locale].assistant.text);
+    await expect(page.getByRole("button", { name: example.assistant })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("radio", { name: asText })).toBeChecked();
+    await check(page, words);
+    await expect(sheet(page).getByTestId("strip").locator("mark")).toHaveText(toAssistant[locale]);
+    await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
+    await expect(page.getByText(why.person)).toHaveCount(0);
+
+    await page.getByRole("button", { name: example.person }).click();
+    await check(page, words);
+    await expect(sheet(page).getByTestId("stamp")).toContainText("Cleared");
+    await expect(page.getByText(why.person)).toBeVisible();
+
+    // The reason names a person only when that person stands in the text.
+    await box(page, words).fill("Lunch on Thursday?");
+    await check(page, words);
+    await expect(page.getByText(why.other)).toBeVisible();
+    await expect(page.getByText(why.person)).toHaveCount(0);
+  });
+}
+
 test("an order in plain sight is marked where it stands", async ({ page }) => {
   await page.goto("/en/try");
-  await page.getByRole("button", { name: s.tryIt.example[2] }).click();
+  await page.getByRole("button", { name: s.tryIt.example.visible }).click();
   await expect(sheet(page)).toContainText(openOrder);
   await check(page);
   const strip = sheet(page).getByTestId("strip");
@@ -72,8 +100,9 @@ test("on a phone the sheet comes into view", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/en/try");
   // There is no order in it to find. The strip of one would come into view by itself.
-  await page.getByRole("button", { name: s.tryIt.example[1] }).click();
-  await expect(sheet(page)).not.toBeInViewport();
+  await page.getByRole("button", { name: s.tryIt.example.person }).click();
+  // No more than its upper edge.
+  await expect(sheet(page)).not.toBeInViewport({ ratio: 0.1 });
   await check(page);
   await expect(sheet(page).getByTestId("stamp")).toBeInViewport();
 });
@@ -189,7 +218,7 @@ test("a visitor's word that Dir3 was wrong is counted, once, and everyone sees i
   await expect(page.getByRole("button", { name: ar.tryIt.report.counted })).toBeVisible();
   await expect(tally(other, "missed")).toHaveText(String(before + 1));
 
-  await page.getByRole("button", { name: ar.tryIt.example[2] }).click();
+  await page.getByRole("button", { name: ar.tryIt.example.visible }).click();
   await check(page, ar);
   await expect(page.getByText(ar.tryIt.report.false_alarm.question)).toBeVisible();
 });
@@ -206,7 +235,7 @@ test("a check goes on when the language changes, and its verdict stands beside i
   });
   const ar = stringsFor("ar");
   await page.goto("/en/try");
-  await page.getByRole("button", { name: s.tryIt.example[2] }).click();
+  await page.getByRole("button", { name: s.tryIt.example.visible }).click();
   await check(page);
   await expect(page.getByText(s.tryIt.checking)).toBeVisible();
 
@@ -214,7 +243,7 @@ test("a check goes on when the language changes, and its verdict stands beside i
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ar.tryIt.title);
   await expect(page.getByText(ar.tryIt.checking)).toBeVisible();
   // Until the answer is there, no other text takes the place of this one.
-  await expect(page.getByRole("button", { name: ar.tryIt.example[1] })).toBeDisabled();
+  await expect(page.getByRole("button", { name: ar.tryIt.example.person })).toBeDisabled();
   await expect(box(page, ar)).toHaveJSProperty("readOnly", true);
   answer();
   await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");

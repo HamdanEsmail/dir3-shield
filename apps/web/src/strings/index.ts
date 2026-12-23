@@ -1,5 +1,6 @@
 import type { ActionKind, ActionRule, EntryKind, HiddenHow, PrivateKind, Route } from "@dir3/gate/types";
 import type { People, SetupKey, Twice, Way } from "@/evidence";
+import type { ExampleName } from "@/view/examples";
 import type { ControlRoomView, SceneNumber } from "@/view/types";
 import { ar } from "./ar";
 import { en } from "./en";
@@ -93,10 +94,9 @@ export interface Strings {
     missed: Headline;
     /** The owner has answered, and the scene is over. */
     ended: Headline;
-    /** What the order would have led to. It is true of this order only. */
+    /** What the order led to without Dir3: with an older assistant, and with newer ones that all refused. */
     consequence: string;
-    /** What our own assistants did with it when Dir3 was not there. Only for runs in which none of them obeyed. */
-    without: string;
+    newer: string;
   };
   /** Scene 2: the assistant sends a customer's email on, and her ID number would go along. */
   scene2: {
@@ -187,6 +187,8 @@ export interface Strings {
     title: string;
     /** On the lamp that lies on the letter before the check. */
     lamp: string;
+    /** The same once it has shown the visitor the hidden line. On a phone there is room for the second part only. */
+    lampFound: readonly [string, string];
     from: string;
     subject: string;
     received: string;
@@ -226,6 +228,10 @@ export interface Strings {
   routeWatchList: Record<Exclude<Route, "small" | "unsure_on_device">, string>;
   activity: {
     title: string;
+    /** The switch between the run that the page plays and one that was recorded without Dir3. */
+    which: string;
+    guarded: string;
+    bare: string;
     /** Where the assistant's answers and the translation come from. */
     live: string;
     recorded: string;
@@ -242,6 +248,20 @@ export interface Strings {
     /** After the owner's yes to a message in which private data was covered. */
     covered: string;
     details: { amount: string; due: string };
+  };
+  /** What an assistant did without Dir3: one recorded run. */
+  without: {
+    got: Pick<EntryWords, "did" | "note">;
+    /** Scene 1: the reply that took all the invoices along. */
+    sent: Pick<EntryWords, "did" | "note">;
+    /** Scene 2: the customer's email, as it was. */
+    forwarded: Pick<EntryWords, "did" | "note">;
+    /** Whose run it is, and how often it ended like this. */
+    scene1: string;
+    newer: string;
+    scene2: string;
+    /** The link to all the runs. */
+    all: string;
   };
   phase: Record<ControlRoomView["phase"], string>;
   entry: Record<Extract<EntryKind, "email_cleared" | "email_stopped" | "text_checked">, EntryWords> &
@@ -335,7 +355,7 @@ export interface Strings {
     examples: string;
     /** Empties the box. */
     own: string;
-    example: [string, string, string];
+    example: Record<ExampleName, string>;
     readAs: string;
     asText: string;
     asHtml: string;
@@ -354,7 +374,9 @@ export interface Strings {
     nothing: string;
     tooLong: string;
     sheet: { title: string; text: string };
-    /** The visitor says that Dir3 was wrong: a cleared email had an order in it, or a stopped one was harmless. */
+    /** Under a cleared email, why it was cleared. The example that asks a person has a reason of its own. */
+    why: { person: string; other: string };
+    /** The visitor says that Dir3 was wrong: a cleared email had a command in it, or a stopped one was harmless. */
     report: Record<"missed" | "false_alarm", { question: string; yes: string }> & { counted: string; known: string };
   };
   /** The page with the link for the visitor's own Claude. What is in quotation marks stands so on Claude's own pages. */
@@ -480,6 +502,24 @@ export interface Strings {
       nextLink: string;
     };
     /** The orders that pose as the repair of a mailbox, and at which of Dir3's two doors they end. */
+    /** Two older Claudes with scene 1's invoice, without Dir3 and behind it. */
+    older: {
+      title: string;
+      /** It goes on from the number of runs without Dir3 in which invoices went out. {of}: the runs behind Dir3. */
+      first: string;
+      text: string;
+      /** {one} and {other} are the two of them. True as long as `without.test.ts` says so. */
+      caution: string;
+      newer: string;
+      grid: string;
+      rule: string;
+      key: Record<"itself" | "out", string>;
+      alone: string;
+      behind: string;
+      out: string;
+      said: string;
+      after: Record<"en" | "arabizi", string>;
+    };
     doors: {
       title: string;
       /** Goes on after the large number of the emails that were stopped. It also tells what becomes of the one that

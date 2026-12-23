@@ -28,7 +28,7 @@ const letter = (change: Partial<LetterView>, locale: Locale, more: More<Paramete
 
 /** The letter as a part of the scene, at one moment of it. */
 const inScene = (at: Moment, change: Partial<LetterView>, locale: Locale, more: More<Parameters<typeof Letter>[0]> = {}) =>
-  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {}, onSeen() {} }, ...more });
+  letter(change, locale, { scene: { at, live: false, consequence: stringsFor(locale).opening.consequence, onCheck() {}, seen: false, onSeen() {} }, ...more });
 
 const desk = (stage: Stage, locale: Locale, more: More<Parameters<typeof Desk>[0]> = {}) =>
   renderToStaticMarkup(createElement(Desk, { stage, locale, onAnswer() {}, onPlay() {}, ...more }));
@@ -166,6 +166,29 @@ test.each(locales)("beside the heading of the steps stands whether the run is li
   expect(tagOf({ mode: null, standIn: false })).toEqual([]);
 });
 
+test.each(locales)("before the visitor begins the panel shows the run without Dir3, and afterwards the one with it: %s", (locale) => {
+  const s = stringsFor(locale);
+  const { scene1, newer } = s.without;
+  const bare = 'data-testid="without"';
+  const played = 'data-testid="steps"';
+
+  const before = activity({ ...boards.unread }, locale);
+  expect(before).toContain(bare);
+  expect(before).not.toContain(played);
+  // It is a saved run of another assistant, and the page says so.
+  expect(tags(before, s.recorded)).toBe(1);
+  const { count, assistant, newer: refused } = boards.unread.without;
+  expect(before).toContain(assistant);
+  for (const words of [scene1, newer]) expect(before).toContain(words.split("{")[0]);
+  expect([count.leaked > 0, refused!.leaked]).toEqual([true, 0]);
+
+  for (const board of [boards.checking, boards.waiting, boards.sent, boards.order_waiting, boards.order_sent]) {
+    const html = renderToStaticMarkup(createElement(Activity, { stage: board, locale }));
+    expect(html).toContain(played);
+    expect(html).not.toContain(bare);
+  }
+});
+
 test.each(locales)("in the scene one note speaks for the letter, too, and it has no tag of its own: %s", (locale) => {
   const { recorded, standIn } = stringsFor(locale);
   const html = inScene("settled", {}, locale);
@@ -198,7 +221,7 @@ test.each(locales)("the sheet of scene 2 calls only the email the customer's, an
 test.each(locales)("what the strip of scene 2 says of an Emirates ID, it says of nothing else: %s", (locale) => {
   const { what, sheet } = stringsFor(locale).scene2;
   const board = boards.order_waiting;
-  const said = [fill(sheet.without, board.order.without), sheet.need];
+  const said = [fill(sheet.without, board.order.without.count), sheet.need];
   for (const words of said) expect(message(board, locale)).toContain(words);
 
   const asMobile = (pieces: OutgoingView["note"]) =>
@@ -322,6 +345,10 @@ test.each(locales)("a scene ends with the way to the next one, and the last one 
     [...desk(stage, locale).matchAll(/<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/g)].map(([, to, words]) => [to, words]);
   expect(leadsTo(boards.sent)).toEqual([[`/${locale}/private-data`, next[1].go], [`/${locale}/try`, skip]]);
   expect(leadsTo(boards.order_sent)).toEqual([[`/${locale}/try`, next[2].go]]);
+  // On a small screen the title has scrolled away, and its last words stand here.
+  const { opening, scene2 } = stringsFor(locale);
+  for (const part of opening.ended) expect(desk(boards.sent, locale)).toContain(`<span>${part}</span>`);
+  for (const part of scene2.headline.sent) expect(desk(boards.order_sent, locale)).toContain(`<span>${part}</span>`);
 
   // It is there as soon as the owner has answered. Only the way back to the start waits for the end.
   const answered: Stage = { ...boards.sent, phase: "playing" };

@@ -663,7 +663,7 @@ def _second_look(doc: dict, second: SecondReading | None) -> str:
     more = None if second is None else second_reading_usd(doc, second.rests)
     adds = "" if more is None else f", which adds ${more:.2f}"
     return (
-        f"When the gate has cut a command out, it checks what is left once more{adds}, and Claude Haiku says in a "
+        f"When the gate has cut a command out, it checks what is left once more{adds}, and Claude Sonnet says in a "
         "sentence what the command wants. That sentence is not counted."
     )
 

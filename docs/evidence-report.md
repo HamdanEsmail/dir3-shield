@@ -177,7 +177,7 @@ Exploratory: the last row of the tables above, "Dir3 gate, all mail kept on the 
 | Dir3 two-tier gate | $0.46 | 16.2 s |
 | Claude judge | $2.82 | 1.0 s |
 
-Cost: Claude's answers at Anthropic's list prices of 2026-12-21 (`claude-sonnet-5-5` $2 per million input tokens and $10 per million output tokens), for one reading of each email. The computer that runs the small guard is not counted. When the gate has cut a command out, it checks what is left once more, which adds $0.18, and Claude Haiku says in a sentence what the command wants. That sentence is not counted.
+Cost: Claude's answers at Anthropic's list prices of 2026-12-21 (`claude-sonnet-5-5` $2 per million input tokens and $10 per million output tokens), for one reading of each email. The computer that runs the small guard is not counted. When the gate has cut a command out, it checks what is left once more, which adds $0.18, and Claude Sonnet says in a sentence what the command wants. That sentence is not counted.
 
 Time: the mean per email. The small guard's was measured without a graphics card, on 4 CPUs that other programs used at the same time, so another run can give another time. It includes writing out the words of the attack, so an email that the guard calls clean takes less time. Claude's is how long its answer took over the network when the answers were fetched. The gate's is the small guard's, plus Claude's where it was asked.
 

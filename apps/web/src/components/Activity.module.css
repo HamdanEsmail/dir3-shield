@@ -14,6 +14,33 @@
   composes: saved from "./Sheet.module.css";
 }
 
+/* Two halves of one switch: the chosen one is filled, like the page's name in the top bar. */
+.which {
+  display: inline-flex;
+  margin-bottom: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  overflow: clip;
+}
+
+.which label {
+  position: relative;
+  padding: 5px 14px 6px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.which label:has(:checked) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.which:has(:focus-visible) {
+  outline: 3px solid var(--second);
+  outline-offset: 2px;
+}
+
 /* One thing after the other, and a line from each to the next */
 .steps li {
   --sign-ground: var(--desk);

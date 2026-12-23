@@ -93,6 +93,10 @@
   font-weight: 600;
 }
 
+.own {
+  grid-column: 1 / -1;
+}
+
 .head {
   display: flex;
   flex-wrap: wrap;
@@ -221,6 +225,11 @@
 .doubt p {
   font-size: 17px;
   font-weight: 600;
+}
+
+/* The reason has a line of its own, the question stands beside its button. */
+.doubt .why {
+  flex: 1 1 100%;
 }
 
 .doubt button {

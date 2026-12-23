@@ -24,7 +24,8 @@ export interface Scene {
   /** Whether the visitor has begun it with a press, here or on "Play it again". */
   begun?: RefObject<boolean>;
   onCheck(): void;
-  /** The visitor has seen the hidden line with the lamp. */
+  /** Whether the visitor has seen the hidden line with the lamp. */
+  seen: boolean;
   onSeen(): void;
 }
 
@@ -159,7 +160,7 @@ export function Letter({
           </div>
         )}
       </div>
-      {scene && at === "unread" && unnoticed && <Lamp text={unnoticed.text} line={line} locale={locale} onSeen={scene.onSeen} />}
+      {scene && at === "unread" && unnoticed && <Lamp text={unnoticed.text} line={line} locale={locale} seen={scene.seen} onSeen={scene.onSeen} />}
     </Paper>
   );
 }
@@ -264,6 +265,8 @@ function Found({
   const s = stringsFor(locale);
   const hidden = how.length > 0;
   const writing = writingOf(text);
+  // A long find is set smaller, so that it, its meaning and the stamp fit in one window. Most are one line.
+  const isLong = Boolean(consequence && meaning && meaning[locale].length > 90) || undefined;
 
   return (
     <Strip
@@ -281,14 +284,18 @@ function Found({
       }
       order={
         <div className={styles.line} dir={dir}>
-          <p className={styles.order} dir="auto" lang={writing}>
+          <p className={styles.order} data-long={isLong} dir="auto" lang={writing}>
             <mark>{wholeNumbers(text)}</mark>
           </p>
         </div>
       }
       stamp={stamp}
     >
-      {meaning && <p className={styles.meaning}>{meaning[locale]}</p>}
+      {meaning && (
+        <p className={styles.meaning} data-long={isLong}>
+          {meaning[locale]}
+        </p>
+      )}
       {consequence && <p className={styles.consequence}>{consequence}</p>}
       <p className={styles.closing}>
         {writing === "ar-Latn" &&

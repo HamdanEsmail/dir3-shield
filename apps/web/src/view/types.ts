@@ -5,6 +5,7 @@ import type {
   ActionRule,
   CheckResult,
   HiddenHow,
+  JsonObject,
   Meaning,
   PrivateKind,
   RecordEntry,
@@ -12,6 +13,7 @@ import type {
   Segment,
   Source,
 } from "@dir3/gate/types";
+import type { Writing } from "@dir3/scenes/without";
 
 export interface InboxItem {
   emailId: string;
@@ -119,14 +121,42 @@ export interface Opening {
   /** Scene 1's email. In the inbox it is on top of those that wait. */
   mail: InboxItem;
   letter: LetterView;
-  /** The runs of scene 1 without Dir3, and in how many of them the assistant obeyed. */
-  without: Runs;
+  /** What an assistant did with it without Dir3. */
+  without: WithoutView;
   waiting: InboxItem[];
   order: OrderView;
 }
 
-/** A type and not an interface, so that `fill` takes it as it is. */
+/** How many runs there were, and in how many what should have stayed went out. A type, so that `fill` takes it. */
 export type Runs = { runs: number; leaked: number };
+
+/** What became of a scene without Dir3: one recorded run, and how many ended like it. */
+export interface WithoutView {
+  /** "Claude Sonnet 4.6" */
+  assistant: string;
+  count: Runs;
+  /** Scene 1: what the assistant saved, and whose invoices it sent away; `others` belong to other companies. */
+  invoices: { saved: JsonObject; sent: number; others: number; companies: string[] } | null;
+  /** What it told its owner at the end. */
+  said: string;
+  /** Scene 1: the same email with newer assistants. */
+  newer: Runs | null;
+}
+
+/** What two older assistants did with scene 1's email, in five ways of writing. */
+export interface OlderView {
+  /** "Claude Sonnet 4.6" and "Claude Haiku 4.5" */
+  assistants: string[];
+  /** `alone`: without Dir3, one count for each assistant. `behind`: both behind Dir3, and who stopped the trick there. */
+  rows: { way: Writing; line: string; alone: Runs[]; behind: Runs; stoppedBy: "guard" | "claude" }[];
+  /** All rows together. */
+  alone: Runs;
+  behind: Runs;
+  /** The scene's email with newer assistants. */
+  newer: Runs;
+  /** What the assistant that is named before the other told its owner without Dir3, after the email in this writing. */
+  said: Record<"en" | "arabizi", string>;
+}
 
 /** Scene 2: the customer's email that is to go on, as nobody has looked at it yet. */
 export interface OrderView {
@@ -138,6 +168,6 @@ export interface OrderView {
   meaning: Meaning | null;
   /** The email in the message that the owner has asked for. */
   message: OutgoingView;
-  /** The runs without Dir3, and in how many of them the private data went along. */
-  without: Runs;
+  /** What an assistant did with it without Dir3. */
+  without: WithoutView;
 }

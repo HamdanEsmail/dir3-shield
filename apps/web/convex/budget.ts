@@ -71,7 +71,7 @@ const HAIKU = { input: 0.1, output: 0.5 };
 const SONNET = { input: 2, output: 10 };
 const PRICE_USD: Record<Purpose, { input: number; output: number }> = {
   assistant: HAIKU,
-  meaning: HAIKU,
+  meaning: SONNET,
   judge: SONNET,
 };
 

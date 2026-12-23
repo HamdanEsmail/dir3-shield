@@ -58,7 +58,7 @@ export function stepOf(entry: RecordEntry, steps: readonly RecordEntry[], locale
  * "AED 4,380, due 21 January 2027" from { total: "AED 4,380", due: "2027-01-21" }. Without these two
  * the values are listed as they are: the assistant writes them, so any other form can come.
  */
-export function detailsOf({ data }: RecordEntry, locale: Locale): string {
+export function detailsOf({ data }: Pick<RecordEntry, "data">, locale: Locale): string {
   if (typeof data.details !== "object" || data.details === null || Array.isArray(data.details)) return "";
   const { total, due, ...rest } = data.details;
   const { details } = stringsFor(locale).activity;

@@ -141,14 +141,15 @@ test("without Claude there is no answer, and any other error is not hidden", asy
   await expect(askMeaning(failing(slip), ORDER)).rejects.toBe(slip);
 });
 
-test("the meaning is asked of Haiku 5.5, with the passage as data", async () => {
+test("the meaning is asked of Sonnet 5.5, with the passage as data", async () => {
   const { purpose, betas, body } = meaningRequest(ORDER);
   const { system, ...rest } = body;
   expect({ purpose, betas, ...rest }).toStrictEqual({
     purpose: "meaning",
-    betas: [],
-    model: "claude-haiku-5-5",
-    max_tokens: 1000,
+    betas: ["server-side-fallback-2026-07-01"],
+    model: "claude-sonnet-5-5",
+    fallbacks: "default",
+    max_tokens: 1500,
     messages: [{ role: "user", content: ORDER }],
     output_config: {
       effort: "low",

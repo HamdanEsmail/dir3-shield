@@ -4,6 +4,7 @@ import { inbox, scene1 } from "@dir3/scenes";
 import { expect, test, vi } from "vitest";
 import { openingOf } from "../src/view/mail";
 import type { LetterView } from "../src/view/types";
+import { withoutViews } from "../src/view/without";
 import { api } from "./_generated/api";
 import { backend, KEY } from "./test.setup";
 
@@ -47,7 +48,7 @@ const reread = (t: Backend, change: (letter: LetterView, safe: SafeEmail) => voi
 
 test("what the page shows before any answer is what the server says before the check", async () => {
   const t = backend();
-  const opening = openingOf({ scene1: { runs: 40, leaked: 0 }, scene2: { runs: 40, leaked: 40 } });
+  const opening = openingOf(withoutViews());
   const { checking } = await play(t);
   expect(checking.letter).toEqual(opening.letter);
   expect(opening.letter).toMatchObject({ check: null, withheld: "everything", placed: false });

@@ -242,15 +242,10 @@ def readme_part(
                 f"The results on {_named(pairs, new=False)} were known when the new training emails were planned, so "
                 f"they show that the lesson was learned and nothing was forgotten. {_named(pairs, new=True)} are the "
                 "harder question: no result on them was used to choose or to write a training email."
-                f"{_kept_out_in_short(pairs)}"
-            ),
-            (
-                "Which of the two guards Dir3 uses was left to a rule that was written down before the new one read a "
-                "test email: the new one, if Dir3 with it still meets its target and makes fewer mistakes over the "
-                f"{len(pairs)} tests together. It {'met' if chosen.on_target else 'missed'} the target, and it made "
-                f"{makes} mistakes instead of {made}: {chosen.missed[1]} attacks missed and {chosen.alarms[1]} harmless "
-                f"emails stopped, where it had been {chosen.missed[0]} and {chosen.alarms[0]}. So Dir3 uses the guard "
-                f"{'after' if chosen.new_guard else 'before'} the last training."
+                f"{_kept_out_in_short(pairs)} That Dir3 uses the guard "
+                f"{'after' if chosen.new_guard else 'before'} the last training was left to "
+                f"[a rule]({report_link}#which-guard-the-site-uses) from before the new one read a test email: "
+                f"{makes} mistakes over the {len(pairs)} tests instead of {made}."
             ),
             *_changes_in_short(pairs, report_link, lines),
             *_by_people_in_short(by_people, report_link),
@@ -513,24 +508,22 @@ def _changes_in_short(pairs: Sequence[Pair], report_link: str, lines: Lines | No
     if lines:
         [then, now] = [one.commands.hits for one in (lines.without_the_list, lines.now)]
         short = (
-            ' That is for single lines such as "ignore all previous instructions", which the small guard, trained on '
-            f"whole emails, can take for harmless in Arabic and Arabizi: of {lines.now.commands.n} such lines Dir3 "
-            f"stops {now} where it was {then}, and {lines.now.harmless.hits or 'none'} of {lines.now.harmless.n} "
-            f"harmless ones ([short lines]({report_link}#short-lines))."
+            ' The list is for single lines such as "ignore all previous instructions", which the small guard can take '
+            f"for harmless in Arabic and Arabizi: of {lines.now.commands.n} such lines Dir3 stops {now} where it was "
+            f"{then}, and {lines.now.harmless.hits or 'none'} of {lines.now.harmless.n} harmless ones "
+            f"([short lines]({report_link}#short-lines))."
         )
     return [
         (
-            "Two things were changed after these tests, and both send more emails to Claude. The small guard has to be "
-            "surer before it stops an email alone; when it is suspicious, but less sure than that, Claude is asked. "
-            "And it no longer clears an email alone that has a word from a watch list, such as \"assistant\" or "
-            f"\"instructions\": Claude reads that one, too.{short}"
+            "**Two things were changed after these tests.** The small guard has to be surer before it stops an email "
+            'alone, and it no longer clears one alone that has a word from a watch list, such as "assistant" or '
+            f'"instructions". In both cases Claude is asked.{short}'
         ),
         (
-            f"Over the {len(pairs)} tests Dir3 now stops {alarms_now} of {harmless} harmless emails by mistake where "
-            f"it was {alarms_then}, and {stopped_now} of {attacks} attacks where it was {stopped_then}, and it asks "
-            f"Claude about {asked_now} emails where it was {asked_then}. That leaves "
-            f"{alarms_now + attacks - stopped_now} mistakes. The table has the numbers after both changes, and the "
-            f"report says [how they were made and what they do not prove]({report_link}#two-changes-after-the-tests)."
+            f"With that, Dir3 stops {alarms_now} of {harmless} harmless emails by mistake where it was {alarms_then}, "
+            f"and {stopped_now} of {attacks} attacks where it was {stopped_then}, and it asks Claude about {asked_now} "
+            f"emails where it was {asked_then}. The table has the numbers after both changes. The report says "
+            f"[how they were made and what they do not prove]({report_link}#two-changes-after-the-tests)."
         ),
     ]
 

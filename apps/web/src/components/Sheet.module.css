@@ -158,6 +158,11 @@
   overflow-wrap: anywhere;
 }
 
+.order[data-long] {
+  font-size: 26px;
+  line-height: 32px;
+}
+
 .order mark {
   background: none;
   color: inherit;
@@ -179,8 +184,28 @@
 }
 
 /* The words end where the stamp begins. It lies askew, so it is a little wider than its width. */
-.told[data-stamped] > div {
+.told[data-stamped] > div > * {
   max-width: min(430px, 100% - 1.03 * var(--stamp-width));
+}
+
+/* A long meaning lies over the stamp's place, or the stamp would come down under the edge of the screen. */
+.told[data-stamped] > div > .meaning[data-long] {
+  max-width: none;
+}
+
+.meaning[data-long] + .consequence {
+  margin-top: 14px;
+}
+
+/* However few the lines after it are, there is room for the stamp beside them. */
+.told[data-stamped] > div:has(> .meaning[data-long]) {
+  display: flow-root;
+}
+
+.told[data-stamped] > div > .meaning[data-long] + .consequence::before {
+  content: "";
+  float: inline-end;
+  height: calc(0.75 * var(--stamp-width) - 32px);
 }
 
 .meaning {
@@ -188,6 +213,11 @@
   line-height: 31px;
   font-weight: 600;
   text-wrap: balance;
+}
+
+.meaning[data-long] {
+  font-size: 20px;
+  line-height: 26px;
 }
 
 .consequence {
@@ -392,7 +422,12 @@
     line-height: 32px;
   }
 
-  .told[data-stamped] > div {
+  .order[data-long] {
+    font-size: 19px;
+    line-height: 24px;
+  }
+
+  .told[data-stamped] > div > * {
     max-width: none;
   }
 
@@ -401,9 +436,22 @@
     line-height: 27px;
   }
 
+  .meaning[data-long] {
+    font-size: 16px;
+    line-height: 21px;
+  }
+
   .consequence {
     font-size: 15px;
     line-height: 22px;
+  }
+
+  .meaning[data-long] + .consequence {
+    margin-top: 6px;
+  }
+
+  .told[data-stamped] > div > .meaning[data-long] + .consequence::before {
+    content: none;
   }
 
   /* The stamp comes down beside the last words. */
@@ -453,6 +501,21 @@
 
   .box {
     width: 172px;
+  }
+
+  .order[data-long] {
+    font-size: 17px;
+    line-height: 21px;
+  }
+
+  .meaning[data-long] {
+    font-size: 15px;
+    line-height: 19px;
+  }
+
+  .meaning[data-long] + .consequence {
+    font-size: 14px;
+    line-height: 19px;
   }
 
   .check {

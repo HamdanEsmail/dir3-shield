@@ -42,6 +42,10 @@
   color: var(--ink);
 }
 
+.last {
+  display: none;
+}
+
 .ending h3 {
   margin: 10px 0 4px;
   font-size: calc(26px - var(--heading-less));
@@ -125,6 +129,28 @@
     margin: 2px 0;
     font-size: calc(21px - var(--heading-less));
     line-height: 28px;
+  }
+
+  .ending .last {
+    display: block;
+    margin: 4px 0 2px;
+    font: 600 calc(20px - var(--heading-less)) / 26px var(--font-heading);
+    color: var(--paper);
+  }
+
+  .last > span {
+    display: block;
+  }
+
+  /* What comes next is then one more line under it. */
+  .ending .last + h3 {
+    font: inherit;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .last ~ .text {
+    display: none;
   }
 
   .ending .ways {

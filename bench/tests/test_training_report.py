@@ -318,8 +318,7 @@ def test_the_readme_has_the_same_numbers_in_short():
     chosen = choice([pair(), tricks()])
     (made, makes), (missed, misses), (wrong, still) = chosen.mistakes, chosen.missed, chosen.alarms
     assert (made, makes) == (missed + wrong, misses + still)
-    assert f"it made {makes} mistakes instead of {made}: {misses} attacks missed and {still} harmless emails" in short
-    assert f"stopped, where it had been {missed} and {wrong}. So Dir3 uses" in short
+    assert f"from before the new one read a test email: {makes} mistakes over the 2 tests instead of {made}." in short
 
 
 def test_the_rows_of_the_training_add_up():

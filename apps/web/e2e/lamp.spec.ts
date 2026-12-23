@@ -38,7 +38,7 @@ for (const locale of locales) {
     await page.mouse.move(x, y, { steps: 5 });
     await expect.poll(() => isOnLine(page)).toBe(true);
     expect(await seriousFaults(page)).toEqual([]);
-    await page.waitForTimeout(600);
+    await expect(taken(page)).toHaveText(letter.lampFound.join(" "));
 
     // Beside the letter it is let go.
     await page.mouse.move(x, 5);

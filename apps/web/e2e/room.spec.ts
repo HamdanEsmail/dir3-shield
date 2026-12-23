@@ -73,6 +73,9 @@ const both = [
 ] as const;
 type Scene = (typeof both)[number];
 
+/** All of a stamp. It lies askew, so its share in sight is counted as 0.9999998 when nothing of it is cut off. */
+const whole = { ratio: 0.999 };
+
 const asked = (page: Page, scene: Scene, s = en) => desk(page).getByRole("heading", { name: scene.asks(s) });
 
 /** On a small screen: the question stands at the lower edge, and over it, in sight, what it is about. */
@@ -248,13 +251,18 @@ test("in a laptop's window the find comes out where the visitor looked: the page
     await scene.button(page, locale).click();
     await expect(asked(page, scene, stringsFor(locale))).toBeFocused();
     const stamp = page.getByTestId("strip").getByTestId("stamp");
-    await expect(stamp).toBeInViewport({ ratio: 1 });
-    // Only a translation that is longer than usual may move it, and then no further than the stamp needs.
-    const { moved, under } = await stamp.evaluate((part) => ({
-      moved: document.body.dataset.moved,
-      under: innerHeight - part.getBoundingClientRect().bottom,
-    }));
-    expect(moved === undefined || under < 20, `${locale}${scene.path}: ${under} px under the stamp`).toBe(true);
+    await expect(stamp).toBeInViewport(whole);
+    // Only a translation that is longer than usual may move it, and then no further than the stamp needs, or than it
+    // takes the headline to be out of sight: that is never cut in two.
+    await expect(async () => {
+      const { moved, under, title } = await stamp.evaluate((part) => ({
+        moved: document.body.dataset.moved,
+        under: innerHeight - part.getBoundingClientRect().bottom,
+        title: document.querySelector("h1")!.getBoundingClientRect().bottom,
+      }));
+      const still = moved === undefined || under < 20 || (title <= 0 && title > -20);
+      expect(still, `${locale}${scene.path}: ${under} px under the stamp, the headline ends at ${title}`).toBe(true);
+    }).toPass({ timeout: 5000 });
     await expectNoSidewaysScroll(page, `${locale}${scene.path}, with the question`);
   }
 });
@@ -269,7 +277,7 @@ test("in a narrower window, too, nothing moves under the stamp when it comes dow
   await page.waitForTimeout(700);
   const place = await strip.boundingBox();
   await expect(headline(page)).toHaveText(en.opening.cut.join(" "));
-  await expect(strip.getByTestId("stamp")).toBeInViewport({ ratio: 1 });
+  await expect(strip.getByTestId("stamp")).toBeInViewport(whole);
   expect(await strip.boundingBox()).toEqual(place);
 });
 
@@ -283,7 +291,7 @@ for (const [i, scene] of both.entries()) {
     // While the find is read, all of it lies under the words about it, and the stamp comes down in sight.
     const strip = page.getByTestId("strip");
     await expect(headline(page)).toHaveText(scene.found(en));
-    await expect(strip.getByTestId("stamp")).toBeInViewport({ ratio: 1 });
+    await expect(strip.getByTestId("stamp")).toBeInViewport(whole);
     await expect(headline(page)).toHaveText(scene.held(en));
     const { y, height } = (await page.getByTestId("headline").boundingBox())!;
     expect(y).toBe(0);

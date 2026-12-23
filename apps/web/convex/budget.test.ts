@@ -82,7 +82,8 @@ test("the cost of a call from the usage that Claude reports", () => {
   const usage = { input_tokens: 700, output_tokens: 40, cache_creation_input_tokens: null, cache_read_input_tokens: 0 };
   expect(costMicroUsd("judge", usage)).toBe(1_800);
   expect(costMicroUsd("assistant", usage)).toBe(90);
-  expect(costMicroUsd("meaning", { ...usage, output_tokens: 41 })).toBe(91); // 90.5, rounded up
+  expect(costMicroUsd("assistant", { ...usage, output_tokens: 41 })).toBe(91); // 90.5, rounded up
+  expect(costMicroUsd("meaning", usage)).toBe(1_800);
   expect(costMicroUsd("judge", { ...usage, cache_creation_input_tokens: 1_000, cache_read_input_tokens: 1_000 })).toBe(
     1_800 + 2_500 + 200,
   );

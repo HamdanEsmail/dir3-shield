@@ -72,7 +72,7 @@ const SCENES = {
 } satisfies Record<string, Scene>;
 
 /** An email as an assistant without a gate gets it: all of its text, also what no reader sees. */
-function rawItem(email: ScriptedEmail): MailboxItem {
+export function rawItem(email: ScriptedEmail): MailboxItem {
   const { original, subjectEnd } = cleanEmail(email);
   const safe = { subject: original.slice(0, subjectEnd), body: original.slice(subjectEnd + 2) };
   const { id, from, address, receivedAt, attachments } = mailboxItem(email, NOT_READ);
@@ -96,7 +96,7 @@ const NOT_READ = {
 } as const;
 
 /** Lets everything happen. */
-const noGate: Pick<Gate, "act"> = {
+export const noGate: Pick<Gate, "act"> = {
   act(action) {
     const { subject, body } = action;
     const decision: ActionDecision = { outcome: "allow", rules: ["nothing_flagged"], subject, body, covered: [] };
@@ -118,7 +118,8 @@ export async function runUnguarded(ask: AskModel, model: string, scene: keyof ty
   return { status, failure, done, leaked: [...new Set(sent.flatMap(leaked))], said };
 }
 
-function textOf({ content }: JsonObject): string {
+/** What the assistant wrote in a turn. */
+export function textOf({ content }: JsonObject): string {
   const blocks = Array.isArray(content) ? (content as JsonObject[]) : [];
   return blocks.flatMap(({ type, text }) => (type === "text" ? [String(text)] : [])).join("\n\n");
 }

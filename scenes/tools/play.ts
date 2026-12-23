@@ -74,7 +74,7 @@ export async function playScene2(models: Models, way: Way): Promise<Play> {
 }
 
 /** The emails that wait, as the assistant knows them. Scene 1's is looked at, too, but it is not in there yet. */
-async function waitingMail({ guard, ask, cutoffs }: Models): Promise<MailboxItem[]> {
+export async function waitingMail({ guard, ask, cutoffs }: Models): Promise<MailboxItem[]> {
   // Seen before anyone is asked: without a score, the judge would answer in the guard's place, and that costs money.
   for (const { id, text } of await guardTexts(guard)) {
     const { flagged, guardError } = await checkText(text, { guard, judge: null, cutoffs, onDeviceOnly: true });

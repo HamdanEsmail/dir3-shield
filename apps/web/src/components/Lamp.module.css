@@ -162,6 +162,10 @@
     font-size: 14px;
     line-height: 17px;
   }
+
+  .there {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
