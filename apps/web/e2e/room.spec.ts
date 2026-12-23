@@ -46,6 +46,7 @@ async function play(page: Page, locale: (typeof locales)[number] = "en") {
 const both = [
   {
     path: "",
+    sheet: "letter",
     button: checkButton,
     found: ({ opening }: Strings) => opening.found.join(" "),
     held: ({ opening }: Strings) => opening.cut.join(" "),
@@ -57,6 +58,7 @@ const both = [
   },
   {
     path: "/private-data",
+    sheet: "message",
     button: forwardButton,
     found: ({ scene2 }: Strings) => scene2.headline.found.join(" "),
     held: ({ scene2 }: Strings) => scene2.headline.covered.join(" "),
@@ -120,6 +122,37 @@ test("on a phone the button waits at the lower edge, and never on the number", a
   }
 });
 
+test("on a phone on its side the question gives way, and the letter can be read", async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  for (const scene of both) {
+    await page.goto(`/en${scene.path}`);
+    await scene.button(page).click();
+    await expect(asked(page, scene)).toBeInViewport();
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await expect(desk(page)).not.toBeInViewport();
+    await expectNoSidewaysScroll(page, `${scene.path} on its side`);
+  }
+});
+
+test("the top bar has one row, or a second one for the steps alone", async ({ page }) => {
+  for (const locale of locales) {
+    await page.goto(`/${locale}`);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [800, 1000, 1024, 1080, 1100, 1180, 1280, 1320, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const [name, steps, links] = await page.locator("header > div").evaluate((row) =>
+        [...row.children].map((part) => {
+          const { top, height } = part.getBoundingClientRect();
+          return top + height / 2;
+        }),
+      );
+      expect(Math.abs(name! - links!), `${locale} ${width}: the name and the links`).toBeLessThan(6);
+      if (width >= 1100) expect(Math.abs(name! - steps!), `${locale} ${width}: the steps`).toBeLessThan(6);
+      else expect(steps! - name!, `${locale} ${width}: the steps`).toBeGreaterThan(30);
+    }
+  }
+});
+
 test("on every phone the top bar keeps to two rows, with room to spare", async ({ page }) => {
   for (const locale of locales) {
     await page.goto(`/${locale}`);
@@ -134,6 +167,11 @@ test("on every phone the top bar keeps to two rows, with room to spare", async (
       });
       expect(spare, `${locale} ${width}`).toBeGreaterThan(10);
     }
+    // On the smallest one, too, the step that the visitor is at is there as a whole.
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto(`/${locale}/try`);
+    await expect(page.locator("header [aria-current=page]").first()).toBeInViewport({ ratio: 1 });
+    await page.goto(`/${locale}`);
     // There is not room for every page on the smallest phones. The foot has them all.
     const names = pages.map((name) => stringsFor(locale).bar[name]);
     await expect(page.getByRole("contentinfo").getByRole("link")).toHaveText(names);
@@ -165,12 +203,17 @@ for (const [i, scene] of both.entries()) {
       throw new Error(`Tab does not reach "${name}"`);
     };
 
+    /** A question takes no answer in its first moment. Tab reaches its buttons sooner than a person would. */
+    const openForAnAnswer = (name: string) =>
+      expect(desk(page).getByRole("button", { name, exact: true })).toBeEnabled();
+
     await tabTo((await scene.button(page).textContent())!);
     await page.keyboard.press("Enter");
     // The button goes when the find opens. The keyboard goes on from the find.
     await expect(page.getByRole("heading", { name: scene.find(en) })).toBeFocused();
     await expect(asked(page, scene)).toBeFocused();
     await tabTo(en.desk.no[scene.does]);
+    await openForAnAnswer(en.desk.no[scene.does]);
     await page.keyboard.press("Enter");
     await expect(desk(page).getByRole("heading", { name: en.entry.owner_no[scene.does].record })).toBeFocused();
     await expect(steps(page).nth(scene.steps)).toContainText(en.entry.owner_no[scene.does].state);
@@ -179,8 +222,12 @@ for (const [i, scene] of both.entries()) {
     await expect(desk(page).getByRole("button", { name: en.desk.again })).toBeVisible();
     await tabTo(en.desk.again);
     await page.keyboard.press("Enter");
+    // This button goes at once. The one on the sheet has the focus while the check runs, as on the first run.
+    await expect(page.getByTestId(scene.sheet).getByRole("button")).toBeFocused();
+    await expect(page.getByRole("heading", { name: scene.find(en) })).toBeFocused();
     await expect(asked(page, scene)).toBeFocused();
     await tabTo(en.desk.yes[scene.does]);
+    await openForAnAnswer(en.desk.yes[scene.does]);
     await page.keyboard.press("Enter");
     await expect(desk(page).getByRole("heading", { name: en.entry.owner_yes[scene.does].record })).toBeFocused();
   });
@@ -605,7 +652,7 @@ test.describe("at once", () => {
       for (const { text, meaning } of results.wrong) {
         await expect(main.getByRole("listitem").filter({ hasText: text })).toContainText(meaning);
       }
-      const [gate, , judge] = results.setups;
+      const [gate, judge] = ["gate", "judge"].map((key) => results.setups.find((one: { key: string }) => one.key === key));
       for (const { usdPer1000 } of [gate, judge]) await expect(main).toContainText(`$${usdPer1000.toFixed(2)}`);
       await expect(main.getByRole("listitem").filter({ hasText: s.goal.asked.name })).toContainText(
         fill(s.of, { n: gate.askedClaude, of: results.emails }),
@@ -654,7 +701,7 @@ test.describe("at once", () => {
       const written = all.stopped + all.held + all.past;
       await expect(part).toContainText(`${fill(evidence.of, { n: written - all.past, of: written })} ${s.first}`);
       const best = Math.max(of("protectai"), of("ara"), of("pg2"));
-      for (const n of [of("judge"), best]) await expect(part.getByText(String(n))).toBeVisible();
+      await expect(part.locator("p", { hasText: `${of("judge")}` }).first()).toContainText(`${best}`);
       for (const { id, held, passed } of past) {
         const line = part.getByRole("listitem").filter({ hasText: s.wants[id]! });
         await expect(line).toContainText(fill(s.in, { n: passed.length, of: 5 }));
@@ -684,9 +731,11 @@ test.describe("at once", () => {
         await expect(map.locator(`[data-station=${name}]`), name).toContainText(figure);
       }
       expect(await seriousFaults(page)).toEqual([]);
-      for (const size of [...lowWindows, ...sizes]) {
+      for (const size of [...lowWindows, ...sizes, ...[1160, 1239, 1240, 1280, 1366].map((width) => ({ width, height: 800 }))]) {
         await page.setViewportSize(size);
         await expectNoSidewaysScroll(page, `${locale}/how ${size.width}`);
+        // The rows of the drawn map have a height of their own, and the words in them must not need more.
+        expect(await map.evaluate(crossed), `${locale}/how ${size.width}`).toEqual([]);
       }
     }
   });
@@ -757,6 +806,8 @@ test.describe("at once", () => {
     await expect(checkButton(page)).toBeEnabled();
     await expect(page.getByTestId("letter")).toContainText(en.state.unread);
     await again();
+    // The button goes with its press. The keyboard goes on from the page under the strip.
+    await expect(page.getByRole("main")).toBeFocused();
     await expect(question(page)).toBeVisible();
     await expect(failed).toHaveCount(0);
 
@@ -771,6 +822,22 @@ test.describe("at once", () => {
     await expect(failed).toHaveCount(0);
   });
 
+  test("at its end the record page shows its whole foot, over the button at the lower edge", async ({ page }) => {
+    for (const size of [...lowWindows, ...sizes]) {
+      await page.setViewportSize(size);
+      await page.goto("/en/record");
+      await expect(headline(page)).toHaveText(fill(en.recordPage.holds, { count: 5 }));
+      await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      const button = (await page.getByRole("button", { name: en.recordPage.change }).boundingBox())!;
+      for (const link of await page.getByRole("contentinfo").getByRole("link").all()) {
+        const { y, height } = (await link.boundingBox())!;
+        const isOver = button.y < y || y + height <= button.y;
+        expect(isOver, `${size.width} x ${size.height}: ${await link.textContent()}`).toBe(true);
+        await expect(link).toBeInViewport({ ratio: 1 });
+      }
+    }
+  });
+
   test("the last seal can be copied, to note it somewhere else", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/en/record");
@@ -783,6 +850,27 @@ test.describe("at once", () => {
     expect((await last.innerText()).replace(/\s/g, "")).toContain(copied);
   });
 });
+
+/** Runs in the page: words on the map that another station's words or a drawn line go through. */
+function crossed(map: Element): string[] {
+  const words = [...map.querySelectorAll("h2, p")].filter((part) => part.getClientRects().length > 0);
+  const box = (part: Element) => {
+    const range = document.createRange();
+    range.selectNodeContents(part);
+    return range.getBoundingClientRect();
+  };
+  const found: string[] = [];
+  for (const [i, one] of words.entries()) {
+    const a = box(one);
+    for (const other of words.slice(i + 1)) {
+      const b = box(other);
+      const over = Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3;
+      if (over) found.push(`${one.textContent} | ${other.textContent}`);
+    }
+    if (a.bottom > map.getBoundingClientRect().bottom) found.push(`under the edge: ${one.textContent}`);
+  }
+  return found;
+}
 
 /** Runs in the page: keeps the greatest width that it has ever had in `widest`. */
 function noteWidest() {

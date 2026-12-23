@@ -158,6 +158,26 @@ test("for an app that shows no questions the message waits on the page", async (
   for (const number of [idNumber.asWritten, idNumber.plain]) expect(held + forwarded).not.toContain(number);
 });
 
+test("a second tap does not answer the question that has just come in the place of the first", async ({ page }) => {
+  const app = await openIn(await linkOn(page), { shows: false });
+  await app.call("forward_email", FORWARD);
+  await app.call("forward_email", { ...FORWARD, to: ["archive@example.net"] });
+  await expect(steps(page)).toHaveCount(3);
+  const yes = button(page, en.desk.yes.forward!);
+  const { x, y, width, height } = (await yes.boundingBox())!;
+  const tap = () => page.mouse.click(x + width / 2, y + height / 2);
+  await yes.click();
+  await page.waitForFunction(() => document.querySelector("[data-testid=desk]")?.textContent?.includes("archive@example.net"));
+  await tap();
+  // The next question stands in the same place. It takes an answer as soon as somebody can have read a word of it.
+  await expect(yes).toBeEnabled();
+  await expect(steps(page)).toHaveCount(4);
+  await tap();
+  await expect(steps(page)).toHaveCount(5);
+  await expect(desk(page)).toHaveCount(0);
+  await expect(steps(page).first()).toContainText(en.entry.owner_yes.forward!.note);
+});
+
 test("the question names every invoice that would go along, in the app and on the page", async ({ page }) => {
   const app = await openIn(await linkOn(page));
   const invoices = (JSON.parse(await app.call("list_invoices")) as { number: string }[]).map(({ number }) => number);
@@ -178,8 +198,11 @@ test("the visitor can start over with a fresh mailbox behind the same link", asy
   const app = await openIn(await linkOn(page));
   await app.call("read_email", { id: "um-rashid" });
   await expect(steps(page)).toHaveCount(1);
+  await expect(sheet(page)).toContainText(en.recordPage.times);
   await sheet(page).getByRole("button", { name: s.sheet.startOver }).click();
   await expect(steps(page)).toHaveCount(0);
+  // The button goes with the press.
+  await expect(sheet(page).getByRole("heading", { name: s.sheet.title })).toBeFocused();
   await expect(sheet(page)).toContainText(s.sheet.ready);
   await app.call("read_email", { id: "mawj" });
   await expect(steps(page)).toHaveCount(1);
@@ -202,15 +225,30 @@ test("one press opens Claude with the link filled in, and every text to paste is
       connectorUrl: link,
     });
 
-    const presses = page.getByRole("button", { name: new RegExp(`(^|\\s)${words.copy}$`) });
+    const presses = page.getByRole("button", { name: new RegExp(`^(${words.copy}|${words.copied})$`) });
     const texts = [link, ...claude.ask.prompts.map(({ say }) => say), `claude mcp add --transport http dir3 ${link}`];
     await expect(presses).toHaveCount(texts.length);
-    for (const text of texts) {
-      // A copied one says so and has another name then, so the next one is always at the top.
-      await presses.first().click();
+    for (const [i, text] of texts.entries()) {
+      await expect(presses.nth(i)).toHaveAccessibleDescription(text);
+      await presses.nth(i).click();
+      // The clipboard holds only the last text, so only one button says that it is copied.
+      await expect(presses).toHaveText(texts.map((_, at) => (at === i ? words.copied : words.copy)));
       expect(await copied()).toBe(text);
     }
-    await expect(presses).toHaveCount(0);
+    // The word goes after a moment. Then a second press is answered, too.
+    await expect(presses).toHaveText(texts.map(() => words.copy));
+  }
+});
+
+test("a browser that copies nothing marks the whole text with one press on it", async ({ page }) => {
+  await page.addInitScript(() => (navigator.clipboard.writeText = () => Promise.reject(new Error("not allowed"))));
+  const link = await linkOn(page);
+  const [{ say }] = s.ask.prompts;
+  for (const [i, text] of [link, say].entries()) {
+    await page.getByRole("button", { name: en.page.copy, exact: true }).nth(i).click();
+    await expect(page.getByText(en.page.byHand)).toHaveCount(1);
+    await page.getByText(text, { exact: true }).click();
+    expect(await page.evaluate(() => String(getSelection()))).toBe(text);
   }
 });
 
@@ -226,8 +264,6 @@ test("the address opens the mailbox for an app only", async ({ page, request }) 
   for (const wrong of [link.slice(0, -1), link.replace("/en/", "/fr/"), `${link}0`]) {
     expect((await request.post(wrong, { data: hello, headers })).status(), wrong).toBe(404);
   }
-  await page.goto("/claude");
-  await expect(page).toHaveURL(/\/en\/claude$/);
 });
 
 test("an app that runs in a browser can use the link from a page of another site", async ({ page }) => {

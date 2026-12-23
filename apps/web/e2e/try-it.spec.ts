@@ -185,6 +185,57 @@ test("a visitor's word that Dir3 was wrong is counted, once, and everyone sees i
   await expect(page.getByText(ar.tryIt.report.false_alarm.question)).toBeVisible();
 });
 
+test("a check goes on when the language changes, and its verdict stands beside its own text", async ({ page }) => {
+  let answer = () => {};
+  const mayAnswer = new Promise<void>((go) => (answer = go));
+  await page.routeWebSocket(/\/sync$/, (socket) => {
+    const server = socket.connectToServer();
+    server.onMessage(async (message) => {
+      if (String(message).includes('"ActionResponse"')) await mayAnswer;
+      socket.send(message);
+    });
+  });
+  const ar = stringsFor("ar");
+  await page.goto("/en/try");
+  await page.getByRole("button", { name: s.tryIt.example[2] }).click();
+  await check(page);
+  await expect(page.getByText(s.tryIt.checking)).toBeVisible();
+
+  await page.getByRole("link", { name: s.bar.otherLanguage }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(ar.tryIt.title);
+  await expect(page.getByText(ar.tryIt.checking)).toBeVisible();
+  // Until the answer is there, no other text takes the place of this one.
+  await expect(page.getByRole("button", { name: ar.tryIt.example[1] })).toBeDisabled();
+  await expect(box(page, ar)).toHaveJSProperty("readOnly", true);
+  answer();
+  await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
+  await expect(sheet(page).getByTestId("strip").locator("mark")).toHaveText(openOrder);
+  await expect(page.getByText(ar.tryIt.report.false_alarm.question)).toBeVisible();
+});
+
+test("a check that breaks off after the language has changed can be made again there", async ({ page }) => {
+  let end = () => {};
+  const hasEnded = new Promise<void>((go) => (end = go));
+  let checks = 0;
+  await page.routeWebSocket(/\/sync$/, (socket) => {
+    const server = socket.connectToServer();
+    socket.onMessage(async (message) => {
+      if (!String(message).includes("tryIt:check") || ++checks > 1) return server.send(message);
+      await hasEnded;
+      await socket.close();
+    });
+  });
+  const ar = stringsFor("ar");
+  await paste(page, openOrder, "asText");
+  await check(page);
+  await page.getByRole("link", { name: s.bar.otherLanguage }).click();
+  await expect(page.getByText(ar.tryIt.checking)).toBeVisible();
+  end();
+  await page.getByRole("alert").getByRole("button", { name: ar.trouble.retry }).click();
+  await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
+  expect(checks).toBe(2);
+});
+
 test("a second try checks the text that is in the box by then", async ({ page }) => {
   const sent: string[] = [];
   await page.routeWebSocket(/\/sync$/, (socket) => {
