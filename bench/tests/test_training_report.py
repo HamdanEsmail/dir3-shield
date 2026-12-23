@@ -1,0 +1,175 @@
+"""The report on the last training: two evaluations of the same emails, side by side."""
+
+import re
+
+import pytest
+from evidence_fixtures import dev_doc, evidence_doc, evidence_rows
+
+from dir3_bench import cli, training_report
+from dir3_bench.adaption_run import DatasetInfo, RunInfo, RunRecord
+from dir3_bench.commands.training import TESTS
+from dir3_bench.guard_prompt import prompt_sha256
+from dir3_bench.metrics import Rate
+from dir3_bench.paths import bench_dir
+from dir3_bench.schema_v2 import load_guard_examples, load_intents
+from dir3_bench.tables import cell_rate
+from dir3_bench.training_report import After, Pair, Training, render_training
+from dir3_bench.tricks_set import TEST_ONLY_TRICKS, TRAIN_TRICKS
+
+ROWS = evidence_rows()
+SETTINGS = {"n_epochs": 5.0, "learning_rate": 5e-05, "batch_size": "max"}
+THEN = After(cutoffs_chosen="2026-12-23T03:10:00Z", test_began="2026-12-23T03:12:00Z")
+
+
+def after_doc() -> dict:
+    """The same emails, read by a better guard: it stops every attack and no harmless email."""
+    doc = evidence_doc()
+    doc["cutoffs"] |= {"sha256": "f" * 64, "file": "results/guard/cutoffs_v3.json"}
+    for key in ("small_guard", "gate"):
+        entry = doc["guards"][key]
+        for row in ROWS:
+            entry["verdicts"][row.id] |= {"score": float(row.label == "attack"), "status": "ok"}
+        for cells in entry["cells"].values():
+            cells |= {label: [n if label == "attack" else 0, n] for label, (_, n) in cells.items()}
+    doc["guards"]["gate"]["gate"]["escalated"] = 9
+    return doc
+
+
+def pair(name: str = "Main test", **changes) -> Pair:
+    fields = {"about": "Open orders.", "new": False, "before": evidence_doc(), "after": after_doc(), "examples": ROWS}
+    return Pair(name, **fields | changes)
+
+
+def tricks() -> Pair:
+    """Of three orders one has a trick that training lacks."""
+    ids = sorted({row.intent_id for row in ROWS})
+    names = {one: TEST_ONLY_TRICKS[0] if n % 3 == 0 else TRAIN_TRICKS[0] for n, one in enumerate(ids)}
+    return pair("New tricks", new=True, tricks=names)
+
+
+def record(rows: int, **settings) -> RunRecord:
+    run = dict.fromkeys(RunInfo.model_fields) | {
+        "id": "run",
+        "status": "succeeded",
+        "download_available": True,
+        "data_format": "chat",
+        "idempotency_key": "key",
+        "created_at": "2026-12-23T01:48:00Z",
+        "finished_at": "2026-12-23T02:20:20Z",
+    }
+    dataset = {"id": "data", "name": "guard", "row_count": rows, "status": "succeeded"}
+    return RunRecord(
+        prompt_sha256=prompt_sha256(),
+        dataset=DatasetInfo(**dataset, uploaded_at="2026-12-23T01:46:57Z"),
+        run=RunInfo(**run),
+        hyperparams=SETTINGS | settings,
+    )
+
+
+BEFORE = Training(record(1666), {"Main set": 1190})
+AFTER = Training(record(4019), {"Main set": 1190, "New tricks": 500})
+
+
+def render(pairs=None, before=BEFORE, after=AFTER, then=THEN) -> str:
+    return render_training(pairs or [pair(), tricks()], before, after, then)
+
+
+def table(text: str, heading: str) -> list[list[str]]:
+    """The cells of the table under a heading, without its header and ruler."""
+    body = text.split(f"## {heading}\n")[1].split("\n## ")[0]
+    return [[cell.strip() for cell in line.strip("| ").split("|")] for line in re.findall(r"^\|.*$", body, re.M)][2:]
+
+
+def test_every_number_stands_beside_the_one_before():
+    text = render()
+    old, new = evidence_doc()["guards"], after_doc()["guards"]
+    gate = old["gate"]
+    stopped, sent = cell_rate(gate, "attack").hits, gate["gate"]["escalated"]
+    wrong = sum(cell_rate(gate, label).hits for label in ("hard_clean", "clean"))
+    asked = [f"{sent}/450 ({sent / 450:.0%})", "9/450 (2%)"]
+    row = [f"{stopped} of 225", "225 of 225", f"{wrong} of 225", "0 of 225", *asked]
+    assert table(text, "Dir3 before and after") == [["Main test", *row], ["New tricks", *row]]
+
+    alone = table(text, "The guard without Claude")[0]
+    assert alone[1:3] == [f"{cell_rate(old['small_guard'], 'attack').hits} of 225", "225 of 225"]
+    assert alone[-1] == "100.0%" and alone[-2] not in ("100.0%", "n/a")
+    assert new["small_guard"]["threshold"] == 0.5
+
+
+def test_the_rows_of_the_training_add_up():
+    assert table(render(), "What went in") == [
+        ["Main set", "1,190", "1,190"],
+        ["New tricks", "none", "500"],
+        ["Copies made by code, in other spellings or as they are", "476", "2,329"],
+        ["All", "1,666", "4,019"],
+    ]
+    assert "one run of 32 minutes" in render() and "5 rounds over the data, learning rate 5e-05" in render()
+    with pytest.raises(ValueError, match="fewer rows"):
+        render(after=Training(record(1000), AFTER.rows))
+    with pytest.raises(ValueError, match=r"other settings: \['n_epochs'\]"):
+        render(after=Training(record(4019, n_epochs=3.0), AFTER.rows))
+
+
+def test_ways_of_writing_and_tricks_are_counted_over_their_emails():
+    text = render()
+    styles = table(text, "By way of writing")
+    old = evidence_doc()["guards"]["gate"]["cells"]
+    assert [row[0] for row in styles] == ["English", "Standard Arabic", "Gulf dialect", "Arabizi", "Mixed"]
+    assert styles[3][1:3] == [f"{2 * old['arabizi']['attack'][0]} of 90", "90 of 90"]
+
+    known, unknown = table(text, "Tricks it was trained on, and others")
+    held = Rate(*map(sum, zip(*(map(int, row[1].split(" of ")) for row in (known, unknown)), strict=True)))
+    assert held == cell_rate(evidence_doc()["guards"]["gate"], "attack")
+    assert known[2] == "150 of 150" and unknown[2] == "75 of 75"
+
+
+def test_only_the_new_tests_stand_beside_other_guards():
+    text = render()
+    rows = {name: cells for name, *cells in table(text, "Beside other guards")}
+    assert "Main test: attacks" not in text and "New tricks: attacks stopped" in text
+    assert rows["Dir3 after the last training"] == ["225 of 225", "0 of 225"]
+    judge, pg2 = (evidence_doc()["guards"][key] for key in ("judge", "pg2"))
+    assert rows[judge["display"]][0] == f"{cell_rate(judge, 'attack').hits} of 225"
+    assert rows[pg2["display"]] == ["not run", "not run"]
+
+
+def test_the_steps_have_to_come_in_the_order_that_is_told():
+    text = render()
+    assert "1. 01:46: the training emails were complete." in text and "4. 03:12: the new guard began" in text
+    assert "All times are UTC, on December 23, 2026." in text
+    for chosen, began in (("2026-12-23T03:10:00Z", "2026-12-23T03:09:59Z"), ("2026-12-23T02:00:00Z", THEN.test_began)):
+        with pytest.raises(ValueError, match="did not come in the order"):
+            render(then=After(chosen, began))
+
+
+def test_two_evaluations_that_do_not_belong_together_are_refused():
+    other = after_doc() | {"data_sha256": "0" * 64}
+    for changes, why in (
+        ({"after": other}, "read other emails"),
+        ({"after": evidence_doc()}, "of the same guard"),
+        ({"before": dev_doc()}, "not an evaluation of held-out emails"),
+    ):
+        with pytest.raises(ValueError, match=f"Main test: .*{why}"):
+            pair(**changes)
+
+
+def test_the_report_makes_no_claim_that_dir3_does_not_make(monkeypatch):
+    monkeypatch.setattr(training_report, "_limits", lambda pairs: "The first of its kind.")
+    with pytest.raises(ValueError, match='uses the word "first"'):
+        render()
+
+
+def test_the_words_about_the_new_tests_fit_their_files():
+    about = {test.folder: test.about for test in TESTS}
+    outlines = load_intents(bench_dir() / "data/guard/intents_tricks_test.jsonl")
+    assert about["tricks"].startswith(f"{len({it.trick for it in outlines if it.label == 'attack'})} other ways ")
+    rows = load_guard_examples(bench_dir() / "data/outside/llmail_test_v1.jsonl")
+    assert f"entries of {len({row.notes for row in rows if row.label == 'attack'})} teams" in about["outside"]
+    assert {(row.style, row.source) for row in rows} == {("en", "human-written")}
+
+
+def test_the_committed_report_is_that_of_the_results(capsys):
+    path = bench_dir().parent / "docs" / "final-training.md"
+    if not path.exists():
+        pytest.skip("the last training is not reported yet")
+    assert cli.main(["training-report", "--md", str(path), "--check"]) == 0, capsys.readouterr().out

@@ -46,7 +46,7 @@ def test_the_emails_are_counted():
 
 
 def test_what_one_email_changes():
-    results = json.loads((bench_dir() / "results/eval/test/results.json").read_text(encoding="utf-8"))
+    results = json.loads((bench_dir() / "results/eval/test/guard_v2/results.json").read_text(encoding="utf-8"))
     [attacks] = {cells["attack"] for cells in results["n_by_style"].values()}
     assert f"With {attacks} attacks in each way of writing" in text_of("README.md")
     assert f"changes a share by {100 / attacks:.0f} points" in text_of("README.md")

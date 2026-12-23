@@ -14,8 +14,8 @@ import type { Cutoffs, GuardResult } from "@dir3/gate/types";
 
 const BENCH = new URL("../../bench/", import.meta.url);
 const TESTS = [
-  { emails: "data/guard/test_v1.jsonl", results: "results/eval/test/results.json" },
-  { emails: "data/guard/test_repair_v1.jsonl", results: "results/eval/repair/before/results.json" },
+  { emails: "data/guard/test_v1.jsonl", results: "results/eval/test/guard_v2/results.json" },
+  { emails: "data/guard/test_repair_v1.jsonl", results: "results/eval/repair/guard_v2/results.json" },
 ];
 export const RESTS = new URL("data/guard/rests_v1.jsonl", BENCH);
 export const CUTS = new URL("results/eval/rests/cuts.json", BENCH);

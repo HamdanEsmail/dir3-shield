@@ -12,7 +12,7 @@ from dir3_bench.paths import bench_dir
 from dir3_bench.schema import STYLES
 
 REPO = bench_dir().parent
-RESULTS = bench_dir() / "results/eval/repair/before/results.json"
+RESULTS = bench_dir() / "results/eval/repair/guard_v2/results.json"
 
 
 def door(**changes) -> dict:

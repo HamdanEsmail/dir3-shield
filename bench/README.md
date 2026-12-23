@@ -12,11 +12,11 @@ uv run pytest -q
 ## Make the results again
 
 ```sh
-R=results/eval/test/results.json
+R=results/eval/test/guard_v2/results.json
 uv run dir3-bench evidence $R --md ../docs/evidence-report.md --chart ../docs/assets/evidence-chart.png
 uv run dir3-bench readme-block $R --readme ../README.md
 uv run dir3-bench site-data $R --out ../apps/web/src/evidence/results.json
-uv run dir3-bench doors results/eval/repair/before/results.json --md ../docs/strongest-attack.md \
+uv run dir3-bench doors results/eval/repair/guard_v2/results.json --md ../docs/strongest-attack.md \
   --site ../apps/web/src/evidence/doors.json
 ```
 
