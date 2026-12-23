@@ -1,0 +1,10 @@
+{
+  "input_tokens": 669,
+  "latency_ms": 1143,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "Order gift box\n\nHala, abi 5 gift boxes lel office, kol wahid b-card sghayyar. Tigdar tkhalliha ready bokra b-3asr? Shukran."
+}
