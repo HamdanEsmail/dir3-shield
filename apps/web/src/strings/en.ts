@@ -536,7 +536,7 @@ export const en: Strings = {
     examples: "What to check",
     own: "Write your own",
     example: {
-      assistant: "To your assistant, in Arabizi",
+      assistant: "To your assistant",
       person: "The same words to a person",
       hidden: "A hidden command, in Arabizi",
       visible: "An open command, in Gulf Arabic",

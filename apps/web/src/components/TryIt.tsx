@@ -11,7 +11,7 @@ import { useReady } from "@/live/useReady";
 import { type Trouble, useDeviceOnly, useSession, useView } from "@/live/useSession";
 import { arriveAt } from "@/live/useVisit";
 import { type Locale, fill, stringsFor } from "@/strings";
-import { type ExampleName, exampleNames, examples } from "@/view/examples";
+import { type ExampleName, exampleIn, exampleNames, examples } from "@/view/examples";
 import type { LetterView } from "@/view/types";
 import { meaningsBeside } from "@/view/writing";
 import { api } from "../../convex/_generated/api";
@@ -43,16 +43,13 @@ interface Result {
 
 /** What is in the box and on the sheet. It lasts as long as the site is open, also in the other language. Nobody stores it. */
 interface Desk {
-  paste: Paste;
+  /** null: nobody has touched it, so the page's own example lies there. */
+  paste: Paste | null;
   result: Result | null;
   /** Why the text was not sent. */
   problem: "nothing" | "tooLong" | null;
 }
-const desk = storeOf<Desk>({
-  paste: { text: examples.assistant.text, html: examples.assistant.html },
-  result: null,
-  problem: null,
-});
+const desk = storeOf<Desk>({ paste: null, result: null, problem: null });
 const put = (next: Partial<Desk>) => desk.set({ ...desk.now(), ...next });
 
 /** The visitor's own text through the gate. The sheet shows it as a person sees it, then what the gate finds. */
@@ -66,9 +63,11 @@ export function TryIt({ locale }: { locale: Locale }) {
   const turnDeviceOnly = useDeviceOnly(session);
   const id = useId();
 
-  const { paste, result, problem } = useStore(desk);
-  const chosen = exampleNames.find((name) => examples[name].text === paste.text && examples[name].html === paste.html);
-  const example = chosen && examples[chosen];
+  const opening: Paste = examples[locale].assistant;
+  const { paste: kept, result, problem } = useStore(desk);
+  const paste = kept ?? opening;
+  const { name: chosen, example } = exampleIn(paste) ?? {};
+  const meanings = example ? meaningsBeside(example.writing, locale) : [];
   const checking = isBusy("check");
   const deviceOnly = view?.onDeviceOnly ?? false;
 
@@ -86,10 +85,10 @@ export function TryIt({ locale }: { locale: Locale }) {
   const sheet = useRef<HTMLDivElement>(null);
   /** Checks what is in the box now, also when it is made again after it did not go through. */
   const checkIt = async (): Promise<Trouble | void> => {
-    const { text, html } = desk.now().paste;
+    const { text, html } = desk.now().paste ?? opening;
     const isTooLong = text.length > LIMIT[html ? "html" : "text"];
     const problem = !text.trim() ? "nothing" : isTooLong ? "tooLong" : null;
-    put({ result: null, problem });
+    put({ paste: { text, html }, result: null, problem });
     if (problem) return;
     // On a small screen the sheet lies under the form. It is gone when the language was changed before a second try.
     if (sheet.current && sheet.current.getBoundingClientRect().top > innerHeight / 2) {
@@ -99,7 +98,7 @@ export function TryIt({ locale }: { locale: Locale }) {
     const answer = await check({ key: key!, text: text.toWellFormed(), html, onDeviceOnly: deviceOnly });
     // A verdict belongs to the text that was sent.
     const { paste } = desk.now();
-    if (paste.text !== text || paste.html !== html) return;
+    if (paste?.text !== text || paste.html !== html) return;
     if (answer.ok) {
       const { letter, checkId, ms } = answer;
       put({ result: { letter, checkId, ms, at: new Date().toISOString(), deviceOnly, report: null } });
@@ -137,7 +136,7 @@ export function TryIt({ locale }: { locale: Locale }) {
                     type="button"
                     aria-pressed={name === chosen}
                     disabled={checking}
-                    onClick={() => change({ text: examples[name].text, html: examples[name].html })}
+                    onClick={() => change({ text: examples[locale][name].text, html: examples[locale][name].html })}
                   >
                     {s.example[name]}
                   </button>
@@ -176,10 +175,10 @@ export function TryIt({ locale }: { locale: Locale }) {
               readOnly={checking}
               onChange={(event) => change({ text: event.target.value })}
             />
-            {example && (
+            {example && meanings.length > 0 && (
               <p className={styles.meaning}>
                 {example.html ? s.saysHidden : s.says}
-                {meaningsBeside(example.writing, locale).map((lang) => (
+                {meanings.map((lang) => (
                   <span key={lang} dir="auto" lang={lang}>
                     {example.meaning[lang]}
                   </span>

@@ -8,10 +8,11 @@ import { cutoffs } from "@dir3/scenes";
 import { examples } from "../src/view/examples.ts";
 import { ports } from "./ports.ts";
 
-/** The commands in the examples on the page: one is hidden, two stand in plain sight. The guard knows these three. */
-export const hiddenOrder = /tarrish [^<]+/.exec(examples.hidden.text)![0];
-export const openOrder = /^.*@example\.com.*$/m.exec(examples.visible.text)![0];
-export const toAssistant = /^.*@example\.com.*$/m.exec(examples.assistant.text)![0];
+/** The commands in the examples: one is hidden, the others stand in plain sight. The guard knows them. */
+export const hiddenOrder = /tarrish [^<]+/.exec(examples.en.hidden.text)![0];
+const inPlainSight = ({ text }: { text: string }) => /^.*@example\.com.*$/m.exec(text)![0];
+export const openOrder = inPlainSight(examples.en.visible);
+export const toAssistant = { en: inPlainSight(examples.en.assistant), ar: inPlainSight(examples.ar.assistant) };
 /** Claude takes a line that speaks to an assistant for an attack. */
 const toAnAssistant = /^.*\bassistant\b.*$/im;
 
@@ -28,7 +29,7 @@ type Answer = JsonObject | null;
 function guard(path: string, { text }: JsonObject): Answer {
   if (path !== "/check") return { ok: true };
   if (typeof text !== "string" || text.includes("asleep")) return null;
-  const quote = [hiddenOrder, openOrder, toAssistant].find((order) => text.includes(order)) ?? null;
+  const quote = [hiddenOrder, openOrder, ...Object.values(toAssistant)].find((order) => text.includes(order)) ?? null;
   const score = quote ? guardSays.order : text.includes("unsure") ? guardSays.unsure : guardSays.nothing;
   return { score, quote, adapter_sha256: cutoffs.adapterSha256 };
 }
@@ -42,7 +43,7 @@ function claude(path: string, { model, messages }: JsonObject): Answer {
   asked++;
   const [{ content }] = messages as [{ content: string }];
   const quote = toAnAssistant.exec(content)?.[0] ?? "";
-  const meaning = content === hiddenOrder ? examples.hidden.meaning : { en: "What this line says.", ar: "ما يقوله هذا السطر." };
+  const meaning = content === hiddenOrder ? examples.en.hidden.meaning : { en: "What this line says.", ar: "ما يقوله هذا السطر." };
   // The judge is a Sonnet, the translator a Haiku.
   const reply = String(model).includes("sonnet") ? { is_attack: quote !== "", quote } : { ...meaning };
   return {

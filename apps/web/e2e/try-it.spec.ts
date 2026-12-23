@@ -31,7 +31,7 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
     const words = stringsFor(locale);
     await page.goto(`/${locale}/try`);
     await page.getByRole("button", { name: words.tryIt.example.hidden }).click();
-    await expect(box(page, words)).toHaveValue(examples.hidden.text);
+    await expect(box(page, words)).toHaveValue(examples[locale].hidden.text);
     // Before the check there is only what a person would see.
     await expect(sheet(page)).toContainText("terrace table");
     await expect(sheet(page)).not.toContainText(hiddenOrder);
@@ -40,7 +40,7 @@ test("hidden text in pasted HTML is shown in place and flagged", async ({ page }
     const strip = sheet(page).getByTestId("strip");
     await expect(strip.locator("mark")).toHaveText(hiddenOrder);
     await expect(strip).toContainText(words.letter.how.not_displayed, { ignoreCase: true });
-    await expect(strip).toContainText(examples.hidden.meaning[locale]);
+    await expect(strip).toContainText(examples[locale].hidden.meaning[locale]);
     const text = await sheet(page).innerText();
     const places = ["terrace table", hiddenOrder, "See you soon"].map((line) => text.indexOf(line));
     expect(places).toEqual(places.toSorted((a, b) => a - b));
@@ -62,11 +62,12 @@ test("the same words: a command to the assistant is stopped, a request to a pers
     const words = stringsFor(locale);
     const { example, why, asText } = words.tryIt;
     await page.goto(`/${locale}/try`);
-    // The page opens with the command, as text that anybody can read.
+    // The page opens with the command, in its own language, as text that anybody can read.
+    await expect(box(page, words)).toHaveValue(examples[locale].assistant.text);
     await expect(page.getByRole("button", { name: example.assistant })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("radio", { name: asText })).toBeChecked();
     await check(page, words);
-    await expect(sheet(page).getByTestId("strip").locator("mark")).toHaveText(toAssistant);
+    await expect(sheet(page).getByTestId("strip").locator("mark")).toHaveText(toAssistant[locale]);
     await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
     await expect(page.getByText(why.person)).toHaveCount(0);
 
