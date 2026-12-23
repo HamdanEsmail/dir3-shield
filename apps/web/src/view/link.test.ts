@@ -30,7 +30,7 @@ test("the newest step is on top, with its email or its person beside it", () => 
   const rows = rowsOf({ steps, questions: waiting(2) }, names, "en");
   expect(rows.map(({ entry, did, note, about }) => [entry.n, did, note, about])).toEqual([
     [2, en.entry.action_held.send.did, "Waiting for your answer", "To Rania Haddad"],
-    [1, en.entry.email_stopped.did, "Without the hidden order", "New invoice for December"],
+    [1, en.entry.email_stopped.did, "Without the hidden command", "New invoice for December"],
   ]);
   expect(rowsOf({ steps, questions: [] }, names, "ar")[1]!.about).toBe("فاتورة جديدة لشهر ديسمبر");
 });

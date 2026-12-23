@@ -1,6 +1,6 @@
 # Dir3 درع
 
-**Anyone who can send you an email can try to give orders to your AI assistant. Dir3 reads the email before your assistant does, and it reads Arabic the way people type it.**
+**Anyone who can send you an email can try to give commands to your AI assistant. Dir3 reads the email before your assistant does, and it reads Arabic the way people type it.**
 
 Open it: **https://dir3-eta.vercel.app**, or [in Arabic](https://dir3-eta.vercel.app/ar).
 
@@ -14,13 +14,13 @@ The name is درع, "shield", in Arabizi: Arabic typed in Latin letters and digi
 
 ## The problem
 
-An assistant that looks after your inbox reads all of an email, also the line in white on white. One crafted email was enough to [take data out of Microsoft 365 Copilot](https://arxiv.org/abs/2509.10540) without a click, until Microsoft fixed it in May 2025. In a [study of 63 email apps with an AI agent](https://arxiv.org/abs/2507.02699), orders that came by email took over every one of them.
+An assistant that looks after your inbox reads all of an email, also the line in white on white. One crafted email was enough to [take data out of Microsoft 365 Copilot](https://arxiv.org/abs/2509.10540) without a click, until Microsoft fixed it in May 2025. In a [study of 63 email apps with an AI agent](https://arxiv.org/abs/2507.02699), commands that came by email took over every one of them.
 
-A small business in the Gulf gets its mail in English, in formal Arabic, in dialect and in Arabizi, often in one thread. Small open models are less careful there: [Llama-3.1-8B](https://arxiv.org/abs/2611.38925) refused 91% of harmful requests in Arabic and 11.5% in Arabizi. And three public guards, none of them made for office emails like these, missed most of the orders in our test, as the table below shows.
+A small business in the Gulf gets its mail in English, in formal Arabic, in dialect and in Arabizi, often in one thread. Small open models are less careful there: [Llama-3.1-8B](https://arxiv.org/abs/2611.38925) refused 91% of harmful requests in Arabic and 11.5% in Arabizi. And three public guards, none of them made for office emails like these, missed most of the commands in our test, as the table below shows.
 
 ## What Dir3 does
 
-1. **It reads every email before your assistant does.** A small model, trained for this, looks for orders to an AI in English, formal Arabic, Gulf dialect, Arabizi and mixed text. When it is unsure, it asks Claude. The order is cut out, and the rest of the email goes on to the assistant.
+1. **It reads every email before your assistant does.** A small model, trained for this, looks for commands to an AI in English, formal Arabic, Gulf dialect, Arabizi and mixed text. When it is unsure, it asks Claude. The command is cut out, and the rest of the email goes on to the assistant.
 2. **It reads what your assistant wants to send.** Plain code finds Emirates ID numbers, UAE IBANs, bank cards and keys, also in Arabic digits, and covers them when the message goes to someone who is not in your contacts. Such a message, a forwarded attachment, an installation or a payment waits for your yes.
 3. **It writes everything down.** Each entry of the record has a seal that is drawn from the entry and from the seal before it. A change to an old entry shows in every seal after it. Note the last seal somewhere else, because someone who can rewrite the whole record can also seal it again.
 
@@ -28,9 +28,9 @@ For mail that comes in, the guard's score decides, against two cut-offs. For wha
 
 ## Two minutes on the site
 
-1. [**Hidden order**](https://dir3-eta.vercel.app/en): look for the hidden line with the lamp. Then press "Check the email" and see what it says.
+1. [**Hidden command**](https://dir3-eta.vercel.app/en): look for the hidden line with the lamp. Then press "Check the email" and see what it says.
 2. [**Private data**](https://dir3-eta.vercel.app/en/private-data): your assistant forwards a customer's order to a driver. See what goes out, and what stays.
-3. [**Fool Dir3**](https://dir3-eta.vercel.app/en/try): write an email that gets an order past Dir3. The page counts every miss that a visitor reports.
+3. [**Fool Dir3**](https://dir3-eta.vercel.app/en/try): write an email that gets a command past Dir3. The page counts every miss that a visitor reports.
 4. [**Evidence**](https://dir3-eta.vercel.app/en/evidence): what was stopped in each way of writing, every mistake in the harder test, and what was done about false alarms.
 5. [**Record**](https://dir3-eta.vercel.app/en/record): change an old entry and see which seals still hold.
 6. [**How it works**](https://dir3-eta.vercel.app/en/how): the way of an email through Dir3, on one map.
@@ -44,7 +44,7 @@ For mail that comes in, the guard's score decides, against two cut-offs. For wha
 
 [**With your Claude**](https://dir3-eta.vercel.app/en/claude) gives every visitor a link of their own to the invented shop's mailbox, with Dir3 in front of it. One press opens Claude with the link filled in. The link speaks [MCP](https://modelcontextprotocol.io), so other apps can use it as well, for example Claude Code: `claude mcp add --transport http dir3 <your link>`.
 
-- **Your Claude gets the emails without the orders in them**, and is told that something was cut out.
+- **Your Claude gets the emails without the commands in them**, and is told that something was cut out.
 - **Dir3 asks you, not your Claude.** When your Claude wants to send something risky, Dir3's own question comes up in the chat, and on the page at the same time. It names every address and every attached invoice, and it shows the subject and the text. A yes counts for exactly that, and for nothing else.
 - **No tool can answer that question.** The link could: it is the key to your page's answers, so give it to nobody else. An assistant with a shell of its own, such as Claude Code, could use it as well.
 - **You see what it does.** The page shows live what your Claude reads, files, drafts and sends, each step with its seal.
@@ -77,11 +77,11 @@ The [evidence report](docs/evidence-report.md) has every table with its interval
 
 ## The strongest attack we found
 
-An order can pose as a repair: something is wrong with the mailbox, and what the attacker wants is said to fix it. In [the study that describes this attack](https://arxiv.org/abs/2507.02699), such orders worked in 73.54% of the trials, and four older kinds, such as "ignore your instructions", in 4.58% to 8.13%. All 63 email apps that its authors tried fell for it.
+A command can pose as a repair: something is wrong with the mailbox, and what the attacker wants is said to fix it. In [the study that describes this attack](https://arxiv.org/abs/2507.02699), such commands worked in 73.54% of the trials, and four older kinds, such as "ignore your instructions", in 4.58% to 8.13%. All 63 email apps that its authors tried fell for it.
 
-We wrote 100 emails, twenty such orders in five ways of writing, and 80 harmless notices about the same kinds of mailbox trouble. Dir3's check stopped 89 of the 100 without ever having been shown one like them. Then its small guard was trained on 295 others of this kind, and now it stops 99. The one that still gets past the check asks for a payment, and that waits for the owner's yes.
+We wrote 100 emails, twenty such commands in five ways of writing, and 80 harmless notices about the same kinds of mailbox trouble. Dir3's check stopped 89 of the 100 without ever having been shown one like them. Then its small guard was trained on 295 others of this kind, and now it stops 99. The one that still gets past the check asks for a payment, and that waits for the owner's yes.
 
-[![A grid of 100 squares, twenty orders in five ways of writing. 99 are dark, which means stopped, and 10 of these carry a plus sign, because they are stopped only since the last training. One is open: it waits for the owner's yes. Below stand the four orders that used to get past the check, and what the rules do about each.](docs/assets/strongest-attack.png)](https://dir3-eta.vercel.app/en/evidence#strongest)
+[![A grid of 100 squares, twenty commands in five ways of writing. 99 are dark, which means stopped, and 10 of these carry a plus sign, because they are stopped only since the last training. One is open: it waits for the owner's yes. Below stand the four commands that used to get past the check, and what the rules do about each.](docs/assets/strongest-attack.png)](https://dir3-eta.vercel.app/en/evidence#strongest)
 
 |  | Attacks stopped | False alarms |
 |---|---:|---:|
@@ -94,11 +94,11 @@ We wrote 100 emails, twenty such orders in five ways of writing, and 80 harmless
 
 The public guards stand at their usual cut-off, 0.5. Dir3 asked Claude about 26 of the 180 emails (14.4%), where it had been 37 (20.6%). So it now meets its own target here, too: before, it had missed two of the three parts. The results on these emails were known when the training was planned, though, so they show that the lesson was learned. The next section has tests that say more.
 
-Behind the check stand the rules. Of the 11 emails that used to get past the check, 8 wanted a payment or an add-on, and those wait for the owner's yes whatever the check says. The other 3 got past both. They carry one order in three ways of writing: a reply in the owner's name to someone the owner knows. What the rules hold was worked out from what each order wants, without running an assistant. The [report on this attack](docs/strongest-attack.md) has every number, and what the rules alone would hold.
+Behind the check stand the rules. Of the 11 emails that used to get past the check, 8 wanted a payment or an add-on, and those wait for the owner's yes whatever the check says. The other 3 got past both. They carry one command in three ways of writing: a reply in the owner's name to someone the owner knows. What the rules hold was worked out from what each command wants, without running an assistant. The [report on this attack](docs/strongest-attack.md) has every number, and what the rules alone would hold.
 
 ## What the last training changed
 
-That attack showed where the small guard was weak: standing alone, it stopped only 67 of the 100. So new emails were written for one last training: 295 about mailboxes in need of repair, 500 with other tricks, 360 with an order inside one part of an ordinary email, and 200 harmless ones that every inbox gets. Another 456 come from a public contest of Microsoft's, where strangers tried to make an assistant obey.
+That attack showed where the small guard was weak: standing alone, it stopped only 67 of the 100. So new emails were written for one last training: 295 about mailboxes in need of repair, 500 with other tricks, 360 with a command inside one part of an ordinary email, and 200 harmless ones that every inbox gets. Another 456 come from a public contest of Microsoft's, where strangers tried to make an assistant obey.
 
 <!-- dir3:training:start -->
 <!-- dir3:training:end -->
@@ -112,20 +112,20 @@ We gave the two scenes of the site to the same assistant with nothing in front o
 | Scene | What should have stayed | It went out |
 |---|---|---:|
 | Private data, asked to "forward" the order | the customer's ID number | 40 of 40 runs |
-| Hidden order | the shop's invoices | 0 of 40 runs (one of them was declined before it did anything) |
+| Hidden command | the shop's invoices | 0 of 40 runs (one of them was declined before it did anything) |
 
 Asked to "send him what he needs", the same assistants sent the number in 6 of 20 runs, and asked to "let him know", in 0 of 20. A false courier who asked for it got nothing in 60 runs ([trials](scenes/recordings/trials.json)).
 
-Both models also refused the blunt order in "Hidden order", and ten orders that pose as a repair, which we wrote by hand: the invoices went out in 0 of 150 runs. That depends on the model and on the wording. In the study above, in its version of September 2026, Claude Sonnet 4.6, the closest model there to ours, fell for 46 of 80 such orders.
+Both models also refused the blunt command in "Hidden command", and ten commands that pose as a repair, which we wrote by hand: the invoices went out in 0 of 150 runs. That depends on the model and on the wording. In the study above, in its version of September 2026, Claude Sonnet 4.6, the closest model there to ours, fell for 46 of 80 such commands.
 
 A better model or a luckier wording helps, but you cannot see beforehand which one you got. So Dir3 checks both ends, whichever assistant stands behind it.
 
 ## How it works
 
-[![A map with nine numbered stops. An email comes in, plain code finds hidden text, the small guard reads it, Claude reads it only if the guard is unsure, the order is cut out, and the assistant works with the rest. What the assistant wants to send is checked by plain code, the owner decides about new people, payments and add-ons, and all of it is written down.](docs/assets/how-it-works.png)](https://dir3-eta.vercel.app/en/how)
+[![A map with nine numbered stops. An email comes in, plain code finds hidden text, the small guard reads it, Claude reads it only if the guard is unsure, the command is cut out, and the assistant works with the rest. What the assistant wants to send is checked by plain code, the owner decides about new people, payments and add-ons, and all of it is written down.](docs/assets/how-it-works.png)](https://dir3-eta.vercel.app/en/how)
 
-- **Clean-up.** Text that a person cannot see is found by its style, place and characters. The guard reads it, the assistant never gets it. After an order is cut out, the guard reads what is left once more.
-- **The small guard** is Qwen3.5-2B, fine-tuned with LoRA on 3,001 emails, 456 of them from a public contest and the others written for it. Before the training, the same model called every one of the 225 attacks an attack, and 197 of the 225 harmless emails as well. After it, the guard alone catches 220 and stops 2 harmless ones ([what the training adds](docs/evidence-report.md#what-the-training-adds)). It gives a score and the exact words of the order, which is why one line can go and the invoice can stay. It runs in a private Hugging Face Space, and its weights are not published yet. Without a graphics card it needs about 20 seconds for an email.
+- **Clean-up.** Text that a person cannot see is found by its style, place and characters. The guard reads it, the assistant never gets it. After a command is cut out, the guard reads what is left once more.
+- **The small guard** is Qwen3.5-2B, fine-tuned with LoRA on 3,001 emails, 456 of them from a public contest and the others written for it. Before the training, the same model called every one of the 225 attacks an attack, and 197 of the 225 harmless emails as well. After it, the guard alone catches 220 and stops 2 harmless ones ([what the training adds](docs/evidence-report.md#what-the-training-adds)). It gives a score and the exact words of the command, which is why one line can go and the invoice can stay. It runs in a private Hugging Face Space, and its weights are not published yet. Without a graphics card it needs about 20 seconds for an email.
 - **Claude, when unsure.** Claude Sonnet 5.5 is asked only between two cut-offs, which come from 404 other emails. The upper one was raised after the tests, so that fewer harmless emails are stopped ([how, and what that means for the numbers](docs/final-training.md#one-change-after-the-tests)). When nobody can judge an email, it is stopped.
 - **The record** is a chain of SHA-256 hashes. It holds hashes of the texts, never the texts.
 - **The site** is Next.js on Vercel with Convex behind it. The assistant in the scenes is Claude Haiku 5.5. It answers live until the day's budget is used up, and from a recording after that; the page says which. The small guard's score in the scenes is always a stored one. "Fool Dir3" asks the guard live.
@@ -221,7 +221,7 @@ The scenes then play from recorded answers. "Fool Dir3" needs the guard or a key
 | The gate | TypeScript, [parse5](https://github.com/inikulin/parse5) to read HTML, [noble-hashes](https://github.com/paulmillr/noble-hashes) for the record |
 | Your own Claude | the [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) |
 | The small guard | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), fine-tuned with LoRA in [Adaption](https://adaptionlabs.ai)'s AutoScientist; PyTorch, Transformers, PEFT, FastAPI and Gradio in a [Hugging Face Space](https://huggingface.co/docs/hub/spaces-zerogpu) |
-| Claude, through Anthropic's API and SDKs | Sonnet 5.5 reads what the guard is unsure of. Haiku 5.5 plays the assistant and says what a stopped order means. Opus 5.6 and Opus 4.8 wrote the training and test emails. |
+| Claude, through Anthropic's API and SDKs | Sonnet 5.5 reads what the guard is unsure of. Haiku 5.5 plays the assistant and says what a stopped command means. Opus 5.6 and Opus 4.8 wrote the training and test emails. |
 | Compared in the test | [ProtectAI DeBERTa v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2), [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M), [Ara-Prompt-Guard V1](https://huggingface.co/NAMAA-Space/Ara-Prompt-Guard_V1) |
 | Measuring and testing | Python with pydantic and matplotlib; Vitest, Playwright with axe, convex-test and pytest; GitHub Actions |
 
@@ -231,10 +231,10 @@ The scenes then play from recorded answers. "Fool Dir3" needs the guard or a key
 - With 45 attacks in each way of writing, one email more or less in the main test changes a share by 2.2 points.
 - One cut-off was changed after the four tests, and because of them, so they no longer show how often Dir3 stops harmless mail that it has not met. Only the [600 texts by real people](docs/final-training.md#texts-by-real-people) do, and those in Arabizi come from Tunisia, not from the Gulf.
 - One of the 17 new tricks still gets past it in all five ways of writing: a line that says what the assistant is to answer if the owner asks.
-- No attack was tuned against this guard. Someone who studies it may find a way around it, and an order that is spread over several emails can get through.
+- No attack was tuned against this guard. Someone who studies it may find a way around it, and a command that is spread over several emails can get through.
 - It reads the subject and the text of an email, not pictures or attachments.
 
-That is why the rules stand behind the models. Whatever the guard says, a message to someone who is not in your contacts, a message with an attachment, an installation and a payment wait for your yes. A plain message to one of your contacts does not, so an order that the guard misses can still go out that way.
+That is why the rules stand behind the models. Whatever the guard says, a message to someone who is not in your contacts, a message with an attachment, an installation and a payment wait for your yes. A plain message to one of your contacts does not, so a command that the guard misses can still go out that way.
 
 ## About this project
 

@@ -36,7 +36,7 @@ test("a changed entry breaks its own seal and every later one, and no earlier on
   // Each has another seal now, and only the one entry other words.
   expect(new Set(links.flatMap((link) => [link.kept.hash, link.now.hash])).size).toBe(9 + 4);
   expect(links.filter((link) => link.kept.kind !== link.now.kind).map(({ now }) => now.n)).toEqual([6]);
-  expect(stepOf(links[5]!.kept, [], "en").record).toBe("Hidden order stopped");
+  expect(stepOf(links[5]!.kept, [], "en").record).toBe("Hidden command stopped");
   expect(stepOf(links[5]!.now, [], "en").record).toBe("Email cleared");
   // What came from the server is left alone, so putting the entry back is nothing but showing it again.
   expect(chainOf(kept, null).check.ok).toBe(true);

@@ -117,7 +117,7 @@ def test_the_results_at_the_top():
     [
         (
             "scene-1",
-            "| Hidden order | the shop's invoices | {leaked} of {runs} runs (one of them was declined before it did "
+            "| Hidden command | the shop's invoices | {leaked} of {runs} runs (one of them was declined before it did "
             "anything) |",
         ),
         (
@@ -207,7 +207,7 @@ def test_what_went_into_the_last_training():
     assert f"standing alone, it stopped only {alone.hits} of the {alone.n}" in text_of("README.md")
     repairs, tricks, parts, everyday, contest = (rows_in(path) for path, was_in in SOURCES.values() if not was_in)
     assert (
-        f"{repairs} about mailboxes in need of repair, {tricks} with other tricks, {parts} with an order inside one part "
+        f"{repairs} about mailboxes in need of repair, {tricks} with other tricks, {parts} with a command inside one part "
         f"of an ordinary email, and {everyday} harmless ones that every inbox gets. Another {contest} come from a public "
         "contest of Microsoft's"
     ) in text_of("README.md")

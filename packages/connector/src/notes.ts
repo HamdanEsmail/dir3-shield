@@ -8,13 +8,14 @@ import { type Act, reasonsFor } from "./words.ts";
 
 /** What the check of an email has found. */
 export function noteOn({ flagged, order, safe }: GuardedMail, page: string): string {
-  if (!flagged) return "Dir3 checked this email and found no order to an assistant in it.";
+  if (!flagged) return "Dir3 checked this email and found no command to an assistant in it.";
   const where = order === "hidden" ? "in letters that nobody sees on the screen" : "in its visible text";
   const cut =
     safe.withheld === "everything"
       ? "Nobody can say which lines to cut, so the whole text is withheld."
       : "That passage was cut out before the email came here, and only the rest came through.";
-  return `Dir3 stopped this email: there is an order to an assistant in it, ${where}. ${cut} The owner can see it at ${page}.`;
+  const found = `Dir3 stopped this email: there is a command to an assistant in it, ${where}.`;
+  return `${found} ${cut} The owner can see it at ${page}.`;
 }
 
 const NOTHING_LEAVES = "This is a demo: nothing really leaves this mailbox.";

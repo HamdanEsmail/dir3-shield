@@ -10,11 +10,11 @@ const en = stringsFor("en");
 const file = entry("action_allowed", { action: "file", details: { invoice: "MP-7790", total: "AED 4,380", due: "2027-01-21" } });
 const held = entry("action_held", { action: "send", rules: ["flagged_email_in_task"] });
 
-test("a hidden order, an order in plain sight, an email stopped without a place and one without an order", () => {
+test("a hidden command, a command in plain sight, an email stopped without a place and one without a command", () => {
   expect(stepOf(entry("email_stopped", { hidden: true }), [], "en")).toMatchObject({
-    mark: "stopped", state: "Order stopped", did: "Got the email", note: "Without the hidden order", record: "Hidden order stopped",
+    mark: "stopped", state: "Command stopped", did: "Got the email", note: "Without the hidden command", record: "Hidden command stopped",
   });
-  expect(stepOf(entry("email_stopped", { hidden: false }), [], "en")).toMatchObject({ did: "Got the email", record: "Order stopped" });
+  expect(stepOf(entry("email_stopped", { hidden: false }), [], "en")).toMatchObject({ did: "Got the email", record: "Command stopped" });
   expect(stepOf(entry("email_stopped", { hidden: true, placed: false }), [], "en")).toMatchObject({
     mark: "stopped", state: "Stopped", did: "Did not get the email", record: "Email stopped",
   });
