@@ -1,0 +1,29 @@
+{
+  "name": "@dir3/inbox",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "dir3-inbox": "./src/main.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.24.0",
+    "@dir3/assistant": "*",
+    "@dir3/gate": "*",
+    "@dir3/scenes": "*",
+    "@modelcontextprotocol/server": "2.6.0",
+    "imapflow": "2.15.1",
+    "nodemailer": "11.1.0",
+    "postal-mime": "4.3.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@types/node": "^22",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}

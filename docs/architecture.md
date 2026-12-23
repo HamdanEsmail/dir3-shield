@@ -127,6 +127,10 @@ All limits stand in [`budget.ts`](../apps/web/convex/budget.ts).
 
 [`/claude`](https://dir3-eta.vercel.app/en/claude) gives a link that speaks MCP. The same library stands behind it, with the same rules. The difference is who asks: when a rule wants the owner, Dir3 puts its own question to the app, and to the page at the same time. What comes back counts for exactly one message, with its recipients, its text and its attachments. A message that differs in one letter is a new question. The code is in [`packages/connector`](../packages/connector).
 
+## Your own inbox
+
+[`packages/inbox`](../packages/inbox/README.md) runs on your own computer, between a real mailbox and an app that speaks MCP. It is the same library again, with a mailbox in place of the invented shop's. It opens the inbox for reading only and can save a draft, but it cannot send: a rule that waits for the owner would need a page or a question of its own, and a draft that you send yourself needs neither.
+
 ## How it is tested
 
 - The library, the site and the back end have unit tests, and the pages that talk to them run in a real browser in both languages, with a check for accessibility.
