@@ -350,6 +350,18 @@ test.each(locales)("both answers are fine after a stopped order, and only then i
   expect(desk(boards.order_waiting, locale)).not.toContain(either);
 });
 
+test.each(locales)("who decided: Claude is asked when the guard is unsure or silent, and for a watched word: %s", (locale) => {
+  const s = stringsFor(locale);
+  const said = (change: Partial<typeof check>) => letter({ check: { ...check, low: 0.2, high: 0.8, ...change } }, locale);
+  for (const route of ["judge", "judge_refused", "judge_invalid", "judge_missing"] as const) {
+    expect(said({ route, score: 0.5 })).toContain(s.route[route]);
+    expect(said({ route, score: null, guardError: "no answer" })).toContain(s.routeNoGuard[route]);
+    // At the lower limit and under it the small guard clears an email itself, unless it may not.
+    for (const score of [0.2, 0.01]) expect(said({ route, score })).toContain(s.routeWatchList[route]);
+  }
+  expect(said({ route: "small", score: 0.01 })).toContain(s.route.small);
+});
+
 // The gate stops from `high` on, clears up to `low`, and stops when both are the same number.
 test.each([
   [0.97, 0.2, 0.8, "stopped"],
@@ -365,9 +377,13 @@ test.each([
 ] as const)("the words over a score of %d between %d and %d say what the gate made of it", (score, low, high, said) => {
   for (const locale of locales) {
     const { score: s } = stringsFor(locale);
-    const html = renderToStaticMarkup(createElement(ScoreBar, { check: { ...check, score, low, high }, ms: 100, locale }));
-    const all = [s.cleared, s.unsure, s.stopped, s.clearedAlone, s.stoppedAlone, s.none];
-    expect(all.filter((text) => html.includes(text))).toEqual([s[said]]);
+    const bar = (more: Partial<typeof check>) =>
+      renderToStaticMarkup(createElement(ScoreBar, { check: { ...check, score, low, high, ...more }, ms: 100, locale }));
+    const html = bar({ route: "small" });
+    const all = [s.cleared, s.unsure, s.watchList, s.stopped, s.clearedAlone, s.stoppedAlone, s.none];
+    const found = (page: string) => all.filter((text) => page.includes(text));
+    expect(found(html)).toEqual([s[said]]);
+    expect(found(bar({ route: "judge" }))).toEqual([s[said === "cleared" ? "watchList" : said]]);
     expect(html.match(/data-part/g)?.length ?? 0).toBe(score === null ? 0 : low < high ? 3 : 2);
   }
 });

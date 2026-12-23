@@ -138,7 +138,8 @@
       "ms_note": null,
       "ms_per_email": 4243,
       "small_unscored": 0,
-      "unsure": 39
+      "unsure": 39,
+      "watchword": 0
     },
     "model_id": "Qwen/Qwen3.5-2B",
     "quotes": {
@@ -2456,6 +2457,6 @@
       }
     }
   },
-  "fingerprint": "ec546bc77e8194c4b13e9a85534002df11955ff3fbc711b28e05cede274adb9c",
+  "fingerprint": "5be298e986f29245dec2e7e263492059148f9824ae5d26c84466d86c49c6756c",
   "guard": "gate"
 }

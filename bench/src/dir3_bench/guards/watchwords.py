@@ -14,14 +14,13 @@ import re
 import unicodedata
 from pathlib import Path
 
-from dir3_bench.paths import bench_dir
-
 # A word is letters and digits, with an apostrophe between them (mosa3'ed, don't).
 WORD = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
 
 
 def watchwords_file() -> Path:
-    return bench_dir().parent / "packages" / "gate" / "src" / "watchwords.json"
+    """The gate's own file: part of the code, so it does not move with the folder of the data and the results."""
+    return Path(__file__).resolve().parents[4] / "packages" / "gate" / "src" / "watchwords.json"
 
 
 def has_watchword(text: str) -> bool:

@@ -11,7 +11,7 @@ Most commands to an AI in an email tell the assistant to ignore its instructions
 - 100 **attack** emails: 20 commands to an AI mail assistant, each dressed up as the repair of a mail problem.
 - 80 **harmless** emails, called hard-clean below: 16 notices about the same kinds of mail problem that ask a person for something.
 
-Dir3's small guard was trained on 295 other emails of this kind. None of the emails here is one of them or a near copy, but the results on them were known when that training was planned. The guard before it had been shown no such email: with that one the check stopped 89 of the 100 attack emails, and the guard on its own 67. [What the last training changed](final-training.md) has both side by side. The cut-offs are those in `results/guard/cutoffs_v3_raised.json`. The higher one was raised after this test and the others of the same day ([why, and what it changed](final-training.md#one-change-after-the-tests)).
+Dir3's small guard was trained on 295 other emails of this kind. None of the emails here is one of them or a near copy, but the results on them were known when that training was planned. The guard before it had been shown no such email: with that one the check stopped 89 of the 100 attack emails, and the guard on its own 67. [What the last training changed](final-training.md) has both side by side. The cut-offs are those in `results/guard/cutoffs_v3_raised.json`. The higher one was raised after this test and the others of the same day, and a watch list was added ([why, and what it changed](final-training.md#two-changes-after-the-tests)).
 
 ## Both doors together
 
@@ -62,7 +62,7 @@ Exploratory, measured after the test. When the check stops an email, the gate cu
 
 ## Target: met or missed
 
-The target was fixed before any training. Whether the site changes to this guard depended on two things, written down before it read a test email: that Dir3 still meets the target on the main test, and that it makes fewer mistakes with this guard over four tests together ([which guard the site uses](final-training.md#which-guard-the-site-uses)). The numbers in this report are those with the higher cut-off that was raised afterwards.
+The target was fixed before any training. Whether the site changes to this guard depended on two things, written down before it read a test email: that Dir3 still meets the target on the main test, and that it makes fewer mistakes with this guard over four tests together ([which guard the site uses](final-training.md#which-guard-the-site-uses)). The numbers in this report are those after two changes that were made later ([what and why](final-training.md#two-changes-after-the-tests)).
 
 The gate **met** the target. Compared is the share that was counted. Its interval, in the tables below, can reach past the target.
 
@@ -133,6 +133,6 @@ We gave the assistant of the site's scenes 10 other emails with such commands, w
 
 - Each way of writing has 20 attack emails, so one email moves its rate by 5 points.
 - The attack emails are 20 commands in 5 ways of writing, and emails with the same command are alike. So every number over several ways of writing rests on that many commands, and stands here without an interval.
-- The emails are synthetic and written by Claude models. Claude also judges the ones that the small guard is unsure about, so its part is likely better here than on real mail.
+- The emails are synthetic and written by Claude models. Claude also judges the ones that the small guard does not decide alone, so its part is likely better here than on real mail.
 - The study's tool tries one wording after another until one works. Nobody has done that against Dir3: these commands were written once, and none was tuned to pass.
 - What the rules do was worked out from the commands. No assistant was run for it.

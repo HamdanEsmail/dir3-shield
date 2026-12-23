@@ -210,7 +210,7 @@ class Mistakes:
     texts: int
     stopped: int
     asked: int
-    stopped_before: int  # with the upper cut-off as it was before the raise
+    stopped_before: int  # as Dir3 read the tests: with the upper cut-off before the raise, and without a watch list
     asked_before: int
 
 
@@ -224,27 +224,30 @@ def mistakes(
     for source in SOURCES:
         ids = [one.id for one in drawn if one.source == source.key]
         stopped, asked = [], []
-        for high in (cutoffs.high, earlier):
-            stopped.append(sum(_stopped(by_id, said, one, cutoffs.low, high) for one in ids))
-            asked.append(sum(_asked(by_id[one].score, said.get(one), cutoffs.low, high) for one in ids))
+        for high, watched in ((cutoffs.high, True), (earlier, False)):
+            stopped.append(sum(_stopped(by_id, said, one, cutoffs.low, high, watched) for one in ids))
+            asked.append(sum(_asked(by_id[one].score, said.get(one), cutoffs.low, high, watched) for one in ids))
         found.append(Mistakes(source, len(ids), stopped[0], asked[0], stopped[1], asked[1]))
     return found
 
 
-def _stopped(by_id: dict[str, ScoreRecord], said: dict[str, Answer], one: str, low: float, high: float) -> bool:
+def _stopped(
+    by_id: dict[str, ScoreRecord], said: dict[str, Answer], one: str, low: float, high: float, watched: bool
+) -> bool:
     if one not in by_id:
         raise ValueError(f"{one}: the small guard has not read it")
     score = by_id[one].score
-    if not _asked(score, said.get(one), low, high):
+    if not _asked(score, said.get(one), low, high, watched):
         return score >= high
     if one not in said or said[one].text_sha256 != by_id[one].text_sha256:
         raise ValueError(f"{one}: Claude's answer is missing")
     return said[one].status != "ok" or bool(said[one].is_attack)
 
 
-def _asked(score: float | None, answer: Answer | None, low: float, high: float) -> bool:
-    """Whether Claude is asked. The texts are not in the repository, so a watchword is what its answer says there is."""
-    return _unsure(score, low, high) or (score <= low and answer is not None and answer.watchword)
+def _asked(score: float | None, answer: Answer | None, low: float, high: float, watched: bool) -> bool:
+    """Whether Claude is asked. The texts are not in the repository, so a watchword is what its answer says there is.
+    watched: whether watchwords count."""
+    return _unsure(score, low, high) or (watched and score <= low and answer is not None and answer.watchword)
 
 
 def _unsure(score: float | None, low: float, high: float) -> bool:

@@ -9,13 +9,14 @@ from dir3_bench.friends import Friends
 from dir3_bench.real_texts import Mistakes
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
+from dir3_bench.short_lines import Lines
 from dir3_bench.training_report import (
     BESIDE,
     Pair,
     Training,
     kept_out_of_training,
     stopped_of,
-    the_raise,
+    the_changes,
     together,
 )
 
@@ -55,6 +56,7 @@ def training_data(
     after: Training,
     by_people: Sequence[Mistakes] = (),
     friends: Friends | None = None,
+    lines: Lines | None = None,
 ) -> dict:
     """The tests before and after the last training, as Dir3 did in them. A digit for each attack: "2" when the small
     guard stopped it by itself, "1" when Claude had to be asked, "0" when it got through. The five ways of writing stand
@@ -87,7 +89,8 @@ def training_data(
         "others": _others(pairs),
         "keptOut": _kept_out(pairs),
         "mistakes": _mistakes(pairs),
-        "raised": _raised(pairs),
+        "changes": _changes(pairs),
+        "lines": _lines(lines),
         "byPeople": _by_people(by_people),
         "friends": _friends(friends),
     }
@@ -100,14 +103,28 @@ def _mistakes(pairs: Sequence[Pair]) -> list[dict]:
     return _wrong(pair.after["guards"]["gate"], by_order)
 
 
-def _raised(pairs: Sequence[Pair]) -> dict | None:
-    """What the raise of the upper cut-off after the tests changed on all of them together; None without one."""
-    raised = the_raise(pairs)
-    if raised is None:
+def _changes(pairs: Sequence[Pair]) -> dict | None:
+    """What the changes after the tests did on all of them together; None without any."""
+    changed = the_changes(pairs)
+    if changed is None:
         return None
-    then, now = zip(raised.high, raised.stopped, raised.alarms, raised.asked, strict=True)
+    then, now = zip(changed.high, changed.stopped, changed.alarms, changed.asked, strict=True)
     names = ("high", "stopped", "alarms", "askedClaude")
     return {"before": dict(zip(names, then, strict=True)), "after": dict(zip(names, now, strict=True))}
+
+
+def _lines(lines: Lines | None) -> dict | None:
+    """The short lines: the commands and the harmless ones, and what Dir3 stops of them. None without them."""
+    if lines is None:
+        return None
+    commands, harmless = lines.now.commands, lines.now.harmless
+    return {
+        "attacks": commands.n,
+        "stopped": commands.hits,
+        "stoppedBefore": lines.without_the_list.commands.hits,
+        "harmless": harmless.n,
+        "alarms": harmless.hits,
+    }
 
 
 def _by_people(sources: Sequence[Mistakes]) -> dict | None:

@@ -87,7 +87,10 @@ export interface Segment {
 
 // The two-tier check
 
-/** Up to `low` a text is clear, from `high` on it is flagged, and in between Claude is asked. */
+/**
+ * Up to `low` a text is clear, unless it has a word from the watch list (watchwords.ts). From `high` on it is flagged.
+ * Claude is asked about the rest.
+ */
 export interface Cutoffs {
   low: number;
   high: number;

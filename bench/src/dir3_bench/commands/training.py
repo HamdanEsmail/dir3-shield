@@ -15,13 +15,16 @@ from dir3_bench.paths import bench_dir
 from dir3_bench.probe import file_sha256
 from dir3_bench.readme_block import replace_block
 from dir3_bench.real_texts import Mistakes, mistakes
-from dir3_bench.schema_v2 import load_any, load_guard_examples, load_intents
+from dir3_bench.schema_v2 import GuardExample, load_any, load_guard_examples, load_intents
+from dir3_bench.short_lines import Lines, read_lines
 from dir3_bench.site_data import training_data
 from dir3_bench.train_file import write_text_atomic
 from dir3_bench.training_report import After, Pair, Training, readme_part, render_training
 
 BEFORE, AFTER = "guard_v2", "guard_v3"  # the two runs; each has its folder in every results/eval/<test>
 FRIENDS = f"results/eval/friends/{AFTER}/results.json"
+LINES = f"results/eval/lines/{AFTER}/results.json"
+LINES_DATA = "data/lines/lines_v1.jsonl"
 README_PART = "training"  # the name in the README's markers
 REPORT_LINK = "docs/final-training.md"
 
@@ -86,13 +89,13 @@ def _training(args: argparse.Namespace) -> int:
         before, after = trained(BEFORE), trained(AFTER)
         then = _then(pairs, after.record.adapter.adapter_sha256)
         people = by_people(pairs[0].after["cutoffs"])
-        friends = by_friends(pairs[0].after["cutoffs"])
-        texts = {args.md: render_training(pairs, before, after, then, people, friends)}
+        friends, lines = by_friends(pairs[0].after["cutoffs"]), of_lines(pairs[0].after["cutoffs"])
+        texts = {args.md: render_training(pairs, before, after, then, people, friends, lines)}
         if args.readme:
-            part = readme_part(pairs, before, after, REPORT_LINK, people, friends)
+            part = readme_part(pairs, before, after, REPORT_LINK, people, friends, lines)
             texts[args.readme] = replace_block(args.readme.read_text(encoding="utf-8"), part, README_PART)
         if args.site:
-            site = training_data(pairs, before, after, people, friends)
+            site = training_data(pairs, before, after, people, friends, lines)
             texts[args.site] = json.dumps(site, ensure_ascii=False, indent=2) + "\n"
         differ = [path for path, text in texts.items() if not path.exists() or path.read_text(encoding="utf-8") != text]
     except (OSError, ValueError) as err:
@@ -129,8 +132,8 @@ def trained(run: str) -> Training:
 
 
 def _then(pairs: Sequence[Pair], adapter_sha256: str) -> After:
-    """When the new guard's cut-offs were chosen, and when it began with a test email. ValueError when a test was read
-    with other cut-offs."""
+    """When the new guard's cut-offs were chosen, when it began with a test email, and when with the short lines.
+    ValueError when a test was read with other cut-offs."""
     [(file, sha256)] = {(pair.after["cutoffs"]["file"], pair.after["cutoffs"]["sha256"]) for pair in pairs}
     cutoffs = read_cutoffs(bench_dir() / file)
     scored = [header for _, header, _ in adapter_score_files(bench_dir() / "results/guard", adapter_sha256)]
@@ -139,7 +142,10 @@ def _then(pairs: Sequence[Pair], adapter_sha256: str) -> After:
     if cutoffs.adapter_sha256 != adapter_sha256 or named - cutoffs.scored_under(sha256):
         raise ValueError("the new guard read a test with other cut-offs than the reports name")
     began, earlier = min(header.started_at for header in tests), cutoffs.raised_from
-    return After(cutoffs.chosen_at, began) if earlier is None else After(earlier.chosen_at, began, cutoffs.chosen_at)
+    if earlier is None:
+        return After(cutoffs.chosen_at, began)
+    lines = [header.started_at for header in tests if header.data_file == LINES_DATA]
+    return After(earlier.chosen_at, began, cutoffs.chosen_at, min(lines, default=None))
 
 
 def by_people(named: dict) -> list[Mistakes]:
@@ -157,16 +163,28 @@ def by_people(named: dict) -> list[Mistakes]:
 
 
 def by_friends(named: dict) -> Friends | None:
-    """What Dir3 did with the emails that friends sent in, with the cut-offs that the tests name; None while they are
-    not evaluated."""
-    path = bench_dir() / FRIENDS
+    """What Dir3 did with the emails that friends sent in; None while they are not evaluated."""
+    found = _evaluation(FRIENDS, named)
+    return found and read_friends(*found)
+
+
+def of_lines(named: dict) -> Lines | None:
+    """What Dir3 did with the short lines; None while they are not evaluated."""
+    found = _evaluation(LINES, named)
+    return found and read_lines(*found)
+
+
+def _evaluation(file: str, named: dict) -> tuple[dict, list[GuardExample]] | None:
+    """An evaluation and its emails; None while there is none. ValueError when it was made with other cut-offs than the
+    tests name, or when the emails have changed since."""
+    path = bench_dir() / file
     if not path.exists():
         return None
     doc = json.loads(path.read_text(encoding="utf-8"))
     data = bench_dir() / doc["data_file"]
     if doc["cutoffs"]["sha256"] != named["sha256"] or file_sha256(data) != doc["data_sha256"]:
-        raise ValueError(f"{FRIENDS} was made with other cut-offs than the tests, or about other emails")
-    return read_friends(doc, load_guard_examples(data))
+        raise ValueError(f"{file} was made with other cut-offs than the tests, or about other emails")
+    return doc, load_guard_examples(data)
 
 
 def register(subparsers) -> None:

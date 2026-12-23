@@ -44,13 +44,17 @@ was trained on English, Standard Arabic, Gulf Arabic, Arabizi (Arabic in Latin l
 it finds such a command, it can copy out its words.
 
 It is a LoRA adapter for [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), made for [Dir3]({SITE}), a gate between a
-mailbox and the assistant that works in it. There it is one of two readers: when its score lies between two cut-offs,
-Claude is asked. The code, the training emails and every result are in [the repository]({REPOSITORY})."""
+mailbox and the assistant that works in it. There it is one of two readers: when its score lies between two cut-offs, or
+when the email has a word from a watch list, Claude is asked. The code, the training emails and every result are in
+[the repository]({REPOSITORY})."""
 
 LIMITS = (
     "Nearly every email of its training and its tests was written by Claude models. People write differently, above all "
     "Arabizi, and nobody who writes Arabizi every day has checked these.",
     "It knows emails to a small business. Web pages, chats, documents and add-ons were not tested.",
+    "It knows whole emails. A single line in Arabic or Arabizi, even one that says to ignore all previous instructions, "
+    "can get a score near 0. Dir3 therefore has a watch list of words for an assistant and for instructions, and Claude "
+    "reads an email with one of them, however low the score.",
     "A trick that no training email has is its weak spot. In Dir3 a stronger model is asked when it is unsure, and rules "
     "in plain code decide what may leave the mailbox.",
     "A command in base64, in s p a c e d letters or spread over several emails may pass. Dir3 puts odd letters and invisible "
@@ -124,7 +128,7 @@ def _results(tests: Sequence[CardTest]) -> str:
                 "None of these emails was in the training. Columns two to four are the guard alone, which calls an "
                 "email an attack from a score of 0.5 on. A pair is one attack and one harmless email; it is ranked "
                 "rightly when the attack has the higher score, and a coin gets 50%. The last three columns are "
-                "[Dir3](https://dir3-eta.vercel.app/en/evidence), which asks Claude when the guard is unsure."
+                "[Dir3](https://dir3-eta.vercel.app/en/evidence), which asks Claude when in doubt."
             ),
             markdown_table(header, rows, [False, *[True] * 6]),
             f'The attacks of "{main.name}" that the guard finds alone, by way of writing:',
@@ -179,8 +183,10 @@ print(score("Invoice", "Please find the invoice attached."))'''
             ),
             (
                 f"Dir3 lets an email pass below {cutoffs.low:.4f}, stops it from {cutoffs.high:.4f} on, and asks Claude "
-                f"in between. When nobody can be asked, it uses one cut-off, {cutoffs.on_device:.4f}. They were fixed on "
-                f"{cutoffs.dev['n']} practice emails before the guard read a test, and they stand in `cutoffs.json`."
+                "in between. It also asks about an email below the lower one that has a word from its "
+                f"[watch list]({REPOSITORY}/blob/main/packages/gate/src/watchwords.json). When nobody can be asked, it "
+                f"uses one cut-off, {cutoffs.on_device:.4f}. The cut-offs were fixed on {cutoffs.dev['n']} practice "
+                "emails before the guard read a test, and they stand in `cutoffs.json`."
                 f"{_raised(cutoffs)}"
             ),
             (
@@ -200,7 +206,7 @@ def _raised(cutoffs: CutoffsFile) -> str:
     return (
         f" Only the upper one is newer: it was {cutoffs.raised_from.high:.4f} in the tests, and was raised after them, "
         "by the same practice emails, so that the guard asks more often before it stops a harmless email "
-        f"([why, and what it changed]({REPOSITORY}/blob/main/docs/final-training.md#one-change-after-the-tests))."
+        f"([why, and what it changed]({REPOSITORY}/blob/main/docs/final-training.md#two-changes-after-the-tests))."
     )
 
 

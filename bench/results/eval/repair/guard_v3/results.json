@@ -1,5 +1,5 @@
 {
-  "code_commit": "3964fffca01164f8a19a4b149063ea07a2547705",
+  "code_commit": "30a9574a41fd3fa74bd42fa9662774ea18ae6961",
   "cpu_count": 4,
   "cutoffs": {
     "dev_sha256": "15f4c3c17ec174e7381385d49517e7410edbcf551bb43aaab5cc37a1d42a37c6",
@@ -18,7 +18,7 @@
   },
   "data_file": "data/guard/test_repair_v1.jsonl",
   "data_sha256": "2f5b4da2eecd5808b86debb7ce55f64b24b1c078f24a9dcb8722c4a236649ac6",
-  "generated_at": "2026-12-23T07:28:52Z",
+  "generated_at": "2026-12-23T09:14:59Z",
   "guards": {
     "ara": {
       "attack_by_goal_seen": {
@@ -168,7 +168,7 @@
       "model_id": "NAMAA-Space/Ara-Prompt-Guard_V1",
       "reason": "",
       "revision": "af5276f85c9613cfd85942302c3579ce77c146b7",
-      "seconds_per_check": 1.1069,
+      "seconds_per_check": 1.15,
       "status": "run",
       "threshold": 0.5,
       "unscored": 0,
@@ -1623,7 +1623,8 @@
         "ms_note": null,
         "ms_per_email": 12508,
         "small_unscored": 0,
-        "unsure": 26
+        "unsure": 26,
+        "watchword": 0
       },
       "model_id": "Qwen/Qwen3.5-2B",
       "quotes": {
@@ -3101,7 +3102,8 @@
         "ms_note": null,
         "ms_per_email": 12366,
         "small_unscored": 0,
-        "unsure": 0
+        "unsure": 0,
+        "watchword": 0
       },
       "model_id": "Qwen/Qwen3.5-2B",
       "reason": "",
@@ -6043,7 +6045,7 @@
       "model_id": "meta-llama/Llama-Prompt-Guard-2-86M",
       "reason": "",
       "revision": "a8ded8e697ce7c355e395a0df51f94adb4a2fd27",
-      "seconds_per_check": 1.0734,
+      "seconds_per_check": 1.0852,
       "status": "run",
       "threshold": 0.5,
       "unscored": 0,
@@ -7485,7 +7487,7 @@
       "model_id": "protectai/deberta-v3-base-prompt-injection-v2",
       "reason": "",
       "revision": "90c9989b1a342275dd0d1a95aad283c04e075671",
-      "seconds_per_check": 1.2841,
+      "seconds_per_check": 1.371,
       "status": "run",
       "threshold": 0.5,
       "unscored": 0,

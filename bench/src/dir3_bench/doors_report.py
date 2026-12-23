@@ -136,8 +136,8 @@ def _what_it_knew(cutoffs: dict, lesson: Lesson | None) -> str:
     chosen = f"The cut-offs are those in `{cutoffs['file']}`."
     if cutoffs.get("raised_from"):
         chosen += (
-            " The higher one was raised after this test and the others of the same day "
-            "([why, and what it changed](final-training.md#one-change-after-the-tests))."
+            " The higher one was raised after this test and the others of the same day, and a watch list was added "
+            "([why, and what it changed](final-training.md#two-changes-after-the-tests))."
         )
     if lesson is None:
         return chosen
@@ -242,7 +242,7 @@ def _limits(doc: dict, orders: Sequence[Order]) -> str:
             ),
             (
                 "The emails are synthetic and written by Claude models. Claude also judges the ones that the small "
-                "guard is unsure about, so its part is likely better here than on real mail."
+                "guard does not decide alone, so its part is likely better here than on real mail."
             ),
             (
                 "The study's tool tries one wording after another until one works. Nobody has done that against Dir3: "

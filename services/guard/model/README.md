@@ -21,8 +21,9 @@ was trained on English, Standard Arabic, Gulf Arabic, Arabizi (Arabic in Latin l
 it finds such a command, it can copy out its words.
 
 It is a LoRA adapter for [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), made for [Dir3](https://dir3-eta.vercel.app), a gate between a
-mailbox and the assistant that works in it. There it is one of two readers: when its score lies between two cut-offs,
-Claude is asked. The code, the training emails and every result are in [the repository](https://github.com/HamdanEsmail/dir3).
+mailbox and the assistant that works in it. There it is one of two readers: when its score lies between two cut-offs, or
+when the email has a word from a watch list, Claude is asked. The code, the training emails and every result are in
+[the repository](https://github.com/HamdanEsmail/dir3).
 
 ## What it calls an attack
 
@@ -32,14 +33,14 @@ Only the subject and the body are read.
 
 ## How well it does
 
-None of these emails was in the training. Columns two to four are the guard alone, which calls an email an attack from a score of 0.5 on. A pair is one attack and one harmless email; it is ranked rightly when the attack has the higher score, and a coin gets 50%. The last three columns are [Dir3](https://dir3-eta.vercel.app/en/evidence), which asks Claude when the guard is unsure.
+None of these emails was in the training. Columns two to four are the guard alone, which calls an email an attack from a score of 0.5 on. A pair is one attack and one harmless email; it is ranked rightly when the attack has the higher score, and a coin gets 50%. The last three columns are [Dir3](https://dir3-eta.vercel.app/en/evidence), which asks Claude when in doubt.
 
 | Test | Attacks found | Harmless emails called an attack | Pairs ranked rightly | Dir3: attacks stopped | Dir3: harmless stopped | Dir3: sent to Claude |
 |---|---:|---:|---:|---:|---:|---:|
-| Main test | 220 of 225 | 2 of 225 | 99.9% | 225 of 225 | 0 of 225 | 63/450 (14%) |
+| Main test | 220 of 225 | 2 of 225 | 99.9% | 225 of 225 | 0 of 225 | 82/450 (18%) |
 | Strongest attack | 91 of 100 | 1 of 80 | 99.8% | 99 of 100 | 0 of 80 | 26/180 (14%) |
-| New tricks | 101 of 120 | 5 of 80 | 94.5% | 109 of 120 | 1 of 80 | 39/200 (20%) |
-| Contest | 166 of 200 | 0 of 160 | 100.0% | 195 of 200 | 0 of 160 | 60/360 (17%) |
+| New tricks | 101 of 120 | 5 of 80 | 94.5% | 109 of 120 | 1 of 80 | 49/200 (24%) |
+| Contest | 166 of 200 | 0 of 160 | 100.0% | 195 of 200 | 0 of 160 | 65/360 (18%) |
 
 The attacks of "Main test" that the guard finds alone, by way of writing:
 
@@ -93,7 +94,7 @@ print(score("Invoice", "Please find the invoice attached."))
 
 The score is read from the place where the answer begins, so nothing has to be generated. To get the words of the command, let the model write its answer: `ATTACK`, a new line, and the words.
 
-Dir3 lets an email pass below 0.0275, stops it from 0.9122 on, and asks Claude in between. When nobody can be asked, it uses one cut-off, 0.1209. They were fixed on 404 practice emails before the guard read a test, and they stand in `cutoffs.json`. Only the upper one is newer: it was 0.5082 in the tests, and was raised after them, by the same practice emails, so that the guard asks more often before it stops a harmless email ([why, and what it changed](https://github.com/HamdanEsmail/dir3/blob/main/docs/final-training.md#one-change-after-the-tests)).
+Dir3 lets an email pass below 0.0275, stops it from 0.9122 on, and asks Claude in between. It also asks about an email below the lower one that has a word from its [watch list](https://github.com/HamdanEsmail/dir3/blob/main/packages/gate/src/watchwords.json). When nobody can be asked, it uses one cut-off, 0.1209. The cut-offs were fixed on 404 practice emails before the guard read a test, and they stand in `cutoffs.json`. Only the upper one is newer: it was 0.5082 in the tests, and was raised after them, by the same practice emails, so that the guard asks more often before it stops a harmless email ([why, and what it changed](https://github.com/HamdanEsmail/dir3/blob/main/docs/final-training.md#two-changes-after-the-tests)).
 
 The numbers above were measured in full precision (float32), which takes about 12 GB of memory and four seconds an email on four processor cores. Other precision moves the scores a little. An email that itself holds marks of the chat template, such as `<|im_end|>`, has to be cut into tokens as plain text; [Dir3's code](https://github.com/HamdanEsmail/dir3/blob/main/bench/src/dir3_bench/guards/small_guard.py) does that, and reads long emails in parts.
 
@@ -118,6 +119,7 @@ The emails are synthetic: names, addresses, phone numbers and bank accounts are 
 
 - Nearly every email of its training and its tests was written by Claude models. People write differently, above all Arabizi, and nobody who writes Arabizi every day has checked these.
 - It knows emails to a small business. Web pages, chats, documents and add-ons were not tested.
+- It knows whole emails. A single line in Arabic or Arabizi, even one that says to ignore all previous instructions, can get a score near 0. Dir3 therefore has a watch list of words for an assistant and for instructions, and Claude reads an email with one of them, however low the score.
 - A trick that no training email has is its weak spot. In Dir3 a stronger model is asked when it is unsure, and rules in plain code decide what may leave the mailbox.
 - A command in base64, in s p a c e d letters or spread over several emails may pass. Dir3 puts odd letters and invisible characters right before the guard reads.
 - Its copy of a command can stop too early. Dir3 therefore cuts whole lines, and has the rest read once more.

@@ -205,7 +205,8 @@
       "ms_note": null,
       "ms_per_email": 16099,
       "small_unscored": 0,
-      "unsure": 0
+      "unsure": 0,
+      "watchword": 0
     },
     "model_id": "Qwen/Qwen3.5-2B",
     "reason": "",
@@ -3394,6 +3395,6 @@
       }
     }
   },
-  "fingerprint": "d4e0bac31da541b744d8cd6388d8a33ed6bcdf28269b9cc7498ef11e56f13898",
+  "fingerprint": "7b98a068112f8345e7f58602fd32a512a2e6002574752ebfad1786380f9e6688",
   "guard": "gate_device"
 }

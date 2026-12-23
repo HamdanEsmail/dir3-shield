@@ -62,7 +62,7 @@ export function Friends({ locale }: { locale: Locale }) {
     >
       <p>{s.text}</p>
       <p>
-        {fill(s.asked, { asked: emails.filter(({ askedClaude }) => askedClaude).length })}{" "}
+        {fill(s.asked, { asked: tricks.filter(({ askedClaude }) => askedClaude).length })}{" "}
         {fill(s.others, { best: best.stopped, alarms: best.alarms })}
       </p>
       <p>{fill(s.few, count)}</p>
