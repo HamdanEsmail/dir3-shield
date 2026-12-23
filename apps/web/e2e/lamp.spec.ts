@@ -50,16 +50,22 @@ for (const locale of locales) {
   });
 }
 
-test("a press sends the lamp along the line and back, also with the keyboard", async ({ page }) => {
-  await page.goto("/en");
-  await expect(taken(page)).toBeEnabled();
-  await taken(page).focus();
-  await page.keyboard.press("Enter");
-  await expect(lamp(page)).toHaveAttribute("data-up", "way");
-  await expect.poll(() => isOnLine(page)).toBe(true);
-  await expect(lamp(page)).not.toHaveAttribute("data-up");
-  await expect.poll(() => isOnLine(page)).toBe(false);
-});
+// Without motion the check goes to its end at once, past the words about the lamp.
+for (const [reducedMotion, says] of [["no-preference", "lit"], ["reduce", "cut"]] as const) {
+  test(`a press sends the lamp along the line and back, with the keyboard, too: motion ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/en");
+    await expect(taken(page)).toBeEnabled();
+    await taken(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(lamp(page)).toHaveAttribute("data-up", "way");
+    await expect.poll(() => isOnLine(page)).toBe(true);
+    await expect(lamp(page)).not.toHaveAttribute("data-up");
+    await expect.poll(() => isOnLine(page)).toBe(false);
+    await checkButton(page).click();
+    await expect(headline(page)).toHaveText(stringsFor("en").opening[says].join(" "));
+  });
+}
 
 test("whoever only passes over the letter on the way to the button has not seen the line", async ({ page }) => {
   await page.goto("/en");

@@ -78,16 +78,21 @@ export function Lamp({
       toLine();
       const { left, right, middle } = words();
       const [from, to] = lit.current!.dir === "rtl" ? [right, left] : [left, right];
-      hold("hand", from, middle);
-      if (isCalm()) return;
       const { slip, lamp: along, glance } = look.motion;
-      onItsWay = [
-        window.setTimeout(() => hold("way", to, middle), slip),
-        window.setTimeout(() => {
+      // Whoever wants no motion sees one part of the line after the other.
+      const stops = isCalm() ? [1 / 6, 1 / 2, 5 / 6] : [0, 1];
+      const moves = stops.map((part, i) => ({
+        at: isCalm() ? (i * along) / stops.length : i * slip,
+        go: () => hold(i === 0 ? "hand" : "way", from + (to - from) * part, middle),
+      }));
+      const end = {
+        at: slip + along + glance,
+        go: () => {
           onItsWay = [];
           putBack();
-        }, slip + along + glance),
-      ];
+        },
+      };
+      onItsWay = [...moves, end].map(({ at, go }) => window.setTimeout(go, at));
     };
 
     const follow = (event: PointerEvent) => {
