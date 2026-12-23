@@ -232,4 +232,4 @@ That is why the rules stand behind the models. Whatever the guard says, a messag
 
 Dir3 is Hamdan's entry for ForgeHacks December 2026, begun on December 21, 2026. The small guard was trained with Adaption's AutoScientist.
 
-The code is under the [MIT licence](LICENSE). The base model, [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), is under Apache 2.0. No model weights are in this repository, and all people, companies, numbers and emails in it are invented.
+The code is under the [MIT licence](LICENSE). The base model, [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B), is under Apache 2.0. No model weights are in this repository. All people, companies, numbers and emails in it are invented, except for the emails [from Microsoft's contest](bench/data/outside/README.md), which are public under the MIT licence.
