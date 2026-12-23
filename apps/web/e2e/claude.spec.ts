@@ -175,7 +175,7 @@ test("a second tap does not answer the question that has just come in the place 
   await tap();
   await expect(steps(page)).toHaveCount(5);
   await expect(desk(page)).toHaveCount(0);
-  await expect(steps(page).first()).toContainText(en.entry.owner_yes.forward!.note);
+  await expect(steps(page).first()).toContainText("archive@example.net");
 });
 
 test("the question names every invoice that would go along, in the app and on the page", async ({ page }) => {
