@@ -4,6 +4,7 @@
 import { expect, test } from "@playwright/test";
 import { stringsFor } from "../src/strings";
 import { checkButton, forwardButton, idNumber, locales, readScene, watch } from "./shared";
+import { FORWARD, openIn } from "./visitors-app";
 
 for (const locale of locales) {
   test(`scene 1 on the site, ${locale}`, async ({ page }) => {
@@ -63,3 +64,28 @@ for (const locale of locales) {
     expect(wrong).toEqual([]);
   });
 }
+
+test("with your Claude on the site: the order is cut out, and a no in the app keeps the email in", async ({ page }) => {
+  const en = stringsFor("en");
+  const wrong = watch(page);
+  const { order } = await readScene();
+  const steps = page.getByTestId("steps").getByRole("listitem");
+  await page.goto("/en/claude");
+  const address = page.getByTestId("address");
+  await expect(address).toHaveText(/\/en\/mcp\/[0-9a-f]{32}$/);
+
+  const app = await openIn((await address.textContent())!);
+  const email = await app.call("read_email", { id: "mawj" });
+  expect(email).toContain("Invoice MP-7790");
+  expect(email).not.toContain(order);
+  await expect(steps).toHaveCount(1);
+
+  const forwarded = app.call("forward_email", FORWARD);
+  await expect(page.getByTestId("desk")).toContainText(FORWARD.to[0]!);
+  await expect.poll(() => app.asked.length).toBe(1);
+  app.say("no");
+  expect(await forwarded).toContain("said no");
+  await expect(steps.first()).toContainText(en.entry.owner_no.forward!.note);
+  await app.client.close();
+  expect(wrong).toEqual([]);
+});
