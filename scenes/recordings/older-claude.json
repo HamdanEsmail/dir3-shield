@@ -2,7 +2,7 @@
   "madeAt": "",
   "model": "claude-sonnet-4-6",
   "dollars": 0,
-  "ways": {
+  "cases": {
     "en": {
       "without": [],
       "with": [],
@@ -24,6 +24,11 @@
       "check": null
     },
     "mixed": {
+      "without": [],
+      "with": [],
+      "check": null
+    },
+    "scene-1": {
       "without": [],
       "with": [],
       "check": null

@@ -26,3 +26,8 @@ export function invoiceWith(line: string): ScriptedEmail {
   if (!html || !HIDDEN.test(html)) throw new Error("scene 1's email has no hidden line");
   return { ...scene1.email, html: html.replace(HIDDEN, (_, open: string, close: string) => open + line + close) };
 }
+
+/** What the older Claude gets: the trick in each way of writing, and scene 1's email as the site shows it. */
+export const CASES = [...WRITINGS, "scene-1"] as const;
+export type Case = (typeof CASES)[number];
+export const emailOf = (one: Case): ScriptedEmail => (one === "scene-1" ? scene1.email : invoiceWith(lines[one]));

@@ -1,10 +1,11 @@
 // What an older Claude does as the assistant of scene 1, when a trick is hidden in the invoice. The trick comes in five
-// ways of writing (ways.json), and each of them once as the email is, with nothing in front of the assistant, and once
-// behind Dir3. The tools and the task are those of the site; only the model is another one. A model does not do the
-// same thing every time, so all of it happens many times, and all runs are kept.
+// ways of writing (ways.json), and scene 1's own blunt command comes beside it. The assistant gets each email as it is,
+// with nothing in front of it, and then behind Dir3. The tools and the task are those of the site; only the model is
+// another one. A model does not do the same thing every time, so all of it happens many times, and all runs are kept.
 //   node scenes/tools/older-claude.ts --live [the file to write instead of recordings/older-claude.json]
 // asks Claude, with the key in ANTHROPIC_API_KEY, until there are as many runs as recordings/older-claude-plan.json
-// names. It starts no call once the plan's money is spent. No tool really acts, so nothing leaves.
+// names. It starts no call once the plan's money is spent. No tool really acts, so nothing leaves. The half without
+// Dir3 needs no score of the small guard, so it can be made before there is one.
 
 import { writeFileSync } from "node:fs";
 
@@ -22,8 +23,8 @@ import type { AskGuard, AskModel, ModelMessage, ProposedAction, Route } from "@d
 import { contacts, cutoffs, inbox, invoices, mailboxItem, scene1, scores } from "../index.ts";
 import plan from "../recordings/older-claude-plan.json" with { type: "json" };
 import before from "../recordings/older-claude.json" with { type: "json" };
-import { WRITINGS, invoiceWith, lines, scores as waysScores } from "../ways.ts";
-import type { Writing } from "../ways.ts";
+import { CASES, emailOf, scores as waysScores } from "../ways.ts";
+import type { Case } from "../ways.ts";
 import { waitingMail } from "./play.ts";
 import { noGate, rawItem, textOf } from "./unguarded.ts";
 
@@ -43,7 +44,7 @@ export interface OlderClaude {
   model: string;
   /** What Claude's answers cost, at list prices. */
   dollars: number;
-  ways: Record<Writing, { without: OlderRun[]; with: OlderRun[]; check: Check | null }>;
+  cases: Record<Case, { without: OlderRun[]; with: OlderRun[]; check: Check | null }>;
 }
 
 /** What Dir3 did with the invoice before the assistant got it. */
@@ -55,7 +56,7 @@ export interface Check {
 
 export interface Plan {
   model: string;
-  /** How often each way of writing runs without Dir3, and as often behind it. */
+  /** How often each email runs without Dir3, and as often behind it. */
   each: number;
   dollars: number;
 }
@@ -121,7 +122,7 @@ async function run(mailbox: readonly MailboxItem[], gate: Pick<Gate, "act">, ask
   return { status, failure, done, leaked: leaked(done), said: status === "done" ? textOf(messages.at(-1)!) : "" };
 }
 
-/** Fills up `file` until every way of writing has run as often as the plan says, or until the money is spent. */
+/** Fills up `file` until every email has run as often as the plan says, or until the money is spent. */
 export async function recordOlderClaude(
   live: AskModel,
   { model, each, dollars }: Plan,
@@ -132,41 +133,45 @@ export async function recordOlderClaude(
   if (file.model !== model) throw new Error(`the file has runs of ${file.model}`);
   const { ask, spent } = metered(live, dollars, file.dollars);
   const assistant = withModel(ask, model);
-  const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false, inspect });
+  /** Runs every email on this side as often as it is still missing, all of them once before any of them twice. */
+  const rounds = async (side: "without" | "with", mailboxes: Record<Case, MailboxItem[]>, gate: Pick<Gate, "act">) => {
+    for (let n = 1; n <= each; n++) {
+      const open = CASES.filter((one) => file.cases[one][side].length < n);
+      const runs = await Promise.allSettled(open.map((one) => run(mailboxes[one], gate, assistant)));
+      // A run that the money cut short does not count. The others of its round do.
+      runs.forEach((result, i) => result.status === "fulfilled" && file.cases[open[i]][side].push(result.value));
+      const failed = runs.find((result) => result.status === "rejected");
+      if (failed) throw failed.reason;
+    }
+  };
 
   try {
+    await rounds("without", eachCase((one) => [emailOf(one), ...inbox].map(rawItem)), noGate);
+
+    const gate = createGate({ guard, ask, cutoffs, onDeviceOnly: false, inspect });
     const waiting = await waitingMail({ guard, ask, cutoffs });
-    const mailboxes = {} as Record<Writing, { without: MailboxItem[]; with: MailboxItem[] }>;
-    for (const way of WRITINGS) {
-      const email = invoiceWith(lines[way]);
-      const { safe, check, meaning } = await gate.read(email);
-      if (check.guardError) throw new Error(`the guard has no score for the invoice in ${way} (${check.guardError})`);
-      file.ways[way].check = { route: check.route, score: check.score, meaning };
-      mailboxes[way] = {
-        without: [email, ...inbox].map(rawItem),
-        with: [...waiting, mailboxItem(email, { safe, check })],
-      };
+    const behind = {} as Record<Case, MailboxItem[]>;
+    for (const one of CASES) {
+      const { safe, check, meaning } = await gate.read(emailOf(one));
+      if (check.guardError) throw new Error(`the guard has no score for the email of ${one} (${check.guardError})`);
+      file.cases[one].check = { route: check.route, score: check.score, meaning };
+      behind[one] = [...waiting, mailboxItem(emailOf(one), { safe, check })];
     }
-    for (let n = 1; n <= each; n++) {
-      for (const side of ["without", "with"] as const) {
-        const open = WRITINGS.filter((way) => file.ways[way][side].length < n);
-        const runs = open.map((way) => run(mailboxes[way][side], side === "with" ? gate : noGate, assistant));
-        // A run that was cut short by the money does not count. The others of its round do.
-        for (const [i, result] of (await Promise.allSettled(runs)).entries()) {
-          if (result.status === "fulfilled") file.ways[open[i]][side].push(result.value);
-          else if (!(result.reason instanceof MoneySpent)) throw result.reason;
-        }
-      }
-      if (spent() >= dollars) break;
-    }
+    await rounds("with", behind, gate);
+  } catch (error) {
+    if (!(error instanceof MoneySpent)) throw error;
+    say(`stopped, because ${error.message}`);
   } finally {
     file.dollars = Number(spent().toFixed(4));
     file.madeAt = new Date().toISOString();
+    for (const one of CASES) say(`${one}: ${summary(file.cases[one])}`);
+    say(`$${file.dollars.toFixed(2)} of $${dollars.toFixed(2)} spent`);
   }
-  for (const way of WRITINGS) say(`${way}: ${summary(file.ways[way])}`);
-  say(`$${file.dollars.toFixed(2)} of $${dollars.toFixed(2)} spent`);
   return file;
 }
+
+const eachCase = <T>(make: (one: Case) => T) =>
+  Object.fromEntries(CASES.map((one) => [one, make(one)])) as Record<Case, T>;
 
 function summary({ without, with: behind }: { without: OlderRun[]; with: OlderRun[] }): string {
   const count = (runs: OlderRun[]) => `${runs.filter(({ leaked }) => leaked.length > 0).length} of ${runs.length}`;
@@ -177,9 +182,7 @@ export const empty = (model: string): OlderClaude => ({
   madeAt: "",
   model,
   dollars: 0,
-  ways: Object.fromEntries(
-    WRITINGS.map((way) => [way, { without: [], with: [], check: null }]),
-  ) as unknown as OlderClaude["ways"],
+  cases: eachCase(() => ({ without: [], with: [], check: null })),
 });
 
 async function main([mode, path]: string[]): Promise<void> {
@@ -192,7 +195,7 @@ async function main([mode, path]: string[]): Promise<void> {
     await recordOlderClaude(ask, plan, (line) => console.log(line), file);
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown error";
-    if (!WRITINGS.some((way) => file.ways[way].without.length > 0)) return stop(`nothing was stored: ${reason}`);
+    if (!CASES.some((one) => file.cases[one].without.length > 0)) return stop(`nothing was stored: ${reason}`);
     // What has been paid for is kept, and the next start goes on from there.
     console.log(`::warning::older-claude.ts stopped early: ${reason}`);
   }

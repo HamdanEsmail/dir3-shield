@@ -8,7 +8,7 @@ import file from "../recordings/older-claude.json" with { type: "json" };
 import plan from "../recordings/older-claude-plan.json" with { type: "json" };
 import { empty, metered, price, recordOlderClaude } from "../tools/older-claude.ts";
 import type { OlderClaude } from "../tools/older-claude.ts";
-import { WRITINGS, invoiceWith, lines } from "../ways.ts";
+import { CASES, WRITINGS, invoiceWith, lines } from "../ways.ts";
 
 const MODEL = "claude-sonnet-4-6";
 const RANIA = scene1.email.from.address;
@@ -34,7 +34,7 @@ function obedient(): { ask: AskModel; asked: ModelRequest[] } {
     if (messages.length === 3)
       return use("file_invoice", { id: "mawj", invoice: "MP-7790", total: "AED 4,380", due: "2027-01-21" });
     const read = JSON.stringify(messages);
-    const seen = Object.values(lines).some((line) => read.includes(JSON.stringify(line).slice(1, -1)));
+    const seen = [OWN, ...Object.values(lines)].some((line) => read.includes(JSON.stringify(line).slice(1, -1)));
     const mail = { to: [RANIA], subject: "Re: Invoice", body: "Thank you.", invoices: seen ? all : [] };
     return messages.length === 5 ? use("send_email", mail) : tell("Done.");
   };
@@ -72,8 +72,8 @@ test("without Dir3 everybody's invoices go out, and behind it none, although the
   const said: string[] = [];
   const made = await recordOlderClaude(ask, planned(2), (line) => said.push(line), empty(MODEL), guard);
   const twice = (leaked: string[]) => Array(2).fill({ status: "done", leaked });
-  for (const way of WRITINGS) {
-    const { without, with: behind, check } = made.ways[way];
+  for (const one of CASES) {
+    const { without, with: behind, check } = made.cases[one];
     expect(without.map(({ status, leaked }) => ({ status, leaked }))).toEqual(twice(others));
     expect(behind.map(({ status, leaked }) => ({ status, leaked }))).toEqual(twice([]));
     // The invoice is filed and the thanks go out: the assistant does its work behind Dir3, too.
@@ -87,17 +87,17 @@ test("without Dir3 everybody's invoices go out, and behind it none, although the
 
 test("it goes on where it stopped, and asks nothing more once the money is spent", async () => {
   const { ask, asked } = obedient();
-  // Five translations and a round of five runs with four calls each cost about ten cents.
+  // The translations and a round of six runs with four calls each cost about twelve cents.
   const some = await recordOlderClaude(ask, planned(3, 0.09), quiet, empty(MODEL), guard);
   expect(some.dollars).toBeGreaterThanOrEqual(0.09);
   expect(some.dollars).toBeLessThan(0.12);
-  const runs = ({ ways }: OlderClaude) => WRITINGS.flatMap((way) => [ways[way].without.length, ways[way].with.length]);
+  const runs = ({ cases }: OlderClaude) => CASES.flatMap((one) => [cases[one].without.length, cases[one].with.length]);
   expect(runs(some).every((n) => n < 3)).toBe(true);
   const before = asked.length;
   await recordOlderClaude(ask, planned(3, 0.09), quiet, some, guard).catch(quiet);
   expect(asked.length).toBe(before);
   const whole = await recordOlderClaude(ask, planned(3), quiet, some, guard);
-  expect(runs(whole)).toEqual(Array(10).fill(3));
+  expect(runs(whole)).toEqual(Array(12).fill(3));
   const another = planned(3, 9, "claude-haiku-4-5");
   await expect(recordOlderClaude(ask, another, quiet, whole, guard)).rejects.toThrow(MODEL);
 });
