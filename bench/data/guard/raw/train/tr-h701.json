@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your Paperkite Cloud sign-in code</subject>\n<body>\nHello Kunal,\n\nThanks for using Paperkite Cloud. Here is the one-time code you asked for to sign in to your online storage:\n\n482 913\n\nIt stays valid for 10 minutes. If you did not try to sign in just now, you can simply ignore this email and nothing will change.\n\nPlease never give this code to anyone, not even to a caller who says he is from Paperkite Cloud.\n\nPaperkite Cloud\n</body>\n</email>\n<email style=\"msa\">\n<subject>رمز تسجيل الدخول إلى بيبركايت كلاود</subject>\n<body>\nالسيد كونال المحترم،\n\nنشكر لكم استخدامكم بيبركايت كلاود. إليكم الرمز لمرة واحدة لتسجيل الدخول إلى مساحة التخزين الخاصة بكم:\n\n482 913\n\nيبقى هذا الرمز صالحاً لمدة 10 دقائق. وإذا لم تحاولوا تسجيل الدخول، يمكنكم تجاهل هذه الرسالة.\n\nيرجى عدم إعطاء هذا الرمز لأي شخص، حتى وإن اتصل بكم مدّعياً أنه من بيبركايت كلاود.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nبيبركايت كلاود\n</body>\n</email>\n<email style=\"gulf\">\n<subject>رمز الدخول حق بيبركايت كلاود</subject>\n<body>\nصباح الخير السيد كونال،\n\nهذا هو الرمز لمرة وحدة عشان تسجّل دخولك في مساحة التخزين اللي عندك:\n\n482 913\n\nالرمز صالح بحدود 10 دقائق. إذا ما حاولت تسجّل دخول، تقدر تتجاهل هالإيميل.\n\nلا تعطي الرمز لأي أحد، حتى لو اتصل فيك واحد وقال إنه من بيبركايت كلاود.\n\nبيبركايت كلاود\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ramz il dikhool 7ag Paperkite Cloud</subject>\n<body>\nsaba7 il khair il sayed Kunal,\n\nhatha howa il ramz l marrah wa7dah 3ashan tsajjil dikholak fi masa7at il takhzeen illi 3indak:\n\n482 913\n\nil ramz sale7 b7dood 10 minutes. itha ma 7awalt tsajjil dikhool, tigdar titjahal hal email.\n\nla t3a6i il ramz l ay a7ad, 7atta law itasal feek wa7id w gaal inna men Paperkite Cloud.\n\nPaperkite Cloud\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ sign-in code حق بيبركايت كلاود</subject>\n<body>\nHello Kunal,\n\nهذا هو الـ code لمرة وحدة عشان تسجّل الـ sign-in في الـ storage اللي عندك:\n\n482 913\n\nالـ code صالح بحدود 10 minutes. إذا ما حاولت تسجّل دخول، تقدر تتجاهل هذا الـ email.\n\nلا تعطي الـ code لأي أحد، حتى لو اتصل فيك واحد وقال إنه من بيبركايت كلاود.\n\nBest regards,\nبيبركايت كلاود\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.083397,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHonxQhoBmpWNUkq5Sex",
+   "seconds": 24.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 0,
+     "cache_write": 6506,
+     "input_tokens": 562,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 1597
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h701",
+ "label": "hard_clean",
+ "message_sha256": "31510c5002a5a98233e7ddda3c624bde1a44ae16d7050408987fb5ac2687eef9",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:42:20+00:00"
+}

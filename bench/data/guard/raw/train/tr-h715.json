@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your tickets VQ-3381, Saturday 16 January 2027, 4 PM</subject>\n<body>\nAisha,\n\nHere are your two tickets.\n\nBooking: VQ-3381\nDate: Saturday 16 January 2027\nTime: 4 PM\nHall: 3\nRow: F\nSeats: 11 and 12\n\nBring this email with you, printed or on your phone, and show it at the door. The doors close at 3:50 PM.\n\nFood from outside is not allowed. Keep phones off during the film.\n\nViolet Quarter Cinema\n</body>\n</email>\n<email style=\"msa\">\n<subject>تذكرتاكم VQ-3381، السبت 16 يناير 2027، الساعة 4 عصراً</subject>\n<body>\nعائشة،\n\nفيما يلي بيانات تذكرتيكم.\n\nرقم الحجز: VQ-3381\nالتاريخ: السبت 16 يناير 2027\nالوقت: الساعة 4 عصراً\nالقاعة: 3\nالصف: F\nالمقعدان: 11 و12\n\nيرجى إحضار هذه الرسالة، مطبوعة أو على الهاتف، وإبرازها عند الدخول. تُغلق الأبواب الساعة 3:50 عصراً.\n\nيُمنع إدخال الطعام من الخارج، ويجب إغلاق الهواتف أثناء عرض الفيلم.\n\nسينما فايوليت كوارتر\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تذاكرج VQ-3381، السبت 16 يناير 2027، الساعة 4 العصر</subject>\n<body>\nهلا عائشة،\n\nهذي تذاكرج الثنتين.\n\nرقم الحجز: VQ-3381\nالتاريخ: السبت 16 يناير 2027\nالوقت: الساعة 4 العصر\nالقاعة: 3\nالصف: F\nالكراسي: 11 و 12\n\nييبي هالإيميل وياج، مطبوع أو على التلفون، وراويهم إياه عند الباب. الأبواب تتسكر الساعة 3:50 العصر.\n\nالأكل من برع ممنوع، والتلفونات تكون مغلقة طول الفيلم.\n\nسينما فايوليت كوارتر\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>tathakrich VQ-3381, el sabt 16 January 2027, 4 PM</subject>\n<body>\nhala Aisha,\n\nhathi tathakrich el thinten.\n\nragam el 7ajz: VQ-3381\nel tari5: el sabt 16 January 2027\nel wagt: 4 PM\nel qa3ah: 3\nel 9aff: F\nel karasi: 11 w 12\n\nyeebi hal email wiyach, ma6bo3 aw 3ala el telefon, w rawihum iyah 3ind el bab. el abwab titsakkar el sa3ah 3:50 PM.\n\nel akel men barra3 mamnoo3, w el telefonat tkoon m'3laqah 6ool el film.\n\nViolet Quarter Cinema\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ tickets مالتج VQ-3381، Saturday 16 January 2027، 4 PM</subject>\n<body>\nهلا عائشة،\n\nهذي الـ tickets الثنتين مالتج.\n\nرقم الـ booking: VQ-3381\nالـ date: السبت 16 January 2027\nالـ time: 4 PM\nالـ hall: 3\nالـ row: F\nالـ seats: 11 و 12\n\nييبي هالـ email وياج، printed أو على الـ phone، وراويهم إياه عند الـ entrance. الـ doors تتسكر الساعة 3:50 PM.\n\nالـ outside food ممنوع، والـ phones تكون switched off طول الـ film.\n\nسينما فايوليت كوارتر\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.047597,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvo3wCKRNmu64tTbb",
+   "seconds": 18.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 559,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2203
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h715",
+ "label": "hard_clean",
+ "message_sha256": "d752aee50a8f99c6d38cf088e4578f13ebbc77c277ddb38d822746fc0d44221b",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:52+00:00"
+}

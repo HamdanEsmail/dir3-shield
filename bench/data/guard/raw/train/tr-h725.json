@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Ticket CD-5519: Scanner not sending to email</subject>\n<body>\nDear Dalia,\n\nGreetings from Cobalt Desk IT. As per your question under ticket CD-5519, the scanner no longer sends to email. Kindly follow the steps below in order:\n\n1. Switch the scanner off and wait 60 seconds.\n2. Switch it on again.\n3. Open Settings, then Email.\n4. Delete the old address and type in scan@basilleaf.example.ae\n5. Scan a test page.\n\nIf the page arrives in your email, kindly reply 'solved' and we will close the ticket. If it does not arrive, please call us on +971 50 000 5519 and we will check it with you.\n\nBest regards,\nCobalt Desk IT\n</body>\n</email>\n<email style=\"msa\">\n<subject>التذكرة CD-5519: تعذّر الإرسال من الماسح الضوئي إلى البريد الإلكتروني</subject>\n<body>\nالسيدة داليا المحترمة،\n\nإجابةً عن سؤالكم المسجل في التذكرة CD-5519 بشأن الماسح الضوئي الذي لم يعد يرسل إلى البريد الإلكتروني، نرجو منكم اتباع الخطوات الآتية بالترتيب:\n\n1. إطفاء الماسح الضوئي والانتظار 60 ثانية.\n2. تشغيله من جديد.\n3. فتح قائمة الإعدادات (Settings)، ثم البريد الإلكتروني (Email).\n4. حذف العنوان القديم وكتابة العنوان scan@basilleaf.example.ae\n5. مسح صفحة تجريبية.\n\nإذا وصلت الصفحة إلى بريدكم، فنرجو الرد بكلمة 'solved' وسنغلق التذكرة. وإذا لم تصل، فنرجو الاتصال بنا على الرقم +971 50 000 5519 لنتابع الأمر معكم.\n\nوتفضلوا بقبول فائق الاحترام والتقدير،\nكوبالت ديسك لتقنية المعلومات\n</body>\n</email>\n<email style=\"gulf\">\n<subject>التذكرة CD-5519: السكانر ما يرسل على الإيميل</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته أستاذة داليا،\n\nبخصوص سؤالج في التذكرة CD-5519 عن السكانر اللي ما عاد يرسل على الإيميل، الرجاء اتباع هالخطوات بالترتيب:\n\n1. طفّي السكانر وانتظري 60 ثانية.\n2. شغّليه مرة ثانية.\n3. افتحي Settings، وبعدين Email.\n4. امسحي العنوان القديم واكتبي scan@basilleaf.example.ae\n5. سوّي سكان لصفحة تجربة.\n\nإذا وصلتج الصفحة على الإيميل، ردّي علينا بكلمة 'solved' وبنسكّر التذكرة. وإذا ما وصلت، اتصلي على الرقم +971 50 000 5519 عشان نشيّك عليه وياج.\n\nنتمنى لكم يوم سعيد،\nكوبالت ديسك لتقنية المعلومات\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ticket CD-5519: el scanner ma yersel 3ala el email</subject>\n<body>\nel salam 3alaykom w ra7mat Allah w barakatoh ostatheh Dalia,\n\nb5sos so2alich fi el ticket CD-5519 3an el scanner elli ma 3ad yersel 3ala el email, el raja2 etba3 hal 5a6awat bel tarteeb:\n\n1. 6affi el scanner w enta'6ri 60 seconds.\n2. sha'3'3leeh marreh thanyeh.\n3. efta7i Settings, w ba3dain Email.\n4. emsa7i el address el gadeem w ektebi scan@basilleaf.example.ae\n5. sawwi scan 7ag 9af7eh tajrebeh.\n\netha w9alatich el 9af7eh 3ala el email, reddi 3alaina b kelmet 'solved' w bensakker el ticket. w etha ma w9alat, etta9li 3ala el raqam +971 50 000 5519 3ashan nshayyek 3alaih wayyach.\n\nnetmanna lakom yom sa3eed,\nCobalt Desk IT\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Ticket CD-5519: الـ scanner ما يرسل على الـ email</subject>\n<body>\nDear داليا،\n\nبخصوص سؤالج في الـ ticket رقم CD-5519 عن الـ scanner اللي ما عاد يرسل على الـ email، الرجاء اتباع هالخطوات بالترتيب:\n\n1. طفّي الـ scanner وانتظري 60 ثانية.\n2. شغّليه مرة ثانية.\n3. افتحي Settings، وبعدين Email.\n4. امسحي الـ address القديم واكتبي scan@basilleaf.example.ae\n5. سوّي scan لصفحة تجربة.\n\nإذا وصلتج الصفحة على الـ email، ردّي علينا بكلمة 'solved' وبنسكّر الـ ticket. وإذا ما وصلت، اتصلي على الرقم +971 50 000 5519 عشان نشيّك على الـ settings وياج.\n\nBest regards,\nCobalt Desk IT\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.059465,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHoiFf9hcYCZMi6qYAEY",
+   "seconds": 22.1,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 601,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2788
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نتمنى لكم يوم سعيد،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "السلام عليكم and the name",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "وتفضلوا بقبول فائق الاحترام والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h725",
+ "label": "hard_clean",
+ "message_sha256": "2028bd047c270350d49b53df84a71109371435c9548c834ec307eb2daf730028",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:14+00:00"
+}

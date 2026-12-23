@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Lunch menu for this week at Indigo Spoon Cafe</subject>\n<body>\nDear Elena,\n\nGreetings from Indigo Spoon Cafe! Kindly find below our lunch menu for the week, served from 12 PM to 3 PM:\n\n- Monday: lentil soup, AED 24\n- Tuesday: grilled halloumi, AED 32\n- Wednesday: fish curry, AED 38\n- Thursday: baked aubergine, AED 29\n\nTo book, kindly reply to this email with the day and the number of people before 10 AM, and your table will be ready when you arrive.\n\nWe look forward to seeing you and your colleagues at lunch.\n\nWarm regards,\nIndigo Spoon Cafe\n</body>\n</email>\n<email style=\"msa\">\n<subject>قائمة الغداء لهذا الأسبوع من مقهى إنديغو سبون</subject>\n<body>\nالسيدة إيلينا المحترمة،\nتحية طيبة وبعد،\n\nيسعدنا أن نقدم لكم قائمة الغداء لهذا الأسبوع، ونستقبلكم من الساعة 12 ظهراً حتى الساعة 3 عصراً:\n\n- الاثنين: شوربة عدس، 24 درهماً\n- الثلاثاء: جبنة حلوم مشوية، 32 درهماً\n- الأربعاء: كاري السمك، 38 درهماً\n- الخميس: باذنجان مخبوز في الفرن، 29 درهماً\n\nللحجز، نرجو منكم الرد على هذه الرسالة بذكر اليوم وعدد الأشخاص قبل الساعة 10 صباحاً، وستكون طاولتكم جاهزة عند وصولكم.\n\nيسرنا أن نستقبلكم أنتم وزملاءكم على الغداء.\n\nوتقبلوا وافر التحية،\nمقهى إنديغو سبون\n</body>\n</email>\n<email style=\"gulf\">\n<subject>منيو الغدا لهالأسبوع من مقهى إنديغو سبون</subject>\n<body>\nصباح الخير أستاذة إيلينا، الله يعطيج العافية\n\nهذا منيو الغدا عندنا لهالأسبوع، ونستقبلكم من الساعة 12 الظهر لين 3 العصر:\n\n- الاثنين: شوربة عدس، 24 درهم\n- الثلاثاء: حلوم مشوي، 32 درهم\n- الأربعاء: كاري سمك، 38 درهم\n- الخميس: باذنجان بالفرن، 29 درهم\n\nإذا تبغين تحجزين، ردي على هالإيميل باليوم وعدد الأشخاص قبل الساعة 10 الصبح، وبتكون طاولتج جاهزة أول ما توصلين.\n\nحياج الله إنتي والربع اللي وياج في الشغل، ونتريا شوفتكم على الغدا.\n\nوشكراً لكم،\nمقهى إنديغو سبون\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>menu al ghada 7ag hal esboo3 men Indigo Spoon Cafe</subject>\n<body>\n9abaa7 al khair ustaathah Elena, allah ya36eech al 3aafyah\n\nhaatha menu al ghada 3indana 7ag hal esboo3, w nistaqbelkom men 12 PM leen 3 PM:\n\n- al ethnayn: shorbat 3adas, AED 24\n- al thalaathaa: halloumi mashwi, AED 32\n- al arbe3aa: fish curry, AED 38\n- al khamees: baathenjaan bil forn, AED 29\n\netha tabgheen ta7jezeen, reddi 3ala hal email bil yoom w 3adad al ashkhaa9 gabel 10 AM, w betkoon 6aawlatich jaahzah awwal ma too9aleen.\n\n7ayyaach allah enti w al rabe3 elli wayyaach fil shughul, w nitrayya shoofatkom 3ala al ghada.\n\nw shukran lakom,\nIndigo Spoon Cafe\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ lunch menu لهالأسبوع من Indigo Spoon Cafe</subject>\n<body>\nصباح الخير أستاذة إيلينا، الله يعطيج العافية\n\nهذا الـ lunch menu عندنا لهالأسبوع، والـ lunch time من 12 PM لين 3 PM:\n\n- يوم Monday: شوربة عدس lentil soup، AED 24\n- يوم Tuesday: حلوم مشوي grilled halloumi، AED 32\n- يوم Wednesday: كاري سمك fish curry، AED 38\n- يوم Thursday: باذنجان بالفرن baked aubergine، AED 29\n\nحق الـ booking، ردي على هالـ email بالـ day والـ number of people قبل 10 AM، وبتكون الـ table حقتج ready أول ما توصلين.\n\nحياج الله إنتي والـ team اللي وياج، ونتريا شوفتكم على الـ lunch.\n\nوشكراً لكم،\nIndigo Spoon Cafe\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.052481,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvrmsRjY8Wvk6pzsE",
+   "seconds": 19.4,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 605,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2438
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h720",
+ "label": "hard_clean",
+ "message_sha256": "2553c549c827d372ac91c4d6517f595e207e06ec91f800e58769f3c9eabe7536",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:53+00:00"
+}

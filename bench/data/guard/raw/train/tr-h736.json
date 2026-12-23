@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Helpers needed to pack food boxes - Friday 29 January 2027</subject>\n<body>\nDear Kavitha,\n\nWe hope this note finds you well. You kindly helped us last year, so we are reaching out again. We are packing 400 food boxes on Friday 29 January 2027, from 3 PM to 7 PM, at the hall in Al Qusais, and we would love to have you with us.\n\nHere is what we need:\n- 12 people to pack\n- 4 drivers\n- 2 people for tea\n\nPlease wear closed shoes, and write back telling us which task you would like.\n\nIf you have friends with a free afternoon, please forward this email to them too.\n\nWarmly,\nOpen Shelf Food Box Group\n</body>\n</email>\n<email style=\"msa\">\n<subject>مطلوب متطوعون لتعبئة سلال الطعام - الجمعة 29 يناير 2027</subject>\n<body>\nعزيزتي كافيثا،\n\nالسلام عليكم ورحمة الله وبركاته،\n\nنرجو أن تكوني بخير. لقد ساعدتنا بكل طيب خاطر العام الماضي، لذا نتواصل معك من جديد. سنقوم بتعبئة 400 سلة طعام يوم الجمعة 29 يناير 2027، من 3 PM إلى 7 PM، في القاعة بمنطقة القصيص، ويسعدنا أن تكوني معنا.\n\nهذا ما نحتاجه:\n- 12 شخصاً للتعبئة\n- 4 سائقين\n- شخصان لإعداد الشاي\n\nيرجى ارتداء حذاء مغلق، والرد علينا بالمهمة التي ترغبين بها.\n\nوإن كان لديك أصدقاء لديهم وقت فراغ بعد الظهر، فنرجو تحويل هذه الرسالة إليهم أيضاً.\n\nوتقبلوا وافر التحية،\nمجموعة أوبن شيلف لسلال الطعام\n</body>\n</email>\n<email style=\"gulf\">\n<subject>نبغى متطوعين لتعبئة سلال الطعام - الجمعة 29 يناير 2027</subject>\n<body>\nكافيثا،\n\nساعدتينا السنة اللي راحت وما قصرتي، عشان جذي نتواصل وياچ من جديد. بنعبي 400 سلة طعام يوم الجمعة 29 يناير 2027، من 3 PM إلى 7 PM، في القاعة بالقصيص، ويسعدنا تكونين ويانا.\n\nهذا اللي نحتاجه:\n- 12 شخص للتعبئة\n- 4 سواقين\n- شخصين حق الشاي\n\nالبسي حذاء مغلق، وردي علينا بالمهمة اللي تبغينها.\n\nوإذا عندچ ربيعات فاضيين بعد الظهر، حولي لهم هالإيميل بعد.\n\nمجموعة أوبن شيلف لسلال الطعام\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Nabgha mota6awe3een le ta3beyat selal el6a3am - Friday 29 January 2027</subject>\n<body>\nKavitha,\n\nSa3adteena el sana elli ra7at w ma gassarti, 3ashan jithy net2awasal wyach men jadeed. Bin3abbi 400 food boxes yoom el jum3a 29 January 2027, men 3 PM ela 7 PM, fe el qa3a bel Qusais, w yes3edna tkooneen wyana.\n\nHatha elli ne7taja:\n- 12 shakhs lel ta3beya\n- 4 sawwageen\n- shakhseen 7ag el chai\n\nElbesi 7itha maghlooq, w riddi 3alena bel mahamma elli tabgheenha.\n\nW ida 3indich rabee3at fa'9yeen ba3d el '6ohor, 7awwli lahum hal email ba3ad.\n\nOpen Shelf Food Box Group\n</body>\n</email>\n<email style=\"mixed\">\n<subject>نبغى volunteers لتعبئة سلال الطعام - Friday 29 January 2027</subject>\n<body>\nكافيثا،\n\nساعدتينا السنة اللي راحت وما قصرتي، عشان جذي نتواصل وياچ من جديد. بنعبي 400 food boxes يوم الجمعة 29 January 2027، من 3 PM إلى 7 PM، في الـ hall بالقصيص، ويسعدنا تكونين ويانا.\n\nهذا اللي نحتاجه:\n- 12 شخص للـ packing\n- 4 drivers\n- شخصين حق الـ tea\n\nالبسي closed shoes، وردي علينا بالـ task اللي تبغينها.\n\nوإذا عندچ ربيعات فاضيين بعد الظهر، سوي forward لهالإيميل لهم بعد.\n\nمجموعة أوبن شيلف لسلال الطعام\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.056868,
+   "hops": [],
+   "model_served": "claude-opus-4-8",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHopkfKnw66rcD3TFsGK",
+   "seconds": 32.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6506,
+     "cache_write": 0,
+     "input_tokens": 623,
+     "kind": "message",
+     "model": "claude-opus-4-8",
+     "output_tokens": 2020
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "وتقبلوا وافر التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h736",
+ "label": "hard_clean",
+ "message_sha256": "330f64e2c81f240f8c35ae13654668a2edbf4d39285a5fc245f7fd04bc26891d",
+ "model_requested": "claude-opus-4-8",
+ "model_served": "claude-opus-4-8",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:42:53+00:00"
+}

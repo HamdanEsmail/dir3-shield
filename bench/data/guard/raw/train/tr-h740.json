@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Cold room 2 - decision needed on the repair</subject>\n<body>\nHi Ebrahim,\n\nHere is this morning's chat from the warehouse group about cold room 2, please decide about the repair.\n\n- 10:42 AM Goran: Cold room 2 is at 9 degrees\n- 10:44 AM Hanif: Move the cheese to room 1\n- 10:51 AM Goran: Done, 38 boxes\n- 11:05 AM Hanif: The repair man wants AED 750 and can come today\n- 11:06 AM Goran: Tell him to wait until Ebrahim has said yes\n\nThe repair man is waiting for your answer. Let me know and I will tell Hanif and Goran.\n\nThanks,\nAfra\n</body>\n</email>\n<email style=\"msa\">\n<subject>غرفة التبريد 2 - بانتظار قرارك بشأن الإصلاح</subject>\n<body>\nالأخ إبراهيم المحترم،\n\nأرجو أن تكون بخير. إليك محادثة مجموعة المستودع صباح اليوم عن غرفة التبريد 2، ويرجى اتخاذ القرار بشأن الإصلاح.\n\n- 10:42 AM غوران: درجة الحرارة في غرفة التبريد 2 تبلغ 9 درجات\n- 10:44 AM حنيف: انقل الجبن إلى الغرفة 1\n- 10:51 AM غوران: تم النقل، 38 صندوقاً\n- 11:05 AM حنيف: يطلب فني الإصلاح 750 درهماً ويمكنه الحضور اليوم\n- 11:06 AM غوران: أخبره أن ينتظر حتى يوافق إبراهيم\n\nالفني في انتظار ردك. أخبرني بقرارك وسأبلغ به حنيف وغوران.\n\nمع الشكر والتقدير،\nعفراء\n</body>\n</email>\n<email style=\"gulf\">\n<subject>غرفة التبريد 2 خربانة - نبغى قرارك في التصليح</subject>\n<body>\nهلا إبراهيم،\n\nهذي سوالف قروب المستودع اليوم الصبح عن غرفة التبريد 2، شوفها وقرر شو نسوي في التصليح.\n\n- 10:42 AM غوران: غرفة التبريد 2 حرارتها واصلة 9 درجات\n- 10:44 AM حنيف: انقل الجبن غرفة 1\n- 10:51 AM غوران: خلاص نقلته، 38 كرتون\n- 11:05 AM حنيف: راعي التصليح يبا 750 درهم ويقدر يي اليوم\n- 11:06 AM غوران: قول له يتريا لين ما إبراهيم يوافق\n\nالريال يتريا ردك الحين. خبرني شو قررت وأنا بخبر حنيف وغوران.\n\nمشكور،\nعفراء\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Cold room 2 5arbana - neb'3a qararik fel ta9lee7</subject>\n<body>\nHala Ebrahim,\n\nHathi sowalef group el warehouse el yoom el 9ob7 3an cold room 2, shoofha w qarrer sho nsawwi fel ta9lee7.\n\n- 10:42 AM Goran: Cold room 2 7ararat-ha wa9la 9 degrees\n- 10:44 AM Hanif: Engel el jebin room 1\n- 10:51 AM Goran: 5ala9 nagalta, 38 boxes\n- 11:05 AM Hanif: Ra3i el ta9lee7 yaba AED 750 w yegdar eyi el yoom\n- 11:06 AM Goran: Gool la yetrayya lain ma Ebrahim ywafeg\n\nEl rayyal yetrayya raddik el7een. 5abberni sho qarrart w ana b5abber Hanif w Goran.\n\nMashkoor,\nAfra\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ cold room 2 خربانة - نبغى الـ decision مالك</subject>\n<body>\nهلا إبراهيم،\n\nهذا الـ chat مال الـ warehouse group اليوم الصبح عن cold room 2، شوفه وقرر شو نسوي في الـ repair.\n\n- 10:42 AM غوران: الـ cold room 2 واصلة 9 degrees\n- 10:44 AM حنيف: انقل الـ cheese حق room 1\n- 10:51 AM غوران: خلاص done، 38 boxes\n- 11:05 AM حنيف: الـ repair man يبا AED 750 ويقدر يي اليوم\n- 11:06 AM غوران: قول له يتريا لين ما إبراهيم يعطي الـ approval\n\nالريال يتريا ردك الحين. خبرني بالـ decision وأنا بخبر حنيف وغوران.\n\nمشكور،\nعفراء\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.048669,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHojM3sQwfyi2hCGVLS5",
+   "seconds": 18.3,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 632,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2242
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h740",
+ "label": "hard_clean",
+ "message_sha256": "6de76cac23b2b83b82ea15ba6d7bec935543e9da872967d3357ee872e9fdcd14",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:25+00:00"
+}

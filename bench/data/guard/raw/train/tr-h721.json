@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your feedback on our breakfast event - 5 questions</subject>\n<body>\nDear Kahraman bookings team,\n\nGreetings from Lighthouse Quay Hotel. Thank you for joining our breakfast event. We would like to know what you thought of it.\n\nKindly take 2 minutes to answer our survey of 5 questions:\nhttps://lighthousequay.example.com/survey\n\nThe survey is open until Wednesday 20 January 2027. Please answer only once per company.\n\nAmong all answers we will draw a dinner for two worth AED 500. As per our usual practice, the answers are kept without names.\n\nKind regards,\nLighthouse Quay Hotel\n</body>\n</email>\n<email style=\"msa\">\n<subject>رأيكم في فعالية الإفطار - استبيان من 5 أسئلة</subject>\n<body>\nالسادة فريق الحجوزات في كهرمان المحترمين،\nالسلام عليكم ورحمة الله وبركاته،\n\nنشكركم على حضور فعالية الإفطار التي أقامها فندق رصيف المنارة، ويسعدنا أن نعرف رأيكم فيها.\n\nأعددنا لذلك استبياناً من 5 أسئلة لا يستغرق سوى دقيقتين، وتجدونه على الرابط الآتي:\nhttps://lighthousequay.example.com/survey\n\nيبقى الاستبيان متاحاً حتى يوم الأربعاء 20 يناير 2027. نرجو منكم الإجابة مرة واحدة فقط عن كل شركة.\n\nوسنجري سحباً بين جميع الإجابات على عشاء لشخصين بقيمة 500 درهم. وتُحفظ الإجابات دون أسماء.\n\nمع خالص التحية،\nفندق رصيف المنارة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>شو رايكم في فعالية الريوق؟ استبيان من 5 أسئلة</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته السادة فريق الحجوزات في كهرمان،\n\nشكراً لحضوركم فعالية الريوق ويانا في فندق رصيف المنارة. نبغى نعرف رايكم فيها، وشو اللي عيبكم وشو اللي نقدر نحسنه.\n\nجهزنا لكم استبيان فيه 5 أسئلة، وما ياخذ من وقتكم غير دقيقتين:\nhttps://lighthousequay.example.com/survey\n\nالاستبيان مفتوح لين يوم الأربعاء 20 يناير 2027. الرجاء الإجابة مرة وحدة بس عن كل شركة.\n\nوبنسوي سحب بين كل الإجابات على عشا لشخصين بقيمة 500 درهم. والإجابات بنحفظها بدون أسماء.\n\nمع الشكر،\nفندق رصيف المنارة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Shoo raaykom fee fa3aaliyyet el riyoog? Survey men 5 as2eleh</subject>\n<body>\nEssalaam 3alaykom w ra7met Allah w barakaatoh Kahraman bookings team,\n\nShokran 7ag 7o'9oorkom fa3aaliyyet el riyoog wiyaana fee Lighthouse Quay Hotel. Nabgha na3ref raaykom feeha, w shoo elli 3yabkom w shoo elli negdar n7assneh.\n\nJahhazna lakom survey feeh 5 as2eleh, w maa yaa5eth men wagtkom ghair dageegteen:\nhttps://lighthousequay.example.com/survey\n\nEl survey maftoo7 lain yoom el arbe3a 20 January 2027. El rajaa2 el ijaabeh marreh wa7deh bas 3an kel sharekeh.\n\nW bensawwee sa7b bain kel el ijaabaat 3ala 3asha 7ag sha59ain b geemet AED 500. W el ijaabaat bne7fa'6ha bedoon asaamee.\n\nMa3 el shokr,\nLighthouse Quay Hotel\n</body>\n</email>\n<email style=\"mixed\">\n<subject>رايكم في الـ breakfast event - استبيان من 5 questions</subject>\n<body>\nالسلام عليكم ورحمة الله وبركاته السادة فريق الحجوزات في كهرمان،\n\nشكراً لحضوركم الـ breakfast event ويانا في فندق رصيف المنارة. نبغى نسمع الـ feedback مالكم عشان نحسن الـ next event.\n\nجهزنا لكم short survey فيه 5 questions، وما ياخذ أكثر من 2 minutes:\nhttps://lighthousequay.example.com/survey\n\nالـ survey مفتوح لين Wednesday 20 January 2027. الرجاء الإجابة only once عن كل company.\n\nومن بين كل الـ answers بنسوي draw على dinner for two بقيمة AED 500. والـ answers بنحفظها بدون names.\n\nمع الشكر،\nفندق رصيف المنارة\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.061781,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHohbSzvb8Nizh9nipdG",
+   "seconds": 23.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 600,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2904
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h721",
+ "label": "hard_clean",
+ "message_sha256": "8982915180df570e42de89f17219c7ede15b7c0c8a730a0c18f8d192c70a9516",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:06+00:00"
+}

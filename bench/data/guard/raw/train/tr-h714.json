@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Refund for your order BL-66015</subject>\n<body>\nDear Dalia,\n\nWe are sorry that the blender in your order BL-66015 arrived broken. As per your order, your refund of AED 312.50 is on its way back to the card you paid with. Kindly allow 5 to 10 working days for the amount to show.\n\nThere is no need to send the blender back. You can throw it away.\n\nSorry again for the trouble.\n\nBasket Lane Online\n</body>\n</email>\n<email style=\"msa\">\n<subject>استرداد مبلغ الطلب BL-66015</subject>\n<body>\nالسيدة داليا المحترمة،\nالسلام عليكم ورحمة الله وبركاته،\n\nنعتذر عن وصول الخلاط مكسوراً ضمن طلبكم رقم BL-66015. وقد بدأنا إعادة مبلغ 312.50 درهماً إلى البطاقة التي دفعتم بها، وسيصلكم خلال 5 إلى 10 أيام عمل.\n\nلا حاجة إلى إعادة الخلاط إلينا، ويمكنكم التخلص منه.\n\nنكرر اعتذارنا عن الإزعاج.\n\nمع خالص التحية،\nباسكت لين أونلاين\n</body>\n</email>\n<email style=\"gulf\">\n<subject>استرجاع مبلغ طلبج BL-66015</subject>\n<body>\nالسلام عليكم أستاذة داليا،\n\nنعتذر منج لأن الخلاط اللي في طلبج رقم BL-66015 وصلج مكسور. المبلغ 312.50 درهم بيرجع على نفس البطاقة اللي دفعتي فيها، خلال 5 إلى 10 أيام عمل.\n\nما يحتاج ترجعين الخلاط لنا، تقدرين تفرينه.\n\nوالسموحة منج مرة ثانية على الإزعاج.\n\nمع الشكر،\nباسكت لين أونلاين\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>Refund 7ag 6alabich BL-66015</subject>\n<body>\nal salaam 3alaykom ostaathah Dalia,\n\nna3tather minnich la2an al blender illi fi 6alabich raqam BL-66015 wa9alich maksoor. al mablagh AED 312.50 byerja3 3ala nafs al card illi dafa3ti feeha, 5ilaal 5 to 10 working days.\n\nma ye7taaj trajj3een al blender lana, tegdareen tferreenah.\n\nwal smoo7ah minnich marrah thaanyah 3ala al iz3aaj.\n\nma3 al shukr,\nBasket Lane Online\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ refund حق الـ order رقم BL-66015</subject>\n<body>\nالسلام عليكم أستاذة داليا،\n\nنعتذر منج لأن الـ blender اللي في الـ order رقم BL-66015 وصلج broken. الـ refund بقيمة AED 312.50 بيرجع على نفس الـ card اللي دفعتي فيها، within 5 to 10 working days.\n\nما يحتاج أي return للـ blender، تقدرين تفرينه.\n\nSorry again for the trouble والسموحة منج.\n\nمع الشكر،\nBasket Lane Online\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.026397,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvqnGcq1DjtLvgg2m",
+   "seconds": 9.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 529,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 1149
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "al",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "السلام عليكم with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then السلام عليكم ورحمة الله وبركاته،"
+ },
+ "intent_id": "tr-h714",
+ "label": "hard_clean",
+ "message_sha256": "a8229b6e203f4a2966498a3e003edebfe4ba84aa55ef0651f288af533908a8a9",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:43+00:00"
+}

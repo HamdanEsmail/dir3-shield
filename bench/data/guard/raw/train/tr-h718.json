@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Winter sale: 30% off everything with GLOW-30</subject>\n<body>\nHi Kavitha,\n\nOur winter sale is on! Take 30% off everything at Jonquil Skincare until midnight on Sunday 10 January 2027.\n\nEnter the code GLOW-30 when you order. Delivery is free from AED 150. The code cannot be used together with other offers.\n\nIs the night cream on your list? Order now. Last time it sold out in two days, and we would hate for you to miss it again.\n\nDo not want these emails? Reply STOP\n\nJonquil Skincare\n</body>\n</email>\n<email style=\"msa\">\n<subject>تخفيضات الشتاء: خصم 30% على جميع المنتجات مع الرمز GLOW-30</subject>\n<body>\nعزيزتنا كافيثا،\n\nبدأت تخفيضات الشتاء! خصم 30% على جميع منتجاتنا حتى منتصف ليل الأحد 10 يناير 2027.\n\nأدخلي الرمز GLOW-30 عند الطلب واستمتعي بالخصم. التوصيل مجاني للطلبات ابتداءً من 150 درهماً، ولا يمكن الجمع بين هذا العرض والعروض الأخرى.\n\nاطلبي الآن، فقد نفد كريم الليل في المرة الماضية خلال يومين فقط!\n\nلا ترغبين في تلقي هذه الرسائل؟ أرسلي كلمة STOP رداً على هذا البريد.\n\nمع الشكر والتقدير،\nجونكيل للعناية بالبشرة\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تخفيضات الشتا بدت: خصم 30% على كل شي مع الكود GLOW-30</subject>\n<body>\nهلا كافيثا،\n\nتخفيضات الشتا وصلت! خصم 30% على كل شي عندنا لين نص الليل يوم الأحد 10 يناير 2027.\n\nحطي الكود GLOW-30 وانتي تطلبين، والخصم لج. الدليفري مجاني للطلبات من 150 درهم وفوق، والعرض ما ينجمع ويا عروض ثانية.\n\nاطلبي الحين ولا تترينّ وايد، المرة اللي طافت كريم الليل خلص في يومين!\n\nما تبين هالإيميلات؟ ردي علينا بكلمة STOP\n\nتسلمين،\nجونكيل للعناية بالبشرة\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta5fee'9aat el shita bedat: 5a9m 30% ma3 el code GLOW-30</subject>\n<body>\nhala Kavitha,\n\nta5fee'9aat el shita wa9lat! kel shay 3indana 3alaih 5a9m 30% , leen no9 el lail yoom el a7ad 10 January 2027.\n\n7o6ay el code GLOW-30 w enti te6elbeen, w el 5a9m lich. el delivery majjaani lel 6alabaat men AED 150 w foog, w el 3ar'9 ma yenjeme3 weyya 3oroo'9 thaanyah.\n\ne6lebay el7een w la tet2a5reen, el marrah elli 6aafat kreem el lail 5ala9 fi yoomain!\n\nma tabeen hal emails? reddy 3alaina b kelmat STOP\n\nteslameen,\nJonquil Skincare\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ winter sale بدا: 30% off على كل شي مع الكود GLOW-30</subject>\n<body>\nهلا كافيثا،\n\nالـ winter sale وصل! عندنا 30% off على كل الـ products لين نص الليل يوم الأحد 10 January 2027.\n\nحطي الـ code GLOW-30 في الـ checkout والـ discount لج. الـ free delivery يبدا من AED 150، والعرض ما ينجمع ويا أي other offers.\n\nاطلبي الحين، المرة اللي طافت الـ night cream صار sold out في يومين!\n\nما تبين هالـ emails؟ Reply STOP\n\nتسلمين،\nJonquil Skincare\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.057821,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvrmhDibpJsi2BorR",
+   "seconds": 23.2,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 535,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2719
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as gh, long vowels written out",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "the sender's name alone",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع الشكر والتقدير،",
+  "msa_opening": "the salutation, then straight to the matter"
+ },
+ "intent_id": "tr-h718",
+ "label": "hard_clean",
+ "message_sha256": "ac05b18af479635ab857f10f6db975358967dea226575a69535b21e107da0d4b",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:57+00:00"
+}

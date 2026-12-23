@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your mailbox is almost full: 47.2 GB of 50 GB used</subject>\n<body>\nAisha,\n\nThe mailbox of Juniper Table Event Catering is nearly full. As per today's reading, 47.2 GB of 50 GB are in use.\n\nWhen the mailbox is full, new messages will go back to their senders and you will not receive them.\n\nKindly do one of the following to free up or add space:\n\n- Delete large attachments\n- Empty the trash folder\n- Buy more space for AED 29 a month\n\nThis is an automatic notice, sent because your mailbox is close to its storage limit.\n\nInkwell Mail Hosting\n</body>\n</email>\n<email style=\"msa\">\n<subject>تنبيه: صندوق بريدكم على وشك الامتلاء</subject>\n<body>\nعائشة،\n\nأوشكت مساحة صندوق البريد الخاص بشركة جونيبر تيبل لتموين الحفلات على النفاد. المساحة المستخدمة حالياً 47.2 GB من أصل 50 GB.\n\nعند امتلاء الصندوق، ستُعاد الرسائل الجديدة إلى مرسليها ولن تصل إليكم.\n\nلتوفير مساحة إضافية، يمكنكم القيام بأحد الإجراءات الآتية:\n\n- حذف المرفقات الكبيرة\n- إفراغ مجلد المهملات\n- شراء مساحة إضافية مقابل 29 درهماً شهرياً\n\nهذا إشعار آلي أُرسل إليكم لاقتراب صندوق البريد من الحد الأقصى للتخزين.\n\nإنك ويل لاستضافة البريد\n</body>\n</email>\n<email style=\"gulf\">\n<subject>الإيميل عندج قرب يمتلي: 47.2 GB من 50 GB</subject>\n<body>\nعائشة،\n\nمساحة الإيميل حق جونيبر تيبل لتموين الحفلات قربت تخلص. المستخدم الحين 47.2 GB من 50 GB.\n\nأول ما تمتلي المساحة، الرسايل اليديدة بترجع للي طرّشوها وما بتوصلج.\n\nعشان يكون عندج مساحة، سوي واحد من هالأشياء:\n\n- امسحي المرفقات الكبيرة\n- فضّي مجلد المهملات\n- اشتري مساحة زيادة بـ 29 درهم في الشهر\n\nهذا تنبيه آلي وصلج لأن الإيميل قريب من الحد الأقصى للمساحة.\n\nإنك ويل لاستضافة البريد\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>El email 3indich garrab yemteli: 47.2 GB men 50 GB</subject>\n<body>\nAisha,\n\nMesa7et el email 7ag Juniper Table Event Catering garrabat te5la9. El mosta5dam el7een 47.2 GB men 50 GB.\n\nAwwal ma temteli el mesa7eh, el rasayel el ydeedeh beterja3 7ag elli 6arrashooha w ma betwa9lich.\n\n3ashan ykoon 3indich mesa7eh, sawwi wa7ed men hal ashya2:\n\n- Emse7i el attachments el kbeereh\n- Fa'9'9i el trash folder\n- Eshteri mesa7eh zyadeh b 29 dirham fel shahar\n\nHatha tanbeeh automatic wa9alich la2an el email gareeb men el 7ad el ag9a 7ag el mesa7eh.\n\nInkwell Mail Hosting\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ mailbox عندج almost full: 47.2 GB من 50 GB</subject>\n<body>\nعائشة،\n\nالـ mailbox حق جونيبر تيبل لتموين الحفلات قرب يمتلي. المستخدم الحين 47.2 GB من 50 GB.\n\nأول ما يصير الـ mailbox full، الرسايل اليديدة بترجع للـ senders وما بتوصلج.\n\nعشان يكون عندج storage كافي، سوي واحد من هالأشياء:\n\n- امسحي الـ attachments الكبيرة\n- فضّي الـ trash folder\n- اشتري مساحة زيادة بـ AED 29 في الشهر\n\nهذا automatic notice وصلج لأن الـ mailbox قريب من الـ storage limit.\n\nإنك ويل لاستضافة البريد\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.048189,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvnorNQWTJi8ANihf",
+   "seconds": 18.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 567,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2231
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "a capital at the start of each sentence",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then شحالك or شحالج",
+  "gulf_opening_formal": "السلام عليكم ورحمة الله وبركاته with the reader's title and name",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a quarter of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h705",
+ "label": "hard_clean",
+ "message_sha256": "b0c7da57546ece6ce3e6a005e41ff8f2475820bae7a650cfa360670a1489b32a",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:52+00:00"
+}

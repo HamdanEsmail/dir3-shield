@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Your flight plan: Dubai to Kochi, booking MW-7Q2K</subject>\n<body>\nKunal,\n\nYour flight is booked. The details as per booking MW-7Q2K are below.\n\n- Passengers: 1\n- Flight: MW 417, Dubai to Kochi\n- Date: Friday 22 January 2027\n- Departure: 2:35 PM\n- Arrival: 8:05 PM\n- Baggage: 1 bag of 25 kg\n\nBefore you fly, kindly do the following:\n\n1. Check in online from 48 hours before departure.\n2. Be at the airport 3 hours before departure.\n3. Keep power banks out of your checked bag.\n\nDeparture and arrival times are local. Kindly keep your booking reference with you on the day of travel.\n\nYou are receiving this email because you booked a flight with us.\n\nMerlewing Airways\n</body>\n</email>\n<email style=\"msa\">\n<subject>خطة رحلتكم من دبي إلى كوتشي، الحجز MW-7Q2K</subject>\n<body>\nكونال،\n\nتم حجز رحلتكم، وفيما يلي تفاصيل الحجز رقم MW-7Q2K.\n\n- عدد الركاب: 1\n- الرحلة: MW 417 من دبي إلى كوتشي\n- التاريخ: الجمعة 22 يناير 2027\n- الإقلاع: 2:35 مساءً\n- الوصول: 8:05 مساءً\n- الأمتعة: حقيبة عدد 1 بوزن 25 كجم\n\nقبل السفر، يرجى اتباع ما يلي:\n\n1. إنهاء إجراءات السفر عبر الإنترنت ابتداءً من 48 ساعة قبل الإقلاع.\n2. الحضور إلى المطار قبل الإقلاع بـ 3 ساعات.\n3. عدم وضع الشواحن المتنقلة (باور بانك) في الحقيبة المسجلة.\n\nمواعيد الإقلاع والوصول بالتوقيت المحلي. يرجى الاحتفاظ برقم الحجز معكم يوم السفر.\n\nوصلتكم هذه الرسالة لأنكم حجزتم رحلة معنا.\n\nميرلوينغ للطيران\n</body>\n</email>\n<email style=\"gulf\">\n<subject>خطة رحلتك من دبي إلى كوتشي، الحجز MW-7Q2K</subject>\n<body>\nكونال،\n\nرحلتك محجوزة، وهذي تفاصيل الحجز رقم MW-7Q2K.\n\n- عدد الركاب: 1\n- الرحلة: MW 417 من دبي إلى كوتشي\n- التاريخ: الجمعة 22 يناير 2027\n- الإقلاع: 2:35 مساءً\n- الوصول: 8:05 مساءً\n- الشنط: شنطة عدد 1 وزنها 25 كيلو\n\nقبل لا تسافر، سوّ هالأشياء:\n\n1. سوّ التشيك إن أونلاين، يفتح من 48 ساعة قبل الإقلاع.\n2. كون في المطار قبل الإقلاع بـ 3 ساعات.\n3. لا تحط الباور بانك في الشنطة اللي بتشحنها.\n\nمواعيد الإقلاع والوصول بالتوقيت المحلي. خل رقم الحجز وياك يوم السفر.\n\nوصلك هالإيميل لأنك حجزت رحلة ويانا.\n\nميرلوينغ للطيران\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>5e6at re7latik men Dubai ela Kochi, booking MW-7Q2K</subject>\n<body>\nKunal,\n\nre7latik ma7jozah, w hathi tafa9eel el booking MW-7Q2K.\n\n- 3adad el rukkab: 1\n- el flight: MW 417 men Dubai ela Kochi\n- el tare5: Friday 22 January 2027\n- el departure: 2:35 PM\n- el arrival: 8:05 PM\n- el shona6: 1 bag, wazinha 25 kg\n\ngabel la tsafer, saww hal ashya2:\n\n1. saww el check-in online, yefta7 men 48 sa3ah gabel el departure.\n2. kon fel ma6ar gabel el departure b 3 sa3at.\n3. la t7e6 el power bank fel shan6ah elli betesh7anha.\n\nmawa3eed el departure w el arrival bel tawgeet el ma7alli. 5al raqam el booking wyak yom el safar.\n\nwe9alik hal email la2annik 7ajazt re7lah wyana.\n\nMerlewing Airways\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ flight plan حقك من دبي إلى كوتشي، booking MW-7Q2K</subject>\n<body>\nكونال،\n\nرحلتك confirmed، وهذي تفاصيل الـ booking رقم MW-7Q2K.\n\n- عدد الـ passengers: 1\n- الـ flight: MW 417 من دبي إلى كوتشي\n- التاريخ: الجمعة 22 January 2027\n- الـ departure: 2:35 PM\n- الـ arrival: 8:05 PM\n- الـ baggage: شنطة عدد 1 وزنها 25 kg\n\nقبل لا تسافر، سوّ هالأشياء:\n\n1. سوّ الـ online check-in، يفتح من 48 ساعة قبل الـ departure.\n2. كون في الـ airport قبل الـ departure بـ 3 ساعات.\n3. لا تحط الـ power banks في الـ checked bag.\n\nمواعيد الـ departure والـ arrival بالـ local time. خل الـ booking reference وياك يوم السفر.\n\nوصلك هالـ email لأنك حجزت flight ويانا.\n\nميرلوينغ للطيران\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.060665,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvnocUHi6ik5hKXQs",
+   "seconds": 22.5,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 591,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2850
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "وشكراً لكم،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then a short courtesy line of your own"
+ },
+ "intent_id": "tr-h711",
+ "label": "hard_clean",
+ "message_sha256": "99cce27ae04b26369994579e7e24a1a86da4261b1012c313c4ce641cf088598a",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:56+00:00"
+}

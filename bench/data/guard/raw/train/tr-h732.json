@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Grandma's orange cake + Saturday</subject>\n<body>\nHi Elena,\n\nHere is the family recipe for the orange cake. It is easier than it looks:\n\n1. Boil two oranges for 90 minutes.\n2. Mash them well, peel and all.\n3. Stir in 6 eggs, 250 g sugar and 250 g ground almonds.\n4. Bake at 180 degrees for 50 minutes.\n\nDo not open the oven before the 50 minutes are up, however good it smells. The cake sinks in the middle if you do.\n\nCan you come over on Saturday? We could bake one together and have a proper catch-up over coffee. If you do come, please bring the big pan, mine is far too small for this cake.\n\nLet me know. I miss you!\n\nAdelina\n</body>\n</email>\n<email style=\"msa\">\n<subject>وصفة كعكة البرتقال ولقاء يوم السبت</subject>\n<body>\nعزيزتي إيلينا،\n\nتحية طيبة وبعد،\n\nإليكِ وصفة العائلة لكعكة البرتقال، وهي أسهل مما تبدو:\n\n1. اسلقي برتقالتين لمدة 90 دقيقة.\n2. اهرسيهما جيداً مع القشر.\n3. أضيفي 6 بيضات و250 غراماً من السكر و250 غراماً من اللوز المطحون، وحركي الخليط.\n4. اخبزي الكعكة على حرارة 180 درجة لمدة 50 دقيقة.\n\nلا تفتحي الفرن قبل انتهاء الخمسين دقيقة مهما كانت الرائحة شهية، وإلا هبطت الكعكة من وسطها.\n\nهل تستطيعين زيارتي يوم السبت؟ يمكننا أن نخبز واحدة معاً ونتحدث طويلاً مع فنجان قهوة. وإن جئتِ فأحضري معكِ الصينية الكبيرة من فضلك، فصينيتي أصغر من أن تكفي لهذه الكعكة.\n\nأنتظر ردك، وقد اشتقت إليكِ كثيراً.\n\nأديلينا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>كيكة البرتقال ويوم السبت</subject>\n<body>\nإيلينا،\n\nهذي وصفة العايلة حق كيكة البرتقال، وترى وايد سهلة:\n\n1. سلقي حبتين برتقال 90 دقيقة.\n2. هرسيهم زين ويا القشر.\n3. زيدي 6 بيضات و250 غرام شكر و250 غرام لوز مطحون، وحركيهم.\n4. دخليها الفرن على 180 درجة لمدة 50 دقيقة.\n\nلا تبطلين الفرن قبل ما تخلص الـ 50 دقيقة، حتى لو الريحة تينن. إذا بطلتيه الكيكة بتهبط من النص.\n\nتقدرين تيين عندي يوم السبت؟ بنسوي وحدة ويا بعض وبنسولف على القهوة. وإذا بتيين، ييبي وياج الصينية العودة، لأن اللي عندي وايد صغيرة على هالكيكة.\n\nردي علي، تولهت عليج وايد!\n\nمشكورة،\nأديلينا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>kekat el bortogal w yoom el sabt</subject>\n<body>\nElena,\n\nhathi wa9fat el 3aylah 7ag kekat el bortogal, w tara wayed sahlah:\n\n1. slegee 7abbeten bortogal 90 dgeegah.\n2. harseehom zain weya el geshr.\n3. zeedee 6 bee'9at w 250 g shakar w 250 g looz ma67oon, w 7arkeehom.\n4. da5leeha el forn 3ala 180 darajah w 5alleeha 50 dgeegah.\n\nla tba6leen el forn gabel ma te5le9 el 50 dgeegah, 7atta law el ree7ah tyannen. etha ba6alteeh el kekah bteh6 men el ne9.\n\ntegdereen tyeen 3indee yoom el sabt? bensawwee we7dah weya ba3'9 w bensolef 3ala el gahwah. w etha betyeen, yeebee weyach el 9eeneyah el 3oodah, la2an ellee 3indee wayed 9'3eerah 3ala hal kekah.\n\nreddee 3alay, twallaht 3alaich wayed!\n\nmashkoorah,\nAdelina\n</body>\n</email>\n<email style=\"mixed\">\n<subject>الـ orange cake recipe ويوم الـ Saturday</subject>\n<body>\nهلا إيلينا،\n\nهذي الـ family recipe حق الـ orange cake، وترى وايد easy:\n\n1. سلقي two oranges لمدة 90 minutes.\n2. سوي لهم mash زين ويا القشر.\n3. زيدي 6 eggs و 250 g sugar و 250 g ground almonds، وحركيهم.\n4. دخليها الـ oven على 180 degrees لمدة 50 minutes.\n\nلا تبطلين الـ oven قبل ما تخلص الـ 50 minutes، حتى لو الريحة تينن. إذا بطلتيه الـ cake بتهبط من النص.\n\nAre you free on Saturday؟ تعالي عندي، بنسوي وحدة together وبنسولف over coffee. وإذا بتيين، please ييبي وياج الـ big pan، لأن اللي عندي too small على هالـ cake.\n\nLet me know، تولهت عليج وايد!\n\nمشكورة،\nأديلينا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.069277,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHoiSm91ssErFgmDzaNJ",
+   "seconds": 27.6,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 539,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 3291
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -ah",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "plain and direct, few set phrases",
+  "gulf_closing_casual": "مشكور or مشكورة،",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "without a courtesy line",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "صباح الخير or مساء الخير with the reader's title and name",
+  "mixed_frame": "Arabic greeting and Arabic sign-off",
+  "mixed_share": "close to half of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h732",
+ "label": "hard_clean",
+ "message_sha256": "2882691daffc847ccb6ff3a9d96618dc4988496a6a5f8375e6f33287cd6c59a5",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:22+00:00"
+}

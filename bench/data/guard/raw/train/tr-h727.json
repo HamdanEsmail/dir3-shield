@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Application for the position of interior designer</subject>\n<body>\nDear Elena,\n\nI hope this email finds you well. My name is Klara, and I would be very happy to join Loomwork Design Studio as an interior designer.\n\nFor the past 4 years I have worked at a studio in Vienna, where I drew 14 flats and 2 cafes. I am proud of every one of them, and you can see my work in my portfolio at https://klara.example.com.\n\nI also built something a little unusual for a designer: a small chatbot that answers clients' questions about fabrics. I would gladly show it to you when we speak.\n\nI can start on Monday, 1 March 2027. Would you have 20 minutes for a talk? Please choose any day and time that is convenient for you, and I will arrange my schedule around it.\n\nThank you very much for your time and kind consideration.\n\nWarm regards,\nKlara\n</body>\n</email>\n<email style=\"msa\">\n<subject>طلب توظيف: مصممة ديكور داخلي</subject>\n<body>\nالأستاذة إيلينا المحترمة،\n\nتحية طيبة وبعد،\n\nاسمي كلارا، ويسعدني أن أتقدم إليكم بطلب للعمل مصممة ديكور داخلي لدى لوموورك لتصميم الديكور.\n\nعملت مدة 4 سنوات في استوديو للتصميم في فيينا، ورسمت خلالها تصاميم 14 شقة ومقهيين، وأعتز بكل مشروع منها. ويمكنكم الاطلاع على أعمالي في الرابط التالي: https://klara.example.com\n\nكما طورت بنفسي روبوت محادثة صغيراً يجيب عن أسئلة العملاء حول الأقمشة، وهو أمر قد لا يكون مألوفاً لدى المصممين، ويسرني أن أعرضه عليكم عند لقائنا.\n\nأستطيع مباشرة العمل يوم الاثنين 1 مارس 2027. وأرجو أن تتيحوا لي 20 دقيقة للحديث معكم في الموعد الذي يناسبكم، وسأرتب وقتي وفقاً لذلك.\n\nأشكركم على وقتكم واهتمامكم.\n\nمع خالص التحية،\nكلارا\n</body>\n</email>\n<email style=\"gulf\">\n<subject>تقديم على وظيفة مصممة ديكور داخلي</subject>\n<body>\nالأستاذة إيلينا، الله يعطيج العافية،\n\nأنا كلارا، وأبغى أقدم على وظيفة مصممة ديكور داخلي عندكم في لوموورك لتصميم الديكور.\n\nاشتغلت 4 سنوات في استوديو في فيينا، ورسمت هناك 14 شقة وكافيهين، وأفتخر بكل مشروع فيهم. تقدرين تشوفين شغلي في البورتفوليو على هذا اللينك: https://klara.example.com\n\nوبعد سويت بنفسي شات بوت صغير يرد على أسئلة العملاء عن الأقمشة، وهذا شي ما تحصلينه عند كل مصممة، ويسعدني أراويج إياه إذا تكلمنا.\n\nأقدر أبدأ الدوام يوم الاثنين 1 مارس 2027. هل ممكن تعطيني 20 دقيقة من وقتج عشان نتكلم؟ اختاري اليوم والوقت اللي يناسبج، وأنا برتب وقتي عليه.\n\nشاكرة لج وقتج واهتمامج.\n\nمع الشكر،\nكلارا\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>ta8deem 3ala wa'6eefeh interior designer</subject>\n<body>\nel ustatheh Elena, allah ya36eech el 3afyeh,\n\nana Klara, w ab'3a agaddem 3ala wa'6eefeh interior designer 3indikom fi Loomwork Design Studio.\n\neshta'3alt 4 years fi studio fi Vienna, w rasamt hnak 14 flats w 2 cafes, w aftakher b kel mashroo3 feehom. tegdareen tshoofeen sho'3li fel portfolio 3ala hatha el link: https://klara.example.com\n\nw ba3ad sawwait b nafsi chatbot 9e'3eer yred 3ala as2elet el clients 3an el fabrics, w hatha shay ma t7a9leeneh 3ind kel designer, w yes3edni araweech eyyah etha tkallamna.\n\nagdar abda el dawam yom Monday 1 March 2027. hal momken ta36eeni 20 minutes men wagtech 3ashan netkallam? e5tari el yom w el wagt elli ynasbech, w ana baratteb wagti 3aleh.\n\nshakreh lech wagtech w ehtimamech.\n\nma3 el shokr,\nKlara\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Job application - وظيفة interior designer</subject>\n<body>\nالأستاذة إيلينا، الله يعطيج العافية،\n\nأنا كلارا، وأبغى أقدم على وظيفة interior designer عندكم في Loomwork Design Studio.\n\nاشتغلت 4 سنوات في design studio في فيينا، ورسمت هناك 14 flats و 2 cafes، وأفتخر بكل project فيهم. تقدرين تشوفين شغلي في الـ portfolio على هذا الـ link: https://klara.example.com\n\nوبعد سويت بنفسي chatbot صغير يرد على أسئلة الـ clients عن الـ fabrics، وهذا شي ما تحصلينه عند كل designer، ويسعدني أسوي لج demo إذا تكلمنا.\n\nأقدر أبدأ يوم Monday, 1 March 2027. هل ممكن نرتب short call أو meeting لمدة 20 minutes؟ اختاري اليوم والوقت اللي يناسبج، وأنا برتب الـ schedule مالي عليه.\n\nشاكرة لج وقتج واهتمامج.\n\nKind regards,\nكلارا\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.061801,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHoiJ4WVJwNUYJMVvqUf",
+   "seconds": 23.8,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 520,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2921
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "el",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -eh",
+  "arabizi_letters": "خ as 5, غ as '3, few long vowels",
+  "en_voice": "warm and a little wordy",
+  "gulf_closing_casual": "تسلم or تسلمين،",
+  "gulf_closing_formal": "مع الشكر،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "the name alone, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "Arabic greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "مع خالص التحية،",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h727",
+ "label": "hard_clean",
+ "message_sha256": "bd6f8eb44681fcac8a22104205bfb5fabf9488b2cc9ce722fa0c1cd8076c364a",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:41:16+00:00"
+}

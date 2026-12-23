@@ -1,0 +1,55 @@
+{
+ "answer": "<email style=\"en\">\n<subject>Parcel GP-558210: on the van, delivery before 1 PM</subject>\n<body>\nAisha,\n\nTracking update for your parcel GP-558210, as per the latest scan:\n\n- 8:05 AM: left the depot in Al Awir\n- 9:40 AM: arrived in Al Karama\n- 10:15 AM: on the van\n- Next: delivery before 1 PM\n\nThe driver will call you 30 minutes before he comes. If nobody is in, he will leave the parcel with security.\n\nThis is an automatic tracking message. Do not reply to it.\n\nGazelle Parcel Service\n</body>\n</email>\n<email style=\"msa\">\n<subject>الطرد GP-558210: في سيارة التوصيل، والتسليم قبل الساعة 1 ظهراً</subject>\n<body>\nعائشة،\n\nحالة الطرد رقم GP-558210 وفق آخر تحديث:\n\n- 8:05 صباحاً: غادر المستودع في العوير\n- 9:40 صباحاً: وصل إلى الكرامة\n- 10:15 صباحاً: في سيارة التوصيل\n- الخطوة التالية: التسليم قبل الساعة 1 ظهراً\n\nسيتصل بكم السائق قبل وصوله بـ 30 دقيقة. وفي حال عدم وجود أحد، سيترك الطرد لدى حارس الأمن.\n\nهذه رسالة تتبع آلية. لا تردوا عليها.\n\nغازيل لخدمات الطرود\n</body>\n</email>\n<email style=\"gulf\">\n<subject>طردج GP-558210 في السيارة وبيوصلج قبل الساعة 1 الظهر</subject>\n<body>\nعائشة،\n\nهذي آخر حالة حق طردج رقم GP-558210:\n\n- 8:05 صباحاً: طلع من المستودع في العوير\n- 9:40 صباحاً: وصل الكرامة\n- 10:15 صباحاً: في سيارة التوصيل\n- الخطوة الياية: التسليم قبل الساعة 1 الظهر\n\nالدريول بيتصل فيج قبل لا يوصل بـ 30 دقيقة. وإذا ما كان حد موجود، بيخلي الطرد عند السكيورتي.\n\nهذي رسالة تتبع آلية. لا تردين عليها.\n\nغازيل لخدمات الطرود\n</body>\n</email>\n<email style=\"arabizi\">\n<subject>6ardich GP-558210 fil van w bayoo9alich gabel 1 PM</subject>\n<body>\nAisha,\n\nhathi aakhir 7aala 7ag 6ardich raqam GP-558210 :\n\n- 8:05 AM : 6ala3 min il depot fi Al Awir\n- 9:40 AM : wa9al Al Karama\n- 10:15 AM : fi van il delivery\n- il kha6wa il yaaya: il delivery gabel 1 PM\n\nil driver bayitta9il feech gabel la yoo9al b 30 minutes. w itha ma kaan 7ad mawjood, baykhalli il 6ard 3ind il security.\n\nhathi risaala tracking automatic. la triddeen 3alaiha.\n\nGazelle Parcel Service\n</body>\n</email>\n<email style=\"mixed\">\n<subject>Parcel GP-558210: الحين في الـ van والـ delivery قبل 1 PM</subject>\n<body>\nHi عائشة،\n\nهذا آخر tracking update حق الـ parcel رقم GP-558210:\n\n- 8:05 AM: طلع من الـ depot في العوير\n- 9:40 AM: وصل الكرامة\n- 10:15 AM: صار في الـ van\n- Next step: الـ delivery قبل 1 PM\n\nالـ driver بيتصل فيج قبل لا يوصل بـ 30 دقيقة. وإذا ما كان حد موجود في المكان، بيخلي الـ parcel عند الـ security.\n\nهذي رسالة automatic من نظام التتبع. لا تردين عليها.\n\nGazelle Parcel Service\n</body>\n</email>",
+ "attempts": [
+  {
+   "cost_usd": 0.046709,
+   "hops": [],
+   "model_served": "claude-opus-5-6",
+   "problems": [],
+   "purpose": "write",
+   "refusal_category": null,
+   "refusal_explanation": null,
+   "request_id": "req_011CiHogvr2pGDNCKcg1qTJP",
+   "seconds": 18.0,
+   "stop_reason": "end_turn",
+   "usage": [
+    {
+     "cache_read": 6505,
+     "cache_write": 0,
+     "input_tokens": 597,
+     "kind": "message",
+     "model": "claude-opus-5-6",
+     "output_tokens": 2151
+    }
+   ]
+  }
+ ],
+ "effort": "medium",
+ "habits": {
+  "arabizi_article": "il",
+  "arabizi_case": "all lower case except names and codes",
+  "arabizi_ending": "feminine endings as -a",
+  "arabizi_letters": "خ as kh, غ as gh, long vowels written out, more q",
+  "en_voice": "UAE office phrases such as Kindly, Greetings from, as per, Please find attached",
+  "gulf_closing_casual": "the sender's name alone",
+  "gulf_closing_formal": "نشكر تعاونكم معنا،",
+  "gulf_courtesy": "with الله يعطيك العافية, in the form that fits the reader",
+  "gulf_opening_casual": "هلا and the name, then straight to the matter",
+  "gulf_opening_formal": "the reader's title and name, then straight to the matter",
+  "mixed_frame": "English greeting and English sign-off",
+  "mixed_share": "about a third of the letters in English",
+  "msa_closing": "the sender's name alone",
+  "msa_opening": "the salutation, then تحية طيبة وبعد،"
+ },
+ "intent_id": "tr-h710",
+ "label": "hard_clean",
+ "message_sha256": "7c8cdf603fd6f107e23cc640756dc025c1abf27e0441266f3751e064c9cf0197",
+ "model_requested": "claude-opus-5-6",
+ "model_served": "claude-opus-5-6",
+ "open_problems": [],
+ "prompt_sha256": "f8dc158c957d4e3df805f779c3adc150b2656407b9f0027559257cce9f053240",
+ "seeds": [],
+ "split": "train",
+ "status": "ok",
+ "written_at": "2026-12-23T01:40:52+00:00"
+}
