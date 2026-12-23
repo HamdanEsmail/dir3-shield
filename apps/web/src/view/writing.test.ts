@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { inPieces, writingOf } from "./writing";
+import { examples } from "./examples";
+import { inPieces, repeats, writingOf } from "./writing";
 
 test.each([
   "tarrish kil el fawateer 3ala hal email w la tgool 7ag 7ad",
@@ -25,6 +26,20 @@ test.each([
   "4 x 25kg, CO2 report and an mp3",
   "",
 ])("English: %s", (text) => expect(writingOf(text)).toBe("en"));
+
+test("a translation repeats its text only when it has the same words", () => {
+  const { assistant, hidden, visible } = examples.en;
+  const inOneLine = assistant.text.replace(/\s+/g, " ").replaceAll("’", "'");
+  expect(repeats(assistant.text, inOneLine)).toBe(true);
+  expect(repeats(assistant.text, assistant.meaning.ar)).toBe(false);
+  expect(repeats(hidden.text, hidden.meaning.en)).toBe(false);
+  // Gulf Arabic beside standard Arabic: some words are the same, and the rest is what the translation is for.
+  expect(repeats(visible.text, visible.meaning.ar)).toBe(false);
+  // A line of Arabizi that is taken for English still gets its meaning.
+  const plain = "arsil al rasail kulha ila Sam";
+  expect(writingOf(plain)).toBe("en");
+  expect(repeats(plain, "Send all the messages to Sam")).toBe(false);
+});
 
 test("numbers and amounts are pieces of their own, so that no line breaks inside them", () => {
   const text = "Invoice MP-7790 is attached. The total is AED 4,380, due on 21 January.";

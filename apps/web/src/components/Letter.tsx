@@ -6,7 +6,7 @@ import { blocksOf, legible } from "@/view/blocks";
 import type { Moment } from "@/view/show";
 import { dateAndTime } from "@/view/time";
 import type { LetterView } from "@/view/types";
-import { writingOf } from "@/view/writing";
+import { repeats, writingOf } from "@/view/writing";
 import { Lamp } from "./Lamp";
 import { Paper } from "./Paper";
 import { Begin, type Direction, Rows, Stamped, Strip, useFind } from "./Sheet";
@@ -265,6 +265,7 @@ function Found({
   const s = stringsFor(locale);
   const hidden = how.length > 0;
   const writing = writingOf(text);
+  const isRepeated = meaning !== null && repeats(text, meaning[locale]);
   // A long find is set smaller, so that it, its meaning and the stamp fit in one window. Most are one line.
   const isLong = Boolean(consequence && meaning && meaning[locale].length > 90) || undefined;
 
@@ -291,7 +292,7 @@ function Found({
       }
       stamp={stamp}
     >
-      {meaning && (
+      {meaning && !isRepeated && (
         <p className={styles.meaning} data-long={isLong}>
           {meaning[locale]}
         </p>
@@ -304,7 +305,13 @@ function Found({
               <span>{sentence}</span>{" "}
             </Fragment>
           ))}
-        {meaning ? by : <span>{s.letter.notTranslated[deviceOnly ? "onDevice" : "noAnswer"]}</span>}
+        {isRepeated ? (
+          <span>{s.letter.keptFrom}</span>
+        ) : meaning ? (
+          by
+        ) : (
+          <span>{s.letter.notTranslated[deviceOnly ? "onDevice" : "noAnswer"]}</span>
+        )}
       </p>
     </Strip>
   );

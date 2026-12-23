@@ -70,6 +70,10 @@ for (const locale of locales) {
     await check(page, words);
     await expect(sheet(page).getByTestId("strip").locator("mark")).toHaveText(toAssistant[locale]);
     await expect(sheet(page).getByTestId("stamp")).toContainText("Stopped");
+    // On the English page the command needs no translation, and nothing is said twice.
+    const { keptFrom, translated } = words.letter;
+    await expect(sheet(page)).toContainText(locale === "en" ? keptFrom : translated);
+    await expect(sheet(page)).not.toContainText(locale === "en" ? translated : keptFrom);
     await expect(page.getByText(why.person)).toHaveCount(0);
 
     await page.getByRole("button", { name: example.person }).click();

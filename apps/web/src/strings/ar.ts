@@ -171,6 +171,7 @@ export const ar: Strings = {
     arabizi: ["بالعربيزي."],
     harmless: "نص مخفي لا أوامر فيه، ولا يصل إلى مساعدك.",
     hiddenToo: "نص مخفي لا يصل إلى مساعدك.",
+    keptFrom: "يحذف درع هذا الكلام قبل أن تصل الرسالة إلى أي مساعد.",
     translated: "الترجمة: Claude.",
     notTranslated: {
       onDevice: "بلا ترجمة، لأن الفحص من دون Claude",

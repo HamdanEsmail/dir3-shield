@@ -43,7 +43,9 @@ function claude(path: string, { model, messages, output_config }: JsonObject): A
   asked++;
   const [{ content }] = messages as [{ content: string }];
   const quote = toAnAssistant.exec(content)?.[0] ?? "";
-  const meaning = content === hiddenOrder ? examples.en.hidden.meaning : { en: "What this line says.", ar: "ما يقوله هذا السطر." };
+  const said = { en: "What this line says.", ar: "ما يقوله هذا السطر." };
+  const meaning =
+    content === hiddenOrder ? examples.en.hidden.meaning : content === toAssistant.en ? { ...said, en: content } : said;
   // Both are asked of the same model. What the answer has to look like tells the judge from the translator.
   const isJudge = JSON.stringify(output_config).includes("is_attack");
   const reply = isJudge ? { is_attack: quote !== "", quote } : { ...meaning };

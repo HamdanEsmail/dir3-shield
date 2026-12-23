@@ -182,6 +182,7 @@ export const en: Strings = {
     arabizi: ["Arabizi: Arabic typed in Latin letters.", "The 3 is ع, the 7 is ح."],
     harmless: "Hidden text with no command in it. Your assistant does not get it.",
     hiddenToo: "Hidden text. Your assistant does not get it.",
+    keptFrom: "Dir3 cuts this out before an assistant reads the email.",
     translated: "Translated by Claude.",
     notTranslated: {
       onDevice: "Not translated, because Claude is switched off",

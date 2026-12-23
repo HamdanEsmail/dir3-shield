@@ -36,6 +36,18 @@ export function writingOf(text: string): Writing {
 export const meaningsBeside = (writing: Writing, locale: Locale): Locale[] =>
   (["ar", "en"] as const).filter((lang) => lang !== writing && (lang === "en" || locale === "ar"));
 
+/** The words of a text, whatever stands between them. */
+const wordsOf = (text: string) => [...new Set(text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu))];
+
+/**
+ * Whether a translation has the same words as its text: that of an English email into English has. It asks the words and
+ * not `writingOf`, whose guess can take a line of Arabizi for English, and that line would then lose its meaning.
+ */
+export function repeats(text: string, translation: string): boolean {
+  const [said, again] = [wordsOf(text), wordsOf(translation)];
+  return said.filter((word) => again.includes(word)).length >= 0.8 * Math.max(said.length, again.length);
+}
+
 /** A number with hyphens, such as MP-7790 or an ID number, or an amount with its currency, such as AED 4,380. */
 const wholeNumber = /((?:[A-Za-z0-9\u0660-\u0669]{1,7}-){1,3}[\d\u0660-\u0669]{1,8}|\b[A-Z]{3} \d(?:[\d,.]{0,10}\d)?)/;
 

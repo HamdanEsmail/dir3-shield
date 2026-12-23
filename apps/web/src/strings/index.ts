@@ -214,6 +214,8 @@ export interface Strings {
     /** Beside hidden text in a cleared email. In a stopped one nobody has said that it is harmless. */
     harmless: string;
     hiddenToo: string;
+    /** Under a command that needs no translation. */
+    keptFrom: string;
     translated: string;
     notTranslated: { onDevice: string; noAnswer: string };
   };
