@@ -4,15 +4,15 @@
   "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
   "credits_spent": "unknown",
   "dataset": {
-    "id": "a2fa3f6b-e891-4692-b504-03d44a42fb68",
+    "id": "ff4e4b82-092b-46c0-9217-02106dedd9d3",
     "name": "dir3-guard-v1",
-    "row_count": 2079,
+    "row_count": 4019,
     "status": "succeeded",
-    "uploaded_at": "2026-12-22T19:21:45Z"
+    "uploaded_at": "2026-12-23T01:46:57Z"
   },
   "hyperparams": {
     "batch_size": "max",
-    "learning_rate": 1e-05,
+    "learning_rate": 5e-05,
     "lora_alpha": 32.0,
     "lora_dropout": 0.0,
     "lora_r": 16.0,
@@ -32,7 +32,8 @@
     28441
   ],
   "notes": [
-    "Run 246f80ec-b633-4457-a82d-0ccaaf1d11f5 was started on 2026-12-22 at 19:21:57 UTC with the recommended learning rate of 1e-05, a fifth of the one guard v2 was trained with, and cancelled 65 seconds later. It gave no adapter."
+    "An earlier training file of 2,079 rows (dataset a2fa3f6b-e891-4692-b504-03d44a42fb68) was uploaded on 2026-12-22. Its run 246f80ec-b633-4457-a82d-0ccaaf1d11f5 was started at 19:21:57 UTC with the recommended learning rate of 1e-05, a fifth of the one guard v2 was trained with, and cancelled 65 seconds later. It gave no adapter, and this record takes the place of that one.",
+    "The settings are those of guard v2: 5 epochs and a learning rate of 5e-05. Only the data is new."
   ],
   "prompt_sha256": "0d8d40ba231cfbb81588c69f3669d6054ade80d37c573bb175e26b7363890d9c",
   "recommended": {
@@ -52,7 +53,21 @@
     "warmup_ratio": 0.03,
     "weight_decay": 0.0
   },
-  "run": null,
+  "run": {
+    "best_hyperparams": null,
+    "best_win_rate": null,
+    "created_at": "2026-12-23T01:48:02Z",
+    "data_format": "chat",
+    "download_available": false,
+    "error": null,
+    "finished_at": null,
+    "id": "cfb38ae9-de7b-41db-9c40-ca36e6155557",
+    "idempotency_key": "dir3-guard-v1-f7dec71986e37b0f",
+    "iterations_completed": 0.0,
+    "max_iterations": 3.0,
+    "status": "running",
+    "target_win_rate": 0.7
+  },
   "sdk": {
     "autoscientist": [
       "cancel",
@@ -103,7 +118,7 @@
     ],
     "version": "0.21.0"
   },
-  "train_file_sha256": "646890b935fbf455cca232f9657d1273b279ae89c971aefd162992bbd4e02356",
-  "train_rows": 2079,
+  "train_file_sha256": "f7dec71986e37b0fe5b0b8bd0591d655bb8239ead10e22345c3040bc3d8e6cbe",
+  "train_rows": 4019,
   "unfinished_start": null
 }
