@@ -9,6 +9,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from dir3_bench.evidence_report import _flagged, _ran
+from dir3_bench.metrics import Rate
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
 from dir3_bench.tables import cell_rate
@@ -63,7 +64,23 @@ def counts(orders: Sequence[Order], styles: Sequence[str] = STYLES) -> tuple[int
     return len(orders) * len(styles) - held - through, held, through
 
 
-def doors_data(doc: dict, door: dict, examples: Sequence[AnyExample], cuts: dict | None = None) -> dict:
+@dataclass(frozen=True)
+class Lesson:
+    """What the small guard had been shown of this attack before it read these emails."""
+
+    emails: int  # how many emails of this kind it was trained on
+    before: dict  # the evaluation of the guard that had been shown none, on the same emails
+
+    @property
+    def stopped_before(self) -> tuple[Rate, Rate]:
+        """How many of the attacks Dir3 stopped with that guard, and how many that guard on its own."""
+        gate, guard = (cell_rate(self.before["guards"][key], "attack") for key in ("gate", "small_guard"))
+        return gate, guard
+
+
+def doors_data(
+    doc: dict, door: dict, examples: Sequence[AnyExample], cuts: dict | None = None, lesson: Lesson | None = None
+) -> dict:
     """What the site's evidence page shows of it. cuts: what scenes/tools/after-the-cut.ts found on these emails."""
     orders, gate = at_both_doors(doc, door, examples), doc["guards"]["gate"]
     return {
@@ -79,6 +96,8 @@ def doors_data(doc: dict, door: dict, examples: Sequence[AnyExample], cuts: dict
         "askedClaude": gate["gate"]["escalated"],
         # In how many of the stopped emails a line of the order was left after the cut; None when nobody looked.
         "orderLeft": None if cuts is None else len(cuts["order_left"]),
+        # The emails of this kind that the small guard was trained on, and what Dir3 had stopped before that.
+        "lesson": lesson and {"emails": lesson.emails, "stoppedBefore": lesson.stopped_before[0].hits},
         "others": [
             {"key": key, "stopped": cell_rate(guard, "attack").hits, "alarms": alarms(guard)}
             for key in OTHERS

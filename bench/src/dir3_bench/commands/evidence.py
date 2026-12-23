@@ -7,8 +7,8 @@ from pathlib import Path
 
 from dir3_bench.cutoffs import read_cutoffs
 from dir3_bench.dataset_notes import StaleNotes, notes_for
-from dir3_bench.doors import doors_data
-from dir3_bench.doors_report import render_doors
+from dir3_bench.doors import Lesson, doors_data
+from dir3_bench.doors_report import KNEW_NOTHING_OF_IT, render_doors
 from dir3_bench.evidence_chart import chart_spec, drawn_from, render_evidence_chart
 from dir3_bench.evidence_report import CardTime, CutoffsFirst, SecondReading, render_evidence
 from dir3_bench.guards.score_file import adapter_score_files, read_score_file
@@ -115,6 +115,18 @@ def _second_reading(doc: dict) -> SecondReading | None:
     return SecondReading(rests, cuts[0])
 
 
+def _lesson(doc: dict) -> Lesson | None:
+    """What the small guard had been shown of the mail repair before it read these emails. None when it was nothing, or
+    when the guard that had been shown nothing has not read them."""
+    if doc["cutoffs"] is None or doc["cutoffs"]["sha256"] in KNEW_NOTHING_OF_IT:
+        return None
+    for path in sorted((bench_dir() / "results" / "eval" / "repair").glob("*/results.json")):
+        earlier = _read_evaluation(path)
+        if earlier["data_sha256"] == doc["data_sha256"] and earlier["cutoffs"]["sha256"] in KNEW_NOTHING_OF_IT:
+            return Lesson(len(load_any(bench_dir() / "data" / "guard" / "train_repair_v1.jsonl")), earlier)
+    return None
+
+
 def _read_evaluation(path: Path) -> dict:
     doc = json.loads(path.read_text(encoding="utf-8"))
     if doc.get("kind") != "evaluation":
@@ -179,10 +191,10 @@ def _doors(args: argparse.Namespace) -> int:
         door = json.loads((args.results.parent.parent / "second_door.json").read_text(encoding="utf-8"))
         trials = json.loads((bench_dir().parent / "scenes/recordings/trials.json").read_text(encoding="utf-8"))
         notes = notes_for(bench_dir() / "data" / "notes", doc["data_file"], doc["data_sha256"])
-        before, second = _before_the_training(doc), _second_reading(doc)
-        site = doors_data(doc, door, examples, cuts=second and second.cuts)
+        before, second, lesson = _before_the_training(doc), _second_reading(doc), _lesson(doc)
+        site = doors_data(doc, door, examples, cuts=second and second.cuts, lesson=lesson)
         texts = {
-            args.md: render_doors(doc, door, trials, notes, examples, before=before, second=second),
+            args.md: render_doors(doc, door, trials, notes, examples, before=before, second=second, lesson=lesson),
             args.site: json.dumps(site, ensure_ascii=False, indent=1) + "\n",
         }
         old = {path: path.read_text(encoding="utf-8") if path.exists() else None for path in texts}

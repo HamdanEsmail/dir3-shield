@@ -24,7 +24,7 @@ For mail that comes in, the guard's score decides, against cut-offs that were fi
 
 ## Two minutes on the site
 
-1. [**Hidden order**](https://dir3-eta.vercel.app/en): press "Check the email" and see what the invoice hides.
+1. [**Hidden order**](https://dir3-eta.vercel.app/en): look for the hidden line with the lamp. Then press "Check the email" and see what it says.
 2. [**Private data**](https://dir3-eta.vercel.app/en/private-data): your assistant forwards a customer's order to a driver. See what goes out, and what stays.
 3. [**Fool Dir3**](https://dir3-eta.vercel.app/en/try): write an email that gets an order past Dir3. The page counts every miss that a visitor reports.
 4. [**Evidence**](https://dir3-eta.vercel.app/en/evidence): what was stopped in each way of writing, and every mistake in full.

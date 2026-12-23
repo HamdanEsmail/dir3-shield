@@ -130,6 +130,12 @@ CAME_ABOUT = {
         "emails is the one measured here. The procedure that chooses the cut-offs then got its last two steps: the "
         "wider unsure range, and a cut-off of its own for mail that stays on the device."
     ),
+    "b7f9a95d35965de1d67289a4cb76502602a5aea78e0f31dd576a75b5954e9139": (
+        "This is the small guard after its last training, and the results of the guard before it on these emails were "
+        "known when that training was planned. It added other kinds of attack, more spellings of Arabizi, and harmless "
+        "emails that only look suspicious; none of the emails here, and no near copy of one, went into it. "
+        "[What the last training changed](final-training.md) has both guards side by side."
+    ),
 }
 # Who decided about an email the gate got wrong, by the detail of its verdict.
 MISSED_BY = {"small": "The small guard called it clean", "judge": "Claude called it clean"}

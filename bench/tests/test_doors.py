@@ -6,7 +6,7 @@ import pytest
 from evidence_fixtures import SMALL_MISSES, dev_doc, evidence_doc, evidence_notes, evidence_rows
 
 from dir3_bench.cli import main
-from dir3_bench.doors import at_both_doors, counts, doors_data
+from dir3_bench.doors import Lesson, at_both_doors, counts, doors_data
 from dir3_bench.doors_report import render_doors, undefended
 from dir3_bench.paths import GUARD_RUN, bench_dir
 from dir3_bench.schema import STYLES
@@ -89,6 +89,18 @@ def test_the_report_names_what_got_past_the_check(doc):
             assert rows[order.wants].endswith("| hold it |" if order.held else "| **let it go** |")
     loose = re.findall(r"^- (Do te-a\d+)$", text, re.MULTILINE)
     assert loose == [order.wants for order in orders if not order.held]
+
+
+def test_the_report_and_the_site_say_what_the_guard_had_been_shown(doc):
+    lesson = Lesson(295, before := evidence_doc())
+    before["guards"]["gate"]["cells"]["en"]["attack"] = [40, 45]
+    stopped = sum(cells["attack"][0] for cells in before["guards"]["gate"]["cells"].values())
+    text = render_doors(doc, door(), trials(), evidence_notes(doc), evidence_rows(), lesson=lesson)
+    assert "trained on 295 other emails of this kind" in text
+    assert f"the check stopped {stopped} of the 225 attack emails" in text
+    data = doors_data(doc, door(), evidence_rows(), lesson=lesson)
+    assert data["lesson"] == {"emails": 295, "stoppedBefore": stopped}
+    assert doors_data(doc, door(), evidence_rows())["lesson"] is None
 
 
 def test_the_report_counts_the_runs_without_dir3(doc):

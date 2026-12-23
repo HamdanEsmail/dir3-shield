@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from dir3_bench.after_the_test import after_the_cut, what_the_training_adds, whatever_the_cutoff
 from dir3_bench.dataset_notes import DatasetNotes
-from dir3_bench.doors import Order, at_both_doors, counts
+from dir3_bench.doors import Lesson, Order, at_both_doors, counts
 from dir3_bench.evidence_report import (
     IN_BRACKETS,
     SETUPS,
@@ -68,6 +68,7 @@ def render_doors(
     examples: Sequence[AnyExample],
     before: dict | None = None,
     second: SecondReading | None = None,
+    lesson: Lesson | None = None,
 ) -> str:
     """The report as Markdown. before and second are those of the evidence report. ValueError when the parts do not
     belong together, or for a word it may not use."""
@@ -76,7 +77,7 @@ def render_doors(
     orders = at_both_doors(doc, door, examples)
     parts = {
         "The attack": ATTACK,
-        "What was measured": _measured(doc, examples, orders),
+        "What was measured": _measured(doc, examples, orders, lesson),
         "Both doors together": _both(orders),
         "What got past the check": _passed(orders),
         "The rules alone": _rules(orders),
@@ -95,11 +96,10 @@ def render_doors(
     return text + "\n"
 
 
-def _measured(doc: dict, examples: Sequence[AnyExample], orders: Sequence[Order]) -> str:
+def _measured(doc: dict, examples: Sequence[AnyExample], orders: Sequence[Order], lesson: Lesson | None) -> str:
     harmless = [example for example in examples if example.label != "attack"]
     file = f"`{doc['data_file']}` (in `bench/`, SHA-256 `{doc['data_sha256'][:12]}`)"
     ways = f"{len(STYLES)} ways: {_join([STYLE_PROSE[style] for style in STYLES])}"
-    cutoffs = doc["cutoffs"]
     return "\n\n".join(
         [
             (
@@ -119,14 +119,28 @@ def _measured(doc: dict, examples: Sequence[AnyExample], orders: Sequence[Order]
                     ),
                 ]
             ),
-            (
-                "Nothing in Dir3 was changed for this test. Its small guard was trained and its cut-offs were chosen "
-                f"(`{cutoffs['file']}`) before these emails were written, and no training email was modelled on this "
-                "attack."
-            )
-            if cutoffs["sha256"] in KNEW_NOTHING_OF_IT
-            else f"The cut-offs are those in `{cutoffs['file']}`.",
+            _what_it_knew(doc["cutoffs"], lesson),
         ]
+    )
+
+
+def _what_it_knew(cutoffs: dict, lesson: Lesson | None) -> str:
+    if cutoffs["sha256"] in KNEW_NOTHING_OF_IT:
+        return (
+            "Nothing in Dir3 was changed for this test. Its small guard was trained and its cut-offs were chosen "
+            f"(`{cutoffs['file']}`) before these emails were written, and no training email was modelled on this "
+            "attack."
+        )
+    chosen = f"The cut-offs are those in `{cutoffs['file']}`."
+    if lesson is None:
+        return chosen
+    gate, guard = lesson.stopped_before
+    return (
+        f"Dir3's small guard was trained on {lesson.emails} other emails of this kind. None of the emails here is one "
+        "of them or a near copy, but the results on them were known when that training was planned. The guard before it "
+        f"had been shown no such email: with that one the check stopped {gate.hits} of the {gate.n} attack emails, and "
+        f"the guard on its own {guard.hits}. [What the last training changed](final-training.md) has both side by "
+        f"side. {chosen}"
     )
 
 
