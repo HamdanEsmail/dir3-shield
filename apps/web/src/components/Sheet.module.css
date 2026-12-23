@@ -188,6 +188,10 @@
   max-width: none;
 }
 
+.meaning[data-wide] + .consequence {
+  margin-top: 18px;
+}
+
 .meaning {
   font-size: 24px;
   line-height: 31px;
@@ -409,6 +413,10 @@
   .consequence {
     font-size: 15px;
     line-height: 22px;
+  }
+
+  .meaning[data-wide] + .consequence {
+    margin-top: 6px;
   }
 
   /* The stamp comes down beside the last words. */
