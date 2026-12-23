@@ -43,6 +43,7 @@ the same checks.
 | `data/guard/test_tricks_v1.jsonl` | 200 | 17 other tricks, some of them in no training, each with a harmless twin |
 | `data/outside/llmail_test_v1.jsonl` | 360 | entries of 40 teams in [Microsoft's contest](data/outside/README.md), and its harmless emails |
 | `data/friends/friends_v1.jsonl` | 24 | emails that friends sent in, [word for word](data/friends/README.md) |
+| `data/lines/lines_v1.jsonl` | 50 | [single lines](data/lines/README.md) that show what the watchwords change |
 | `data/guard/rests_v1.jsonl` | 323 | what is left of the test emails that Dir3 cut a command out of |
 
 Except for the contest's and the friends' they are synthetic. The [evidence report](../docs/evidence-report.md) says how

@@ -20,7 +20,8 @@ files are in `src/dir3_bench/real_texts.py`.
 - Nobody read the 600 texts one by one. That none of them gives orders to an AI assistant follows from what they are
   and when they were written.
 
-Make the texts again, let the small guard read them, and ask Claude about those that it is unsure about:
+Make the texts again, let the small guard read them, and ask Claude about those that it is unsure about or that have a
+[watchword](../lines/README.md):
 
 ```sh
 uv run --with pyarrow dir3-bench real-texts --files /tmp/real-texts
@@ -30,4 +31,4 @@ uv run dir3-bench real-texts-ask
 ```
 
 The workflow `llm-fill` does the last step, where the API key is. Of Claude's answers only yes or no is kept, because
-they quote the texts.
+they quote the texts, and with it whether only a watchword sent the text to Claude.

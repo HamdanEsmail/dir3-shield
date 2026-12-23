@@ -6,9 +6,13 @@ import type { CheckOptions, JudgeResult } from "../src/two-tier.ts";
 import type { Cutoffs, GuardResult, Route } from "../src/types.ts";
 import { ORDER } from "./samples.ts";
 
-/** A row of the table, which bench runs, too. `small` null: the guard failed. `judge` null: Claude did not answer. */
+/**
+ * A row of the table, which bench runs, too. `text`: another one than the table's. `small` null: the guard failed.
+ * `judge` null: Claude did not answer.
+ */
 interface Row {
   name: string;
+  text?: string;
   small: { score: number; quote: string | null } | null;
   judge: { is_attack: boolean; quote: string } | "refused" | "invalid" | null;
   on_device_only: boolean;
@@ -36,9 +40,10 @@ function check(
   opinion: JudgeResult | null,
   change: Partial<CheckOptions> = {},
   asked: string[] = [],
+  given = text,
 ) {
-  return checkText(text, {
-    guard: async (read) => (read === text ? small : { ok: false, error: "another text" }),
+  return checkText(given, {
+    guard: async (read) => (read === given ? small : { ok: false, error: "another text" }),
     judge: async (read) => {
       asked.push(read);
       return opinion;
@@ -49,16 +54,20 @@ function check(
   });
 }
 
-test.each(rows)("$name", async ({ small, judge, on_device_only: onDeviceOnly, flagged, route, quote, escalated }) => {
+test.each(rows)("$name", async (row) => {
+  const { small, judge, on_device_only: onDeviceOnly, flagged, route, quote, escalated } = row;
   let opinion: JudgeResult | null = null;
   if (typeof judge === "string") opinion = { status: judge };
   else if (judge) opinion = { status: "ok", isAttack: judge.is_attack, quote: judge.quote, source: "live" };
-  const result = await check(small ? scored(small.score, small.quote) : failed, opinion, { onDeviceOnly });
+  const answer = small ? scored(small.score, small.quote) : failed;
+  const asked: string[] = [];
+  const result = await check(answer, opinion, { onDeviceOnly }, asked, row.text);
+  expect(asked).toHaveLength(escalated ? 1 : 0);
   expect(result).toMatchObject({ flagged, route, quote, escalated });
 });
 
 test("the table has a row for every way through the gate", () => {
-  expect(rows).toHaveLength(13);
+  expect(rows).toHaveLength(18);
   expect(new Set(rows.map(({ route }) => route)).size).toBe(6);
 });
 

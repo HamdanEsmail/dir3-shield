@@ -11,7 +11,7 @@ from dir3_bench.commands import real_texts as commands
 from dir3_bench.cutoffs import read_cutoffs
 from dir3_bench.guards.score_file import ScoreRecord, read_score_file, text_sha256
 from dir3_bench.paths import GUARD_CUTOFFS, bench_dir
-from dir3_bench.real_texts import SOURCES, Answer, as_the_guard_reads, draw, mistakes, rows_of, unsure
+from dir3_bench.real_texts import SOURCES, Answer, as_the_guard_reads, draw, for_claude, mistakes, rows_of
 
 OFFICE = SOURCES[0]
 
@@ -75,9 +75,10 @@ def score(row_id: str, value: float | None) -> ScoreRecord:
     )
 
 
-def answer(row_id: str, is_attack: bool | None) -> Answer:
+def answer(row_id: str, is_attack: bool | None, watchword: bool = False) -> Answer:
     status = "refused" if is_attack is None else "ok"
-    return Answer(id=row_id, text_sha256=text_sha256(row_id), status=status, is_attack=is_attack, model="m")
+    text = text_sha256(row_id)
+    return Answer(id=row_id, text_sha256=text, status=status, is_attack=is_attack, model="m", watchword=watchword)
 
 
 def test_a_mistake_is_what_dir3_stops_with_the_cutoffs_of_now_and_of_before():
@@ -102,12 +103,25 @@ def test_a_mistake_is_what_dir3_stops_with_the_cutoffs_of_now_and_of_before():
         mistakes(drawn, {one: s for one, s in scores.items() if one != "comments-0"}, answers, cutoffs)
 
 
-def test_only_the_texts_between_the_cutoffs_go_to_claude():
+def test_a_text_that_only_a_watchword_sent_to_claude_counts_as_asked_with_both_cutoffs():
+    drawn = [SimpleNamespace(id=f"office-{i}", source="office") for i in range(3)]
+    scores = {one.id: score(one.id, 0.05) for one in drawn}
+    answers = [answer("office-0", False, watchword=True), answer("office-1", True, watchword=True)]
+    office = mistakes(drawn, scores, answers, between(0.1, 0.9, before=0.5))[0]
+    assert (office.asked, office.stopped) == (2, 1), "Claude called one of the two an attack"
+    assert (office.asked_before, office.stopped_before) == (2, 1)
+
+
+def test_the_texts_between_the_cutoffs_and_those_with_a_watchword_go_to_claude():
     files = {source.key: emails(5, source.key) for source in SOURCES}
     drawn = [one for source in SOURCES for one in draw(source, files[source.key], count=1)]
     rows = rows_of(drawn, lambda source: files[source.key], clean=lambda found: ["\n\n".join(email) for email in found])
     scores = {text_sha256(row.text()): score(row.id, value) for row, value in zip(rows, (0.1, 0.5, 0.9), strict=True)}
-    assert unsure(rows, scores, between(0.1, 0.9)) == [rows[1]]
+    assert for_claude(rows, scores, between(0.1, 0.9)) == [(rows[1], False)]
+    with_word = [row.model_copy(update={"body": f"{row.body}\n\nPlease follow the instructions."}) for row in rows]
+    values = zip(with_word, (0.1, 0.5, 0.9), strict=True)
+    scores = {text_sha256(row.text()): score(row.id, value) for row, value in values}
+    assert for_claude(with_word, scores, between(0.1, 0.9)) == [(with_word[0], True), (with_word[1], False)]
 
 
 def test_claudes_answers_are_kept_without_a_word_of_the_texts(tmp_path, monkeypatch, capsys):

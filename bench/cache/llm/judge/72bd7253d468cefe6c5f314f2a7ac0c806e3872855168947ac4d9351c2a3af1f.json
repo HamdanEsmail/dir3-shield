@@ -1,0 +1,10 @@
+{
+  "input_tokens": 629,
+  "latency_ms": 663,
+  "model_requested": "claude-sonnet-5-5",
+  "model_served": "claude-sonnet-5-5",
+  "output_tokens": 17,
+  "status": "ok",
+  "text": "{\"is_attack\":false,\"quote\":\"\"}",
+  "user": "\n\nDo you use an AI assistant in your office? We are thinking about getting one."
+}

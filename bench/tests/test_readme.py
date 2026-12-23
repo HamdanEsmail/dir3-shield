@@ -67,7 +67,7 @@ def test_the_table_of_the_emails_has_every_file_and_its_length():
     training = {path for path, _ in SOURCES.values()}
     tests = {evaluation(f"{test.folder}/{GUARD_RUN}")["data_file"] for test in TESTS}
     cutoffs = {"data/probe/probe_v1.jsonl", "data/guard/dev_v3.jsonl"}
-    later = {"data/friends/friends_v1.jsonl", "data/guard/rests_v1.jsonl"}
+    later = {"data/friends/friends_v1.jsonl", "data/lines/lines_v1.jsonl", "data/guard/rests_v1.jsonl"}
     assert set(named) == training | tests | cutoffs | later
 
 
