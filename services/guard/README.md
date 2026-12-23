@@ -106,8 +106,8 @@ git history stays. How to call the Space is written in `space/README.md`.
 
 - **Keep the Space private.** The minutes on the graphics card are few, and anyone who may call a public Space can use
   them up. The site's `GUARD_TOKEN` is then a Hugging Face token that may read this one Space and nothing else.
-- **Compare it first.** A graphics card can give other scores (see above). This asks the Space for the scores of the 150
-  dev emails, in one call of about 20 seconds:
+- **Compare it first.** A graphics card can give other scores (see above). This asks the Space for the scores of the dev
+  emails, 150 in each call of about 20 seconds:
 
   ```sh
   GUARD_TOKEN=… uv run dir3-guard-space-scores --space https://<space>.hf.space \
@@ -115,6 +115,18 @@ git history stays. How to call the Space is written in `space/README.md`.
   ```
 
   The Space that the site uses was compared on December 22, 2026, and accepted: `bench/results/engines/zerogpu/compare.json`.
+
+## The weights on Hugging Face
+
+```sh
+uv run dir3-bench model-card --out model/README.md    # with --check it only compares
+uv run dir3-guard-model --out build/model
+```
+
+The second command makes a folder that `peft` and `transformers` load as it is: the weights under the names that the
+text-only model class wants, the tokenizer, the cut-offs, the record of the training run and the card. Nothing is
+uploaded. Whoever has the weights can look for a wording that gets past them without asking anybody, so publishing them
+is a decision, not a step of the build.
 
 ## Tests
 

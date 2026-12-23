@@ -19,6 +19,7 @@ dir3-guard-serve = "dir3_guard.app:main"
 dir3-guard-scores = "dir3_guard.score_texts:main"
 dir3-guard-compare = "dir3_guard.compare:main"
 dir3-guard-space = "dir3_guard.build_space:main"
+dir3-guard-model = "dir3_guard.build_model:main"
 dir3-guard-space-scores = "dir3_guard.score_space:main"
 
 [dependency-groups]

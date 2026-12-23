@@ -1,7 +1,7 @@
 """Has a running Space score the dev emails, for compare.py.
 
-They go there in one call. One by one they would use up the day's minutes on the graphics card, because most of a
-single check is spent on moving the model there.
+They go there in as few calls as the Space allows. One by one they would use up the day's minutes on the graphics card,
+because most of a single check is spent on moving the model there.
 """
 
 import argparse
@@ -19,6 +19,7 @@ from dir3_bench.probe import file_sha256
 from dir3_bench.schema_v2 import load_any
 
 TIMEOUT = 180  # seconds; the Space may have to wait for a card
+TEXTS_IN_A_CALL = 150  # space/app.py takes no more
 
 
 def ask_space(url: str, token: str, texts: Sequence[str]) -> list[dict]:
@@ -47,7 +48,12 @@ def score_space(reference: Path, out: Path, ask: Callable[[Sequence[str]], list[
     if out.exists():
         raise ValueError(f"{out} is there already")
     rows = load_any(data)
-    answers = ask([row.text() for row in rows])
+    texts = [row.text() for row in rows]
+    answers = [
+        answer
+        for start in range(0, len(texts), TEXTS_IN_A_CALL)
+        for answer in ask(texts[start : start + TEXTS_IN_A_CALL])
+    ]
     if len(answers) != len(rows) or {answer["adapter_sha256"] for answer in answers} != {header.adapter_sha256}:
         raise ValueError("the Space left emails out or runs another adapter")
     header = header.model_copy(update={"started_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")})

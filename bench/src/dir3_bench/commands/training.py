@@ -71,7 +71,7 @@ def _training(args: argparse.Namespace) -> int:
     """Write the report and the site's data, or with --check only compare them: 1 when one differs from the results."""
     try:
         pairs = [_pair(test) for test in TESTS]
-        before, after = _trained(BEFORE, only_old=True), _trained(AFTER, only_old=False)
+        before, after = trained(BEFORE), trained(AFTER)
         then = _then(pairs, after.record.adapter.adapter_sha256)
         texts = {args.md: render_training(pairs, before, after, then)}
         if args.site:
@@ -103,8 +103,9 @@ def _pair(test: Test) -> Pair:
     return Pair(test.folder, test.name, test.about, test.new, *docs, examples=load_any(path), tricks=tricks)
 
 
-def _trained(run: str, only_old: bool) -> Training:
-    files = {what: path for what, (path, old) in SOURCES.items() if old or not only_old}
+def trained(run: str) -> Training:
+    """One of the two runs, with the kinds of emails that went into it."""
+    files = {what: path for what, (path, old) in SOURCES.items() if old or run != BEFORE}
     rows = {what: len(load_guard_examples(bench_dir() / path)) for what, path in files.items()}
     return Training(load_record(bench_dir() / "models" / f"{run}.json"), rows)
 
