@@ -8,9 +8,9 @@ WORKDIR /dir3
 
 COPY bench/pyproject.toml bench/
 COPY bench/src bench/src
-COPY bench/models/guard_v2.json bench/models/
-COPY bench/models/guard_v2/adapter bench/models/guard_v2/adapter
-COPY bench/results/guard/cutoffs_v2.json bench/results/guard/
+COPY bench/models/guard_v3.json bench/models/
+COPY bench/models/guard_v3/adapter bench/models/guard_v3/adapter
+COPY bench/results/guard/cutoffs_v3.json bench/results/guard/
 COPY services/guard/pyproject.toml services/guard/uv.lock services/guard/.python-version services/guard/
 COPY services/guard/src services/guard/src
 RUN uv sync --project services/guard --frozen --no-dev --no-cache

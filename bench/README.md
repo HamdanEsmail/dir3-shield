@@ -12,11 +12,11 @@ uv run pytest -q
 ## Make the results again
 
 ```sh
-R=results/eval/test/guard_v2/results.json
+R=results/eval/test/guard_v3/results.json
 uv run dir3-bench evidence $R --md ../docs/evidence-report.md --chart ../docs/assets/evidence-chart.png
 uv run dir3-bench readme-block $R --readme ../README.md
 uv run dir3-bench site-data $R --out ../apps/web/src/evidence/results.json
-uv run dir3-bench doors results/eval/repair/guard_v2/results.json --md ../docs/strongest-attack.md \
+uv run dir3-bench doors results/eval/repair/guard_v3/results.json --md ../docs/strongest-attack.md \
   --site ../apps/web/src/evidence/doors.json
 uv run dir3-bench training-report --md ../docs/final-training.md --readme ../README.md \
   --site ../apps/web/src/evidence/training.json
@@ -60,12 +60,12 @@ uv run dir3-bench check-splits --train-roster data/guard/roster_train.json --tes
 without `HF_TOKEN` for an account that has accepted its licence it is recorded as not run.
 
 ```sh
-uv run dir3-bench evaluate --data data/guard/test_v1.jsonl --cutoffs results/guard/cutoffs_v2.json \
+uv run dir3-bench evaluate --data data/guard/test_v1.jsonl --cutoffs results/guard/cutoffs_v3.json \
   --guards protectai,ara,pg2,judge,small_guard,gate --out /tmp/dir3-test
 ```
 
-The small guard's scores are read from `results/guard/test/`. To score the emails again with `guard-score` you need its
-adapter, which is not in git; `models/guard_v2.json` records how it was trained and its hash.
+The small guard's scores are read from `results/guard/test_v3/`. To score the emails again with `guard-score` you need its
+adapter, which is not in git; `models/guard_v3.json` records how it was trained and its hash.
 
 ## The probe before the build
 
