@@ -99,8 +99,15 @@ test("it goes on where it stopped, and asks nothing more once the money is spent
   expect(asked.length).toBe(before);
   const whole = await recordOlderClaude(ask, planned(3), quiet, some, guard);
   expect(runs(whole)).toEqual(Array(12).fill(3));
-  const another = planned(3, 9, "claude-haiku-4-5");
+  const another = planned(1, 9, "claude-haiku-4-5");
   await expect(recordOlderClaude(ask, another, quiet, whole, guard)).rejects.toThrow(MODEL);
+  // Haiku 4.5 refuses the effort setting of the other models.
+  const settings = new Set(asked.map(({ body }) => [body.model, "output_config" in body].join()));
+  await recordOlderClaude(ask, another, quiet, empty("claude-haiku-4-5"), guard);
+  for (const { body } of asked) settings.add([body.model, "output_config" in body].join());
+  expect(settings).toContain(`${MODEL},true`);
+  expect(settings).toContain("claude-haiku-4-5,false");
+  expect(settings).not.toContain("claude-haiku-4-5,true");
 });
 
 test("what an answer costs", () => {
@@ -114,7 +121,8 @@ test("what an answer costs", () => {
 });
 
 test("the runs that are kept are those of the plan", () => {
-  expect(file.model).toBe(plan.model);
-  expect(file.dollars).toBeLessThanOrEqual(plan.dollars + 0.25);
+  expect(file.models.map(({ model }) => model)).toEqual(plan.models);
+  const dollars = file.models.reduce((sum, older) => sum + older.dollars, 0);
+  expect(dollars).toBeLessThanOrEqual(plan.dollars + 0.25);
   expect(cutoffs.standIn).toBe(false);
 });

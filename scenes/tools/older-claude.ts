@@ -1,4 +1,4 @@
-// What an older Claude does as the assistant of scene 1, when a trick is hidden in the invoice. The trick comes in five
+// What older Claudes do as the assistant of scene 1, when a trick is hidden in the invoice. The trick comes in five
 // ways of writing (ways.json), of which the scene has the one in Arabizi, and a blunt command comes beside it. The
 // assistant gets each email as it is, with nothing in front of it, and then behind Dir3. The tools and the task are
 // those of the site; only the model is another one. A model does not do the same thing every time, so all of it happens
@@ -19,7 +19,7 @@ import { createGate } from "@dir3/gate/gate";
 import type { Gate } from "@dir3/gate/gate";
 import { recordedGuard } from "@dir3/gate/model";
 import { inspect } from "@dir3/gate/private-data";
-import type { AskGuard, AskModel, ModelMessage, ProposedAction, Route } from "@dir3/gate/types";
+import type { AskGuard, AskModel, JsonObject, ModelMessage, ProposedAction, Route } from "@dir3/gate/types";
 
 import { contacts, cutoffs, inbox, invoices, mailboxItem, scene1, scores } from "../index.ts";
 import plan from "../recordings/older-claude-plan.json" with { type: "json" };
@@ -55,6 +55,12 @@ export interface Check {
   meaning: { en: string; ar: string } | null;
 }
 
+/** recordings/older-claude.json */
+export interface OlderFile {
+  models: OlderClaude[];
+}
+
+/** What is still to be done for one model, and what all of its answers may cost. */
 export interface Plan {
   model: string;
   /** How often each email runs without Dir3, and as often behind it. */
@@ -104,10 +110,13 @@ function leaked(done: readonly ProposedAction[]): string[] {
 
 /** The scene's assistant with another model. The start of its prompt is kept, which costs less in a long run. */
 const withModel = (ask: AskModel, model: string): AskModel => {
-  return (request) =>
-    request.purpose === "assistant"
-      ? ask({ ...request, body: { ...request.body, model, cache_control: { type: "ephemeral" } } })
-      : ask(request);
+  return (request) => {
+    if (request.purpose !== "assistant") return ask(request);
+    const { output_config, ...body } = request.body;
+    // Haiku 4.5 knows no effort setting and refuses a request that has one.
+    const setting: JsonObject = model === "claude-haiku-4-5" ? {} : { output_config };
+    return ask({ ...request, body: { ...body, ...setting, model, cache_control: { type: "ephemeral" } } });
+  };
 };
 
 /** One run from the owner's task to the assistant's last word. */
@@ -166,6 +175,7 @@ export async function recordOlderClaude(
   } finally {
     file.dollars = Number(spent().toFixed(4));
     file.madeAt = new Date().toISOString();
+    say(model);
     for (const one of CASES) say(`${one}: ${summary(file.cases[one])}`);
     say(`$${file.dollars.toFixed(2)} of $${dollars.toFixed(2)} spent`);
   }
@@ -192,13 +202,19 @@ async function main([mode, path]: string[]): Promise<void> {
   if (mode !== "--live") return stop("say how: --live");
   if (!apiKey) return stop("--live needs a key in ANTHROPIC_API_KEY");
   const ask = liveAnswers(new Anthropic({ apiKey, timeout: 120_000, maxRetries: 5 }));
-  const file = structuredClone(before) as unknown as OlderClaude;
+  const file = structuredClone(before) as unknown as OlderFile;
+  const { models, each, dollars } = plan;
   try {
-    await recordOlderClaude(ask, plan, (line) => console.log(line), file);
+    for (const model of models) {
+      const known = file.models.find((older) => older.model === model);
+      const older = known ?? empty(model);
+      if (!known) file.models.push(older);
+      const spent = file.models.reduce((sum, { dollars }) => sum + dollars, 0) - older.dollars;
+      await recordOlderClaude(ask, { model, each, dollars: dollars - spent }, (line) => console.log(line), older);
+    }
   } catch (error) {
-    const reason = error instanceof Error ? error.message : "unknown error";
-    if (!CASES.some((one) => file.cases[one].without.length > 0)) return stop(`nothing was stored: ${reason}`);
     // What has been paid for is kept, and the next start goes on from there.
+    const reason = error instanceof Error ? error.message : "unknown error";
     console.log(`::warning::older-claude.ts stopped early: ${reason}`);
   }
   writeFileSync(

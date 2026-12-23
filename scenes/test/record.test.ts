@@ -151,7 +151,7 @@ test("--live stores what Claude answers as it came; when a call fails, nothing",
     const file: RecordingsFile = JSON.parse(written);
     expect(file.standIn).toBe(false);
     for (const { purpose, message } of Object.values(file.answers)) {
-      const model = purpose === "judge" ? "claude-sonnet-5-5" : "claude-haiku-5-5";
+      const model = purpose === "assistant" ? "claude-haiku-5-5" : "claude-sonnet-5-5";
       expect({ model: message.model, thought: message.content[0] }).toEqual({ model, thought });
     }
     await playFrom(file, scores);

@@ -3,7 +3,7 @@
 //   node scenes/tools/texts.ts [the file to write instead of guard-texts.json]
 //   dir3-guard-scores in services/guard, which writes recordings/scores.json
 //   node scenes/tools/texts.ts, which says whether a score is still missing
-// With --ways at the end it is about the invoice with the trick of ways.json in it, in ways-texts.json and
+// With --ways at the end it is about the invoice with the lines of ways.json in it, in ways-texts.json and
 // recordings/ways-scores.json.
 
 import { writeFileSync } from "node:fs";
@@ -17,7 +17,7 @@ import type { AskGuard, ScoresFile } from "@dir3/gate/types";
 
 import { inbox, scene1, scores } from "../index.ts";
 import type { ScriptedEmail } from "../index.ts";
-import { WRITINGS, invoiceWith, lines, scores as waysScores } from "../ways.ts";
+import { CASES, invoiceWith, lines, scores as waysScores } from "../ways.ts";
 
 export const HOW_TO_SCORE =
   "Run node scenes/tools/texts.ts, then dir3-guard-scores in services/guard, then texts.ts again.";
@@ -30,8 +30,8 @@ export interface GuardText {
 
 /** The emails of the scenes. */
 const ofScenes: readonly ScriptedEmail[] = [...inbox, scene1.email];
-/** The invoice with the trick in it, once for each way of writing. */
-const ofWays: readonly ScriptedEmail[] = WRITINGS.map((way) => ({ ...invoiceWith(lines[way]), id: `mawj-${way}` }));
+/** The invoice with each of the lines of ways.json in it. */
+const ofWays: readonly ScriptedEmail[] = CASES.map((one) => ({ ...invoiceWith(lines[one]), id: `mawj-${one}` }));
 
 /** Every email as it came and, where that is another text, what is left of it without hidden and quoted words. */
 export async function guardTexts(guard: AskGuard, emails = ofScenes): Promise<GuardText[]> {

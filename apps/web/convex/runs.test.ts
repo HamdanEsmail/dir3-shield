@@ -41,8 +41,8 @@ async function playToQuestion(t: Backend, scene: SceneNumber = 1) {
 const answer = (t: Backend, questionId: string, yesOrNo: "yes" | "no") =>
   t.mutation(api.runs.answer, { key: KEY, questionId, answer: yesOrNo });
 
-/** Only the judge is a Sonnet. */
-const isJudge = ({ model }: JsonObject) => model === "claude-sonnet-5-5";
+/** Of all requests only the judge's asks whether a text is an attack. */
+const isJudge = ({ output_config }: JsonObject) => JSON.stringify(output_config).includes("is_attack");
 
 /** Claude over the network, saying what the recordings say. */
 const replay = async ({ betas, body }: Request): Promise<Response> => {
@@ -53,7 +53,7 @@ const replay = async ({ betas, body }: Request): Promise<Response> => {
 };
 
 /** What such a call costs, in millionths of a dollar. */
-const costOf = ({ body }: Request): number => (isJudge(body) ? 3_600 : 180);
+const costOf = ({ body }: Request): number => (body.model === "claude-sonnet-5-5" ? 3_600 : 180);
 
 /** A Claude that waits with its answer while `isSlow`, until `release` is called. */
 function slowClaude() {
