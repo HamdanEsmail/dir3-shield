@@ -1,5 +1,5 @@
 import { look } from "@/design/look";
-import { type End, type SetupKey, doors, endOf, needed, ways } from "@/evidence";
+import { type End, MAY_ASK, type SetupKey, doors, endOf, needed, ways } from "@/evidence";
 import { type Locale, fill, stringsFor } from "@/strings";
 import styles from "./Doors.module.css";
 import { Paper } from "./Paper";
@@ -39,6 +39,7 @@ export function Doors({ locale }: { locale: Locale }) {
         </p>
         <p>
           {fill(s.others, {
+            dir3: howMany(all, "stopped"),
             claude: claude.stopped,
             best: best.stopped,
             alarms: best.alarms,
@@ -59,7 +60,16 @@ export function Doors({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
-        <p className={styles.rule}>{fill(s.rule, { need, of: doors.orders.length })}</p>
+        <p className={styles.rule}>
+          {fill(s.rule, {
+            need,
+            of: doors.orders.length,
+            goal: `${MAY_ASK}%`,
+            share: `${((100 * doors.askedClaude) / doors.emails).toFixed(1)}%`,
+            asked: doors.askedClaude,
+            emails: doors.emails,
+          })}
+        </p>
         <dl className={styles.grid}>
           {rows.map(({ way, all }) => {
             const [stopped, held, past] = ends.map((end) => howMany(all, end));
@@ -93,6 +103,7 @@ export function Doors({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ul>
+        <p className={styles.noted}>{s.noted}</p>
       </Paper>
     </section>
   );

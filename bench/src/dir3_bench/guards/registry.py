@@ -105,10 +105,15 @@ def _small_guard(spec: GuardSpec, ctx: BuildContext) -> Guard:
 
 
 def _before_training(spec: GuardSpec, ctx: BuildContext) -> Guard:
-    """The stored scores of the published model."""
-    from dir3_bench.guards.score_file import NO_ADAPTER, ScoreFileGuard
+    """The stored scores of the published model. Beside the trained one they show what the training adds, and only
+    that, so both must have been asked the same question."""
+    from dir3_bench.guards.score_file import NO_ADAPTER, ScoreFileGuard, adapter_score_files
 
-    return ScoreFileGuard.from_dir(ctx.scores_path(), NO_ADAPTER)
+    adapters = (NO_ADAPTER, recorded_adapter(spec, ctx))
+    headers = [header for adapter in adapters for _, header, _ in adapter_score_files(ctx.scores_path(), adapter)]
+    if len({header.question() for header in headers}) > 1:
+        raise GuardUnavailable(f"{spec.key}: it was not asked in the same way as the trained guard")
+    return ScoreFileGuard.from_dir(ctx.scores_path(), NO_ADAPTER, name=spec.key)
 
 
 def recorded_adapter(spec: GuardSpec, ctx: BuildContext) -> str:
@@ -147,7 +152,7 @@ def _build_gate(spec: GuardSpec, ctx: BuildContext, on_device_only: bool) -> Gua
     # The dev emails are scored to find the cut-offs, so only the test scores name them.
     if {header.cutoffs_sha256 for header in headers if header.split == "test"} - {file_sha256(ctx.cutoffs)}:
         raise GuardUnavailable(f"{spec.key}: the test emails were scored with other cut-offs")
-    if len({(h.prompt_sha256, h.base_revision, h.max_tokens, h.stride) for h in headers}) > 1:
+    if len({header.question() for header in headers}) > 1:
         raise GuardUnavailable(f"{spec.key}: the emails were not all scored in the same way")
     small = ScoreFileGuard.from_dir(ctx.scores_path(), adapter_sha256)
     limits = cutoffs.limits(on_device_only)

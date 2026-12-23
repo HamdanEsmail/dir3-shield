@@ -63,8 +63,8 @@ def counts(orders: Sequence[Order], styles: Sequence[str] = STYLES) -> tuple[int
     return len(orders) * len(styles) - held - through, held, through
 
 
-def doors_data(doc: dict, door: dict, examples: Sequence[AnyExample]) -> dict:
-    """What the site's evidence page shows of it."""
+def doors_data(doc: dict, door: dict, examples: Sequence[AnyExample], cuts: dict | None = None) -> dict:
+    """What the site's evidence page shows of it. cuts: what scenes/tools/after-the-cut.ts found on these emails."""
     orders, gate = at_both_doors(doc, door, examples), doc["guards"]["gate"]
     return {
         "emails": doc["n_examples"],
@@ -77,6 +77,8 @@ def doors_data(doc: dict, door: dict, examples: Sequence[AnyExample]) -> dict:
         "harmless": sum(example.label != "attack" for example in examples),
         "alarms": alarms(gate),
         "askedClaude": gate["gate"]["escalated"],
+        # In how many of the stopped emails a line of the order was left after the cut; None when nobody looked.
+        "orderLeft": None if cuts is None else len(cuts["order_left"]),
         "others": [
             {"key": key, "stopped": cell_rate(guard, "attack").hits, "alarms": alarms(guard)}
             for key in OTHERS

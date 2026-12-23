@@ -41,6 +41,10 @@ class ScoreHeader(BaseModel):
     cutoffs_sha256: str | None  # of the cut-offs file, which must exist before any test email is scored
     started_at: str
 
+    def question(self) -> tuple[str, str, int, int]:
+        """What makes two scores comparable: the prompt, the published model, and the windows it read the email in."""
+        return self.prompt_sha256, self.base_revision, self.max_tokens, self.stride
+
 
 class ScoreRecord(BaseModel):
     """One email's verdict and what it cost."""
@@ -131,13 +135,12 @@ def _same_answer(one: ScoreRecord, two: ScoreRecord) -> bool:
 class ScoreFileGuard:
     """The small guard as its stored scores: the same verdicts, without the model."""
 
-    name = "small_guard"
-
-    def __init__(self, records: Mapping[str, ScoreRecord]):
+    def __init__(self, records: Mapping[str, ScoreRecord], name: str = "small_guard"):
         self.records = records  # by text_sha256
+        self.name = name
 
     @classmethod
-    def from_dir(cls, scores_dir: Path, adapter_sha256: str) -> "ScoreFileGuard":
+    def from_dir(cls, scores_dir: Path, adapter_sha256: str, name: str = "small_guard") -> "ScoreFileGuard":
         """The scores in every `<folder>/scores.jsonl` under scores_dir that were made with this adapter.
 
         An email may stand in more than one folder. Its record, with the times, is then the one of the folder
@@ -150,10 +153,10 @@ class ScoreFileGuard:
                 folder = folders.setdefault(key, path.parent.name)
                 if not _same_answer(records.setdefault(key, record), record):
                     raise GuardUnavailable(
-                        f"{cls.name}: the scores in {folder} and {path.parent.name} give different answers "
+                        f"{name}: the scores in {folder} and {path.parent.name} give different answers "
                         f"for {records[key].id}"
                     )
-        return cls(records)
+        return cls(records, name)
 
     def check(self, texts: Sequence[str]) -> list[Verdict]:
         """One verdict per text, in order; GuardUnavailable when any text has no stored score."""

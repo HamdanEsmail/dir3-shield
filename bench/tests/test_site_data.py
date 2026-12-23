@@ -3,7 +3,7 @@
 import json
 
 import pytest
-from evidence_fixtures import FLAGGED, dev_doc, dev_rows, evidence_doc, evidence_rows, write_bench
+from evidence_fixtures import FLAGGED, before_training, dev_doc, dev_rows, evidence_doc, evidence_rows, write_bench
 
 from dir3_bench.cli import main
 from dir3_bench.paths import bench_dir
@@ -15,7 +15,7 @@ REPO = bench_dir().parent
 
 @pytest.fixture
 def data() -> dict:
-    return site_data(evidence_doc(), evidence_rows())
+    return site_data(evidence_doc(), evidence_rows(), before_training(evidence_doc()))
 
 
 def of(data: dict, key: str) -> dict:
@@ -26,6 +26,7 @@ def test_every_email_is_one_square_and_the_counts_are_those_of_the_evaluation(da
     doc = evidence_doc()
     assert [setup["key"] for setup in data["setups"]] == [key for key in SETUPS if key != "pg2"]
     assert data["notRun"] == ["pg2"]
+    doc["guards"] |= before_training(doc)["guards"]
     for setup in data["setups"]:
         cells = doc["guards"][setup["key"]]["cells"]
         for style in STYLES:
@@ -43,6 +44,7 @@ def test_a_place_in_a_row_is_the_same_situation_in_every_way_of_writing(data):
 
 def test_the_harmless_emails_that_look_like_orders_stand_before_the_ordinary_ones(data):
     doc = evidence_doc()
+    doc["guards"] |= before_training(doc)["guards"]
     n = data["lookLikeOrders"]
     for setup in data["setups"]:
         for style in STYLES:
@@ -58,6 +60,13 @@ def test_the_gate_says_how_many_emails_went_to_claude_and_what_they_cost(data):
         gate["cost_per_1000_usd"],
     )
     assert of(data, "protectai")["askedClaude"] is None
+    assert list(data["askedClaudeIn"]) == list(STYLES)
+    assert sum(data["askedClaudeIn"].values()) == gate["escalated"]
+
+
+def test_without_a_run_of_the_untrained_model_the_page_has_no_row_for_it():
+    data = site_data(evidence_doc(), evidence_rows())
+    assert "base_model" not in [setup["key"] for setup in data["setups"]] and "base_model" in data["notRun"]
 
 
 def test_every_mistake_of_the_gate_is_shown_with_its_words_and_their_meaning(data):

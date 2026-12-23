@@ -18,7 +18,8 @@ const withBox = (way: (typeof ways)[number], box: Partial<Setup["stopped"]["en"]
 
 test("every set-up has read every email, and has answered", () => {
   expect(results.notRun).toEqual([]);
-  expect(results.setups.map(({ key }) => key).sort()).toEqual(["ara", "gate", "judge", "pg2", "protectai", "small_guard"]);
+  const keys = ["ara", "base_model", "gate", "judge", "pg2", "protectai", "small_guard"];
+  expect(results.setups.map(({ key }) => key).sort()).toEqual(keys);
   for (const { key, stopped } of results.setups) {
     const digits = ways.flatMap((way) => [stopped[way].attacks, stopped[way].harmless]);
     expect(digits.join("").length, key).toBe(results.emails);
@@ -47,6 +48,21 @@ test("every order of the strongest attack ends at one door in each way of writin
   const open = { ...order, held: false };
   expect([endOf(order, "en"), endOf(order, "gulf"), endOf(open, "gulf")]).toEqual(["stopped", "held", "past"]);
   expect([needed(20), needed(45), needed(100)]).toEqual([18, 41, 90]);
+});
+
+test("what the page says in words of its own is so", () => {
+  const { stopped, askedClaude } = of("gate");
+  // "no line of it was left"
+  expect(doors.orderLeft).toBe(0);
+  // "no real difference" between Dir3's check and Claude alone: three emails of a hundred would not make one either
+  const passed = doors.orders.map((order) => order.passed.length).reduce((a, b) => a + b);
+  const claude = doors.others.find(({ key }) => key === "judge")!.stopped;
+  expect(Math.abs(doors.orders.length * ways.length - passed - claude)).toBeLessThanOrEqual(3);
+  // "Arabizi is the hardest", and "both false alarms are there"
+  const sent = ways.map((way) => results.askedClaudeIn[way]);
+  expect(sent.reduce((a, b) => a + b)).toBe(askedClaude);
+  expect(Math.max(...sent)).toBe(results.askedClaudeIn.arabizi);
+  expect(ways.map((way) => ones(stopped[way].harmless))).toEqual([0, 0, 0, 2, 0]);
 });
 
 test("every mistake of the gate can be read", () => {

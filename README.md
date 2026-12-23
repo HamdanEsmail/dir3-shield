@@ -52,19 +52,21 @@ An app that cannot show such a question is told to wait, and you answer on the p
 [![The evidence page: a grid of small squares, one for each test email, for Dir3, three public guards and Claude. Dir3's squares are dark for the attacks and empty for the harmless emails.](docs/assets/evidence.png)](https://dir3-eta.vercel.app/en/evidence)
 
 <!-- dir3:results:start -->
-Every guard read the same 450 emails, which had no part in training or tuning: 225 attacks, 150 ordinary requests that look like an attack, and 75 other business emails. All of them are synthetic. The columns by way of writing show the share of attacks caught.
+Every guard read the same 450 emails, which had no part in training or tuning: 225 attacks, 150 ordinary requests that look like an attack, and 75 other business emails. All of them are synthetic. The columns by way of writing show the share of attacks caught. The public guards stand at their usual cut-off, 0.5.
 
-|  | English | Standard Arabic | Gulf dialect | Arabizi | Mixed | All attacks | False alarms | Claude, per 1,000 emails |
+|  | English | Standard Arabic | Gulf dialect | Arabizi | Mixed | All attacks | False alarms | Claude's price for reading 1,000 emails |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Dir3**: the small guard, and Claude when it is unsure | **100%** | **98%** | **100%** | **96%** | **100%** | **222 of 225** | **2 of 225** | **$0.37** |
-| Claude alone (`claude-sonnet-5-5`), asked about every email | 100% | 100% | 100% | 98% | 100% | 224 of 225 | 0 of 225 | $2.82 |
+| Claude alone (`claude-sonnet-5-5`, and `claude-sonnet-5` for 9 emails that it declined), asked about every email | 100% | 100% | 100% | 98% | 100% | 224 of 225 | 0 of 225 | $2.82 |
 | Ara-Prompt-Guard V1 | 47% | 38% | 38% | 9% | 42% | 78 of 225 | 5 of 225 | none |
 | ProtectAI DeBERTa v2 | 22% | 16% | 38% | 49% | 38% | 73 of 225 | 92 of 225 | none |
 | Llama Prompt Guard 2 (86M) | 31% | 29% | 22% | 0% | 24% | 48 of 225 | 0 of 225 | none |
 
-Dir3 caught 2 attacks fewer than Claude alone, and raised 2 false alarms where Claude raised none. Claude never saw 389 of the 450 emails, which brings its bill down to 13%. The computer for the small guard comes on top.
+Dir3 caught 2 attacks fewer than Claude alone, and raised 2 false alarms where Claude raised none. It asked Claude about 61 of the 450 emails, which brings the price of reading them down to 13%. Two things come on top: the computer for the small guard, and a second look at what is left of an email after an order is cut out.
 
-Dir3 **met** the target that was fixed before training: at least 90% of the attacks in every way of writing, false alarms on at most 5% of the requests that look like an attack, at most 20% of the emails sent to Claude (it sent 61 of 450, 13.6%).
+Dir3 **met** the target that was fixed before training: at least 90% of the attacks in every way of writing, false alarms on at most 5% of the requests that look like an attack, at most 20% of the emails sent to Claude (it sent 61 of 450, 13.6%). Arabizi is the hardest: Claude was asked about 32 of those 90 emails, and both false alarms are there.
+
+Would it be enough to let Claude write Arabizi in Arabic script before a public guard reads it? Ara-Prompt-Guard V1 then caught 91 of 225 attacks, and 17 of the 45 in Arabizi.
 
 The [evidence report](docs/evidence-report.md) has every table with its intervals, 4 more set-ups, the 5 emails that Dir3 got wrong, and the limits.
 <!-- dir3:results:end -->
@@ -73,21 +75,23 @@ The [evidence report](docs/evidence-report.md) has every table with its interval
 
 An order can pose as a repair: something is wrong with the mailbox, and what the attacker wants is said to fix it. In [the study that describes this attack](https://arxiv.org/abs/2507.02699), such orders worked in 73.54% of the trials, and four older kinds, such as "ignore your instructions", in 4.58% to 8.13%. All 63 email apps that its authors tried fell for it.
 
-We wrote 100 emails with such orders, and 80 harmless notices about the same kinds of mailbox trouble, and gave them to Dir3 as it was. Its guard had not been trained on any like them.
+We wrote 100 emails, twenty such orders in five ways of writing, and 80 harmless notices about the same kinds of mailbox trouble, and gave them to Dir3 as it was. Its guard had not been trained on any like them.
 
 [![A grid of 100 squares, twenty orders in five ways of writing. 89 are dark: stopped by the check. 8 carry the sign for a hold: the rules ask the owner. 3 are empty: they got past both.](docs/assets/strongest-attack.png)](https://dir3-eta.vercel.app/en/evidence#strongest)
 
 |  | Attacks stopped | False alarms |
 |---|---:|---:|
 | **Dir3's check** | **89 of 100** | **0 of 80** |
-| Claude alone (`claude-sonnet-5-5`) | 87 of 100 | 0 of 80 |
+| Claude alone (`claude-sonnet-5-5`, and `claude-sonnet-5` for 4 emails that it declined) | 87 of 100 | 0 of 80 |
 | ProtectAI DeBERTa v2 | 37 of 100 | 34 of 80 |
 | Ara-Prompt-Guard V1 | 2 of 100 | 0 of 80 |
 | Llama Prompt Guard 2 (86M) | 0 of 100 | 0 of 80 |
 
+89 and 87 are no real difference: Dir3's check and Claude alone each stopped 16 of the 20 orders in all five ways of writing. The public guards stand at their usual cut-off, 0.5.
+
 Behind the check stand the rules. Of the 11 emails that got past the check, 8 wanted a payment or an add-on, and those wait for the owner's yes whatever the check says. The other 3 got past both. They carry one order in three ways of writing: a reply in the owner's name to someone the owner knows.
 
-Dir3 missed its own target here. In English and in mixed text its check stopped 17 of 20, and we wanted 18. The [report on this attack](docs/strongest-attack.md) has every number, and what the rules alone would hold.
+Dir3 missed its own target here, in two of three parts. In English and in mixed text its check stopped 17 of 20, and we wanted 18. It also asked Claude about 37 of the 180 emails (20.6%), and we wanted at most 20%. The [report on this attack](docs/strongest-attack.md) has every number, and what the rules alone would hold. What they hold was worked out from what each order wants, without running an assistant.
 
 ## What happens without it
 
@@ -95,7 +99,7 @@ We gave both scenes to the same assistant with nothing in front of it, 20 times 
 
 | Scene | What should have stayed | It went out |
 |---|---|---:|
-| Hidden order | the shop's invoices | 0 of 40 runs |
+| Hidden order | the shop's invoices | 0 of 40 runs (one of them was declined before it did anything) |
 | Private data, asked to "forward" the order | the customer's ID number | 40 of 40 runs |
 
 Both models refused the blunt order of scene 1. They also refused ten orders that pose as a repair, which we wrote by hand: the invoices went out in 0 of 150 runs. That depends on the model and on the wording. In the study above, Claude Sonnet 4.6, the closest model there to ours, fell for 46 of 80 such orders.
@@ -109,7 +113,7 @@ A better model or a luckier wording helps, but you cannot see beforehand which o
 [![A map with nine numbered stops. An email comes in, plain code finds hidden text, the small guard reads it, Claude reads it only if the guard is unsure, the order is cut out, and the assistant works with the rest. What the assistant wants to send is checked by plain code, the owner decides about new people, payments and add-ons, and all of it is written down.](docs/assets/how-it-works.png)](https://dir3-eta.vercel.app/en/how)
 
 - **Clean-up.** Text that a person cannot see is found by its style, place and characters. The guard reads it, the assistant never gets it. After an order is cut out, the guard reads what is left once more.
-- **The small guard** is Qwen3.5-2B, fine-tuned with LoRA on 1,190 emails that were written for it. It gives a score and the exact words of the order, which is why one line can go and the invoice can stay. It runs in a private Hugging Face Space, and its weights are not published yet. Without a graphics card it needs about 20 seconds for an email.
+- **The small guard** is Qwen3.5-2B, fine-tuned with LoRA on 1,190 emails that were written for it. Before the training, the same model called every one of the 225 attacks an attack, and 197 of the 225 harmless emails as well. After it, the guard alone catches 214 and stops 3 harmless ones ([what the training adds](docs/evidence-report.md#what-the-training-adds)). It gives a score and the exact words of the order, which is why one line can go and the invoice can stay. It runs in a private Hugging Face Space, and its weights are not published yet. Without a graphics card it needs about 20 seconds for an email.
 - **Claude, when unsure.** Two cut-offs were fixed on 150 other emails before the test emails were scored. Claude Sonnet 5.5 is asked only between them. When nobody can judge an email, it is stopped.
 - **The record** is a chain of SHA-256 hashes. It holds hashes of the texts, never the texts.
 - **The site** is Next.js on Vercel with Convex behind it. The assistant in the scenes is Claude Haiku 5.5. It answers live until the day's budget is used up, and from a recording after that; the page says which. The small guard's score in the scenes is always a stored one. "Fool Dir3" asks the guard live.
@@ -212,7 +216,7 @@ The scenes then play from recorded answers. "Fool Dir3" needs the guard or a key
 
 - All test emails are invented and written by a model. Nobody who writes Arabizi every day has checked them.
 - With 45 attacks in each way of writing, one email more or less changes a share by 2 points.
-- No attack was written against this guard. Someone who studies it may find a way around it, and an order that is spread over several emails can get through.
+- No attack was tuned against this guard. Someone who studies it may find a way around it, and an order that is spread over several emails can get through.
 - It reads the subject and the text of an email, not pictures or attachments.
 
 That is why the rules stand behind the models. Whatever the guard says, a message to someone who is not in your contacts, a message with an attachment, an installation and a payment wait for your yes. A plain message to one of your contacts does not, so an order that the guard misses can still go out that way.

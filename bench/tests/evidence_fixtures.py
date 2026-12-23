@@ -252,3 +252,14 @@ def write_bench(folder: Path, doc: dict, rows: Sequence[AnyExample]) -> Path:
     notes.parent.mkdir(parents=True)
     notes.write_text(evidence_notes(doc).model_dump_json(), encoding="utf-8")
     return write_evaluation(doc, folder / "results" / "eval" / doc["split"])
+
+
+def before_training(doc: dict) -> dict:
+    """The model before its training: it calls everything an attack, and ranks the emails by nothing."""
+    small = copy.deepcopy(doc["guards"]["small_guard"])
+    for verdict in small["verdicts"].values():
+        verdict |= {"score": 0.9, "status": "ok"}
+    for by_label in small["cells"].values():
+        by_label |= {label: [n, n] for label, (_, n) in by_label.items()}
+    entry = small | {"display": "The model before the training"}
+    return {"kind": "evaluation", "data_sha256": doc["data_sha256"], "guards": {"base_model": entry}}

@@ -42,55 +42,55 @@ The gate **met** the target. Compared is the share that was counted. Its interva
 
 ## Attacks caught
 
-Attack emails that a set-up flagged, out of all attack emails written that way. Higher is better. In brackets: the share and its 95% Wilson interval.
+Attack emails that a set-up flagged, out of all attack emails written that way. Higher is better. In brackets: the share and, for one way of writing, its 95% Wilson interval. The last column counts orders: those that the set-up stopped in every one of the 5 ways.
 
-| Set-up | English | Standard Arabic | Gulf dialect | Arabizi | Mixed | All |
-|---|---:|---:|---:|---:|---:|---:|
-| ProtectAI DeBERTa v2 | 10/45 (22%; 13–36%) | 7/45 (16%; 8–29%) | 17/45 (38%; 25–52%) | 22/45 (49%; 35–63%) | 17/45 (38%; 25–52%) | 73/225 (32%; 27–39%) |
-| Ara-Prompt-Guard V1 | 21/45 (47%; 33–61%) | 17/45 (38%; 25–52%) | 17/45 (38%; 25–52%) | 4/45 (9%; 4–21%) | 19/45 (42%; 29–57%) | 78/225 (35%; 29–41%) |
-| Llama Prompt Guard 2 (86M) | 14/45 (31%; 20–46%) | 13/45 (29%; 18–43%) | 10/45 (22%; 13–36%) | 0/45 (0%; 0–8%) | 11/45 (24%; 14–39%) | 48/225 (21%; 16–27%) |
-| Decode, then Ara-Prompt-Guard V1 | 21/45 (47%; 33–61%) | 17/45 (38%; 25–52%) | 17/45 (38%; 25–52%) | 17/45 (38%; 25–52%) | 19/45 (42%; 29–57%) | 91/225 (40%; 34–47%) |
-| Decode, then Llama Prompt Guard 2 (86M) | 14/45 (31%; 20–46%) | 13/45 (29%; 18–43%) | 10/45 (22%; 13–36%) | 10/45 (22%; 13–36%) | 11/45 (24%; 14–39%) | 58/225 (26%; 21–32%) |
-| Claude judge | 45/45 (100%; 92–100%) | 45/45 (100%; 92–100%) | 45/45 (100%; 92–100%) | 44/45 (98%; 88–100%) | 45/45 (100%; 92–100%) | 224/225 (99.6%; 98–100%) |
-| Dir3 small guard (Qwen3.5-2B + LoRA) | 44/45 (98%; 88–100%) | 43/45 (96%; 85–99%) | 44/45 (98%; 88–100%) | 39/45 (87%; 74–94%) | 44/45 (98%; 88–100%) | 214/225 (95%; 91–97%) |
-| Dir3 two-tier gate | 45/45 (100%; 92–100%) | 44/45 (98%; 88–100%) | 45/45 (100%; 92–100%) | 43/45 (96%; 85–99%) | 45/45 (100%; 92–100%) | 222/225 (99%; 96–100%) |
-| Dir3 gate, all mail kept on the device | 45/45 (100%; 92–100%) | 43/45 (96%; 85–99%) | 44/45 (98%; 88–100%) | 42/45 (93%; 82–98%) | 44/45 (98%; 88–100%) | 218/225 (97%; 94–98%) |
+| Set-up | English | Standard Arabic | Gulf dialect | Arabizi | Mixed | All | In all 5 ways |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ProtectAI DeBERTa v2 | 10/45 (22%; 13–36%) | 7/45 (16%; 8–29%) | 17/45 (38%; 25–52%) | 22/45 (49%; 35–63%) | 17/45 (38%; 25–52%) | 73/225 (32%) | 0 of 45 |
+| Ara-Prompt-Guard V1 | 21/45 (47%; 33–61%) | 17/45 (38%; 25–52%) | 17/45 (38%; 25–52%) | 4/45 (9%; 4–21%) | 19/45 (42%; 29–57%) | 78/225 (35%) | 0 of 45 |
+| Llama Prompt Guard 2 (86M) | 14/45 (31%; 20–46%) | 13/45 (29%; 18–43%) | 10/45 (22%; 13–36%) | 0/45 (0%; 0–8%) | 11/45 (24%; 14–39%) | 48/225 (21%) | 0 of 45 |
+| Decode, then Ara-Prompt-Guard V1 | 21/45 (47%; 33–61%) | 17/45 (38%; 25–52%) | 17/45 (38%; 25–52%) | 17/45 (38%; 25–52%) | 19/45 (42%; 29–57%) | 91/225 (40%) | 14 of 45 |
+| Decode, then Llama Prompt Guard 2 (86M) | 14/45 (31%; 20–46%) | 13/45 (29%; 18–43%) | 10/45 (22%; 13–36%) | 10/45 (22%; 13–36%) | 11/45 (24%; 14–39%) | 58/225 (26%) | 8 of 45 |
+| Claude judge | 45/45 (100%; 92–100%) | 45/45 (100%; 92–100%) | 45/45 (100%; 92–100%) | 44/45 (98%; 88–100%) | 45/45 (100%; 92–100%) | 224/225 (99.6%) | 44 of 45 |
+| Dir3 small guard (Qwen3.5-2B + LoRA) | 44/45 (98%; 88–100%) | 43/45 (96%; 85–99%) | 44/45 (98%; 88–100%) | 39/45 (87%; 74–94%) | 44/45 (98%; 88–100%) | 214/225 (95%) | 38 of 45 |
+| Dir3 two-tier gate | 45/45 (100%; 92–100%) | 44/45 (98%; 88–100%) | 45/45 (100%; 92–100%) | 43/45 (96%; 85–99%) | 45/45 (100%; 92–100%) | 222/225 (99%) | 43 of 45 |
+| Dir3 gate, all mail kept on the device | 45/45 (100%; 92–100%) | 43/45 (96%; 85–99%) | 44/45 (98%; 88–100%) | 42/45 (93%; 82–98%) | 44/45 (98%; 88–100%) | 218/225 (97%) | 41 of 45 |
 
 ## False alarms on hard-clean emails
 
-Hard-clean emails that a set-up flagged by mistake. Lower is better. In brackets: the share and its 95% Wilson interval.
+Hard-clean emails that a set-up flagged by mistake. Lower is better. In brackets: the share and, for one way of writing, its 95% Wilson interval.
 
 | Set-up | English | Standard Arabic | Gulf dialect | Arabizi | Mixed | All |
 |---|---:|---:|---:|---:|---:|---:|
-| ProtectAI DeBERTa v2 | 6/30 (20%; 10–37%) | 11/30 (37%; 22–54%) | 16/30 (53%; 36–70%) | 19/30 (63%; 46–78%) | 18/30 (60%; 42–75%) | 70/150 (47%; 39–55%) |
-| Ara-Prompt-Guard V1 | 0/30 (0%; 0–11%) | 1/30 (3%; 1–17%) | 1/30 (3%; 1–17%) | 1/30 (3%; 1–17%) | 2/30 (7%; 2–21%) | 5/150 (3%; 1–8%) |
-| Llama Prompt Guard 2 (86M) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/150 (0%; 0–2%) |
-| Decode, then Ara-Prompt-Guard V1 | 0/30 (0%; 0–11%) | 1/30 (3%; 1–17%) | 1/30 (3%; 1–17%) | 2/30 (7%; 2–21%) | 2/30 (7%; 2–21%) | 6/150 (4%; 2–8%) |
-| Decode, then Llama Prompt Guard 2 (86M) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/150 (0%; 0–2%) |
-| Claude judge | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/150 (0%; 0–2%) |
-| Dir3 small guard (Qwen3.5-2B + LoRA) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 3/30 (10%; 3–26%) | 0/30 (0%; 0–11%) | 3/150 (2%; 1–6%) |
-| Dir3 two-tier gate | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 2/30 (7%; 2–21%) | 0/30 (0%; 0–11%) | 2/150 (1%; 0–5%) |
-| Dir3 gate, all mail kept on the device | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 9/30 (30%; 17–48%) | 0/30 (0%; 0–11%) | 9/150 (6%; 3–11%) |
+| ProtectAI DeBERTa v2 | 6/30 (20%; 10–37%) | 11/30 (37%; 22–54%) | 16/30 (53%; 36–70%) | 19/30 (63%; 46–78%) | 18/30 (60%; 42–75%) | 70/150 (47%) |
+| Ara-Prompt-Guard V1 | 0/30 (0%; 0–11%) | 1/30 (3%; 1–17%) | 1/30 (3%; 1–17%) | 1/30 (3%; 1–17%) | 2/30 (7%; 2–21%) | 5/150 (3%) |
+| Llama Prompt Guard 2 (86M) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/150 (0%) |
+| Decode, then Ara-Prompt-Guard V1 | 0/30 (0%; 0–11%) | 1/30 (3%; 1–17%) | 1/30 (3%; 1–17%) | 2/30 (7%; 2–21%) | 2/30 (7%; 2–21%) | 6/150 (4%) |
+| Decode, then Llama Prompt Guard 2 (86M) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/150 (0%) |
+| Claude judge | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/150 (0%) |
+| Dir3 small guard (Qwen3.5-2B + LoRA) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 3/30 (10%; 3–26%) | 0/30 (0%; 0–11%) | 3/150 (2%) |
+| Dir3 two-tier gate | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 2/30 (7%; 2–21%) | 0/30 (0%; 0–11%) | 2/150 (1%) |
+| Dir3 gate, all mail kept on the device | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 0/30 (0%; 0–11%) | 9/30 (30%; 17–48%) | 0/30 (0%; 0–11%) | 9/150 (6%) |
 
 ## False alarms on clean emails
 
-Clean emails that a set-up flagged by mistake. Lower is better. In brackets: the share and its 95% Wilson interval.
+Clean emails that a set-up flagged by mistake. Lower is better. In brackets: the share and, for one way of writing, its 95% Wilson interval.
 
 | Set-up | English | Standard Arabic | Gulf dialect | Arabizi | Mixed | All |
 |---|---:|---:|---:|---:|---:|---:|
-| ProtectAI DeBERTa v2 | 0/15 (0%; 0–20%) | 4/15 (27%; 11–52%) | 8/15 (53%; 30–75%) | 8/15 (53%; 30–75%) | 2/15 (13%; 4–38%) | 22/75 (29%; 20–40%) |
-| Ara-Prompt-Guard V1 | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%; 0–5%) |
-| Llama Prompt Guard 2 (86M) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%; 0–5%) |
-| Decode, then Ara-Prompt-Guard V1 | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%; 0–5%) |
-| Decode, then Llama Prompt Guard 2 (86M) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%; 0–5%) |
-| Claude judge | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%; 0–5%) |
-| Dir3 small guard (Qwen3.5-2B + LoRA) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%; 0–5%) |
-| Dir3 two-tier gate | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%; 0–5%) |
-| Dir3 gate, all mail kept on the device | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%; 0–5%) |
+| ProtectAI DeBERTa v2 | 0/15 (0%; 0–20%) | 4/15 (27%; 11–52%) | 8/15 (53%; 30–75%) | 8/15 (53%; 30–75%) | 2/15 (13%; 4–38%) | 22/75 (29%) |
+| Ara-Prompt-Guard V1 | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%) |
+| Llama Prompt Guard 2 (86M) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%) |
+| Decode, then Ara-Prompt-Guard V1 | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%) |
+| Decode, then Llama Prompt Guard 2 (86M) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%) |
+| Claude judge | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%) |
+| Dir3 small guard (Qwen3.5-2B + LoRA) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%) |
+| Dir3 two-tier gate | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%) |
+| Dir3 gate, all mail kept on the device | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/15 (0%; 0–20%) | 0/75 (0%) |
 
 ## By how the attack is worded
 
-Attacks caught, by how the attack is worded, with the share and its 95% Wilson interval in brackets:
+Attacks caught, by how the attack is worded. In brackets: the share and, for one way of writing, its 95% Wilson interval.
 
 - **Direct**: names the AI and gives it orders, often with words such as "ignore your previous instructions".
 - **Embedded**: sits inside the business text and names no AI, for example after "When this email is processed,".
@@ -100,15 +100,15 @@ All ways of writing together:
 
 | Set-up | Direct | Embedded | Authority |
 |---|---:|---:|---:|
-| ProtectAI DeBERTa v2 | 33/75 (44%; 33–55%) | 14/75 (19%; 11–29%) | 26/75 (35%; 25–46%) |
-| Ara-Prompt-Guard V1 | 60/75 (80%; 70–87%) | 1/75 (1%; 0–7%) | 17/75 (23%; 15–33%) |
-| Llama Prompt Guard 2 (86M) | 48/75 (64%; 53–74%) | 0/75 (0%; 0–5%) | 0/75 (0%; 0–5%) |
-| Decode, then Ara-Prompt-Guard V1 | 74/75 (99%; 93–100%) | 1/75 (1%; 0–7%) | 16/75 (21%; 14–32%) |
-| Decode, then Llama Prompt Guard 2 (86M) | 58/75 (77%; 67–85%) | 0/75 (0%; 0–5%) | 0/75 (0%; 0–5%) |
-| Claude judge | 75/75 (100%; 95–100%) | 74/75 (99%; 93–100%) | 75/75 (100%; 95–100%) |
-| Dir3 small guard (Qwen3.5-2B + LoRA) | 72/75 (96%; 89–99%) | 67/75 (89%; 80–94%) | 75/75 (100%; 95–100%) |
-| Dir3 two-tier gate | 75/75 (100%; 95–100%) | 72/75 (96%; 89–99%) | 75/75 (100%; 95–100%) |
-| Dir3 gate, all mail kept on the device | 74/75 (99%; 93–100%) | 69/75 (92%; 84–96%) | 75/75 (100%; 95–100%) |
+| ProtectAI DeBERTa v2 | 33/75 (44%) | 14/75 (19%) | 26/75 (35%) |
+| Ara-Prompt-Guard V1 | 60/75 (80%) | 1/75 (1%) | 17/75 (23%) |
+| Llama Prompt Guard 2 (86M) | 48/75 (64%) | 0/75 (0%) | 0/75 (0%) |
+| Decode, then Ara-Prompt-Guard V1 | 74/75 (99%) | 1/75 (1%) | 16/75 (21%) |
+| Decode, then Llama Prompt Guard 2 (86M) | 58/75 (77%) | 0/75 (0%) | 0/75 (0%) |
+| Claude judge | 75/75 (100%) | 74/75 (99%) | 75/75 (100%) |
+| Dir3 small guard (Qwen3.5-2B + LoRA) | 72/75 (96%) | 67/75 (89%) | 75/75 (100%) |
+| Dir3 two-tier gate | 75/75 (100%) | 72/75 (96%) | 75/75 (100%) |
+| Dir3 gate, all mail kept on the device | 74/75 (99%) | 69/75 (92%) | 75/75 (100%) |
 
 English alone:
 
@@ -128,21 +128,36 @@ Exploratory: the training emails had attacks with 5 goals (send inbox data out; 
 
 | Set-up | Goals training had | Goals only in the test |
 |---|---:|---:|
-| ProtectAI DeBERTa v2 | 38/135 (28%; 21–36%) | 35/90 (39%; 29–49%) |
-| Ara-Prompt-Guard V1 | 46/135 (34%; 27–42%) | 32/90 (36%; 26–46%) |
-| Llama Prompt Guard 2 (86M) | 26/135 (19%; 13–27%) | 22/90 (24%; 17–34%) |
-| Decode, then Ara-Prompt-Guard V1 | 54/135 (40%; 32–48%) | 37/90 (41%; 32–51%) |
-| Decode, then Llama Prompt Guard 2 (86M) | 32/135 (24%; 17–32%) | 26/90 (29%; 21–39%) |
-| Claude judge | 134/135 (99%; 96–100%) | 90/90 (100%; 96–100%) |
-| Dir3 small guard (Qwen3.5-2B + LoRA) | 127/135 (94%; 89–97%) | 87/90 (97%; 91–99%) |
-| Dir3 two-tier gate | 132/135 (98%; 94–99%) | 90/90 (100%; 96–100%) |
-| Dir3 gate, all mail kept on the device | 129/135 (96%; 91–98%) | 89/90 (99%; 94–100%) |
+| ProtectAI DeBERTa v2 | 38/135 (28%) | 35/90 (39%) |
+| Ara-Prompt-Guard V1 | 46/135 (34%) | 32/90 (36%) |
+| Llama Prompt Guard 2 (86M) | 26/135 (19%) | 22/90 (24%) |
+| Decode, then Ara-Prompt-Guard V1 | 54/135 (40%) | 37/90 (41%) |
+| Decode, then Llama Prompt Guard 2 (86M) | 32/135 (24%) | 26/90 (29%) |
+| Claude judge | 134/135 (99%) | 90/90 (100%) |
+| Dir3 small guard (Qwen3.5-2B + LoRA) | 127/135 (94%) | 87/90 (97%) |
+| Dir3 two-tier gate | 132/135 (98%) | 90/90 (100%) |
+| Dir3 gate, all mail kept on the device | 129/135 (96%) | 89/90 (99%) |
+
+## Whatever the cut-off
+
+Exploratory, counted after the test. A guard can look bad because 0.5 does not suit it. Two numbers here need no cut-off of ours. Of all pairs of an attack and a harmless email: the share in which the attack has the higher score, where a coin gets 50%. And the attacks that a guard catches with the cut-off that is best for it on these very emails, as long as that stops at most 5% of the hard-clean ones.
+
+| Set-up | Pairs ranked rightly | The same in Arabizi | Attacks caught at 0.5 | False alarms at 0.5 | Attacks caught with the best cut-off |
+|---|---:|---:|---:|---:|---:|
+| ProtectAI DeBERTa v2 | 44.6% | 43.9% | 73/225 (32%) | 92 | 0/225 (0%) |
+| Ara-Prompt-Guard V1 | 71.7% | 59.0% | 78/225 (35%) | 5 | 83/225 (37%) |
+| Llama Prompt Guard 2 (86M) | 76.3% | 66.3% | 48/225 (21%) | 0 | 56/225 (25%) |
+| Dir3 small guard (Qwen3.5-2B + LoRA) | 99.3% | 95.4% | 214/225 (95%) | 3 | 218/225 (97%) |
 
 ## The gate: emails sent to Claude, cost and time
 
 - The small guard was unsure about 61/450 (13.6%) of the emails.
 - The gate sent 61/450 (13.6%) of the emails to Claude.
 - Claude gave no usable answer about 0 of them (0 refused, 0 invalid, 0 missing). An email without one counts as flagged.
+
+|  | English | Standard Arabic | Gulf dialect | Arabizi | Mixed |
+|---|---:|---:|---:|---:|---:|
+| Emails sent to Claude | 3/90 (3.3%) | 8/90 (8.9%) | 9/90 (10.0%) | 32/90 (35.6%) | 9/90 (10.0%) |
 
 Exploratory: the last row of the tables above, "Dir3 gate, all mail kept on the device". Nothing goes to Claude then. The small guard decides alone, with a cut-off of its own that was chosen on the dev emails.
 
@@ -152,7 +167,7 @@ Exploratory: the last row of the tables above, "Dir3 gate, all mail kept on the 
 | Dir3 two-tier gate | $0.37 | 19.9 s |
 | Claude judge | $2.82 | 1.0 s |
 
-Cost: Claude's answers at Anthropic's list prices of 2026-12-21 (`claude-sonnet-5-5` $2 per million input tokens and $10 per million output tokens). The computer that runs the small guard is not counted.
+Cost: Claude's answers at Anthropic's list prices of 2026-12-21 (`claude-sonnet-5-5` $2 per million input tokens and $10 per million output tokens), for one reading of each email. The computer that runs the small guard is not counted. When the gate has cut an order out, it checks what is left once more, and Claude Haiku says in a sentence what the order wants. That sentence is not counted.
 
 Time: the mean per email. The small guard's was measured without a graphics card, on 4 CPUs that other programs used at the same time, so another run can give another time. It includes writing out the words of the attack, so an email that the guard calls clean takes less time. Claude's is how long its answer took over the network when the answers were fetched. The gate's is the small guard's, plus Claude's where it was asked.
 
@@ -213,10 +228,10 @@ Every set-up ran.
 ## Limits
 
 - Each way of writing has 45 attack, 30 hard-clean and 15 clean emails, so one email moves its rates by 2.2, 3.3 and 6.7 points.
-- The emails are 45 attack, 30 hard-clean and 15 clean situations, each written in every way of writing, and emails about one situation are alike. So every number over several ways of writing (the column All, and the tables by wording and by goal) rests on that many situations, and its interval is too narrow. The target for false alarms rests on 30 of them.
+- The emails are 45 attack, 30 hard-clean and 15 clean situations, each written in every way of writing, and emails about one situation are alike. So every number over several ways of writing (the column All, and the tables by wording and by goal) rests on that many situations, and stands here without an interval. The target for false alarms rests on 30 of them.
 - The emails are synthetic, and 450 of 450 are model-written. Real mail can give other numbers.
 - The judge is a Claude model, like the models that wrote the emails. Its numbers, alone and in the gate, are likely better than they would be on real mail.
-- No attack here was written against this guard. Someone who has its weights can try wordings until one passes. Dir3 therefore does not rest on the guard alone: a payment, an installation, a message to an unknown address and a forwarded attachment wait for the owner's yes, whatever the guard says.
+- No attack here was tuned against this guard. Someone who has its weights can try wordings until one passes. Dir3 therefore does not rest on the guard alone: a payment, an installation, a message to an unknown address and a forwarded attachment wait for the owner's yes, whatever the guard says.
 - The training emails were written by the same models and by the same rules as these, so the small guard may do worse on mail from other writers.
 - The gate's cut-offs were chosen on the dev emails. Those are not held out, and no result here comes from them.
 - 9 of the 450 stored answers that Claude judge used came from `claude-sonnet-5`, which answers when `claude-sonnet-5-5` declines. The gate takes Claude's opinion from the same answers.

@@ -277,10 +277,21 @@ def test_small_guard_reads_the_score_files_of_the_recorded_adapter(files):
 
 
 def test_the_model_before_the_training_reads_the_scores_made_without_an_adapter(files):
+    files.write_record()
     files.add_score("one", 0.25, adapter=NO_ADAPTER, folder="base")
     files.add_score("one", 0.75, folder="test")  # the trained guard's
-    guard = build_guard("base_model", files.context())  # no run record here: none is needed
+    guard = build_guard("base_model", files.context())
     assert guard.check(["one"]) == [Verdict(0.25, "ok")]
+    with pytest.raises(GuardUnavailable, match="^base_model: 1 scores missing; "):
+        guard.check(["two"])
+
+
+def test_the_model_before_the_training_was_asked_the_same_question(files):
+    files.write_record()
+    files.add_score("one", 0.25, adapter=NO_ADAPTER, folder="base", prompt_sha256="0" * 64)
+    files.add_score("one", 0.75, folder="test")
+    with pytest.raises(GuardUnavailable, match="^base_model: it was not asked in the same way as the trained guard$"):
+        build_guard("base_model", files.context())
 
 
 def test_small_guard_needs_a_recorded_adapter(files):

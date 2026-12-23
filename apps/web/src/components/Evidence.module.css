@@ -335,6 +335,7 @@
 
 .slip {
   --stamp-width: 126px;
+  --stamp-name: hidden;
   position: relative;
   padding: 20px 22px 18px;
   background: var(--paper);

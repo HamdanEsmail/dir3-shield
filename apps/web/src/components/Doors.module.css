@@ -156,7 +156,14 @@
 
 .passed {
   margin-top: 6px;
-  padding-bottom: 20px;
+}
+
+.noted {
+  padding: 10px 0 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--soft);
 }
 
 .passed li {

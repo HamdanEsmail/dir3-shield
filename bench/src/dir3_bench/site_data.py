@@ -2,20 +2,23 @@
 and the small guard's score of every email. All of it comes from the evaluation document and the emails it names.
 """
 
+from dir3_bench.after_the_test import BEFORE, sent_by_style
 from dir3_bench.schema import STYLES
 from dir3_bench.schema_v2 import AnyExample, intent_order
 
 # The set-ups in the page's order. One that did not run is left out, and the page says so.
-SETUPS = ("gate", "small_guard", "judge", "protectai", "ara", "pg2")
+SETUPS = ("gate", BEFORE, "small_guard", "judge", "protectai", "ara", "pg2")
 
 
-def site_data(doc: dict, examples: list[AnyExample]) -> dict:
+def site_data(doc: dict, examples: list[AnyExample], before: dict | None = None) -> dict:
     """The page's data. In every way of writing the same place in a row is the same situation, and the harmless emails
-    that look like orders stand before the ordinary ones."""
+    that look like orders stand before the ordinary ones. before: the document of the small guard's model without its
+    training, on the same emails."""
     if doc["split"] != "test":
         raise ValueError(f"the site shows the test results, and this document is about the {doc['split']} emails")
     rows = sorted(examples, key=lambda row: (row.label == "clean", intent_order(row.intent_id)))
-    ran = [key for key in SETUPS if (doc["guards"].get(key) or {}).get("status") == "run"]
+    guards = doc["guards"] | (before["guards"] if before else {})
+    ran = [key for key in SETUPS if (guards.get(key) or {}).get("status") == "run"]
     if "gate" not in ran:
         raise ValueError("the gate did not run")
     return {
@@ -24,8 +27,9 @@ def site_data(doc: dict, examples: list[AnyExample]) -> dict:
         "dataSha256": doc["data_sha256"],
         "cutoffs": {"low": doc["cutoffs"]["low"], "high": doc["cutoffs"]["high"], "onDevice": doc["cutoffs"]["on_device"]},
         "lookLikeOrders": _look_like_orders(rows),
-        "setups": [{"key": key, "stopped": _squares(doc["guards"][key], rows), **_cost(doc["guards"][key])} for key in ran],
+        "setups": [{"key": key, "stopped": _squares(guards[key], rows), **_cost(guards[key])} for key in ran],
         "notRun": [key for key in SETUPS if key not in ran],
+        "askedClaudeIn": {style: rate.hits for style, rate in sent_by_style(doc, rows).items()},
         "wrong": _wrong(doc["guards"]["gate"], rows),
         "scores": _scores(doc["guards"].get("small_guard"), rows),
     }

@@ -16,8 +16,8 @@ import {
   targets,
   ways,
 } from "@/evidence";
-import { useSession } from "@/live/useSession";
 import { type Locale, type Strings, fill, stringsFor } from "@/strings";
+import { repository } from "@/view/repository";
 import { writingOf } from "@/view/writing";
 import { Doors } from "./Doors";
 import styles from "./Evidence.module.css";
@@ -29,7 +29,7 @@ import { Stamp } from "./Stamp";
 type Words = Strings["evidence"];
 
 const published: SetupKey[] = ["protectai", "ara", "pg2"];
-const parts: SetupKey[] = ["small_guard", "judge"];
+const parts: SetupKey[] = ["base_model", "small_guard", "judge"];
 
 const percent = (share: number) => `${(100 * share).toFixed(1)}%`;
 /** Kept together in an Arabic sentence, too, where the sign would change sides. */
@@ -38,7 +38,6 @@ const dollars = (usd: number) => `\u2066$${usd.toFixed(2)}\u2069`;
 /** What Dir3 did with the test emails, beside other guards, and every mistake it made. All numbers come from one file. */
 export function Evidence({ locale }: { locale: Locale }) {
   const s = stringsFor(locale).evidence;
-  const session = useSession();
   const goals = targets(results);
   const rows = (keys: SetupKey[]) => keys.map((key) => setupOf(results, key)!);
   const [gate] = rows(["gate"]);
@@ -48,9 +47,10 @@ export function Evidence({ locale }: { locale: Locale }) {
   const best = Math.max(...rows(published).map((setup) => count(stoppedInAll(setup).attacks)));
   const missed = results.wrong.filter(({ kind }) => kind === "missed");
   const alarms = results.wrong.filter(({ kind }) => kind === "false_alarm");
+  const [here, there] = s.again.text.split("{repository}");
 
   return (
-    <Page session={session} locale={locale}>
+    <Page locale={locale}>
       <div className={styles.top}>
         <div className={styles.words}>
           <h1>{s.title}</h1>
@@ -97,7 +97,7 @@ export function Evidence({ locale }: { locale: Locale }) {
                 <Row key={setup.key} setup={setup} wave={i + 1} words={s} />
               ))}
             </Group>
-            <Group title={s.grid.parts}>
+            <Group title={s.grid.parts} note={s.grid.partsNote}>
               {rows(parts).map((setup, i) => (
                 <Row key={setup.key} setup={setup} wave={i + 4} words={s} />
               ))}
@@ -160,13 +160,24 @@ export function Evidence({ locale }: { locale: Locale }) {
           <h2>{s.limits.title}</h2>
           <ul>
             {s.limits.points.map((point) => (
-              <li key={point}>{fill(point, { attacks: size.attacks, points: (100 / size.attacks).toFixed(1) })}</li>
+              <li key={point}>
+                {fill(point, {
+                  attacks: size.attacks,
+                  points: (100 / size.attacks).toFixed(1),
+                  asked: results.askedClaudeIn.arabizi,
+                  emails: size.attacks + size.harmless,
+                })}
+              </li>
             ))}
           </ul>
         </section>
         <section>
           <h2>{s.again.title}</h2>
-          <p>{s.again.text}</p>
+          <p>
+            {here}
+            {repository ? <a href={`${repository}/blob/main/bench/README.md`}>{s.again.repository}</a> : s.again.repository}
+            {there}
+          </p>
           {[results, doors].map(({ commit, dataSha256 }) => (
             <p key={commit} className={styles.mark}>
               {fill(s.again.mark, { commit: commit.slice(0, 7), data: dataSha256.slice(0, 12) })}

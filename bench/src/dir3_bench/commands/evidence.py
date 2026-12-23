@@ -10,7 +10,7 @@ from dir3_bench.dataset_notes import StaleNotes, notes_for
 from dir3_bench.doors import doors_data
 from dir3_bench.doors_report import render_doors
 from dir3_bench.evidence_chart import chart_spec, drawn_from, render_evidence_chart
-from dir3_bench.evidence_report import CardTime, CutoffsFirst, render_evidence
+from dir3_bench.evidence_report import CardTime, CutoffsFirst, SecondReading, render_evidence
 from dir3_bench.guards.score_file import adapter_score_files, read_score_file
 from dir3_bench.native_check import check_sample, load_verdicts, native_summary
 from dir3_bench.paths import bench_dir
@@ -42,7 +42,8 @@ def _evidence(args: argparse.Namespace) -> int:
             native = native_summary(load_verdicts(native_file), check_sample(examples))
         chart = Path(os.path.relpath(args.chart, args.md.parent)).as_posix()
         order = _cutoffs_first(doc)
-        text = render_evidence(doc, notes, native, examples, chart=chart, order=order, card=_card_time())
+        about = {"before": _before_the_training(doc), "second": _second_reading(doc)}
+        text = render_evidence(doc, notes, native, examples, chart=chart, order=order, card=_card_time(), **about)
         spec = chart_spec(doc, cutoffs_first=order is not None)
         if args.check:
             old = {args.md: args.md.read_text(encoding="utf-8") == text, args.chart: drawn_from(args.chart, spec)}
@@ -95,6 +96,25 @@ def _card_time() -> CardTime | None:
     )
 
 
+def _before_the_training(doc: dict) -> dict | None:
+    """What the small guard's model did with the same emails before its training; None when nobody has asked it."""
+    paths = sorted((bench_dir() / "results" / "eval" / "before_training").glob("*/results.json"))
+    same = [found for path in paths if (found := _read_evaluation(path))["data_sha256"] == doc["data_sha256"]]
+    return same[0] if same else None
+
+
+def _second_reading(doc: dict) -> SecondReading | None:
+    """What is left of the emails that the check stopped. None when that was not measured, or with other cut-offs."""
+    folder = bench_dir() / "results" / "eval" / "rests"
+    if not (folder / "results.json").exists():
+        return None
+    rests = _read_evaluation(folder / "results.json")
+    cuts = [cuts for cuts in json.loads((folder / "cuts.json").read_text("utf-8")) if cuts["emails"] == doc["data_file"]]
+    if not cuts or doc["cutoffs"] is None or rests["cutoffs"]["sha256"] != doc["cutoffs"]["sha256"]:
+        return None
+    return SecondReading(rests, cuts[0])
+
+
 def _read_evaluation(path: Path) -> dict:
     doc = json.loads(path.read_text(encoding="utf-8"))
     if doc.get("kind") != "evaluation":
@@ -113,7 +133,8 @@ def _emails(doc: dict) -> list[AnyExample]:
 def _readme_block(args: argparse.Namespace) -> int:
     """Put the results into the README, or with --check only compare: 1 when they differ. 2: neither could be done."""
     try:
-        block = readme_block(_read_evaluation(args.results), REPORT_LINK)
+        doc = _read_evaluation(args.results)
+        block = readme_block(doc, _emails(doc), REPORT_LINK)
         readme = args.readme.read_text(encoding="utf-8")
         updated = replace_block(readme, block)
     except (OSError, ValueError) as err:
@@ -133,7 +154,8 @@ def _site_data(args: argparse.Namespace) -> int:
     """Write what the site shows of the results, or with --check only compare, like readme-block."""
     try:
         doc = _read_evaluation(args.results)
-        text = json.dumps(site_data(doc, _emails(doc)), ensure_ascii=False, indent=1) + "\n"
+        data = site_data(doc, _emails(doc), before=_before_the_training(doc))
+        text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
         current = args.out.read_text(encoding="utf-8") if args.out.exists() else None
     except (OSError, ValueError) as err:
         print(err)
@@ -157,9 +179,11 @@ def _doors(args: argparse.Namespace) -> int:
         door = json.loads((args.results.parent.parent / "second_door.json").read_text(encoding="utf-8"))
         trials = json.loads((bench_dir().parent / "scenes/recordings/trials.json").read_text(encoding="utf-8"))
         notes = notes_for(bench_dir() / "data" / "notes", doc["data_file"], doc["data_sha256"])
+        before, second = _before_the_training(doc), _second_reading(doc)
+        site = doors_data(doc, door, examples, cuts=second and second.cuts)
         texts = {
-            args.md: render_doors(doc, door, trials, notes, examples),
-            args.site: json.dumps(doors_data(doc, door, examples), ensure_ascii=False, indent=1) + "\n",
+            args.md: render_doors(doc, door, trials, notes, examples, before=before, second=second),
+            args.site: json.dumps(site, ensure_ascii=False, indent=1) + "\n",
         }
         old = {path: path.read_text(encoding="utf-8") if path.exists() else None for path in texts}
     except (OSError, ValueError, StaleNotes) as err:

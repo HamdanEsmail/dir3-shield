@@ -9,7 +9,8 @@ from guard_fixtures import replace_row
 
 from dir3_bench.evidence_report import SECTIONS, CardTime, CutoffsFirst, _at_most, render_evidence
 from dir3_bench.metrics import Rate, target_result
-from dir3_bench.probe import guard_reports
+from dir3_bench.paths import bench_dir
+from dir3_bench.probe import file_sha256, guard_reports
 from dir3_bench.tables import BANNED_WORDS
 
 DISPLAYS = [
@@ -26,6 +27,8 @@ DISPLAYS = [
 SMALL, GATE, DEVICE = DISPLAYS[6:]
 ORDER = CutoffsFirst(chosen_at="2026-12-22T03:00:00Z", scored_from="2026-12-22T04:00:00Z")
 COST_AND_TIME = "The gate: emails sent to Claude, cost and time"
+# The others are there when a second document was given (test_after_the_test.py).
+ALWAYS = [name for name in SECTIONS if name not in ("What the training adds", "After the cut")]
 
 
 @pytest.fixture
@@ -63,7 +66,7 @@ def judge_again(doc: dict) -> dict:
 def test_evidence_sections_in_order(doc):
     text = render(doc, chart="assets/evidence-chart.png")
     assert text.startswith("# Evidence: Dir3's small guard and two-tier gate on held-out emails\n")
-    assert re.findall(r"^## (.+)$", text, re.MULTILINE) == list(SECTIONS)
+    assert re.findall(r"^## (.+)$", text, re.MULTILINE) == ALWAYS
     assert text.index("## Target: met or missed") < text.index("](assets/evidence-chart.png)")
     assert text.index("](assets/evidence-chart.png)") < text.index("## Attacks caught")
     assert "![" not in render(doc)
@@ -100,6 +103,9 @@ def test_evidence_tells_how_the_cutoffs_came_about(doc):
     [procedure] = [part for part in measured.split("\n\n") if part.startswith("The procedure reads")]
     assert "none of Claude's answers" in procedure and "at most 20% of the dev emails in the unsure range" in procedure
     assert "the same distance in log-odds, as far as at most 15% of the dev emails go to Claude" in procedure
+    assert "trained twice" not in measured  # that is the story of another guard than the fixture's
+    doc["cutoffs"]["sha256"] = file_sha256(bench_dir() / "results" / "guard" / "cutoffs_v2.json")
+    measured = section(doc, "What was measured")
     assert "trained twice" in measured and "Changed after looking at the dev emails, and before the test" in measured
     assert "its last two steps: the wider unsure range, and a cut-off of its own for mail that stays" in measured
 
@@ -158,7 +164,7 @@ def test_without_the_gate_there_is_no_target(doc):
     assert "The gate did not run" in section(doc, "Where the gate is still wrong")
     assert f"**{GATE}**: `no cut-offs file`" in section(doc, "Not run")
     del doc["guards"]["gate"], doc["guards"]["gate_device"], doc["guards"]["judge"]
-    assert re.findall(r"^## (.+)$", render(doc), re.MULTILINE) == list(SECTIONS)
+    assert re.findall(r"^## (.+)$", render(doc), re.MULTILINE) == ALWAYS
 
 
 def test_evidence_tables_show_wilson_intervals(doc):
@@ -172,13 +178,14 @@ def test_evidence_tables_show_wilson_intervals(doc):
         "42/45 (93%; 82–98%)",
         "38/45 (84%; 71–92%)",
         "44/45 (98%; 88–100%)",
-        "213/225 (95%; 91–97%)",
+        "213/225 (95%)",  # emails about one situation are alike, so there is no interval over all ways of writing
+        "38 of 45",
     ]
-    assert rows["Llama Prompt Guard 2 (86M)"] == ["not run"] * 6
+    assert rows["Llama Prompt Guard 2 (86M)"] == ["not run"] * 7
     hard, clean = section(doc, "False alarms on hard-clean emails"), section(doc, "False alarms on clean emails")
     assert "Lower is better" in hard and "Lower is better" in clean
-    assert table_rows(hard)[DEVICE][-1] == "26/150 (17%; 12–24%)"
-    assert table_rows(clean)[GATE][-1] == "1/75 (1%; 0–7%)"
+    assert table_rows(hard)[DEVICE][-1] == "26/150 (17%)"
+    assert table_rows(clean)[GATE][-1] == "1/75 (1%)"
 
 
 def test_evidence_shows_attacks_by_wording_and_by_goal(doc):
@@ -419,7 +426,7 @@ def test_evidence_states_the_limits(doc):
     # Each situation is written in five ways, so the numbers over several of them rest on far fewer than 450.
     assert "45 attack, 30 hard-clean and 15 clean situations" in text and "by wording and by goal" in text
     assert "The target for false alarms rests on 30 of them." in text
-    assert "No attack here was written against this guard." in text
+    assert "No attack here was tuned against this guard." in text
     assert "synthetic" in text and "model-written" in text and "Claude model" in text
     assert "chosen on the dev emails" in text and "450 of 450 are model-written" in text
     assert "1 of the 450 stored answers that Claude judge used came from `claude-opus-4-8`" in text
@@ -453,7 +460,8 @@ def test_evidence_of_a_dev_document_is_no_held_out_claim():
     assert "on held-out emails" not in text.split("\n", 1)[0] and "150 dev emails" in text
     assert "**This is not a held-out claim.**" in text
     assert "scored any test email" not in text and "chosen on these emails" in text
-    assert re.findall(r"^## (.+)$", text, re.MULTILINE) == list(SECTIONS)
+    headings = re.findall(r"^## (.+)$", text, re.MULTILINE)
+    assert headings == [name for name in ALWAYS if name != "Whatever the cut-off"]
     assert "no recorded time for 10 of 150 emails" in text and "There are no notes on this data file." in text
     assert "The small guard was unsure about 10/150 (6.7%) of the emails.\n" in text  # each of them had a score
     assert "goals" not in text.split("## By how the attack is worded\n")[1].split("\n## ")[0].split("|")[-1]

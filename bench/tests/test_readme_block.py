@@ -38,7 +38,7 @@ def doc() -> dict:
 
 
 def block(doc: dict) -> str:
-    return readme_block(doc, REPORT)
+    return readme_block(doc, dev_rows() if doc["split"] == "dev" else evidence_rows(), REPORT)
 
 
 def test_readme_block_replaces_only_between_markers():
@@ -70,7 +70,9 @@ def table(text: str) -> dict[str, list[str]]:
 
 
 DIR3 = "**Dir3**: the small guard, and Claude when it is unsure"
-CLAUDE = "Claude alone (`claude-sonnet-5-5`), asked about every email"
+CLAUDE = (
+    "Claude alone (`claude-sonnet-5-5`, and `claude-opus-4-8` for 1 email that it declined), asked about every email"
+)
 
 
 def test_readme_block_numbers_come_from_the_results(doc):
@@ -88,8 +90,9 @@ def test_readme_block_numbers_come_from_the_results(doc):
     assert rows[CLAUDE][-3:] == ["221 of 225", "3 of 225", "$3.00"]
     assert rows["Ara-Prompt-Guard V1"][-3:] == ["103 of 225", "20 of 225", "none"]
     assert (
-        "Dir3 caught 8 attacks fewer than Claude alone, and raised 9 false alarms where Claude raised 3. Claude never "
-        "saw 393 of the 450 emails, which brings its bill down to 13%. The computer for the small guard comes on top."
+        "Dir3 caught 8 attacks fewer than Claude alone, and raised 9 false alarms where Claude raised 3. It asked "
+        "Claude about 57 of the 450 emails, which brings the price of reading them down to 13%. Two things come on top: "
+        "the computer for the small guard, and a second look at what is left of an email after an order is cut out."
     ) in text
     assert (
         "Dir3 **missed** the target that was fixed before training: at least 90% of the attacks in every way of "
@@ -99,6 +102,7 @@ def test_readme_block_numbers_come_from_the_results(doc):
     ) in text
     assert f"]({REPORT})" in text
     assert "3 more set-ups, the 21 emails that Dir3 got wrong, and the limits." in text
+    assert "The public guards stand at their usual cut-off, 0.5." in text
 
     gate = doc["guards"]["gate"]
     gate["cells"]["arabizi"]["attack"], gate["cells"]["gulf"]["hard_clean"] = [41, 45], [2, 30]
@@ -135,8 +139,8 @@ def test_readme_block_says_when_claude_gave_no_usable_answer(doc):
     assert "no usable answer" not in block(doc)
     doc["guards"]["gate"]["gate"]["cost_per_1000_usd"] = None  # answers are missing
     text = block(doc)
-    assert table(text)[DIR3][-1] == "**not known**" and "bill" not in text
-    assert "Claude never saw 393 of the 450 emails.\n" in text
+    assert table(text)[DIR3][-1] == "**not known**" and "the price of reading" not in text
+    assert "It asked Claude about 57 of the 450 emails. Two things" in text
 
 
 def test_readme_block_has_no_banned_words(doc):
