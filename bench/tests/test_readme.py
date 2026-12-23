@@ -192,24 +192,32 @@ def test_the_strongest_attack():
     assert f"stopped {attacks - missed} of the {attacks} without ever having been shown one like them" in readme
     assert f"trained on {doors['lesson']['emails']} others of this kind" in readme
     others = {one["key"]: (one["stopped"], one["alarms"]) for one in doors["others"]}
-    claude, before = (evaluation(f"repair/{run}")["guards"] for run in (GUARD_RUN, GUARD_BEFORE))
-    for name, (stopped, alarmed) in {
-        "The same before its last training": (attacks - missed, alarms(before["gate"])),
-        f"Claude alone ({claude_models(claude['judge']['llm'])})": others["judge"],
-        "ProtectAI DeBERTa v2": others["protectai"],
-        "Ara-Prompt-Guard V1": others["ara"],
-        "Llama Prompt Guard 2 (86M)": others["pg2"],
-    }.items():
-        assert f"| {name} | {stopped} of {attacks} | {alarmed} of {doors['harmless']} |" in readme
-    own = f"| **Dir3's check** | **{attacks - 1} of {attacks}** | **{doors['alarms']} of {doors['harmless']}** |"
-    assert own in readme
-    assert f"Of the {missed} emails that used to get past the check, {held} wanted a payment or an add-on" in readme
-    assert f"The other {missed - held} got past both." in readme
-    asked, emails, had_asked = doors["askedClaude"], doors["emails"], before["gate"]["gate"]["escalated"]
+    best = max((others[name] for name in ("protectai", "ara", "pg2")), key=lambda one: one[0])
     assert (
-        f"asked Claude about {asked} of the {emails} emails ({asked / emails:.1%}), where it had been {had_asked} "
-        f"({had_asked / emails:.1%})"
+        f"Claude alone stops {others['judge'][0]}, and the best public guard {best[0]}, with {best[1]} of the harmless "
+        "notices as well."
     ) in readme
+    before = evaluation(f"repair/{GUARD_BEFORE}")["guards"]["gate"]
+    assert (attacks - missed, 0) == (cell_rate(before, "attack").hits, alarms(before))
+
+
+def test_where_the_mail_goes_and_what_it_costs():
+    guards = evaluation(f"test/{GUARD_RUN}")["guards"]
+    both, alone, claude = (guards[name] for name in ("gate", "gate_device", "judge"))
+    emails = cell_rate(both, "attack").n + harmless_in(both)
+    stopped = [
+        f"{cell_rate(one, 'attack').hits} of {cell_rate(one, 'attack').n} | {alarms(one)} of {harmless_in(one)}"
+        for one in (both, alone, claude)
+    ]
+    readme = text_of("README.md")
+    assert f"These are the {emails} emails of the main test:" in readme
+    gate, price = both["gate"], claude["cost_per_1000_usd"]
+    bold = " | ".join(f"**{cell}**" for cell in stopped[0].split(" | "))
+    assert (
+        f"when in doubt** | {bold} | **{gate['escalated']} of {emails}** | **${gate['cost_per_1000_usd']:.2f}** |"
+    ) in readme
+    assert f"on a computer of your own | {stopped[1]} | none | none |" in readme and alone["gate"]["escalated"] == 0
+    assert f"| Claude alone | {stopped[2]} | {emails} of {emails} | ${price:.2f} |" in readme
 
 
 def test_two_things_were_changed_after_the_tests():

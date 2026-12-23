@@ -73,6 +73,39 @@ So a command that gets past the check still meets the rules. A kind of action th
 | Two visitors change the same counter at the same moment | The change is made again, up to 4 times |
 | Someone changes an old entry of the record | Every seal after it stops matching |
 
+## Where each part runs
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#FCFDFD", "primaryBorderColor": "#17274B", "primaryTextColor": "#17274B", "lineColor": "#6B7794", "clusterBkg": "#D8E1E2", "clusterBorder": "#C3CED4", "titleColor": "#17274B", "edgeLabelBackground": "#FCFDFD"}}}%%
+flowchart LR
+  visitor(["Visitor's browser"])
+  own(["Visitor's own Claude"])
+  subgraph vercel [Vercel]
+    site["The site<br/>Next.js"]
+    address["The visitor's link<br/>MCP server"]
+  end
+  subgraph convex [Convex]
+    gate["Dir3<br/>clean-up, cut-offs, rules"]
+    record[("Record and sessions<br/>deleted after two days")]
+    budget["Limits and<br/>the day's budget"]
+  end
+  subgraph space [Hugging Face Space]
+    guard["The small guard<br/>Qwen3.5-2B with LoRA"]
+  end
+  subgraph anthropic [Anthropic API]
+    judge["Claude Sonnet 5.5<br/>reads the doubtful emails"]
+    assistant["Claude Haiku 5.5<br/>the assistant in the scenes"]
+  end
+  visitor -- pages --> site
+  visitor <-- live --> gate
+  own -- MCP --> address --> gate
+  gate --> record
+  gate --> guard
+  gate --> budget
+  budget --> judge
+  budget --> assistant
+```
+
 ## Money and abuse
 
 - Every call to Claude sets aside the most that it can cost before it is made, and books the real price after it. When the day's 50 cents are used up, no call is made. The day is counted in one row, so two calls at the same moment cannot both take the last cent.
