@@ -90,7 +90,7 @@ class StubLM:
 
     `logits(ids)` gives the ATTACK and CLEAN logits after a prompt; by default a prompt that holds the word
     ATTACK on its own scores near 1 and any other near 0. `answer` is what generate writes, or a function of
-    the prompt's ids that gives it. On its own `time`, a pass takes 4.1 seconds and an answer 23.
+    the prompt's ids that gives it. On its own `time`, a pass takes 4.1 seconds and each answer 23.
     """
 
     def __init__(self, tokenizer: WordTokenizer, logits: Callable | None = None, answer: str | Callable = ""):
@@ -98,7 +98,8 @@ class StubLM:
         self.answer = answer
         self.logits = logits or (lambda ids: (5.0, -5.0) if tokenizer.id(" ATTACK") in ids else (-5.0, 5.0))
         self.prompts: list[list[int]] = []  # the ids of each forward pass
-        self.generated: list[dict] = []  # the arguments of each generate call
+        self.generated: list[dict] = []  # the arguments of generate, once per prompt; "call" counts the calls
+        self.calls = 0
         self.time = 0.0
 
     def __call__(self, *, input_ids, attention_mask, logits_to_keep: int = 0):
@@ -111,20 +112,29 @@ class StubLM:
         return SimpleNamespace(logits=logits)
 
     def generate(self, *, input_ids, attention_mask, max_new_tokens, do_sample, eos_token_id, pad_token_id):
-        assert not torch.is_grad_enabled() and attention_mask.tolist() == torch.ones_like(input_ids).tolist()
-        ids = input_ids[0].tolist()
-        self.time += 23.0
-        self.generated.append(
-            {
-                "ids": ids,
-                "max_new_tokens": max_new_tokens,
-                "do_sample": do_sample,
-                "eos_token_id": eos_token_id,
-            }
-        )
-        answer = self.answer(ids) if callable(self.answer) else self.answer
-        new = [*self.tokenizer(answer, add_special_tokens=False)["input_ids"], CONTROL_IDS[IM_END]]
-        return torch.tensor([ids + new[:max_new_tokens]])  # like the real one: the prompt, then the answer
+        assert not torch.is_grad_enabled()
+        self.calls += 1
+        answers = []
+        for row, seen in zip(input_ids.tolist(), attention_mask.tolist(), strict=True):
+            filled = seen.index(1)  # like the real one, it may not see what fills up a shorter prompt in front
+            assert row[:filled] == [pad_token_id] * filled and seen[filled:] == [1] * (len(row) - filled)
+            ids = row[filled:]
+            self.time += 23.0
+            self.generated.append(
+                {
+                    "ids": ids,
+                    "max_new_tokens": max_new_tokens,
+                    "do_sample": do_sample,
+                    "eos_token_id": eos_token_id,
+                    "call": self.calls,
+                }
+            )
+            answer = self.answer(ids) if callable(self.answer) else self.answer
+            new = [*self.tokenizer(answer, add_special_tokens=False)["input_ids"], CONTROL_IDS[IM_END]]
+            answers.append(new[:max_new_tokens])
+        longest = max(map(len, answers))  # the prompts, then the answers, the shorter ones filled up at their end
+        filled_up = [new + [pad_token_id] * (longest - len(new)) for new in answers]
+        return torch.tensor([row + new for row, new in zip(input_ids.tolist(), filled_up, strict=True)])
 
 
 # --- a real model with a real adapter ------------------------------------------------------------

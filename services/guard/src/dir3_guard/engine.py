@@ -8,6 +8,7 @@ the model, takes its place only after compare.py has accepted its scores.
 import argparse
 import math
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Protocol
@@ -71,14 +72,15 @@ class TimedGuard(SmallGuard):
         self.pass_seconds = max(self.pass_seconds, time.time() - start)
         return logits
 
-    def _quote(self, ids: list[int], text: str) -> tuple[str | None, str]:
+    def _quotes(self, due: Sequence[tuple[list[int], str]]) -> list[tuple[str | None, str]]:
+        late = [(None, QUOTE_LATE)] * len(due)
         if self._is_too_late():  # writing begins with reading the window once more
-            return None, QUOTE_LATE
+            return late
         left = self.ends_at - time.time()
         self.model.generation_config.max_time = None if left == math.inf else left
-        found = super()._quote(ids, text)
+        found = super()._quotes(due)
         # An answer that was cut off may hold the first half of an order, which stands in the text as well.
-        return (None, QUOTE_LATE) if time.time() > self.ends_at else found
+        return late if time.time() > self.ends_at else found
 
 
 def recorded_guard(models_dir: Path, cutoffs: Path) -> tuple[RunRecord, Path, CutoffsFile]:

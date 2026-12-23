@@ -5,6 +5,7 @@ import json
 import math
 import subprocess
 import sys
+from collections import Counter
 
 import pytest
 from guard_fixtures import DEV_FILE, dev_rows, make_split, write_jsonl
@@ -187,6 +188,7 @@ class Bench:
         self.scored: list[str] = []  # emails given to the model, by their prompts
         self.broken: set[str] = set()  # words whose emails get no finite score
         self.quotes: dict[str, str] = {}  # word in an email -> the model's answer to it
+        self.models: list[StubLM] = []
         adapter = AdapterInfo(
             artifact_sha256="a" * 64,
             artifact_bytes=1,
@@ -233,6 +235,7 @@ class Bench:
             return next((text for word, text in self.quotes.items() if word in prompt(ids)), f"ATTACK\n{ATTACK_WORD}")
 
         model = StubLM(tokenizer, logits, answer)
+        self.models.append(model)
         options = {"label_token_ids": LABEL_TOKEN_IDS, "quote_from": quote_from, "clock": lambda: model.time}
         return cls(model, tokenizer, **options)
 
@@ -379,6 +382,14 @@ def test_guard_score_counts_quotes_kept_dropped_and_not_given(bench, tmp_path):
         "4 scored, 0 unscored; quotes: 2 generated, 1 kept, 1 dropped (not in the email); 1 answer without a quote\n",
     )
     assert [record.detail for record in read_score_file(out)[1].values()] == ["", "quote_mismatch", "no_quote", ""]
+
+
+def test_guard_score_has_eight_quotes_written_at_a_time(bench, tmp_path):
+    out = tmp_path / "scores.jsonl"
+    code, printed = bench.run(write_jsonl(TEST_ROWS[:18], tmp_path / "test.jsonl"), out)
+    assert code == 0 and "quotes: 18 generated, 18 kept" in printed
+    assert Counter(one["call"] for one in bench.models[0].generated) == {1: 8, 2: 8, 3: 2}
+    assert [record.id for record in read_score_file(out)[1].values()] == [row.id for row in TEST_ROWS[:18]]
 
 
 def test_guard_score_stops_at_a_score_that_is_not_finite_and_goes_on_later(bench, tmp_path):
