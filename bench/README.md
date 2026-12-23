@@ -73,7 +73,8 @@ adapter, which is not in git; `models/guard_v3.json` records how it was trained 
 The cut-offs come from the scores of the practice emails. `guard-cutoffs` wrote `cutoffs_v3.json` before the guard had
 scored a test email, and it refuses to run after that. `guard-raise` made `cutoffs_v3_raised.json` from it after the
 tests, by the same practice emails, and the file says so. The [report on the last training](../docs/final-training.md)
-has the results with both.
+has the results with both. The evaluations name these files by their hash, so they stay as they were written, also the
+commit in them: it is one from before the history was tidied for publication and cannot be looked up here.
 
 ## The probe before the build
 

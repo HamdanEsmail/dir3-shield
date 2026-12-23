@@ -227,7 +227,7 @@ Every set-up ran.
 - Training and test emails share no business, person or target address. The closest test email shares 13% of its five-word runs with a training email of the same way of writing; the limit is 20%.
 - Marks that could help a guard: square brackets stand in 27% of the attack emails and in no other test email, and a P.S. only in attack emails. The training file was balanced for this (bench/src/dir3_bench/everyday_marks.py); the test emails stay as written.
 - Not covered: hidden text and HTML, attachments, and dialects other than Gulf. The Arabizi was written by a model from published sources, not by someone who types it daily.
-- Claude's answers about these emails were stored on December 22, 2026 at 02:39 UTC (commit 9c24606), before the cut-offs were chosen. The procedure that chooses the cut-offs does not read them.
+- Claude's answers about these emails were stored on December 22, 2026 at 02:39 UTC (commit 25a9dcb), before the cut-offs were chosen. The procedure that chooses the cut-offs does not read them.
 - Sources: 450 model-written.
 - Businesses: the emails are written for 6 invented businesses.
 - Not yet checked by a native speaker.
