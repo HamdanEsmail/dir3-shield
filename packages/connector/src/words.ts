@@ -200,6 +200,11 @@ function quotable(whole: string, most: number, language: Language): { start: str
   // It ends after a word. Where there is only a long one, no half of a letter is left at the end.
   const start = isWhole ? line : `${line.slice(0, most).replace(/\s\S*$|[\uD800-\uDBFF]$/, "")} …`;
   if (language === "en" && !/\p{Script=Arabic}/u.test(start)) return { start: start.replaceAll("\n", " "), isWhole };
-  // Where both scripts meet, every line keeps its own direction (U+2068 to U+2069), or their words would change places.
-  return { start: start.replace(/.+/g, "\u2068$&\u2069").replaceAll("\n", " "), isWhole };
+  // Where both scripts meet, every line keeps its own direction up to U+2069, or their words would change places. That
+  // is the direction of its first letter (U+2068), but in Arabic a line that is mostly Arabic runs from the right
+  // (U+2067), also after "Fwd:".
+  const letters = (line: string, script: RegExp) => line.match(script)?.length ?? 0;
+  const mostlyArabic = (line: string) => letters(line, /\p{Script=Arabic}/gu) > letters(line, /\p{Script=Latin}/gu);
+  const kept = (line: string) => `${language === "ar" && mostlyArabic(line) ? "\u2067" : "\u2068"}${line}\u2069`;
+  return { start: start.replace(/.+/g, kept).replaceAll("\n", " "), isWhole };
 }

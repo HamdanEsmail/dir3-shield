@@ -235,11 +235,13 @@ describe("the question to the owner", () => {
     for (const language of ["en", "ar"] as const) {
       const { call, asked } = await open({ answers: says("no"), desk: new Desk(language) });
       await call("forward_email", FORWARD);
+      // For an Arabic reader a line that is mostly Arabic runs from the right, also when it begins with "Subject:".
+      const mostly = language === "ar" ? "\u2067" : "\u2068";
       expect(asked[0].message).toContain(
         "\u2068For Friday.\u2069 \u2068From: أم راشد <um.rashid@example.com>\u2069 " +
-          "\u2068Subject: أبغي 20 علبة تمر حق العرس\u2069 \u2068هلا،\u2069 ",
+          `${mostly}Subject: أبغي 20 علبة تمر حق العرس\u2069 ${mostly}هلا،\u2069 `,
       );
-      expect(asked[0].message.split("\u2068")).toHaveLength(asked[0].message.split("\u2069").length);
+      expect(asked[0].message.split(/[\u2067\u2068]/)).toHaveLength(asked[0].message.split("\u2069").length);
     }
   });
 
